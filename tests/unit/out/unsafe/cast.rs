@@ -223,7 +223,7 @@ pub unsafe fn over_aligned_3() {
     };
 }
 pub unsafe fn vector_capacity_4() {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
@@ -322,7 +322,7 @@ pub unsafe fn nested_5() {
             == (&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 0_usize)) as *mut i32))
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
-    object!(vv, CxxVector<CxxVector<i32>>, |vv| {
+    object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
         let mut __tmp_7: CxxVector<i32> = ZeroInitialization::zero_init();
         Constructor::constructor(
             (vv),

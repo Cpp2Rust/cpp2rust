@@ -186,7 +186,7 @@ fn main_0() -> i32 {
         out.decay(),
         { (*text.borrow()).value.clone() }.decay()
     );
-    object!(strings, CxxVector<Vec<i8>>, |strings| {
+    object!(strings, (CxxVector<Vec<i8>>), |strings| {
         Constructor::constructor(
             (strings.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([

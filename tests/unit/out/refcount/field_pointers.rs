@@ -93,7 +93,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(o, Outer, |o| {
+    object!(o, (Outer), |o| {
         (field_ptr!(o.clone(), x)).write(0_i32);
         (field_ptr!(o.clone(), inner)).write(<Inner>::default());
         (field_ptr!(o.clone(), items)).write(Box::new([

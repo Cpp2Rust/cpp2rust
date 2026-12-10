@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
+    object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
@@ -17,7 +17,7 @@ pub fn test_0() {
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (src.as_pointer()).bind_lvalue(),
     )));
-    object!(dst, CxxVector<i32>, |dst| {
+    object!(dst, (CxxVector<i32>), |dst| {
         MoveConstructible::move_constructor((dst.clone()), (src.as_pointer()).bind_rvalue())
     });
     assert!(
@@ -32,14 +32,14 @@ pub fn test_0() {
     );
 }
 pub fn test_1() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
+    object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
                 .bind_parameter_object(),
         )
     ));
-    object!(dst, CxxVector<i32>, |dst| {
+    object!(dst, (CxxVector<i32>), |dst| {
         DefaultConstructible::default_constructor((dst.clone()))
     });
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
@@ -62,14 +62,14 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(a, CxxVector<i32>, |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
                 .bind_parameter_object(),
         )
     ));
-    object!(b, CxxVector<i32>, |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([3,]))).as_pointer())

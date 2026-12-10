@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v1, CxxVector<i32>, |v1| {
+    object!(v1, (CxxVector<i32>), |v1| {
         DefaultConstructible::default_constructor((v1.clone()))
     });
     ({
@@ -72,7 +72,7 @@ fn main_0() -> i32 {
             Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
         sum += (x.read());
     }
-    object!(v2, CxxVector<Ptr<i32>>, |v2| {
+    object!(v2, (CxxVector<Ptr<i32>>), |v2| {
         DefaultConstructible::default_constructor((v2.clone()))
     });
     match (Rc::new(RefCell::new(

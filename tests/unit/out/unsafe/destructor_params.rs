@@ -99,7 +99,7 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        object!(h, Holder, |h| {
+        object!(h, (Holder), |h| {
             let mut __tmp_0: S = S { v: 3 };
             Holder::constructor_1(h, ParameterObject::bind(&mut __tmp_0))
         });

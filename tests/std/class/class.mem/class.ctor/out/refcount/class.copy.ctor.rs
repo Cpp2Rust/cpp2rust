@@ -61,7 +61,7 @@ pub fn test_3() {
         Rc::new(RefCell::new((*source.borrow_mut()).clone()));
     assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([7, 8,]))).as_pointer())
@@ -90,7 +90,7 @@ pub fn test_3() {
             .read())
             == 7)
     );
-    object!(moved_it, RandomAccessIterator<i32>, |moved_it| {
+    object!(moved_it, (RandomAccessIterator<i32>), |moved_it| {
         MoveConstructible::move_constructor((moved_it.clone()), (it.as_pointer()).bind_rvalue())
     });
     assert!(
@@ -174,7 +174,7 @@ pub fn pass_through_5(
 pub fn test_6() {
     object!(
         source,
-        p14_array_member_copied_elementwise_WithArray,
+        (p14_array_member_copied_elementwise_WithArray),
         |source| {
             {
                 p14_array_member_copied_elementwise_S::constructor_1(
@@ -190,7 +190,7 @@ pub fn test_6() {
     );
     object!(
         copy,
-        p14_array_member_copied_elementwise_WithArray,
+        (p14_array_member_copied_elementwise_WithArray),
         |copy| {
             <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(
                 copy.clone(),
@@ -203,7 +203,7 @@ pub fn test_6() {
     assert!((array_elem!(source.as_pointer(), items, 0).with(|__s| __s.value) == 1));
     object!(
         grid_source,
-        p14_array_member_copied_elementwise_WithGrid,
+        (p14_array_member_copied_elementwise_WithGrid),
         |grid_source| {
             {
                 {
@@ -247,7 +247,7 @@ pub fn test_6() {
     );
     object!(
         grid_copy,
-        p14_array_member_copied_elementwise_WithGrid,
+        (p14_array_member_copied_elementwise_WithGrid),
         |grid_copy| {
             <p14_array_member_copied_elementwise_WithGrid as CopyConstructible>::copy_constructor(
                 grid_copy.clone(),

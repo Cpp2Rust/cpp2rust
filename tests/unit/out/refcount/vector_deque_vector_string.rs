@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<Vec<CxxVector<Vec<i8>>>>, |v| {
+    object!(v, (CxxVector<Vec<CxxVector<Vec<i8>>>>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
@@ -34,7 +34,7 @@ fn main_0() -> i32 {
             ),),
         )
     };
-    object!(row, CxxVector<Vec<i8>>, |row| {
+    object!(row, (CxxVector<Vec<i8>>), |row| {
         DefaultConstructible::default_constructor((row.clone()))
     });
     match (Rc::new(RefCell::new({
@@ -178,7 +178,7 @@ fn main_0() -> i32 {
             }
         })
     );
-    object!(copy, CxxVector<Vec<CxxVector<Vec<i8>>>>, |copy| {
+    object!(copy, (CxxVector<Vec<CxxVector<Vec<i8>>>>), |copy| {
         CopyConstructible::copy_constructor((copy.clone()), (v.as_pointer()).bind_lvalue_const())
     });
     match (

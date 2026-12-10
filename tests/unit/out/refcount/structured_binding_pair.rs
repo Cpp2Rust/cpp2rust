@@ -15,7 +15,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(__decomp_1, (Value<i32>, Value<bool>), |__decomp_1| ({
+    object!(__decomp_1, ((Value<i32>, Value<bool>)), |__decomp_1| ({
         make_std_pair_0(__decomp_1.clone(), 5)
     }));
     let value: Ptr<i32> = ({ (*__decomp_1.borrow()).get_value::<0>().as_pointer() });
@@ -26,7 +26,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new(2)),
     )));
-    object!(__decomp_2, (Value<i32>, Value<i32>), |__decomp_2| {
+    object!(__decomp_2, ((Value<i32>, Value<i32>)), |__decomp_2| {
         CopyConstructible::copy_constructor(
             (__decomp_2.clone()).with(|__p| __p.0.as_pointer()),
             (*p.borrow()).0.as_pointer().bind_lvalue_const(),

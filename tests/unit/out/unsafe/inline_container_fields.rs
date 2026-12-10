@@ -166,7 +166,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(s, State, |s| {
+    object!(s, (State), |s| {
         (&raw mut (*s).count).write(0_i32);
         (&raw mut (*s).grid).write(std::array::from_fn::<_, 2, _>(|_| Default::default()));
         (&raw mut (*s).arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
@@ -270,7 +270,7 @@ unsafe fn main_0() -> i32 {
                 [(0) as usize])
                 == (100))
     );
-    object!(elems, CxxVector<Elem>, |elems| Constructor::constructor(
+    object!(elems, (CxxVector<Elem>), |elems| Constructor::constructor(
         (elems),
         (2_usize,)
     ));
@@ -294,7 +294,7 @@ unsafe fn main_0() -> i32 {
         (((*CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).hist[(2) as usize]) == (5))
             && (((*first).hist[(2) as usize]) == (0))
     );
-    object!(moved, State, |moved| {
+    object!(moved, (State), |moved| {
         <State as MoveConstructible>::move_constructor(moved, RvalueRef::bind(&mut t))
     });
     assert!(
@@ -307,7 +307,7 @@ unsafe fn main_0() -> i32 {
             && (CxxVector::empty((&mut t.rows).bind_lvalue_const()))
     );
     assert!(((moved.arr[(1_usize)]) == (7)) && ((t.arr[(1_usize)]) == (7)));
-    object!(assigned, State, |assigned| {
+    object!(assigned, (State), |assigned| {
         (&raw mut (*assigned).count).write(0_i32);
         (&raw mut (*assigned).grid).write(std::array::from_fn::<_, 2, _>(|_| Default::default()));
         (&raw mut (*assigned).arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
@@ -331,7 +331,7 @@ unsafe fn main_0() -> i32 {
     assert!(((assigned.arr[(1_usize)]) == (7)) && ((moved.arr[(1_usize)]) == (7)));
     let mut ca: [Counted; 3] = std::array::from_fn::<_, 3, _>(|_| <Counted>::default_constructed());
     ca[(1_usize)].v = 5;
-    object!(cb, [Counted; 3], |cb| for __i in 0..3 {
+    object!(cb, ([Counted; 3]), |cb| for __i in 0..3 {
         MoveConstructible::move_constructor(
             &raw mut (*(cb))[__i],
             (&raw mut ca[__i]).bind_rvalue(),
@@ -343,10 +343,11 @@ unsafe fn main_0() -> i32 {
             && ((cb[(1_usize)].v) == (5)))
             && ((ca[(1_usize)].v) == (-1_i32))
     );
-    object!(cc, [Counted; 3], |cc| CopyConstructible::copy_constructor(
-        (cc),
-        (&raw const *&mut cb).bind_lvalue_const()
-    ));
+    object!(
+        cc,
+        ([Counted; 3]),
+        |cc| CopyConstructible::copy_constructor((cc), (&raw const *&mut cb).bind_lvalue_const())
+    );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
             && ((cc[(1_usize)].v) == (5)))
@@ -382,7 +383,7 @@ unsafe fn main_0() -> i32 {
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
     CxxVector::push_back_rvalue((&mut va[(0_usize)]).bind_lvalue(), (&mut 1).bind_rvalue());
-    object!(vb, [CxxVector<i32>; 2], |vb| for __i in 0..2 {
+    object!(vb, ([CxxVector<i32>; 2]), |vb| for __i in 0..2 {
         MoveConstructible::move_constructor(
             &raw mut (*(vb))[__i],
             (&raw mut va[__i]).bind_rvalue(),

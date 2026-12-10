@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
-    object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+    object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
         Constructor::constructor(
             (rows.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new({

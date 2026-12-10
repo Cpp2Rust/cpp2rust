@@ -84,7 +84,7 @@ pub fn ret_vec_12(__return: Ptr<CxxVector<i32>>, v: ParameterObject<CxxVector<i3
     return;
 }
 pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     ({

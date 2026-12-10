@@ -284,7 +284,7 @@ fn main_0() -> i32 {
         }) == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 4));
-    object!(e, Counted, |e| ({ make_3(e.clone(), 5,) }));
+    object!(e, (Counted), |e| ({ make_3(e.clone(), 5,) }));
     assert!(({ (*e.borrow()).v } == 5));
     assert!((copies_0.with(|rc| *rc.borrow()) == 5));
     object!(f, Counted::constructor_1(6));
@@ -294,14 +294,14 @@ fn main_0() -> i32 {
     object!(h, Counted::constructor_2(LvalueRef::bind(g.as_pointer())));
     assert!(({ (*h.borrow()).v } == 7));
     assert!((copies_0.with(|rc| *rc.borrow()) == 6));
-    object!(hold, Holder, |hold| {
+    object!(hold, (Holder), |hold| {
         Counted::constructor_1(field_ptr!(hold.clone(), c), 8);
         {
             Counted::constructor_1(field_ptr!(hold.clone(), arr).decay().offset(0), 9);
             Counted::constructor_1(field_ptr!(hold.clone(), arr).decay().offset(1), 10);
         };
     });
-    object!(hold2, Holder, |hold2| {
+    object!(hold2, (Holder), |hold2| {
         <Holder as CopyConstructible>::copy_constructor(
             hold2.clone(),
             LvalueRef::bind(hold.as_pointer()),
@@ -313,7 +313,7 @@ fn main_0() -> i32 {
             && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));
-    object!(vec_, CxxVector<Counted>, |vec_| {
+    object!(vec_, (CxxVector<Counted>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     CxxVector::push_back(
@@ -328,10 +328,10 @@ fn main_0() -> i32 {
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
     assert!(({ (*i1.borrow()).v } == 1) && ({ (*i2.borrow()).v } == -1_i32));
     assert!((copies_0.with(|rc| *rc.borrow()) == 11));
-    object!(o, Owner, |o| {
+    object!(o, (Owner), |o| {
         Box_int_::constructor_1(field_ptr!(o.clone(), box_), 3);
     });
-    object!(o2, Owner, |o2| {
+    object!(o2, (Owner), |o2| {
         <Owner as MoveConstructible>::move_constructor(o2.clone(), RvalueRef::bind(o.as_pointer()))
     });
     assert!(({ (*o2.borrow()).box_.val } == 3));
@@ -361,14 +361,14 @@ fn main_0() -> i32 {
     assert!(({ (*ct.borrow()).copied_from } == 2));
     let mut before: i32 = copies_0.with(|rc| *rc.borrow());
     object!(der, Derived::constructor_1());
-    object!(der2, Derived, |der2| {
+    object!(der2, (Derived), |der2| {
         <Derived as CopyConstructible>::copy_constructor(
             der2.clone(),
             LvalueRef::bind(der.as_pointer()),
         )
     });
     assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
-    object!(range, CxxVector<Counted>, |range| {
+    object!(range, (CxxVector<Counted>), |range| {
         DefaultConstructible::default_constructor((range.clone()));
         CxxVector::insert_iterators(
             (range.clone()).bind_lvalue(),
@@ -385,7 +385,7 @@ fn main_0() -> i32 {
         (CxxVector::element((range.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 2))
     );
-    object!(selfs, CxxVector<SelfPtr>, |selfs| {
+    object!(selfs, (CxxVector<SelfPtr>), |selfs| {
         DefaultConstructible::default_constructor((selfs.clone()))
     });
     CxxVector::reserve((selfs.as_pointer()).bind_lvalue(), 2_usize);
@@ -417,7 +417,7 @@ fn main_0() -> i32 {
                     .with(|__s| __s.self_.clone())
             } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), 1_usize)) })
     );
-    object!(temps, CxxVector<Counted>, |temps| {
+    object!(temps, (CxxVector<Counted>), |temps| {
         DefaultConstructible::default_constructor((temps.clone()))
     });
     CxxVector::reserve((temps.as_pointer()).bind_lvalue(), 1_usize);

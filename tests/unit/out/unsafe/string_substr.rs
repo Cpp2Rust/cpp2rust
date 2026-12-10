@@ -248,7 +248,7 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
         ((*text.value).as_ptr()),
     );
-    object!(strings, CxxVector<Vec<libc::c_char>>, |strings| {
+    object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
         Constructor::constructor(
             (strings),
             ((&mut {

@@ -96,7 +96,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(local, S, |local| {
+    object!(local, (S), |local| {
         (&raw mut (*local).tag).write(0_i32);
         (&raw mut (*local).c).write(<Counter>::default());
         (&raw mut (*local).arr).write([<Counter>::default(); 2]);

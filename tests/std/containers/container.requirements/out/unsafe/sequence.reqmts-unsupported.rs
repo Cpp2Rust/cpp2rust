@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    object!(pairs, CxxVector<(Option<Box<i32>>, i32)>, |pairs| {
+    object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
     CxxVector::insert_rvalue(
@@ -39,7 +39,7 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    object!(pairs, CxxVector<(Option<Box<i32>>, i32)>, |pairs| {
+    object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
     CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());

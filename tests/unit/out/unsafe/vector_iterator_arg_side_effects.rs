@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         ((&mut { CxxInitializerList::new([1, 2, 3, 4,]) }).bind_parameter_object(),)
     ));
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
         ((*CxxVector::at_const((c).bind_lvalue_const(), (i.postfix_inc() as usize))) == (1))
             && ((i) == (2))
     );
-    object!(w, CxxVector<i32>, |w| Constructor::constructor(
+    object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w),
         ((&mut { CxxInitializerList::new([10, 20, 30, 40,]) }).bind_parameter_object(),)
     ));
@@ -126,7 +126,7 @@ unsafe fn main_0() -> i32 {
     )
     .as_ptr());
     assert!(((x) == (20)));
-    object!(k, RandomAccessIterator<i32>, |k| {
+    object!(k, (RandomAccessIterator<i32>), |k| {
         CopyConstructible::copy_constructor(
             (k),
             (PrefixIncrement::prefix_increment((&mut b).bind_lvalue()).as_ptr())

@@ -44,7 +44,7 @@ impl p2_push_back_nothrow_move_Element {
     }
 }
 pub fn test_0() {
-    object!(v, CxxVector<p2_push_back_nothrow_move_Element>, |v| {
+    object!(v, (CxxVector<p2_push_back_nothrow_move_Element>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
@@ -131,7 +131,7 @@ impl p2_push_back_throwing_move_copyable_Element {
 pub fn test_1() {
     object!(
         v,
-        CxxVector<p2_push_back_throwing_move_copyable_Element>,
+        (CxxVector<p2_push_back_throwing_move_copyable_Element>),
         |v| DefaultConstructible::default_constructor((v.clone()))
     );
     {
@@ -204,7 +204,7 @@ impl p2_push_back_throwing_move_not_copyable_Element {
 pub fn test_2() {
     object!(
         v,
-        CxxVector<p2_push_back_throwing_move_not_copyable_Element>,
+        (CxxVector<p2_push_back_throwing_move_not_copyable_Element>),
         |v| DefaultConstructible::default_constructor((v.clone()))
     );
     {
@@ -285,12 +285,12 @@ impl Default for p2_push_back_vector_of_vectors_Element {
 pub fn test_3() {
     object!(
         inner,
-        CxxVector<p2_push_back_vector_of_vectors_Element>,
+        (CxxVector<p2_push_back_vector_of_vectors_Element>),
         |inner| Constructor::constructor((inner.clone()), (1_usize,))
     );
     object!(
         v,
-        CxxVector<CxxVector<p2_push_back_vector_of_vectors_Element>>,
+        (CxxVector<CxxVector<p2_push_back_vector_of_vectors_Element>>),
         |v| DefaultConstructible::default_constructor((v.clone()))
     );
     CxxVector::push_back(

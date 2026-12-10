@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>, |v| {
+    object!(v, (CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     {
@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
-    object!(row, CxxVector<Vec<libc::c_char>>, |row| {
+    object!(row, (CxxVector<Vec<libc::c_char>>), |row| {
         DefaultConstructible::default_constructor((row))
     });
     CxxVector::push_back_rvalue(
@@ -156,9 +156,11 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         }
     );
-    object!(copy, CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>, |copy| {
-        CopyConstructible::copy_constructor((copy), (&mut v).bind_lvalue_const())
-    });
+    object!(
+        copy,
+        (CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>),
+        |copy| CopyConstructible::copy_constructor((copy), (&mut v).bind_lvalue_const())
+    );
     match (
         (&mut *CxxVector::element(
             (&raw mut (&mut (*CxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])

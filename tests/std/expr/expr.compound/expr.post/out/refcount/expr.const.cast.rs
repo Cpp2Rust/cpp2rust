@@ -29,7 +29,7 @@ pub fn test_1() {
     let cpair: Ptr<p4_reference_const_cast_Pair> = pair.as_pointer();
     field!(cpair, x).write(2);
     assert!(({ (*pair.borrow()).x } == 2));
-    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1,]))).as_pointer())

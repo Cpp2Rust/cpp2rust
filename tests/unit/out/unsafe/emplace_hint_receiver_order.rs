@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
                 let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
-                object!(v, CxxVector<i32>, |v| Constructor::constructor(
+                object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v),
                     ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
                 ));

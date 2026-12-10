@@ -16,7 +16,9 @@ fn main_0() -> i32 {
         (__tmp_0,) => ({ (*a.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
     }
     .write(10);
-    object!(b, Map<i32, (Value<i32>, Value<i32>)> , |b| CopyConstructible::copy_constructor((b.clone()), a .as_pointer() .bind_lvalue_const()) );
+    object!(b, (Map<i32, (Value<i32>, Value<i32>)>), |b| {
+        CopyConstructible::copy_constructor((b.clone()), a.as_pointer().bind_lvalue_const())
+    });
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
         (__tmp_1,) => ({ (*b.borrow_mut()).subscript_move(__tmp_1, || 0_i32) }),
     }
@@ -35,7 +37,9 @@ fn main_0() -> i32 {
         (__tmp_3,) => ({ (*x.borrow_mut()).subscript_move(__tmp_3, || 0_i32) }),
     }
     .write(3);
-    object!(y, Map<i32, (Value<i32>, Value<i32>)> , |y| CopyConstructible::copy_constructor((y.clone()), x .as_pointer() .bind_lvalue_const()) );
+    object!(y, (Map<i32, (Value<i32>, Value<i32>)>), |y| {
+        CopyConstructible::copy_constructor((y.clone()), x.as_pointer().bind_lvalue_const())
+    });
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
         (__tmp_4,) => ({ (*y.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
     }

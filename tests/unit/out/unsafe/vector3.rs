@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<CxxVector<i32>>, |v| {
+    object!(v, (CxxVector<CxxVector<i32>>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     CxxVector::resize((&mut v).bind_lvalue(), 2_usize);
@@ -71,15 +71,13 @@ unsafe fn main_0() -> i32 {
         CxxVector::begin((&mut v).bind_lvalue()),
         CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        object!(
-            v2,
-            CxxVector<i32>,
-            |v2| CopyConstructible::copy_constructor(
+        object!(v2, (CxxVector<i32>), |v2| {
+            CopyConstructible::copy_constructor(
                 (v2),
                 (Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr())
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),
             )
-        );
+        });
         'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((&mut v2).bind_lvalue()),
             CxxVector::end((&mut v2).bind_lvalue()),

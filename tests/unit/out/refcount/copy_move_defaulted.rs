@@ -572,7 +572,7 @@ fn main_0() -> i32 {
     };
     l = (j).clone();
     assert!(((l.v == 5) && (l.inner.x == 50)) && (l.arr[(0) as usize] == 5));
-    object!(vec_, CxxVector<Explicit>, |vec_| {
+    object!(vec_, (CxxVector<Explicit>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     CxxVector::push_back(
@@ -618,7 +618,7 @@ fn main_0() -> i32 {
         u1,
         UserCopyDefaultMove::constructor_2(LvalueRef::bind(u.as_pointer()))
     );
-    object!(u2, UserCopyDefaultMove, |u2| {
+    object!(u2, (UserCopyDefaultMove), |u2| {
         <UserCopyDefaultMove as MoveConstructible>::move_constructor(
             u2.clone(),
             RvalueRef::bind(u.as_pointer()),
@@ -634,7 +634,7 @@ fn main_0() -> i32 {
     assign!(u4 = RvalueRef(u2));
     assert!(({ (*u3.borrow()).v } == 108) && ({ (*u4.borrow()).v } == 8));
     object!(p, Buffer::constructor_1(3));
-    object!(q, Buffer, |q| {
+    object!(q, (Buffer), |q| {
         <Buffer as MoveConstructible>::move_constructor(q.clone(), RvalueRef::bind(p.as_pointer()))
     });
     assert!(
@@ -663,7 +663,7 @@ fn main_0() -> i32 {
             ) == 3_usize))
             && (CxxVector::empty((field_ptr!(q.as_pointer(), rows)).bind_lvalue_const()))
     );
-    object!(bufs, CxxVector<Buffer>, |bufs| {
+    object!(bufs, (CxxVector<Buffer>), |bufs| {
         DefaultConstructible::default_constructor((bufs.clone()))
     });
     CxxVector::push_back_rvalue(
@@ -717,7 +717,7 @@ fn main_0() -> i32 {
     array_elem!(o1.as_pointer(), arr, 0).write(5);
     array_elem!(o1.as_pointer(), arr, 1).write(6);
     field_ptr!(o1.as_pointer(), p).write(Ptr::alloc(7).to_owned_opt());
-    object!(o2, Owner, |o2| {
+    object!(o2, (Owner), |o2| {
         <Owner as MoveConstructible>::move_constructor(o2.clone(), RvalueRef::bind(o1.as_pointer()))
     });
     assert!(
@@ -745,7 +745,7 @@ fn main_0() -> i32 {
         (CxxVector::empty((field_ptr!(o2.as_pointer(), data)).bind_lvalue_const()))
             && (({ (*o2.borrow()).p.clone() }.as_pointer()).is_null())
     );
-    object!(c1, Copyable, |c1| {
+    object!(c1, (Copyable), |c1| {
         Constructor::constructor(
             (field_ptr!(c1.clone(), data)),
             (
@@ -755,7 +755,7 @@ fn main_0() -> i32 {
         );
     });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
-    object!(c3, Copyable, |c3| {
+    object!(c3, (Copyable), |c3| {
         <Copyable as MoveConstructible>::move_constructor(
             c3.clone(),
             RvalueRef::bind(c1.as_pointer()),
@@ -778,7 +778,7 @@ fn main_0() -> i32 {
     );
     object!(h1, Holder::constructor_1(4));
     field_ptr!(h1.as_pointer(), p).write(Ptr::alloc(9).to_owned_opt());
-    object!(h2, Holder, |h2| {
+    object!(h2, (Holder), |h2| {
         <Holder as MoveConstructible>::move_constructor(
             h2.clone(),
             RvalueRef::bind(h1.as_pointer()),
@@ -805,7 +805,7 @@ fn main_0() -> i32 {
     assign!(t3 = t2);
     assert!(({ { (*t3.borrow()).s.self_.clone() } } == { (field_ptr!(t3.as_pointer(), s)) }));
     object!(k1, HasCounted::constructor_1());
-    object!(k2, HasCounted, |k2| {
+    object!(k2, (HasCounted), |k2| {
         <HasCounted as MoveConstructible>::move_constructor(
             k2.clone(),
             RvalueRef::bind(k1.as_pointer()),
@@ -830,14 +830,14 @@ fn main_0() -> i32 {
         );
         object!(h1, HasCtorSeesThis::constructor_1());
         assert!(({ { (*h1.borrow()).x.self_.clone() } } == { (field_ptr!(h1.as_pointer(), x)) }));
-        object!(h2, HasCtorSeesThis, |h2| {
+        object!(h2, (HasCtorSeesThis), |h2| {
             <HasCtorSeesThis as CopyConstructible>::copy_constructor(
                 h2.clone(),
                 LvalueRef::bind(h1.as_pointer()),
             )
         });
         assert!(({ { (*h2.borrow()).x.self_.clone() } } == { (field_ptr!(h2.as_pointer(), x)) }));
-        object!(h3, HasCtorSeesThis, |h3| {
+        object!(h3, (HasCtorSeesThis), |h3| {
             <HasCtorSeesThis as MoveConstructible>::move_constructor(
                 h3.clone(),
                 RvalueRef::bind(h1.as_pointer()),

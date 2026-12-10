@@ -74,7 +74,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(o, Outer, |o| {
+    object!(o, (Outer), |o| {
         (&raw mut (*o).x).write(0_i32);
         (&raw mut (*o).inner).write(<Inner>::default());
         (&raw mut (*o).items).write([<Inner>::default(); 3]);

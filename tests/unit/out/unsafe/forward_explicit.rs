@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     assert!(((chosen_overload_1(&mut a,) as i32) == (Overload_kRvalueOverload as i32)));
     assert!(((a.v) == (5)));
     object!(b, Tracked::constructor_1(6));
-    object!(moved, Tracked, |moved| ({
+    object!(moved, (Tracked), |moved| ({
         let mut _t: Tracked = ZeroInitialization::zero_init();
         Tracked::constructor_3(&raw mut _t, RvalueRef::bind(&mut b));
         copy_or_move_into_param_4(moved, ParameterObject::bind(&mut _t))
@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
     assert!(((moved.moves) == (2)));
     assert!(((b.v) == (0)));
     object!(c, Tracked::constructor_1(7));
-    object!(copied, Tracked, |copied| ({
+    object!(copied, (Tracked), |copied| ({
         let mut _t: Tracked = ZeroInitialization::zero_init();
         Tracked::constructor_2(&raw mut _t, LvalueRef::bind(&c));
         copy_or_move_into_param_4(copied, ParameterObject::bind(&mut _t))

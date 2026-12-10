@@ -16,7 +16,7 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
         )
     });
     let mut x: i32 = 0_i32;
-    object!(v2, CxxVector<i32>, |v2| {
+    object!(v2, (CxxVector<i32>), |v2| {
         DefaultConstructible::default_constructor((v2.clone()))
     });
     let mut v4: Ptr<CxxVector<i32>> = (v3).clone();
@@ -76,10 +76,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    object!(v2, CxxVector<i32>, |v2| {
+    object!(v2, (CxxVector<i32>), |v2| {
         DefaultConstructible::default_constructor((v2.clone()))
     });
     ({

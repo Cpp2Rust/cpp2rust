@@ -43,7 +43,7 @@ fn main_0() -> i32 {
             .read());
         printf!(b"%c\n", (c as i32));
     }
-    object!(v, CxxVector<Ptr<i32>>, |v| {
+    object!(v, (CxxVector<Ptr<i32>>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     match (Rc::new(RefCell::new(Ptr::alloc(2))).as_pointer(),) {

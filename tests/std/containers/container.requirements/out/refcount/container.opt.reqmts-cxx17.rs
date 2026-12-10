@@ -7,21 +7,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(a, CxxVector<i32>, |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
                 .bind_parameter_object(),
         )
     ));
-    object!(b, CxxVector<i32>, |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
                 .bind_parameter_object(),
         )
     ));
-    object!(c, CxxVector<i32>, |c| Constructor::constructor(
+    object!(c, (CxxVector<i32>), |c| Constructor::constructor(
         (c.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
@@ -65,7 +65,7 @@ operators!(
     is_less = |__lhs, __rhs| { ({ ordering_Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn test_1() {
-    object!(a, CxxVector<ordering_Key>, |a| Constructor::constructor(
+    object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             ordering_Key { v: 1 },
@@ -74,7 +74,7 @@ pub fn test_1() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, CxxVector<ordering_Key>, |b| Constructor::constructor(
+    object!(b, (CxxVector<ordering_Key>), |b| Constructor::constructor(
         (b.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             ordering_Key { v: 1 },
@@ -83,7 +83,7 @@ pub fn test_1() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, CxxVector<ordering_Key>, |c| Constructor::constructor(
+    object!(c, (CxxVector<ordering_Key>), |c| Constructor::constructor(
         (c.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             ordering_Key { v: 1 },
@@ -140,7 +140,7 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(a, CxxVector<f64>, |a| Constructor::constructor(
+    object!(a, (CxxVector<f64>), |a| Constructor::constructor(
         (a.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             ((f32::NAN) as f64),
@@ -149,7 +149,7 @@ pub fn test_2() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, CxxVector<f64>, |b| Constructor::constructor(
+    object!(b, (CxxVector<f64>), |b| Constructor::constructor(
         (b.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             ((f32::NAN) as f64),

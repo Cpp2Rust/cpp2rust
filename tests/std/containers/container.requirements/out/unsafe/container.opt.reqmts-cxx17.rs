@@ -8,15 +8,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(a, CxxVector<i32>, |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a),
         ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
     ));
-    object!(b, CxxVector<i32>, |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b),
         ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
     ));
-    object!(c, CxxVector<i32>, |c| Constructor::constructor(
+    object!(c, (CxxVector<i32>), |c| Constructor::constructor(
         (c),
         ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
     ));
@@ -56,21 +56,21 @@ operators!(
     is_less = |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), __rhs,) },
 );
 pub unsafe fn test_1() {
-    object!(a, CxxVector<ordering_Key>, |a| Constructor::constructor(
+    object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a),
         (
             (&mut { CxxInitializerList::new([ordering_Key { v: 1 }, ordering_Key { v: 2 },]) })
                 .bind_parameter_object(),
         )
     ));
-    object!(b, CxxVector<ordering_Key>, |b| Constructor::constructor(
+    object!(b, (CxxVector<ordering_Key>), |b| Constructor::constructor(
         (b),
         (
             (&mut { CxxInitializerList::new([ordering_Key { v: 1 }, ordering_Key { v: 3 },]) })
                 .bind_parameter_object(),
         )
     ));
-    object!(c, CxxVector<ordering_Key>, |c| Constructor::constructor(
+    object!(c, (CxxVector<ordering_Key>), |c| Constructor::constructor(
         (c),
         ((&mut {
             CxxInitializerList::new([
@@ -127,14 +127,14 @@ pub unsafe fn test_1() {
     );
 }
 pub unsafe fn test_2() {
-    object!(a, CxxVector<f64>, |a| Constructor::constructor(
+    object!(a, (CxxVector<f64>), |a| Constructor::constructor(
         (a),
         (
             (&mut { CxxInitializerList::new([((f32::NAN) as f64), 1_f64,]) })
                 .bind_parameter_object(),
         )
     ));
-    object!(b, CxxVector<f64>, |b| Constructor::constructor(
+    object!(b, (CxxVector<f64>), |b| Constructor::constructor(
         (b),
         (
             (&mut { CxxInitializerList::new([((f32::NAN) as f64), 2_f64,]) })

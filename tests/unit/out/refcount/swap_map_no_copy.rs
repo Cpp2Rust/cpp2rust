@@ -451,7 +451,7 @@ fn main_0() -> i32 {
     );
     assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(vec_, CxxVector<Tracked>, |vec_| {
+    object!(vec_, (CxxVector<Tracked>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
@@ -501,7 +501,7 @@ fn main_0() -> i32 {
             Tracked::constructor_2(field_ptr!(pairs.as_pointer().decay().offset(1), y), 9);
         };
     };
-    object!(p, Pair, |p| {
+    object!(p, (Pair), |p| {
         Tracked::constructor_2(field_ptr!(p.clone(), x), 10);
         Tracked::constructor_2(field_ptr!(p.clone(), y), 11);
     });
@@ -553,7 +553,7 @@ fn main_0() -> i32 {
             && (array_elem!(arrays.as_pointer(), a, 1).with(|__s| __s.v) == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(grid, CxxVector<CxxVector<Tracked>>, |grid| {
+    object!(grid, (CxxVector<CxxVector<Tracked>>), |grid| {
         Constructor::constructor((grid.clone()), (2_usize,))
     });
     {
@@ -709,7 +709,7 @@ fn main_0() -> i32 {
         (copy_only_copies_1.with(|rc| *rc.borrow()) == 3)
             && (copy_only_dtors_2.with(|rc| *rc.borrow()) == 1)
     );
-    object!(cp, CopyOnlyPair, |cp| {
+    object!(cp, (CopyOnlyPair), |cp| {
         CopyOnly::constructor_1(field_ptr!(cp.clone(), x), 3);
         CopyOnly::constructor_1(field_ptr!(cp.clone(), y), 4);
     });
@@ -748,7 +748,7 @@ fn main_0() -> i32 {
     );
     assert!(({ (*mv1.borrow()).v } == 2) && ({ (*mv2.borrow()).v } == 1));
     assert!(({ swapped_once_6() }));
-    object!(mp, MovedPair, |mp| {
+    object!(mp, (MovedPair), |mp| {
         Moved::constructor_1(field_ptr!(mp.clone(), x), 3);
         Moved::constructor_1(field_ptr!(mp.clone(), y), 4);
     });

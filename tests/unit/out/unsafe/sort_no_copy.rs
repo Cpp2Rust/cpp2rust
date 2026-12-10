@@ -191,7 +191,7 @@ unsafe fn main_0() -> i32 {
             && ((arr[(4) as usize].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(vec_, CxxVector<Tracked>, |vec_| {
+    object!(vec_, (CxxVector<Tracked>), |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
     CxxVector::reserve((&mut vec_).bind_lvalue(), 4_usize);
@@ -513,10 +513,9 @@ unsafe fn main_0() -> i32 {
                 == (2_usize))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::constructor(
-        (bag_vec),
-        (3_usize,)
-    ));
+    object!(bag_vec, (CxxVector<Bag>), |bag_vec| {
+        Constructor::constructor((bag_vec), (3_usize,))
+    });
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -720,7 +719,7 @@ unsafe fn main_0() -> i32 {
         (&mut { bag_map.end() }).bind_lvalue_const()
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(moves, CxxVector<MoveOnly>, |moves| {
+    object!(moves, (CxxVector<MoveOnly>), |moves| {
         DefaultConstructible::default_constructor((moves))
     });
     {

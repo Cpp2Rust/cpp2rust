@@ -279,7 +279,7 @@ pub unsafe fn Huffman_2(
     freq: *mut Option<Box<[i32]>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Box<MinHeap>>, |minHeap| AllocMinHeap_1(
+    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| AllocMinHeap_1(
         minHeap, size,
     ));
     MinHeap::Build(
@@ -395,7 +395,7 @@ pub unsafe fn HuffmanCodes_5(
     freq: *mut Option<Box<[i32]>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Box<MinHeap>>, |minHeap| Huffman_2(
+    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| Huffman_2(
         minHeap, data, freq, size,
     ));
     let mut root: *mut MinHeapNode = MinHeap::ExtractMin(
@@ -451,7 +451,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(out, Option<Box<[i32]>>, |out| HuffmanCodes_5(
+    object!(out, (Option<Box<[i32]>>), |out| HuffmanCodes_5(
         out, &mut data, &mut freq, size,
     ));
     assert!(

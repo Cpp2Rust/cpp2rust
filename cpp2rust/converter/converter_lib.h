@@ -706,6 +706,14 @@ clang::Expr *BuildInitExpr(clang::Sema &sema, clang::QualType type,
 bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
                        llvm::ArrayRef<clang::QualType> types);
 
+bool IsCpp17Allocator(const clang::CXXRecordDecl *decl);
+
+clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
+                                       llvm::StringRef name);
+
+std::vector<const char *>
+GetTrueAllocatorFacts(clang::Sema &sema, const clang::CXXRecordDecl *decl);
+
 bool IsVaListType(clang::QualType type);
 
 bool IsAliasOfInit(clang::ASTContext &ctx, const clang::VarDecl *var);

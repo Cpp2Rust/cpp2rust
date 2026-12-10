@@ -107,7 +107,7 @@ unsafe fn main_0() -> i32 {
         assign!(a = RvalueRef(*_o))
     });
     assert!(((a.v) == (6)));
-    object!(vec_, CxxVector<MoveOnly>, |vec_| {
+    object!(vec_, (CxxVector<MoveOnly>), |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
     CxxVector::push_back_rvalue(

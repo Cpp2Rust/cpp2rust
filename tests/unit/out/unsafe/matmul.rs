@@ -67,7 +67,7 @@ pub unsafe fn matmul_1(
 ) {
     let m1 = (m1.as_ptr() as *mut Option<Box<[Option<Box<[i32]>>]>>);
     let m2 = (m2.as_ptr() as *mut Option<Box<[Option<Box<[i32]>>]>>);
-    object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| matalloc_0(
+    object!(m3, (Option<Box<[Option<Box<[i32]>>]>>), |m3| matalloc_0(
         m3, n1, p2, 0,
     ));
     {
@@ -136,13 +136,13 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
-    object!(m1, Option<Box<[Option<Box<[i32]>>]>>, |m1| matalloc_0(
+    object!(m1, (Option<Box<[Option<Box<[i32]>>]>>), |m1| matalloc_0(
         m1, n, p, 1,
     ));
-    object!(m2, Option<Box<[Option<Box<[i32]>>]>>, |m2| matalloc_0(
+    object!(m2, (Option<Box<[Option<Box<[i32]>>]>>), |m2| matalloc_0(
         m2, p, n, 2,
     ));
-    object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| ({
+    object!(m3, (Option<Box<[Option<Box<[i32]>>]>>), |m3| ({
         let mut _m1: Option<Box<[Option<Box<[i32]>>]>> = m1.take();
         let _n1: i32 = n;
         let _p1: i32 = p;

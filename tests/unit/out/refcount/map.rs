@@ -187,7 +187,7 @@ fn main_0() -> i32 {
     ));
     object!(
         const_it,
-        BidirectionalIterator<(Value<i16>, Value<u32>)>,
+        (BidirectionalIterator<(Value<i16>, Value<u32>)>),
         |const_it| CopyConstructible::copy_constructor(
             (const_it.clone()),
             (Rc::new(RefCell::new(
@@ -364,7 +364,7 @@ fn main_0() -> i32 {
     assert!((x5 == 5_u32));
     object!(
         const_it4,
-        BidirectionalIterator<(Value<i16>, Value<u32>)>,
+        (BidirectionalIterator<(Value<i16>, Value<u32>)>),
         |const_it4| CopyConstructible::copy_constructor(
             (const_it4.clone()),
             (Rc::new(RefCell::new(
@@ -480,7 +480,7 @@ fn main_0() -> i32 {
     assert!(({ ((*r.upgrade().deref()).len() == 5_usize) }));
     object!(
         cit,
-        BidirectionalIterator<(Value<i16>, Value<u32>)>,
+        (BidirectionalIterator<(Value<i16>, Value<u32>)>),
         |cit| CopyConstructible::copy_constructor(
             (cit.clone()),
             (Rc::new(RefCell::new(
@@ -645,7 +645,7 @@ fn main_0() -> i32 {
     );
     let m2: Value<Map<i32, (Value<i32>, Value<bool>)>> = Rc::new(RefCell::new(Map::new()));
     assert!(({ ((*m2.borrow()).len() == 0_usize) }));
-    object!(indexes, CxxVector<i32>, |indexes| {
+    object!(indexes, (CxxVector<i32>), |indexes| {
         DefaultConstructible::default_constructor((indexes.clone()))
     });
     {

@@ -198,7 +198,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut end: BidirectionalIterator<(i16, u32)> = m.end();
     let mut it: BidirectionalIterator<(i16, u32)> = m.find(&1_i16);
-    object!(const_it, BidirectionalIterator<(i16, u32)>, |const_it| {
+    object!(const_it, (BidirectionalIterator<(i16, u32)>), |const_it| {
         CopyConstructible::copy_constructor(
             (const_it),
             (&mut { m.find(&10_i16) }).bind_lvalue_const(),
@@ -282,12 +282,14 @@ unsafe fn main_0() -> i32 {
     assert!((((*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1) == (6_u32)));
     assert!(((*p) == (6_u32)));
     assert!(((x5) == (5_u32)));
-    object!(const_it4, BidirectionalIterator<(i16, u32)>, |const_it4| {
-        CopyConstructible::copy_constructor(
+    object!(
+        const_it4,
+        (BidirectionalIterator<(i16, u32)>),
+        |const_it4| CopyConstructible::copy_constructor(
             (const_it4),
-            (&mut { m.find(&4_i16) }).bind_lvalue_const(),
+            (&mut { m.find(&4_i16) }).bind_lvalue_const()
         )
-    });
+    );
     assert!(
         (((*Indirection::indirection((&mut const_it4).bind_lvalue_const()).as_ptr()).1) == (6_u32))
     );
@@ -333,7 +335,7 @@ unsafe fn main_0() -> i32 {
     let mut key9: i32 = 9;
     assert!(((m.erase_key(&(key9 as i16))) == (1_usize)));
     assert!((((*r).len()) == (5_usize)));
-    object!(cit, BidirectionalIterator<(i16, u32)>, |cit| {
+    object!(cit, (BidirectionalIterator<(i16, u32)>), |cit| {
         CopyConstructible::copy_constructor((cit), (&mut { m.find(&7_i16) }).bind_lvalue_const())
     });
     let mut next: BidirectionalIterator<(i16, u32)> = m.erase(&{
@@ -384,7 +386,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: Map<i32, (i32, bool)> = Map::new();
     assert!(((m2.len()) == (0_usize)));
-    object!(indexes, CxxVector<i32>, |indexes| {
+    object!(indexes, (CxxVector<i32>), |indexes| {
         DefaultConstructible::default_constructor((indexes))
     });
     {

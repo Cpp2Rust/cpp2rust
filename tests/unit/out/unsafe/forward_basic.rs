@@ -110,7 +110,7 @@ unsafe fn main_0() -> i32 {
             == (Overload_kRvalueOverload as i32))
     );
     object!(kept, Tracked::constructor_1(11));
-    object!(from_lvalue, Holder, |from_lvalue| forward_into_ctor_6(
+    object!(from_lvalue, (Holder), |from_lvalue| forward_into_ctor_6(
         from_lvalue,
         &mut kept,
     ));
@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_lvalue.t.copies) == (1)));
     assert!(((from_lvalue.t.moves) == (0)));
     assert!(((kept.v) == (11)));
-    object!(from_rvalue, Holder, |from_rvalue| ({
+    object!(from_rvalue, (Holder), |from_rvalue| ({
         let mut _x: Tracked = ZeroInitialization::zero_init();
         Tracked::constructor_1(&raw mut _x, 12);
         forward_into_ctor_7(from_rvalue, &mut _x)

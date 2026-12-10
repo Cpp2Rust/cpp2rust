@@ -143,7 +143,7 @@ fn main_0() -> i32 {
     object!(d, MoveOnly::constructor_3(RvalueRef::bind(c.as_pointer())));
     assert!(({ (*d.borrow()).v } == 1));
     assert!(({ (*c.borrow()).v } == 0));
-    object!(e, MoveOnly, |e| ({ make_1(e.clone(), 5,) }));
+    object!(e, (MoveOnly), |e| ({ make_1(e.clone(), 5,) }));
     assert!(({ (*e.borrow()).v } == 5));
     assert!(
         (({
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
         }) == 5)
     );
     assert!(({ (*e.borrow()).v } == 0));
-    object!(vec_, CxxVector<MoveOnly>, |vec_| {
+    object!(vec_, (CxxVector<MoveOnly>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
@@ -221,7 +221,7 @@ fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(g.as_pointer())));
     assert!(({ (*g1.borrow()).v } == 3));
     assert!(({ (*g.borrow()).v } == 0));
-    object!(nv, CxxVector<NoexceptMove>, |nv| {
+    object!(nv, (CxxVector<NoexceptMove>), |nv| {
         DefaultConstructible::default_constructor((nv.clone()))
     });
     {

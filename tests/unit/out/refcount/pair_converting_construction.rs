@@ -247,7 +247,7 @@ fn main_0() -> i32 {
     assert!(({ ((*(*from_operators.borrow()).1.borrow()) == 7_i64) }));
     object!(
         from_moved_pair,
-        (Value<i64>, Value<f64>),
+        ((Value<i64>, Value<f64>)),
         |from_moved_pair| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
             Rc::new(RefCell::new(4))
@@ -282,7 +282,7 @@ fn main_0() -> i32 {
     )));
     object!(
         from_copied_pair,
-        (Value<Celsius>, Value<i64>),
+        ((Value<Celsius>, Value<i64>)),
         |from_copied_pair| {
             {
                 let (__return, (__arg0,)) = (
@@ -308,7 +308,7 @@ fn main_0() -> i32 {
     )));
     object!(
         from_operator_pair,
-        (Value<i32>, Value<i32>),
+        ((Value<i32>, Value<i32>)),
         |from_operator_pair| {
             {
                 let (__return, (__arg0,)) = (
@@ -342,7 +342,7 @@ fn main_0() -> i32 {
     )));
     object!(
         from_record_pair,
-        (Value<Label>, Value<Owner>),
+        ((Value<Label>, Value<Owner>)),
         |from_record_pair| {
             {
                 let (__return, (__arg0,)) = (
@@ -365,7 +365,7 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_record_pair.borrow()).1.borrow()).taken } == 0));
     object!(
         from_moved_record_pair,
-        (Value<Label>, Value<Owner>),
+        ((Value<Label>, Value<Owner>)),
         |from_moved_record_pair| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -405,7 +405,7 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).copied } == 0));
     object!(
         from_by_value_pair,
-        (Value<Holder>, Value<Holder>),
+        ((Value<Holder>, Value<Holder>)),
         |from_by_value_pair| {
             {
                 let (__return, (__arg0,)) = (
@@ -427,7 +427,7 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_by_value_pair.borrow()).1.borrow()).value } == 11));
     object!(
         from_moved_by_value_pair,
-        (Value<Holder>, Value<Holder>),
+        ((Value<Holder>, Value<Holder>)),
         |from_moved_by_value_pair| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -468,7 +468,7 @@ fn main_0() -> i32 {
     assert!(({ (*defaulted.borrow()).value } == -1_i32));
     object!(
         from_defaulted_ctor,
-        (Value<Fallback>, Value<i64>),
+        ((Value<Fallback>, Value<i64>)),
         |from_defaulted_ctor| {
             {
                 let (__return, (__arg0,)) = (
@@ -490,7 +490,7 @@ fn main_0() -> i32 {
     assert!(({ ((*(*from_defaulted_ctor.borrow()).1.borrow()) == 6_i64) }));
     object!(
         from_default_argument,
-        (Value<Span>, Value<i64>),
+        ((Value<Span>, Value<i64>)),
         |from_default_argument| {
             {
                 let (__return, (__arg0,)) = (
@@ -570,7 +570,7 @@ fn main_0() -> i32 {
     assert!(({ (*counter.borrow()).hits } == 4));
     object!(
         from_template_ctor,
-        (Value<Tag>, Value<Tag>),
+        ((Value<Tag>, Value<Tag>)),
         |from_template_ctor| {
             {
                 let (__return, (__arg0,)) = (

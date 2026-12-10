@@ -63,9 +63,11 @@ pub fn matmul_1(
 ) {
     let m1 = m1.as_pointer();
     let m2 = m2.as_pointer();
-    object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| ({
-        matalloc_0(m3.clone(), n1, p2, 0)
-    }));
+    object!(
+        m3,
+        (Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>),
+        |m3| ({ matalloc_0(m3.clone(), n1, p2, 0,) })
+    );
     {
         let mut i: i32 = 0;
         'loop_: while (i < n1) {
@@ -131,27 +133,35 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
-    object!(m1, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m1| ({
-        matalloc_0(m1.clone(), n, p, 1)
-    }));
-    object!(m2, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m2| ({
-        matalloc_0(m2.clone(), p, n, 2)
-    }));
-    object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| ({
-        let _m1: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
-            Rc::new(RefCell::new((*m1.borrow_mut()).take()));
-        let _m2: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
-            Rc::new(RefCell::new((*m2.borrow_mut()).take()));
-        matmul_1(
-            m3.clone(),
-            ParameterObject::bind(_m1.as_pointer()),
-            n,
-            p,
-            ParameterObject::bind(_m2.as_pointer()),
-            p,
-            n,
-        )
-    }));
+    object!(
+        m1,
+        (Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>),
+        |m1| ({ matalloc_0(m1.clone(), n, p, 1,) })
+    );
+    object!(
+        m2,
+        (Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>),
+        |m2| ({ matalloc_0(m2.clone(), p, n, 2,) })
+    );
+    object!(
+        m3,
+        (Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>),
+        |m3| ({
+            let _m1: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
+                Rc::new(RefCell::new((*m1.borrow_mut()).take()));
+            let _m2: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
+                Rc::new(RefCell::new((*m2.borrow_mut()).take()));
+            matmul_1(
+                m3.clone(),
+                ParameterObject::bind(_m1.as_pointer()),
+                n,
+                p,
+                ParameterObject::bind(_m2.as_pointer()),
+                p,
+                n,
+            )
+        })
+    );
     assert!(
         ((({
             (*({ (*m3.borrow()).decay().offset(0_usize) })

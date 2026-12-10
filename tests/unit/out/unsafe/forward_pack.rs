@@ -141,7 +141,7 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (1)));
     assert!(((i) == (3)));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, Pair, |p| ({
+    object!(p, (Pair), |p| ({
         let mut _args_1: Tracked = ZeroInitialization::zero_init();
         Tracked::constructor_1(&raw mut _args_1, 7);
         forward_pack_into_ctor_8(p, &mut lhs, &mut _args_1)

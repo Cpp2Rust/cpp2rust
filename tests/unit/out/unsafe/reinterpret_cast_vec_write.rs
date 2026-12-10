@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, CxxVector<u32>, |vec_| {
+    object!(vec_, (CxxVector<u32>), |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
     CxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut 67305985_u32).bind_rvalue());
