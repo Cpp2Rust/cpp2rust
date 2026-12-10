@@ -56,14 +56,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
-    object!(h, Holder, |h| {
+    object!(h, (Holder), |h| {
         (&raw mut (*h).ref_).write(&mut v);
         Constructor::constructor(
             (&raw mut (*h).vec_),

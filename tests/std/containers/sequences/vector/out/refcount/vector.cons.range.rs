@@ -50,7 +50,7 @@ pub fn test_2() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     moves_1.with(|rc| *rc.borrow_mut() = 0);
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         DefaultConstructible::default_constructor((v.clone()));
         CxxVector::insert_iterators(
             (v.clone()).bind_lvalue(),
@@ -88,7 +88,7 @@ pub fn test_3() {
     }
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     moves_1.with(|rc| *rc.borrow_mut() = 0);
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         DefaultConstructible::default_constructor((v.clone()));
         CxxVector::insert_iterators(
             (v.clone()).bind_lvalue(),
@@ -174,7 +174,7 @@ impl IteratorTraits for p10_input_iterators_Input {
 pub fn test_4() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         DefaultConstructible::default_constructor((v.clone()));
         CxxVector::insert_iterators(
             (v.clone()).bind_lvalue(),

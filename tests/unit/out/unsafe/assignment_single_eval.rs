@@ -1152,7 +1152,7 @@ pub unsafe fn test_borrows_29() {
         (((selected) == (&mut second as *mut Link_33)) as i32),
         (((first.next) == (&mut second as *mut Link_33)) as i32),
     );
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
         (1_usize, (&mut (10)).bind_lvalue_const())
     ));
@@ -1714,7 +1714,7 @@ static mut saved_record_57: std::cell::LazyCell<PointerSelector> =
 pub unsafe fn test_stable_containers_58() {
     let mut k: i32 = 1;
     let mut key: u8 = 3_u8;
-    object!(buf, CxxVector<u8>, |buf| Constructor::constructor(
+    object!(buf, (CxxVector<u8>), |buf| Constructor::constructor(
         (buf),
         (2_usize, (&mut (10_u8)).bind_lvalue_const())
     ));
@@ -1735,7 +1735,7 @@ pub unsafe fn test_stable_containers_58() {
     .to_vec();
     let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
-    object!(owner, Counts_59, |owner| {
+    object!(owner, (Counts_59), |owner| {
         Constructor::constructor(
             (&raw mut (*owner).counts),
             (
@@ -1752,11 +1752,11 @@ pub unsafe fn test_stable_containers_58() {
             (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
         }
     };
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (2_usize, (&mut (10)).bind_lvalue_const())
     ));
-    object!(vector_values, CxxVector<u32>, |vector_values| {
+    object!(vector_values, (CxxVector<u32>), |vector_values| {
         Constructor::constructor(
             (vector_values),
             (2_usize, (&mut (10_u32)).bind_lvalue_const()),
@@ -1771,7 +1771,7 @@ pub unsafe fn test_stable_containers_58() {
             (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
         }
     };
-    object!(ps, CxxVector<Pair_60>, |ps| Constructor::constructor(
+    object!(ps, (CxxVector<Pair_60>), |ps| Constructor::constructor(
         (ps),
         (
             2_usize,
@@ -1813,7 +1813,7 @@ pub unsafe fn test_stable_containers_58() {
             (*__tmp_149)
         }
     });
-    object!(g, CxxVector<CxxVector<i32>>, |g| {
+    object!(g, (CxxVector<CxxVector<i32>>), |g| {
         temporary!(__tmp_150: CxxVector<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (g),

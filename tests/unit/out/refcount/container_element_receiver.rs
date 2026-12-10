@@ -67,7 +67,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
@@ -76,7 +76,7 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(h, Holder, |h| {
+    object!(h, (Holder), |h| {
         (field_ptr!(h.clone(), ref_)).write(v.as_pointer());
         Constructor::constructor(
             (field_ptr!(h.clone(), vec_)),

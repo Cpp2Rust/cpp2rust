@@ -19,11 +19,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (4_usize, (&mut (1)).bind_lvalue_const())
     ));
-    object!(items, CxxVector<u32>, |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
         (items),
         (3_usize,)
     ));

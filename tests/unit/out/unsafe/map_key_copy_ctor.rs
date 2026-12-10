@@ -152,7 +152,9 @@ unsafe fn main_0() -> i32 {
                 == (first)) as i32))
             != 0
     };
-    object!(n, Map<Key, (Key, i32)> , |n| CopyConstructible::copy_constructor((n), (&raw const *& mut m ).bind_lvalue_const()) );
+    object!(n, (Map<Key, (Key, i32)>), |n| {
+        CopyConstructible::copy_constructor((n), (&raw const *&mut m).bind_lvalue_const())
+    });
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
         != 0;

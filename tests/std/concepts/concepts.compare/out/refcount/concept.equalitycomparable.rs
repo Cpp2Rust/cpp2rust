@@ -156,7 +156,7 @@ operators!(
     },
 );
 pub fn test_3() {
-    object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
+    object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
         Constructor::constructor(
             (lengths.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -174,7 +174,7 @@ pub fn test_3() {
     });
     object!(
         found,
-        RandomAccessIterator<p1_different_types_Meters>,
+        (RandomAccessIterator<p1_different_types_Meters>),
         |found| {
             temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(__tmp_5 = Rc::new(RefCell::new(2))),) {

@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<CxxVector<i32>>, |v| {
+    object!(v, (CxxVector<CxxVector<i32>>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 2_usize);
@@ -86,16 +86,14 @@ fn main_0() -> i32 {
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            object!(
-                v2,
-                CxxVector<i32>,
-                |v2| CopyConstructible::copy_constructor(
+            object!(v2, (CxxVector<i32>), |v2| {
+                CopyConstructible::copy_constructor(
                     (v2.clone()),
                     (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                         .as_pointer())
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),
                 )
-            );
+            });
             {
                 'loop_: for __begin2 in Iterator::new(
                     CxxVector::begin((v2.as_pointer()).bind_lvalue()),

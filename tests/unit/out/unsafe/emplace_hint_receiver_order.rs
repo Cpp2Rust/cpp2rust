@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
                 let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
                     Destructible::destroy(__p)
                 });
-                object!(v, CxxVector<i32>, |v| Constructor::constructor(
+                object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v),
                     (
                         (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))

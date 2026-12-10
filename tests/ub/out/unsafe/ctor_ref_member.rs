@@ -28,7 +28,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(s, S, |s| {
+    object!(s, (S), |s| {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         S::constructor_1(s, LvalueRef::bind(temporary!(__tmp_0 = 5)))
     });

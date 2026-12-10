@@ -20,7 +20,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+    object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         Constructor::constructor(
             (rows.clone()),

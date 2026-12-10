@@ -55,7 +55,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(h, H, |h| {
+    object!(h, (H), |h| {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
         H::constructor_1(
             h,

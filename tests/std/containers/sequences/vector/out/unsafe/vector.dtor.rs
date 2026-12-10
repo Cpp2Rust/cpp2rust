@@ -41,7 +41,7 @@ impl Holder {
 pub unsafe fn test_1() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        object!(v, CxxVector<Counted>, |v| Constructor::constructor(
+        object!(v, (CxxVector<Counted>), |v| Constructor::constructor(
             (v),
             (3_usize,)
         ));
@@ -51,7 +51,7 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     {
-        object!(h, Holder, |h| {
+        object!(h, (Holder), |h| {
             Constructor::constructor((&raw mut (*h).items), (2_usize,));
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;

@@ -129,14 +129,14 @@ fn main_0() -> i32 {
         )
     };
     object!(kept, Tracked::constructor_1(11));
-    object!(from_lvalue, Holder, |from_lvalue| ({
+    object!(from_lvalue, (Holder), |from_lvalue| ({
         forward_into_ctor_6(from_lvalue.clone(), kept.as_pointer())
     }));
     assert!(({ (*from_lvalue.borrow()).t.v } == 11));
     assert!(({ (*from_lvalue.borrow()).t.copies } == 1));
     assert!(({ (*from_lvalue.borrow()).t.moves } == 0));
     assert!(({ (*kept.borrow()).v } == 11));
-    object!(from_rvalue, Holder, |from_rvalue| {
+    object!(from_rvalue, (Holder), |from_rvalue| {
         temporary!(__tmp_2: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_2, Tracked::constructor_1(__tmp_2.as_pointer(), 12));

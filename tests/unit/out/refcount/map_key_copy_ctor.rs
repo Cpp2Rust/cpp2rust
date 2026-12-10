@@ -243,7 +243,9 @@ fn main_0() -> i32 {
                 != 0
         }
     };
-    object!(n, Map<Key, (Value<Key>, Value<i32>)> , |n| CopyConstructible::copy_constructor((n.clone()), m .as_pointer() .bind_lvalue_const()) );
+    object!(n, (Map<Key, (Value<Key>, Value<i32>)>), |n| {
+        CopyConstructible::copy_constructor((n.clone()), m.as_pointer().bind_lvalue_const())
+    });
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == (2 + 5)) as i32)) != 0 };
     ok = {
         ((ok as i32)

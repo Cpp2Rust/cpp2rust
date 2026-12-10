@@ -40,7 +40,7 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
-    object!(items, CxxVector<u32>, |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
         (items.clone()),
         ((len as usize),)
     ));
@@ -57,7 +57,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
             'for_body: {
-                object!(it, RandomAccessIterator<u32>, |it| {
+                object!(it, (RandomAccessIterator<u32>), |it| {
                     let __it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
                         CxxVector::begin((items.as_pointer()).bind_lvalue()),
                     ));
@@ -167,7 +167,7 @@ fn main_0() -> i32 {
                 && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),

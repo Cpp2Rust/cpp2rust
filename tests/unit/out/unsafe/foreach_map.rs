@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
-            object!(i, (i32, f64), |i| match ((Indirection::indirection(
+            object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
                 (__begin1).bind_lvalue_const()
             )
             .as_ptr() as *const (i32, f64)),)
@@ -63,7 +63,7 @@ unsafe fn main_0() -> i32 {
     assert!(((sum) == (7475_f64)));
     {
         'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
-            object!(i, (i32, f64), |i| match ((Indirection::indirection(
+            object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
                 (__begin1).bind_lvalue_const()
             )
             .as_ptr() as *const (i32, f64)),)

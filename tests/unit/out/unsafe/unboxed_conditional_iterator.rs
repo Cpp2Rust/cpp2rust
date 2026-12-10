@@ -38,7 +38,7 @@ pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
-    object!(items, CxxVector<u32>, |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
         (items),
         ((len as usize),)
     ));
@@ -145,7 +145,7 @@ unsafe fn main_0() -> i32 {
             && ((code[(2) as usize]) == (1_u32)))
             && ((code[(3) as usize]) == (0_u32))
     );
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))

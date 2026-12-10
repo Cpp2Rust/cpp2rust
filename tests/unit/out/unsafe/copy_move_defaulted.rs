@@ -515,7 +515,7 @@ unsafe fn main_0() -> i32 {
     };
     l = j;
     assert!((((l.v) == (5)) && ((l.inner.x) == (50))) && ((l.arr[(0) as usize]) == (5)));
-    object!(vec_, CxxVector<Explicit>, |vec_| {
+    object!(vec_, (CxxVector<Explicit>), |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
@@ -544,7 +544,7 @@ unsafe fn main_0() -> i32 {
     assert!((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0)));
     object!(u, UserCopyDefaultMove::constructor_1(8));
     object!(u1, UserCopyDefaultMove::constructor_2(LvalueRef::bind(&u)));
-    object!(u2, UserCopyDefaultMove, |u2| {
+    object!(u2, (UserCopyDefaultMove), |u2| {
         <UserCopyDefaultMove as MoveConstructible>::move_constructor(u2, RvalueRef::bind(&mut u))
     });
     assert!((((u1.v) == (108)) && ((u2.v) == (8))) && ((u.v) == (8)));
@@ -554,7 +554,7 @@ unsafe fn main_0() -> i32 {
     assign!(u4 = RvalueRef(u2));
     assert!(((u3.v) == (108)) && ((u4.v) == (8)));
     object!(p, Buffer::constructor_1(3));
-    object!(q, Buffer, |q| {
+    object!(q, (Buffer), |q| {
         <Buffer as MoveConstructible>::move_constructor(q, RvalueRef::bind(&mut p))
     });
     assert!(
@@ -577,7 +577,7 @@ unsafe fn main_0() -> i32 {
             )) == (3_usize)))
             && (CxxVector::empty((&mut q.rows).bind_lvalue_const()))
     );
-    object!(bufs, CxxVector<Buffer>, |bufs| {
+    object!(bufs, (CxxVector<Buffer>), |bufs| {
         DefaultConstructible::default_constructor((bufs))
     });
     CxxVector::push_back_rvalue((&mut bufs).bind_lvalue(), (&mut r).bind_rvalue());
@@ -621,7 +621,7 @@ unsafe fn main_0() -> i32 {
             Some(Box::from_raw(__tmp_1))
         }
     };
-    object!(o2, Owner, |o2| {
+    object!(o2, (Owner), |o2| {
         <Owner as MoveConstructible>::move_constructor(o2, RvalueRef::bind(&mut o1))
     });
     assert!(
@@ -661,7 +661,7 @@ unsafe fn main_0() -> i32 {
                 .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
             .is_null())
     );
-    object!(c1, Copyable, |c1| {
+    object!(c1, (Copyable), |c1| {
         Constructor::constructor(
             (&raw mut (*c1).data),
             (
@@ -673,7 +673,7 @@ unsafe fn main_0() -> i32 {
     let mut c2: Copyable = c1.clone();
     let _dtor_c2 =
         std::mem::DropGuard::new(&raw mut c2, |__p| unsafe { Destructible::destroy(__p) });
-    object!(c3, Copyable, |c3| {
+    object!(c3, (Copyable), |c3| {
         <Copyable as MoveConstructible>::move_constructor(c3, RvalueRef::bind(&mut c1))
     });
     assert!(
@@ -696,7 +696,7 @@ unsafe fn main_0() -> i32 {
             Some(Box::from_raw(__tmp_2))
         }
     };
-    object!(h2, Holder, |h2| {
+    object!(h2, (Holder), |h2| {
         <Holder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&mut h1))
     });
     assert!(
@@ -735,7 +735,7 @@ unsafe fn main_0() -> i32 {
     assign!(t3 = t2);
     assert!(((t3.s.self_) == (&mut t3.s as *mut SeesThis)));
     object!(k1, HasCounted::constructor_1());
-    object!(k2, HasCounted, |k2| {
+    object!(k2, (HasCounted), |k2| {
         <HasCounted as MoveConstructible>::move_constructor(k2, RvalueRef::bind(&mut k1))
     });
     assert!(((k2.c.moves) == (1)));
@@ -751,11 +751,11 @@ unsafe fn main_0() -> i32 {
         assert!(((f.self_) == (&mut f as *mut CtorSeesThis)) && ((f.id) == (3)));
         object!(h1, HasCtorSeesThis::constructor_1());
         assert!(((h1.x.self_) == (&mut h1.x as *mut CtorSeesThis)));
-        object!(h2, HasCtorSeesThis, |h2| {
+        object!(h2, (HasCtorSeesThis), |h2| {
             <HasCtorSeesThis as CopyConstructible>::copy_constructor(h2, LvalueRef::bind(&h1))
         });
         assert!(((h2.x.self_) == (&mut h2.x as *mut CtorSeesThis)));
-        object!(h3, HasCtorSeesThis, |h3| {
+        object!(h3, (HasCtorSeesThis), |h3| {
             <HasCtorSeesThis as MoveConstructible>::move_constructor(h3, RvalueRef::bind(&mut h1))
         });
         assert!(((h3.x.self_) == (&mut h3.x as *mut CtorSeesThis)));

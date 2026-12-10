@@ -56,13 +56,15 @@ fn main_0() -> i32 {
             );
         };
     };
-    object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
-        (widened.clone()),
-        (
-            3_usize,
-            ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const()
+    object!(widened, (CxxVector<i64>), |widened| {
+        Constructor::constructor(
+            (widened.clone()),
+            (
+                3_usize,
+                ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const(),
+            ),
         )
-    ));
+    });
     {
         let __v: Value<RandomAccessIterator<i64>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -99,7 +101,7 @@ fn main_0() -> i32 {
             && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read())
                 == 3_i64)
     );
-    object!(constructed, CxxVector<Degrees>, |constructed| {
+    object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_0: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (constructed.clone()),
@@ -156,7 +158,7 @@ fn main_0() -> i32 {
                 == 3)
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
-    object!(floating, CxxVector<f64>, |floating| {
+    object!(floating, (CxxVector<f64>), |floating| {
         Constructor::constructor(
             (floating.clone()),
             (

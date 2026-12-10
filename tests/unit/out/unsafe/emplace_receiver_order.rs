@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
         let mut bound: i32 = 0;
         'loop_: while ((bound) < (2)) {
             'for_body: {
-                object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+                object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
                     temporary!(__tmp_0: [ CxxVector<i32> ; 1] = ZeroInitialization::zero_init());
                     Constructor::constructor(
                         (rows),
@@ -61,9 +61,9 @@ unsafe fn main_0() -> i32 {
                             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                             {
                                 Constructor::constructor((&raw mut __v), ());
-                                CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
+                                CxxVector::<i32, CxxAllocator<i32>>::insert_iterators(
                                     (&raw mut __v).bind_lvalue(),
-                                    CxxVector::<i32, CxxStdAllocator<i32>>::end(
+                                    CxxVector::<i32, CxxAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     ),
                                     CxxVector::data(
@@ -107,9 +107,9 @@ unsafe fn main_0() -> i32 {
                             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                             {
                                 Constructor::constructor((&raw mut __v), ());
-                                CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
+                                CxxVector::<i32, CxxAllocator<i32>>::insert_iterators(
                                     (&raw mut __v).bind_lvalue(),
-                                    CxxVector::<i32, CxxStdAllocator<i32>>::end(
+                                    CxxVector::<i32, CxxAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     ),
                                     CxxVector::data(

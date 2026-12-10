@@ -66,7 +66,7 @@ fn main_0() -> i32 {
     let __decomp_4: Ptr<Counted> = s.as_pointer();
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!((__decomp_4.with(|__s| __s.x) == 1));
-    object!(__decomp_5, Counted, |__decomp_5| ({
+    object!(__decomp_5, (Counted), |__decomp_5| ({
         make_counted_1(__decomp_5.clone())
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));

@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
             }) == (3_usize))
         )
     };
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([4, 5, 6,]) as *const i32), 3)))

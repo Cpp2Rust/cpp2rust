@@ -6,6 +6,7 @@
 #include <iterator>
 #include <memory>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 template <typename T1, typename T2 = std::allocator<T1>>
@@ -307,6 +308,41 @@ bool f126(const std::vector<T1, T2> &a0, const std::vector<T1, T2> &a1) {
 }
 
 template <typename T1, typename T2 = std::allocator<T1>>
-void f138(std::vector<T1, T2> &a0) {
+std::vector<T1, T2> f138(const T2 &a0) {
+  return std::vector<T1, T2>(a0);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+std::vector<T1, T2> f139(std::size_t a0, const T2 &a1) {
+  return std::vector<T1, T2>(a0, a1);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+std::vector<T1, T2> f140(std::size_t a0, const T1 &a1, const T2 &a2) {
+  return std::vector<T1, T2>(a0, a1, a2);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+std::vector<T1, T2> f141(const std::vector<T1, T2> &a0, const T2 &a1) {
+  return std::vector<T1, T2>(a0, a1);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+std::vector<T1, T2> f142(std::vector<T1, T2> &&a0, const T2 &a1) {
+  return std::vector<T1, T2>(std::move(a0), a1);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+std::vector<T1, T2> f143(std::initializer_list<T1> a0, const T2 &a1) {
+  return std::vector<T1, T2>(a0, a1);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>, typename T3>
+std::vector<T1, T2> f144(T3 a0, T3 a1, const T2 &a2) {
+  return std::vector<T1, T2>(a0, a1, a2);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+void f145(std::vector<T1, T2> &a0) {
   return a0.~vector();
 }

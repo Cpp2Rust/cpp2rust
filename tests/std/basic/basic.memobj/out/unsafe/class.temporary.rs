@@ -371,7 +371,7 @@ pub unsafe fn test_18() {
 pub unsafe fn test_19() {
     reset_3();
     assert!(((::std::mem::size_of::<Tracked>()) == (::std::mem::size_of::<Tracked>())));
-    object!(declared, Tracked, |declared| make_7(declared, 4,));
+    object!(declared, (Tracked), |declared| make_7(declared, 4,));
     assert!(
         (((declared.id) == (4))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1)))
@@ -436,7 +436,7 @@ pub unsafe fn test_22() {
     reset_3();
     {
         object!(first, Tracked::constructor_1(1));
-        object!(second, Tracked, |second| make_7(second, 2,));
+        object!(second, (Tracked), |second| make_7(second, 2,));
         object!(converted, Tracked::constructor_1(4));
         assert!((((count_4()) == (0)) && ((first.id) == (1))) && ((second.id) == (2)));
         assert!(((converted.id) == (4)));
@@ -469,9 +469,9 @@ impl p4_pointer_into_argument_temporary_Text {
         let mut chars = (chars.as_ptr() as *const libc::c_char);
         {
             Constructor::constructor((&raw mut (*this).chars), ());
-            CxxVector::<libc::c_char, CxxStdAllocator<libc::c_char>>::insert_iterators(
+            CxxVector::<libc::c_char, CxxAllocator<libc::c_char>>::insert_iterators(
                 (&raw mut (*this).chars).bind_lvalue(),
-                CxxVector::<libc::c_char, CxxStdAllocator<libc::c_char>>::end(
+                CxxVector::<libc::c_char, CxxAllocator<libc::c_char>>::end(
                     (&raw mut (*this).chars).bind_lvalue(),
                 ),
                 chars,
@@ -1020,7 +1020,7 @@ impl p4_constructor_argument_Wrapper {
 }
 pub unsafe fn test_47() {
     reset_3();
-    object!(direct, p4_constructor_argument_Wrapper, |direct| {
+    object!(direct, (p4_constructor_argument_Wrapper), |direct| {
         temporary!(__tmp_53: Tracked = ZeroInitialization::zero_init());
         p4_constructor_argument_Wrapper::constructor_1(
             direct,
@@ -1031,7 +1031,7 @@ pub unsafe fn test_47() {
         )
     });
     assert!((((direct.id) == (1)) && ((direct.seen) == (0))) && ((count_4()) == (1)));
-    object!(copied, p4_constructor_argument_Wrapper, |copied| {
+    object!(copied, (p4_constructor_argument_Wrapper), |copied| {
         temporary!(__tmp_54: Tracked = ZeroInitialization::zero_init());
         p4_constructor_argument_Wrapper::constructor_1(
             copied,
@@ -1116,7 +1116,7 @@ pub unsafe fn test_50() {
     assert!(((count_4()) == (2)));
     reset_3();
     {
-        object!(values, CxxVector<Tracked>, |values| {
+        object!(values, (CxxVector<Tracked>), |values| {
             DefaultConstructible::default_constructor((values))
         });
         CxxVector::reserve((&mut values).bind_lvalue(), 1_usize);
@@ -1131,7 +1131,7 @@ pub unsafe fn test_50() {
             ((count_4()) == (1))
                 && (((*CxxVector::element((&mut values).bind_lvalue(), 0_usize)).id) == (3))
         );
-        object!(numbers, CxxVector<i32>, |numbers| {
+        object!(numbers, (CxxVector<i32>), |numbers| {
             DefaultConstructible::default_constructor((numbers))
         });
         CxxVector::push_back_rvalue((&mut numbers).bind_lvalue(), (&mut (5)).bind_rvalue());
@@ -1825,7 +1825,11 @@ pub unsafe fn test_77() {
     {
         temporary!(__tmp_105: Tracked = ZeroInitialization::zero_init());
         let __decomp_78: *const Tracked = temporary!(__tmp_105, make_7(&raw mut __tmp_105, 1,));
-        object!(__decomp_79, Tracked, |__decomp_79| make_7(__decomp_79, 2,));
+        object!(
+            __decomp_79,
+            (Tracked),
+            |__decomp_79| make_7(__decomp_79, 2,)
+        );
         assert!(
             (((count_4()) == (0)) && (((*__decomp_78).id) == (1))) && ((__decomp_79.id) == (2))
         );

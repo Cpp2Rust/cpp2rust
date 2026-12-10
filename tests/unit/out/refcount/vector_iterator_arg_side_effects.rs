@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4,])))).decay(),
@@ -100,7 +100,7 @@ fn main_0() -> i32 {
             == 1)
             && (i == 2)
     );
-    object!(w, CxxVector<i32>, |w| Constructor::constructor(
+    object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([10, 20, 30, 40,])))).decay(),
@@ -169,7 +169,7 @@ fn main_0() -> i32 {
     .as_pointer()
     .read());
     assert!((x == 20));
-    object!(k, RandomAccessIterator<i32>, |k| {
+    object!(k, (RandomAccessIterator<i32>), |k| {
         CopyConstructible::copy_constructor(
             (k.clone()),
             (PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue()).as_pointer())

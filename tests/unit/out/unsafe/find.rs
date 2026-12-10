@@ -30,7 +30,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -122,7 +122,7 @@ unsafe fn main_0() -> i32 {
                 (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const()
             ))
     );
-    object!(w, CxxVector<i32>, |w| Constructor::constructor(
+    object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5,]) as *const i32), 5)))
@@ -272,7 +272,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const()
         ))
     };
-    object!(p, CxxVector<P>, |p| Constructor::constructor(
+    object!(p, (CxxVector<P>), |p| Constructor::constructor(
         (p),
         ((&mut (CxxInitializerList::new(
             (&mut ([P { x: 0 }, P { x: 1 }, P { x: 2 },]) as *const P),

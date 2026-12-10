@@ -45,7 +45,7 @@ impl Holder {
 pub fn test_1() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        object!(v, CxxVector<Counted>, |v| Constructor::constructor(
+        object!(v, (CxxVector<Counted>), |v| Constructor::constructor(
             (v.clone()),
             (3_usize,)
         ));
@@ -55,7 +55,7 @@ pub fn test_1() {
 }
 pub fn test_2() {
     {
-        object!(h, Holder, |h| {
+        object!(h, (Holder), |h| {
             Constructor::constructor((field_ptr!(h.clone(), items)), (2_usize,));
         });
         destroyed_0.with(|rc| *rc.borrow_mut() = 0);

@@ -198,7 +198,7 @@ fn main_0() -> i32 {
         out.decay(),
         { (*text.borrow()).value.clone() }.decay()
     );
-    object!(strings, CxxVector<Vec<i8>>, |strings| {
+    object!(strings, (CxxVector<Vec<i8>>), |strings| {
         temporary!(__tmp_8: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         Constructor::constructor(
             (strings.clone()),

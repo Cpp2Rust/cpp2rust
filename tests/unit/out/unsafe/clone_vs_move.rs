@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
     assert!(((f2.bar.w) == (20)));
     assert!(((f1.bar.w) == (10)));
     let mut N: i32 = 5;
-    object!(v1, CxxVector<i32>, |v1| {
+    object!(v1, (CxxVector<i32>), |v1| {
         DefaultConstructible::default_constructor((v1))
     });
     {
@@ -114,11 +114,9 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(
-        v2,
-        CxxVector<i32>,
-        |v2| CopyConstructible::copy_constructor((v2), (&mut v1).bind_lvalue_const())
-    );
+    object!(v2, (CxxVector<i32>), |v2| {
+        CopyConstructible::copy_constructor((v2), (&mut v1).bind_lvalue_const())
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -149,7 +147,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(m1, CxxVector<CxxVector<i32>>, |m1| {
+    object!(m1, (CxxVector<CxxVector<i32>>), |m1| {
         DefaultConstructible::default_constructor((m1))
     });
     {
@@ -171,7 +169,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(m2, CxxVector<CxxVector<i32>>, |m2| {
+    object!(m2, (CxxVector<CxxVector<i32>>), |m2| {
         CopyConstructible::copy_constructor((m2), (&mut m1).bind_lvalue_const())
     });
     {
@@ -304,7 +302,9 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(map2, Map<i32, (i32, i32)> , |map2| CopyConstructible::copy_constructor((map2), (&raw const *& mut map1 ).bind_lvalue_const()) );
+    object!(map2, (Map<i32, (i32, i32)>), |map2| {
+        CopyConstructible::copy_constructor((map2), (&raw const *&mut map1).bind_lvalue_const())
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -326,7 +326,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut pair1: (i32, i32) = (1, 2);
-    object!(pair2, (i32, i32), |pair2| {
+    object!(pair2, ((i32, i32)), |pair2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair2)).0,
             (&raw const (*&mut pair1).0).bind_lvalue_const(),
@@ -352,7 +352,7 @@ unsafe fn main_0() -> i32 {
     );
     let _dtor_pair3 =
         std::mem::DropGuard::new(&raw mut pair3, |__p| unsafe { Destructible::destroy(__p) });
-    object!(pair4, (CxxVector<i32>, i32), |pair4| {
+    object!(pair4, ((CxxVector<i32>, i32)), |pair4| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).0,
             (&raw const (*&mut pair3).0).bind_lvalue_const(),
@@ -393,7 +393,7 @@ unsafe fn main_0() -> i32 {
     b2.w.postfix_inc();
     assert!(((b1.w) == (1)));
     assert!(((b2.w) == (2)));
-    object!(v4, CxxVector<i32>, |v4| {
+    object!(v4, (CxxVector<i32>), |v4| {
         DefaultConstructible::default_constructor((v4))
     });
     {

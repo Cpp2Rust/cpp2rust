@@ -245,7 +245,7 @@ pub fn over_aligned_3() {
     h.delete();
 }
 pub fn vector_capacity_4() {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
@@ -380,7 +380,7 @@ pub fn nested_5() {
             == (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)))
     );
     assert!(((b.as_pointer()).to_int() != ib));
-    object!(vv, CxxVector<CxxVector<i32>>, |vv| {
+    object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
         temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vv.clone()),

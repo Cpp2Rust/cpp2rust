@@ -146,7 +146,7 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_),
         (3_usize, (&mut (1)).bind_lvalue_const())
     ));
@@ -177,12 +177,12 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(((low) == (2)));
-    object!(by_ref, CxxVector<i32>, |by_ref| Constructor::constructor(
+    object!(by_ref, (CxxVector<i32>), |by_ref| Constructor::constructor(
         (by_ref),
         (2_usize, (&mut (3)).bind_lvalue_const())
     ));
     assert!(((total_2(&by_ref,)) == (6)));
-    object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
+    object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
         Constructor::constructor((elem_ptr), (2_usize, (&mut (0)).bind_lvalue_const()))
     });
     set_0(
@@ -190,7 +190,7 @@ unsafe fn main_0() -> i32 {
         7,
     );
     assert!(((*CxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
-    object!(data, CxxVector<i32>, |data| Constructor::constructor(
+    object!(data, (CxxVector<i32>), |data| Constructor::constructor(
         (data),
         (2_usize, (&mut (0)).bind_lvalue_const())
     ));

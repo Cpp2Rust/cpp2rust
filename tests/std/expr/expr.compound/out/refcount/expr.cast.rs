@@ -19,7 +19,7 @@ pub fn test_2() {
     assert!(({ ((*v.borrow()) == 7) }));
     ({ take_1((cr).clone()) });
     assert!(({ ((*v.borrow()) == 8) }));
-    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay(),

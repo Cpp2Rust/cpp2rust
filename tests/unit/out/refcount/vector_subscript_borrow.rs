@@ -20,14 +20,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (
             4_usize,
             ((Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const()
         )
     ));
-    object!(items, CxxVector<u32>, |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
         (items.clone()),
         (3_usize,)
     ));
