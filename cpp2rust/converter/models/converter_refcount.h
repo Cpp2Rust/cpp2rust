@@ -426,10 +426,13 @@ private:
 
   std::string StaticDestructorCall(const clang::VarDecl *decl) override;
 
-  std::pair<std::string, std::string>
-  MaterializeTemp(const std::string &binding_name, clang::QualType param_type,
-                  clang::Expr *expr,
-                  std::string *declarations = nullptr) override;
+  std::string TemporaryType(clang::QualType type) override;
+
+  std::string TemporaryValue(clang::Expr *init,
+                             clang::QualType bound_type) override;
+
+  std::string TemporaryPointer(std::string_view name, clang::QualType type,
+                               bool is_static) override;
 
   void ConvertConstructedValue(clang::QualType type,
                                clang::CXXConstructExpr *ctor) override;
@@ -547,10 +550,6 @@ private:
   // The method that makes a pointer to an object of the given type, which is
   // one to its elements if they are what ConvertObject wants.
   std::string AsPointerMethod(clang::QualType type);
-
-  std::string ConvertTemporaryPointer(
-      clang::Expr *expr,
-      std::optional<clang::QualType> implicit_convert_to) override;
 
   std::string
   ConvertFresh(clang::Expr *expr,

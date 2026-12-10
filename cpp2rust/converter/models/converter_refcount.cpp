@@ -424,7 +424,11 @@ std::string ConverterRefCount::ConvertPointerReceiver(
     clang::Expr *arg, std::string_view,
     std::optional<clang::QualType> implicit_convert_to) {
   if (clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())) {
-    return ConvertTemporaryPointer(arg, implicit_convert_to);
+    return CreateTemporary(arg,
+                           ctx_.getLValueReferenceType(
+                               implicit_convert_to.value_or(arg->getType())),
+                           TemporaryLifetime::kFullExpression)
+        .Expression();
   }
   if (retain_bound_temporaries_ && arg->getType()->isArrayType()) {
     auto ptr = ConvertElementPtr(arg);
@@ -473,21 +477,6 @@ std::string ConverterRefCount::ConvertElementPtr(clang::Expr *arg) {
 
 std::string ConverterRefCount::ConvertFreshObject(clang::Expr *expr) {
   return MakeFresh(ConvertObject(expr));
-}
-
-std::string ConverterRefCount::ConvertTemporaryPointer(
-    clang::Expr *expr, std::optional<clang::QualType> implicit_convert_to) {
-  if (KeepsTemporaryOwner(expr)) {
-    return Converter::ConvertTemporaryPointer(expr, implicit_convert_to);
-  }
-  // The borrows of the value end before the temporary is used, which the
-  // temporaries of a match would otherwise keep.
-  bool outer_borrows = std::exchange(borrows_, false);
-  auto value = ConvertFreshRValue(expr, implicit_convert_to);
-  if (std::exchange(borrows_, outer_borrows)) {
-    value = std::format("{{ {} }}", value);
-  }
-  return std::format("Rc::new(RefCell::new({})).as_pointer()", value);
 }
 
 std::string ConverterRefCount::ConvertFresh(
@@ -540,47 +529,38 @@ std::string ConverterRefCount::ConvertPointeeCast(std::string str,
                      ToString(element.getUnqualifiedType()));
 }
 
-std::pair<std::string, std::string> ConverterRefCount::MaterializeTemp(
-    const std::string &binding_name, clang::QualType param_type,
-    clang::Expr *expr, std::string *declarations) {
-  if (!declarations && retain_bound_temporaries_) {
-    declarations = full_expression_temporaries_;
+std::string ConverterRefCount::TemporaryType(clang::QualType type) {
+  if (type->isConstantArrayType()) {
+    PushConversionKind push(*this, ConversionKind::FullRefCount);
+    return ToString(type);
   }
-  auto pointee = param_type.getNonReferenceType();
-  bool is_static = in_const_initializer_ && !declarations;
-  std::string binding;
-  if (auto *init = GetTemporaryPlacementInitializer(ctx_, expr, pointee);
-      init && !is_static) {
-    binding = ConstructTemporaryInPlace(binding_name, expr, init, declarations);
-  } else {
-    const auto *decl = is_static ? keyword::kStatic : keyword::kLet;
-    std::string type, value;
-    if (pointee->isConstantArrayType()) {
-      PushConversionKind push(*this, ConversionKind::FullRefCount);
-      type = ToString(pointee);
-      value = BoxValue(ConvertVarInitValue(pointee, expr));
-    } else {
-      auto unboxed = ConvertFreshRValue(expr, pointee);
-      type = std::format("Value<{}>", ToStringBase(pointee));
-      value = std::format("Rc::new(RefCell::new({}))", unboxed);
-    }
-    if (declarations) {
-      *declarations += std::format("let {} : {};", binding_name, type);
-      binding = std::format("{} = {};", binding_name, value);
-    } else {
-      binding =
-          std::format("{} {} : {} = {};", decl, binding_name, type, value);
-    }
+  return std::format("Value<{}>", ToStringBase(type));
+}
+
+std::string ConverterRefCount::TemporaryValue(clang::Expr *init,
+                                              clang::QualType bound_type) {
+  auto type = bound_type.getNonReferenceType();
+  if (type->isConstantArrayType()) {
+    PushConversionKind push(*this, ConversionKind::FullRefCount);
+    return BoxValue(ConvertVarInitValue(type, init));
   }
-  auto ref = is_static ? ".with(Value::as_pointer)" : ".as_pointer()";
+  return std::format("Rc::new(RefCell::new({}))",
+                     ConvertFreshRValue(init, type));
+}
+
+std::string ConverterRefCount::TemporaryPointer(std::string_view name,
+                                                clang::QualType type,
+                                                bool is_static) {
   // A reference to an array is a pointer to its first element.
-  if (pointee->isConstantArrayType()) {
-    ref = is_static ? ".with(|__v| __v.decay())" : ".decay()";
+  if (type->isConstantArrayType()) {
     if (retain_bound_temporaries_ && isObject()) {
       object_shape_ = ObjectShape::Whole;
     }
+    return std::string(name) +
+           (is_static ? ".with(|__v| __v.decay())" : ".decay()");
   }
-  return {binding, binding_name + ref};
+  return std::string(name) +
+         (is_static ? ".with(Value::as_pointer)" : ".as_pointer()");
 }
 
 std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
@@ -861,9 +841,11 @@ void ConverterRefCount::EmitHoistedInArmAssignment(clang::VarDecl *decl) {
 
   PushConversionKind push(*this, VarConversionKind(decl));
   StrCat(token::kAssign);
+  ScopedValue extending(extending_decl_, decl);
   ScopedValue constant(constant_evaluated_,
                        HasConstantEvaluatedInit(ctx_, decl));
-  StrCat(ConvertVarInitValue(type, decl->getInit()));
+  ConvertFullExpression(
+      [&] { StrCat(ConvertVarInitValue(type, decl->getInit())); });
   StrCat(token::kSemiColon);
 }
 
@@ -1858,7 +1840,11 @@ void ConverterRefCount::ConvertInlineField(clang::MemberExpr *expr) {
       StrCat(str);
     } else {
       PushParen paren(*this);
-      StrCat("match", ConvertTemporaryPointer(temporary.temporary, {}));
+      StrCat("match", CreateTemporary(temporary.temporary,
+                                      ctx_.getLValueReferenceType(
+                                          temporary.temporary->getType()),
+                                      TemporaryLifetime::kFullExpression)
+                          .Expression());
       PushBrace brace(*this);
       StrCat(temporary.var, "=>", str);
     }
@@ -2344,7 +2330,9 @@ std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
     if (auto *temp = expr->IgnoreImpCasts();
         llvm::isa<clang::MaterializeTemporaryExpr>(temp) &&
         !IsExtendedTemporary(temp)) {
-      return EmitMaterializedTempBinding(qual_type, expr);
+      return CreateTemporary(expr, qual_type,
+                             TemporaryLifetime::kFullExpression)
+          .Expression();
     }
     if (auto pointee = qual_type.getNonReferenceType();
         pointee->isArrayType() && !IsVaListType(pointee)) {
@@ -3564,7 +3552,10 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
   if (IsTemporaryObject(ctx_, base) && base->getType()->isRecordType() &&
       !IsReferenceType(base->IgnoreImplicit())) {
     if (KeepsTemporaryOwner(base)) {
-      ufcs_receiver_ = ConvertTemporaryPointer(base, {});
+      ufcs_receiver_ =
+          CreateTemporary(base, ctx_.getLValueReferenceType(base->getType()),
+                          TemporaryLifetime::kFullExpression)
+              .Expression();
       return;
     }
     PushConversionKind push(*this, ConversionKind::FullRefCount);
