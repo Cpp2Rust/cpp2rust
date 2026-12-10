@@ -238,8 +238,8 @@ private:
         }
         if (ctx_.getSourceManager().isInSystemHeader(record->getLocation())) {
           AddSpecialMembers(record);
-          AddIterator(type, record);
         }
+        AddIterator(type, record);
       }
       return;
     }
@@ -263,41 +263,14 @@ private:
   }
 
   void AddIterator(clang::QualType type, const clang::CXXRecordDecl *record) {
-    auto *std_namespace = sema_.getStdNamespace();
-    if (!std_namespace) {
-      return;
-    }
-    clang::ClassTemplateDecl *traits = nullptr;
-    for (auto *decl :
-         std_namespace->lookup(&ctx_.Idents.get("iterator_traits"))) {
-      if ((traits = llvm::dyn_cast<clang::ClassTemplateDecl>(decl))) {
-        break;
-      }
-    }
+    auto *traits =
+        RuleDecls::IteratorTraits(sema_, type, record->getLocation());
     if (!traits) {
       return;
     }
-    auto loc = record->getLocation();
-    RuleDecls::Trial trial(sema_);
-    clang::TemplateArgumentListInfo args(loc, loc);
-    args.addArgument(
-        clang::TemplateArgumentLoc(clang::TemplateArgument(type),
-                                   ctx_.getTrivialTypeSourceInfo(type, loc)));
-    auto instance = sema_.CheckTemplateIdType(
-        clang::ElaboratedTypeKeyword::None, clang::TemplateName(traits), loc,
-        args, /*Scope=*/nullptr, /*ForNestedNameSpecifier=*/false);
-    if (instance.isNull() || !sema_.isCompleteType(loc, instance) ||
-        trial.failed()) {
-      return;
-    }
-    auto *instance_record = instance->getAsCXXRecordDecl();
-    if (!instance_record) {
-      return;
-    }
-    clang::LookupResult category(sema_, &ctx_.Idents.get("iterator_category"),
-                                 loc, clang::Sema::LookupMemberName);
-    if (sema_.LookupQualifiedName(category, instance_record)) {
-      AddKey(kAnyIteratorKey);
+    AddKey(kAnyIteratorKey);
+    for (auto name : RuleDecls::kIteratorTraitsMembers) {
+      AddType(RuleDecls::IteratorTraitsMember(sema_, traits, name));
     }
   }
 

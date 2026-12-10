@@ -227,13 +227,15 @@ unsafe fn f92<
         + Cpp17Erasable<T2>
         + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + DefaultConstructible,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
     ret: *mut CxxVector<T1, T2>,
     a0: T3,
     a1: T3,
-) {
+) where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     Constructor::constructor(ret, ());
     CxxVector::<T1, T2>::insert_iterators(
         ret.bind_lvalue(),
@@ -278,14 +280,17 @@ unsafe fn f101<
         + Cpp17Erasable<T2>
         + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
     a2: T3,
     a3: T3,
-) -> RandomAccessIterator<T1> {
+) -> RandomAccessIterator<T1>
+where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     CxxVector::insert_iterators(a0, a1, a2, a3, |__dst, __src| {
         T1::construct(__dst, (__src,))
     })
@@ -611,14 +616,16 @@ unsafe fn f144<
         + Destructible
         + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
     ret: *mut CxxVector<T1, T2>,
     a0: T3,
     a1: T3,
     a2: LvalueRef<Const<T2>>,
-) {
+) where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     Constructor::constructor(ret, (a2,));
     CxxVector::<T1, T2>::insert_iterators(
         ret.bind_lvalue(),

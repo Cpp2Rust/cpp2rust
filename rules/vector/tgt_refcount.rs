@@ -214,13 +214,15 @@ fn f92<
         + ZeroInitialization
         + ByteRepr,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + DefaultConstructible,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: T3,
     a1: T3,
-) {
+) where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     DefaultConstructible::default_constructor(ret.clone());
     CxxVector::insert_iterators(
         ret.clone().bind_lvalue(),
@@ -270,14 +272,17 @@ fn f101<
         + ZeroInitialization
         + ByteRepr,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
     a2: T3,
     a3: T3,
-) -> RandomAccessIterator<T1> {
+) -> RandomAccessIterator<T1>
+where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     CxxVector::insert_iterators(a0, a1, a2, a3, |__dst, __src| {
         T1::construct(__dst, (__src,))
     })
@@ -593,14 +598,16 @@ fn f144<
         + ZeroInitialization
         + ByteRepr,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: T3,
     a1: T3,
     a2: LvalueRef<Const<T2>>,
-) {
+) where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     Constructor::constructor(ret.clone(), (a2,));
     CxxVector::insert_iterators(
         ret.clone().bind_lvalue(),
