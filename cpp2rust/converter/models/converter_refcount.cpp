@@ -581,9 +581,9 @@ bool ConverterRefCount::IsPointerSubscript(
   if (base->IgnoreCasts()->getType()->isPointerType() ||
       IsUnionArrayMember(base) ||
       (IsArrayFieldPtr(ctx_, base) && !IsUnboxedPlace(base)) ||
-      ((IsReferenceType(base) ||
-        (full_expression_temporaries_ &&
-         clang::isa<clang::MaterializeTemporaryExpr>(base->IgnoreCasts()))) &&
+      ((IsReferenceType(base) || (full_expression_temporaries_ &&
+                                  clang::isa<clang::MaterializeTemporaryExpr>(
+                                      base->IgnoreImpCasts()))) &&
        base->IgnoreCasts()->getType()->isArrayType())) {
     return true;
   }

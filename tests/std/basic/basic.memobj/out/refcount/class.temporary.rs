@@ -232,18 +232,17 @@ pub fn test_13() {
         let __tmp_11: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
             (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
         ));
-        {
-            (*{
+        elem!(
+            {
                 {
                     Tracked::constructor_1(__tmp_11.as_pointer().decay().offset(0), 1);
                     Tracked::constructor_1(__tmp_11.as_pointer().decay().offset(1), 2);
                 };
                 __tmp_11.decay()
-            }
-            .upgrade()
-            .deref())[(1) as usize]
-                .id
-        }
+            },
+            1
+        )
+        .with(|__s| __s.id)
     };
     assert!((id == 2) && (({ count_4() }) == 2));
     assert!(
@@ -1979,7 +1978,7 @@ pub fn test_79(mut flag: bool) {
             };
             __tmp_99.decay()
         }
-        .offset(0);
+        .offset((0) as isize);
         let __tmp_100: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let member: Ptr<i32> = ({
             Tracked::constructor_1(__tmp_100.as_pointer(), 4);
