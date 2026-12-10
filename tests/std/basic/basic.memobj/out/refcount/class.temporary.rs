@@ -238,7 +238,7 @@ pub fn test_13() {
                     Tracked::constructor_1(__tmp_11.as_pointer().decay().offset(0), 1);
                     Tracked::constructor_1(__tmp_11.as_pointer().decay().offset(1), 2);
                 };
-                __tmp_11.as_pointer()
+                __tmp_11.decay()
             }
             .upgrade()
             .deref())[(1) as usize]

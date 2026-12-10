@@ -139,7 +139,7 @@ thread_local!(
                 }
                 .read())
             }])));
-            read_array_7(__tmp_7.as_pointer())
+            read_array_7(__tmp_7.decay())
         }) + ({
             __tmp_10 = Rc::new(RefCell::new(Item {
                 value: {
@@ -244,7 +244,7 @@ thread_local!(
                 }
                 .read())
             }])));
-            read_array_7(__tmp_15.as_pointer())
+            read_array_7(__tmp_15.decay())
         }) + ({
             __tmp_18 = Rc::new(RefCell::new(Item {
                 value: {
