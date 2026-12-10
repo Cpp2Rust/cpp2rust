@@ -53,14 +53,17 @@ pub fn test_0() {
     {
         let __tmp_1: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_2: Value<table28_equal_operator_Ticket>;
+        let mut __tmp_3: Value<table28_equal_operator_Ticket>;
         assert!(
             (Indirection::indirection(
                 ({
-                    ({
-                        __tmp_2 =
+                    match ({
+                        __tmp_3 =
                             Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 7 }));
-                        {
+                        __tmp_3.as_pointer()
+                    },)
+                    {
+                        (__tmp_2,) => {
                             let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
                                 Rc::new(RefCell::new(CxxVector::begin(
                                     (tickets.as_pointer()).bind_lvalue(),
@@ -76,7 +79,7 @@ pub fn test_0() {
                                 Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                     .as_pointer()
                                     .bind_lvalue_const(),
-                                (__tmp_2.as_pointer()).clone().bind_lvalue_const(),
+                                (__tmp_2).clone().clone().bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                             }
@@ -85,7 +88,7 @@ pub fn test_0() {
                                 __it.as_pointer().bind_rvalue(),
                             );
                         }
-                    });
+                    };
                     __tmp_1.as_pointer()
                 })
                 .bind_lvalue_const()
@@ -96,15 +99,18 @@ pub fn test_0() {
         )
     };
     {
-        let __tmp_3: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
+        let __tmp_4: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_4: Value<table28_equal_operator_Ticket>;
-        let mut __tmp_5: Value<RandomAccessIterator<table28_equal_operator_Ticket>>;
+        let mut __tmp_6: Value<table28_equal_operator_Ticket>;
+        let mut __tmp_7: Value<RandomAccessIterator<table28_equal_operator_Ticket>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
-                ({
-                    __tmp_4 = Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 5 }));
-                    {
+                match ({
+                    __tmp_6 = Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 5 }));
+                    __tmp_6.as_pointer()
+                },)
+                {
+                    (__tmp_5,) => {
                         let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
                             Rc::new(RefCell::new(CxxVector::begin(
                                 (tickets.as_pointer()).bind_lvalue(),
@@ -120,24 +126,24 @@ pub fn test_0() {
                             Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                 .as_pointer()
                                 .bind_lvalue_const(),
-                            (__tmp_4.as_pointer()).clone().bind_lvalue_const(),
+                            (__tmp_5).clone().clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
                         MoveConstructible::move_constructor(
-                            (__tmp_3.as_pointer()),
+                            (__tmp_4.as_pointer()),
                             __it.as_pointer().bind_rvalue(),
                         );
                     }
-                });
-                __tmp_3.as_pointer()
+                };
+                __tmp_4.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                __tmp_5 = Rc::new(RefCell::new(CxxVector::end(
+                __tmp_7 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue(),
                 )));
-                __tmp_5.as_pointer()
+                __tmp_7.as_pointer()
             })
             .bind_lvalue_const()
         ))
@@ -214,28 +220,28 @@ pub fn test_0() {
     );
     PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
     {
-        let mut __tmp_6: Value<RandomAccessIterator<table28_equal_operator_Ticket>>;
+        let mut __tmp_8: Value<RandomAccessIterator<table28_equal_operator_Ticket>>;
         assert!(NotEqualComparable::is_not_equal(
             (last.as_pointer()).bind_lvalue_const(),
             ({
-                __tmp_6 = Rc::new(RefCell::new(CxxVector::end(
+                __tmp_8 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue(),
                 )));
-                __tmp_6.as_pointer()
+                __tmp_8.as_pointer()
             })
             .bind_lvalue_const()
         ))
     };
     PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
     {
-        let mut __tmp_7: Value<RandomAccessIterator<table28_equal_operator_Ticket>>;
+        let mut __tmp_9: Value<RandomAccessIterator<table28_equal_operator_Ticket>>;
         assert!(Cpp17EqualityComparable::is_equal(
             (last.as_pointer()).bind_lvalue_const(),
             ({
-                __tmp_7 = Rc::new(RefCell::new(CxxVector::end(
+                __tmp_9 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue(),
                 )));
-                __tmp_7.as_pointer()
+                __tmp_9.as_pointer()
             })
             .bind_lvalue_const()
         ))
@@ -325,10 +331,10 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            let mut __tmp_8: Value<table28_result_convertible_to_bool_Truth>;
+            let mut __tmp_10: Value<table28_result_convertible_to_bool_Truth>;
             ({
                 table28_result_convertible_to_bool_Truth::to_bool({
-                    __tmp_8 = Rc::new(RefCell::new(
+                    __tmp_10 = Rc::new(RefCell::new(
                         ({
                             table28_result_convertible_to_bool_Ticket::operator_eq(
                                 (__lhs).clone(),
@@ -336,7 +342,7 @@ operators!(
                             )
                         }),
                     ));
-                    __tmp_8.as_pointer()
+                    __tmp_10.as_pointer()
                 })
             })
         }
@@ -375,10 +381,10 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            let mut __tmp_9: Value<table28_result_convertible_to_bool_Truth>;
+            let mut __tmp_11: Value<table28_result_convertible_to_bool_Truth>;
             ({
                 table28_result_convertible_to_bool_Truth::to_bool({
-                    __tmp_9 = Rc::new(RefCell::new(
+                    __tmp_11 = Rc::new(RefCell::new(
                         ({
                             table28_result_convertible_to_bool_Badge::operator_eq(
                                 (__lhs).clone(),
@@ -386,7 +392,7 @@ operators!(
                             )
                         }),
                     ));
-                    __tmp_9.as_pointer()
+                    __tmp_11.as_pointer()
                 })
             })
         }
@@ -397,34 +403,37 @@ pub fn test_1() {
         tickets,
         CxxVector<table28_result_convertible_to_bool_Ticket>,
         |tickets| {
-            let mut __tmp_10: Value<CxxInitializerList<table28_result_convertible_to_bool_Ticket>>;
+            let mut __tmp_12: Value<CxxInitializerList<table28_result_convertible_to_bool_Ticket>>;
             Constructor::constructor(
                 (tickets.clone()),
                 (({
-                    __tmp_10 = Rc::new(RefCell::new(CxxInitializerList::new([
+                    __tmp_12 = Rc::new(RefCell::new(CxxInitializerList::new([
                         table28_result_convertible_to_bool_Ticket { number: 4 },
                         table28_result_convertible_to_bool_Ticket { number: 7 },
                         table28_result_convertible_to_bool_Ticket { number: 9 },
                     ])));
-                    __tmp_10.as_pointer()
+                    __tmp_12.as_pointer()
                 })
                 .bind_parameter_object(),),
             )
         }
     );
     {
-        let __tmp_11: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>> =
+        let __tmp_13: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_12: Value<table28_result_convertible_to_bool_Ticket>;
+        let mut __tmp_15: Value<table28_result_convertible_to_bool_Ticket>;
         assert!(
             (Indirection::indirection(
                 ({
-                    ({
-                        __tmp_12 =
+                    match ({
+                        __tmp_15 =
                             Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket {
                                 number: 9,
                             }));
-                        {
+                        __tmp_15.as_pointer()
+                    },)
+                    {
+                        (__tmp_14,) => {
                             let __it: Value<
                                 RandomAccessIterator<table28_result_convertible_to_bool_Ticket>,
                             > = Rc::new(RefCell::new(CxxVector::begin(
@@ -442,17 +451,17 @@ pub fn test_1() {
                                 Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                     .as_pointer()
                                     .bind_lvalue_const(),
-                                (__tmp_12.as_pointer()).clone().bind_lvalue_const(),
+                                (__tmp_14).clone().clone().bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                             }
                             MoveConstructible::move_constructor(
-                                (__tmp_11.as_pointer()),
+                                (__tmp_13.as_pointer()),
                                 __it.as_pointer().bind_rvalue(),
                             );
                         }
-                    });
-                    __tmp_11.as_pointer()
+                    };
+                    __tmp_13.as_pointer()
                 })
                 .bind_lvalue_const()
             )
@@ -462,17 +471,20 @@ pub fn test_1() {
         )
     };
     {
-        let __tmp_13: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>> =
+        let __tmp_16: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_14: Value<table28_result_convertible_to_bool_Ticket>;
-        let mut __tmp_15: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>>;
+        let mut __tmp_18: Value<table28_result_convertible_to_bool_Ticket>;
+        let mut __tmp_19: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
-                ({
-                    __tmp_14 = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket {
+                match ({
+                    __tmp_18 = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket {
                         number: 5,
                     }));
-                    {
+                    __tmp_18.as_pointer()
+                },)
+                {
+                    (__tmp_17,) => {
                         let __it: Value<
                             RandomAccessIterator<table28_result_convertible_to_bool_Ticket>,
                         > = Rc::new(RefCell::new(CxxVector::begin(
@@ -490,24 +502,24 @@ pub fn test_1() {
                             Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                 .as_pointer()
                                 .bind_lvalue_const(),
-                            (__tmp_14.as_pointer()).clone().bind_lvalue_const(),
+                            (__tmp_17).clone().clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
                         MoveConstructible::move_constructor(
-                            (__tmp_13.as_pointer()),
+                            (__tmp_16.as_pointer()),
                             __it.as_pointer().bind_rvalue(),
                         );
                     }
-                });
-                __tmp_13.as_pointer()
+                };
+                __tmp_16.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                __tmp_15 = Rc::new(RefCell::new(CxxVector::end(
+                __tmp_19 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue(),
                 )));
-                __tmp_15.as_pointer()
+                __tmp_19.as_pointer()
             })
             .bind_lvalue_const()
         ))
@@ -516,31 +528,34 @@ pub fn test_1() {
         badges,
         CxxVector<table28_result_convertible_to_bool_Badge>,
         |badges| {
-            let mut __tmp_16: Value<CxxInitializerList<table28_result_convertible_to_bool_Badge>>;
+            let mut __tmp_20: Value<CxxInitializerList<table28_result_convertible_to_bool_Badge>>;
             Constructor::constructor(
                 (badges.clone()),
                 (({
-                    __tmp_16 = Rc::new(RefCell::new(CxxInitializerList::new([
+                    __tmp_20 = Rc::new(RefCell::new(CxxInitializerList::new([
                         table28_result_convertible_to_bool_Badge { id: 1 },
                         table28_result_convertible_to_bool_Badge { id: 2 },
                         table28_result_convertible_to_bool_Badge { id: 3 },
                     ])));
-                    __tmp_16.as_pointer()
+                    __tmp_20.as_pointer()
                 })
                 .bind_parameter_object(),),
             )
         }
     );
     {
-        let __tmp_17: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>> =
+        let __tmp_21: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_18: Value<i32>;
+        let mut __tmp_23: Value<i32>;
         assert!(
             (Indirection::indirection(
                 ({
-                    ({
-                        __tmp_18 = Rc::new(RefCell::new(2));
-                        {
+                    match ({
+                        __tmp_23 = Rc::new(RefCell::new(2));
+                        __tmp_23.as_pointer()
+                    },)
+                    {
+                        (__tmp_22,) => {
                             let __it: Value<
                                 RandomAccessIterator<table28_result_convertible_to_bool_Badge>,
                             > = Rc::new(RefCell::new(CxxVector::begin(
@@ -558,17 +573,17 @@ pub fn test_1() {
                                 Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                     .as_pointer()
                                     .bind_lvalue_const(),
-                                __tmp_18.as_pointer().clone().bind_lvalue_const(),
+                                (__tmp_22).clone().clone().bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                             }
                             MoveConstructible::move_constructor(
-                                (__tmp_17.as_pointer()),
+                                (__tmp_21.as_pointer()),
                                 __it.as_pointer().bind_rvalue(),
                             );
                         }
-                    });
-                    __tmp_17.as_pointer()
+                    };
+                    __tmp_21.as_pointer()
                 })
                 .bind_lvalue_const()
             )
@@ -578,15 +593,18 @@ pub fn test_1() {
         )
     };
     {
-        let __tmp_19: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>> =
+        let __tmp_24: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_20: Value<i32>;
-        let mut __tmp_21: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>>;
+        let mut __tmp_26: Value<i32>;
+        let mut __tmp_27: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
-                ({
-                    __tmp_20 = Rc::new(RefCell::new(8));
-                    {
+                match ({
+                    __tmp_26 = Rc::new(RefCell::new(8));
+                    __tmp_26.as_pointer()
+                },)
+                {
+                    (__tmp_25,) => {
                         let __it: Value<
                             RandomAccessIterator<table28_result_convertible_to_bool_Badge>,
                         > = Rc::new(RefCell::new(CxxVector::begin(
@@ -604,24 +622,24 @@ pub fn test_1() {
                             Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                 .as_pointer()
                                 .bind_lvalue_const(),
-                            __tmp_20.as_pointer().clone().bind_lvalue_const(),
+                            (__tmp_25).clone().clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
                         MoveConstructible::move_constructor(
-                            (__tmp_19.as_pointer()),
+                            (__tmp_24.as_pointer()),
                             __it.as_pointer().bind_rvalue(),
                         );
                     }
-                });
-                __tmp_19.as_pointer()
+                };
+                __tmp_24.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                __tmp_21 = Rc::new(RefCell::new(CxxVector::end(
+                __tmp_27 = Rc::new(RefCell::new(CxxVector::end(
                     (badges.as_pointer()).bind_lvalue(),
                 )));
-                __tmp_21.as_pointer()
+                __tmp_27.as_pointer()
             })
             .bind_lvalue_const()
         ))
@@ -694,16 +712,16 @@ pub fn test_3() {
         versions,
         CxxVector<table29_member_operator_Version>,
         |versions| {
-            let mut __tmp_22: Value<CxxInitializerList<table29_member_operator_Version>>;
+            let mut __tmp_28: Value<CxxInitializerList<table29_member_operator_Version>>;
             Constructor::constructor(
                 (versions.clone()),
                 (({
-                    __tmp_22 = Rc::new(RefCell::new(CxxInitializerList::new([
+                    __tmp_28 = Rc::new(RefCell::new(CxxInitializerList::new([
                         table29_member_operator_Version { major: 2, minor: 1 },
                         table29_member_operator_Version { major: 1, minor: 9 },
                         table29_member_operator_Version { major: 2, minor: 0 },
                     ])));
-                    __tmp_22.as_pointer()
+                    __tmp_28.as_pointer()
                 })
                 .bind_parameter_object(),),
             )
@@ -757,7 +775,7 @@ pub fn test_3() {
                 == 1)
     );
     {
-        let __tmp_23: Value<RandomAccessIterator<table29_member_operator_Version>> =
+        let __tmp_29: Value<RandomAccessIterator<table29_member_operator_Version>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(
             (Indirection::indirection(
@@ -807,11 +825,11 @@ pub fn test_3() {
                             }
                         }
                         MoveConstructible::move_constructor(
-                            (__tmp_23.as_pointer()),
+                            (__tmp_29.as_pointer()),
                             __best.as_pointer().bind_rvalue(),
                         );
                     };
-                    __tmp_23.as_pointer()
+                    __tmp_29.as_pointer()
                 })
                 .bind_lvalue_const()
             )
@@ -824,34 +842,34 @@ pub fn test_3() {
         Map<table29_member_operator_Version, (Value<table29_member_operator_Version>, Value<i32>)>,
     > = Rc::new(RefCell::new(Map::new()));
     match (new_version.as_pointer(),) {
-        (__tmp_24,) => ({ (*downloads.borrow_mut()).subscript(__tmp_24, || 0_i32) }),
+        (__tmp_30,) => ({ (*downloads.borrow_mut()).subscript(__tmp_30, || 0_i32) }),
     }
     .write(7);
     match (old_version.as_pointer(),) {
-        (__tmp_25,) => ({ (*downloads.borrow_mut()).subscript(__tmp_25, || 0_i32) }),
+        (__tmp_31,) => ({ (*downloads.borrow_mut()).subscript(__tmp_31, || 0_i32) }),
     }
     .write(3);
     {
         match (new_version.as_pointer(),) {
-            (__tmp_26,) => ({ (*downloads.borrow_mut()).subscript(__tmp_26, || 0_i32) }),
+            (__tmp_32,) => ({ (*downloads.borrow_mut()).subscript(__tmp_32, || 0_i32) }),
         }
         .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(({ ((*downloads.borrow()).len() == 2_usize) }));
     {
-        let mut __tmp_27: Value<
+        let mut __tmp_33: Value<
             BidirectionalIterator<(Value<table29_member_operator_Version>, Value<i32>)>,
         >;
         assert!(
             ((*(*Indirection::indirection(
                 ({
-                    __tmp_27 = Rc::new(RefCell::new(downloads.as_pointer().with(
+                    __tmp_33 = Rc::new(RefCell::new(downloads.as_pointer().with(
                         |__m: &Map<
                             table29_member_operator_Version,
                             (Value<table29_member_operator_Version>, Value<i32>),
                         >| __m.begin(),
                     )));
-                    __tmp_27.as_pointer()
+                    __tmp_33.as_pointer()
                 })
                 .bind_lvalue_const()
             )
@@ -865,8 +883,8 @@ pub fn test_3() {
     };
     assert!(
         ((match (new_version.as_pointer(),) {
-            (__tmp_28,) => {
-                ({ (*downloads.borrow_mut()).subscript(__tmp_28, || 0_i32) })
+            (__tmp_34,) => {
+                ({ (*downloads.borrow_mut()).subscript(__tmp_34, || 0_i32) })
             }
         }
         .read())
@@ -1036,95 +1054,135 @@ operators!(
 );
 pub fn test_5() {
     {
-        let mut __tmp_29: Value<table29_other_operator_shapes_Weight>;
-        let mut __tmp_30: Value<table29_other_operator_shapes_Weight>;
+        let mut __tmp_36: Value<table29_other_operator_shapes_Weight>;
+        let mut __tmp_38: Value<table29_other_operator_shapes_Weight>;
         assert!(
-            ({
-                __tmp_29 = Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
-                    grams: 3,
-                }));
-                __tmp_30 = Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
-                    grams: 5,
-                }));
-                if LessThanComparable::is_less(
-                    (__tmp_29.as_pointer()).clone().bind_lvalue_const(),
-                    (__tmp_30.as_pointer()).clone().bind_lvalue_const(),
-                ) {
-                    (__tmp_30.as_pointer())
-                } else {
-                    (__tmp_29.as_pointer())
+            (match (
+                {
+                    __tmp_36 = Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
+                        grams: 3,
+                    }));
+                    __tmp_36.as_pointer()
+                },
+                {
+                    __tmp_38 = Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
+                        grams: 5,
+                    }));
+                    __tmp_38.as_pointer()
+                },
+            ) {
+                (__tmp_35, __tmp_37) => {
+                    if LessThanComparable::is_less(
+                        (__tmp_35).clone().clone().bind_lvalue_const(),
+                        (__tmp_37).clone().clone().bind_lvalue_const(),
+                    ) {
+                        (__tmp_37).clone()
+                    } else {
+                        (__tmp_35).clone()
+                    }
                 }
-                .with(|__s| __s.grams)
-            } == 5)
+            }
+            .with(|__s| __s.grams)
+                == 5)
         )
     };
     {
-        let mut __tmp_31: Value<table29_other_operator_shapes_Height>;
-        let mut __tmp_32: Value<table29_other_operator_shapes_Height>;
+        let mut __tmp_40: Value<table29_other_operator_shapes_Height>;
+        let mut __tmp_42: Value<table29_other_operator_shapes_Height>;
         assert!(
-            ({
-                __tmp_31 = Rc::new(RefCell::new(table29_other_operator_shapes_Height {
-                    millimeters: 50,
-                }));
-                __tmp_32 = Rc::new(RefCell::new(table29_other_operator_shapes_Height {
-                    millimeters: 30,
-                }));
-                if LessThanComparable::is_less(
-                    (__tmp_31.as_pointer()).clone().bind_lvalue_const(),
-                    (__tmp_32.as_pointer()).clone().bind_lvalue_const(),
-                ) {
-                    (__tmp_31.as_pointer())
-                } else {
-                    (__tmp_32.as_pointer())
+            (match (
+                {
+                    __tmp_40 = Rc::new(RefCell::new(table29_other_operator_shapes_Height {
+                        millimeters: 30,
+                    }));
+                    __tmp_40.as_pointer()
+                },
+                {
+                    __tmp_42 = Rc::new(RefCell::new(table29_other_operator_shapes_Height {
+                        millimeters: 50,
+                    }));
+                    __tmp_42.as_pointer()
+                },
+            ) {
+                (__tmp_39, __tmp_41) => {
+                    if LessThanComparable::is_less(
+                        (__tmp_41).clone().clone().bind_lvalue_const(),
+                        (__tmp_39).clone().clone().bind_lvalue_const(),
+                    ) {
+                        (__tmp_41).clone()
+                    } else {
+                        (__tmp_39).clone()
+                    }
                 }
-                .with(|__s| __s.millimeters)
-            } == 30)
+            }
+            .with(|__s| __s.millimeters)
+                == 30)
         )
     };
     {
-        let mut __tmp_33: Value<table29_other_operator_shapes_Depth>;
-        let mut __tmp_34: Value<table29_other_operator_shapes_Depth>;
+        let mut __tmp_44: Value<table29_other_operator_shapes_Depth>;
+        let mut __tmp_46: Value<table29_other_operator_shapes_Depth>;
         assert!(
-            ({
-                __tmp_33 = Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
-                    millimeters: 7,
-                }));
-                __tmp_34 = Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
-                    millimeters: 4,
-                }));
-                if LessThanComparable::is_less(
-                    (__tmp_33.as_pointer()).clone().bind_lvalue_const(),
-                    (__tmp_34.as_pointer()).clone().bind_lvalue_const(),
-                ) {
-                    (__tmp_34.as_pointer())
-                } else {
-                    (__tmp_33.as_pointer())
+            (match (
+                {
+                    __tmp_44 = Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
+                        millimeters: 7,
+                    }));
+                    __tmp_44.as_pointer()
+                },
+                {
+                    __tmp_46 = Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
+                        millimeters: 4,
+                    }));
+                    __tmp_46.as_pointer()
+                },
+            ) {
+                (__tmp_43, __tmp_45) => {
+                    if LessThanComparable::is_less(
+                        (__tmp_43).clone().clone().bind_lvalue_const(),
+                        (__tmp_45).clone().clone().bind_lvalue_const(),
+                    ) {
+                        (__tmp_45).clone()
+                    } else {
+                        (__tmp_43).clone()
+                    }
                 }
-                .with(|__s| __s.millimeters)
-            } == 7)
+            }
+            .with(|__s| __s.millimeters)
+                == 7)
         )
     };
     {
-        let mut __tmp_35: Value<table29_other_operator_shapes_Length>;
-        let mut __tmp_36: Value<table29_other_operator_shapes_Length>;
+        let mut __tmp_48: Value<table29_other_operator_shapes_Length>;
+        let mut __tmp_50: Value<table29_other_operator_shapes_Length>;
         assert!(
-            ({
-                __tmp_35 = Rc::new(RefCell::new(table29_other_operator_shapes_Length {
-                    meters: 9,
-                }));
-                __tmp_36 = Rc::new(RefCell::new(table29_other_operator_shapes_Length {
-                    meters: 2,
-                }));
-                if LessThanComparable::is_less(
-                    (__tmp_35.as_pointer()).clone().bind_lvalue_const(),
-                    (__tmp_36.as_pointer()).clone().bind_lvalue_const(),
-                ) {
-                    (__tmp_35.as_pointer())
-                } else {
-                    (__tmp_36.as_pointer())
+            (match (
+                {
+                    __tmp_48 = Rc::new(RefCell::new(table29_other_operator_shapes_Length {
+                        meters: 2,
+                    }));
+                    __tmp_48.as_pointer()
+                },
+                {
+                    __tmp_50 = Rc::new(RefCell::new(table29_other_operator_shapes_Length {
+                        meters: 9,
+                    }));
+                    __tmp_50.as_pointer()
+                },
+            ) {
+                (__tmp_47, __tmp_49) => {
+                    if LessThanComparable::is_less(
+                        (__tmp_49).clone().clone().bind_lvalue_const(),
+                        (__tmp_47).clone().clone().bind_lvalue_const(),
+                    ) {
+                        (__tmp_49).clone()
+                    } else {
+                        (__tmp_47).clone()
+                    }
                 }
-                .with(|__s| __s.meters)
-            } == 2)
+            }
+            .with(|__s| __s.meters)
+                == 2)
         )
     };
 }
@@ -1212,10 +1270,10 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            let mut __tmp_37: Value<table29_result_convertible_to_bool_Truth>;
+            let mut __tmp_51: Value<table29_result_convertible_to_bool_Truth>;
             ({
                 table29_result_convertible_to_bool_Truth::to_bool({
-                    __tmp_37 = Rc::new(RefCell::new(
+                    __tmp_51 = Rc::new(RefCell::new(
                         ({
                             table29_result_convertible_to_bool_Priority::operator_lt(
                                 (__lhs).clone(),
@@ -1223,7 +1281,7 @@ operators!(
                             )
                         }),
                     ));
-                    __tmp_37.as_pointer()
+                    __tmp_51.as_pointer()
                 })
             })
         }
@@ -1231,67 +1289,87 @@ operators!(
 );
 pub fn test_6() {
     {
-        let mut __tmp_38: Value<table29_result_convertible_to_bool_Priority>;
-        let mut __tmp_39: Value<table29_result_convertible_to_bool_Priority>;
+        let mut __tmp_53: Value<table29_result_convertible_to_bool_Priority>;
+        let mut __tmp_55: Value<table29_result_convertible_to_bool_Priority>;
         assert!(
-            ({
-                __tmp_38 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
-                    level: 2,
-                }));
-                __tmp_39 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
-                    level: 6,
-                }));
-                if LessThanComparable::is_less(
-                    (__tmp_38.as_pointer()).clone().bind_lvalue_const(),
-                    (__tmp_39.as_pointer()).clone().bind_lvalue_const(),
-                ) {
-                    (__tmp_39.as_pointer())
-                } else {
-                    (__tmp_38.as_pointer())
+            (match (
+                {
+                    __tmp_53 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
+                        level: 2,
+                    }));
+                    __tmp_53.as_pointer()
+                },
+                {
+                    __tmp_55 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
+                        level: 6,
+                    }));
+                    __tmp_55.as_pointer()
+                },
+            ) {
+                (__tmp_52, __tmp_54) => {
+                    if LessThanComparable::is_less(
+                        (__tmp_52).clone().clone().bind_lvalue_const(),
+                        (__tmp_54).clone().clone().bind_lvalue_const(),
+                    ) {
+                        (__tmp_54).clone()
+                    } else {
+                        (__tmp_52).clone()
+                    }
                 }
-                .with(|__s| __s.level)
-            } == 6)
+            }
+            .with(|__s| __s.level)
+                == 6)
         )
     };
     {
-        let mut __tmp_40: Value<table29_result_convertible_to_bool_Priority>;
-        let mut __tmp_41: Value<table29_result_convertible_to_bool_Priority>;
+        let mut __tmp_57: Value<table29_result_convertible_to_bool_Priority>;
+        let mut __tmp_59: Value<table29_result_convertible_to_bool_Priority>;
         assert!(
-            ({
-                __tmp_40 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
-                    level: 6,
-                }));
-                __tmp_41 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
-                    level: 2,
-                }));
-                if LessThanComparable::is_less(
-                    (__tmp_40.as_pointer()).clone().bind_lvalue_const(),
-                    (__tmp_41.as_pointer()).clone().bind_lvalue_const(),
-                ) {
-                    (__tmp_40.as_pointer())
-                } else {
-                    (__tmp_41.as_pointer())
+            (match (
+                {
+                    __tmp_57 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
+                        level: 2,
+                    }));
+                    __tmp_57.as_pointer()
+                },
+                {
+                    __tmp_59 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
+                        level: 6,
+                    }));
+                    __tmp_59.as_pointer()
+                },
+            ) {
+                (__tmp_56, __tmp_58) => {
+                    if LessThanComparable::is_less(
+                        (__tmp_58).clone().clone().bind_lvalue_const(),
+                        (__tmp_56).clone().clone().bind_lvalue_const(),
+                    ) {
+                        (__tmp_58).clone()
+                    } else {
+                        (__tmp_56).clone()
+                    }
                 }
-                .with(|__s| __s.level)
-            } == 2)
+            }
+            .with(|__s| __s.level)
+                == 2)
         )
     };
     object!(
         priorities,
         CxxVector<table29_result_convertible_to_bool_Priority>,
         |priorities| {
-            let mut __tmp_42: Value<
+            let mut __tmp_60: Value<
                 CxxInitializerList<table29_result_convertible_to_bool_Priority>,
             >;
             Constructor::constructor(
                 (priorities.clone()),
                 (({
-                    __tmp_42 = Rc::new(RefCell::new(CxxInitializerList::new([
+                    __tmp_60 = Rc::new(RefCell::new(CxxInitializerList::new([
                         table29_result_convertible_to_bool_Priority { level: 5 },
                         table29_result_convertible_to_bool_Priority { level: 1 },
                         table29_result_convertible_to_bool_Priority { level: 3 },
                     ])));
-                    __tmp_42.as_pointer()
+                    __tmp_60.as_pointer()
                 })
                 .bind_parameter_object(),),
             )
@@ -1341,7 +1419,7 @@ pub fn test_6() {
             == 5)
     );
     {
-        let __tmp_43: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority>> =
+        let __tmp_61: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(
             (Indirection::indirection(
@@ -1393,11 +1471,11 @@ pub fn test_6() {
                             }
                         }
                         MoveConstructible::move_constructor(
-                            (__tmp_43.as_pointer()),
+                            (__tmp_61.as_pointer()),
                             __best.as_pointer().bind_rvalue(),
                         );
                     };
-                    __tmp_43.as_pointer()
+                    __tmp_61.as_pointer()
                 })
                 .bind_lvalue_const()
             )

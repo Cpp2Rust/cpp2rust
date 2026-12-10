@@ -224,44 +224,62 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static aggregate_static_15: Value<i32> = Rc::new(RefCell::new({
-        let mut __tmp_16: Value<i32>;
         let mut __tmp_17: Value<i32>;
-        let mut __tmp_15: Value<Box<[i32]>>;
         let mut __tmp_19: Value<i32>;
-        let mut __tmp_20: Value<i32>;
-        let mut __tmp_18: Value<Item>;
+        let mut __tmp_15: Value<Box<[i32]>>;
+        let mut __tmp_22: Value<i32>;
+        let mut __tmp_24: Value<i32>;
+        let mut __tmp_20: Value<Item>;
         (({
-            __tmp_15 = Rc::new(RefCell::new(Box::new([{
-                __tmp_16 = Rc::new(RefCell::new(7));
-                __tmp_17 = Rc::new(RefCell::new(8));
-                (if LessThanComparable::is_less(
-                    __tmp_16.as_pointer().clone().bind_lvalue_const(),
-                    __tmp_17.as_pointer().clone().bind_lvalue_const(),
-                ) {
+            __tmp_15 = Rc::new(RefCell::new(Box::new([(match (
+                {
+                    __tmp_17 = Rc::new(RefCell::new(7));
                     __tmp_17.as_pointer()
-                } else {
-                    __tmp_16.as_pointer()
+                },
+                {
+                    __tmp_19 = Rc::new(RefCell::new(8));
+                    __tmp_19.as_pointer()
+                },
+            ) {
+                (__tmp_16, __tmp_18) => {
+                    if LessThanComparable::is_less(
+                        (__tmp_16).clone().clone().bind_lvalue_const(),
+                        (__tmp_18).clone().clone().bind_lvalue_const(),
+                    ) {
+                        (__tmp_18).clone()
+                    } else {
+                        (__tmp_16).clone()
+                    }
                 }
-                .read())
-            }])));
+            }
+            .read())])));
             read_array_7(__tmp_15.decay())
         }) + ({
-            __tmp_18 = Rc::new(RefCell::new(Item {
-                value: {
-                    __tmp_19 = Rc::new(RefCell::new(10));
-                    __tmp_20 = Rc::new(RefCell::new(9));
-                    (if LessThanComparable::is_less(
-                        __tmp_19.as_pointer().clone().bind_lvalue_const(),
-                        __tmp_20.as_pointer().clone().bind_lvalue_const(),
-                    ) {
-                        __tmp_19.as_pointer()
-                    } else {
-                        __tmp_20.as_pointer()
+            __tmp_20 = Rc::new(RefCell::new(Item {
+                value: (match (
+                    {
+                        __tmp_22 = Rc::new(RefCell::new(9));
+                        __tmp_22.as_pointer()
+                    },
+                    {
+                        __tmp_24 = Rc::new(RefCell::new(10));
+                        __tmp_24.as_pointer()
+                    },
+                ) {
+                    (__tmp_21, __tmp_23) => {
+                        if LessThanComparable::is_less(
+                            (__tmp_23).clone().clone().bind_lvalue_const(),
+                            (__tmp_21).clone().clone().bind_lvalue_const(),
+                        ) {
+                            (__tmp_23).clone()
+                        } else {
+                            (__tmp_21).clone()
+                        }
                     }
-                    .read())
-                },
+                }
+                .read()),
             }));
-            read_record_8(__tmp_18.as_pointer())
+            read_record_8(__tmp_20.as_pointer())
         }))
     }));
 );

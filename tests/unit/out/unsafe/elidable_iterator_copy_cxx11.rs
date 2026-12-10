@@ -40,12 +40,16 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut it: RandomAccessIterator<i32> = {
-        let mut __tmp_4: i32;
-        {
-            __tmp_4 = 7;
-            {
-                let mut __tmp_2 = { CxxVector::begin((&mut v).bind_lvalue()) };
-                let mut __tmp_3 = { CxxVector::end((&mut v).bind_lvalue()) };
+        let mut __tmp_5: i32;
+        match (
+            { CxxVector::begin((&mut v).bind_lvalue()) },
+            { CxxVector::end((&mut v).bind_lvalue()) },
+            ({
+                __tmp_5 = 7;
+                &mut __tmp_5
+            } as *const i32),
+        ) {
+            (mut __tmp_2, mut __tmp_3, __tmp_4) => {
                 let mut __it = (__tmp_2).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
@@ -54,7 +58,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection((&__it).bind_lvalue_const())
                         .as_ptr()
                         .bind_lvalue_const(),
-                    (&(*&mut __tmp_4)).bind_lvalue_const(),
+                    (&(*__tmp_4)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
@@ -63,34 +67,34 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_5: RandomAccessIterator<i32>;
+        let mut __tmp_6: RandomAccessIterator<i32>;
         assert!(NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
             ({
-                __tmp_5 = CxxVector::end((&mut v).bind_lvalue());
-                &mut __tmp_5
+                __tmp_6 = CxxVector::end((&mut v).bind_lvalue());
+                &mut __tmp_6
             })
             .bind_lvalue_const()
         ))
     };
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     {
-        let mut __tmp_7: RandomAccessIterator<i32>;
+        let mut __tmp_8: RandomAccessIterator<i32>;
         {
-            let mut __tmp_6 = { CxxVector::begin((&mut v).bind_lvalue()) };
+            let mut __tmp_7 = { CxxVector::begin((&mut v).bind_lvalue()) };
             let mut __n: isize = 0;
             Subtraction::subtraction(
                 &raw mut __n,
                 (&(*{
-                    __tmp_7 = CxxVector::end((&mut v).bind_lvalue());
-                    &mut __tmp_7
+                    __tmp_8 = CxxVector::end((&mut v).bind_lvalue());
+                    &mut __tmp_8
                 }))
                     .bind_lvalue_const(),
-                (&__tmp_6).bind_lvalue_const(),
+                (&__tmp_7).bind_lvalue_const(),
             );
             let __at = |__i: isize| -> LvalueRef<i32> {
                 Subscripting::subscripting(
-                    (&__tmp_6).bind_lvalue_const(),
+                    (&__tmp_7).bind_lvalue_const(),
                     (&__i).bind_lvalue_const(),
                 )
             };
@@ -101,22 +105,22 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_9: RandomAccessIterator<i32>;
+        let mut __tmp_10: RandomAccessIterator<i32>;
         {
-            let mut __tmp_8 = { CxxVector::begin((&mut v).bind_lvalue()) };
+            let mut __tmp_9 = { CxxVector::begin((&mut v).bind_lvalue()) };
             let mut __n: isize = 0;
             Subtraction::subtraction(
                 &raw mut __n,
                 (&(*{
-                    __tmp_9 = CxxVector::end((&mut v).bind_lvalue());
-                    &mut __tmp_9
+                    __tmp_10 = CxxVector::end((&mut v).bind_lvalue());
+                    &mut __tmp_10
                 }))
                     .bind_lvalue_const(),
-                (&__tmp_8).bind_lvalue_const(),
+                (&__tmp_9).bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut i32 {
                 Subscripting::subscripting(
-                    (&__tmp_8).bind_lvalue_const(),
+                    (&__tmp_9).bind_lvalue_const(),
                     (&__i).bind_lvalue_const(),
                 )
                 .as_ptr()

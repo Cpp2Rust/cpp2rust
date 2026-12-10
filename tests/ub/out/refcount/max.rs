@@ -12,36 +12,54 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Ptr<i32> = {
-        let mut __tmp_0: Value<i32>;
         let mut __tmp_1: Value<i32>;
-        ({
-            __tmp_0 = Rc::new(RefCell::new(2));
-            __tmp_1 = Rc::new(RefCell::new(1));
-            if LessThanComparable::is_less(
-                __tmp_0.as_pointer().clone().bind_lvalue_const(),
-                __tmp_1.as_pointer().clone().bind_lvalue_const(),
-            ) {
-                __tmp_0.as_pointer()
-            } else {
+        let mut __tmp_3: Value<i32>;
+        match (
+            {
+                __tmp_1 = Rc::new(RefCell::new(1));
                 __tmp_1.as_pointer()
+            },
+            {
+                __tmp_3 = Rc::new(RefCell::new(2));
+                __tmp_3.as_pointer()
+            },
+        ) {
+            (__tmp_0, __tmp_2) => {
+                if LessThanComparable::is_less(
+                    (__tmp_2).clone().clone().bind_lvalue_const(),
+                    (__tmp_0).clone().clone().bind_lvalue_const(),
+                ) {
+                    (__tmp_2).clone()
+                } else {
+                    (__tmp_0).clone()
+                }
             }
-        })
+        }
     };
     let b: Ptr<i32> = {
-        let mut __tmp_2: Value<i32>;
-        let mut __tmp_3: Value<i32>;
-        ({
-            __tmp_2 = Rc::new(RefCell::new(1));
-            __tmp_3 = Rc::new(RefCell::new(2));
-            if LessThanComparable::is_less(
-                __tmp_2.as_pointer().clone().bind_lvalue_const(),
-                __tmp_3.as_pointer().clone().bind_lvalue_const(),
-            ) {
-                __tmp_3.as_pointer()
-            } else {
-                __tmp_2.as_pointer()
+        let mut __tmp_5: Value<i32>;
+        let mut __tmp_7: Value<i32>;
+        match (
+            {
+                __tmp_5 = Rc::new(RefCell::new(1));
+                __tmp_5.as_pointer()
+            },
+            {
+                __tmp_7 = Rc::new(RefCell::new(2));
+                __tmp_7.as_pointer()
+            },
+        ) {
+            (__tmp_4, __tmp_6) => {
+                if LessThanComparable::is_less(
+                    (__tmp_4).clone().clone().bind_lvalue_const(),
+                    (__tmp_6).clone().clone().bind_lvalue_const(),
+                ) {
+                    (__tmp_6).clone()
+                } else {
+                    (__tmp_4).clone()
+                }
             }
-        })
+        }
     };
     return (({ (a.read()) } == { (b.read()) }) as i32);
 }
