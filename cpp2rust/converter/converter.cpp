@@ -311,6 +311,12 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
   auto *declarations =
       extended ? materialized_temp_bindings_ : full_expression_temporaries_;
   assert(declarations && "temporary outside the scope of its lifetime");
+  if (auto value_type =
+          IgnoreTransparentStdCall(ctx_, init)->IgnoreImplicit()->getType();
+      NeedsImplicitScalarCast(ctx_, value_type,
+                              bound_type.getNonReferenceType())) {
+    bound_type = ctx_.getLValueReferenceType(value_type);
+  }
   auto type = bound_type.getNonReferenceType();
   bool is_static = extended && in_const_initializer_;
   Temporary temporary{.name = NewTempName()};
@@ -349,7 +355,8 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       *declarations += std::format("static {}{} : {} = {};", static_mut, name,
                                    storage_type, value);
     } else {
-      *declarations += std::format("temporary!({}: {});", name, storage_type);
+      *declarations += std::format("temporary!({}: {} = {});", name,
+                                   storage_type, PlacementStorageValue(type));
       temporary.binding = std::format("temporary!({} = {})", name, value);
     }
   }
