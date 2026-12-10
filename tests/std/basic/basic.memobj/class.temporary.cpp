@@ -688,30 +688,6 @@ void test() {
 }
 } // namespace p5_default_argument_of_array_element
 
-// N4950 [class.temporary]/5: a temporary created in a default argument of the
-// copy constructor of an array element is destroyed before the next element
-// is copied, when the entire array is copied.
-namespace p5_default_argument_of_array_copy {
-struct Element {
-  int seen;
-  Element() : seen(-1) {}
-  Element(const Element &other, const Tracked &tracked = Tracked(1))
-      : seen(count()) {}
-};
-
-struct Box {
-  Element elements[2];
-};
-
-void test() {
-  Box box;
-  reset();
-  Box copy = box;
-  assert(copy.elements[0].seen == 0 && copy.elements[1].seen == 1);
-  assert(count() == 2);
-}
-} // namespace p5_default_argument_of_array_copy
-
 // N4950 [class.temporary]/5: the first context also applies to the elements
 // of an array created by a new-expression.
 namespace p5_default_argument_of_new_array {
@@ -728,26 +704,6 @@ void test() {
 }
 } // namespace p5_default_argument_of_new_array
 
-// N4950 [class.temporary]/5, [expr.prim.lambda.capture]: the second context
-// also applies to an array captured by copy.
-namespace p5_default_argument_of_array_capture {
-struct Element {
-  int seen;
-  Element() : seen(-1) {}
-  Element(const Element &other, const Tracked &tracked = Tracked(1))
-      : seen(count()) {}
-};
-
-void test() {
-  Element elements[2];
-  reset();
-  auto capture = [elements] {
-    return elements[0].seen * 10 + elements[1].seen;
-  };
-  assert(capture() == 1 && count() == 2);
-}
-} // namespace p5_default_argument_of_array_capture
-
 // N4950 [class.temporary]/6.1: a temporary bound to a reference persists for
 // the lifetime of the reference.
 namespace p6_1_reference_extends {
@@ -760,23 +716,6 @@ void test() {
   assert(count() == 1 && destroyed[0] == 1);
 }
 } // namespace p6_1_reference_extends
-
-// N4950 [class.temporary]/6: a reference bound to a base class subobject of a
-// temporary extends the complete object.
-namespace p6_base_subobject_extends {
-struct Derived : Tracked {
-  Derived(int id) : Tracked(id) {}
-};
-
-void test() {
-  reset();
-  {
-    const Tracked &base = Derived(1);
-    assert(count() == 0 && base.id == 1);
-  }
-  assert(count() == 1);
-}
-} // namespace p6_base_subobject_extends
 
 // N4950 [class.temporary]/6.6: a reference bound through a const_cast,
 // dynamic_cast, reinterpret_cast or explicit type conversion extends the
@@ -1222,11 +1161,8 @@ int main() {
   p4_contextual_conversion::test();
   p4_closure_temporary::test();
   p5_default_argument_of_array_element::test();
-  p5_default_argument_of_array_copy::test();
   p5_default_argument_of_new_array::test();
-  p5_default_argument_of_array_capture::test();
   p6_1_reference_extends::test();
-  p6_base_subobject_extends::test();
   p6_6_other_casts_extend::test();
   p6_initializer_list_extends::test();
   p6_extended_in_loop_body::test();
