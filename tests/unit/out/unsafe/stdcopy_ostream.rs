@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __tmp_0 = { RandomAccessIterator::Vec(str.as_mut_ptr()) };
             let mut __tmp_1 = { RandomAccessIterator::Vec(str.as_mut_ptr().add(str.len() - 1)) };
-            let mut __tmp_2 = { ofs as *mut ::std::fs::File };
+            let mut __tmp_2 = { &mut ofs };
             let mut __it = (__tmp_0).clone();
             let __out = &mut *__tmp_2;
             let mut __bytes: Vec<u8> = Vec::new();
