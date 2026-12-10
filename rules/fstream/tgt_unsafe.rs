@@ -38,7 +38,7 @@ fn f3(a0: *mut ::std::fs::File) -> *mut ::std::fs::File {
 }
 
 fn f4(a0: *const ::std::fs::File) -> *mut ::std::fs::File {
-    a0 as *mut ::std::fs::File
+    (a0 as *mut ::std::fs::File)
 }
 unsafe fn f5(a0: *const libc::c_char) -> ::std::fs::File {
     use ::std::os::unix::ffi::OsStrExt;
