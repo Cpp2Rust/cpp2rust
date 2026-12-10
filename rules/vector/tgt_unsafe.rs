@@ -60,7 +60,7 @@ unsafe fn f47(a0: *mut bool) -> bool {
 }
 
 unsafe fn f60<
-    T1: MoveAssignable + Destructible + ZeroInitialization,
+    T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -82,7 +82,7 @@ unsafe fn f63<T1, T2: DefaultConstructible>(ret: *mut CxxVector<T1, T2>) {
 }
 
 unsafe fn f64<
-    T1: Destructible + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -99,7 +99,7 @@ unsafe fn f66<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> &'a mu
 }
 
 unsafe fn f67<
-    T1: DefaultConstructible + ZeroInitialization,
+    T1: ValueInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: *mut CxxVector<T1, T2>,
@@ -121,7 +121,7 @@ unsafe fn f70<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
 }
 
 unsafe fn f71<
-    T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -135,7 +135,7 @@ unsafe fn f72<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<
 }
 
 unsafe fn f73<
-    T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -145,7 +145,7 @@ unsafe fn f73<
 }
 
 unsafe fn f74<
-    T1: Destructible + DefaultConstructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + ValueInitialization + Cpp17MoveInsertable<T2>,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -155,7 +155,7 @@ unsafe fn f74<
 }
 
 unsafe fn f75<
-    T1: Destructible + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -168,7 +168,7 @@ unsafe fn f76<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<
 }
 
 unsafe fn f77<
-    T1: Destructible + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -190,7 +190,7 @@ unsafe fn f78<
 }
 
 unsafe fn f79<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -201,7 +201,7 @@ unsafe fn f79<
 }
 
 unsafe fn f80<
-    T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -224,7 +224,7 @@ unsafe fn f92<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
-        + Destructible
+        + Cpp17Erasable<T2>
         + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + DefaultConstructible,
     T3: CppInputIterator<T4>,
@@ -275,7 +275,7 @@ unsafe fn f101<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
-        + Destructible
+        + Cpp17Erasable<T2>
         + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
     T3: CppInputIterator<T4>,
@@ -292,7 +292,7 @@ unsafe fn f101<
 }
 
 unsafe fn f102<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -304,7 +304,7 @@ unsafe fn f102<
 
 unsafe fn f103<
     'a,
-    T1: Destructible + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -323,7 +323,7 @@ unsafe fn f104<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessI
 
 unsafe fn f105<
     'a,
-    T1: Destructible + CopyConstructible + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -337,7 +337,7 @@ where
 }
 
 unsafe fn f106<
-    T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -364,7 +364,7 @@ unsafe fn f110<
 
 unsafe fn f114<
     'a,
-    T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -377,7 +377,7 @@ unsafe fn f114<
 }
 
 unsafe fn f122<
-    T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -389,7 +389,7 @@ unsafe fn f122<
 }
 
 unsafe fn f115<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -401,7 +401,7 @@ unsafe fn f115<
 }
 
 unsafe fn f116<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -451,7 +451,7 @@ unsafe fn f126<T1, T2: CopyConstructible>(ret: *mut CxxVector<T1, T2>, a0: Lvalu
 }
 
 unsafe fn f127<
-    T1: DefaultConstructible + ZeroInitialization,
+    T1: ValueInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: *mut CxxVector<T1, T2>,
