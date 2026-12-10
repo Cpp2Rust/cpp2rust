@@ -36,7 +36,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     let s: Value<StackArray> = Rc::new(RefCell::new(StackArray {
-        arr: Box::new([(x.as_pointer()), (x.as_pointer()), (x.as_pointer())]),
+        arr: Box::<[_]>::from([(x.as_pointer()), (x.as_pointer()), (x.as_pointer())]),
     }));
     ({ IncrementAll_0(s.as_pointer()) });
     assert!(({ ((*x.borrow()) == 3) }));

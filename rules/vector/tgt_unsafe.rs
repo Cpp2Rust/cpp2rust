@@ -59,7 +59,7 @@ unsafe fn f47(a0: *mut bool) -> bool {
     *a0
 }
 
-unsafe fn f60<T1: MoveAssignable + Destructible + ZeroInitialization, T2>(
+unsafe fn f60<T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization, T2>(
     ret: *mut RandomAccessIterator<T1>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
@@ -79,7 +79,7 @@ unsafe fn f63<T1, T2>(ret: *mut CxxVector<T1, T2>) {
     DefaultConstructible::default_constructor(ret)
 }
 
-unsafe fn f64<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<CxxVector<T1, T2>>) {
+unsafe fn f64<T1: Cpp17Erasable<T2> + ZeroInitialization, T2>(a0: LvalueRef<CxxVector<T1, T2>>) {
     CxxVector::pop_back(a0)
 }
 
@@ -107,7 +107,7 @@ unsafe fn f70<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
     CxxVector::capacity(a0)
 }
 
-unsafe fn f71<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
+unsafe fn f71<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
@@ -118,21 +118,21 @@ unsafe fn f72<T1, T2>(ret: *mut RandomAccessIterator<T1>, a0: LvalueRef<CxxVecto
     ret.write(CxxVector::begin(a0))
 }
 
-unsafe fn f73<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
+unsafe fn f73<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<T1>,
 ) {
     CxxVector::push_back_rvalue(a0, a1)
 }
 
-unsafe fn f74<T1: Destructible + ValueInitialization + Cpp17MoveInsertable<T2>, T2>(
+unsafe fn f74<T1: Cpp17Erasable<T2> + ValueInitialization + Cpp17MoveInsertable<T2>, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
     CxxVector::resize(a0, a1)
 }
 
-unsafe fn f75<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<CxxVector<T1, T2>>) {
+unsafe fn f75<T1: Cpp17Erasable<T2> + ZeroInitialization, T2>(a0: LvalueRef<CxxVector<T1, T2>>) {
     CxxVector::clear(a0)
 }
 
@@ -141,7 +141,7 @@ unsafe fn f76<T1, T2>(ret: *mut RandomAccessIterator<T1>, a0: LvalueRef<CxxVecto
 }
 
 unsafe fn f77<
-    T1: Destructible + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2,
 >(
     ret: *mut RandomAccessIterator<T1>,
@@ -161,7 +161,7 @@ unsafe fn f78<T1: CopyConstructible + ZeroInitialization, T2>(
 }
 
 unsafe fn f79<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2,
 >(
     ret: *mut RandomAccessIterator<T1>,
@@ -172,7 +172,7 @@ unsafe fn f79<
     ret.write(CxxVector::insert(a0, a1, a2))
 }
 
-unsafe fn f80<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2>(
+unsafe fn f80<T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T1>>,
 ) {
@@ -190,16 +190,18 @@ unsafe fn f92<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
-        + Destructible
+        + Cpp17Erasable<T2>
         + ZeroInitialization,
     T2,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
     ret: *mut CxxVector<T1, T2>,
     a0: ParameterObject<T3>,
     a1: ParameterObject<T3>,
-) {
+) where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     Constructor::constructor(ret, ());
     let mut __pos = CxxVector::<T1, T2>::end(ret.bind_lvalue());
     CxxVector::<T1, T2>::insert_iterators(
@@ -239,10 +241,10 @@ unsafe fn f101<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
-        + Destructible
+        + Cpp17Erasable<T2>
         + ZeroInitialization,
     T2,
-    T3: CppInputIterator<T4>,
+    T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
     ret: *mut RandomAccessIterator<T1>,
@@ -250,7 +252,9 @@ unsafe fn f101<
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<T3>,
     a3: ParameterObject<T3>,
-) {
+) where
+    T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
+{
     ret.write(CxxVector::insert_iterators(
         a0,
         a1,
@@ -260,7 +264,7 @@ unsafe fn f101<
     ))
 }
 
-unsafe fn f102<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2>(
+unsafe fn f102<T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,
@@ -268,7 +272,7 @@ unsafe fn f102<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, 
     CxxVector::resize_value(a0, a1, a2)
 }
 
-unsafe fn f103<'a, T1: Destructible, T2>(
+unsafe fn f103<'a, T1: Cpp17Erasable<T2>, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
 ) -> &'a mut CxxVector<T1, T2> {
@@ -283,7 +287,7 @@ unsafe fn f104<T1, T2>(
     ret.write(CxxVector::end_const(a0))
 }
 
-unsafe fn f105<'a, T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
+unsafe fn f105<'a, T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> &'a mut CxxVector<T1, T2> {
@@ -291,7 +295,7 @@ unsafe fn f105<'a, T1: Destructible + CopyConstructible + ZeroInitialization, T2
     &mut *a0.as_ptr()
 }
 
-unsafe fn f106<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
+unsafe fn f106<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     CxxVector::shrink_to_fit(a0)
@@ -308,7 +312,7 @@ unsafe fn f110<T1: CopyConstructible + ZeroInitialization, T2>(
     CopyConstructible::copy_constructor(ret, a0)
 }
 
-unsafe fn f114<'a, T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
+unsafe fn f114<'a, T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) -> &'a mut T1 {
@@ -318,7 +322,7 @@ unsafe fn f114<'a, T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitializati
     &mut *__elem
 }
 
-unsafe fn f122<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
+unsafe fn f122<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) {
@@ -328,7 +332,7 @@ unsafe fn f122<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, 
 }
 
 unsafe fn f115<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2,
 >(
     ret: *mut RandomAccessIterator<T1>,
@@ -341,7 +345,7 @@ unsafe fn f115<
 }
 
 unsafe fn f116<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2,
 >(
     ret: *mut RandomAccessIterator<T1>,
@@ -385,4 +389,103 @@ unsafe fn f124<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -
 
 unsafe fn f125<T1>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
     *CxxVector::element_const(a0, a1)
+}
+
+unsafe fn f126<T1: Cpp17EqualityComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+unsafe fn f127<T1: Cpp17EqualityComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    NotEqualComparable::is_not_equal(a0, a1)
+}
+
+unsafe fn f128<T1: LessThanComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    LessThanComparable::is_less(a0, a1)
+}
+
+unsafe fn f129<T1: LessThanComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    GreaterThanComparable::is_greater(a0, a1)
+}
+
+unsafe fn f130<T1: LessThanComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    LessEqualComparable::is_less_equal(a0, a1)
+}
+
+unsafe fn f131<T1: LessThanComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    GreaterEqualComparable::is_greater_equal(a0, a1)
+}
+
+unsafe fn f132<T1: Cpp17EqualityComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    !Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+unsafe fn f133<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lt(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f134<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gt(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f135<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lteq(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f136<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gteq(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f137<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> SynthThreeWayResult<T1>
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    CxxVector::compare_three_way(a0, a1)
 }

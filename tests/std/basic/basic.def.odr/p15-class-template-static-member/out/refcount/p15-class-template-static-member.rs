@@ -70,7 +70,7 @@ impl Destructible for LifetimeTracked {
 }
 thread_local!(
     pub static member_4: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());
@@ -89,7 +89,7 @@ thread_local!(
 pub struct HasStaticMember_int_ {}
 thread_local!(
     pub static member_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());

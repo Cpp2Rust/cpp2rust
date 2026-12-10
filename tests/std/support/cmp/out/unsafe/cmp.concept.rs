@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_defaulted_three_way_Version {
     pub major: i32,
@@ -120,6 +121,7 @@ pub static mut three_way_calls_1: std::cell::LazyCell<i32> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_user_written_three_way_Money {
     pub cents: i32,
@@ -212,6 +214,7 @@ pub unsafe fn test_2() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_weaker_category_Temperature {
     pub degrees: f64,

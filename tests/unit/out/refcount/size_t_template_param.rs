@@ -54,10 +54,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a1: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::new([1_usize, 2_usize, 3_usize])));
+    let a1: Value<Box<[usize]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([1_usize, 2_usize, 3_usize])));
     assert!((({ array_ref_0((a1.decay()).reinterpret_cast::<u64>(),) }) == 3_u64));
     assert!(({ ((*a1.borrow())[(0) as usize] == 2_usize) }));
-    let a2: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::new([4_usize, 5_usize])));
+    let a2: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::<[_]>::from([4_usize, 5_usize])));
     object!(
         pc,
         PtrCtor_unsigned_long_::constructor_1(Pointer::bind(

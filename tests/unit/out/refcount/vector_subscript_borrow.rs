@@ -24,7 +24,7 @@ fn main_0() -> i32 {
         (v.clone()),
         (
             4_usize,
-            (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const()
+            ((Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const()
         )
     ));
     object!(items, CxxVector<u32>, |items| Constructor::constructor(

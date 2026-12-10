@@ -444,11 +444,11 @@ clang::QualType iteratorElementType(clang::ASTContext &ctx,
   if (auto *array = ctx.getAsArrayType(iterator)) {
     return array->getElementType().getUnqualifiedType();
   }
-  auto [rule, bindings] = Search(ctx, iterator);
-  assert(rule && !bindings.empty() &&
-         bindings[0].getKind() == clang::TemplateArgument::Type &&
-         "iterator type rule declares no element generic T1");
-  return bindings[0].getAsType();
+  auto *traits =
+      RuleDecls::IteratorTraits(*sema_, iterator, clang::SourceLocation());
+  assert(traits && "iterator has no std::iterator_traits");
+  return RuleDecls::IteratorTraitsMember(*sema_, traits, "value_type")
+      .getCanonicalType();
 }
 
 clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,

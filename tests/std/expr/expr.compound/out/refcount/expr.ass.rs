@@ -60,7 +60,7 @@ pub fn test_1() {
         .with_mut(|__v| *__v = *__v + 10)
     };
     assert!(({ ((*c.borrow()) == 12) }));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut i: i32 = 0;
     (match ({ 9 }, arr.decay().offset(i.postfix_inc())) {
         (__tmp_11, __tmp_10) => {

@@ -13,6 +13,7 @@ thread_local!(
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -51,7 +52,9 @@ impl CopyAssignable for Partial {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Copyable, Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct NonConstAssign {
@@ -78,7 +81,17 @@ impl Default for NonConstAssign {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    TriviallyDestructible,
+    CopyConstructible,
+    Movable,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct RefQualified {
@@ -102,7 +115,9 @@ impl Default for RefQualified {
         { RefQualified { mark: 0 } }
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Holder {
@@ -122,6 +137,7 @@ thread_local!(
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -146,7 +162,9 @@ impl CopyCounted {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(12)]
 pub struct HasCopyCounted {
@@ -191,7 +209,13 @@ thread_local!(
     pub static swap_copies_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    TypeTraits, CppRecord, DefaultInitializable, MoveConstructible, Swappable, Constructors,
+    TypeTraits,
+    CppRecord,
+    DefaultInitializable,
+    TriviallyDestructible,
+    MoveConstructible,
+    Swappable,
+    Constructors,
 )]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Swapped >>)]
@@ -237,7 +261,9 @@ impl MoveAssignable for Swapped {
         Ptr::clone(&this.clone())
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(4)]
 pub struct HoldsSwapped {
@@ -254,6 +280,7 @@ impl HoldsSwapped {}
     CppRecord,
     VaArg,
     Destructible,
+    TriviallyDestructible,
     CopyConstructible,
     MoveConstructible,
     Swappable,
@@ -292,7 +319,17 @@ impl Default for VoidAssign {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -332,11 +369,16 @@ fn main_0() -> i32 {
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
     assign!(a = a);
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
-    ({
-        let _o: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Partial::constructor_1(_o.as_pointer(), 9, 900);
-        assign!(a = _o)
-    });
+    {
+        temporary!(__tmp_0: Value<Partial > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_0,
+                Partial::constructor_1(__tmp_0.as_pointer(), 9, 900)
+            );
+            assign!(a = __tmp_0)
+        })
+    };
     assert!(({ (*a.borrow()).v } == 9) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 4));
     let ra: Ptr<Partial> = a.as_pointer();
@@ -414,13 +456,10 @@ fn main_0() -> i32 {
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        CxxVector::push_back_rvalue(
-            (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
+        ((Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
+    );
     assign!(e2 = e1);
     assert!(
         ((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
@@ -431,11 +470,19 @@ fn main_0() -> i32 {
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
-    ({
-        let _o: Value<Swapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Swapped::constructor_2(_o.as_pointer(), LvalueRef::bind(sw2.as_pointer()));
-        Swapped::copy_assign(sw1.as_pointer(), ParameterObject::bind(_o.as_pointer()))
-    });
+    {
+        temporary!(__tmp_1: Value<Swapped > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_1,
+                Swapped::constructor_2(__tmp_1.as_pointer(), LvalueRef::bind(sw2.as_pointer()))
+            );
+            Swapped::copy_assign(
+                sw1.as_pointer(),
+                ParameterObject::bind(__tmp_1.as_pointer()),
+            )
+        })
+    };
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));
     object!(hs1, HoldsSwapped, |hs1| {
         Swapped::constructor_1(field_ptr!(hs1.clone(), s), 3);

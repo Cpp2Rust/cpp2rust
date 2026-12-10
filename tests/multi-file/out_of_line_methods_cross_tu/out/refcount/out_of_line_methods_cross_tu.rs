@@ -20,7 +20,7 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]

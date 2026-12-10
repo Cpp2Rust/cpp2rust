@@ -93,8 +93,25 @@ fn main_0() -> i32 {
     assert!(({ S::to_bool(s.as_pointer(),) }) && (!({ S::to_bool(z.as_pointer(),) })));
     let st: Value<Static> = Rc::new(RefCell::new(<Static>::default()));
     assert!((({ Static::operator_call(6, 7,) }) == 42));
-    assert!((({ S::operator_call_1(Rc::new(RefCell::new(S { v: 5 })).as_pointer(),) }) == 5));
-    assert!((({ S::operator_call_3(Rc::new(RefCell::new(S { v: 5 })).as_pointer(), 1, 1,) }) == 7));
+    {
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({ S::operator_call_1(temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 5 }))),) })
+                == 5)
+        )
+    };
+    {
+        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                S::operator_call_3(
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 5 }))),
+                    1,
+                    1,
+                )
+            }) == 7)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

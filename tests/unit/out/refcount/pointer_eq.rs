@@ -18,7 +18,7 @@ fn main_0() -> i32 {
     let y: Value<i32> = Rc::new(RefCell::new(5));
     let mut p3: Ptr<i32> = (y.as_pointer());
     assert!(({ (p1).clone() } != { (p3).clone() }));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut p: Ptr<i32> = arr.decay();
     assert!(({ (p).clone() } == { arr.decay() }));
     assert!(({ p.offset((1) as isize) } == { (arr.decay().offset(1)) }));

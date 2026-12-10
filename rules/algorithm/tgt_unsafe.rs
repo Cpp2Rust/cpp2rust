@@ -190,7 +190,11 @@ unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>
     }
 }
 
-unsafe fn f12<T1: CppInputIterator<T2>, T2: Clone>(
+unsafe fn f12<
+    T1: CppInputIterator<T3>,
+    T2: ZeroInitialization,
+    T3: AssignableFrom<LvalueRef<Const<T2>>>,
+>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: T2,
@@ -198,7 +202,10 @@ unsafe fn f12<T1: CppInputIterator<T2>, T2: Clone>(
     let __it = a0.as_ptr();
     let __last = a1.as_ptr();
     while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) {
-        *Indirection::indirection(__it.bind_lvalue_const()).as_ptr() = Clone::clone(&a2);
+        T3::assign_from(
+            Indirection::indirection(__it.bind_lvalue_const()).as_ptr(),
+            &a2 as *const T2,
+        );
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
 }
@@ -206,8 +213,8 @@ unsafe fn f12<T1: CppInputIterator<T2>, T2: Clone>(
 unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
-    a2: &mut ::std::fs::File,
-) -> ::std::fs::File {
+    a2: *mut ::std::fs::File,
+) -> *mut ::std::fs::File {
     let __it = a0.as_ptr();
     let __last = a1.as_ptr();
     let __out = &mut *a2;
@@ -217,7 +224,7 @@ unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
     __out.write_all(&__bytes);
-    __out.try_clone().unwrap()
+    a2
 }
 
 unsafe fn f14<T1: Copy, T2>(a0: *mut T1, a1: *mut T1, a2: T2)

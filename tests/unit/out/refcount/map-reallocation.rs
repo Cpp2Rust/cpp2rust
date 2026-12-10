@@ -14,14 +14,14 @@ fn main_0() -> i32 {
     let mut N: i32 = 10000;
     let sentinel: Value<i32> = Rc::new(RefCell::new((N / 2)));
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let __rhs = (*sentinel.borrow());
     ({ (*m.borrow_mut()).subscript(sentinel.as_pointer(), || 0_i32) }).write(__rhs);
-    object!(it, BidirectionalIterator<(Value<i32>, Value<i32>)>, |it| {
-        (it.clone()).write(
-            m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&sentinel.as_pointer())),
-        )
-    });
+    let it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
+        m.as_pointer()
+            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&sentinel.as_pointer())),
+    ));
     let mut p: Ptr<i32> = ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
         .as_pointer()
         .upgrade()
@@ -121,30 +121,18 @@ fn main_0() -> i32 {
     assert!(((p.read()) == 57005));
     assert!(({ ((*m.borrow()).len() == (((N + 1) as u32) as usize)) }));
     let mut prev: i32 = -1_i32;
-    'loop_: for __begin1 in Iterator::new(
-        {
-            let __v: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ) {
-        let pair: Ptr<(Value<i32>, Value<i32>)> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { prev }) }));
-        prev = (*(*pair.upgrade().deref()).0.borrow());
+    {
+        'loop_: for __begin1 in Iterator::new(
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
+        ) {
+            let pair: Ptr<(Value<i32>, Value<i32>)> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { prev }) }));
+            prev = (*(*pair.upgrade().deref()).0.borrow());
+        }
     }
     return 0;
 }

@@ -11,17 +11,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        let __tmp_0: Value<CxxInitializerList<i32>>;
-        Constructor::constructor(
-            (v.clone()),
-            (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
-                __tmp_0.as_pointer()
-            })
-            .bind_parameter_object(),),
-        )
-    });
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
@@ -38,8 +36,14 @@ fn main_0() -> i32 {
             return ((CxxVector::size((v.as_pointer()).bind_lvalue_const())) as i32);
         }
     )));
+    let _dtor_f =
+        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let g: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).copy_from()));
+    let _dtor_g =
+        std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
+    let _dtor_h =
+        std::mem::DropGuard::new(h.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ (({ (*g.borrow()).call() }) == 2) }));
     assert!(({ (({ (*h.borrow()).call() }) == 2) }));
     assert!(({ (({ (*f.borrow()).call() }) == 0) }));
@@ -56,7 +60,11 @@ fn main_0() -> i32 {
             };
         }
     )));
+    let _dtor_p =
+        std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let q: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*p.borrow()).move_from()));
+    let _dtor_q =
+        std::mem::DropGuard::new(q.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ (({ (*q.borrow()).call() }) == 5) }));
     assert!(({ (({ (*p.borrow()).call() }) == 0) }));
     let n: Value<i32> = Rc::new(RefCell::new(0));

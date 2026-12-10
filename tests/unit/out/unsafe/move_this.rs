@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Chain >>)]
 #[constructor(constructor_3, RvalueRef<Chain >)]
@@ -72,12 +72,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     object!(c, Chain, |c| {
-        let mut __tmp_0: Chain = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: Chain = ZeroInitialization::zero_init());
         Chain::take(
-            &mut (*({
-                Chain::constructor_1(&raw mut __tmp_0, 10);
-                &mut __tmp_0
-            })),
+            &mut (*(temporary!(__tmp_0, Chain::constructor_1(&raw mut __tmp_0, 10)))),
             c,
         )
     });
@@ -85,13 +82,21 @@ unsafe fn main_0() -> i32 {
     object!(d, Chain, |d| Chain::copy(&raw const c, d,));
     assert!(((d.v) == (111)) && ((c.v) == (11)));
     object!(g, Chain::constructor_1(20));
-    assert!(
-        (({
-            let mut _c: Chain = ZeroInitialization::zero_init();
-            Chain::constructor_3(&raw mut _c, RvalueRef::bind(Chain::self_(&raw mut g)));
-            consume_0(ParameterObject::bind(&mut _c))
-        }) == (21))
-    );
+    {
+        temporary!(__tmp_1: Chain = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(
+                    __tmp_1,
+                    Chain::constructor_3(
+                        &raw mut __tmp_1,
+                        RvalueRef::bind(Chain::self_(&raw mut g,))
+                    )
+                );
+                consume_0(ParameterObject::bind(&mut __tmp_1))
+            }) == (21))
+        )
+    };
     object!(e, Chain::constructor_1(30));
     object!(f, Chain, |f| Chain::take(&raw mut e, f,));
     assert!(((f.v) == (31)) && ((e.v) == (0)));

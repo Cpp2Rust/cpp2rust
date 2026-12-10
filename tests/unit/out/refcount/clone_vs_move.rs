@@ -82,7 +82,7 @@ fn main_0() -> i32 {
         x: 1,
         y: x1.as_pointer(),
         z: (x1.as_pointer()),
-        a: Box::new([0, 1, 2]),
+        a: Box::<[_]>::from([0, 1, 2]),
         bar: Bar { w: 10 },
     };
     assert!((f1.x == 1));
@@ -190,18 +190,15 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 {
-                    let __tmp_1: Value<CxxVector<i32>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    match ({
-                        Constructor::constructor((__tmp_1.as_pointer()), (10_usize,));
-                        __tmp_1.as_pointer()
-                    },)
-                    {
-                        (__tmp_0,) => CxxVector::push_back_rvalue(
-                            (m1.as_pointer()).bind_lvalue(),
-                            ((__tmp_0).clone()).bind_rvalue(),
-                        ),
-                    }
+                    temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    CxxVector::push_back_rvalue(
+                        (m1.as_pointer()).bind_lvalue(),
+                        (temporary!(
+                            __tmp_0,
+                            Constructor::constructor((__tmp_0.as_pointer()), (10_usize,))
+                        ))
+                        .bind_rvalue(),
+                    )
                 };
             }
             i.prefix_inc();
@@ -337,6 +334,8 @@ fn main_0() -> i32 {
         }
     }
     let map1: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_map1 =
+        std::mem::DropGuard::new(map1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < N) {
@@ -413,6 +412,8 @@ fn main_0() -> i32 {
         })),
         Rc::new(RefCell::new(0)),
     )));
+    let _dtor_pair3 =
+        std::mem::DropGuard::new(pair3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     object!(pair4, (Value<CxxVector<i32>>, Value<i32>), |pair4| {
         CopyConstructible::copy_constructor(
             (pair4.clone()).with(|__p| __p.0.as_pointer()),
@@ -423,13 +424,10 @@ fn main_0() -> i32 {
             (*pair3.borrow()).1.as_pointer().bind_lvalue_const(),
         );
     });
-    ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back_rvalue(
-            ({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        ({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue(),
+        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+    );
     (*(*pair4.borrow()).1.borrow_mut()) = 1;
     assert!(
         (CxxVector::size(({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue_const()) == 1_usize)
@@ -439,21 +437,27 @@ fn main_0() -> i32 {
         (CxxVector::size(({ (*pair3.borrow()).0.as_pointer() }).bind_lvalue_const()) == 0_usize)
     );
     assert!(({ ((*(*pair3.borrow()).1.borrow()) == 0) }));
-    let mut s1: Vec<i8> = vec![('a' as i8); (3_usize) as usize]
-        .iter()
-        .cloned()
-        .chain(std::iter::once(0))
-        .collect();
-    let mut s2: Vec<i8> = (s1).clone();
-    s2[0_usize] = ('b' as i8);
-    s2[1_usize] = ('b' as i8);
-    s2[2_usize] = ('b' as i8);
-    assert!(((s2[0_usize] as i32) == (('b' as i8) as i32)));
-    assert!(((s2[1_usize] as i32) == (('b' as i8) as i32)));
-    assert!(((s2[2_usize] as i32) == (('b' as i8) as i32)));
-    assert!(((s1[0_usize] as i32) == (('a' as i8) as i32)));
-    assert!(((s1[1_usize] as i32) == (('a' as i8) as i32)));
-    assert!(((s1[2_usize] as i32) == (('a' as i8) as i32)));
+    let s1: Value<Vec<i8>> = Rc::new(RefCell::new(
+        vec![('a' as i8); (3_usize) as usize]
+            .iter()
+            .cloned()
+            .chain(std::iter::once(0))
+            .collect(),
+    ));
+    let _dtor_s1 =
+        std::mem::DropGuard::new(s1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let s2: Value<Vec<i8>> = Rc::new(RefCell::new((*s1.borrow()).clone()));
+    let _dtor_s2 =
+        std::mem::DropGuard::new(s2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    (*s2.borrow_mut())[0_usize] = ('b' as i8);
+    (*s2.borrow_mut())[1_usize] = ('b' as i8);
+    (*s2.borrow_mut())[2_usize] = ('b' as i8);
+    assert!((({ (*s2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*s2.borrow())[1_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*s2.borrow())[2_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*s1.borrow())[0_usize] } as i32) == (('a' as i8) as i32)));
+    assert!((({ (*s1.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
+    assert!((({ (*s1.borrow())[2_usize] } as i32) == (('a' as i8) as i32)));
     let mut b1: Bar = Bar { w: 1 };
     let mut b2: Bar = Bar { w: 2 };
     b2 = b1;

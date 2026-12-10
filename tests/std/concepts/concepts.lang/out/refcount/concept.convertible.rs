@@ -36,6 +36,7 @@ impl p1_convertible_to_Celsius {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p1_convertible_to_Ratio {
@@ -113,19 +114,21 @@ pub fn test_1() {
     object!(
         converted,
         (Value<p1_convertible_to_Meters>, Value<i32>),
-        |converted| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(3)),
-            Rc::new(RefCell::new(
-                (p1_convertible_to_Ratio {
-                    numerator: 10,
-                    denominator: 5,
-                })
-            ))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_0,) => {
-                {
+        |converted| {
+            temporary!(__tmp_1: Value<(Value<i32>, Value<p1_convertible_to_Ratio>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match (temporary!(
+                __tmp_1 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(3)),
+                    Rc::new(RefCell::new(
+                        (p1_convertible_to_Ratio {
+                            numerator: 10,
+                            denominator: 5,
+                        })
+                    ))
+                )))
+            ),)
+            {
+                (__tmp_0,) => {
                     {
                         let (__return, (__arg0,)) = (
                             (converted.clone()).with(|__p| __p.0.as_pointer()),
@@ -178,35 +181,33 @@ pub fn test_2() {
                 && ((*(*converted.borrow()).1.borrow()) == 2)
         })
     );
-    object!(
-        flags,
-        (Value<bool>, Value<f64>),
-        |flags| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(3)),
-            Rc::new(RefCell::new(4))
-        )))
-        .as_pointer(),)
+    object!(flags, (Value<bool>, Value<f64>), |flags| {
+        temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(
+            __tmp_3 = Rc::new(RefCell::new((
+                Rc::new(RefCell::new(3)),
+                Rc::new(RefCell::new(4))
+            )))
+        ),)
         {
-            (__tmp_1,) => {
+            (__tmp_2,) => {
                 {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (flags.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_1.upgrade().deref()).0.as_pointer(),),
-                        );
-                        __return.write(((__arg0.read()) != 0));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (flags.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_1.upgrade().deref()).1.as_pointer(),),
-                        );
-                        __return.write(((__arg0.read()) as f64));
-                    };
-                }
+                    let (__return, (__arg0,)) = (
+                        (flags.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
+                    );
+                    __return.write(((__arg0.read()) != 0));
+                };
+                {
+                    let (__return, (__arg0,)) = (
+                        (flags.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
+                    );
+                    __return.write(((__arg0.read()) as f64));
+                };
             }
         }
-    );
+    });
     assert!(({ (*(*flags.borrow()).0.borrow()) && ((*(*flags.borrow()).1.borrow()) == 4_f64) }));
 }
 pub fn main() {

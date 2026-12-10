@@ -15,6 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, f64)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         let mut k: i32 = 100;
@@ -29,41 +30,20 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut sum: f64 = 0_f64;
-    'loop_: for __begin1 in Iterator::new(
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.begin());
-            __v
-        },
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.end());
-            __v
-        },
-    ) {
-        let i: *const (i32, f64) =
-            &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        sum += (*i).1;
+    {
+        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+            let i: *const (i32, f64) =
+                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            sum += (*i).1;
+        }
     }
-    'loop_: for __begin1 in Iterator::new(
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.begin());
-            __v
-        },
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.end());
-            __v
-        },
-    ) {
-        object!(
-            i,
-            (i32, f64),
-            |i| match (
-                (Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr()
-                    as *const (i32, f64)),
-            ) {
+    {
+        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+            object!(i, (i32, f64), |i| match ((Indirection::indirection(
+                (__begin1).bind_lvalue_const()
+            )
+            .as_ptr() as *const (i32, f64)),)
+            {
                 (__tmp_0,) => {
                     {
                         CopyConstructible::copy_constructor(
@@ -76,30 +56,18 @@ unsafe fn main_0() -> i32 {
                         );
                     }
                 }
-            }
-        );
-        sum += ((i.0) as f64);
+            });
+            sum += ((i.0) as f64);
+        }
     }
     assert!(((sum) == (7475_f64)));
-    'loop_: for __begin1 in Iterator::new(
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.begin());
-            __v
-        },
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.end());
-            __v
-        },
-    ) {
-        object!(
-            i,
-            (i32, f64),
-            |i| match (
-                (Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr()
-                    as *const (i32, f64)),
-            ) {
+    {
+        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+            object!(i, (i32, f64), |i| match ((Indirection::indirection(
+                (__begin1).bind_lvalue_const()
+            )
+            .as_ptr() as *const (i32, f64)),)
+            {
                 (__tmp_1,) => {
                     {
                         CopyConstructible::copy_constructor(
@@ -112,26 +80,17 @@ unsafe fn main_0() -> i32 {
                         );
                     }
                 }
-            }
-        );
-        i.1 = (-1_i32 as f64);
-        assert!(((i.1) == (-1_i32 as f64)));
+            });
+            i.1 = (-1_i32 as f64);
+            assert!(((i.1) == (-1_i32 as f64)));
+        }
     }
-    'loop_: for __begin1 in Iterator::new(
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.begin());
-            __v
-        },
-        {
-            let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.end());
-            __v
-        },
-    ) {
-        let i: *const (i32, f64) =
-            &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        assert!((((*i).1) != (-1_i32 as f64)));
+    {
+        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+            let i: *const (i32, f64) =
+                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            assert!((((*i).1) != (-1_i32 as f64)));
+        }
     }
     return 0;
 }

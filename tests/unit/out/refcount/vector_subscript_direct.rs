@@ -43,13 +43,10 @@ impl Holder {
     }
 }
 pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
-        CxxVector::push_back_rvalue(
-            ((v).clone()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        ((v).clone()).bind_lvalue(),
+        ((Rc::new(RefCell::new(42))).as_pointer()).bind_rvalue(),
+    );
     return (((CxxVector::size(((v).clone()).bind_lvalue_const())) as i32) - 1);
 }
 pub fn sum_ref_1(v: Ptr<CxxVector<i32>>) -> i32 {
@@ -70,17 +67,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        let __tmp_1: Value<CxxInitializerList<i32>>;
-        Constructor::constructor(
-            (v.clone()),
-            (({
-                __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
-                __tmp_1.as_pointer()
-            })
-            .bind_parameter_object(),),
-        )
-    });
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).write(10);
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 10));
     {
@@ -132,13 +127,10 @@ fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     CxxVector::resize((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 2_usize);
     CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 1_usize).write(6);
-    ({
-        let __tmp_2: Value<Point> = Rc::new(RefCell::new(Point { x: 1, y: 2 }));
-        CxxVector::push_back_rvalue(
-            (field_ptr!(h.as_pointer(), points)).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (field_ptr!(h.as_pointer(), points)).bind_lvalue(),
+        ((Rc::new(RefCell::new(Point { x: 1, y: 2 }))).as_pointer()).bind_rvalue(),
+    );
     field!(
         CxxVector::element((field_ptr!(h.as_pointer(), points)).bind_lvalue(), 0_usize),
         y
@@ -186,42 +178,38 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((grid.clone()))
     });
     {
-        let __tmp_4: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            Constructor::constructor(
-                (__tmp_4.as_pointer()),
-                (
-                    3_usize,
-                    (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
-                ),
-            );
-            __tmp_4.as_pointer()
-        },)
-        {
-            (__tmp_3,) => CxxVector::push_back_rvalue(
-                (grid.as_pointer()).bind_lvalue(),
-                ((__tmp_3).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (grid.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_0,
+                Constructor::constructor(
+                    (__tmp_0.as_pointer()),
+                    (
+                        3_usize,
+                        ((Rc::new(RefCell::new(0))).as_pointer()).bind_lvalue_const()
+                    )
+                )
+            ))
+            .bind_rvalue(),
+        )
     };
     {
-        let __tmp_6: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            Constructor::constructor(
-                (__tmp_6.as_pointer()),
-                (
-                    3_usize,
-                    (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
-                ),
-            );
-            __tmp_6.as_pointer()
-        },)
-        {
-            (__tmp_5,) => CxxVector::push_back_rvalue(
-                (grid.as_pointer()).bind_lvalue(),
-                ((__tmp_5).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (grid.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_1,
+                Constructor::constructor(
+                    (__tmp_1.as_pointer()),
+                    (
+                        3_usize,
+                        ((Rc::new(RefCell::new(0))).as_pointer()).bind_lvalue_const()
+                    )
+                )
+            ))
+            .bind_rvalue(),
+        )
     };
     CxxVector::element(
         (CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),

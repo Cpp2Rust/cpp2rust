@@ -21,7 +21,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let table: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
+    let table: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Entry {
             bits: 1_u8,
             value: 4369_u16,

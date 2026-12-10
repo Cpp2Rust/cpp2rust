@@ -18,6 +18,7 @@ pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     {
         let __p = buf;
         if !__p.is_null() {
+            Destructible::destroy(__p);
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -30,23 +31,28 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(
-        (({
-            let mut _bytes: CxxInitializerList<i32> = CxxInitializerList::new([1, 2, 3]);
-            f_0(ParameterObject::bind(&mut _bytes))
-        }) == (3_usize))
-    );
-    object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_0: CxxInitializerList<i32>;
-        Constructor::constructor(
-            (v),
+    {
+        temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        assert!(
             (({
-                __tmp_0 = CxxInitializerList::new([4, 5, 6]);
-                &mut __tmp_0
-            })
-            .bind_parameter_object(),),
+                temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        (temporary!(__tmp_1 = [1, 2, 3,]) as *const i32),
+                        3
+                    )
+                );
+                f_0(ParameterObject::bind(&mut __tmp_0))
+            }) == (3_usize))
         )
-    });
+    };
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (
+            (&mut (CxxInitializerList::new((&mut ([4, 5, 6,]) as *const i32), 3)))
+                .bind_parameter_object(),
+        )
+    ));
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))
@@ -54,7 +60,9 @@ unsafe fn main_0() -> i32 {
             + (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)))
             == (15))
     );
-    let mut l: CxxInitializerList<i32> = CxxInitializerList::new([7, 8]);
+    temporary!(__tmp_2: [ i32 ; 2] = ZeroInitialization::zero_init());
+    let mut l: CxxInitializerList<i32> =
+        CxxInitializerList::new((temporary!(__tmp_2 = [7, 8,]) as *const i32), 2);
     assert!(((CxxInitializerList::size((&mut l).bind_lvalue_const())) == (2_usize)));
     return 0;
 }

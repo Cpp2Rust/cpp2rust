@@ -84,22 +84,26 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
     {
-        let mut __tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         libc::printf(
             c"%s\n".as_ptr() as *const libc::c_char,
-            ((*{
+            ((*temporary!(
+                __tmp_0,
                 ({
-                    let mut _v: Vec<libc::c_char> = std::slice::from_raw_parts(
-                        c"foo".as_ptr(),
-                        (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1,
-                    )
-                    .to_vec();
-                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut _v))
-                });
-                &mut __tmp_0
-            })
+                    temporary!(
+                        __tmp_1 = std::slice::from_raw_parts(
+                            c"foo".as_ptr(),
+                            (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
+                        )
+                        .to_vec()
+                    );
+                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
+                })
+            ))
             .as_ptr()),
         )
     };

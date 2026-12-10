@@ -48,7 +48,7 @@ impl Outer {
     pub unsafe fn push(this: *mut Self, mut k: i32) {
         CxxVector::push_back_rvalue(
             (&mut (*this).v).bind_lvalue(),
-            (&mut { ((k) + ((*this).x)) }).bind_rvalue(),
+            (&mut ((k) + ((*this).x))).bind_rvalue(),
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -130,20 +130,20 @@ unsafe fn main_0() -> i32 {
     assert!(((Outer::sum(&raw const o,)) == (7)));
     let mut y: i32 = 0;
     {
-        let mut __tmp_1 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_2 = { ((&mut o.items[(1) as usize].a as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_0 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_1 = { ((&mut o.items[(1) as usize].a as *mut i32) as *const ::libc::c_void) };
         if ::std::mem::size_of::<i32>() != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_2, __tmp_1, ::std::mem::size_of::<i32>())
+            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, ::std::mem::size_of::<i32>())
         }
-        __tmp_1
+        __tmp_0
     };
     {
-        let mut __tmp_3 = { ((&mut y as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_4 = { ((&mut o.items[(2) as usize].a as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut y as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_3 = { ((&mut o.items[(2) as usize].a as *mut i32) as *const ::libc::c_void) };
         if ::std::mem::size_of::<i32>() != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_4, __tmp_3, ::std::mem::size_of::<i32>())
+            ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, ::std::mem::size_of::<i32>())
         }
-        __tmp_3
+        __tmp_2
     };
     assert!(((y) == (4)));
     let mut bytes: [u8; 8] = [0_u8; 8];

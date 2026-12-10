@@ -43,7 +43,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     {
-        h.val = Some(Box::new(10)).take();
+        temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
+        {
+            h.val = (*(temporary!(__tmp_0 = Some(Box::new(10))))).take();
+        }
     };
     write_val_1((&mut h as *mut Holder).cast_const(), 42);
     assert!(((read_val_0((&mut h as *mut Holder).cast_const(),)) == (42)));

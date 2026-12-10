@@ -33,7 +33,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut a: Ptr<Element> = Ptr::alloc_array(Box::new([
+    let mut a: Ptr<Element> = Ptr::alloc_array(Box::<[_]>::from([
         Element {
             id: 1_i64,
             value: 10_i64,

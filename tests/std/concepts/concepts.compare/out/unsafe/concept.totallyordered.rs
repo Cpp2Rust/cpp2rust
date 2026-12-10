@@ -111,6 +111,7 @@ pub unsafe fn test_3() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_relations_from_three_way_Level {
     pub depth: i32,
@@ -338,20 +339,54 @@ const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
 pub unsafe fn test_8() {
     let mut cold: p1_one_direction_with_other_type_Temperature =
         p1_one_direction_with_other_type_Temperature { degrees: -5_i32 };
-    assert!(p1_one_direction_with_other_type_Temperature::operator_lt(
-        &raw const cold,
-        &mut 0,
-    ));
-    assert!(
-        !(p1_one_direction_with_other_type_Temperature::operator_lt(&raw const cold, &mut {
-            -10_i32
-        },))
-    );
-    assert!(p1_one_direction_with_other_type_Temperature::operator_ge(
-        &raw const cold,
-        &mut { -5_i32 },
-    ));
-    assert!(!(p1_one_direction_with_other_type_Temperature::operator_ge(&raw const cold, &mut 0,)));
+    {
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        assert!(
+            ({
+                temporary!(__tmp_0 = 0);
+                p1_one_direction_with_other_type_Temperature::operator_lt(
+                    &raw const cold,
+                    &mut __tmp_0,
+                )
+            })
+        )
+    };
+    {
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
+        assert!(
+            !({
+                temporary!(__tmp_1 = -10_i32);
+                p1_one_direction_with_other_type_Temperature::operator_lt(
+                    &raw const cold,
+                    &mut __tmp_1,
+                )
+            })
+        )
+    };
+    {
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        assert!(
+            ({
+                temporary!(__tmp_2 = -5_i32);
+                p1_one_direction_with_other_type_Temperature::operator_ge(
+                    &raw const cold,
+                    &mut __tmp_2,
+                )
+            })
+        )
+    };
+    {
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
+        assert!(
+            !({
+                temporary!(__tmp_3 = 0);
+                p1_one_direction_with_other_type_Temperature::operator_ge(
+                    &raw const cold,
+                    &mut __tmp_3,
+                )
+            })
+        )
+    };
 }
 pub fn main() {
     unsafe {

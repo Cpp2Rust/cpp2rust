@@ -214,10 +214,14 @@ fn f10<
     }
 }
 
-fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(
+fn f12<
+    T1: CppInputIterator<T3>,
+    T2: ByteRepr,
+    T3: AssignableFrom<LvalueRef<Const<T2>>> + ByteRepr,
+>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
-    a2: T2,
+    a2: Ptr<T2>,
 ) {
     let __it = a0;
     let __last = a1;
@@ -225,9 +229,10 @@ fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-            .as_pointer()
-            .write(Clone::clone(&a2));
+        T3::assign_from(
+            Indirection::indirection(__it.as_pointer().bind_lvalue_const()).as_pointer(),
+            a2.clone(),
+        );
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
 }
@@ -235,11 +240,10 @@ fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(
 fn f13<T1: CppInputIterator<i8>>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
-    a2: &mut ::std::fs::File,
-) -> ::std::fs::File {
+    a2: Ptr<::std::fs::File>,
+) -> Ptr<::std::fs::File> {
     let __it = a0;
     let __last = a1;
-    let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
@@ -252,8 +256,11 @@ fn f13<T1: CppInputIterator<i8>>(
         );
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
-    __out.write_all(&__bytes);
-    __out.try_clone().unwrap()
+    a2.with(|__out| {
+        let mut __out: &::std::fs::File = __out;
+        __out.write_all(&__bytes)
+    });
+    a2
 }
 
 fn f14<T1: TriviallyCopyable + ByteRepr, T2>(a0: Ptr<T1>, a1: Ptr<T1>, a2: T2)

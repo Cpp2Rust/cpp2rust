@@ -68,21 +68,24 @@ unsafe fn main_0() -> i32 {
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
-    object!(vec_, CxxVector<i32>, |vec_| {
-        let mut __tmp_0: CxxInitializerList<i32>;
-        Constructor::constructor(
-            (vec_),
-            (({
-                __tmp_0 = CxxInitializerList::new([1, 2, 3]);
-                &mut __tmp_0
-            })
-            .bind_parameter_object(),),
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (vec_),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
         )
-    });
-    ({
-        let mut _list: CxxInitializerList<i32> = CxxInitializerList::new([1, 2, 3, 4]);
-        f_0(ParameterObject::bind(&mut _list))
-    });
+    ));
+    {
+        temporary!(__tmp_1: [ i32 ; 4] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_0 =
+                    CxxInitializerList::new((temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32), 4)
+            );
+            f_0(ParameterObject::bind(&mut __tmp_0))
+        })
+    };
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
     Holder::operator_assign_1(&raw mut h, &mut p);

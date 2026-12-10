@@ -5,6 +5,11 @@ use crate::ByteRepr;
 
 impl ByteRepr for std::rc::Rc<dyn std::any::Any> {}
 
+// TODO: destroy the contained object; this destructor does nothing.
+impl crate::Destructible for Option<std::rc::Rc<dyn std::any::Any>> {
+    fn destroy(_this: crate::Ptr<Self>) {}
+}
+
 impl crate::IsNothrowMoveConstructible for Option<std::rc::Rc<dyn std::any::Any>> {
     type Type = crate::TrueType;
 }

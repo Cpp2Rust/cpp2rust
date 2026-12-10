@@ -36,13 +36,10 @@ pub unsafe fn pick_0(
 pub unsafe fn sum_1(v: *const CxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
     {
-        object!(it, RandomAccessIterator<i32>, |it| (it)
-            .write(CxxVector::begin_const((v).bind_lvalue_const())));
+        let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((v).bind_lvalue_const());
         'loop_: while NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
-            (temporary!(RandomAccessIterator<i32>, |__this| (__this)
-                .write(CxxVector::end_const((v).bind_lvalue_const()))))
-            .bind_lvalue_const(),
+            (&mut (CxxVector::end_const((v).bind_lvalue_const()))).bind_lvalue_const(),
         ) {
             'for_body: {
                 total += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
@@ -59,30 +56,22 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_1: CxxInitializerList<i32>;
-        Constructor::constructor(
-            (v),
-            (({
-                __tmp_1 = CxxInitializerList::new([1, 2, 3]);
-                &mut __tmp_1
-            })
-            .bind_parameter_object(),),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     object!(h, Holder, |h| {
-        let mut __tmp_2: CxxInitializerList<i32>;
-        {
-            (&raw mut (*h).ref_).write(&mut v);
-            Constructor::constructor(
-                (&raw mut (*h).vec_),
-                (({
-                    __tmp_2 = CxxInitializerList::new([4, 5]);
-                    &mut __tmp_2
-                })
-                .bind_parameter_object(),),
-            );
-        }
+        (&raw mut (*h).ref_).write(&mut v);
+        Constructor::constructor(
+            (&raw mut (*h).vec_),
+            (
+                (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2)))
+                    .bind_parameter_object(),
+            ),
+        );
     });
     assert!(((*CxxVector::data((h.ref_).bind_lvalue())) == (1)));
     (*CxxVector::front((h.ref_).bind_lvalue())) = 9;
@@ -94,33 +83,21 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
     assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize)) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    CxxVector::push_back_rvalue(
+        (&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init()))).bind_lvalue(),
+        (&mut (8)).bind_rvalue(),
+    );
     {
-        let mut __tmp_3: i32;
-        CxxVector::push_back_rvalue(
-            ({
-                __tmp_3 = 1;
-                &mut (*m.subscript_move(&mut __tmp_3, || ZeroInitialization::zero_init()))
-            })
-            .bind_lvalue(),
-            (&mut 8).bind_rvalue(),
-        )
-    };
-    {
-        let mut __tmp_6: i32;
-        let mut __tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((*Indirection::indirection(
-                ({
-                    (&raw mut __tmp_5).write(CxxVector::begin(
-                        ({
-                            __tmp_6 = 1;
-                            &mut (*m
-                                .subscript_move(&mut __tmp_6, || ZeroInitialization::zero_init()))
-                        })
-                        .bind_lvalue(),
-                    ));
-                    &mut __tmp_5
-                })
+                (temporary!(
+                    __tmp_0 = CxxVector::begin(
+                        (&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init())))
+                            .bind_lvalue()
+                    )
+                ))
                 .bind_lvalue_const()
             )
             .as_ptr())

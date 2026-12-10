@@ -1125,7 +1125,7 @@ pub fn observe_record_26(mut assigned: i32) -> i32 {
     return (assigned + { global_record_25.with(|rc| *rc.borrow()).inner.value });
 }
 thread_local!(
-    pub static targets_27: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 20])));
+    pub static targets_27: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10, 20])));
 );
 thread_local!(
     pub static cursor_28: Value<Ptr<i32>> = Rc::new(RefCell::new(targets_27.with(|v| v.decay())));
@@ -1318,7 +1318,7 @@ pub fn test_borrows_29() {
         (values.clone()),
         (
             1_usize,
-            (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const()
+            ((Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const()
         )
     ));
     printf!(
@@ -1383,7 +1383,7 @@ pub struct Link_33 {
 }
 thread_local!(
     pub static selected_values_34: Value<Box<[u32]>> =
-        Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1489,7 +1489,7 @@ pub fn test_alias_scopes_40(parameter: i16) {
     );
 }
 pub fn test_boxed_array_41() {
-    let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+    let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
     let mut p: Ptr<u32> = a.decay();
     let mut i: i32 = 0;
     let mut result: u32 = ({
@@ -1553,7 +1553,7 @@ pub fn test_boxed_array_41() {
     );
 }
 pub fn test_boxed_array_43() {
-    let a: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
+    let a: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i16, 20_i16, 30_i16])));
     let mut p: Ptr<i16> = a.decay();
     let mut i: i32 = 0;
     let mut result: i16 = ({
@@ -1617,20 +1617,23 @@ pub fn test_boxed_array_43() {
     );
 }
 thread_local!(
-    static saved_42: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+    static saved_42: Value<Box<[u32]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
 thread_local!(
-    static saved_44: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
+    static saved_44: Value<Box<[i16]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([0_i16, 20_i16, 30_i16])));
 );
 thread_local!(
     pub static global_array_45: Value<Box<[u32]>> =
-        Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
 thread_local!(
-    pub static global_rows_46: Value<Box<[Box<[u32]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([0_u32, 10_u32]),
-        Box::new([20_u32, 30_u32]),
-    ])));
+    pub static global_rows_46: Value<Box<[Box<[u32]>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([0_u32, 10_u32]),
+            Box::<[_]>::from([20_u32, 30_u32]),
+        ])));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1645,21 +1648,22 @@ pub struct IndexedMember {
     pub promoted: i16,
 }
 thread_local!(
-    pub static global_members_47: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
-        IndexedMember {
-            key: 0,
-            value: 10_u32,
-            promoted: 10_i16,
-        },
-        IndexedMember {
-            key: 1,
-            value: 20_u32,
-            promoted: 20_i16,
-        },
-    ])));
+    pub static global_members_47: Value<Box<[IndexedMember]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            IndexedMember {
+                key: 0,
+                value: 10_u32,
+                promoted: 10_i16,
+            },
+            IndexedMember {
+                key: 1,
+                value: 20_u32,
+                promoted: 20_i16,
+            },
+        ])));
 );
 pub fn test_local_members_48() {
-    let a: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
+    let a: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         IndexedMember {
             key: 0,
             value: 10_u32,
@@ -1973,7 +1977,7 @@ pub fn test_static_members_50() {
     );
 }
 thread_local!(
-    static a_51: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
+    static a_51: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         IndexedMember {
             key: 0,
             value: 10_u32,
@@ -1988,12 +1992,13 @@ thread_local!(
 );
 thread_local!(
     pub static scoped_values_52: Value<Box<[u32]>> =
-        Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
+        Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])));
 );
 thread_local!(
-    pub static scoped_pointers_53: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::new([
-        scoped_values_52.with(|v| v.decay()),
-    ])));
+    pub static scoped_pointers_53: Value<Box<[Ptr<u32>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            scoped_values_52.with(|v| v.decay())
+        ])));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2085,8 +2090,8 @@ pub fn test_scoped_pointer_selectors_55() {
     );
 }
 thread_local!(
-    static saved_56: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::new([
-        scoped_values_52.with(|v| v.decay())
+    static saved_56: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        scoped_values_52.with(|v| v.decay()),
     ])));
 );
 thread_local!(
@@ -2101,7 +2106,7 @@ pub fn test_stable_containers_58() {
         (buf.clone()),
         (
             2_usize,
-            (Rc::new(RefCell::new(10_u8)).as_pointer()).bind_lvalue_const()
+            ((Rc::new(RefCell::new(10_u8))).as_pointer()).bind_lvalue_const()
         )
     ));
     {
@@ -2119,24 +2124,25 @@ pub fn test_stable_containers_58() {
     let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[u32]>::from([10_u32, 20_u32])));
     (*a.borrow_mut())[((*k.borrow()) as usize)] =
         { ({ (*a.borrow())[((*k.borrow()) as usize)] }).wrapping_add((1_u32 as u32)) };
-    let mut s: Vec<i8> = {
+    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
-    s[((*k.borrow()) as usize)] = { ((s[((*k.borrow()) as usize)] as i32) + 1) as i8 };
+    }));
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    (*s.borrow_mut())[((*k.borrow()) as usize)] =
+        { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
     object!(owner, Counts_59, |owner| {
-        let __tmp_138: Value<CxxInitializerList<u32>>;
-        {
-            Constructor::constructor(
-                (field_ptr!(owner.clone(), counts)),
-                (({
-                    __tmp_138 = Rc::new(RefCell::new(CxxInitializerList::new([10_u32, 20_u32])));
-                    __tmp_138.as_pointer()
-                })
-                .bind_parameter_object(),),
-            );
-        }
+        Constructor::constructor(
+            (field_ptr!(owner.clone(), counts)),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])))).decay(),
+                2,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
+        );
     });
     {
         match ({ 1_u32 }, {
@@ -2145,8 +2151,8 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_139, __tmp_140) => __tmp_140.with_mut(|__tmp_140| {
-                (*__tmp_140) = (*__tmp_140).wrapping_add(__tmp_139);
+            (__tmp_138, __tmp_139) => __tmp_139.with_mut(|__tmp_139| {
+                (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
             }),
         }
     };
@@ -2154,7 +2160,7 @@ pub fn test_stable_containers_58() {
         (v.clone()),
         (
             2_usize,
-            (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const()
+            ((Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const()
         )
     ));
     object!(vector_values, CxxVector<u32>, |vector_values| {
@@ -2162,7 +2168,7 @@ pub fn test_stable_containers_58() {
             (vector_values.clone()),
             (
                 2_usize,
-                (Rc::new(RefCell::new(10_u32)).as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(10_u32))).as_pointer()).bind_lvalue_const(),
             ),
         )
     });
@@ -2171,8 +2177,8 @@ pub fn test_stable_containers_58() {
         match ({ 1_u32 }, {
             CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) }))
         }) {
-            (__tmp_141, __tmp_142) => __tmp_142.with_mut(|__tmp_142| {
-                (*__tmp_142) = (*__tmp_142).wrapping_add(__tmp_141);
+            (__tmp_140, __tmp_141) => __tmp_141.with_mut(|__tmp_141| {
+                (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
             }),
         }
     };
@@ -2180,7 +2186,8 @@ pub fn test_stable_containers_58() {
         (ps.clone()),
         (
             2_usize,
-            (Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 })).as_pointer()).bind_lvalue_const()
+            ((Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 }))).as_pointer())
+                .bind_lvalue_const()
         )
     ));
     {
@@ -2193,8 +2200,8 @@ pub fn test_stable_containers_58() {
                 u
             )
         }) {
-            (__tmp_143, __tmp_144) => __tmp_144.with_mut(|__tmp_144| {
-                (*__tmp_144) = (*__tmp_144).wrapping_add(__tmp_143);
+            (__tmp_142, __tmp_143) => __tmp_143.with_mut(|__tmp_143| {
+                (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
             }),
         }
     };
@@ -2205,9 +2212,9 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_145, __tmp_146) => __tmp_146.with_mut(|__tmp_146| {
-                (*__tmp_146) = (*__tmp_146) + __tmp_145;
-                (*__tmp_146)
+            (__tmp_144, __tmp_145) => __tmp_145.with_mut(|__tmp_145| {
+                (*__tmp_145) = (*__tmp_145) + __tmp_144;
+                (*__tmp_145)
             }),
         }
     });
@@ -2218,9 +2225,9 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_147, __tmp_148) => __tmp_148.with_mut(|__tmp_148| {
-                (*__tmp_148) = __tmp_147;
-                (*__tmp_148)
+            (__tmp_146, __tmp_147) => __tmp_147.with_mut(|__tmp_147| {
+                (*__tmp_147) = __tmp_146;
+                (*__tmp_147)
             }),
         }
     });
@@ -2234,29 +2241,28 @@ pub fn test_stable_containers_58() {
                 f
             )
         }) {
-            (__tmp_149, __tmp_150) => __tmp_150.with_mut(|__tmp_150| {
-                (*__tmp_150) = __tmp_149;
-                (*__tmp_150)
+            (__tmp_148, __tmp_149) => __tmp_149.with_mut(|__tmp_149| {
+                (*__tmp_149) = __tmp_148;
+                (*__tmp_149)
             }),
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
-        let __tmp_151: Value<CxxVector<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_150: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (g.clone()),
             (
                 2_usize,
-                ({
+                (temporary!(
+                    __tmp_150,
                     Constructor::constructor(
-                        (__tmp_151.as_pointer()),
+                        (__tmp_150.as_pointer()),
                         (
                             2_usize,
-                            (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const(),
-                        ),
-                    );
-                    __tmp_151.as_pointer()
-                })
+                            ((Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const()
+                        )
+                    )
+                ))
                 .bind_lvalue_const(),
             ),
         )
@@ -2272,15 +2278,15 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_152, __tmp_153) => __tmp_153.with_mut(|__tmp_153| {
-                (*__tmp_153) = __tmp_152;
-                (*__tmp_153)
+            (__tmp_151, __tmp_152) => __tmp_152.with_mut(|__tmp_152| {
+                (*__tmp_152) = __tmp_151;
+                (*__tmp_152)
             }),
         }
     });
-    let row: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
+    let row: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])));
     let pointers: Value<Box<[Ptr<u32>]>> =
-        Rc::new(RefCell::new(Box::new([row.decay(), row.decay()])));
+        Rc::new(RefCell::new(Box::<[_]>::from([row.decay(), row.decay()])));
     let mut rows: Ptr<Ptr<u32>> = pointers.decay();
     let mut i: i32 = 0;
     let mut j: i32 = 1;
@@ -2296,7 +2302,7 @@ pub fn test_stable_containers_58() {
         )
         .read()) as u32),
         { (*a.borrow())[((*k.borrow()) as usize)] },
-        (s[((*k.borrow()) as usize)] as i32),
+        ({ (*s.borrow())[((*k.borrow()) as usize)] } as i32),
         (CxxVector::element(
             (field_ptr!(owner.as_pointer(), counts)).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
@@ -2314,27 +2320,30 @@ pub fn test_stable_containers_58() {
         nested,
         indirect
     );
-    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
-        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v.as_pointer()).bind_lvalue(),
+    )));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
             Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
         }) {
-            (__tmp_154, __tmp_155) => __tmp_155.with_mut(|__tmp_155| {
-                (*__tmp_155) = (((*__tmp_155) as u32).wrapping_add(__tmp_154)) as i32;
-                (*__tmp_155)
+            (__tmp_153, __tmp_154) => __tmp_154.with_mut(|__tmp_154| {
+                (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;
+                (*__tmp_154)
             }),
         }
     }) as u32);
     let m: Value<Map<i32, (Value<i32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ (*m.borrow_mut()).subscript(k.as_pointer(), || 0_u32) }).write(10_u32);
     let mut mapped_value: u32 = ({
         match ({ 1_u32 }, {
             ({ (*m.borrow_mut()).subscript(k.as_pointer(), || 0_u32) })
         }) {
-            (__tmp_156, __tmp_157) => __tmp_157.with_mut(|__tmp_157| {
-                (*__tmp_157) = (*__tmp_157).wrapping_add(__tmp_156);
-                (*__tmp_157)
+            (__tmp_155, __tmp_156) => __tmp_156.with_mut(|__tmp_156| {
+                (*__tmp_156) = (*__tmp_156).wrapping_add(__tmp_155);
+                (*__tmp_156)
             }),
         }
     });
@@ -2388,7 +2397,7 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_stable_containers_58() });
     ({ test_scoped_pointer_selectors_55() });
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 20])));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10, 20])));
     let mut index: i32 = 1;
     let mut value: i32 = ({
         (*a.borrow_mut())[(index) as usize] = 99;
@@ -2416,8 +2425,10 @@ fn main_0() -> i32 {
         (*a.borrow_mut())[(selector.value) as usize] = 88;
         (*a.borrow())[(selector.value) as usize]
     });
-    let rows: Value<Box<[Box<[i32]>]>> =
-        Rc::new(RefCell::new(Box::new([Box::new([1, 2]), Box::new([3, 4])])));
+    let rows: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Box::<[_]>::from([1, 2]),
+        Box::<[_]>::from([3, 4]),
+    ])));
     let mut row_value: i32 = ({
         (*rows.borrow_mut())[(index) as usize][(index) as usize] = 55;
         (*rows.borrow())[(index) as usize][(index) as usize]
@@ -2432,9 +2443,9 @@ fn main_0() -> i32 {
     alias.write(0);
     value = ({
         match ({ 1 }, { a.decay().offset((alias.read())) }) {
-            (__tmp_158, __tmp_159) => __tmp_159.with_mut(|__tmp_159| {
-                (*__tmp_159) = __tmp_158;
-                (*__tmp_159)
+            (__tmp_157, __tmp_158) => __tmp_158.with_mut(|__tmp_158| {
+                (*__tmp_158) = __tmp_157;
+                (*__tmp_158)
             }),
         }
     });
@@ -2487,7 +2498,7 @@ fn main_0() -> i32 {
         (*a.borrow())[(1) as usize]
     );
     let mut owner: Owner_63 = Owner_63 {
-        values: Box::new([0, 20]),
+        values: Box::<[_]>::from([0, 20]),
         index: 0,
     };
     value = ({
@@ -2495,9 +2506,9 @@ fn main_0() -> i32 {
             { 1 },
             &mut (owner.values[(owner.values[(0) as usize]) as usize]),
         ) {
-            (__tmp_160, __tmp_161) => {
-                (*__tmp_161) = __tmp_160;
-                (*__tmp_161)
+            (__tmp_159, __tmp_160) => {
+                (*__tmp_160) = __tmp_159;
+                (*__tmp_160)
             }
         }
     });
@@ -2518,9 +2529,9 @@ fn main_0() -> i32 {
         match ({ 1 }, {
             member_alias.offset(({ (*alias_selector.borrow()).value }) as isize)
         }) {
-            (__tmp_162, __tmp_163) => __tmp_163.with_mut(|__tmp_163| {
-                (*__tmp_163) = __tmp_162;
-                (*__tmp_163)
+            (__tmp_161, __tmp_162) => __tmp_162.with_mut(|__tmp_162| {
+                (*__tmp_162) = __tmp_161;
+                (*__tmp_162)
             }),
         }
     });
@@ -2531,9 +2542,9 @@ fn main_0() -> i32 {
     let mut self_: Ptr<i32> = (self_index.as_pointer());
     value = ({
         match ({ 1 }, { self_.offset((*self_index.borrow()) as isize) }) {
-            (__tmp_164, __tmp_165) => __tmp_165.with_mut(|__tmp_165| {
-                (*__tmp_165) = __tmp_164;
-                (*__tmp_165)
+            (__tmp_163, __tmp_164) => __tmp_164.with_mut(|__tmp_164| {
+                (*__tmp_164) = __tmp_163;
+                (*__tmp_164)
             }),
         }
     });
@@ -2550,9 +2561,9 @@ fn main_0() -> i32 {
                 match ({ 10000 }, {
                     (captured_pointer.read()).offset((captured_index.read()) as isize)
                 }) {
-                    (__tmp_166, __tmp_167) => __tmp_167.with_mut(|__tmp_167| {
-                        (*__tmp_167) = __tmp_166;
-                        (*__tmp_167)
+                    (__tmp_165, __tmp_166) => __tmp_166.with_mut(|__tmp_166| {
+                        (*__tmp_166) = __tmp_165;
+                        (*__tmp_166)
                     }),
                 }
             });
@@ -2580,7 +2591,7 @@ fn main_0() -> i32 {
     ({ test_2() });
     ({ test_comma_3() });
     ({ test_comma_4() });
-    let values: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
+    let values: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])));
     let ref_: Ptr<u32> = values.decay();
     let mut i: i32 = 0;
     let mut result: u32 = ({
@@ -2591,9 +2602,9 @@ fn main_0() -> i32 {
             }
             .offset((0) as isize)
         }) {
-            (__tmp_168, __tmp_169) => __tmp_169.with_mut(|__tmp_169| {
-                (*__tmp_169) = (*__tmp_169).wrapping_add(__tmp_168);
-                (*__tmp_169)
+            (__tmp_167, __tmp_168) => __tmp_168.with_mut(|__tmp_168| {
+                (*__tmp_168) = (*__tmp_168).wrapping_add(__tmp_167);
+                (*__tmp_168)
             }),
         }
     });
@@ -2618,9 +2629,9 @@ fn main_0() -> i32 {
                 }),
             )
         }) {
-            (__tmp_170, __tmp_171) => __tmp_171.with_mut(|__tmp_171| {
-                (*__tmp_171) = (*__tmp_171).wrapping_add(__tmp_170);
-                (*__tmp_171)
+            (__tmp_169, __tmp_170) => __tmp_170.with_mut(|__tmp_170| {
+                (*__tmp_170) = (*__tmp_170).wrapping_add(__tmp_169);
+                (*__tmp_170)
             }),
         }
     });
@@ -2647,9 +2658,9 @@ fn main_0() -> i32 {
                 .decay()
                 .offset(0)
         }) {
-            (__tmp_172, __tmp_173) => __tmp_173.with_mut(|__tmp_173| {
-                (*__tmp_173) = (*__tmp_173).wrapping_add(__tmp_172);
-                (*__tmp_173)
+            (__tmp_171, __tmp_172) => __tmp_172.with_mut(|__tmp_172| {
+                (*__tmp_172) = (*__tmp_172).wrapping_add(__tmp_171);
+                (*__tmp_172)
             }),
         }
     });

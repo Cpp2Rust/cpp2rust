@@ -38,7 +38,7 @@ fn main_0() -> i32 {
     );
     libcc2rs::c_free((d).to_any());
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world");
-    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (('a' as i32) as i8),
         (('b' as i32) as i8),
         (('c' as i32) as i8),

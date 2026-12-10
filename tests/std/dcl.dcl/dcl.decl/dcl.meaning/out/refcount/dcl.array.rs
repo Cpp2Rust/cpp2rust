@@ -19,7 +19,7 @@ pub struct p6_array_of_pointers_to_data_members_HasThreeInts {
     pub third: i32,
 }
 pub fn test_0() {
-    let members: Value<Box<[DataMemberPointer]>> = Rc::new(RefCell::new(Box::new([
+    let members: Value<Box<[DataMemberPointer]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         DataMemberPointer::from_offset(offset_of_field!(
             p6_array_of_pointers_to_data_members_HasThreeInts,
             third

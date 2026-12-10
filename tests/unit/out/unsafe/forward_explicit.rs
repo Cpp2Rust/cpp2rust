@@ -13,7 +13,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[constructor(constructor_3, RvalueRef<Tracked >)]
@@ -72,21 +72,31 @@ unsafe fn main_0() -> i32 {
     assert!(((chosen_overload_1(&mut a,) as i32) == (Overload_kRvalueOverload as i32)));
     assert!(((a.v) == (5)));
     object!(b, Tracked::constructor_1(6));
-    object!(moved, Tracked, |moved| ({
-        let mut _t: Tracked = ZeroInitialization::zero_init();
-        Tracked::constructor_3(&raw mut _t, RvalueRef::bind(&mut b));
-        copy_or_move_into_param_4(moved, ParameterObject::bind(&mut _t))
-    }));
+    object!(moved, Tracked, |moved| {
+        temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_0,
+                Tracked::constructor_3(&raw mut __tmp_0, RvalueRef::bind(&mut b))
+            );
+            copy_or_move_into_param_4(moved, ParameterObject::bind(&mut __tmp_0))
+        })
+    });
     assert!(((moved.v) == (6)));
     assert!(((moved.copies) == (0)));
     assert!(((moved.moves) == (2)));
     assert!(((b.v) == (0)));
     object!(c, Tracked::constructor_1(7));
-    object!(copied, Tracked, |copied| ({
-        let mut _t: Tracked = ZeroInitialization::zero_init();
-        Tracked::constructor_2(&raw mut _t, LvalueRef::bind(&c));
-        copy_or_move_into_param_4(copied, ParameterObject::bind(&mut _t))
-    }));
+    object!(copied, Tracked, |copied| {
+        temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_1,
+                Tracked::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&c))
+            );
+            copy_or_move_into_param_4(copied, ParameterObject::bind(&mut __tmp_1))
+        })
+    });
     assert!(((copied.v) == (7)));
     assert!(((copied.copies) == (1)));
     assert!(((copied.moves) == (1)));

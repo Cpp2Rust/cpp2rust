@@ -14,20 +14,14 @@ fn main_0() -> i32 {
     object!(vec_, CxxVector<u32>, |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
-    ({
-        let __tmp_0: Value<u32> = Rc::new(RefCell::new(67305985_u32));
-        CxxVector::push_back_rvalue(
-            (vec_.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
-        )
-    });
-    ({
-        let __tmp_1: Value<u32> = Rc::new(RefCell::new(134678021_u32));
-        CxxVector::push_back_rvalue(
-            (vec_.as_pointer()).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (vec_.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(67305985_u32))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (vec_.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(134678021_u32))).as_pointer()).bind_rvalue(),
+    );
     let mut bytes: Ptr<u8> =
         CxxVector::data((vec_.as_pointer()).bind_lvalue()).reinterpret_cast::<u8>();
     assert!((((elem!(bytes, 0).read()) as i32) == 1));

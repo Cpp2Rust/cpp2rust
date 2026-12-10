@@ -52,6 +52,7 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct DefaultedOrd {
     pub a: i32,
@@ -374,15 +375,22 @@ unsafe fn main_0() -> i32 {
             operator_lt_4(_x, &i1)
         })
     );
-    assert!(operator_eq_3(
-        &mut {
+    {
+        temporary!(__tmp_0: Inline = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Inline = ZeroInitialization::zero_init());
+        assert!(
             ({
-                let _x: *const Inline = &i1;
-                operator_add_5(_x, &i2)
+                temporary!(
+                    __tmp_0 = ({
+                        let _x: *const Inline = &i1;
+                        operator_add_5(_x, &i2)
+                    })
+                );
+                temporary!(__tmp_1 = Inline { a: 3 });
+                operator_eq_3(&mut __tmp_0, &mut __tmp_1)
             })
-        },
-        &mut { Inline { a: 3 } },
-    ));
+        )
+    };
     let mut f1: OutOfLine = OutOfLine { a: 4 };
     let mut f2: OutOfLine = OutOfLine { a: 4 };
     let mut f3: OutOfLine = OutOfLine { a: 5 };

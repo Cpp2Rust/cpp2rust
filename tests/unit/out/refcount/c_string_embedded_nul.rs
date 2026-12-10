@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('a' as i8),
         ('b' as i8),
         ('\0' as i8),
@@ -40,29 +40,34 @@ fn main_0() -> i32 {
             false => -1,
         }
     };
-    let mut s: Vec<i8> = {
+    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = buf.decay().to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
-    printf!(b"%zu\n", (s.len() - 1));
+    }));
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    printf!(b"%zu\n", ((*s.borrow()).len() - 1));
     printf!(
         b"%zu %zu\n",
         buf.decay().to_c_string_iterator().count(),
         buf.decay().with_c_str(|__lookup| {
-            s.iter()
-                .take(s.len().saturating_sub(1))
+            (*s.borrow())
+                .iter()
+                .take((*s.borrow()).len().saturating_sub(1))
                 .rposition(|&x| __lookup.contains(&x))
                 .unwrap_or(usize::MAX)
         })
     );
     let mut lit: Ptr<i8> = Ptr::<i8>::from_string_literal(b"xy\0zw");
-    let mut t: Vec<i8> = {
+    let t: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = lit.to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
-    printf!(b"%zu\n", (t.len() - 1));
+    }));
+    let _dtor_t =
+        std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    printf!(b"%zu\n", ((*t.borrow()).len() - 1));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

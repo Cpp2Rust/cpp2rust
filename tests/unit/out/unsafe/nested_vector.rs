@@ -17,17 +17,13 @@ unsafe fn main_0() -> i32 {
     object!(v1, CxxVector<CxxVector<i32>>, |v1| {
         DefaultConstructible::default_constructor((v1))
     });
-    object!(v2, CxxVector<i32>, |v2| {
-        let mut __tmp_0: CxxInitializerList<i32>;
-        Constructor::constructor(
-            (v2),
-            (({
-                __tmp_0 = CxxInitializerList::new([1]);
-                &mut __tmp_0
-            })
-            .bind_parameter_object(),),
+    object!(v2, CxxVector<i32>, |v2| Constructor::constructor(
+        (v2),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     CxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
     assert!(
         ((*CxxVector::at(

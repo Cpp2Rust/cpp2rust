@@ -95,7 +95,7 @@ fn main_0() -> i32 {
         V: 5_u32,
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([3, 1, 4])));
     object!(it, Partial::constructor_2(Pointer::bind(arr.decay())));
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;

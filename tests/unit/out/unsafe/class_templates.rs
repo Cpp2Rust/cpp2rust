@@ -236,18 +236,32 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::push_back_rvalue(
         (&mut ev).bind_lvalue(),
-        (&mut { Elem { i: 2 } }).bind_rvalue(),
+        (&mut (Elem { i: 2 })).bind_rvalue(),
     );
     assert!((((*CxxVector::element((&mut ev).bind_lvalue(), 0_usize)).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
-    assert!(((Outer_int__Inner_int_::sum(&Outer_int_::with(&raw const oi, 4,),)) == (7)));
+    {
+        temporary!(__tmp_0: Outer_int__Inner_int_ = ZeroInitialization::zero_init());
+        assert!(
+            ((Outer_int__Inner_int_::sum(
+                &(*(temporary!(__tmp_0 = Outer_int_::with(&raw const oi, 4,)))),
+            )) == (7))
+        )
+    };
     let mut ol: Outer_long_ = Outer_long_ { v: 5_i64 };
     let mut ic: Outer_long__Inner_char_ = Outer_long__Inner_char_ {
         t: 6_i64,
         u: ('a' as libc::c_char),
     };
-    assert!(((Outer_long__Inner_int_::sum(&Outer_long_::with(&raw const ol, 2,),)) == (7)));
+    {
+        temporary!(__tmp_1: Outer_long__Inner_int_ = ZeroInitialization::zero_init());
+        assert!(
+            ((Outer_long__Inner_int_::sum(
+                &(*(temporary!(__tmp_1 = Outer_long_::with(&raw const ol, 2,)))),
+            )) == (7))
+        )
+    };
     assert!(
         ((Outer_long__Inner_char_::sum(&raw const ic,)) == ((6) + (('a' as libc::c_char) as i32)))
     );
@@ -259,7 +273,13 @@ unsafe fn main_0() -> i32 {
     assert!(((Boxed_long_::plus(&raw const bl, 1_i64,)) == (8_i64)));
     object!(imc, MyContainer_int_::constructor_1());
     assert!(MyContainer_int_::empty(&raw const imc,));
-    MyContainer_int_::push_back(&raw mut imc, &mut 1);
+    {
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_2 = 1);
+            MyContainer_int_::push_back(&raw mut imc, &mut __tmp_2)
+        })
+    };
     assert!(
         ((MyContainer_int_::size(&raw const imc,)) == (1_usize))
             && ((*MyContainer_int_::back_4(&raw mut imc,)) == (1))
@@ -268,7 +288,13 @@ unsafe fn main_0() -> i32 {
     assert!(MyContainer_int_::empty(&raw const imc,));
     object!(cmc, MyContainer_char_::constructor_1());
     assert!(MyContainer_char_::empty(&raw const cmc,));
-    MyContainer_char_::push_back(&raw mut cmc, &mut ('a' as libc::c_char));
+    {
+        temporary!(__tmp_3: libc::c_char = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_3 = ('a' as libc::c_char));
+            MyContainer_char_::push_back(&raw mut cmc, &mut __tmp_3)
+        })
+    };
     assert!(
         ((MyContainer_char_::size(&raw const cmc,)) == (1_usize))
             && (((*MyContainer_char_::back_4(&raw mut cmc,)) as i32)
@@ -278,7 +304,13 @@ unsafe fn main_0() -> i32 {
     assert!(MyContainer_char_::empty(&raw const cmc,));
     object!(fmc, MyContainer_float_::constructor_1());
     assert!(MyContainer_float_::empty(&raw const fmc,));
-    MyContainer_float_::push_back(&raw mut fmc, &mut (1_f64 as f32));
+    {
+        temporary!(__tmp_4: f32 = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_4 = (1_f64 as f32));
+            MyContainer_float_::push_back(&raw mut fmc, &mut __tmp_4)
+        })
+    };
     assert!(
         ((MyContainer_float_::size(&raw const fmc,)) == (1_usize))
             && (((*MyContainer_float_::back_4(&raw mut fmc,)) as f64) == (1_f64))

@@ -42,6 +42,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let out: Value<Vec<i8>> = Rc::new(RefCell::new(
         match (({ receiver_0(s.as_pointer(), calls.as_pointer()) }), {
@@ -56,15 +58,17 @@ fn main_0() -> i32 {
             }),
         },
     ));
+    let _dtor_out =
+        std::mem::DropGuard::new(out.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     printf!(b"receiver: %s %d\n", out.decay(), (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
     {
-        let __tmp_2: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (*out.borrow_mut()) = {
-                ({ temporary_1(__tmp_2.as_pointer(), calls.as_pointer()) });
-                __tmp_2.as_pointer()
-            }
+            (*out.borrow_mut()) = temporary!(
+                __tmp_2,
+                ({ temporary_1(__tmp_2.as_pointer(), calls.as_pointer(),) })
+            )
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
                     [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
@@ -126,37 +130,43 @@ fn main_0() -> i32 {
     };
     printf!(b"pointer: %s\n", out.decay());
     {
-        (*out.borrow_mut()) = Rc::new(RefCell::new(
-            Rc::new(RefCell::new({
-                let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
-                __bytes.push(0);
-                __bytes
-            }))
-            .as_pointer()
+        temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            (*out.borrow_mut()) = temporary!(
+                __tmp_5 = Rc::new(RefCell::new(
+                    temporary!(
+                        __tmp_6 = Rc::new(RefCell::new({
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        }))
+                    )
+                    .with(|__s: &Vec<i8>| {
+                        let mut __tmp1 = __s[1_usize
+                            ..::std::cmp::min(1_usize + 3_usize, __s.len().saturating_sub(1))]
+                            .to_vec();
+                        __tmp1.push(0);
+                        __tmp1
+                    })
+                ))
+            )
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
-                    [1_usize..::std::cmp::min(1_usize + 3_usize, __s.len().saturating_sub(1))]
+                    [1_usize..::std::cmp::min(1_usize + 1_usize, __s.len().saturating_sub(1))]
                     .to_vec();
                 __tmp1.push(0);
                 __tmp1
-            }),
-        ))
-        .as_pointer()
-        .with(|__s: &Vec<i8>| {
-            let mut __tmp1 = __s
-                [1_usize..::std::cmp::min(1_usize + 1_usize, __s.len().saturating_sub(1))]
-                .to_vec();
-            __tmp1.push(0);
-            __tmp1
-        });
+            });
+        }
     };
     printf!(b"nested: %s\n", out.decay());
     {
         (*out.borrow_mut()) = {
-            let mut __tmp_5 = { ((*s.borrow()).len() - 1) };
+            let mut __tmp_7 = { ((*s.borrow()).len() - 1) };
             s.as_pointer().with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
-                    [__tmp_5..::std::cmp::min(__tmp_5 + 0_usize, __s.len().saturating_sub(1))]
+                    [__tmp_7..::std::cmp::min(__tmp_7 + 0_usize, __s.len().saturating_sub(1))]
                     .to_vec();
                 __tmp1.push(0);
                 __tmp1
@@ -169,6 +179,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_field =
+        std::mem::DropGuard::new(field.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let text: Value<Text> = Rc::new(RefCell::new(Text {
         value: field.as_pointer(),
     }));
@@ -187,24 +199,28 @@ fn main_0() -> i32 {
         { (*text.borrow()).value.clone() }.decay()
     );
     object!(strings, CxxVector<Vec<i8>>, |strings| {
-        let __tmp_6: Value<CxxInitializerList<Vec<i8>>>;
+        temporary!(__tmp_8: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         Constructor::constructor(
             (strings.clone()),
-            (({
-                __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new([
-                    {
-                        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    },
-                    {
-                        let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    },
-                ])));
-                __tmp_6.as_pointer()
-            })
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                temporary!(
+                    __tmp_8 = Rc::new(RefCell::new(Box::<[_]>::from([
+                        {
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        },
+                        {
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        },
+                    ])))
+                )
+                .decay(),
+                2,
+            ))))
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });

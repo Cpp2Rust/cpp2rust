@@ -14,23 +14,21 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, CxxVector<u8>, |vec_| {
-        let mut __tmp_0: CxxInitializerList<u8>;
-        Constructor::constructor(
-            (vec_),
-            (({
-                __tmp_0 = CxxInitializerList::new([195_u8, 167_u8]);
-                &mut __tmp_0
-            })
-            .bind_parameter_object(),),
+    object!(vec_, CxxVector<u8>, |vec_| Constructor::constructor(
+        (vec_),
+        (
+            (&mut (CxxInitializerList::new((&mut ([195_u8, 167_u8,]) as *const u8), 2)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"bar.".as_ptr(),
         (0..).take_while(|&i| *c"bar.".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_str =
+        std::mem::DropGuard::new(&raw mut str, |__p| unsafe { Destructible::destroy(__p) });
     write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([

@@ -29,6 +29,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Cmp {
@@ -86,6 +87,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Both {
@@ -168,6 +170,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Inner {
@@ -213,6 +216,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Outer {
@@ -270,6 +274,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Secondary {
@@ -322,6 +327,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct PtrMember {
@@ -456,7 +462,7 @@ fn main_0() -> i32 {
     assert!(({ Secondary::operator_lt(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ Secondary::operator_ge(s2.as_pointer(), s1.as_pointer(),) }));
     assert!(!({ Secondary::operator_lt(s2.as_pointer(), s1.as_pointer(),) }));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 0])));
     let p1: Value<PtrMember> = Rc::new(RefCell::new(PtrMember { p: arr.decay() }));
     let p2: Value<PtrMember> = Rc::new(RefCell::new(PtrMember {
         p: arr.decay().offset((1) as isize),

@@ -25,108 +25,74 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let input: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let input: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let output: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
-        let __tmp_0: Value<Ptr<i32>>;
-        let __tmp_1: Value<Ptr<i32>>;
-        let __tmp_2: Value<Ptr<i32>>;
+        let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
-            let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __first = ({
-                    __tmp_0 = Rc::new(RefCell::new(input.decay()));
-                    __tmp_0.as_pointer()
-                })
-                .bind_parameter_object();
-                let __last = ({
-                    __tmp_1 = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
-                    __tmp_1.as_pointer()
-                })
-                .bind_parameter_object();
-                let __out = ({
-                    __tmp_2 = Rc::new(RefCell::new(output.decay()));
-                    __tmp_2.as_pointer()
-                })
-                .bind_parameter_object();
-                while NotEqualComparable::is_not_equal(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                        );
-                        __lhs.write((__arg0.read()));
-                    };
-                    PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
-                }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
-            };
-        }
+            let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
+            let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
+            let __out: Value<Ptr<i32>> = Rc::new(RefCell::new(output.decay()));
+            while NotEqualComparable::is_not_equal(
+                __first.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                    );
+                    __lhs.write((__arg0.read()));
+                };
+                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+            }
+            MoveConstructible::move_constructor(
+                (__v.as_pointer()),
+                __out.as_pointer().bind_rvalue(),
+            );
+        };
     };
     object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
         (widened.clone()),
         (
             3_usize,
-            (Rc::new(RefCell::new(0_i64)).as_pointer()).bind_lvalue_const()
+            ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const()
         )
     ));
     {
-        let __tmp_3: Value<Ptr<i32>>;
-        let __tmp_4: Value<Ptr<i32>>;
-        let __tmp_5: Value<RandomAccessIterator<i64>> =
+        let __v: Value<RandomAccessIterator<i64>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
-            let __v: Value<RandomAccessIterator<i64>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __first = ({
-                    __tmp_3 = Rc::new(RefCell::new(input.decay()));
-                    __tmp_3.as_pointer()
-                })
-                .bind_parameter_object();
-                let __last = ({
-                    __tmp_4 = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
-                    __tmp_4.as_pointer()
-                })
-                .bind_parameter_object();
-                let __out = ({
-                    (__tmp_5.as_pointer())
-                        .write(CxxVector::begin((widened.as_pointer()).bind_lvalue()));
-                    __tmp_5.as_pointer()
-                })
-                .bind_parameter_object();
-                while NotEqualComparable::is_not_equal(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                        );
-                        __lhs.write(((__arg0.read()) as i64));
-                    };
-                    PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
-                }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
-            };
-        }
+            let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
+            let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
+            let __out: Value<RandomAccessIterator<i64>> = Rc::new(RefCell::new(CxxVector::begin(
+                (widened.as_pointer()).bind_lvalue(),
+            )));
+            while NotEqualComparable::is_not_equal(
+                __first.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                    );
+                    __lhs.write(((__arg0.read()) as i64));
+                };
+                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+            }
+            MoveConstructible::move_constructor(
+                (__v.as_pointer()),
+                __out.as_pointer().bind_rvalue(),
+            );
+        };
     };
     assert!(
         ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize).read()) == 1_i64)
@@ -134,72 +100,52 @@ fn main_0() -> i32 {
                 == 3_i64)
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
-        let __tmp_6: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (constructed.clone()),
             (
                 3_usize,
-                ({
-                    Degrees::constructor_1(__tmp_6.as_pointer(), 0);
-                    __tmp_6.as_pointer()
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_0, Degrees::constructor_1(__tmp_0.as_pointer(), 0)))
+                    .bind_lvalue_const(),
             ),
         )
     });
     {
-        let __tmp_7: Value<Ptr<i32>>;
-        let __tmp_8: Value<Ptr<i32>>;
-        let __tmp_9: Value<RandomAccessIterator<Degrees>> =
+        let __v: Value<RandomAccessIterator<Degrees>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
-            let __v: Value<RandomAccessIterator<Degrees>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __first = ({
-                    __tmp_7 = Rc::new(RefCell::new(input.decay()));
-                    __tmp_7.as_pointer()
-                })
-                .bind_parameter_object();
-                let __last = ({
-                    __tmp_8 = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
-                    __tmp_8.as_pointer()
-                })
-                .bind_parameter_object();
-                let __out = ({
-                    (__tmp_9.as_pointer())
-                        .write(CxxVector::begin((constructed.as_pointer()).bind_lvalue()));
-                    __tmp_9.as_pointer()
-                })
-                .bind_parameter_object();
-                while NotEqualComparable::is_not_equal(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                        );
-                        let __rhs = {
-                            let __v: Value<Degrees> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Degrees::constructor_1(__v.as_pointer(), (__arg0.read()));
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        };
-                        __lhs.write(__rhs);
+            let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
+            let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
+            let __out: Value<RandomAccessIterator<Degrees>> = Rc::new(RefCell::new(
+                CxxVector::begin((constructed.as_pointer()).bind_lvalue()),
+            ));
+            while NotEqualComparable::is_not_equal(
+                __first.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                    );
+                    let __rhs = {
+                        let __v: Value<Degrees> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Degrees::constructor_1(__v.as_pointer(), (__arg0.read()));
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     };
-                    PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
-                }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
-            };
-        }
+                    __lhs.write(__rhs);
+                };
+                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+            }
+            MoveConstructible::move_constructor(
+                (__v.as_pointer()),
+                __out.as_pointer().bind_rvalue(),
+            );
+        };
     };
     assert!(
         (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize)
@@ -209,63 +155,46 @@ fn main_0() -> i32 {
                 .with(|__s| __s.value)
                 == 3)
     );
-    let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
+    let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(floating, CxxVector<f64>, |floating| {
         Constructor::constructor(
             (floating.clone()),
             (
                 2_usize,
-                (Rc::new(RefCell::new(0_f64)).as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(0_f64))).as_pointer()).bind_lvalue_const(),
             ),
         )
     });
     {
-        let __tmp_10: Value<Ptr<i64>>;
-        let __tmp_11: Value<Ptr<i64>>;
-        let __tmp_12: Value<RandomAccessIterator<f64>> =
+        let __v: Value<RandomAccessIterator<f64>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
-            let __v: Value<RandomAccessIterator<f64>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __first = ({
-                    __tmp_10 = Rc::new(RefCell::new(wide.decay()));
-                    __tmp_10.as_pointer()
-                })
-                .bind_parameter_object();
-                let __last = ({
-                    __tmp_11 = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
-                    __tmp_11.as_pointer()
-                })
-                .bind_parameter_object();
-                let __out = ({
-                    (__tmp_12.as_pointer())
-                        .write(CxxVector::begin((floating.as_pointer()).bind_lvalue()));
-                    __tmp_12.as_pointer()
-                })
-                .bind_parameter_object();
-                while NotEqualComparable::is_not_equal(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                        );
-                        __lhs.write(((__arg0.read()) as f64));
-                    };
-                    PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
-                }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
-            };
-        }
+            let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
+            let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
+            let __out: Value<RandomAccessIterator<f64>> = Rc::new(RefCell::new(CxxVector::begin(
+                (floating.as_pointer()).bind_lvalue(),
+            )));
+            while NotEqualComparable::is_not_equal(
+                __first.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                    );
+                    __lhs.write(((__arg0.read()) as f64));
+                };
+                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+            }
+            MoveConstructible::move_constructor(
+                (__v.as_pointer()),
+                __out.as_pointer().bind_rvalue(),
+            );
+        };
     };
     assert!(((CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) == 8_f64));
     return 0;

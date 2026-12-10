@@ -109,6 +109,7 @@ pub fn test_3() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_relations_from_three_way_Level {
@@ -389,42 +390,54 @@ pub fn test_8() {
         Rc::new(RefCell::new(p1_one_direction_with_other_type_Temperature {
             degrees: -5_i32,
         }));
-    assert!(
-        ({
-            let _other: Value<i32> = Rc::new(RefCell::new(0));
-            p1_one_direction_with_other_type_Temperature::operator_lt(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
-        })
-    );
-    assert!(
-        !({
-            let _other: Value<i32> = Rc::new(RefCell::new(-10_i32));
-            p1_one_direction_with_other_type_Temperature::operator_lt(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
-        })
-    );
-    assert!(
-        ({
-            let _other: Value<i32> = Rc::new(RefCell::new(-5_i32));
-            p1_one_direction_with_other_type_Temperature::operator_ge(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
-        })
-    );
-    assert!(
-        !({
-            let _other: Value<i32> = Rc::new(RefCell::new(0));
-            p1_one_direction_with_other_type_Temperature::operator_ge(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
-        })
-    );
+    {
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                temporary!(__tmp_0 = Rc::new(RefCell::new(0)));
+                p1_one_direction_with_other_type_Temperature::operator_lt(
+                    cold.as_pointer(),
+                    __tmp_0.as_pointer(),
+                )
+            })
+        )
+    };
+    {
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            !({
+                temporary!(__tmp_1 = Rc::new(RefCell::new(-10_i32)));
+                p1_one_direction_with_other_type_Temperature::operator_lt(
+                    cold.as_pointer(),
+                    __tmp_1.as_pointer(),
+                )
+            })
+        )
+    };
+    {
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                temporary!(__tmp_2 = Rc::new(RefCell::new(-5_i32)));
+                p1_one_direction_with_other_type_Temperature::operator_ge(
+                    cold.as_pointer(),
+                    __tmp_2.as_pointer(),
+                )
+            })
+        )
+    };
+    {
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            !({
+                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
+                p1_one_direction_with_other_type_Temperature::operator_ge(
+                    cold.as_pointer(),
+                    __tmp_3.as_pointer(),
+                )
+            })
+        )
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

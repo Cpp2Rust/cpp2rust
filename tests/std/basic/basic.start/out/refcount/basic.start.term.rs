@@ -48,7 +48,6 @@ impl Destructible for Tracker {
 pub struct HoldsTracker {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub member: Tracker,
 }
 #[derive(TypeTraits)]
@@ -61,7 +60,7 @@ pub struct TriviallyDestructible {
 }
 thread_local!(
     pub static global_0: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -80,7 +79,7 @@ pub fn test_3() {
 }
 thread_local!(
     static never_constructed_2: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 100);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -96,7 +95,7 @@ pub fn local_static_during_global_init_4() -> Ptr<Tracker> {
 }
 thread_local!(
     pub static before_6: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 2);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -109,7 +108,7 @@ thread_local!(
 );
 thread_local!(
     pub static after_7: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(
                 __v.as_pointer(),
@@ -125,7 +124,7 @@ thread_local!(
 );
 thread_local!(
     pub static holder_8: Value<HoldsTracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<HoldsTracker> = Rc::new(RefCell::new({
             let __v: Value<HoldsTracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 Tracker::constructor_1(field_ptr!(__v.as_pointer(), member), 5);
@@ -149,7 +148,7 @@ thread_local!(
 pub struct p3_reverse_completion_order_WithStaticMember {}
 thread_local!(
     pub static member_10: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -162,7 +161,7 @@ thread_local!(
 );
 thread_local!(
     pub static capturing_11: Value<FnPtr<fn() -> i32>> = {
-        let __static = Rc::new(RefCell::new(lambda!(
+        let __static: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {
                 let captured: Value<Tracker> = Rc::new(RefCell::new({
                     let __v: Value<Tracker> =
@@ -197,7 +196,7 @@ pub fn test_14() {
 }
 thread_local!(
     static during_init_5: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 3);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -210,7 +209,7 @@ thread_local!(
 );
 thread_local!(
     static during_main_13: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 9);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

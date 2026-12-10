@@ -33,7 +33,7 @@ thread_local!(
     pub static shared_2: Value<Inner> = Rc::new(RefCell::new(Inner { value: 42 }));
 );
 thread_local!(
-    pub static items_3: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::new([
+    pub static items_3: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (alpha_0.with(|v| v.as_pointer())),
         (beta_1.with(|v| v.as_pointer())),
     ])));
@@ -84,7 +84,7 @@ fn main_0() -> i32 {
     return 0;
 }
 thread_local!(
-    static cache_5: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::new([
+    static cache_5: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (alpha_0.with(|v| v.as_pointer())),
         (beta_1.with(|v| v.as_pointer())),
     ])));

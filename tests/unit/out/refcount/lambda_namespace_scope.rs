@@ -35,17 +35,21 @@ pub fn by_ref_4(v: Ptr<i32>) -> i32 {
     return ((v.read()) * 2);
 }
 thread_local!(
-    pub static twice_next_5: Value<FnPtr<fn(i32) -> i32>> =
-        Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
-            |mut x: i32| -> i32 {
-                {
-                    return ({
-                        let _v: Value<i32> = Rc::new(RefCell::new((x + 1)));
-                        by_ref_4(_v.as_pointer())
-                    });
-                }
-            },
-        )));
+    pub static twice_next_5: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<
+        fn(i32) -> i32,
+    >::new(
+        |mut x: i32| -> i32 {
+            {
+                return {
+                    temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    ({
+                        temporary!(__tmp_0 = Rc::new(RefCell::new((x + 1))));
+                        by_ref_4(__tmp_0.as_pointer())
+                    })
+                };
+            }
+        },
+    )));
 );
 pub fn main() {
     __cpp2rust_init_globals();
