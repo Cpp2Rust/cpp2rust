@@ -15,11 +15,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_1: [i32; 2];
         let mut __tmp_0: CxxInitializerList<i32>;
         Constructor::constructor(
             (v),
             (({
-                __tmp_0 = CxxInitializerList::new([1, 2]);
+                __tmp_0 = CxxInitializerList::new(
+                    ({
+                        __tmp_1 = [1, 2];
+                        &mut __tmp_1
+                    } as *const i32),
+                    2,
+                );
                 &mut __tmp_0
             })
             .bind_parameter_object(),),
@@ -43,13 +50,13 @@ unsafe fn main_0() -> i32 {
     assert!(((h.call()) == (2)));
     assert!(((f.call()) == (0)));
     let mut p: FnPtr<fn() -> i32> = {
-        let mut __tmp_1: i32;
+        let mut __tmp_2: i32;
         lambda!(
             {
                 let u: Option<Box<i32>> = Some(Box::new(
                     (*{
-                        __tmp_1 = 5;
-                        &mut __tmp_1
+                        __tmp_2 = 5;
+                        &mut __tmp_2
                     }),
                 ));
             },

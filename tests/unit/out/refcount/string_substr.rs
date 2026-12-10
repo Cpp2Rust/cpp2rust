@@ -195,22 +195,31 @@ fn main_0() -> i32 {
         { (*text.borrow()).value.clone() }.decay()
     );
     object!(strings, CxxVector<Vec<i8>>, |strings| {
+        let mut __tmp_9: Value<Box<[Vec<i8>]>>;
         let mut __tmp_8: Value<CxxInitializerList<Vec<i8>>>;
         Constructor::constructor(
             (strings.clone()),
             (({
-                __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new([
+                __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
                     {
-                        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
+                        __tmp_9 = Rc::new(RefCell::new(Box::new([
+                            {
+                                let mut __bytes =
+                                    Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            },
+                            {
+                                let mut __bytes =
+                                    Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            },
+                        ])));
+                        __tmp_9.decay()
                     },
-                    {
-                        let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    },
-                ])));
+                    2,
+                )));
                 __tmp_8.as_pointer()
             })
             .bind_parameter_object(),),

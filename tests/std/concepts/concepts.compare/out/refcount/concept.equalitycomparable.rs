@@ -157,15 +157,22 @@ operators!(
 );
 pub fn test_3() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
+        let mut __tmp_5: Value<Box<[p1_different_types_Meters]>>;
         let mut __tmp_4: Value<CxxInitializerList<p1_different_types_Meters>>;
         Constructor::constructor(
             (lengths.clone()),
             (({
-                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new([
-                    p1_different_types_Meters { value: 1 },
-                    p1_different_types_Meters { value: 2 },
-                    p1_different_types_Meters { value: 3 },
-                ])));
+                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    {
+                        __tmp_5 = Rc::new(RefCell::new(Box::new([
+                            p1_different_types_Meters { value: 1 },
+                            p1_different_types_Meters { value: 2 },
+                            p1_different_types_Meters { value: 3 },
+                        ])));
+                        __tmp_5.decay()
+                    },
+                    3,
+                )));
                 __tmp_4.as_pointer()
             })
             .bind_parameter_object(),),
@@ -175,13 +182,13 @@ pub fn test_3() {
         found,
         RandomAccessIterator<p1_different_types_Meters>,
         |found| {
-            let mut __tmp_6: Value<i32>;
+            let mut __tmp_7: Value<i32>;
             match ({
-                __tmp_6 = Rc::new(RefCell::new(2));
-                __tmp_6.as_pointer()
+                __tmp_7 = Rc::new(RefCell::new(2));
+                __tmp_7.as_pointer()
             },)
             {
-                (__tmp_5,) => {
+                (__tmp_6,) => {
                     let __it: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(
                         RefCell::new(CxxVector::begin((lengths.as_pointer()).bind_lvalue())),
                     );
@@ -195,7 +202,7 @@ pub fn test_3() {
                         Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                             .as_pointer()
                             .bind_lvalue_const(),
-                        (__tmp_5).clone().clone().bind_lvalue_const(),
+                        (__tmp_6).clone().clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
@@ -208,14 +215,14 @@ pub fn test_3() {
         }
     );
     {
-        let mut __tmp_7: Value<RandomAccessIterator<p1_different_types_Meters>>;
+        let mut __tmp_8: Value<RandomAccessIterator<p1_different_types_Meters>>;
         assert!(NotEqualComparable::is_not_equal(
             (found.as_pointer()).bind_lvalue_const(),
             ({
-                __tmp_7 = Rc::new(RefCell::new(CxxVector::end(
+                __tmp_8 = Rc::new(RefCell::new(CxxVector::end(
                     (lengths.as_pointer()).bind_lvalue(),
                 )));
-                __tmp_7.as_pointer()
+                __tmp_8.as_pointer()
             })
             .bind_lvalue_const()
         ))
@@ -227,18 +234,18 @@ pub fn test_3() {
             == 2)
     );
     {
-        let __tmp_8: Value<RandomAccessIterator<p1_different_types_Meters>> =
+        let __tmp_9: Value<RandomAccessIterator<p1_different_types_Meters>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_10: Value<i32>;
-        let mut __tmp_11: Value<RandomAccessIterator<p1_different_types_Meters>>;
+        let mut __tmp_11: Value<i32>;
+        let mut __tmp_12: Value<RandomAccessIterator<p1_different_types_Meters>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 match ({
-                    __tmp_10 = Rc::new(RefCell::new(7));
-                    __tmp_10.as_pointer()
+                    __tmp_11 = Rc::new(RefCell::new(7));
+                    __tmp_11.as_pointer()
                 },)
                 {
-                    (__tmp_9,) => {
+                    (__tmp_10,) => {
                         let __it: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(
                             RefCell::new(CxxVector::begin((lengths.as_pointer()).bind_lvalue())),
                         );
@@ -253,24 +260,24 @@ pub fn test_3() {
                             Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                 .as_pointer()
                                 .bind_lvalue_const(),
-                            (__tmp_9).clone().clone().bind_lvalue_const(),
+                            (__tmp_10).clone().clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
                         MoveConstructible::move_constructor(
-                            (__tmp_8.as_pointer()),
+                            (__tmp_9.as_pointer()),
                             __it.as_pointer().bind_rvalue(),
                         );
                     }
                 };
-                __tmp_8.as_pointer()
+                __tmp_9.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                __tmp_11 = Rc::new(RefCell::new(CxxVector::end(
+                __tmp_12 = Rc::new(RefCell::new(CxxVector::end(
                     (lengths.as_pointer()).bind_lvalue(),
                 )));
-                __tmp_11.as_pointer()
+                __tmp_12.as_pointer()
             })
             .bind_lvalue_const()
         ))

@@ -60,12 +60,19 @@ unsafe fn main_0() -> i32 {
     assert!(((sum_0(&s,)) == (7)));
     assert!(((shuffle_1(3,)) == (10)));
     object!(t, T, |t| {
+        let mut __tmp_1: [i32; 2];
         let mut __tmp_0: CxxInitializerList<i32>;
         {
             Constructor::constructor(
                 (&raw mut (*t).v),
                 (({
-                    __tmp_0 = CxxInitializerList::new([1, 2]);
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            __tmp_1 = [1, 2];
+                            &mut __tmp_1
+                        } as *const i32),
+                        2,
+                    );
                     &mut __tmp_0
                 })
                 .bind_parameter_object(),),
@@ -88,12 +95,19 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     assign!(c = RvalueRef(b));
     assert!(CxxVector::empty((&mut (*&mut b).v).bind_lvalue_const()));
     object!(t, T, |t| {
+        let mut __tmp_1: [i32; 1];
         let mut __tmp_0: CxxInitializerList<i32>;
         {
             Constructor::constructor(
                 (&raw mut (*t).v),
                 (({
-                    __tmp_0 = CxxInitializerList::new([1]);
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            __tmp_1 = [1];
+                            &mut __tmp_1
+                        } as *const i32),
+                        1,
+                    );
                     &mut __tmp_0
                 })
                 .bind_parameter_object(),),

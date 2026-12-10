@@ -15,11 +15,18 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v1.clone()))
     });
     object!(v2, CxxVector<i32>, |v2| {
+        let mut __tmp_1: Value<Box<[i32]>>;
         let mut __tmp_0: Value<CxxInitializerList<i32>>;
         Constructor::constructor(
             (v2.clone()),
             (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1])));
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    {
+                        __tmp_1 = Rc::new(RefCell::new(Box::new([1])));
+                        __tmp_1.decay()
+                    },
+                    1,
+                )));
                 __tmp_0.as_pointer()
             })
             .bind_parameter_object(),),

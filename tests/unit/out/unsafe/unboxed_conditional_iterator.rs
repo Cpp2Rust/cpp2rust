@@ -161,11 +161,18 @@ unsafe fn main_0() -> i32 {
             && ((code[(3) as usize]) == (0_u32))
     );
     object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_7: [i32; 3];
         let mut __tmp_6: CxxInitializerList<i32>;
         Constructor::constructor(
             (v),
             (({
-                __tmp_6 = CxxInitializerList::new([1, 2, 3]);
+                __tmp_6 = CxxInitializerList::new(
+                    ({
+                        __tmp_7 = [1, 2, 3];
+                        &mut __tmp_7
+                    } as *const i32),
+                    3,
+                );
                 &mut __tmp_6
             })
             .bind_parameter_object(),),

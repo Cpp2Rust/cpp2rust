@@ -29,11 +29,18 @@ pub unsafe fn test_1() {
     (*(&raw const (*cpair)).cast_mut()).x = 2;
     assert!(((pair.x) == (2)));
     object!(vec_, CxxVector<i32>, |vec_| {
+        let mut __tmp_1: [i32; 1];
         let mut __tmp_0: CxxInitializerList<i32>;
         Constructor::constructor(
             (vec_),
             (({
-                __tmp_0 = CxxInitializerList::new([1]);
+                __tmp_0 = CxxInitializerList::new(
+                    ({
+                        __tmp_1 = [1];
+                        &mut __tmp_1
+                    } as *const i32),
+                    1,
+                );
                 &mut __tmp_0
             })
             .bind_parameter_object(),),
@@ -41,12 +48,12 @@ pub unsafe fn test_1() {
     });
     let cvec: *const CxxVector<i32> = &vec_;
     {
-        let mut __tmp_1: i32;
+        let mut __tmp_2: i32;
         CxxVector::push_back_rvalue(
             ((cvec).cast_mut()).bind_lvalue(),
             ({
-                __tmp_1 = 2;
-                &mut __tmp_1
+                __tmp_2 = 2;
+                &mut __tmp_2
             })
             .bind_rvalue(),
         )

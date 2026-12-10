@@ -256,6 +256,8 @@ public:
 
   bool VarTypeNeedsDestructor(clang::QualType type) const;
 
+  bool TemporaryNeedsDestructor(clang::QualType type) const;
+
   virtual std::string StaticDestructorCall(std::string_view name);
 
   void EmitScopedDestructor(const clang::VarDecl *decl);
@@ -1483,9 +1485,7 @@ protected:
                          std::optional<clang::QualType> implicit_convert_to);
 
   // A pointer to the elements of the container arg.
-  virtual std::string ConvertElementPtr(clang::Expr *arg) {
-    llvm_unreachable("no pointers to elements in this model");
-  }
+  virtual std::string ConvertElementPtr(clang::Expr *arg);
 
   enum class TemporaryLifetime {
     kFullExpression,

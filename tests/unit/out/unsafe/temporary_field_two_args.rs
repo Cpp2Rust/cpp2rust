@@ -41,13 +41,21 @@ impl Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
+        let mut __tmp_1: [i32; 3];
         let mut __tmp_0: CxxInitializerList<i32>;
-        let mut __tmp_1: CxxInitializerList<i32>;
+        let mut __tmp_3: [i32; 3];
+        let mut __tmp_2: CxxInitializerList<i32>;
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),
                 (({
-                    __tmp_0 = CxxInitializerList::new([1, 2, 3]);
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            __tmp_1 = [1, 2, 3];
+                            &mut __tmp_1
+                        } as *const i32),
+                        3,
+                    );
                     &mut __tmp_0
                 })
                 .bind_parameter_object(),),
@@ -56,8 +64,14 @@ pub unsafe fn make_0(__return: *mut Outer) {
                 Constructor::constructor(
                     (&raw mut (*&raw mut (*__return).inner).values),
                     (({
-                        __tmp_1 = CxxInitializerList::new([4, 5, 6]);
-                        &mut __tmp_1
+                        __tmp_2 = CxxInitializerList::new(
+                            ({
+                                __tmp_3 = [4, 5, 6];
+                                &mut __tmp_3
+                            } as *const i32),
+                            3,
+                        );
+                        &mut __tmp_2
                     })
                     .bind_parameter_object(),),
                 );
@@ -78,19 +92,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __tmp_2: Outer = ZeroInitialization::zero_init();
-        let mut __tmp_3: Outer = ZeroInitialization::zero_init();
+        let mut __tmp_4: Outer = ZeroInitialization::zero_init();
+        let mut __tmp_5: Outer = ZeroInitialization::zero_init();
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
                 let _a: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_2);
-                    &mut __tmp_2
+                    make_0(&raw mut __tmp_4);
+                    &mut __tmp_4
                 }))
                 .values;
                 let _b: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_3);
-                    &mut __tmp_3
+                    make_0(&raw mut __tmp_5);
+                    &mut __tmp_5
                 }))
                 .inner
                 .values;

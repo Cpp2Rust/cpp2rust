@@ -139,13 +139,20 @@ unsafe fn main_0() -> i32 {
     let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> = Some(vector_sum_11);
     {
         let mut __tmp_3: CxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_5: [i32; 2];
         let mut __tmp_4: CxxInitializerList<i32>;
         assert!(
             (({
                 Constructor::constructor(
                     (&raw mut __tmp_3),
                     (({
-                        __tmp_4 = CxxInitializerList::new([1, 2]);
+                        __tmp_4 = CxxInitializerList::new(
+                            ({
+                                __tmp_5 = [1, 2];
+                                &mut __tmp_5
+                            } as *const i32),
+                            2,
+                        );
                         &mut __tmp_4
                     })
                     .bind_parameter_object(),),

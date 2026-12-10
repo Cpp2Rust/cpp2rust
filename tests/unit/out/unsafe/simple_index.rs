@@ -15,22 +15,29 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<bool>, |v| {
+        let mut __tmp_1: [bool; 1];
         let mut __tmp_0: CxxInitializerList<bool>;
         Constructor::constructor(
             (v),
             (({
-                __tmp_0 = CxxInitializerList::new([true]);
+                __tmp_0 = CxxInitializerList::new(
+                    ({
+                        __tmp_1 = [true];
+                        &mut __tmp_1
+                    } as *const bool),
+                    1,
+                );
                 &mut __tmp_0
             })
             .bind_parameter_object(),),
         )
     });
     {
-        let mut __tmp_1: *mut bool;
+        let mut __tmp_2: *mut bool;
         assert!(
             *(*{
-                __tmp_1 = CxxVector::element((&mut v).bind_lvalue(), 0_usize);
-                &mut __tmp_1
+                __tmp_2 = CxxVector::element((&mut v).bind_lvalue(), 0_usize);
+                &mut __tmp_2
             })
         )
     };

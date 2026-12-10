@@ -797,11 +797,18 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut more_pairs).bind_lvalue(), 1_usize)).second) == (1))
     );
     object!(self_values, CxxVector<i64>, |self_values| {
+        let mut __tmp_22: [i64; 1];
         let mut __tmp_21: CxxInitializerList<i64>;
         Constructor::constructor(
             (self_values),
             (({
-                __tmp_21 = CxxInitializerList::new([7_i64]);
+                __tmp_21 = CxxInitializerList::new(
+                    ({
+                        __tmp_22 = [7_i64];
+                        &mut __tmp_22
+                    } as *const i64),
+                    1,
+                );
                 &mut __tmp_21
             })
             .bind_parameter_object(),),
@@ -811,20 +818,20 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((self_pairs))
     });
     {
-        let mut __tmp_22: i32;
         let mut __tmp_23: i32;
+        let mut __tmp_24: i32;
         {
             let mut __init: Pair = {
                 let mut __v: Pair = ZeroInitialization::zero_init();
                 Pair::constructor_3(
                     &raw mut __v,
                     (*{
-                        __tmp_22 = 1;
-                        &mut __tmp_22
+                        __tmp_23 = 1;
+                        &mut __tmp_23
                     }),
                     (*{
-                        __tmp_23 = 2;
-                        &mut __tmp_23
+                        __tmp_24 = 2;
+                        &mut __tmp_24
                     }),
                 );
                 __v
@@ -856,26 +863,36 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut self_pairs).bind_lvalue(), 2_usize)).second) == (4))
     );
     object!(rows, CxxVector<CxxVector<u8>>, |rows| {
-        let mut __tmp_25: CxxInitializerList<u8>;
-        let mut __tmp_24: CxxInitializerList<CxxVector<u8>>;
+        let mut __tmp_26: [CxxVector<u8>; 1] = ZeroInitialization::zero_init();
+        let mut __tmp_28: [u8; 3];
+        let mut __tmp_27: CxxInitializerList<u8>;
+        let mut __tmp_25: CxxInitializerList<CxxVector<u8>>;
         Constructor::constructor(
             (rows),
             (({
-                __tmp_24 = CxxInitializerList::new({
-                    let mut __v: [CxxVector<u8>; 1] = ZeroInitialization::zero_init();
-                    {
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __v)[0]),
-                            (({
-                                __tmp_25 = CxxInitializerList::new([1_u8, 2_u8, 3_u8]);
-                                &mut __tmp_25
-                            })
-                            .bind_parameter_object(),),
-                        );
-                    };
-                    __v
-                });
-                &mut __tmp_24
+                __tmp_25 = CxxInitializerList::new(
+                    ({
+                        {
+                            Constructor::constructor(
+                                (&raw mut (*&raw mut __tmp_26)[0]),
+                                (({
+                                    __tmp_27 = CxxInitializerList::new(
+                                        ({
+                                            __tmp_28 = [1_u8, 2_u8, 3_u8];
+                                            &mut __tmp_28
+                                        } as *const u8),
+                                        3,
+                                    );
+                                    &mut __tmp_27
+                                })
+                                .bind_parameter_object(),),
+                            );
+                        };
+                        &mut __tmp_26
+                    } as *const CxxVector<u8>),
+                    1,
+                );
+                &mut __tmp_25
             })
             .bind_parameter_object(),),
         )

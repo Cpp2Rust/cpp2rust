@@ -25,12 +25,19 @@ impl Outer {
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
+        let mut __tmp_1: Value<Box<[i32]>>;
         let mut __tmp_0: Value<CxxInitializerList<i32>>;
         {
             Constructor::constructor(
                 (field_ptr!(__return.clone(), values)),
                 (({
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4])));
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
+                            __tmp_1.decay()
+                        },
+                        4,
+                    )));
                     __tmp_0.as_pointer()
                 })
                 .bind_parameter_object(),),
@@ -61,15 +68,15 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(h, H, |h| {
-        let __tmp_2: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         H::constructor_1(
             h.clone(),
             LvalueRef::bind(
                 (match {
-                    ({ make_0(__tmp_2.as_pointer()) });
-                    __tmp_2.as_pointer()
+                    ({ make_0(__tmp_3.as_pointer()) });
+                    __tmp_3.as_pointer()
                 } {
-                    __tmp_1 => field_ptr!(__tmp_1, values),
+                    __tmp_2 => field_ptr!(__tmp_2, values),
                 }),
             ),
         )

@@ -30,25 +30,36 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((bound) < (2)) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-                    let mut __tmp_1: CxxInitializerList<i32>;
+                    let mut __tmp_1: [CxxVector<i32>; 1] = ZeroInitialization::zero_init();
+                    let mut __tmp_3: [i32; 3];
+                    let mut __tmp_2: CxxInitializerList<i32>;
                     let mut __tmp_0: CxxInitializerList<CxxVector<i32>>;
                     Constructor::constructor(
                         (rows),
                         (({
-                            __tmp_0 = CxxInitializerList::new({
-                                let mut __v: [CxxVector<i32>; 1] = ZeroInitialization::zero_init();
-                                {
-                                    Constructor::constructor(
-                                        (&raw mut (*&raw mut __v)[0]),
-                                        (({
-                                            __tmp_1 = CxxInitializerList::new([1, 2, 3]);
-                                            &mut __tmp_1
-                                        })
-                                        .bind_parameter_object(),),
-                                    );
-                                };
-                                __v
-                            });
+                            __tmp_0 = CxxInitializerList::new(
+                                ({
+                                    {
+                                        Constructor::constructor(
+                                            (&raw mut (*&raw mut __tmp_1)[0]),
+                                            (({
+                                                __tmp_2 = CxxInitializerList::new(
+                                                    ({
+                                                        __tmp_3 = [1, 2, 3];
+                                                        &mut __tmp_3
+                                                    }
+                                                        as *const i32),
+                                                    3,
+                                                );
+                                                &mut __tmp_2
+                                            })
+                                            .bind_parameter_object(),),
+                                        );
+                                    };
+                                    &mut __tmp_1
+                                } as *const CxxVector<i32>),
+                                1,
+                            );
                             &mut __tmp_0
                         })
                         .bind_parameter_object(),),
@@ -62,8 +73,8 @@ unsafe fn main_0() -> i32 {
                         (&mut calls as *mut i32),
                     );
                     {
-                        let mut __tmp_2: *mut i32;
-                        let mut __tmp_3: *mut i32;
+                        let mut __tmp_4: *mut i32;
+                        let mut __tmp_5: *mut i32;
                         {
                             let mut __init: CxxVector<i32> = {
                                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
@@ -75,17 +86,17 @@ unsafe fn main_0() -> i32 {
                                             (&raw mut __v).bind_lvalue(),
                                         ),
                                         (*{
-                                            __tmp_2 = CxxVector::data(
+                                            __tmp_4 = CxxVector::data(
                                                 (&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize,
                                                 ))
                                                     .bind_lvalue(),
                                             );
-                                            &mut __tmp_2
+                                            &mut __tmp_4
                                         }),
                                         (*{
-                                            __tmp_3 = CxxVector::data(
+                                            __tmp_5 = CxxVector::data(
                                                 (&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize,
@@ -93,7 +104,7 @@ unsafe fn main_0() -> i32 {
                                                     .bind_lvalue(),
                                             )
                                             .offset((3) as isize);
-                                            &mut __tmp_3
+                                            &mut __tmp_5
                                         }),
                                         |__dst, __src| {
                                             let (__return, (__arg0,)) = (__dst, (__src,));
@@ -112,10 +123,10 @@ unsafe fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        let mut __tmp_5: *mut i32;
-                        let mut __tmp_6: *mut i32;
+                        let mut __tmp_7: *mut i32;
+                        let mut __tmp_8: *mut i32;
                         {
-                            let mut __tmp_4 = {
+                            let mut __tmp_6 = {
                                 select_rows_0(
                                     (&mut rows as *mut CxxVector<CxxVector<i32>>),
                                     (&mut calls as *mut i32),
@@ -131,17 +142,17 @@ unsafe fn main_0() -> i32 {
                                             (&raw mut __v).bind_lvalue(),
                                         ),
                                         (*{
-                                            __tmp_5 = CxxVector::data(
+                                            __tmp_7 = CxxVector::data(
                                                 (&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize,
                                                 ))
                                                     .bind_lvalue(),
                                             );
-                                            &mut __tmp_5
+                                            &mut __tmp_7
                                         }),
                                         (*{
-                                            __tmp_6 = CxxVector::data(
+                                            __tmp_8 = CxxVector::data(
                                                 (&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize,
@@ -149,7 +160,7 @@ unsafe fn main_0() -> i32 {
                                                     .bind_lvalue(),
                                             )
                                             .offset((3) as isize);
-                                            &mut __tmp_6
+                                            &mut __tmp_8
                                         }),
                                         |__dst, __src| {
                                             let (__return, (__arg0,)) = (__dst, (__src,));
@@ -160,7 +171,7 @@ unsafe fn main_0() -> i32 {
                                 __v
                             };
                             CxxVector::push_back_rvalue(
-                                (__tmp_4).bind_lvalue(),
+                                (__tmp_6).bind_lvalue(),
                                 RvalueRef::<CxxVector<i32>>::bind(&raw mut __init),
                             );
                             Destructible::destroy(&raw mut __init);

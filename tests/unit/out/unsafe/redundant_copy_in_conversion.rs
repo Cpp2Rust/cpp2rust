@@ -94,23 +94,30 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((r) == (2)));
     object!(values, CxxVector<u32>, |values| {
+        let mut __tmp_5: [u32; 3];
         let mut __tmp_4: CxxInitializerList<u32>;
         Constructor::constructor(
             (values),
             (({
-                __tmp_4 = CxxInitializerList::new([7_u32, 8_u32, 9_u32]);
+                __tmp_4 = CxxInitializerList::new(
+                    ({
+                        __tmp_5 = [7_u32, 8_u32, 9_u32];
+                        &mut __tmp_5
+                    } as *const u32),
+                    3,
+                );
                 &mut __tmp_4
             })
             .bind_parameter_object(),),
         )
     });
     object!(middle, RandomAccessIterator<u32>, |middle| {
-        let mut __tmp_5: RandomAccessIterator<u32>;
+        let mut __tmp_6: RandomAccessIterator<u32>;
         Addition::addition(
             (middle),
             ({
-                __tmp_5 = CxxVector::begin((&mut values).bind_lvalue());
-                &mut __tmp_5
+                __tmp_6 = CxxVector::begin((&mut values).bind_lvalue());
+                &mut __tmp_6
             })
             .bind_lvalue_const(),
             (&1_isize).bind_lvalue_const(),

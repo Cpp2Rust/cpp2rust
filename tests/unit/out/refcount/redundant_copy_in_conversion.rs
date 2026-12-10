@@ -122,27 +122,34 @@ fn main_0() -> i32 {
     };
     assert!((r == 2));
     object!(values, CxxVector<u32>, |values| {
+        let mut __tmp_7: Value<Box<[u32]>>;
         let mut __tmp_6: Value<CxxInitializerList<u32>>;
         Constructor::constructor(
             (values.clone()),
             (({
-                __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new([7_u32, 8_u32, 9_u32])));
+                __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    {
+                        __tmp_7 = Rc::new(RefCell::new(Box::new([7_u32, 8_u32, 9_u32])));
+                        __tmp_7.decay()
+                    },
+                    3,
+                )));
                 __tmp_6.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(middle, RandomAccessIterator<u32>, |middle| {
-        let mut __tmp_7: Value<RandomAccessIterator<u32>>;
+        let mut __tmp_8: Value<RandomAccessIterator<u32>>;
         {
             let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
             Addition::addition(
                 (middle.clone()),
                 ({
-                    __tmp_7 = Rc::new(RefCell::new(CxxVector::begin(
+                    __tmp_8 = Rc::new(RefCell::new(CxxVector::begin(
                         (values.as_pointer()).bind_lvalue(),
                     )));
-                    __tmp_7.as_pointer()
+                    __tmp_8.as_pointer()
                 })
                 .bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),

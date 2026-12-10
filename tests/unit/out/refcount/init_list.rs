@@ -71,21 +71,35 @@ fn main_0() -> i32 {
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([1, 2, 3])));
     object!(vec_, CxxVector<i32>, |vec_| {
+        let mut __tmp_1: Value<Box<[i32]>>;
         let mut __tmp_0: Value<CxxInitializerList<i32>>;
         Constructor::constructor(
             (vec_.clone()),
             (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    {
+                        __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+                        __tmp_1.decay()
+                    },
+                    3,
+                )));
                 __tmp_0.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     {
-        let mut __tmp_1: Value<CxxInitializerList<i32>>;
+        let mut __tmp_3: Value<Box<[i32]>>;
+        let mut __tmp_2: Value<CxxInitializerList<i32>>;
         ({
-            __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4])));
-            f_0(ParameterObject::bind(__tmp_1.as_pointer()))
+            __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                {
+                    __tmp_3 = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
+                    __tmp_3.decay()
+                },
+                4,
+            )));
+            f_0(ParameterObject::bind(__tmp_2.as_pointer()))
         })
     };
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));

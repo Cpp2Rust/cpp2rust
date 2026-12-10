@@ -64,25 +64,39 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_2: [i32; 3];
         let mut __tmp_1: CxxInitializerList<i32>;
         Constructor::constructor(
             (v),
             (({
-                __tmp_1 = CxxInitializerList::new([1, 2, 3]);
+                __tmp_1 = CxxInitializerList::new(
+                    ({
+                        __tmp_2 = [1, 2, 3];
+                        &mut __tmp_2
+                    } as *const i32),
+                    3,
+                );
                 &mut __tmp_1
             })
             .bind_parameter_object(),),
         )
     });
     object!(h, Holder, |h| {
-        let mut __tmp_2: CxxInitializerList<i32>;
+        let mut __tmp_4: [i32; 2];
+        let mut __tmp_3: CxxInitializerList<i32>;
         {
             (&raw mut (*h).ref_).write(&mut v);
             Constructor::constructor(
                 (&raw mut (*h).vec_),
                 (({
-                    __tmp_2 = CxxInitializerList::new([4, 5]);
-                    &mut __tmp_2
+                    __tmp_3 = CxxInitializerList::new(
+                        ({
+                            __tmp_4 = [4, 5];
+                            &mut __tmp_4
+                        } as *const i32),
+                        2,
+                    );
+                    &mut __tmp_3
                 })
                 .bind_parameter_object(),),
             );
@@ -99,41 +113,41 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut (*&mut h).vec_).bind_lvalue(), 0_usize)) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
     {
-        let mut __tmp_3: i32;
-        let mut __tmp_4: i32;
+        let mut __tmp_5: i32;
+        let mut __tmp_6: i32;
         CxxVector::push_back_rvalue(
             (&mut (*m.subscript_move(
                 {
-                    __tmp_3 = 1;
-                    &mut __tmp_3
+                    __tmp_5 = 1;
+                    &mut __tmp_5
                 },
                 || ZeroInitialization::zero_init(),
             )))
                 .bind_lvalue(),
             ({
-                __tmp_4 = 8;
-                &mut __tmp_4
+                __tmp_6 = 8;
+                &mut __tmp_6
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_6: i32;
-        let mut __tmp_5: RandomAccessIterator<i32>;
+        let mut __tmp_8: i32;
+        let mut __tmp_7: RandomAccessIterator<i32>;
         assert!(
             ((*Indirection::indirection(
                 ({
-                    __tmp_5 = CxxVector::begin(
+                    __tmp_7 = CxxVector::begin(
                         (&mut (*m.subscript_move(
                             {
-                                __tmp_6 = 1;
-                                &mut __tmp_6
+                                __tmp_8 = 1;
+                                &mut __tmp_8
                             },
                             || ZeroInitialization::zero_init(),
                         )))
                             .bind_lvalue(),
                     );
-                    &mut __tmp_5
+                    &mut __tmp_7
                 })
                 .bind_lvalue_const()
             )

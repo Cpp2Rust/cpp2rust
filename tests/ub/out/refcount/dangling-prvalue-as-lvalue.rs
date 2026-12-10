@@ -15,26 +15,33 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_1: Value<Box<[i32]>>;
         let mut __tmp_0: Value<CxxInitializerList<i32>>;
         Constructor::constructor(
             (v.clone()),
             (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    {
+                        __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2])));
+                        __tmp_1.decay()
+                    },
+                    2,
+                )));
                 __tmp_0.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     let b: Ptr<i32> = {
-        let mut __tmp_1: Value<RandomAccessIterator<i32>>;
+        let mut __tmp_2: Value<RandomAccessIterator<i32>>;
         ({
             foo_0(
                 Indirection::indirection(
                     ({
-                        __tmp_1 = Rc::new(RefCell::new(CxxVector::begin(
+                        __tmp_2 = Rc::new(RefCell::new(CxxVector::begin(
                             (v.as_pointer()).bind_lvalue(),
                         )));
-                        __tmp_1.as_pointer()
+                        __tmp_2.as_pointer()
                     })
                     .bind_lvalue_const(),
                 )

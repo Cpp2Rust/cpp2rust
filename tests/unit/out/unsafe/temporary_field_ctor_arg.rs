@@ -24,12 +24,19 @@ impl Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
+        let mut __tmp_1: [i32; 4];
         let mut __tmp_0: CxxInitializerList<i32>;
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),
                 (({
-                    __tmp_0 = CxxInitializerList::new([1, 2, 3, 4]);
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            __tmp_1 = [1, 2, 3, 4];
+                            &mut __tmp_1
+                        } as *const i32),
+                        4,
+                    );
                     &mut __tmp_0
                 })
                 .bind_parameter_object(),),
@@ -60,13 +67,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(h, H, |h| {
-        let mut __tmp_1: Outer = ZeroInitialization::zero_init();
+        let mut __tmp_2: Outer = ZeroInitialization::zero_init();
         H::constructor_1(
             h,
             LvalueRef::bind(
                 &(*({
-                    make_0(&raw mut __tmp_1);
-                    &mut __tmp_1
+                    make_0(&raw mut __tmp_2);
+                    &mut __tmp_2
                 }))
                 .values,
             ),

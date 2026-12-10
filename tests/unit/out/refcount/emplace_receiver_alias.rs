@@ -21,29 +21,37 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-        let mut __tmp_1: Value<CxxInitializerList<i32>>;
+        let __tmp_1: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+            (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
+        ));
+        let mut __tmp_3: Value<Box<[i32]>>;
+        let mut __tmp_2: Value<CxxInitializerList<i32>>;
         let mut __tmp_0: Value<CxxInitializerList<CxxVector<i32>>>;
         Constructor::constructor(
             (rows.clone()),
             (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new({
-                    let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-                        (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
-                    ));
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
                     {
-                        Constructor::constructor(
-                            (__v.as_pointer().decay().offset(0)),
-                            (({
-                                __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
-                                __tmp_1.as_pointer()
-                            })
-                            .bind_parameter_object(),),
-                        );
-                    };
-                    *Box::<[_; 1]>::try_from(Rc::try_unwrap(__v).ok().unwrap().into_inner())
-                        .ok()
-                        .unwrap()
-                })));
+                        {
+                            Constructor::constructor(
+                                (__tmp_1.as_pointer().decay().offset(0)),
+                                (({
+                                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                        {
+                                            __tmp_3 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+                                            __tmp_3.decay()
+                                        },
+                                        3,
+                                    )));
+                                    __tmp_2.as_pointer()
+                                })
+                                .bind_parameter_object(),),
+                            );
+                        };
+                        __tmp_1.decay()
+                    },
+                    1,
+                )));
                 __tmp_0.as_pointer()
             })
             .bind_parameter_object(),),
@@ -53,10 +61,10 @@ fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut alias: Ptr<CxxVector<CxxVector<i32>>> = (rows.as_pointer());
     {
-        let mut __tmp_3: Ptr<i32>;
-        let mut __tmp_4: Ptr<i32>;
+        let mut __tmp_5: Ptr<i32>;
+        let mut __tmp_6: Ptr<i32>;
         {
-            let mut __tmp_2 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
+            let mut __tmp_4 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
             let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
                 let __v: Value<CxxVector<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -66,20 +74,20 @@ fn main_0() -> i32 {
                         (__v.as_pointer()).bind_lvalue(),
                         CxxVector::end((__v.as_pointer()).bind_lvalue()),
                         (*{
-                            __tmp_3 = CxxVector::data(
+                            __tmp_5 = CxxVector::data(
                                 (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
                                     .bind_lvalue(),
                             );
-                            &mut __tmp_3
+                            &mut __tmp_5
                         })
                         .clone(),
                         (*{
-                            __tmp_4 = CxxVector::data(
+                            __tmp_6 = CxxVector::data(
                                 (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
                                     .bind_lvalue(),
                             )
                             .offset((3) as isize);
-                            &mut __tmp_4
+                            &mut __tmp_6
                         })
                         .clone(),
                         |__dst, __src| {
@@ -92,7 +100,7 @@ fn main_0() -> i32 {
             }));
             object!(@guard __init);
             CxxVector::push_back_rvalue(
-                ((__tmp_2).clone()).bind_lvalue(),
+                ((__tmp_4).clone()).bind_lvalue(),
                 RvalueRef::<CxxVector<i32>>::bind(__init.as_pointer()),
             )
         }

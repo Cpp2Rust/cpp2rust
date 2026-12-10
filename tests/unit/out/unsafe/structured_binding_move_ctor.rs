@@ -84,13 +84,21 @@ unsafe fn main_0() -> i32 {
     assert!(((m.x) == (0)));
     assert!(((m.y) == (0)));
     object!(h, Holder, |h| {
+        let mut __tmp_1: [i32; 3];
         let mut __tmp_0: CxxInitializerList<i32>;
-        let mut __tmp_1: CxxInitializerList<i32>;
+        let mut __tmp_3: [i32; 2];
+        let mut __tmp_2: CxxInitializerList<i32>;
         {
             Constructor::constructor(
                 (&raw mut (*h).xs),
                 (({
-                    __tmp_0 = CxxInitializerList::new([1, 2, 3]);
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            __tmp_1 = [1, 2, 3];
+                            &mut __tmp_1
+                        } as *const i32),
+                        3,
+                    );
                     &mut __tmp_0
                 })
                 .bind_parameter_object(),),
@@ -98,8 +106,14 @@ unsafe fn main_0() -> i32 {
             Constructor::constructor(
                 (&raw mut (*h).ys),
                 (({
-                    __tmp_1 = CxxInitializerList::new([4, 5]);
-                    &mut __tmp_1
+                    __tmp_2 = CxxInitializerList::new(
+                        ({
+                            __tmp_3 = [4, 5];
+                            &mut __tmp_3
+                        } as *const i32),
+                        2,
+                    );
+                    &mut __tmp_2
                 })
                 .bind_parameter_object(),),
             );

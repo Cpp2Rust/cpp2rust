@@ -112,6 +112,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
     }
     {
         let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_3: [i32; 3];
         let mut __tmp_2: CxxInitializerList<i32>;
         CxxVector::push_back_rvalue(
             (&mut (*s).rows).bind_lvalue(),
@@ -119,7 +120,13 @@ pub unsafe fn fill_1(mut s: *mut State) {
                 Constructor::constructor(
                     (&raw mut __tmp_1),
                     (({
-                        __tmp_2 = CxxInitializerList::new([1, 2, 3]);
+                        __tmp_2 = CxxInitializerList::new(
+                            ({
+                                __tmp_3 = [1, 2, 3];
+                                &mut __tmp_3
+                            } as *const i32),
+                            3,
+                        );
                         &mut __tmp_2
                     })
                     .bind_parameter_object(),),
@@ -415,12 +422,12 @@ unsafe fn main_0() -> i32 {
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
     {
-        let mut __tmp_3: i32;
+        let mut __tmp_4: i32;
         CxxVector::push_back_rvalue(
             (&mut va[(0_usize)]).bind_lvalue(),
             ({
-                __tmp_3 = 1;
-                &mut __tmp_3
+                __tmp_4 = 1;
+                &mut __tmp_4
             })
             .bind_rvalue(),
         )

@@ -73,25 +73,39 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_2: Value<Box<[i32]>>;
         let mut __tmp_1: Value<CxxInitializerList<i32>>;
         Constructor::constructor(
             (v.clone()),
             (({
-                __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    {
+                        __tmp_2 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+                        __tmp_2.decay()
+                    },
+                    3,
+                )));
                 __tmp_1.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(h, Holder, |h| {
-        let mut __tmp_2: Value<CxxInitializerList<i32>>;
+        let mut __tmp_4: Value<Box<[i32]>>;
+        let mut __tmp_3: Value<CxxInitializerList<i32>>;
         {
             (field_ptr!(h.clone(), ref_)).write(v.as_pointer());
             Constructor::constructor(
                 (field_ptr!(h.clone(), vec_)),
                 (({
-                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new([4, 5])));
-                    __tmp_2.as_pointer()
+                    __tmp_3 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            __tmp_4 = Rc::new(RefCell::new(Box::new([4, 5])));
+                            __tmp_4.decay()
+                        },
+                        2,
+                    )));
+                    __tmp_3.as_pointer()
                 })
                 .bind_parameter_object(),),
             );
@@ -116,48 +130,48 @@ fn main_0() -> i32 {
     );
     let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_4: Value<i32>;
-        let mut __tmp_5: Value<i32>;
+        let mut __tmp_6: Value<i32>;
+        let mut __tmp_7: Value<i32>;
         CxxVector::push_back_rvalue(
             (match ({
-                __tmp_4 = Rc::new(RefCell::new(1));
-                __tmp_4.as_pointer()
+                __tmp_6 = Rc::new(RefCell::new(1));
+                __tmp_6.as_pointer()
             },)
             {
-                (__tmp_3,) => {
-                    ({ (*m.borrow_mut()).subscript_move(__tmp_3, || CxxVector::zero_init()) })
+                (__tmp_5,) => {
+                    ({ (*m.borrow_mut()).subscript_move(__tmp_5, || CxxVector::zero_init()) })
                 }
             })
             .bind_lvalue(),
             ({
-                __tmp_5 = Rc::new(RefCell::new(8));
-                __tmp_5.as_pointer()
+                __tmp_7 = Rc::new(RefCell::new(8));
+                __tmp_7.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_8: Value<i32>;
-        let mut __tmp_6: Value<RandomAccessIterator<i32>>;
+        let mut __tmp_10: Value<i32>;
+        let mut __tmp_8: Value<RandomAccessIterator<i32>>;
         assert!(
             ((Indirection::indirection(
                 ({
-                    __tmp_6 = Rc::new(RefCell::new(CxxVector::begin(
+                    __tmp_8 = Rc::new(RefCell::new(CxxVector::begin(
                         (match ({
-                            __tmp_8 = Rc::new(RefCell::new(1));
-                            __tmp_8.as_pointer()
+                            __tmp_10 = Rc::new(RefCell::new(1));
+                            __tmp_10.as_pointer()
                         },)
                         {
-                            (__tmp_7,) => {
+                            (__tmp_9,) => {
                                 ({
                                     (*m.borrow_mut())
-                                        .subscript_move(__tmp_7, || CxxVector::zero_init())
+                                        .subscript_move(__tmp_9, || CxxVector::zero_init())
                                 })
                             }
                         })
                         .bind_lvalue(),
                     )));
-                    __tmp_6.as_pointer()
+                    __tmp_8.as_pointer()
                 })
                 .bind_lvalue_const()
             )

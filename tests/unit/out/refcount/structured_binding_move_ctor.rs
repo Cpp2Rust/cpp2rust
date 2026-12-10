@@ -94,13 +94,21 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).x } == 0));
     assert!(({ (*m.borrow()).y } == 0));
     object!(h, Holder, |h| {
+        let mut __tmp_1: Value<Box<[i32]>>;
         let mut __tmp_0: Value<CxxInitializerList<i32>>;
-        let mut __tmp_1: Value<CxxInitializerList<i32>>;
+        let mut __tmp_3: Value<Box<[i32]>>;
+        let mut __tmp_2: Value<CxxInitializerList<i32>>;
         {
             Constructor::constructor(
                 (field_ptr!(h.clone(), xs)),
                 (({
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+                            __tmp_1.decay()
+                        },
+                        3,
+                    )));
                     __tmp_0.as_pointer()
                 })
                 .bind_parameter_object(),),
@@ -108,8 +116,14 @@ fn main_0() -> i32 {
             Constructor::constructor(
                 (field_ptr!(h.clone(), ys)),
                 (({
-                    __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([4, 5])));
-                    __tmp_1.as_pointer()
+                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            __tmp_3 = Rc::new(RefCell::new(Box::new([4, 5])));
+                            __tmp_3.decay()
+                        },
+                        2,
+                    )));
+                    __tmp_2.as_pointer()
                 })
                 .bind_parameter_object(),),
             );

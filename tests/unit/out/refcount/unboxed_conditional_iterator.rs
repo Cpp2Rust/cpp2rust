@@ -179,11 +179,18 @@ fn main_0() -> i32 {
         })
     );
     object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_5: Value<Box<[i32]>>;
         let mut __tmp_4: Value<CxxInitializerList<i32>>;
         Constructor::constructor(
             (v.clone()),
             (({
-                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    {
+                        __tmp_5 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+                        __tmp_5.decay()
+                    },
+                    3,
+                )));
                 __tmp_4.as_pointer()
             })
             .bind_parameter_object(),),

@@ -224,26 +224,33 @@ pub unsafe fn test_20() {
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
     object!(values, CxxVector<i32>, |values| {
+        let mut __tmp_1: [i32; 5];
         let mut __tmp_0: CxxInitializerList<i32>;
         Constructor::constructor(
             (values),
             (({
-                __tmp_0 = CxxInitializerList::new([3, -1_i32, 4, 1, 5]);
+                __tmp_0 = CxxInitializerList::new(
+                    ({
+                        __tmp_1 = [3, -1_i32, 4, 1, 5];
+                        &mut __tmp_1
+                    } as *const i32),
+                    5,
+                );
                 &mut __tmp_0
             })
             .bind_parameter_object(),),
         )
     });
     {
-        let mut __tmp_1 = { CxxVector::begin((&mut values).bind_lvalue()) };
+        let mut __tmp_2 = { CxxVector::begin((&mut values).bind_lvalue()) };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
             (&CxxVector::end((&mut values).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_1).bind_lvalue_const(),
+            (&__tmp_2).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -272,24 +279,24 @@ pub unsafe fn test_20() {
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 3_usize)) == (1)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 4_usize)) == (-1_i32)));
     {
-        let mut __tmp_2: i32;
         let mut __tmp_3: i32;
+        let mut __tmp_4: i32;
         assert!(
             ({
-                __tmp_2 = 1;
-                __tmp_3 = 0;
-                descending_19(&mut __tmp_2, &mut __tmp_3)
+                __tmp_3 = 1;
+                __tmp_4 = 0;
+                descending_19(&mut __tmp_3, &mut __tmp_4)
             })
         )
     };
     {
-        let mut __tmp_4: i32;
         let mut __tmp_5: i32;
+        let mut __tmp_6: i32;
         assert!(
             !({
-                __tmp_4 = -1_i32;
-                __tmp_5 = 0;
-                descending_19(&mut __tmp_4, &mut __tmp_5)
+                __tmp_5 = -1_i32;
+                __tmp_6 = 0;
+                descending_19(&mut __tmp_5, &mut __tmp_6)
             })
         )
     };

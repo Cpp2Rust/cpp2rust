@@ -424,11 +424,7 @@ std::string ConverterRefCount::ConvertPointerReceiver(
     clang::Expr *arg, std::string_view,
     std::optional<clang::QualType> implicit_convert_to) {
   if (clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())) {
-    return CreateTemporary(arg,
-                           ctx_.getLValueReferenceType(
-                               implicit_convert_to.value_or(arg->getType())),
-                           TemporaryLifetime::kFullExpression)
-        .Expression();
+    return Converter::ConvertPointerReceiver(arg, "", implicit_convert_to);
   }
   if (arg->getType()->isArrayType()) {
     auto ptr = ConvertElementPtr(arg);

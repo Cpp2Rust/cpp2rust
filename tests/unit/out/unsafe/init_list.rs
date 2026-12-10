@@ -69,21 +69,35 @@ unsafe fn main_0() -> i32 {
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
     object!(vec_, CxxVector<i32>, |vec_| {
+        let mut __tmp_1: [i32; 3];
         let mut __tmp_0: CxxInitializerList<i32>;
         Constructor::constructor(
             (vec_),
             (({
-                __tmp_0 = CxxInitializerList::new([1, 2, 3]);
+                __tmp_0 = CxxInitializerList::new(
+                    ({
+                        __tmp_1 = [1, 2, 3];
+                        &mut __tmp_1
+                    } as *const i32),
+                    3,
+                );
                 &mut __tmp_0
             })
             .bind_parameter_object(),),
         )
     });
     {
-        let mut __tmp_1: CxxInitializerList<i32>;
+        let mut __tmp_3: [i32; 4];
+        let mut __tmp_2: CxxInitializerList<i32>;
         ({
-            __tmp_1 = CxxInitializerList::new([1, 2, 3, 4]);
-            f_0(ParameterObject::bind(&mut __tmp_1))
+            __tmp_2 = CxxInitializerList::new(
+                ({
+                    __tmp_3 = [1, 2, 3, 4];
+                    &mut __tmp_3
+                } as *const i32),
+                4,
+            );
+            f_0(ParameterObject::bind(&mut __tmp_2))
         })
     };
     let mut p: Pair = Pair { a: 1, b: 2 };
