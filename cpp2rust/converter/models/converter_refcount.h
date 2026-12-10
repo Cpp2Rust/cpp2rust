@@ -83,6 +83,10 @@ public:
   std::string CreatePlacementStorage(clang::QualType type,
                                      std::string_view name = "__v") override;
 
+  std::string PlacementStorageType(clang::QualType type) override;
+
+  std::string PlacementStorageValue(clang::QualType type) override;
+
   std::string GetZeroStorageValue(clang::QualType type);
 
   std::string

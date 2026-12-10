@@ -319,18 +319,21 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
   if (auto *placement = GetTemporaryPlacementInitializer(ctx_, init, type);
       placement && !is_static) {
     assert(!place);
-    *declarations += CreatePlacementStorage(type, name);
     Buffer buf(*this);
     ConvertIntoStorage(const_cast<clang::Expr *>(placement),
                        GetPlacementReceiver(name));
-    temporary.binding = std::format("{};", std::move(buf).str());
+    *declarations +=
+        std::format("temporary!({}: {} = {});", name,
+                    PlacementStorageType(type), PlacementStorageValue(type));
+    temporary.binding =
+        std::format("temporary!({}, {});", name, std::move(buf).str());
   } else {
     auto storage_type =
         place ? Converter::TemporaryType(type) : TemporaryType(type);
     auto value = place ? Converter::TemporaryValue(init, bound_type)
                        : TemporaryValue(init, bound_type);
     std::string static_mut = place || *keyword_mut_ ? "mut " : "";
-    if (is_static && TemporaryNeedsDestructor(type)) {
+    if (is_static) {
       value = std::format("{{ let __static = {}; "
                           "libcc2rs::register_static_destructor(|| {}); "
                           "__static }}",
@@ -349,15 +352,9 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       *declarations += std::format("static {}{} : {} = {};", static_mut, name,
                                    storage_type, value);
     } else {
-      *declarations += std::format("let mut {} : {};", name, storage_type);
-      temporary.binding = std::format("{} = {};", name, value);
+      *declarations += std::format("temporary!({}: {});", name, storage_type);
+      temporary.binding = std::format("temporary!({} = {});", name, value);
     }
-  }
-  if (!is_static && TemporaryNeedsDestructor(type)) {
-    *declarations += std::format("let mut {}_dtor = None;", name);
-    temporary.binding += std::format("{}_dtor = Some({});", name,
-                                     place ? Converter::DestructorGuard(name)
-                                           : DestructorGuard(name));
   }
   temporary.ref = place ? Converter::TemporaryPointer(name, type, is_static)
                         : TemporaryPointer(name, type, is_static);
@@ -845,12 +842,11 @@ bool Converter::NeedsScopedDestructor(const clang::VarDecl *decl) const {
 }
 
 bool Converter::NeedsStaticDestructor(const clang::VarDecl *decl) const {
-  return IsGlobalVar(decl) && VarTypeNeedsDestructor(decl->getType());
+  return IsGlobalVar(decl) && !decl->getType()->isReferenceType();
 }
 
 bool Converter::VarTypeNeedsDestructor(clang::QualType type) const {
-  return !type->isReferenceType() && !type->isArrayType() &&
-         TemporaryNeedsDestructor(type);
+  return !type->isReferenceType() && TemporaryNeedsDestructor(type);
 }
 
 bool Converter::TemporaryNeedsDestructor(clang::QualType type) const {
@@ -5074,8 +5070,16 @@ const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
 
 std::string Converter::CreatePlacementStorage(clang::QualType type,
                                               std::string_view name) {
-  return std::format("let mut {}: {} = ZeroInitialization::zero_init();", name,
-                     GetUnboxedTypeAsString(type.getUnqualifiedType()));
+  return std::format("let mut {}: {} = {};", name, PlacementStorageType(type),
+                     PlacementStorageValue(type));
+}
+
+std::string Converter::PlacementStorageType(clang::QualType type) {
+  return GetUnboxedTypeAsString(type.getUnqualifiedType());
+}
+
+std::string Converter::PlacementStorageValue(clang::QualType) {
+  return "ZeroInitialization::zero_init()";
 }
 
 std::string Converter::GetPlacementReceiver(std::string_view name) const {

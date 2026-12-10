@@ -158,7 +158,7 @@ pub use libcc2rs_macros::{
     TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
     TriviallyDefaultConstructibleUnsafe, TypeTraits, VaArg, ZeroInitialization,
     ZeroInitializationUnsafe, assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe,
-    operators, operators_unsafe, switch,
+    operators, operators_unsafe, switch, temporary, temporary_unsafe,
 };
 
 // The unsafe model's names, without the Unsafe suffix that tells them apart

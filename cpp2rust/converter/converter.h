@@ -295,6 +295,10 @@ public:
   virtual std::string CreatePlacementStorage(clang::QualType type,
                                              std::string_view name = "__v");
 
+  virtual std::string PlacementStorageType(clang::QualType type);
+
+  virtual std::string PlacementStorageValue(clang::QualType type);
+
   // The receiver of a constructor that constructs the record in the storage of
   // the variable named name.
   virtual std::string GetPlacementReceiver(std::string_view name = "__v") const;

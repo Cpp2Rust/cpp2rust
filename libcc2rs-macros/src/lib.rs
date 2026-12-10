@@ -16,6 +16,7 @@ mod operators;
 mod record;
 mod state_machine;
 mod switch;
+mod temporary;
 mod type_traits;
 mod va_arg;
 
@@ -141,6 +142,27 @@ pub fn operators(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn operators_unsafe(input: TokenStream) -> TokenStream {
     operators::expand(input, true)
+}
+
+//     temporary!(t: T);               // let mut t: T;
+//     temporary!(t: T = init);        // let mut t: T = init;
+//     temporary!(t, construct);       // construct;
+//     temporary!(t = value);          // t = value;
+//
+// A C++ temporary object t whose type has a destructor. Its storage is
+// declared at the start of the full-expression, with a guard that destroys t
+// at the end of the full-expression if t was constructed. t is constructed, in
+// its storage or by assignment, where C++ evaluates it, which arms the guard.
+// temporary_unsafe! is the same in the unsafe model.
+
+#[proc_macro]
+pub fn temporary(input: TokenStream) -> TokenStream {
+    temporary::expand(input, false)
+}
+
+#[proc_macro]
+pub fn temporary_unsafe(input: TokenStream) -> TokenStream {
+    temporary::expand(input, true)
 }
 
 #[proc_macro]

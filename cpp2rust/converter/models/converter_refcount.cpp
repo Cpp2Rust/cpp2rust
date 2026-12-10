@@ -3600,13 +3600,17 @@ ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
 
 std::string ConverterRefCount::CreatePlacementStorage(clang::QualType type,
                                                       std::string_view name) {
-  std::string type_name;
-  {
-    PushConversionKind push(*this, ConversionKind::Pointee);
-    type_name = ToString(type.getUnqualifiedType());
-  }
-  return std::format("let {}: Value<{}> = Rc::new(RefCell::new({}));", name,
-                     type_name, GetZeroStorageValue(type));
+  return std::format("let {}: {} = {};", name, PlacementStorageType(type),
+                     PlacementStorageValue(type));
+}
+
+std::string ConverterRefCount::PlacementStorageType(clang::QualType type) {
+  PushConversionKind push(*this, ConversionKind::Pointee);
+  return std::format("Value<{}>", ToString(type.getUnqualifiedType()));
+}
+
+std::string ConverterRefCount::PlacementStorageValue(clang::QualType type) {
+  return std::format("Rc::new(RefCell::new({}))", GetZeroStorageValue(type));
 }
 
 std::string ConverterRefCount::GetZeroStorageValue(clang::QualType type) {
