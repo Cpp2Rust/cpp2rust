@@ -34,11 +34,17 @@ pub unsafe fn run_1(mut h: *mut S) {
         add_0(_v, _k)
     });
     let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
-    CxxVector::push_back_rvalue(
-        (pv).bind_lvalue(),
-        (&mut { ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32) })
+    {
+        let mut __tmp_0: i32;
+        CxxVector::push_back_rvalue(
+            (pv).bind_lvalue(),
+            ({
+                __tmp_0 = ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32);
+                &mut __tmp_0
+            })
             .bind_rvalue(),
-    );
+        )
+    };
     assert!(
         (((CxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
             && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize)) == (7)))

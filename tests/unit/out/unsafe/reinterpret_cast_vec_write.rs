@@ -17,11 +17,28 @@ unsafe fn main_0() -> i32 {
     object!(vec_, CxxVector<u32>, |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
-    CxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut 67305985_u32).bind_rvalue());
-    CxxVector::push_back_rvalue(
-        (&mut vec_).bind_lvalue(),
-        (&mut 134678021_u32).bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: u32;
+        CxxVector::push_back_rvalue(
+            (&mut vec_).bind_lvalue(),
+            ({
+                __tmp_0 = 67305985_u32;
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_1: u32;
+        CxxVector::push_back_rvalue(
+            (&mut vec_).bind_lvalue(),
+            ({
+                __tmp_1 = 134678021_u32;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     let mut bytes: *mut u8 = ((CxxVector::data((&mut vec_).bind_lvalue())) as *mut u8);
     assert!((((*bytes.offset((0) as isize)) as i32) == (1)));
     assert!((((*bytes.offset((1) as isize)) as i32) == (2)));

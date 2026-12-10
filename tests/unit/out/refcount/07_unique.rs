@@ -29,11 +29,15 @@ fn main_0() -> i32 {
     {
         let __tmp_0: Value<Option<Value<i32>>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_1: Value<Option<Value<i32>>>;
         {
             f = ({
                 ({
-                    let _u: Value<Option<Value<i32>>> = Rc::new(RefCell::new(f.take()));
-                    fn_0(__tmp_0.as_pointer(), ParameterObject::bind(_u.as_pointer()))
+                    __tmp_1 = Rc::new(RefCell::new(f.take()));
+                    fn_0(
+                        __tmp_0.as_pointer(),
+                        ParameterObject::bind(__tmp_1.as_pointer()),
+                    )
                 });
                 __tmp_0.as_pointer()
             })

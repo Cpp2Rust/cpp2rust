@@ -39,11 +39,12 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init();
+        let mut __tmp_1: Option<Box<i32>>;
         {
             f = (*({
                 ({
-                    let mut _u: Option<Box<i32>> = f.take();
-                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut _u))
+                    __tmp_1 = f.take();
+                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
                 });
                 &mut __tmp_0
             }))

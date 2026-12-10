@@ -105,14 +105,17 @@ pub fn test_1() {
             Value<p1_implicit_conversion_by_constructor_Meters>,
             Value<i64>
         ),
-        |moved| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(6)),
-            Rc::new(RefCell::new(7))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_0,) => {
-                {
+        |moved| {
+            let mut __tmp_1: Value<(Value<i32>, Value<i32>)>;
+            match ({
+                __tmp_1 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(6)),
+                    Rc::new(RefCell::new(7)),
+                )));
+                __tmp_1.as_pointer()
+            },)
+            {
+                (__tmp_0,) => {
                     {
                         let (__return, (__arg0,)) = (
                             (moved.clone()).with(|__p| __p.0.as_pointer()),
@@ -163,18 +166,21 @@ pub fn test_2() {
     object!(
         converted,
         (Value<p2_explicit_constructor_Celsius>, Value<i32>),
-        |converted| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(5)),
-            Rc::new(RefCell::new(6))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_1,) => {
-                {
+        |converted| {
+            let mut __tmp_3: Value<(Value<i32>, Value<i32>)>;
+            match ({
+                __tmp_3 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(5)),
+                    Rc::new(RefCell::new(6)),
+                )));
+                __tmp_3.as_pointer()
+            },)
+            {
+                (__tmp_2,) => {
                     {
                         let (__return, (__arg0,)) = (
                             (converted.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_1.upgrade().deref()).0.as_pointer(),),
+                            ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
                         );
                         p2_explicit_constructor_Celsius::constructor_1(
                             __return.clone(),
@@ -184,7 +190,7 @@ pub fn test_2() {
                     {
                         let (__return, (__arg0,)) = (
                             (converted.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_1.upgrade().deref()).1.as_pointer(),),
+                            ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
                         );
                         __return.write((__arg0.read()));
                     };

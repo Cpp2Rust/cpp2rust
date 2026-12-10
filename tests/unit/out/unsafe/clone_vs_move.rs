@@ -156,14 +156,17 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                CxxVector::push_back_rvalue(
-                    (&mut m1).bind_lvalue(),
-                    (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
-                        (__this),
-                        (10_usize,)
-                    )))
-                    .bind_rvalue(),
-                );
+                {
+                    let mut __tmp_0: CxxVector<i32> = ZeroInitialization::zero_init();
+                    CxxVector::push_back_rvalue(
+                        (&mut m1).bind_lvalue(),
+                        ({
+                            Constructor::constructor((&raw mut __tmp_0), (10_usize,));
+                            &mut __tmp_0
+                        })
+                        .bind_rvalue(),
+                    )
+                };
             }
             i.prefix_inc();
         }
@@ -355,7 +358,17 @@ unsafe fn main_0() -> i32 {
             (&raw const (*&mut pair3).1).bind_lvalue_const(),
         );
     });
-    CxxVector::push_back_rvalue((&mut pair4.0).bind_lvalue(), (&mut 1).bind_rvalue());
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut pair4.0).bind_lvalue(),
+            ({
+                __tmp_1 = 1;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     pair4.1 = 1;
     assert!(((CxxVector::size((&mut pair4.0).bind_lvalue_const())) == (1_usize)));
     assert!(((pair4.1) == (1)));

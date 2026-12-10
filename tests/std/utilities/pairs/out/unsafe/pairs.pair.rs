@@ -63,10 +63,20 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (values),
-        (2_usize, (&mut 7).bind_lvalue_const())
-    ));
+    object!(values, CxxVector<i32>, |values| {
+        let mut __tmp_0: i32;
+        Constructor::constructor(
+            (values),
+            (
+                2_usize,
+                ({
+                    __tmp_0 = 7;
+                    &mut __tmp_0
+                })
+                .bind_lvalue_const(),
+            ),
+        )
+    });
     let mut copied: (CxxVector<i32>, i32) = ((values).clone(), 3);
     assert!(((CxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
     assert!(

@@ -320,11 +320,13 @@ unsafe fn main_0() -> i32 {
         assign!(a = *_o)
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
-    ({
-        let mut _o: Partial = ZeroInitialization::zero_init();
-        Partial::constructor_1(&raw mut _o, 9, 900);
-        assign!(a = _o)
-    });
+    {
+        let mut __tmp_0: Partial = ZeroInitialization::zero_init();
+        ({
+            Partial::constructor_1(&raw mut __tmp_0, 9, 900);
+            assign!(a = __tmp_0)
+        })
+    };
     assert!(((a.v) == (9)) && ((a.keep) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (4)));
     let ra: *mut Partial = &mut a;
@@ -395,7 +397,17 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
-    CxxVector::push_back_rvalue((&mut e1.w).bind_lvalue(), (&mut 5).bind_rvalue());
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut e1.w).bind_lvalue(),
+            ({
+                __tmp_1 = 5;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     assign!(e2 = e1);
     assert!(
         (((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
@@ -404,11 +416,13 @@ unsafe fn main_0() -> i32 {
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
-    ({
-        let mut _o: Swapped = ZeroInitialization::zero_init();
-        Swapped::constructor_2(&raw mut _o, LvalueRef::bind(&sw2));
-        Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&mut _o))
-    });
+    {
+        let mut __tmp_2: Swapped = ZeroInitialization::zero_init();
+        ({
+            Swapped::constructor_2(&raw mut __tmp_2, LvalueRef::bind(&sw2));
+            Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&mut __tmp_2))
+        })
+    };
     assert!(
         ((sw1.v) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (1))

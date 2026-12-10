@@ -88,16 +88,18 @@ fn main_0() -> i32 {
     object!(d, Chain, |d| ({ Chain::copy(c.as_pointer(), d.clone(),) }));
     assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
     object!(g, Chain::constructor_1(20));
-    assert!(
-        (({
-            let _c: Value<Chain> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Chain::constructor_3(
-                _c.as_pointer(),
-                RvalueRef::bind(({ Chain::self_(g.as_pointer()) })),
-            );
-            consume_0(ParameterObject::bind(_c.as_pointer()))
-        }) == 21)
-    );
+    {
+        let __tmp_1: Value<Chain> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
+            (({
+                Chain::constructor_3(
+                    __tmp_1.as_pointer(),
+                    RvalueRef::bind(({ Chain::self_(g.as_pointer()) })),
+                );
+                consume_0(ParameterObject::bind(__tmp_1.as_pointer()))
+            }) == 21)
+        )
+    };
     object!(e, Chain::constructor_1(30));
     object!(f, Chain, |f| ({ Chain::take(e.as_pointer(), f.clone(),) }));
     assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));

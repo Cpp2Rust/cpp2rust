@@ -131,35 +131,42 @@ fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(1));
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
     assert!(({ (*a.borrow()).v } == 1));
-    assert!(
-        (({
-            let _args: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_1(_args.as_pointer(), 2);
-            forward_pack_6(_args.as_pointer())
-        }) == (Overload_kRvalueOverload as i32))
-    );
+    {
+        let __tmp_0: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
+            (({
+                Tracked::constructor_1(__tmp_0.as_pointer(), 2);
+                forward_pack_6(__tmp_0.as_pointer())
+            }) == (Overload_kRvalueOverload as i32))
+        )
+    };
     let i: Value<i32> = Rc::new(RefCell::new(3));
-    assert!(
-        (({
-            let _args_1: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_1(_args_1.as_pointer(), 4);
-            let _args_3: Value<i32> = Rc::new(RefCell::new(5));
-            forward_pack_7(
-                a.as_pointer(),
-                _args_1.as_pointer(),
-                i.as_pointer(),
-                _args_3.as_pointer(),
-            )
-        }) == 1234)
-    );
+    {
+        let __tmp_1: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_2: Value<i32>;
+        assert!(
+            (({
+                Tracked::constructor_1(__tmp_1.as_pointer(), 4);
+                __tmp_2 = Rc::new(RefCell::new(5));
+                forward_pack_7(
+                    a.as_pointer(),
+                    __tmp_1.as_pointer(),
+                    i.as_pointer(),
+                    __tmp_2.as_pointer(),
+                )
+            }) == 1234)
+        )
+    };
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, Pair, |p| ({
-        let _args_1: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Tracked::constructor_1(_args_1.as_pointer(), 7);
-        forward_pack_into_ctor_8(p.clone(), lhs.as_pointer(), _args_1.as_pointer())
-    }));
+    object!(p, Pair, |p| {
+        let __tmp_3: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        ({
+            Tracked::constructor_1(__tmp_3.as_pointer(), 7);
+            forward_pack_into_ctor_8(p.clone(), lhs.as_pointer(), __tmp_3.as_pointer())
+        })
+    });
     assert!(({ (*p.borrow()).a.v } == 6));
     assert!(({ (*p.borrow()).a.copies } == 1));
     assert!(({ (*p.borrow()).b.v } == 7));

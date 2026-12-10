@@ -39,10 +39,13 @@ thread_local!(
         Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
             |mut x: i32| -> i32 {
                 {
-                    return ({
-                        let _v: Value<i32> = Rc::new(RefCell::new((x + 1)));
-                        by_ref_4(_v.as_pointer())
-                    });
+                    return {
+                        let mut __tmp_0: Value<i32>;
+                        ({
+                            __tmp_0 = Rc::new(RefCell::new((x + 1)));
+                            by_ref_4(__tmp_0.as_pointer())
+                        })
+                    };
                 }
             },
         )));

@@ -332,11 +332,13 @@ fn main_0() -> i32 {
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
     assign!(a = a);
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
-    ({
-        let _o: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Partial::constructor_1(_o.as_pointer(), 9, 900);
-        assign!(a = _o)
-    });
+    {
+        let __tmp_0: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        ({
+            Partial::constructor_1(__tmp_0.as_pointer(), 9, 900);
+            assign!(a = __tmp_0)
+        })
+    };
     assert!(({ (*a.borrow()).v } == 9) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 4));
     let ra: Ptr<Partial> = a.as_pointer();
@@ -414,13 +416,17 @@ fn main_0() -> i32 {
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
+    {
+        let mut __tmp_1: Value<i32>;
         CxxVector::push_back_rvalue(
             (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(5));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     assign!(e2 = e1);
     assert!(
         ((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
@@ -431,11 +437,16 @@ fn main_0() -> i32 {
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
-    ({
-        let _o: Value<Swapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Swapped::constructor_2(_o.as_pointer(), LvalueRef::bind(sw2.as_pointer()));
-        Swapped::copy_assign(sw1.as_pointer(), ParameterObject::bind(_o.as_pointer()))
-    });
+    {
+        let __tmp_2: Value<Swapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        ({
+            Swapped::constructor_2(__tmp_2.as_pointer(), LvalueRef::bind(sw2.as_pointer()));
+            Swapped::copy_assign(
+                sw1.as_pointer(),
+                ParameterObject::bind(__tmp_2.as_pointer()),
+            )
+        })
+    };
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));
     object!(hs1, HoldsSwapped, |hs1| {
         Swapped::constructor_1(field_ptr!(hs1.clone(), s), 3);

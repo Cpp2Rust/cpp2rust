@@ -298,19 +298,22 @@ unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = Some(Box::new(0));
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
     DoStuffWithSafePointer_0(&mut safe_ptr);
-    assert!(
-        (({
-            let mut _safe_ptr: Option<Box<SafePointer>> = safe_ptr.take();
-            Consume_1(ParameterObject::bind(&mut _safe_ptr))
-        }) == (60))
-    );
+    {
+        let mut __tmp_1: Option<Box<SafePointer>>;
+        assert!(
+            (({
+                __tmp_1 = safe_ptr.take();
+                Consume_1(ParameterObject::bind(&mut __tmp_1))
+            }) == (60))
+        )
+    };
     let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
     {
-        let mut __tmp_1 = { (Box::leak(Box::new(2)) as *mut i32) };
-        p = if __tmp_1.is_null() {
+        let mut __tmp_2 = { (Box::leak(Box::new(2)) as *mut i32) };
+        p = if __tmp_2.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_1))
+            Some(Box::from_raw(__tmp_2))
         }
     };
     assert!(

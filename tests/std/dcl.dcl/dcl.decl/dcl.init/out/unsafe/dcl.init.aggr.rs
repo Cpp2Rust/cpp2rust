@@ -193,21 +193,25 @@ pub unsafe fn test_4() {
                 == (10))
         )
     };
-    assert!(
-        ((sum_3(temporary!(
-            p4_2_elements_from_initializer_clauses_Pair,
-            |__this| {
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*__this).first,
-                    11,
-                );
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*__this).second,
-                    12,
-                );
-            }
-        ),)) == (23))
-    );
+    {
+        let mut __tmp_1: p4_2_elements_from_initializer_clauses_Pair =
+            ZeroInitialization::zero_init();
+        assert!(
+            (({
+                {
+                    p4_2_elements_from_initializer_clauses_S::constructor_1(
+                        &raw mut (*&raw mut __tmp_1).first,
+                        11,
+                    );
+                    p4_2_elements_from_initializer_clauses_S::constructor_1(
+                        &raw mut (*&raw mut __tmp_1).second,
+                        12,
+                    );
+                };
+                sum_3(&mut __tmp_1)
+            }) == (23))
+        )
+    };
     object!(
         mixed,
         p4_2_elements_from_initializer_clauses_Mixed,
@@ -478,25 +482,25 @@ pub unsafe fn test_7() {
     );
     assert!(((holder.items[(0) as usize].value) == (13)));
     assert!(((holder.items[(1) as usize].value) == (14)));
-    assert!(
-        ((second_of_6(&mut {
-            {
-                let mut __v: [p4_2_array_elements_from_initializer_clauses_S; 2] =
-                    ZeroInitialization::zero_init();
+    {
+        let mut __tmp_3: [p4_2_array_elements_from_initializer_clauses_S; 2] =
+            ZeroInitialization::zero_init();
+        assert!(
+            (({
                 {
                     p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                        &raw mut (*&raw mut __v)[0],
+                        &raw mut (*&raw mut __tmp_3)[0],
                         15,
                     );
                     p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                        &raw mut (*&raw mut __v)[1],
+                        &raw mut (*&raw mut __tmp_3)[1],
                         16,
                     );
                 };
-                __v
-            }
-        },)) == (16))
-    );
+                second_of_6(&mut __tmp_3)
+            }) == (16))
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)) == (0)));
 }
 pub static mut copies_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });

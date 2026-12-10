@@ -32,7 +32,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    CxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut 1).bind_rvalue());
+    {
+        let mut __tmp_0: i32;
+        CxxVector::push_back_rvalue(
+            (&mut s.v).bind_lvalue(),
+            ({
+                __tmp_0 = 1;
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut s.v).bind_lvalue()),
         CxxVector::end((&mut s.v).bind_lvalue()),

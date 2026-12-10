@@ -26,19 +26,31 @@ pub fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
     return p5_3_reference_to_rvalue_Counter { count: count };
 }
 pub fn test_2() {
-    let __tmp_0: Value<p5_3_reference_to_rvalue_Counter> = Rc::new(RefCell::new(({ make_1(3) })));
-    let kept: Ptr<p5_3_reference_to_rvalue_Counter> = __tmp_0.as_pointer();
-    let __tmp_1: Value<p5_3_reference_to_rvalue_Counter> = Rc::new(RefCell::new(({ make_1(4) })));
-    let owned: Ptr<p5_3_reference_to_rvalue_Counter> = __tmp_1.as_pointer();
+    let mut __tmp_0: Value<p5_3_reference_to_rvalue_Counter>;
+    let kept: Ptr<p5_3_reference_to_rvalue_Counter> = {
+        __tmp_0 = Rc::new(RefCell::new(({ make_1(3) })));
+        __tmp_0.as_pointer()
+    };
+    let mut __tmp_1: Value<p5_3_reference_to_rvalue_Counter>;
+    let owned: Ptr<p5_3_reference_to_rvalue_Counter> = {
+        __tmp_1 = Rc::new(RefCell::new(({ make_1(4) })));
+        __tmp_1.as_pointer()
+    };
     {
         field!(owned, count).with_mut(|__v| *__v = *__v + 1)
     };
     assert!((kept.with(|__s| __s.count) == 3));
     assert!((owned.with(|__s| __s.count) == 5));
-    let __tmp_2: Value<i32> = Rc::new(RefCell::new(7));
-    let number: Ptr<i32> = __tmp_2.as_pointer();
-    let __tmp_3: Value<i32> = Rc::new(RefCell::new(8));
-    let temporary: Ptr<i32> = __tmp_3.as_pointer();
+    let mut __tmp_2: Value<i32>;
+    let number: Ptr<i32> = {
+        __tmp_2 = Rc::new(RefCell::new(7));
+        __tmp_2.as_pointer()
+    };
+    let mut __tmp_3: Value<i32>;
+    let temporary: Ptr<i32> = {
+        __tmp_3 = Rc::new(RefCell::new(8));
+        __tmp_3.as_pointer()
+    };
     {
         temporary.with_mut(|__v| *__v = *__v + 1)
     };
@@ -59,12 +71,15 @@ pub fn test_6() {
     let y: Value<i32> = Rc::new(RefCell::new(0));
     assert!((({ which_3(x.as_pointer(),) }) == 1));
     assert!((({ which_4(y.as_pointer(),) }) == 2));
-    assert!(
-        (({
-            let _arg0: Value<i32> = Rc::new(RefCell::new(5));
-            which_5(_arg0.as_pointer())
-        }) == 3)
-    );
+    {
+        let mut __tmp_4: Value<i32>;
+        assert!(
+            (({
+                __tmp_4 = Rc::new(RefCell::new(5));
+                which_5(__tmp_4.as_pointer())
+            }) == 3)
+        )
+    };
     assert!((({ which_5(x.as_pointer(),) }) == 3));
 }
 pub fn which_7(_a0: Ptr<i32>) -> i32 {
@@ -77,12 +92,15 @@ pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     assert!((({ which_7(x.as_pointer(),) }) == 1));
     assert!((({ which_8(x.as_pointer(),) }) == 2));
-    assert!(
-        (({
-            let _arg0: Value<i32> = Rc::new(RefCell::new(3));
-            which_8(_arg0.as_pointer())
-        }) == 2)
-    );
+    {
+        let mut __tmp_5: Value<i32>;
+        assert!(
+            (({
+                __tmp_5 = Rc::new(RefCell::new(3));
+                which_8(__tmp_5.as_pointer())
+            }) == 2)
+        )
+    };
 }
 pub fn test_10() {
     let x: Value<i32> = Rc::new(RefCell::new(1));

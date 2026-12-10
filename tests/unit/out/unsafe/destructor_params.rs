@@ -63,12 +63,15 @@ unsafe fn main_0() -> i32 {
         let mut s: S = S { v: 1 };
         let _dtor_s =
             std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
-        assert!(
-            (({
-                let mut _s: S = s.clone();
-                by_value_2(ParameterObject::bind(&mut _s))
-            }) == (1))
-        );
+        {
+            let mut __tmp_0: S;
+            assert!(
+                (({
+                    __tmp_0 = s.clone();
+                    by_value_2(ParameterObject::bind(&mut __tmp_0))
+                }) == (1))
+            )
+        };
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (1))
@@ -76,23 +79,29 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (2)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
-    assert!(
-        (({
-            let mut _s: S = S { v: 2 };
-            by_value_2(ParameterObject::bind(&mut _s))
-        }) == (2))
-    );
+    {
+        let mut __tmp_1: S;
+        assert!(
+            (({
+                __tmp_1 = S { v: 2 };
+                by_value_2(ParameterObject::bind(&mut __tmp_1))
+            }) == (2))
+        )
+    };
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (2))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
-    assert!(
-        (({
-            let mut _s: S = S { v: 5 };
-            with_default_3(ParameterObject::bind(&mut _s))
-        }) == (5))
-    );
+    {
+        let mut __tmp_2: S;
+        assert!(
+            (({
+                __tmp_2 = S { v: 5 };
+                with_default_3(ParameterObject::bind(&mut __tmp_2))
+            }) == (5))
+        )
+    };
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (5))
@@ -100,19 +109,28 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
         object!(h, Holder, |h| {
-            let mut __tmp_0: S = S { v: 3 };
-            Holder::constructor_1(h, ParameterObject::bind(&mut __tmp_0))
+            let mut __tmp_3: S;
+            Holder::constructor_1(
+                h,
+                ParameterObject::bind({
+                    __tmp_3 = S { v: 3 };
+                    &mut __tmp_3
+                }),
+            )
         });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (3))
         );
-        assert!(
-            (({
-                let mut _s: S = S { v: 4 };
-                Holder::add(&raw const h, ParameterObject::bind(&mut _s))
-            }) == (7))
-        );
+        {
+            let mut __tmp_4: S;
+            assert!(
+                (({
+                    __tmp_4 = S { v: 4 };
+                    Holder::add(&raw const h, ParameterObject::bind(&mut __tmp_4))
+                }) == (7))
+            )
+        };
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (4))

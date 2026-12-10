@@ -14,17 +14,23 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-    let i2: Ptr<i32> = __tmp_0.as_pointer();
+    let mut __tmp_0: Value<i32>;
+    let i2: Ptr<i32> = {
+        __tmp_0 = Rc::new(RefCell::new(5));
+        __tmp_0.as_pointer()
+    };
     assert!(((i2.read()) == 5));
     let mut i3: i32 = ({ foo_0((i2).clone()) });
     assert!((i3 == 5));
-    assert!(
-        (({
-            let _v: Value<i32> = Rc::new(RefCell::new(5));
-            foo_0(_v.as_pointer())
-        }) == 5)
-    );
+    {
+        let mut __tmp_1: Value<i32>;
+        assert!(
+            (({
+                __tmp_1 = Rc::new(RefCell::new(5));
+                foo_0(__tmp_1.as_pointer())
+            }) == 5)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -83,24 +83,30 @@ unsafe fn main_0() -> i32 {
     assign!(a = RvalueRef(b));
     assert!(((a.v) == (2)));
     assert!(((b.v) == (0)));
-    ({
-        let mut _o: MoveOnly = ZeroInitialization::zero_init();
-        MoveOnly::constructor_1(&raw mut _o, 3);
-        assign!(b = RvalueRef(_o))
-    });
+    {
+        let mut __tmp_0: MoveOnly = ZeroInitialization::zero_init();
+        ({
+            MoveOnly::constructor_1(&raw mut __tmp_0, 3);
+            assign!(b = RvalueRef(__tmp_0))
+        })
+    };
     assign!(c = RvalueRef((*assign!(a = RvalueRef(b)))));
     assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
-    ({
-        let mut _o: MoveOnly = ZeroInitialization::zero_init();
-        MoveOnly::constructor_1(&raw mut _o, 5);
-        assign!(a = RvalueRef(_o))
-    });
+    {
+        let mut __tmp_1: MoveOnly = ZeroInitialization::zero_init();
+        ({
+            MoveOnly::constructor_1(&raw mut __tmp_1, 5);
+            assign!(a = RvalueRef(__tmp_1))
+        })
+    };
     assert!(((a.v) == (5)));
-    ({
-        let mut _o: MoveOnly = ZeroInitialization::zero_init();
-        make_0(&raw mut _o, 6);
-        assign!(a = RvalueRef(_o))
-    });
+    {
+        let mut __tmp_2: MoveOnly = ZeroInitialization::zero_init();
+        ({
+            make_0(&raw mut __tmp_2, 6);
+            assign!(a = RvalueRef(__tmp_2))
+        })
+    };
     assert!(((a.v) == (6)));
     ({
         let _o: *mut MoveOnly = &mut a;
@@ -110,10 +116,17 @@ unsafe fn main_0() -> i32 {
     object!(vec_, CxxVector<MoveOnly>, |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
-    CxxVector::push_back_rvalue(
-        (&mut vec_).bind_lvalue(),
-        (temporary!(MoveOnly::constructor_1(7))).bind_rvalue(),
-    );
+    {
+        let mut __tmp_3: MoveOnly = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut vec_).bind_lvalue(),
+            ({
+                MoveOnly::constructor_1(&raw mut __tmp_3, 7);
+                &mut __tmp_3
+            })
+            .bind_rvalue(),
+        )
+    };
     object!(d, MoveOnly::constructor_1(8));
     assign!((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) = RvalueRef(d));
     assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8)));

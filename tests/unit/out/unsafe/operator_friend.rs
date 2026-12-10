@@ -374,15 +374,20 @@ unsafe fn main_0() -> i32 {
             operator_lt_4(_x, &i1)
         })
     );
-    assert!(operator_eq_3(
-        &mut {
+    {
+        let mut __tmp_0: Inline;
+        let mut __tmp_1: Inline;
+        assert!(
             ({
-                let _x: *const Inline = &i1;
-                operator_add_5(_x, &i2)
+                __tmp_0 = ({
+                    let _x: *const Inline = &i1;
+                    operator_add_5(_x, &i2)
+                });
+                __tmp_1 = Inline { a: 3 };
+                operator_eq_3(&mut __tmp_0, &mut __tmp_1)
             })
-        },
-        &mut { Inline { a: 3 } },
-    ));
+        )
+    };
     let mut f1: OutOfLine = OutOfLine { a: 4 };
     let mut f2: OutOfLine = OutOfLine { a: 4 };
     let mut f3: OutOfLine = OutOfLine { a: 5 };

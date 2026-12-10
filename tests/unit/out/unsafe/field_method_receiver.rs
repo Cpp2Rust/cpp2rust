@@ -79,10 +79,17 @@ pub unsafe fn run_0(mut o: *mut S) {
     assert!(((Counter::get(&raw const (*o).c,)) == (0)));
     S::bump(&raw mut (*o));
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
-    CxxVector::push_back_rvalue(
-        (&mut (*o).v).bind_lvalue(),
-        (&mut { Counter::get(&raw const (*o).c) }).bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: i32;
+        CxxVector::push_back_rvalue(
+            (&mut (*o).v).bind_lvalue(),
+            ({
+                __tmp_0 = Counter::get(&raw const (*o).c);
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!(
         ((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
             && ((*CxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize)) == (1))

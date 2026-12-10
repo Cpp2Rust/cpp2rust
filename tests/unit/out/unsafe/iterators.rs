@@ -49,14 +49,28 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<*mut i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: *mut i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_0 = (Box::leak(Box::new(2)) as *mut i32);
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_1: *mut i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_1 = (Box::leak(Box::new(3)) as *mut i32);
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut v).bind_lvalue()),
         CxxVector::end((&mut v).bind_lvalue()),

@@ -48,14 +48,28 @@ pub unsafe fn test_0() {
     object!(v, CxxVector<p2_push_back_nothrow_move_Element>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_nothrow_move_Element::constructor_1(1))).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_nothrow_move_Element::constructor_1(2))).bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_0, 1);
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_1: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_1, 2);
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
             && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (2)))
@@ -108,20 +122,30 @@ pub unsafe fn test_1() {
         CxxVector<p2_push_back_throwing_move_copyable_Element>,
         |v| DefaultConstructible::default_constructor((v))
     );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_copyable_Element::constructor_1(
-            1
-        )))
-        .bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_copyable_Element::constructor_1(
-            2
-        )))
-        .bind_rvalue(),
-    );
+    {
+        let mut __tmp_2: p2_push_back_throwing_move_copyable_Element =
+            ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_2, 1);
+                &mut __tmp_2
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_3: p2_push_back_throwing_move_copyable_Element =
+            ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_3, 2);
+                &mut __tmp_3
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
             && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (1)))
@@ -161,16 +185,30 @@ pub unsafe fn test_2() {
         CxxVector<p2_push_back_throwing_move_not_copyable_Element>,
         |v| DefaultConstructible::default_constructor((v))
     );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_not_copyable_Element::constructor_1(1)))
+    {
+        let mut __tmp_4: p2_push_back_throwing_move_not_copyable_Element =
+            ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(&raw mut __tmp_4, 1);
+                &mut __tmp_4
+            })
             .bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_not_copyable_Element::constructor_1(2)))
+        )
+    };
+    {
+        let mut __tmp_5: p2_push_back_throwing_move_not_copyable_Element =
+            ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(&raw mut __tmp_5, 2);
+                &mut __tmp_5
+            })
             .bind_rvalue(),
-    );
+        )
+    };
     assert!(
         (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
             && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (2))

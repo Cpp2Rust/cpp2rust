@@ -209,14 +209,19 @@ pub unsafe fn test_6() {
                 == (4))
         )
     };
-    assert!(
-        ((read_5(temporary!(p7_1_class_prvalue_operands_S, |__this| if no {
-            p7_1_class_prvalue_operands_S::constructor_1(__this, 16);
-        } else {
-            make_3(__this, 17);
-        }),))
-            == (17))
-    );
+    {
+        let mut __tmp_4: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
+        assert!(
+            (({
+                if no {
+                    p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_4, 16);
+                } else {
+                    make_3(&raw mut __tmp_4, 17);
+                };
+                read_5(&mut __tmp_4)
+            }) == (17))
+        )
+    };
     {
         let mut __tmp_5: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
         assert!(

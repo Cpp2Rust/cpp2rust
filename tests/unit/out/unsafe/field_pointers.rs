@@ -46,10 +46,17 @@ impl Outer {
         return (((*this).x) + ((*this).inner.a));
     }
     pub unsafe fn push(this: *mut Self, mut k: i32) {
-        CxxVector::push_back_rvalue(
-            (&mut (*this).v).bind_lvalue(),
-            (&mut { ((k) + ((*this).x)) }).bind_rvalue(),
-        );
+        {
+            let mut __tmp_0: i32;
+            CxxVector::push_back_rvalue(
+                (&mut (*this).v).bind_lvalue(),
+                ({
+                    __tmp_0 = ((k) + ((*this).x));
+                    &mut __tmp_0
+                })
+                .bind_rvalue(),
+            )
+        };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(0_i32);

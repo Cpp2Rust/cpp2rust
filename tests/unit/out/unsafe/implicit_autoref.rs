@@ -35,14 +35,54 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 20).bind_rvalue());
+    {
+        let mut __tmp_0: i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_0 = 10;
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_1 = 20;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     let mut p: *mut CxxVector<i32> = (&mut v as *mut CxxVector<i32>);
     let mut a: i32 = (*CxxVector::element((p).bind_lvalue(), 0_usize));
     (*CxxVector::element((p).bind_lvalue(), 1_usize)) = 30;
     object!(h, Holder::constructor_1());
-    CxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 40).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 50).bind_rvalue());
+    {
+        let mut __tmp_2: i32;
+        CxxVector::push_back_rvalue(
+            (&mut h.v).bind_lvalue(),
+            ({
+                __tmp_2 = 40;
+                &mut __tmp_2
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_3: i32;
+        CxxVector::push_back_rvalue(
+            (&mut h.v).bind_lvalue(),
+            ({
+                __tmp_3 = 50;
+                &mut __tmp_3
+            })
+            .bind_rvalue(),
+        )
+    };
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     let mut b: i32 = (*CxxVector::element((&mut (*hp).v).bind_lvalue(), 0_usize));
     (*CxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) = 60;

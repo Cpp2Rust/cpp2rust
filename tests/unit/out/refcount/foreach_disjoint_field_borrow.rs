@@ -32,13 +32,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+    {
+        let mut __tmp_0: Value<i32>;
         CxxVector::push_back_rvalue(
             (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_0 = Rc::new(RefCell::new(1));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
         CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),

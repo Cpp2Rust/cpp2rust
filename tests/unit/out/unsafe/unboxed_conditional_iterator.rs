@@ -72,12 +72,23 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     }
                     __it
                 };
-                assert!(NotEqualComparable::is_not_equal(
-                    (&mut it).bind_lvalue_const(),
-                    (&mut { CxxVector::end((&mut items).bind_lvalue()) }).bind_lvalue_const()
-                ));
-                (*code.offset((i) as isize)) =
-                    ((match ((&mut { CxxVector::begin((&mut items).bind_lvalue()) }
+                {
+                    let mut __tmp_2: RandomAccessIterator<u32>;
+                    assert!(NotEqualComparable::is_not_equal(
+                        (&mut it).bind_lvalue_const(),
+                        ({
+                            __tmp_2 = CxxVector::end((&mut items).bind_lvalue());
+                            &mut __tmp_2
+                        })
+                        .bind_lvalue_const()
+                    ))
+                };
+                {
+                    let mut __tmp_4: RandomAccessIterator<u32>;
+                    (*code.offset((i) as isize)) = ((match (({
+                        __tmp_4 = CxxVector::begin((&mut items).bind_lvalue());
+                        &mut __tmp_4
+                    }
                         as *const RandomAccessIterator<u32>),)
                     {
                         (__tmp_3,) => {
@@ -89,7 +100,8 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             );
                             __r
                         }
-                    }) as u32);
+                    }) as u32)
+                };
                 CxxVector::erase((&mut items).bind_lvalue(), {
                     let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
                     CopyConstructible::copy_constructor(
@@ -107,10 +119,17 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut it: RandomAccessIterator<i32> = CxxVector::begin((v).bind_lvalue());
-        'loop_: while NotEqualComparable::is_not_equal(
-            (&mut it).bind_lvalue_const(),
-            (&mut { CxxVector::end((v).bind_lvalue()) }).bind_lvalue_const(),
-        ) {
+        'loop_: while {
+            let mut __tmp_5: RandomAccessIterator<i32>;
+            NotEqualComparable::is_not_equal(
+                (&mut it).bind_lvalue_const(),
+                ({
+                    __tmp_5 = CxxVector::end((v).bind_lvalue());
+                    &mut __tmp_5
+                })
+                .bind_lvalue_const(),
+            )
+        } {
             'for_body: {
                 s += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             }
@@ -141,10 +160,17 @@ unsafe fn main_0() -> i32 {
             && ((code[(2) as usize]) == (1_u32)))
             && ((code[(3) as usize]) == (0_u32))
     );
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
-    ));
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_6: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (v),
+            (({
+                __tmp_6 = CxxInitializerList::new([1, 2, 3]);
+                &mut __tmp_6
+            })
+            .bind_parameter_object(),),
+        )
+    });
     assert!(((sum_4(&mut v,)) == (6)));
     return 0;
 }

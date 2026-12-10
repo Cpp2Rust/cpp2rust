@@ -14,52 +14,64 @@ fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(4));
+    {
+        let mut __tmp_0: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_0 = Rc::new(RefCell::new(4));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(7));
+    };
+    {
+        let mut __tmp_1: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(7));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    object!(it, RandomAccessIterator<i32>, |it| ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(7));
-        {
-            let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-                (v.as_pointer()).bind_lvalue(),
-            )));
-            let __last: Value<RandomAccessIterator<i32>> =
-                Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
-            while NotEqualComparable::is_not_equal(
-                __it.as_pointer().bind_lvalue_const(),
-                __last.as_pointer().bind_lvalue_const(),
-            ) && !Cpp17EqualityComparable::is_equal(
-                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                    .as_pointer()
-                    .bind_lvalue_const(),
-                __tmp_2.as_pointer().clone().bind_lvalue_const(),
-            ) {
-                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+    };
+    object!(it, RandomAccessIterator<i32>, |it| {
+        let mut __tmp_2: Value<i32>;
+        ({
+            __tmp_2 = Rc::new(RefCell::new(7));
+            {
+                let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
+                    CxxVector::begin((v.as_pointer()).bind_lvalue()),
+                ));
+                let __last: Value<RandomAccessIterator<i32>> =
+                    Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
+                    __tmp_2.as_pointer().clone().bind_lvalue_const(),
+                ) {
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                }
+                MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
             }
-            MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
-        }
-    }));
-    assert!(match (
-        Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))).as_pointer(),
-    ) {
-        (__tmp_3,) => {
-            NotEqualComparable::is_not_equal(
-                (it.as_pointer()).bind_lvalue_const(),
-                ((__tmp_3).clone()).bind_lvalue_const(),
-            )
-        }
+        })
     });
+    {
+        let mut __tmp_3: Value<RandomAccessIterator<i32>>;
+        assert!(NotEqualComparable::is_not_equal(
+            (it.as_pointer()).bind_lvalue_const(),
+            ({
+                __tmp_3 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+                __tmp_3.as_pointer()
+            })
+            .bind_lvalue_const()
+        ))
+    };
     assert!(
         ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
             .as_pointer()

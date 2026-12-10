@@ -14,10 +14,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
-    ));
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (v),
+            (({
+                __tmp_0 = CxxInitializerList::new([1, 2]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
+        )
+    });
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
             let v: CxxVector<i32> = {

@@ -31,18 +31,39 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<Item>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut { Item { key: 3, value: 30 } }).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut { Item { key: 1, value: 10 } }).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut { Item { key: 2, value: 20 } }).bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: Item;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_0 = Item { key: 3, value: 30 };
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_1: Item;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_1 = Item { key: 1, value: 10 };
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_2: Item;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_2 = Item { key: 2, value: 20 };
+                &mut __tmp_2
+            })
+            .bind_rvalue(),
+        )
+    };
     {
         let mut __tmp_3 = { CxxVector::begin((&mut v).bind_lvalue()) };
         let mut __n: isize = 0;

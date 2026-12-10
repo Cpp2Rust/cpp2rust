@@ -137,13 +137,29 @@ unsafe fn main_0() -> i32 {
     x = S { v: 5 }.v;
     assert!(((x) == (5)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
-    x = use_4(temporary!(S, |__this| make_2(__this, 6,)));
+    {
+        let mut __tmp_3: S = ZeroInitialization::zero_init();
+        x = ({
+            make_2(&raw mut __tmp_3, 6);
+            use_4(&mut __tmp_3)
+        })
+    };
     assert!(
         (((x) == (6)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (6))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
-    x = ((value_5(&mut { S { v: 1 } })) + (value_5(&mut { S { v: 2 } })));
+    {
+        let mut __tmp_4: S;
+        let mut __tmp_5: S;
+        x = (({
+            __tmp_4 = S { v: 1 };
+            value_5(&mut __tmp_4)
+        }) + ({
+            __tmp_5 = S { v: 2 };
+            value_5(&mut __tmp_5)
+        }))
+    };
     assert!(((x) == (3)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (2)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
@@ -165,8 +181,10 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
         let mut __tmp_7: S = ZeroInitialization::zero_init();
-        make_2(&raw mut __tmp_7, 11);
-        let r: *const S = &mut __tmp_7;
+        let r: *const S = {
+            make_2(&raw mut __tmp_7, 11);
+            &mut __tmp_7
+        };
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0))
                 && (((*r).v) == (11))
@@ -181,11 +199,13 @@ unsafe fn main_0() -> i32 {
         let mut s: S = S { v: 12 };
         let _dtor_s =
             std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
-        ({
-            let mut _arg0: S = ZeroInitialization::zero_init();
-            make_2(&raw mut _arg0, 13);
-            assign!(s = _arg0)
-        });
+        {
+            let mut __tmp_8: S = ZeroInitialization::zero_init();
+            ({
+                make_2(&raw mut __tmp_8, 13);
+                assign!(s = __tmp_8)
+            })
+        };
         assert!(
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (13)))

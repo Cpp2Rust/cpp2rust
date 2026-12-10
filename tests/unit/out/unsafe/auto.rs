@@ -20,8 +20,28 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
+    {
+        let mut __tmp_0: i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_0 = 1;
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_1 = 2;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     let mut sum: i32 = 0;
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut v).bind_lvalue()),

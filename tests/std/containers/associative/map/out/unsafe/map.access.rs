@@ -21,10 +21,13 @@ pub unsafe fn test_1() {
     {
         let mut __tmp_0: i32;
         assert!(
-            (((*{
-                __tmp_0 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_0, || vec![0]))
-            })
+            (((*m.subscript_move(
+                {
+                    __tmp_0 = 1;
+                    &mut __tmp_0
+                },
+                || vec![0]
+            ))
             .len()
                 - 1)
                 == (0_usize))
@@ -33,10 +36,13 @@ pub unsafe fn test_1() {
     {
         let mut __tmp_1: i32;
         assert!(
-            (((*(*{
-                __tmp_1 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_1, || vec![0]))
-            })
+            (((*(*m.subscript_move(
+                {
+                    __tmp_1 = 1;
+                    &mut __tmp_1
+                },
+                || vec![0]
+            ))
             .as_ptr()) as i32)
                 == (('\0' as libc::c_char) as i32))
         )

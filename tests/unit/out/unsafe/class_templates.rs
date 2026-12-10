@@ -234,10 +234,17 @@ unsafe fn main_0() -> i32 {
     object!(ev, CxxVector<Elem>, |ev| {
         DefaultConstructible::default_constructor((ev))
     });
-    CxxVector::push_back_rvalue(
-        (&mut ev).bind_lvalue(),
-        (&mut { Elem { i: 2 } }).bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: Elem;
+        CxxVector::push_back_rvalue(
+            (&mut ev).bind_lvalue(),
+            ({
+                __tmp_0 = Elem { i: 2 };
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!((((*CxxVector::element((&mut ev).bind_lvalue(), 0_usize)).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
@@ -259,7 +266,13 @@ unsafe fn main_0() -> i32 {
     assert!(((Boxed_long_::plus(&raw const bl, 1_i64,)) == (8_i64)));
     object!(imc, MyContainer_int_::constructor_1());
     assert!(MyContainer_int_::empty(&raw const imc,));
-    MyContainer_int_::push_back(&raw mut imc, &mut 1);
+    {
+        let mut __tmp_1: i32;
+        ({
+            __tmp_1 = 1;
+            MyContainer_int_::push_back(&raw mut imc, &mut __tmp_1)
+        })
+    };
     assert!(
         ((MyContainer_int_::size(&raw const imc,)) == (1_usize))
             && ((*MyContainer_int_::back_4(&raw mut imc,)) == (1))
@@ -268,7 +281,13 @@ unsafe fn main_0() -> i32 {
     assert!(MyContainer_int_::empty(&raw const imc,));
     object!(cmc, MyContainer_char_::constructor_1());
     assert!(MyContainer_char_::empty(&raw const cmc,));
-    MyContainer_char_::push_back(&raw mut cmc, &mut ('a' as libc::c_char));
+    {
+        let mut __tmp_2: libc::c_char;
+        ({
+            __tmp_2 = ('a' as libc::c_char);
+            MyContainer_char_::push_back(&raw mut cmc, &mut __tmp_2)
+        })
+    };
     assert!(
         ((MyContainer_char_::size(&raw const cmc,)) == (1_usize))
             && (((*MyContainer_char_::back_4(&raw mut cmc,)) as i32)
@@ -278,7 +297,13 @@ unsafe fn main_0() -> i32 {
     assert!(MyContainer_char_::empty(&raw const cmc,));
     object!(fmc, MyContainer_float_::constructor_1());
     assert!(MyContainer_float_::empty(&raw const fmc,));
-    MyContainer_float_::push_back(&raw mut fmc, &mut (1_f64 as f32));
+    {
+        let mut __tmp_3: f32;
+        ({
+            __tmp_3 = (1_f64 as f32);
+            MyContainer_float_::push_back(&raw mut fmc, &mut __tmp_3)
+        })
+    };
     assert!(
         ((MyContainer_float_::size(&raw const fmc,)) == (1_usize))
             && (((*MyContainer_float_::back_4(&raw mut fmc,)) as f64) == (1_f64))

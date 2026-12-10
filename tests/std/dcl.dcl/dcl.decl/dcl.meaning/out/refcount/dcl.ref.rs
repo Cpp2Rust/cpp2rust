@@ -58,12 +58,15 @@ pub fn take_5(value: Ptr<i32>) -> i32 {
 pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
     assert!((({ take_5(x.as_pointer(),) }) == 4));
-    assert!(
-        (({
-            let _value: Value<i32> = Rc::new(RefCell::new(11));
-            take_5(_value.as_pointer())
-        }) == 11)
-    );
+    {
+        let mut __tmp_0: Value<i32>;
+        assert!(
+            (({
+                __tmp_0 = Rc::new(RefCell::new(11));
+                take_5(__tmp_0.as_pointer())
+            }) == 11)
+        )
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

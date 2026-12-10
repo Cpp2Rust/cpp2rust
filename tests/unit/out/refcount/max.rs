@@ -107,17 +107,21 @@ fn main_0() -> i32 {
     }
     .read());
     let mut r5: i32 = {
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(30));
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(40));
-        (if LessThanComparable::is_less(
-            __tmp_0.as_pointer().clone().bind_lvalue_const(),
-            __tmp_1.as_pointer().clone().bind_lvalue_const(),
-        ) {
-            __tmp_1.as_pointer()
-        } else {
-            __tmp_0.as_pointer()
+        let mut __tmp_0: Value<i32>;
+        let mut __tmp_1: Value<i32>;
+        {
+            __tmp_0 = Rc::new(RefCell::new(30));
+            __tmp_1 = Rc::new(RefCell::new(40));
+            (if LessThanComparable::is_less(
+                __tmp_0.as_pointer().clone().bind_lvalue_const(),
+                __tmp_1.as_pointer().clone().bind_lvalue_const(),
+            ) {
+                __tmp_1.as_pointer()
+            } else {
+                __tmp_0.as_pointer()
+            }
+            .read())
         }
-        .read())
     };
     assert!((((((r1 + r2) + r3) + r4) + r5) == 56));
     let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 7, 7, 3])));
@@ -251,22 +255,30 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
             'for_body: {
-                largest = (({
-                    let __tmp_15: Value<u64> = Rc::new(RefCell::new((largest as u64)));
-                    (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
-                        (__tmp_14,) => {
-                            if LessThanComparable::is_less(
-                                __tmp_15.as_pointer().clone().bind_lvalue_const(),
-                                (__tmp_14).clone().clone().bind_lvalue_const(),
-                            ) {
-                                (__tmp_14).clone()
-                            } else {
-                                __tmp_15.as_pointer()
+                {
+                    let mut __tmp_15: Value<u64>;
+                    let mut __tmp_16: Value<u64>;
+                    largest = (({
+                        __tmp_16 = Rc::new(RefCell::new((largest as u64)));
+                        (match ({
+                            __tmp_15 = Rc::new(RefCell::new((({ size_of_2(i) }) as u64)));
+                            __tmp_15.as_pointer()
+                        },)
+                        {
+                            (__tmp_14,) => {
+                                if LessThanComparable::is_less(
+                                    __tmp_16.as_pointer().clone().bind_lvalue_const(),
+                                    (__tmp_14).clone().clone().bind_lvalue_const(),
+                                ) {
+                                    (__tmp_14).clone()
+                                } else {
+                                    __tmp_16.as_pointer()
+                                }
                             }
                         }
-                    }
-                    .read())
-                }) as usize);
+                        .read())
+                    }) as usize)
+                };
             }
             i.prefix_inc();
         }

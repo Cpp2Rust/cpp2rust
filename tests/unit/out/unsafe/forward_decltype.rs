@@ -71,22 +71,39 @@ unsafe fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(3));
     assert!(((forward_by_decltype_2(&mut a,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (3)));
-    assert!(
-        ((forward_by_decltype_3(temporary!(Tracked::constructor_1(4)),) as i32)
-            == (Overload_kRvalueOverload as i32))
-    );
+    {
+        let mut __tmp_0: Tracked = ZeroInitialization::zero_init();
+        assert!(
+            ((({
+                Tracked::constructor_1(&raw mut __tmp_0, 4);
+                forward_by_decltype_3(&mut __tmp_0)
+            }) as i32)
+                == (Overload_kRvalueOverload as i32))
+        )
+    };
     object!(b, Tracked::constructor_1(5));
     assert!(((forward_abbreviated_4(&mut b,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((b.v) == (5)));
-    assert!(
-        ((forward_abbreviated_5(temporary!(Tracked::constructor_1(6)),) as i32)
-            == (Overload_kRvalueOverload as i32))
-    );
+    {
+        let mut __tmp_1: Tracked = ZeroInitialization::zero_init();
+        assert!(
+            ((({
+                Tracked::constructor_1(&raw mut __tmp_1, 6);
+                forward_abbreviated_5(&mut __tmp_1)
+            }) as i32)
+                == (Overload_kRvalueOverload as i32))
+        )
+    };
     object!(c, Tracked::constructor_1(7));
-    assert!(
-        ((forward_abbreviated_pack_6(&mut c, temporary!(Tracked::constructor_1(8)),))
-            == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
-    );
+    {
+        let mut __tmp_2: Tracked = ZeroInitialization::zero_init();
+        assert!(
+            (({
+                Tracked::constructor_1(&raw mut __tmp_2, 8);
+                forward_abbreviated_pack_6(&mut c, &mut __tmp_2)
+            }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
+        )
+    };
     assert!(((c.v) == (7)));
     return 0;
 }

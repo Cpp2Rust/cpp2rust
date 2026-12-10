@@ -42,15 +42,15 @@ fn main_0() -> i32 {
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
     ({ All_0(arr.as_pointer(), N, 1) });
-    assert!(
-        ({
+    {
+        let mut __tmp_0: Value<Option<Value<Box<[i32]>>>>;
+        assert!(
             (({
-                let _arr: Value<Option<Value<Box<[i32]>>>> =
-                    Rc::new(RefCell::new((*arr.borrow_mut()).take()));
-                Consume_1(ParameterObject::bind(_arr.as_pointer()), N)
+                __tmp_0 = Rc::new(RefCell::new((*arr.borrow_mut()).take()));
+                Consume_1(ParameterObject::bind(__tmp_0.as_pointer()), N)
             }) == 10)
-        })
-    );
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -36,10 +36,17 @@ unsafe fn main_0() -> i32 {
         NonCopy::constructor_1(&raw mut (*&raw mut arr)[__tmp_0]);
     }
     arr[(0) as usize].tag = 7;
-    CxxVector::push_back_rvalue(
-        (&mut arr[(1) as usize].data).bind_lvalue(),
-        (&mut 42).bind_rvalue(),
-    );
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut arr[(1) as usize].data).bind_lvalue(),
+            ({
+                __tmp_1 = 42;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!(((arr[(0) as usize].tag) == (7)));
     assert!(((CxxVector::size((&mut arr[(1) as usize].data).bind_lvalue_const())) == (1_usize)));
     assert!(((*CxxVector::element((&mut arr[(1) as usize].data).bind_lvalue(), 0_usize)) == (42)));

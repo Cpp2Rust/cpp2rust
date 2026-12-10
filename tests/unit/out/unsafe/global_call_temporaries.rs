@@ -78,10 +78,16 @@ pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     }
 });
 pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    ({
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = read_0(&mut 5);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2))
-    })
+    {
+        let mut __tmp_6: i32;
+        ({
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = ({
+                __tmp_6 = 5;
+                read_0(&mut __tmp_6)
+            });
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2))
+        })
+    }
 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -101,10 +107,12 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
         {
             let mut __tmp_8: i32;
             let mut __tmp_9: i32;
+            let mut __tmp_7: [i32; 1];
             let mut __tmp_11: i32;
             let mut __tmp_12: i32;
-            ((read_array_7(&mut {
-                [{
+            let mut __tmp_10: Item;
+            (({
+                __tmp_7 = [{
                     __tmp_8 = 3;
                     __tmp_9 = 4;
                     (*{
@@ -119,9 +127,10 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                             __a
                         }
                     })
-                }]
-            })) + (read_record_8(&mut {
-                Item {
+                }];
+                read_array_7(&mut __tmp_7)
+            }) + ({
+                __tmp_10 = Item {
                     value: {
                         __tmp_11 = 5;
                         __tmp_12 = 6;
@@ -138,8 +147,9 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                             }
                         })
                     },
-                }
-            })))
+                };
+                read_record_8(&mut __tmp_10)
+            }))
         }
     });
 pub static mut left_10: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| unsafe { 3_u64 });
@@ -206,10 +216,12 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
     {
         let mut __tmp_16: i32;
         let mut __tmp_17: i32;
+        let mut __tmp_15: [i32; 1];
         let mut __tmp_19: i32;
         let mut __tmp_20: i32;
-        ((read_array_7(&mut {
-            [{
+        let mut __tmp_18: Item;
+        (({
+            __tmp_15 = [{
                 __tmp_16 = 7;
                 __tmp_17 = 8;
                 (*{
@@ -222,9 +234,10 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                         __a
                     }
                 })
-            }]
-        })) + (read_record_8(&mut {
-            Item {
+            }];
+            read_array_7(&mut __tmp_15)
+        }) + ({
+            __tmp_18 = Item {
                 value: {
                     __tmp_19 = 9;
                     __tmp_20 = 10;
@@ -241,8 +254,9 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                         }
                     })
                 },
-            }
-        })))
+            };
+            read_record_8(&mut __tmp_18)
+        }))
     }
 });
 pub unsafe fn __cpp2rust_init_globals() {

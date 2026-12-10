@@ -143,13 +143,20 @@ fn main_0() -> i32 {
     });
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
-    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
-        (vec_.clone()),
-        (
-            3_usize,
-            (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const()
+    object!(vec_, CxxVector<i32>, |vec_| {
+        let mut __tmp_0: Value<i32>;
+        Constructor::constructor(
+            (vec_.clone()),
+            (
+                3_usize,
+                ({
+                    __tmp_0 = Rc::new(RefCell::new(1));
+                    __tmp_0.as_pointer()
+                })
+                .bind_lvalue_const(),
+            ),
         )
-    ));
+    });
     let four: Value<i32> = Rc::new(RefCell::new(4));
     CxxVector::push_back(
         (vec_.as_pointer()).bind_lvalue(),
@@ -166,32 +173,47 @@ fn main_0() -> i32 {
     );
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
-        (if LessThanComparable::is_less(
-            __tmp_0.as_pointer().clone().bind_lvalue_const(),
-            high.as_pointer().clone().bind_lvalue_const(),
-        ) {
-            __tmp_0.as_pointer()
-        } else {
-            high.as_pointer()
+        let mut __tmp_1: Value<i32>;
+        {
+            __tmp_1 = Rc::new(RefCell::new(2));
+            (if LessThanComparable::is_less(
+                __tmp_1.as_pointer().clone().bind_lvalue_const(),
+                high.as_pointer().clone().bind_lvalue_const(),
+            ) {
+                __tmp_1.as_pointer()
+            } else {
+                high.as_pointer()
+            }
+            .read())
         }
-        .read())
     };
     assert!((low == 2));
-    object!(by_ref, CxxVector<i32>, |by_ref| Constructor::constructor(
-        (by_ref.clone()),
-        (
-            2_usize,
-            (Rc::new(RefCell::new(3)).as_pointer()).bind_lvalue_const()
+    object!(by_ref, CxxVector<i32>, |by_ref| {
+        let mut __tmp_2: Value<i32>;
+        Constructor::constructor(
+            (by_ref.clone()),
+            (
+                2_usize,
+                ({
+                    __tmp_2 = Rc::new(RefCell::new(3));
+                    __tmp_2.as_pointer()
+                })
+                .bind_lvalue_const(),
+            ),
         )
-    ));
+    });
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
     object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
+        let mut __tmp_3: Value<i32>;
         Constructor::constructor(
             (elem_ptr.clone()),
             (
                 2_usize,
-                (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
+                ({
+                    __tmp_3 = Rc::new(RefCell::new(0));
+                    __tmp_3.as_pointer()
+                })
+                .bind_lvalue_const(),
             ),
         )
     });
@@ -202,13 +224,20 @@ fn main_0() -> i32 {
         )
     });
     assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize).read()) == 7));
-    object!(data, CxxVector<i32>, |data| Constructor::constructor(
-        (data.clone()),
-        (
-            2_usize,
-            (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const()
+    object!(data, CxxVector<i32>, |data| {
+        let mut __tmp_4: Value<i32>;
+        Constructor::constructor(
+            (data.clone()),
+            (
+                2_usize,
+                ({
+                    __tmp_4 = Rc::new(RefCell::new(0));
+                    __tmp_4.as_pointer()
+                })
+                .bind_lvalue_const(),
+            ),
         )
-    ));
+    });
     ({ set_0(CxxVector::data((data.as_pointer()).bind_lvalue()), 8) });
     assert!(((CxxVector::element((data.as_pointer()).bind_lvalue(), 0_usize).read()) == 8));
     object!(square, Square::constructor_1());

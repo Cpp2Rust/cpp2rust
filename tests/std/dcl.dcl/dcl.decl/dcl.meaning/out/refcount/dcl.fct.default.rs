@@ -247,13 +247,17 @@ pub fn test_20() {
         (FnPtr::<fn(i32, i32) -> i32>::new(p9_not_part_of_the_type_Scale::times));
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (values.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(values, CxxVector<i32>, |values| {
+        let mut __tmp_0: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (values.clone()),
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5])));
+                __tmp_0.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
+    });
     {
         let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
             (values.as_pointer()).bind_lvalue(),
@@ -295,18 +299,26 @@ pub fn test_20() {
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize).read()) == 3));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).read()) == 1));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).read()) == -1_i32));
-    assert!(
-        ({
-            let _a: Value<i32> = Rc::new(RefCell::new(1));
-            let _b: Value<i32> = Rc::new(RefCell::new(0));
-            descending_19(_a.as_pointer(), _b.as_pointer())
-        })
-    );
+    {
+        let mut __tmp_1: Value<i32>;
+        let mut __tmp_2: Value<i32>;
+        assert!(
+            ({
+                __tmp_1 = Rc::new(RefCell::new(1));
+                __tmp_2 = Rc::new(RefCell::new(0));
+                descending_19(__tmp_1.as_pointer(), __tmp_2.as_pointer())
+            })
+        )
+    };
     assert!(
         !({
-            let _a: Value<i32> = Rc::new(RefCell::new(-1_i32));
-            let _b: Value<i32> = Rc::new(RefCell::new(0));
-            descending_19(_a.as_pointer(), _b.as_pointer())
+            let mut __tmp_3: Value<i32>;
+            let mut __tmp_4: Value<i32>;
+            ({
+                __tmp_3 = Rc::new(RefCell::new(-1_i32));
+                __tmp_4 = Rc::new(RefCell::new(0));
+                descending_19(__tmp_3.as_pointer(), __tmp_4.as_pointer())
+            })
         })
     );
 }

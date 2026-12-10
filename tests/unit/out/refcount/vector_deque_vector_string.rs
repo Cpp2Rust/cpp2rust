@@ -37,43 +37,52 @@ fn main_0() -> i32 {
     object!(row, CxxVector<Vec<i8>>, |row| {
         DefaultConstructible::default_constructor((row.clone()))
     });
-    match (Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
-        __bytes.push(0);
-        __bytes
-    }))
-    .as_pointer(),)
     {
-        (__tmp_0,) => CxxVector::push_back_rvalue(
+        let mut __tmp_0: Value<Vec<i8>>;
+        CxxVector::push_back_rvalue(
             (row.as_pointer()).bind_lvalue(),
-            ((__tmp_0).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_0 = Rc::new(RefCell::new({
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
-    match (Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").to_c_bytes();
-        __bytes.push(0);
-        __bytes
-    }))
-    .as_pointer(),)
     {
-        (__tmp_1,) => CxxVector::push_back_rvalue(
+        let mut __tmp_1: Value<Vec<i8>>;
+        CxxVector::push_back_rvalue(
             (row.as_pointer()).bind_lvalue(),
-            ((__tmp_1).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_1 = Rc::new(RefCell::new({
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)
         .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.push(({ (*row.borrow()).clone() })));
-    match (Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"def").to_c_bytes();
-        __bytes.push(0);
-        __bytes
-    }))
-    .as_pointer(),)
     {
-        (__tmp_2,) => CxxVector::push_back_rvalue(
+        let mut __tmp_2: Value<Vec<i8>>;
+        CxxVector::push_back_rvalue(
             (row.as_pointer()).bind_lvalue(),
-            ((__tmp_2).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_2 = Rc::new(RefCell::new({
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"def").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }));
+                __tmp_2.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize)
         .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.push(({ (*row.borrow()).clone() })));
@@ -89,43 +98,47 @@ fn main_0() -> i32 {
             });
         }
     };
-    match (
-        match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
-            (__tmp_5,) => {
-                let __n = (*__tmp_5.upgrade().deref()).len() - 1;
-                __tmp_5.decay().offset((__n) as isize)
-            }
-        },
-        Rc::new(RefCell::new({
-            let mut r = ({
-                (*CxxVector::element(
-                    (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize),) {
-                        (__tmp_7,) => __tmp_7.decay(),
-                    })
-                    .bind_lvalue(),
-                    1_usize,
-                )
-                .upgrade()
-                .deref())
-                .clone()
-            });
-            r.pop();
-            Ptr::<i8>::from_string_literal(b"x").with_c_str(|__s| r.extend_from_slice(__s));
-            r.push(0);
-            r
-        }))
-        .as_pointer(),
-    ) {
-        (__tmp_4, __tmp_6) => CxxVector::push_back_rvalue(
-            ((__tmp_4).clone()).bind_lvalue(),
-            ((__tmp_6).clone()).bind_rvalue(),
-        ),
+    {
+        let mut __tmp_5: Value<Vec<i8>>;
+        CxxVector::push_back_rvalue(
+            ({
+                match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
+                    (__tmp_4,) => {
+                        let __n = (*__tmp_4.upgrade().deref()).len() - 1;
+                        __tmp_4.decay().offset((__n) as isize)
+                    }
+                }
+            })
+            .bind_lvalue(),
+            ({
+                __tmp_5 = Rc::new(RefCell::new({
+                    let mut r = ({
+                        (*CxxVector::element(
+                            (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize),) {
+                                (__tmp_6,) => __tmp_6.decay(),
+                            })
+                            .bind_lvalue(),
+                            1_usize,
+                        )
+                        .upgrade()
+                        .deref())
+                        .clone()
+                    });
+                    r.pop();
+                    Ptr::<i8>::from_string_literal(b"x").with_c_str(|__s| r.extend_from_slice(__s));
+                    r.push(0);
+                    r
+                }));
+                __tmp_5.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     assert!(
         (CxxVector::size(
             (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize),) {
-                (__tmp_8,) => {
-                    __tmp_8.decay()
+                (__tmp_7,) => {
+                    __tmp_7.decay()
                 }
             })
             .bind_lvalue_const()
@@ -135,21 +148,21 @@ fn main_0() -> i32 {
         ({
             (CxxVector::size(
                 (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
-                    (__tmp_9,) => __tmp_9.decay(),
+                    (__tmp_8,) => __tmp_8.decay(),
                 })
                 .bind_lvalue_const(),
             ) == 3_usize)
                 && (match (CxxVector::element(
                     (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
-                        (__tmp_11,) => __tmp_11.decay(),
+                        (__tmp_10,) => __tmp_10.decay(),
                     })
                     .bind_lvalue(),
                     2_usize,
                 ),)
                 {
-                    (__tmp_10,) => Ptr::<i8>::from_string_literal(b"def").with_c_str(|__s| {
-                        (*__tmp_10.upgrade().deref())
-                            [..(*__tmp_10.upgrade().deref()).len().saturating_sub(1)]
+                    (__tmp_9,) => Ptr::<i8>::from_string_literal(b"def").with_c_str(|__s| {
+                        (*__tmp_9.upgrade().deref())
+                            [..(*__tmp_9.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     }),
                 })
@@ -160,9 +173,9 @@ fn main_0() -> i32 {
             match (CxxVector::element(
                 ({
                     match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
-                        (__tmp_13,) => {
-                            let __n = (*__tmp_13.upgrade().deref()).len() - 1;
-                            __tmp_13.decay().offset((__n) as isize)
+                        (__tmp_12,) => {
+                            let __n = (*__tmp_12.upgrade().deref()).len() - 1;
+                            __tmp_12.decay().offset((__n) as isize)
                         }
                     }
                 })
@@ -170,9 +183,9 @@ fn main_0() -> i32 {
                 0_usize,
             ),)
             {
-                (__tmp_12,) => Ptr::<i8>::from_string_literal(b"bcx").with_c_str(|__s| {
-                    (*__tmp_12.upgrade().deref())
-                        [..(*__tmp_12.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_11,) => Ptr::<i8>::from_string_literal(b"bcx").with_c_str(|__s| {
+                    (*__tmp_11.upgrade().deref())
+                        [..(*__tmp_11.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             }
@@ -181,28 +194,33 @@ fn main_0() -> i32 {
     object!(copy, CxxVector<Vec<CxxVector<Vec<i8>>>>, |copy| {
         CopyConstructible::copy_constructor((copy.clone()), (v.as_pointer()).bind_lvalue_const())
     });
-    match (
-        CxxVector::element(
-            (match (CxxVector::element(
-                (copy.as_pointer()).bind_lvalue(),
+    {
+        let mut __tmp_16: Value<Vec<i8>>;
+        match (
+            CxxVector::element(
+                (match (CxxVector::element(
+                    (copy.as_pointer()).bind_lvalue(),
+                    0_usize,
+                ),)
+                {
+                    (__tmp_14,) => __tmp_14.decay(),
+                })
+                .bind_lvalue(),
                 0_usize,
-            ),)
+            ),
             {
-                (__tmp_15,) => __tmp_15.decay(),
-            })
-            .bind_lvalue(),
-            0_usize,
-        ),
-        Rc::new(RefCell::new({
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"z").to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        }))
-        .as_pointer(),
-    ) {
-        (__tmp_14, __tmp_16) => __tmp_14.with_mut(|__b0| {
-            (*__b0) = __tmp_16.with_mut(|__v| std::mem::replace(__v, vec![0]));
-        }),
+                __tmp_16 = Rc::new(RefCell::new({
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"z").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }));
+                __tmp_16.as_pointer()
+            },
+        ) {
+            (__tmp_13, __tmp_15) => __tmp_13.with_mut(|__b0| {
+                (*__b0) = __tmp_15.with_mut(|__v| std::mem::replace(__v, vec![0]));
+            }),
+        }
     };
     match (CxxVector::element(
         (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize),) {

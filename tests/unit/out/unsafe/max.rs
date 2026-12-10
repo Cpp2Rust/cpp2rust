@@ -110,17 +110,21 @@ unsafe fn main_0() -> i32 {
         }
     });
     let mut r5: i32 = {
-        let mut __tmp_0: i32 = 30;
-        let mut __tmp_1: i32 = 40;
-        (*{
-            let __a: *const _ = &mut __tmp_0;
-            let __b: *const _ = &mut __tmp_1;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
+        let mut __tmp_0: i32;
+        let mut __tmp_1: i32;
+        {
+            __tmp_0 = 30;
+            __tmp_1 = 40;
+            (*{
+                let __a: *const _ = &mut __tmp_0;
+                let __b: *const _ = &mut __tmp_1;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }
     };
     assert!(((((((r1) + (r2)) + (r3)) + (r4)) + (r5)) == (56)));
     let mut values: [i32; 4] = [1, 7, 7, 3];
@@ -241,23 +245,31 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (3)) {
             'for_body: {
-                largest = (({
-                    let mut __tmp_13: u64 = (largest as u64);
-                    (*match ((&mut { (size_of_2(i) as u64) } as *const u64),) {
-                        (__tmp_12,) => {
-                            let __a: *const _ = &mut __tmp_13;
-                            let __b: *const _ = __tmp_12;
-                            if LessThanComparable::is_less(
-                                __a.bind_lvalue_const(),
-                                __b.bind_lvalue_const(),
-                            ) {
-                                __b
-                            } else {
-                                __a
+                {
+                    let mut __tmp_13: u64;
+                    let mut __tmp_14: u64;
+                    largest = (({
+                        __tmp_14 = (largest as u64);
+                        (*match (({
+                            __tmp_13 = (size_of_2(i) as u64);
+                            &mut __tmp_13
+                        } as *const u64),)
+                        {
+                            (__tmp_12,) => {
+                                let __a: *const _ = &mut __tmp_14;
+                                let __b: *const _ = __tmp_12;
+                                if LessThanComparable::is_less(
+                                    __a.bind_lvalue_const(),
+                                    __b.bind_lvalue_const(),
+                                ) {
+                                    __b
+                                } else {
+                                    __a
+                                }
                             }
-                        }
-                    })
-                }) as usize);
+                        })
+                    }) as usize)
+                };
             }
             i.prefix_inc();
         }

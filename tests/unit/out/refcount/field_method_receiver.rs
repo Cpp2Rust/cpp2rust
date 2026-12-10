@@ -92,11 +92,16 @@ pub fn run_0(mut o: Ptr<S>) {
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 0));
     ({ S::bump((o).clone()) });
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 1));
-    match (Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) }))).as_pointer(),) {
-        (__tmp_0,) => CxxVector::push_back_rvalue(
+    {
+        let mut __tmp_0: Value<i32>;
+        CxxVector::push_back_rvalue(
             (field_ptr!(o, v)).bind_lvalue(),
-            ((__tmp_0).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_0 = Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) })));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     assert!(
         (CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)

@@ -11,13 +11,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, CxxVector<u8>, |vec_| Constructor::constructor(
-        (vec_.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(vec_, CxxVector<u8>, |vec_| {
+        let mut __tmp_0: Value<CxxInitializerList<u8>>;
+        Constructor::constructor(
+            (vec_.clone()),
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8])));
+                __tmp_0.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
+    });
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"bar.").to_c_bytes();

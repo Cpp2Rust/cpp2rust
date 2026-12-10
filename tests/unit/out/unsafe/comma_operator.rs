@@ -91,10 +91,17 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
-        (v1),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
-    ));
+    object!(v1, CxxVector<i32>, |v1| {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (v1),
+            (({
+                __tmp_0 = CxxInitializerList::new([1, 2]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
+        )
+    });
     object!(
         v2,
         CxxVector<i32>,
@@ -107,7 +114,17 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const()
         )
     );
-    CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 3).bind_rvalue());
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut v2).bind_lvalue(),
+            ({
+                __tmp_1 = 3;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!(((a) == (5)));
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
@@ -122,7 +139,15 @@ unsafe fn main_0() -> i32 {
     p2.first = 10;
     assert!(((p1.first) == (1)));
     assert!(((p2.first) == (10)));
-    assert!(((twice_0(&mut { (a as i64) },)) == (10_i64)));
+    {
+        let mut __tmp_2: i64;
+        assert!(
+            (({
+                __tmp_2 = (a as i64);
+                twice_0(&mut __tmp_2)
+            }) == (10_i64))
+        )
+    };
     assert!(
         ((sum_1(
             &(*({

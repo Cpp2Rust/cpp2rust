@@ -52,10 +52,17 @@ pub unsafe fn test_3() {
     let mut moved: CxxInitializerList<i32> = source.clone();
     assert!(((CxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (values),
-        ((&mut { CxxInitializerList::new([7, 8,]) }).bind_parameter_object(),)
-    ));
+    object!(values, CxxVector<i32>, |values| {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (values),
+            (({
+                __tmp_0 = CxxInitializerList::new([7, 8]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
+        )
+    });
     let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut values).bind_lvalue());
     assert!(
         ((read_by_value_2({
@@ -198,9 +205,9 @@ pub unsafe fn test_6() {
     assert!(((grid_copy.grid[(0) as usize][(1) as usize].value) == (104)));
     assert!(((grid_copy.grid[(1) as usize][(0) as usize].value) == (105)));
     {
-        let mut __tmp_0: p14_array_member_copied_elementwise_WithArray =
+        let mut __tmp_1: p14_array_member_copied_elementwise_WithArray =
             ZeroInitialization::zero_init();
-        assert!(( ( (*{ <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(&raw mut __tmp_0, LvalueRef::bind(& source )) ; & mut __tmp_0 } ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) )
+        assert!(( ( (*{ <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(&raw mut __tmp_1, LvalueRef::bind(& source )) ; & mut __tmp_1 } ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)) == (8)));
 }

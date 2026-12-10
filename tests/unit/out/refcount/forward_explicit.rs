@@ -76,21 +76,25 @@ fn main_0() -> i32 {
     );
     assert!(({ (*a.borrow()).v } == 5));
     object!(b, Tracked::constructor_1(6));
-    object!(moved, Tracked, |moved| ({
-        let _t: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Tracked::constructor_3(_t.as_pointer(), RvalueRef::bind(b.as_pointer()));
-        copy_or_move_into_param_4(moved.clone(), ParameterObject::bind(_t.as_pointer()))
-    }));
+    object!(moved, Tracked, |moved| {
+        let __tmp_0: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        ({
+            Tracked::constructor_3(__tmp_0.as_pointer(), RvalueRef::bind(b.as_pointer()));
+            copy_or_move_into_param_4(moved.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
+        })
+    });
     assert!(({ (*moved.borrow()).v } == 6));
     assert!(({ (*moved.borrow()).copies } == 0));
     assert!(({ (*moved.borrow()).moves } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     object!(c, Tracked::constructor_1(7));
-    object!(copied, Tracked, |copied| ({
-        let _t: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Tracked::constructor_2(_t.as_pointer(), LvalueRef::bind(c.as_pointer()));
-        copy_or_move_into_param_4(copied.clone(), ParameterObject::bind(_t.as_pointer()))
-    }));
+    object!(copied, Tracked, |copied| {
+        let __tmp_1: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        ({
+            Tracked::constructor_2(__tmp_1.as_pointer(), LvalueRef::bind(c.as_pointer()));
+            copy_or_move_into_param_4(copied.clone(), ParameterObject::bind(__tmp_1.as_pointer()))
+        })
+    });
     assert!(({ (*copied.borrow()).v } == 7));
     assert!(({ (*copied.borrow()).copies } == 1));
     assert!(({ (*copied.borrow()).moves } == 1));

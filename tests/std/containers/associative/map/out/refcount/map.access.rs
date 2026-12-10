@@ -29,28 +29,42 @@ pub fn test_0() {
 }
 pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<Vec<i8>>)>> = Rc::new(RefCell::new(Map::new()));
-    assert!(
-        (((*match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_0,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_0, || vec![0]) })
+    {
+        let mut __tmp_1: Value<i32>;
+        assert!(
+            (((*match ({
+                __tmp_1 = Rc::new(RefCell::new(1));
+                __tmp_1.as_pointer()
+            },)
+            {
+                (__tmp_0,) => {
+                    ({ (*m.borrow_mut()).subscript_move(__tmp_0, || vec![0]) })
+                }
             }
-        }
-        .upgrade()
-        .deref())
-        .len()
-            - 1)
-            == 0_usize)
-    );
-    assert!(
-        (((match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_1,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_1, || vec![0]) })
+            .upgrade()
+            .deref())
+            .len()
+                - 1)
+                == 0_usize)
+        )
+    };
+    {
+        let mut __tmp_3: Value<i32>;
+        assert!(
+            (((match ({
+                __tmp_3 = Rc::new(RefCell::new(1));
+                __tmp_3.as_pointer()
+            },)
+            {
+                (__tmp_2,) => {
+                    ({ (*m.borrow_mut()).subscript_move(__tmp_2, || vec![0]) })
+                }
             }
-        }
-        .decay()
-        .read()) as i32)
-            == (('\0' as i8) as i32))
-    );
+            .decay()
+            .read()) as i32)
+                == (('\0' as i8) as i32))
+        )
+    };
     assert!(({ ((*m.borrow()).len() == 1_usize) }));
 }
 pub fn main() {

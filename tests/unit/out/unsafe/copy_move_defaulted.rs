@@ -512,10 +512,17 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_))
     });
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
-    CxxVector::push_back_rvalue(
-        (&mut vec_).bind_lvalue(),
-        (temporary!(Explicit::constructor_1(9))).bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: Explicit = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut vec_).bind_lvalue(),
+            ({
+                Explicit::constructor_1(&raw mut __tmp_0, 9);
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!(
         (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
             && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (9))
@@ -599,7 +606,17 @@ unsafe fn main_0() -> i32 {
             ))
     );
     object!(o1, Owner::constructor_1());
-    CxxVector::push_back_rvalue((&mut o1.data).bind_lvalue(), (&mut 5).bind_rvalue());
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut o1.data).bind_lvalue(),
+            ({
+                __tmp_1 = 5;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     o1.n = 5;
     o1.arr[(0) as usize] = 5;
     o1.arr[(1) as usize] = 6;
@@ -652,10 +669,17 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object!(c1, Copyable, |c1| {
-        Constructor::constructor(
-            (&raw mut (*c1).data),
-            ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
-        );
+        let mut __tmp_3: CxxInitializerList<i32>;
+        {
+            Constructor::constructor(
+                (&raw mut (*c1).data),
+                (({
+                    __tmp_3 = CxxInitializerList::new([1, 2]);
+                    &mut __tmp_3
+                })
+                .bind_parameter_object(),),
+            );
+        }
     });
     let mut c2: Copyable = c1.clone();
     object!(c3, Copyable, |c3| {
@@ -674,11 +698,11 @@ unsafe fn main_0() -> i32 {
     );
     object!(h1, Holder::constructor_1(4));
     {
-        let mut __tmp_3 = { (Box::leak(Box::new(9)) as *mut i32) };
-        h1.p = if __tmp_3.is_null() {
+        let mut __tmp_4 = { (Box::leak(Box::new(9)) as *mut i32) };
+        h1.p = if __tmp_4.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_3))
+            Some(Box::from_raw(__tmp_4))
         }
     };
     object!(h2, Holder, |h2| {
@@ -772,7 +796,17 @@ unsafe fn main_0() -> i32 {
         object!(a2, OutOfLineAssign::constructor_1());
         object!(a3, OutOfLineAssign::constructor_1());
         a1.v = 3;
-        CxxVector::push_back_rvalue((&mut a1.w).bind_lvalue(), (&mut 4).bind_rvalue());
+        {
+            let mut __tmp_5: i32;
+            CxxVector::push_back_rvalue(
+                (&mut a1.w).bind_lvalue(),
+                ({
+                    __tmp_5 = 4;
+                    &mut __tmp_5
+                })
+                .bind_rvalue(),
+            )
+        };
         assign!(a2 = a1);
         assert!(
             (((a2.v) == (3)) && ((CxxVector::size((&mut a2.w).bind_lvalue_const())) == (1_usize)))

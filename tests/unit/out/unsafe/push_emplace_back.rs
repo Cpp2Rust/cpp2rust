@@ -40,13 +40,17 @@ impl JPEGData {
     }
 }
 pub unsafe fn push_param_0(mut dest: *mut CxxVector<CxxVector<u8>>) {
-    CxxVector::push_back_rvalue(
-        (dest).bind_lvalue(),
-        (temporary!(CxxVector<u8>, |__this| {
-            DefaultConstructible::default_constructor((__this))
-        }))
-        .bind_rvalue(),
-    );
+    {
+        let mut __tmp_0: CxxVector<u8> = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (dest).bind_lvalue(),
+            ({
+                DefaultConstructible::default_constructor((&raw mut __tmp_0));
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
 }
 pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
     let mut head: [u8; 3] = [1_u8, 2_u8, 3_u8];
@@ -56,23 +60,29 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
     } else {
         dest = (&mut (*jpg).app_data as *mut CxxVector<CxxVector<u8>>);
     }
-    CxxVector::push_back_rvalue(
-        (dest).bind_lvalue(),
-        (temporary!(CxxVector<u8>, |__this| {
-            Constructor::constructor((__this), ());
-            CxxVector::<u8, CxxStdAllocator<u8>>::insert_iterators(
-                (__this).bind_lvalue(),
-                CxxVector::<u8, CxxStdAllocator<u8>>::end((__this).bind_lvalue()),
-                head.as_mut_ptr(),
-                head.as_mut_ptr().offset((3) as isize),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    __return.write((*__arg0));
-                },
-            );
-        }))
-        .bind_rvalue(),
-    );
+    {
+        let mut __tmp_1: CxxVector<u8> = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (dest).bind_lvalue(),
+            ({
+                {
+                    Constructor::constructor((&raw mut __tmp_1), ());
+                    CxxVector::<u8, CxxStdAllocator<u8>>::insert_iterators(
+                        (&raw mut __tmp_1).bind_lvalue(),
+                        CxxVector::<u8, CxxStdAllocator<u8>>::end((&raw mut __tmp_1).bind_lvalue()),
+                        head.as_mut_ptr(),
+                        head.as_mut_ptr().offset((3) as isize),
+                        |__dst, __src| {
+                            let (__return, (__arg0,)) = (__dst, (__src,));
+                            __return.write((*__arg0));
+                        },
+                    );
+                };
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
 }
 pub unsafe fn shrink_through_ptr_2(mut comps: *mut CxxVector<Chunk>) {
     CxxVector::shrink_to_fit((comps).bind_lvalue());
@@ -468,7 +478,17 @@ pub unsafe fn push_addresses_19(
     ) {
         let chunk: *mut Chunk =
             &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        CxxVector::push_back_rvalue((dest).bind_lvalue(), (&mut { (chunk) }).bind_rvalue());
+        {
+            let mut __tmp_2: *mut Chunk;
+            CxxVector::push_back_rvalue(
+                (dest).bind_lvalue(),
+                ({
+                    __tmp_2 = (chunk);
+                    &mut __tmp_2
+                })
+                .bind_rvalue(),
+            )
+        };
     }
 }
 pub fn main() {
@@ -645,9 +665,14 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut more_pairs).bind_lvalue(), 1_usize)).second) == (1))
     );
     object!(self_values, CxxVector<i64>, |self_values| {
+        let mut __tmp_3: CxxInitializerList<i64>;
         Constructor::constructor(
             (self_values),
-            ((&mut { CxxInitializerList::new([7_i64]) }).bind_parameter_object(),),
+            (({
+                __tmp_3 = CxxInitializerList::new([7_i64]);
+                &mut __tmp_3
+            })
+            .bind_parameter_object(),),
         )
     });
     object!(self_pairs, CxxVector<Pair>, |self_pairs| {
@@ -685,22 +710,28 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut self_pairs).bind_lvalue(), 2_usize)).second) == (4))
     );
     object!(rows, CxxVector<CxxVector<u8>>, |rows| {
+        let mut __tmp_5: CxxInitializerList<u8>;
+        let mut __tmp_4: CxxInitializerList<CxxVector<u8>>;
         Constructor::constructor(
             (rows),
-            ((&mut {
-                CxxInitializerList::new({
+            (({
+                __tmp_4 = CxxInitializerList::new({
                     let mut __v: [CxxVector<u8>; 1] = ZeroInitialization::zero_init();
                     {
                         Constructor::constructor(
                             (&raw mut (*&raw mut __v)[0]),
-                            ((&mut { CxxInitializerList::new([1_u8, 2_u8, 3_u8]) })
-                                .bind_parameter_object(),),
+                            (({
+                                __tmp_5 = CxxInitializerList::new([1_u8, 2_u8, 3_u8]);
+                                &mut __tmp_5
+                            })
+                            .bind_parameter_object(),),
                         );
                     };
                     __v
-                })
+                });
+                &mut __tmp_4
             })
-                .bind_parameter_object(),),
+            .bind_parameter_object(),),
         )
     });
     emplace_from_element_14((&mut rows as *mut CxxVector<CxxVector<u8>>));

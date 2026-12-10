@@ -84,14 +84,26 @@ unsafe fn main_0() -> i32 {
     assert!(((m.x) == (0)));
     assert!(((m.y) == (0)));
     object!(h, Holder, |h| {
-        Constructor::constructor(
-            (&raw mut (*h).xs),
-            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
-        );
-        Constructor::constructor(
-            (&raw mut (*h).ys),
-            ((&mut { CxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
-        );
+        let mut __tmp_0: CxxInitializerList<i32>;
+        let mut __tmp_1: CxxInitializerList<i32>;
+        {
+            Constructor::constructor(
+                (&raw mut (*h).xs),
+                (({
+                    __tmp_0 = CxxInitializerList::new([1, 2, 3]);
+                    &mut __tmp_0
+                })
+                .bind_parameter_object(),),
+            );
+            Constructor::constructor(
+                (&raw mut (*h).ys),
+                (({
+                    __tmp_1 = CxxInitializerList::new([4, 5]);
+                    &mut __tmp_1
+                })
+                .bind_parameter_object(),),
+            );
+        }
     });
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,

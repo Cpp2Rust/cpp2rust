@@ -20,13 +20,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v.clone()),
-        (
-            4_usize,
-            (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const()
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_0: Value<i32>;
+        Constructor::constructor(
+            (v.clone()),
+            (
+                4_usize,
+                ({
+                    __tmp_0 = Rc::new(RefCell::new(1));
+                    __tmp_0.as_pointer()
+                })
+                .bind_lvalue_const(),
+            ),
         )
-    ));
+    });
     object!(items, CxxVector<u32>, |items| Constructor::constructor(
         (items.clone()),
         (3_usize,)
@@ -45,8 +52,8 @@ fn main_0() -> i32 {
         match ({ 5_u32 }, {
             CxxVector::element((items.as_pointer()).bind_lvalue(), 1_usize)
         }) {
-            (__tmp_0, __tmp_1) => __tmp_1.with_mut(|__tmp_1| {
-                (*__tmp_1) = (*__tmp_1).wrapping_add(__tmp_0);
+            (__tmp_1, __tmp_2) => __tmp_2.with_mut(|__tmp_2| {
+                (*__tmp_2) = (*__tmp_2).wrapping_add(__tmp_1);
             }),
         }
     };

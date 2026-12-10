@@ -89,25 +89,43 @@ pub unsafe fn fill_1(mut s: *mut State) {
                 (*CxxVector::element((&mut (*s).elems).bind_lvalue(), (i as usize))).id = i;
                 (*CxxVector::element((&mut (*s).elems).bind_lvalue(), (i as usize))).hist
                     [(i) as usize] = ((10) * (i));
-                CxxVector::resize_value(
-                    (&mut (*CxxVector::element((&mut (*s).elems).bind_lvalue(), (i as usize)))
-                        .coeffs)
-                        .bind_lvalue(),
-                    4_usize,
-                    (&mut { (i as i16) }).bind_lvalue_const(),
-                );
+                {
+                    let mut __tmp_0: i16;
+                    CxxVector::resize_value(
+                        (&mut (*CxxVector::element((&mut (*s).elems).bind_lvalue(), (i as usize)))
+                            .coeffs)
+                            .bind_lvalue(),
+                        4_usize,
+                        ({
+                            __tmp_0 = (i as i16);
+                            &mut __tmp_0
+                        })
+                        .bind_lvalue_const(),
+                    )
+                };
             }
             i.prefix_inc();
         }
     }
-    CxxVector::push_back_rvalue(
-        (&mut (*s).rows).bind_lvalue(),
-        (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
-            (__this),
-            ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
-        )))
-        .bind_rvalue(),
-    );
+    {
+        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_2: CxxInitializerList<i32>;
+        CxxVector::push_back_rvalue(
+            (&mut (*s).rows).bind_lvalue(),
+            ({
+                Constructor::constructor(
+                    (&raw mut __tmp_1),
+                    (({
+                        __tmp_2 = CxxInitializerList::new([1, 2, 3]);
+                        &mut __tmp_2
+                    })
+                    .bind_parameter_object(),),
+                );
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
 }
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -381,7 +399,17 @@ unsafe fn main_0() -> i32 {
     );
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
-    CxxVector::push_back_rvalue((&mut va[(0_usize)]).bind_lvalue(), (&mut 1).bind_rvalue());
+    {
+        let mut __tmp_3: i32;
+        CxxVector::push_back_rvalue(
+            (&mut va[(0_usize)]).bind_lvalue(),
+            ({
+                __tmp_3 = 1;
+                &mut __tmp_3
+            })
+            .bind_rvalue(),
+        )
+    };
     object!(vb, [CxxVector<i32>; 2], |vb| for __i in 0..2 {
         MoveConstructible::move_constructor(
             &raw mut (*(vb))[__i],

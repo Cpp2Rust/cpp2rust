@@ -11,8 +11,8 @@ pub fn read_0(value: Ptr<i32>) -> i32 {
 }
 thread_local!(
     pub static selected_1: Value<i32> = Rc::new(RefCell::new({
-        let __tmp_0: Value<i32>;
-        let __tmp_1: Value<i32>;
+        let mut __tmp_0: Value<i32>;
+        let mut __tmp_1: Value<i32>;
         ({
             read_0(
                 ({
@@ -39,8 +39,8 @@ thread_local!(
 );
 thread_local!(
     pub static assigned_4: Value<i32> = Rc::new(RefCell::new({
-        let __tmp_2: Value<i32>;
-        let __tmp_3: Value<i32>;
+        let mut __tmp_2: Value<i32>;
+        let mut __tmp_3: Value<i32>;
         ({
             {
                 let __rhs = {
@@ -64,8 +64,8 @@ thread_local!(
 );
 thread_local!(
     pub static accumulated_5: Value<i32> = Rc::new(RefCell::new({
-        let __tmp_4: Value<i32>;
-        let __tmp_5: Value<i32>;
+        let mut __tmp_4: Value<i32>;
+        let mut __tmp_5: Value<i32>;
         ({
             {
                 let __rhs = {
@@ -89,7 +89,7 @@ thread_local!(
 );
 thread_local!(
     pub static call_assigned_6: Value<i32> = Rc::new(RefCell::new({
-        let __tmp_6: Value<i32>;
+        let mut __tmp_6: Value<i32>;
         ({
             let __rhs = ({
                 __tmp_6 = Rc::new(RefCell::new(5));
@@ -119,12 +119,12 @@ pub fn read_record_8(value: Ptr<Item>) -> i32 {
 }
 thread_local!(
     pub static aggregate_selected_9: Value<i32> = Rc::new(RefCell::new({
-        let __tmp_8: Value<i32>;
-        let __tmp_9: Value<i32>;
-        let __tmp_7: Value<Box<[i32]>>;
-        let __tmp_11: Value<i32>;
-        let __tmp_12: Value<i32>;
-        let __tmp_10: Value<Item>;
+        let mut __tmp_8: Value<i32>;
+        let mut __tmp_9: Value<i32>;
+        let mut __tmp_7: Value<Box<[i32]>>;
+        let mut __tmp_11: Value<i32>;
+        let mut __tmp_12: Value<i32>;
+        let mut __tmp_10: Value<Item>;
         (({
             __tmp_7 = Rc::new(RefCell::new(Box::new([{
                 __tmp_8 = Rc::new(RefCell::new(4));
@@ -168,7 +168,7 @@ thread_local!(
 );
 thread_local!(
     pub static mapped_selected_12: Value<usize> = {
-        let __tmp_13: Value<u64>;
+        let mut __tmp_13: Value<u64>;
         Rc::new(RefCell::new(
             (({
                 __tmp_13 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)));
@@ -190,7 +190,7 @@ pub fn get_13() -> usize {
 }
 thread_local!(
     static value_14: Value<usize> = {
-        let __tmp_14: Value<u64>;
+        let mut __tmp_14: Value<u64>;
         Rc::new(RefCell::new(
             (({
                 __tmp_14 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)));
@@ -224,12 +224,12 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static aggregate_static_15: Value<i32> = Rc::new(RefCell::new({
-        let __tmp_16: Value<i32>;
-        let __tmp_17: Value<i32>;
-        let __tmp_15: Value<Box<[i32]>>;
-        let __tmp_19: Value<i32>;
-        let __tmp_20: Value<i32>;
-        let __tmp_18: Value<Item>;
+        let mut __tmp_16: Value<i32>;
+        let mut __tmp_17: Value<i32>;
+        let mut __tmp_15: Value<Box<[i32]>>;
+        let mut __tmp_19: Value<i32>;
+        let mut __tmp_20: Value<i32>;
+        let mut __tmp_18: Value<Item>;
         (({
             __tmp_15 = Rc::new(RefCell::new(Box::new([{
                 __tmp_16 = Rc::new(RefCell::new(7));

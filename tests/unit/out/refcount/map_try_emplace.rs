@@ -216,7 +216,7 @@ fn main_0() -> i32 {
                                                         >,
                                                         Value<bool>,
                                                     )> = Rc::new(RefCell::new({
-                                                        let __tmp_3: Value<i32>;
+                                                        let mut __tmp_3: Value<i32>;
                                                         if (post != 0) {
                                                             match ({
                                                                 __tmp_3 = Rc::new(RefCell::new(
@@ -288,7 +288,15 @@ fn main_0() -> i32 {
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const(), ((__tmp_6 ).clone()).bind_lvalue_const()) } } ;
+                                                    let mut found: bool = {
+                                                        let mut __tmp_6: Value<
+                                                            BidirectionalIterator<(
+                                                                Value<i32>,
+                                                                Value<i32>,
+                                                            )>,
+                                                        >;
+                                                        Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const(), ({ __tmp_6 = Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )); __tmp_6.as_pointer() }).bind_lvalue_const())
+                                                    };
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
                                                         ((ok as i32)

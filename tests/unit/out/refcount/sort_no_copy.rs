@@ -357,54 +357,59 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
-        let __first: Value<RandomAccessIterator<Tracked>> = Rc::new(RefCell::new({
-            let __v: Value<RandomAccessIterator<Tracked>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
-                Addition::addition(
-                    (__v.as_pointer()),
-                    (Rc::new(RefCell::new(CxxVector::begin(
-                        (vec_.as_pointer()).bind_lvalue(),
-                    )))
-                    .as_pointer())
-                    .bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const(),
-                )
-            };
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        let __last: Value<RandomAccessIterator<Tracked>> = Rc::new(RefCell::new(CxxVector::end(
-            (vec_.as_pointer()).bind_lvalue(),
-        )));
-        let __distance: Value<isize> = Rc::new(RefCell::new(0));
-        Subtraction::subtraction(
-            __distance.as_pointer(),
-            __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const(),
-        );
-        let __n: isize = __distance.as_pointer().read();
-        let __at = |__i: isize| -> Ptr<Tracked> {
-            let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
+        let mut __tmp_0: Value<RandomAccessIterator<Tracked>>;
+        {
+            let __first: Value<RandomAccessIterator<Tracked>> = Rc::new(RefCell::new({
+                let __v: Value<RandomAccessIterator<Tracked>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                {
+                    let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+                    Addition::addition(
+                        (__v.as_pointer()),
+                        ({
+                            __tmp_0 = Rc::new(RefCell::new(CxxVector::begin(
+                                (vec_.as_pointer()).bind_lvalue(),
+                            )));
+                            __tmp_0.as_pointer()
+                        })
+                        .bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                };
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
+            let __last: Value<RandomAccessIterator<Tracked>> = Rc::new(RefCell::new(
+                CxxVector::end((vec_.as_pointer()).bind_lvalue()),
+            ));
+            let __distance: Value<isize> = Rc::new(RefCell::new(0));
+            Subtraction::subtraction(
+                __distance.as_pointer(),
+                __last.as_pointer().bind_lvalue_const(),
                 __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
-            .as_pointer()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __at(__x);
-            let __b = __at(__y);
-            if greater_2.call(__a.clone(), __b.clone()) {
-                std::cmp::Ordering::Less
-            } else if greater_2.call(__b, __a) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        });
-        reorder(__order, __at);
+            );
+            let __n: isize = __distance.as_pointer().read();
+            let __at = |__i: isize| -> Ptr<Tracked> {
+                let __index: Value<isize> = Rc::new(RefCell::new(__i));
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
+                .as_pointer()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| {
+                let __a = __at(__x);
+                let __b = __at(__y);
+                if greater_2.call(__a.clone(), __b.clone()) {
+                    std::cmp::Ordering::Less
+                } else if greater_2.call(__b, __a) {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            });
+            reorder(__order, __at);
+        }
     };
     assert!(
         ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
@@ -417,8 +422,8 @@ fn main_0() -> i32 {
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
-    for __tmp_0 in 0..3 {
-        Bag::constructor_1(bags.as_pointer().decay().offset(__tmp_0));
+    for __tmp_1 in 0..3 {
+        Bag::constructor_1(bags.as_pointer().decay().offset(__tmp_1));
     }
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -593,10 +598,11 @@ fn main_0() -> i32 {
     {
         let __tmp_2: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_4: Value<RandomAccessIterator<Bag>> =
+        let __tmp_3: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        assert!(match (
-            {
+        let mut __tmp_4: Value<RandomAccessIterator<Bag>>;
+        assert!(Cpp17EqualityComparable::is_equal(
+            ({
                 {
                     let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
                         CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()),
@@ -621,38 +627,36 @@ fn main_0() -> i32 {
                     );
                 };
                 __tmp_2.as_pointer()
-            },
-            {
+            })
+            .bind_lvalue_const(),
+            ({
                 {
                     let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                     Addition::addition(
-                        (__tmp_4.as_pointer()),
-                        (Rc::new(RefCell::new(CxxVector::begin(
-                            (bag_vec.as_pointer()).bind_lvalue(),
-                        )))
-                        .as_pointer())
+                        (__tmp_3.as_pointer()),
+                        ({
+                            __tmp_4 = Rc::new(RefCell::new(CxxVector::begin(
+                                (bag_vec.as_pointer()).bind_lvalue(),
+                            )));
+                            __tmp_4.as_pointer()
+                        })
                         .bind_lvalue_const(),
                         __n.as_pointer().bind_lvalue_const(),
                     )
                 };
-                __tmp_4.as_pointer()
-            },
-        ) {
-            (__tmp_1, __tmp_3) => {
-                Cpp17EqualityComparable::is_equal(
-                    ((__tmp_1).clone()).bind_lvalue_const(),
-                    ((__tmp_3).clone()).bind_lvalue_const(),
-                )
-            }
-        })
+                __tmp_3.as_pointer()
+            })
+            .bind_lvalue_const()
+        ))
     };
     {
+        let __tmp_5: Value<RandomAccessIterator<Bag>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let __tmp_6: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_8: Value<RandomAccessIterator<Bag>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        assert!(match (
-            {
+        let mut __tmp_7: Value<RandomAccessIterator<Bag>>;
+        assert!(Cpp17EqualityComparable::is_equal(
+            ({
                 {
                     let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
                         CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()),
@@ -692,35 +696,32 @@ fn main_0() -> i32 {
                         }
                     }
                     MoveConstructible::move_constructor(
-                        (__tmp_6.as_pointer()),
+                        (__tmp_5.as_pointer()),
                         __best.as_pointer().bind_rvalue(),
                     );
                 };
-                __tmp_6.as_pointer()
-            },
-            {
+                __tmp_5.as_pointer()
+            })
+            .bind_lvalue_const(),
+            ({
                 {
                     let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
                     Addition::addition(
-                        (__tmp_8.as_pointer()),
-                        (Rc::new(RefCell::new(CxxVector::begin(
-                            (bag_vec.as_pointer()).bind_lvalue(),
-                        )))
-                        .as_pointer())
+                        (__tmp_6.as_pointer()),
+                        ({
+                            __tmp_7 = Rc::new(RefCell::new(CxxVector::begin(
+                                (bag_vec.as_pointer()).bind_lvalue(),
+                            )));
+                            __tmp_7.as_pointer()
+                        })
                         .bind_lvalue_const(),
                         __n.as_pointer().bind_lvalue_const(),
                     )
                 };
-                __tmp_8.as_pointer()
-            },
-        ) {
-            (__tmp_5, __tmp_7) => {
-                Cpp17EqualityComparable::is_equal(
-                    ((__tmp_5).clone()).bind_lvalue_const(),
-                    ((__tmp_7).clone()).bind_lvalue_const(),
-                )
-            }
-        })
+                __tmp_6.as_pointer()
+            })
+            .bind_lvalue_const()
+        ))
     };
     assert!(
         ((if LessThanComparable::is_less(
@@ -749,7 +750,7 @@ fn main_0() -> i32 {
         2_usize,
     ),)
     {
-        (__tmp_9,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_9, || 0_i32) }),
+        (__tmp_8,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_8, || 0_i32) }),
     }
     .write(2);
     match (CxxVector::element(
@@ -757,43 +758,53 @@ fn main_0() -> i32 {
         0_usize,
     ),)
     {
-        (__tmp_10,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_10, || 0_i32) }),
+        (__tmp_9,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_9, || 0_i32) }),
     }
     .write(0);
-    assert!(
-        ((*(*Indirection::indirection(
-            (Rc::new(RefCell::new(bag_map.as_pointer().with(
-                |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(2))
-            )))
-            .as_pointer())
-            .bind_lvalue_const()
-        )
-        .as_pointer()
-        .upgrade()
-        .deref())
-        .1
-        .borrow())
-            == 2)
-    );
-    assert!(match (
-        Rc::new(RefCell::new(bag_map.as_pointer().with(
-            |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1))
-        )))
-        .as_pointer(),
-        Rc::new(RefCell::new(
-            bag_map
-                .as_pointer()
-                .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.end())
-        ))
-        .as_pointer(),
-    ) {
-        (__tmp_11, __tmp_12) => {
-            Cpp17EqualityComparable::is_equal(
-                ((__tmp_11).clone()).bind_lvalue_const(),
-                ((__tmp_12).clone()).bind_lvalue_const(),
+    {
+        let mut __tmp_10: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)>>;
+        assert!(
+            ((*(*Indirection::indirection(
+                ({
+                    __tmp_10 = Rc::new(RefCell::new(bag_map.as_pointer().with(
+                        |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
+                            __m.find(&bags.decay().offset(2))
+                        },
+                    )));
+                    __tmp_10.as_pointer()
+                })
+                .bind_lvalue_const()
             )
-        }
-    });
+            .as_pointer()
+            .upgrade()
+            .deref())
+            .1
+            .borrow())
+                == 2)
+        )
+    };
+    {
+        let mut __tmp_11: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)>>;
+        let mut __tmp_12: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)>>;
+        assert!(Cpp17EqualityComparable::is_equal(
+            ({
+                __tmp_11 = Rc::new(RefCell::new(bag_map.as_pointer().with(
+                    |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1)),
+                )));
+                __tmp_11.as_pointer()
+            })
+            .bind_lvalue_const(),
+            ({
+                __tmp_12 = Rc::new(RefCell::new(
+                    bag_map
+                        .as_pointer()
+                        .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.end()),
+                ));
+                __tmp_12.as_pointer()
+            })
+            .bind_lvalue_const()
+        ))
+    };
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(moves, CxxVector<MoveOnly>, |moves| {
         DefaultConstructible::default_constructor((moves.clone()))

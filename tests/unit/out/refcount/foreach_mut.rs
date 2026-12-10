@@ -14,27 +14,39 @@ fn main_0() -> i32 {
     object!(v1, CxxVector<i32>, |v1| {
         DefaultConstructible::default_constructor((v1.clone()))
     });
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+    {
+        let mut __tmp_0: Value<i32>;
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_0 = Rc::new(RefCell::new(1));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
+    };
+    {
+        let mut __tmp_1: Value<i32>;
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(2));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
+    };
+    {
+        let mut __tmp_2: Value<i32>;
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_2 = Rc::new(RefCell::new(3));
+                __tmp_2.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     let mut sum: i32 = 0;
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),
@@ -75,35 +87,44 @@ fn main_0() -> i32 {
     object!(v2, CxxVector<Ptr<i32>>, |v2| {
         DefaultConstructible::default_constructor((v2.clone()))
     });
-    match (Rc::new(RefCell::new(
-        (CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)),
-    ))
-    .as_pointer(),)
     {
-        (__tmp_3,) => CxxVector::push_back_rvalue(
+        let mut __tmp_3: Value<Ptr<i32>>;
+        CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            ((__tmp_3).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_3 = Rc::new(RefCell::new(
+                    (CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)),
+                ));
+                __tmp_3.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
-    match (Rc::new(RefCell::new(
-        (CxxVector::element((v1.as_pointer()).bind_lvalue(), 1_usize)),
-    ))
-    .as_pointer(),)
     {
-        (__tmp_4,) => CxxVector::push_back_rvalue(
+        let mut __tmp_4: Value<Ptr<i32>>;
+        CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            ((__tmp_4).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_4 = Rc::new(RefCell::new(
+                    (CxxVector::element((v1.as_pointer()).bind_lvalue(), 1_usize)),
+                ));
+                __tmp_4.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
-    match (Rc::new(RefCell::new(
-        (CxxVector::element((v1.as_pointer()).bind_lvalue(), 2_usize)),
-    ))
-    .as_pointer(),)
     {
-        (__tmp_5,) => CxxVector::push_back_rvalue(
+        let mut __tmp_5: Value<Ptr<i32>>;
+        CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            ((__tmp_5).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_5 = Rc::new(RefCell::new(
+                    (CxxVector::element((v1.as_pointer()).bind_lvalue(), 2_usize)),
+                ));
+                __tmp_5.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v2.as_pointer()).bind_lvalue()),

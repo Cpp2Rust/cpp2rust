@@ -86,26 +86,34 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (before_copies)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));
-    let mut p: (Elem, Elem) = (
-        {
-            let mut __v: Elem = ZeroInitialization::zero_init();
+    let mut p: (Elem, Elem) = {
+        let mut __tmp_0: Elem = ZeroInitialization::zero_init();
+        let mut __tmp_1: Elem = ZeroInitialization::zero_init();
+        (
             {
-                let mut __tmp_0: Elem = ZeroInitialization::zero_init();
-                Elem::constructor_1(&raw mut __tmp_0, 7);
-                Elem::constructor_3(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
-            };
-            __v
-        },
-        {
-            let mut __v: Elem = ZeroInitialization::zero_init();
+                let mut __v: Elem = ZeroInitialization::zero_init();
+                Elem::constructor_3(
+                    &raw mut __v,
+                    RvalueRef::bind({
+                        Elem::constructor_1(&raw mut __tmp_0, 7);
+                        &mut __tmp_0
+                    }),
+                );
+                __v
+            },
             {
-                let mut __tmp_1: Elem = ZeroInitialization::zero_init();
-                Elem::constructor_1(&raw mut __tmp_1, 8);
-                Elem::constructor_3(&raw mut __v, RvalueRef::bind(&mut __tmp_1))
-            };
-            __v
-        },
-    );
+                let mut __v: Elem = ZeroInitialization::zero_init();
+                Elem::constructor_3(
+                    &raw mut __v,
+                    RvalueRef::bind({
+                        Elem::constructor_1(&raw mut __tmp_1, 8);
+                        &mut __tmp_1
+                    }),
+                );
+                __v
+            },
+        )
+    };
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(__decomp_7, (Elem, Elem), |__decomp_7| {
         CopyConstructible::copy_constructor(

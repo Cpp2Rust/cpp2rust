@@ -46,17 +46,27 @@ fn main_0() -> i32 {
     object!(v, CxxVector<Ptr<i32>>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    match (Rc::new(RefCell::new(Ptr::alloc(2))).as_pointer(),) {
-        (__tmp_0,) => CxxVector::push_back_rvalue(
+    {
+        let mut __tmp_0: Value<Ptr<i32>>;
+        CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ((__tmp_0).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_0 = Rc::new(RefCell::new(Ptr::alloc(2)));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
-    match (Rc::new(RefCell::new(Ptr::alloc(3))).as_pointer(),) {
-        (__tmp_1,) => CxxVector::push_back_rvalue(
+    {
+        let mut __tmp_1: Value<Ptr<i32>>;
+        CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ((__tmp_1).clone()).bind_rvalue(),
-        ),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(Ptr::alloc(3)));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),

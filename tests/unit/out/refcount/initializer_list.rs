@@ -22,20 +22,26 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(
-        (({
-            let _bytes: Value<CxxInitializerList<i32>> =
-                Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
-            f_0(ParameterObject::bind(_bytes.as_pointer()))
-        }) == 3_usize)
-    );
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6,]))).as_pointer())
-                .bind_parameter_object(),
+    {
+        let mut __tmp_0: Value<CxxInitializerList<i32>>;
+        assert!(
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                f_0(ParameterObject::bind(__tmp_0.as_pointer()))
+            }) == 3_usize)
         )
-    ));
+    };
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_1: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (v.clone()),
+            (({
+                __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])));
+                __tmp_1.as_pointer()
+            })
+            .bind_parameter_object(),),
+        )
+    });
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
         ((((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read())

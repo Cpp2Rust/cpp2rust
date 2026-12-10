@@ -119,8 +119,8 @@ pub fn fill_1(mut s: Ptr<State>) {
                     i
                 )
                 .write((10 * i));
-                ({
-                    let __tmp_0: Value<i16> = Rc::new(RefCell::new((i as i16)));
+                {
+                    let mut __tmp_0: Value<i16>;
                     CxxVector::resize_value(
                         (field_ptr!(
                             CxxVector::element((field_ptr!(s, elems)).bind_lvalue(), (i as usize)),
@@ -128,31 +128,35 @@ pub fn fill_1(mut s: Ptr<State>) {
                         ))
                         .bind_lvalue(),
                         4_usize,
-                        (__tmp_0.as_pointer()).bind_lvalue_const(),
+                        ({
+                            __tmp_0 = Rc::new(RefCell::new((i as i16)));
+                            __tmp_0.as_pointer()
+                        })
+                        .bind_lvalue_const(),
                     )
-                });
+                };
             }
             i.prefix_inc();
         }
     }
     {
-        let __tmp_2: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            Constructor::constructor(
-                (__tmp_2.as_pointer()),
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            );
-            __tmp_2.as_pointer()
-        },)
-        {
-            (__tmp_1,) => CxxVector::push_back_rvalue(
-                (field_ptr!(s, rows)).bind_lvalue(),
-                ((__tmp_1).clone()).bind_rvalue(),
-            ),
-        }
+        let __tmp_1: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_2: Value<CxxInitializerList<i32>>;
+        CxxVector::push_back_rvalue(
+            (field_ptr!(s, rows)).bind_lvalue(),
+            ({
+                Constructor::constructor(
+                    (__tmp_1.as_pointer()),
+                    (({
+                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                        __tmp_2.as_pointer()
+                    })
+                    .bind_parameter_object(),),
+                );
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
 }
 thread_local!(
@@ -562,13 +566,17 @@ fn main_0() -> i32 {
     let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
-    ({
-        let __tmp_3: Value<i32> = Rc::new(RefCell::new(1));
+    {
+        let mut __tmp_3: Value<i32>;
         CxxVector::push_back_rvalue(
             (va.decay().offset(0_usize)).bind_lvalue(),
-            (__tmp_3.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_3 = Rc::new(RefCell::new(1));
+                __tmp_3.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     object!(vb, Box<[CxxVector<i32>]>, |vb| {
         (vb.clone()).write((0..2).map(|_| ZeroInitialization::zero_init()).collect());
         let __p: Ptr<CxxVector<i32>> = (vb.clone()).decay();

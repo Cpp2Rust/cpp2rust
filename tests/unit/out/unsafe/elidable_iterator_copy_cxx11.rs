@@ -17,8 +17,28 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 7).bind_rvalue());
+    {
+        let mut __tmp_0: i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_0 = 4;
+                &mut __tmp_0
+            })
+            .bind_rvalue(),
+        )
+    };
+    {
+        let mut __tmp_1: i32;
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            ({
+                __tmp_1 = 7;
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     let mut it: RandomAccessIterator<i32> = {
         let mut __tmp_2 = { CxxVector::begin((&mut v).bind_lvalue()) };
         let mut __tmp_3 = { CxxVector::end((&mut v).bind_lvalue()) };
@@ -36,10 +56,17 @@ unsafe fn main_0() -> i32 {
         }
         __it
     };
-    assert!(NotEqualComparable::is_not_equal(
-        (&mut it).bind_lvalue_const(),
-        (&mut { CxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const()
-    ));
+    {
+        let mut __tmp_4: RandomAccessIterator<i32>;
+        assert!(NotEqualComparable::is_not_equal(
+            (&mut it).bind_lvalue_const(),
+            ({
+                __tmp_4 = CxxVector::end((&mut v).bind_lvalue());
+                &mut __tmp_4
+            })
+            .bind_lvalue_const()
+        ))
+    };
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     {
         let mut __tmp_5 = { CxxVector::begin((&mut v).bind_lvalue()) };

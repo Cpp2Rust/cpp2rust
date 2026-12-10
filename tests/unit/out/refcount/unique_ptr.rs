@@ -232,15 +232,15 @@ fn main_0() -> i32 {
             ptr: x.take(),
         })))));
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
-    assert!(
-        ({
+    {
+        let mut __tmp_1: Value<Option<Value<SafePointer>>>;
+        assert!(
             (({
-                let _safe_ptr: Value<Option<Value<SafePointer>>> =
-                    Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take()));
-                Consume_1(ParameterObject::bind(_safe_ptr.as_pointer()))
+                __tmp_1 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take()));
+                Consume_1(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 60)
-        })
-    );
+        )
+    };
     let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt()));
     p.as_pointer().write(Ptr::alloc(2).to_owned_opt());
     assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));

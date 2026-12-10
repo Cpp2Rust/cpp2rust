@@ -30,16 +30,26 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(
-        (({
-            let mut _bytes: CxxInitializerList<i32> = CxxInitializerList::new([1, 2, 3]);
-            f_0(ParameterObject::bind(&mut _bytes))
-        }) == (3_usize))
-    );
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v),
-        ((&mut { CxxInitializerList::new([4, 5, 6,]) }).bind_parameter_object(),)
-    ));
+    {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        assert!(
+            (({
+                __tmp_0 = CxxInitializerList::new([1, 2, 3]);
+                f_0(ParameterObject::bind(&mut __tmp_0))
+            }) == (3_usize))
+        )
+    };
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_1: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (v),
+            (({
+                __tmp_1 = CxxInitializerList::new([4, 5, 6]);
+                &mut __tmp_1
+            })
+            .bind_parameter_object(),),
+        )
+    });
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))

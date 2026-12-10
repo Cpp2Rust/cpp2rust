@@ -113,18 +113,50 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (0)));
     assert!(((lazy_4(next_3(),)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (1)));
-    assert!(((by_ref_5(temporary!(Bar::constructor_1(7)),)) == (7)));
-    assert!(((by_ref_5(temporary!(Bar::constructor_1(3)),)) == (3)));
+    {
+        let mut __tmp_2: Bar = ZeroInitialization::zero_init();
+        assert!(
+            (({
+                Bar::constructor_1(&raw mut __tmp_2, 7);
+                by_ref_5(&mut __tmp_2)
+            }) == (7))
+        )
+    };
+    {
+        let mut __tmp_3: Bar = ZeroInitialization::zero_init();
+        assert!(
+            (({
+                Bar::constructor_1(&raw mut __tmp_3, 3);
+                by_ref_5(&mut __tmp_3)
+            }) == (3))
+        )
+    };
     assert!(
         ((by_global_ref_7(&(*std::cell::LazyCell::force_mut(&mut *&raw mut global_bar_6)),))
             == (9))
     );
-    assert!(((by_global_ref_7(temporary!(Bar::constructor_1(4)),)) == (4)));
+    {
+        let mut __tmp_4: Bar = ZeroInitialization::zero_init();
+        assert!(
+            (({
+                Bar::constructor_1(&raw mut __tmp_4, 4);
+                by_global_ref_7(&mut __tmp_4)
+            }) == (4))
+        )
+    };
     object!(h, Holder_int_::constructor_1(4));
     assert!(((h.v) == (4)));
     assert!(((shifted_8(3, -1_i32,)) == (2)));
     assert!(((shifted_8(3, 4,)) == (7)));
-    assert!(((first_9(&mut { [4, 5, 6,] },)) == (4)));
+    {
+        let mut __tmp_5: [i32; 3];
+        assert!(
+            (({
+                __tmp_5 = [4, 5, 6];
+                first_9(&mut __tmp_5)
+            }) == (4))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

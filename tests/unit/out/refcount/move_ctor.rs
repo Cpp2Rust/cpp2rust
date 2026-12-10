@@ -145,36 +145,38 @@ fn main_0() -> i32 {
     assert!(({ (*c.borrow()).v } == 0));
     object!(e, MoveOnly, |e| ({ make_1(e.clone(), 5,) }));
     assert!(({ (*e.borrow()).v } == 5));
-    assert!(
-        (({
-            let _m: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_1(_m.as_pointer(), 6);
-            by_value_0(ParameterObject::bind(_m.as_pointer()))
-        }) == 6)
-    );
-    assert!(
-        (({
-            let _m: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_3(_m.as_pointer(), RvalueRef::bind(e.as_pointer()));
-            by_value_0(ParameterObject::bind(_m.as_pointer()))
-        }) == 5)
-    );
+    {
+        let __tmp_0: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
+            (({
+                MoveOnly::constructor_1(__tmp_0.as_pointer(), 6);
+                by_value_0(ParameterObject::bind(__tmp_0.as_pointer()))
+            }) == 6)
+        )
+    };
+    {
+        let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
+            (({
+                MoveOnly::constructor_3(__tmp_1.as_pointer(), RvalueRef::bind(e.as_pointer()));
+                by_value_0(ParameterObject::bind(__tmp_1.as_pointer()))
+            }) == 5)
+        )
+    };
     assert!(({ (*e.borrow()).v } == 0));
     object!(vec_, CxxVector<MoveOnly>, |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
-        let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            MoveOnly::constructor_1(__tmp_1.as_pointer(), 7);
-            __tmp_1.as_pointer()
-        },)
-        {
-            (__tmp_0,) => CxxVector::push_back_rvalue(
-                (vec_.as_pointer()).bind_lvalue(),
-                ((__tmp_0).clone()).bind_rvalue(),
-            ),
-        }
+        let __tmp_2: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CxxVector::push_back_rvalue(
+            (vec_.as_pointer()).bind_lvalue(),
+            ({
+                MoveOnly::constructor_1(__tmp_2.as_pointer(), 7);
+                __tmp_2.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     object!(f, MoveOnly::constructor_1(8));
     CxxVector::push_back_rvalue(
@@ -226,16 +228,14 @@ fn main_0() -> i32 {
     });
     {
         let __tmp_3: Value<NoexceptMove> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            NoexceptMove::constructor_1(__tmp_3.as_pointer(), 4);
-            __tmp_3.as_pointer()
-        },)
-        {
-            (__tmp_2,) => CxxVector::push_back_rvalue(
-                (nv.as_pointer()).bind_lvalue(),
-                ((__tmp_2).clone()).bind_rvalue(),
-            ),
-        }
+        CxxVector::push_back_rvalue(
+            (nv.as_pointer()).bind_lvalue(),
+            ({
+                NoexceptMove::constructor_1(__tmp_3.as_pointer(), 4);
+                __tmp_3.as_pointer()
+            })
+            .bind_rvalue(),
+        )
     };
     assert!(
         ((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 4)

@@ -58,8 +58,11 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
         &mut __tmp_2
     })
     .arr[(1) as usize];
-    let mut __tmp_3: i32 = if c { make_pair_1().x } else { v };
-    let chosen: *const i32 = &mut __tmp_3;
+    let mut __tmp_3: i32;
+    let chosen: *const i32 = {
+        __tmp_3 = if c { make_pair_1().x } else { v };
+        &mut __tmp_3
+    };
     let mut __tmp_4: Pair;
     let comma: *const i32 = &(*({
         note_3(10);

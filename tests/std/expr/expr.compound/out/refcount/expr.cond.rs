@@ -214,29 +214,31 @@ pub fn test_6() {
                 == 4)
         )
     };
-    assert!(
-        (({
-            let _s: Value<p7_1_class_prvalue_operands_S> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            if no {
-                p7_1_class_prvalue_operands_S::constructor_1(_s.as_pointer(), 16);
-            } else {
-                ({ make_3(_s.as_pointer(), 17) });
-            };
-            read_5(_s.as_pointer())
-        }) == 17)
-    );
     {
         let __tmp_4: Value<p7_1_class_prvalue_operands_S> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(
+            (({
+                if no {
+                    p7_1_class_prvalue_operands_S::constructor_1(__tmp_4.as_pointer(), 16);
+                } else {
+                    ({ make_3(__tmp_4.as_pointer(), 17) });
+                };
+                read_5(__tmp_4.as_pointer())
+            }) == 17)
+        )
+    };
+    {
+        let __tmp_5: Value<p7_1_class_prvalue_operands_S> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
             ({
                 if yes {
-                    ({ make_3(__tmp_4.as_pointer(), 18) });
+                    ({ make_3(__tmp_5.as_pointer(), 18) });
                 } else {
-                    p7_1_class_prvalue_operands_S::constructor_1(__tmp_4.as_pointer(), 19);
+                    p7_1_class_prvalue_operands_S::constructor_1(__tmp_5.as_pointer(), 19);
                 };
-                __tmp_4.as_pointer()
+                __tmp_5.as_pointer()
             }
             .with(|__s| __s.value)
                 == 18)

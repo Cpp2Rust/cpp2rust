@@ -19,10 +19,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v),
-        (4_usize, (&mut 1).bind_lvalue_const())
-    ));
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_0: i32;
+        Constructor::constructor(
+            (v),
+            (
+                4_usize,
+                ({
+                    __tmp_0 = 1;
+                    &mut __tmp_0
+                })
+                .bind_lvalue_const(),
+            ),
+        )
+    });
     object!(items, CxxVector<u32>, |items| Constructor::constructor(
         (items),
         (3_usize,)
@@ -41,8 +51,8 @@ unsafe fn main_0() -> i32 {
         { 5_u32 },
         &mut (*CxxVector::element((&mut items).bind_lvalue(), 1_usize)),
     ) {
-        (__tmp_0, __tmp_1) => {
-            (*__tmp_1) = (*__tmp_1).wrapping_add(__tmp_0);
+        (__tmp_1, __tmp_2) => {
+            (*__tmp_2) = (*__tmp_2).wrapping_add(__tmp_1);
         }
     };
     (*CxxVector::element((&mut items).bind_lvalue(), 2_usize)).postfix_inc();

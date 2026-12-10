@@ -103,12 +103,15 @@ fn main_0() -> i32 {
     assert!((({ len_0(buf.decay(),) }) == 4));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
     assert!((({ sum_2(arr.decay(),) }) == 6));
-    assert!(
-        (({
-            let _a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-            sum_2(_a.decay())
-        }) == 6)
-    );
+    {
+        let mut __tmp_0: Value<Box<[i32]>>;
+        assert!(
+            (({
+                __tmp_0 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+                sum_2(__tmp_0.decay())
+            }) == 6)
+        )
+    };
     ({ fill_3(arr.decay(), 7) });
     assert!((({ sum_2(arr.decay(),) }) == 21));
     assert!((({ sum_twice_4(arr.decay(),) }) == 42));

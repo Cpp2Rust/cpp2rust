@@ -91,13 +91,17 @@ fn main_0() -> i32 {
         assert!((a == 1));
         assert!((b == 2));
     }
-    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
-        (v1.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(v1, CxxVector<i32>, |v1| {
+        let mut __tmp_0: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (v1.clone()),
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+                __tmp_0.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
+    });
     object!(
         v2,
         CxxVector<i32>,
@@ -110,13 +114,17 @@ fn main_0() -> i32 {
             .bind_lvalue_const()
         )
     );
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(3));
+    {
+        let mut __tmp_1: Value<i32>;
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(3));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     assert!((a == 5));
     assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -131,12 +139,15 @@ fn main_0() -> i32 {
     p2.first = 10;
     assert!(({ (*p1.borrow()).first } == 1));
     assert!((p2.first == 10));
-    assert!(
-        (({
-            let _v: Value<i64> = Rc::new(RefCell::new((a as i64)));
-            twice_0(_v.as_pointer())
-        }) == 10_i64)
-    );
+    {
+        let mut __tmp_2: Value<i64>;
+        assert!(
+            (({
+                __tmp_2 = Rc::new(RefCell::new((a as i64)));
+                twice_0(__tmp_2.as_pointer())
+            }) == 10_i64)
+        )
+    };
     assert!(
         (({
             sum_1({

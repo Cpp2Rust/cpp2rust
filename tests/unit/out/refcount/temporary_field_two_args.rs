@@ -46,22 +46,28 @@ impl Outer {
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
-        Constructor::constructor(
-            (field_ptr!(__return.clone(), values)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
-        );
+        let mut __tmp_0: Value<CxxInitializerList<i32>>;
+        let mut __tmp_1: Value<CxxInitializerList<i32>>;
         {
             Constructor::constructor(
-                (field_ptr!(field_ptr!(__return.clone(), inner), values)),
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
+                (field_ptr!(__return.clone(), values)),
+                (({
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                    __tmp_0.as_pointer()
+                })
+                .bind_parameter_object(),),
             );
-        };
+            {
+                Constructor::constructor(
+                    (field_ptr!(field_ptr!(__return.clone(), inner), values)),
+                    (({
+                        __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])));
+                        __tmp_1.as_pointer()
+                    })
+                    .bind_parameter_object(),),
+                );
+            };
+        }
     };
     return;
 }
@@ -76,23 +82,23 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let __tmp_3: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_5: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         printf!(
             b"%d\n",
             ({
                 two_1(
                     (match {
-                        ({ make_0(__tmp_1.as_pointer()) });
-                        __tmp_1.as_pointer()
-                    } {
-                        __tmp_0 => field_ptr!(__tmp_0, values),
-                    }),
-                    (match {
                         ({ make_0(__tmp_3.as_pointer()) });
                         __tmp_3.as_pointer()
                     } {
-                        __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
+                        __tmp_2 => field_ptr!(__tmp_2, values),
+                    }),
+                    (match {
+                        ({ make_0(__tmp_5.as_pointer()) });
+                        __tmp_5.as_pointer()
+                    } {
+                        __tmp_4 => field_ptr!(field_ptr!(__tmp_4, inner), values),
                     }),
                 )
             })

@@ -100,26 +100,34 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == before_copies));
     assert!((moves_1.with(|rc| *rc.borrow()) == before_moves));
     assert!(({ (*__decomp_6.borrow()).a.v } == 1));
-    let p: Value<(Value<Elem>, Value<Elem>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new({
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __tmp_0: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Elem::constructor_1(__tmp_0.as_pointer(), 7);
-                Elem::constructor_3(__v.as_pointer(), RvalueRef::bind(__tmp_0.as_pointer()))
-            };
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })),
-        Rc::new(RefCell::new({
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __tmp_1: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Elem::constructor_1(__tmp_1.as_pointer(), 8);
-                Elem::constructor_3(__v.as_pointer(), RvalueRef::bind(__tmp_1.as_pointer()))
-            };
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })),
-    )));
+    let p: Value<(Value<Elem>, Value<Elem>)> = Rc::new(RefCell::new({
+        let __tmp_0: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_1: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        (
+            Rc::new(RefCell::new({
+                let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Elem::constructor_3(
+                    __v.as_pointer(),
+                    RvalueRef::bind({
+                        Elem::constructor_1(__tmp_0.as_pointer(), 7);
+                        __tmp_0.as_pointer()
+                    }),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })),
+            Rc::new(RefCell::new({
+                let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Elem::constructor_3(
+                    __v.as_pointer(),
+                    RvalueRef::bind({
+                        Elem::constructor_1(__tmp_1.as_pointer(), 8);
+                        __tmp_1.as_pointer()
+                    }),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })),
+        )
+    }));
     before_copies = copies_0.with(|rc| *rc.borrow());
     object!(__decomp_7, (Value<Elem>, Value<Elem>), |__decomp_7| {
         CopyConstructible::copy_constructor(

@@ -14,76 +14,116 @@ fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
+    {
+        let mut __tmp_0: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_0 = Rc::new(RefCell::new(10));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
+    };
+    {
+        let mut __tmp_1: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(1));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(9));
+    };
+    {
+        let mut __tmp_2: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_2 = Rc::new(RefCell::new(9));
+                __tmp_2.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_3: Value<i32> = Rc::new(RefCell::new(2));
+    };
+    {
+        let mut __tmp_3: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_3.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_3 = Rc::new(RefCell::new(2));
+                __tmp_3.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_4: Value<i32> = Rc::new(RefCell::new(8));
+    };
+    {
+        let mut __tmp_4: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_4.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_4 = Rc::new(RefCell::new(8));
+                __tmp_4.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_5: Value<i32> = Rc::new(RefCell::new(3));
+    };
+    {
+        let mut __tmp_5: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_5.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_5 = Rc::new(RefCell::new(3));
+                __tmp_5.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_6: Value<i32> = Rc::new(RefCell::new(7));
+    };
+    {
+        let mut __tmp_6: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_6.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_6 = Rc::new(RefCell::new(7));
+                __tmp_6.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_7: Value<i32> = Rc::new(RefCell::new(4));
+    };
+    {
+        let mut __tmp_7: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_7.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_7 = Rc::new(RefCell::new(4));
+                __tmp_7.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_8: Value<i32> = Rc::new(RefCell::new(5));
+    };
+    {
+        let mut __tmp_8: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_8.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_8 = Rc::new(RefCell::new(5));
+                __tmp_8.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_9: Value<i32> = Rc::new(RefCell::new(6));
+    };
+    {
+        let mut __tmp_9: Value<i32>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_9.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_9 = Rc::new(RefCell::new(6));
+                __tmp_9.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     {
         let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
             (v.as_pointer()).bind_lvalue(),

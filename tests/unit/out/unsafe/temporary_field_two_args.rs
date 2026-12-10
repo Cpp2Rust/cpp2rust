@@ -41,16 +41,28 @@ impl Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
-        Constructor::constructor(
-            (&raw mut (*__return).values),
-            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
-        );
+        let mut __tmp_0: CxxInitializerList<i32>;
+        let mut __tmp_1: CxxInitializerList<i32>;
         {
             Constructor::constructor(
-                (&raw mut (*&raw mut (*__return).inner).values),
-                ((&mut { CxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
+                (&raw mut (*__return).values),
+                (({
+                    __tmp_0 = CxxInitializerList::new([1, 2, 3]);
+                    &mut __tmp_0
+                })
+                .bind_parameter_object(),),
             );
-        };
+            {
+                Constructor::constructor(
+                    (&raw mut (*&raw mut (*__return).inner).values),
+                    (({
+                        __tmp_1 = CxxInitializerList::new([4, 5, 6]);
+                        &mut __tmp_1
+                    })
+                    .bind_parameter_object(),),
+                );
+            };
+        }
     };
     return;
 }
@@ -66,19 +78,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __tmp_0: Outer = ZeroInitialization::zero_init();
-        let mut __tmp_1: Outer = ZeroInitialization::zero_init();
+        let mut __tmp_2: Outer = ZeroInitialization::zero_init();
+        let mut __tmp_3: Outer = ZeroInitialization::zero_init();
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
                 let _a: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_0);
-                    &mut __tmp_0
+                    make_0(&raw mut __tmp_2);
+                    &mut __tmp_2
                 }))
                 .values;
                 let _b: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_1);
-                    &mut __tmp_1
+                    make_0(&raw mut __tmp_3);
+                    &mut __tmp_3
                 }))
                 .inner
                 .values;

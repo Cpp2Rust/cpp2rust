@@ -56,13 +56,20 @@ pub fn test_1() {
             })
         })
     );
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (values.clone()),
-        (
-            2_usize,
-            (Rc::new(RefCell::new(7)).as_pointer()).bind_lvalue_const()
+    object!(values, CxxVector<i32>, |values| {
+        let mut __tmp_0: Value<i32>;
+        Constructor::constructor(
+            (values.clone()),
+            (
+                2_usize,
+                ({
+                    __tmp_0 = Rc::new(RefCell::new(7));
+                    __tmp_0.as_pointer()
+                })
+                .bind_lvalue_const(),
+            ),
         )
-    ));
+    });
     let copied: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
         Rc::new(RefCell::new(3)),

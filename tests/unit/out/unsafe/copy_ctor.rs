@@ -252,13 +252,15 @@ unsafe fn main_0() -> i32 {
     object!(d, Counted::constructor_2(LvalueRef::bind(&a)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
-    assert!(
-        (({
-            let mut _c: Counted = ZeroInitialization::zero_init();
-            Counted::constructor_2(&raw mut _c, LvalueRef::bind(&a));
-            by_value_2(ParameterObject::bind(&mut _c))
-        }) == (1))
-    );
+    {
+        let mut __tmp_0: Counted = ZeroInitialization::zero_init();
+        assert!(
+            (({
+                Counted::constructor_2(&raw mut __tmp_0, LvalueRef::bind(&a));
+                by_value_2(ParameterObject::bind(&mut __tmp_0))
+            }) == (1))
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (4)));
     object!(e, Counted, |e| make_3(e, 5,));
     assert!(((e.v) == (5)));
@@ -350,10 +352,17 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((selfs))
     });
     CxxVector::reserve((&mut selfs).bind_lvalue(), 2_usize);
-    CxxVector::push_back_rvalue(
-        (&mut selfs).bind_lvalue(),
-        (temporary!(SelfPtr::constructor_1())).bind_rvalue(),
-    );
+    {
+        let mut __tmp_1: SelfPtr = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut selfs).bind_lvalue(),
+            ({
+                SelfPtr::constructor_1(&raw mut __tmp_1);
+                &mut __tmp_1
+            })
+            .bind_rvalue(),
+        )
+    };
     object!(self_src, SelfPtr::constructor_1());
     CxxVector::push_back(
         (&mut selfs).bind_lvalue(),
@@ -370,10 +379,17 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((temps))
     });
     CxxVector::reserve((&mut temps).bind_lvalue(), 1_usize);
-    CxxVector::push_back_rvalue(
-        (&mut temps).bind_lvalue(),
-        (temporary!(Counted::constructor_1(30))).bind_rvalue(),
-    );
+    {
+        let mut __tmp_2: Counted = ZeroInitialization::zero_init();
+        CxxVector::push_back_rvalue(
+            (&mut temps).bind_lvalue(),
+            ({
+                Counted::constructor_1(&raw mut __tmp_2, 30);
+                &mut __tmp_2
+            })
+            .bind_rvalue(),
+        )
+    };
     assert!(
         (((*CxxVector::element((&mut temps).bind_lvalue(), 0_usize)).v) == (30))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3)))

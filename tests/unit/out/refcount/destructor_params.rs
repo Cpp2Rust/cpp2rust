@@ -66,50 +66,66 @@ fn main_0() -> i32 {
         let s: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
         let _dtor_s =
             std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-        assert!(
-            ({
+        {
+            let mut __tmp_0: Value<S>;
+            assert!(
                 (({
-                    let _s: Value<S> = Rc::new(RefCell::new((*s.borrow()).clone()));
-                    by_value_2(ParameterObject::bind(_s.as_pointer()))
+                    __tmp_0 = Rc::new(RefCell::new((*s.borrow()).clone()));
+                    by_value_2(ParameterObject::bind(__tmp_0.as_pointer()))
                 }) == 1)
-            })
-        );
+            )
+        };
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 1)
         );
     }
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 2));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
-    assert!(
-        (({
-            let _s: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-            by_value_2(ParameterObject::bind(_s.as_pointer()))
-        }) == 2)
-    );
+    {
+        let mut __tmp_1: Value<S>;
+        assert!(
+            (({
+                __tmp_1 = Rc::new(RefCell::new(S { v: 2 }));
+                by_value_2(ParameterObject::bind(__tmp_1.as_pointer()))
+            }) == 2)
+        )
+    };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 2));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
-    assert!(
-        (({
-            let _s: Value<S> = Rc::new(RefCell::new(S { v: 5 }));
-            with_default_3(ParameterObject::bind(_s.as_pointer()))
-        }) == 5)
-    );
+    {
+        let mut __tmp_2: Value<S>;
+        assert!(
+            (({
+                __tmp_2 = Rc::new(RefCell::new(S { v: 5 }));
+                with_default_3(ParameterObject::bind(__tmp_2.as_pointer()))
+            }) == 5)
+        )
+    };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 5));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
         object!(h, Holder, |h| {
-            let __tmp_0: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
-            Holder::constructor_1(h.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
+            let mut __tmp_3: Value<S>;
+            Holder::constructor_1(
+                h.clone(),
+                ParameterObject::bind({
+                    __tmp_3 = Rc::new(RefCell::new(S { v: 3 }));
+                    __tmp_3.as_pointer()
+                }),
+            )
         });
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)
         );
-        assert!(
-            (({
-                let _s: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-                Holder::add(h.as_pointer(), ParameterObject::bind(_s.as_pointer()))
-            }) == 7)
-        );
+        {
+            let mut __tmp_4: Value<S>;
+            assert!(
+                (({
+                    __tmp_4 = Rc::new(RefCell::new(S { v: 4 }));
+                    Holder::add(h.as_pointer(), ParameterObject::bind(__tmp_4.as_pointer()))
+                }) == 7)
+            )
+        };
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 2) && (last_1.with(|rc| *rc.borrow()) == 4)
         );

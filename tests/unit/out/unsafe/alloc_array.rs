@@ -47,12 +47,15 @@ unsafe fn main_0() -> i32 {
     let N: i32 = 10;
     let mut arr: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     All_0(&mut arr, N, 1);
-    assert!(
-        (({
-            let mut _arr: Option<Box<[i32]>> = arr.take();
-            Consume_1(ParameterObject::bind(&mut _arr), N)
-        }) == (10))
-    );
+    {
+        let mut __tmp_0: Option<Box<[i32]>>;
+        assert!(
+            (({
+                __tmp_0 = arr.take();
+                Consume_1(ParameterObject::bind(&mut __tmp_0), N)
+            }) == (10))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -69,33 +69,43 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
         != 0;
-    ok = ((ok as i32)
-        & ((((*Indirection::indirection((&mut { m.find(&a) }).bind_lvalue_const()).as_ptr()).1)
-            == (11)) as i32))
-        != 0;
+    {
+        let mut __tmp_0: BidirectionalIterator<(Key, i32)>;
+        ok = ((ok as i32)
+            & ((((*Indirection::indirection(
+                ({
+                    __tmp_0 = m.find(&a);
+                    &mut __tmp_0
+                })
+                .bind_lvalue_const(),
+            )
+            .as_ptr())
+            .1) == (11)) as i32))
+            != 0
+    };
     ok = ((ok as i32) & ((((*m.get(&b).expect("out of range!")).1) == (20)) as i32)) != 0;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
         != 0;
     {
         let mut __tmp_1: Key = ZeroInitialization::zero_init();
-        (*match (({
-            make_key_3(&raw mut __tmp_1, 4);
-            &mut __tmp_1
-        } as *mut Key),)
-        {
-            (__tmp_0,) => &mut (*m.subscript_move(__tmp_0, || 0_i32)),
-        }) = 40
+        (*m.subscript_move(
+            {
+                make_key_3(&raw mut __tmp_1, 4);
+                &mut __tmp_1
+            },
+            || 0_i32,
+        )) = 40
     };
     {
-        let mut __tmp_3: Key = ZeroInitialization::zero_init();
-        (*match (({
-            make_key_3(&raw mut __tmp_3, 4);
-            &mut __tmp_3
-        } as *mut Key),)
-        {
-            (__tmp_2,) => &mut (*m.subscript_move(__tmp_2, || 0_i32)),
-        }) = 41
+        let mut __tmp_2: Key = ZeroInitialization::zero_init();
+        (*m.subscript_move(
+            {
+                make_key_3(&raw mut __tmp_2, 4);
+                &mut __tmp_2
+            },
+            || 0_i32,
+        )) = 41
     };
     ok = ((ok as i32)
         & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)) == (2))
@@ -111,35 +121,65 @@ unsafe fn main_0() -> i32 {
             && ((c.k) == (3))) as i32))
         != 0;
     ok = ((ok as i32) & (((m.len()) == (4_usize)) as i32)) != 0;
-    (*m.subscript(
-        &(*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0,
-        || 0_i32,
-    )) += 1;
+    {
+        let mut __tmp_3: BidirectionalIterator<(Key, i32)>;
+        (*m.subscript(
+            &(*Indirection::indirection(
+                ({
+                    __tmp_3 = m.begin();
+                    &mut __tmp_3
+                })
+                .bind_lvalue_const(),
+            )
+            .as_ptr())
+            .0,
+            || 0_i32,
+        )) += 1
+    };
     ok = ((ok as i32)
         & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2))
             && ((*m.subscript(&a, || 0_i32)) == (12))) as i32))
         != 0;
-    let mut first: *const Key =
-        (&(*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0
-            as *const Key);
+    let mut first: *const Key = {
+        let mut __tmp_4: BidirectionalIterator<(Key, i32)>;
+        (&(*Indirection::indirection(
+            ({
+                __tmp_4 = m.begin();
+                &mut __tmp_4
+            })
+            .bind_lvalue_const(),
+        )
+        .as_ptr())
+        .0 as *const Key)
+    };
     {
         let mut __tmp_5: Key = ZeroInitialization::zero_init();
-        (*match (({
-            Key::constructor_1(&raw mut __tmp_5, 0);
-            &mut __tmp_5
-        } as *mut Key),)
-        {
-            (__tmp_4,) => &mut (*m.subscript_move(__tmp_4, || 0_i32)),
-        }) = 0
+        (*m.subscript_move(
+            {
+                Key::constructor_1(&raw mut __tmp_5, 0);
+                &mut __tmp_5
+            },
+            || 0_i32,
+        )) = 0
     };
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;
-    ok = ((ok as i32)
-        & (((&(*Indirection::indirection((&mut { m.find(&a) }).bind_lvalue_const()).as_ptr()).0
-            as *const Key)
-            == (first)) as i32))
-        != 0;
+    {
+        let mut __tmp_6: BidirectionalIterator<(Key, i32)>;
+        ok = ((ok as i32)
+            & (((&(*Indirection::indirection(
+                ({
+                    __tmp_6 = m.find(&a);
+                    &mut __tmp_6
+                })
+                .bind_lvalue_const(),
+            )
+            .as_ptr())
+            .0 as *const Key)
+                == (first)) as i32))
+            != 0
+    };
     object!(n, Map<Key, (Key, i32)> , |n| CopyConstructible::copy_constructor((n), (&raw const *& mut m ).bind_lvalue_const()) );
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
@@ -150,11 +190,22 @@ unsafe fn main_0() -> i32 {
     m.erase(&m.find(&a));
     ok = ((ok as i32) & (((m.erase_key(&b)) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((m.erase_key(&b)) == (0_usize)) as i32)) != 0;
-    ok = ((ok as i32)
-        & (((m.erase_key(
-            &(*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0,
-        )) == (1_usize)) as i32))
-        != 0;
+    {
+        let mut __tmp_7: BidirectionalIterator<(Key, i32)>;
+        ok = ((ok as i32)
+            & (((m.erase_key(
+                &(*Indirection::indirection(
+                    ({
+                        __tmp_7 = m.begin();
+                        &mut __tmp_7
+                    })
+                    .bind_lvalue_const(),
+                )
+                .as_ptr())
+                .0,
+            )) == (1_usize)) as i32))
+            != 0
+    };
     ok = ((ok as i32)
         & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (7))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)))

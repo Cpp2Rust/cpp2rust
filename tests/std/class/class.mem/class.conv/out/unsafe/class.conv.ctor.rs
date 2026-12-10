@@ -79,9 +79,14 @@ pub unsafe fn test_1() {
     object!(
         moved,
         (p1_implicit_conversion_by_constructor_Meters, i64),
-        |moved| match ((&mut { (6, 7) } as *mut (i32, i32)),) {
-            (__tmp_0,) => {
-                {
+        |moved| {
+            let mut __tmp_1: (i32, i32);
+            match (({
+                __tmp_1 = (6, 7);
+                &mut __tmp_1
+            } as *mut (i32, i32)),)
+            {
+                (__tmp_0,) => {
                     {
                         let (__return, (__arg0,)) =
                             (&raw mut (*(moved)).0, (&raw mut (*__tmp_0).0,));
@@ -122,17 +127,22 @@ pub unsafe fn test_2() {
     object!(
         converted,
         (p2_explicit_constructor_Celsius, i32),
-        |converted| match ((&mut { (5, 6) } as *mut (i32, i32)),) {
-            (__tmp_1,) => {
-                {
+        |converted| {
+            let mut __tmp_3: (i32, i32);
+            match (({
+                __tmp_3 = (5, 6);
+                &mut __tmp_3
+            } as *mut (i32, i32)),)
+            {
+                (__tmp_2,) => {
                     {
                         let (__return, (__arg0,)) =
-                            (&raw mut (*(converted)).0, (&raw mut (*__tmp_1).0,));
+                            (&raw mut (*(converted)).0, (&raw mut (*__tmp_2).0,));
                         p2_explicit_constructor_Celsius::constructor_1(__return, (*__arg0));
                     };
                     {
                         let (__return, (__arg0,)) =
-                            (&raw mut (*(converted)).1, (&raw mut (*__tmp_1).1,));
+                            (&raw mut (*(converted)).1, (&raw mut (*__tmp_2).1,));
                         __return.write((*__arg0));
                     };
                 }

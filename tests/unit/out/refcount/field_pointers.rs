@@ -64,13 +64,17 @@ impl Outer {
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
     }
     pub fn push(this: Ptr<Self>, mut k: i32) {
-        ({
-            let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + this.with(|__s| __s.x))));
+        {
+            let mut __tmp_0: Value<i32>;
             CxxVector::push_back_rvalue(
                 (field_ptr!(this, v)).bind_lvalue(),
-                (__tmp_0.as_pointer()).bind_rvalue(),
+                ({
+                    __tmp_0 = Rc::new(RefCell::new((k + this.with(|__s| __s.x))));
+                    __tmp_0.as_pointer()
+                })
+                .bind_rvalue(),
             )
-        });
+        };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0_i32);

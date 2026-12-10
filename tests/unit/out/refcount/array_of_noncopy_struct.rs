@@ -38,13 +38,17 @@ fn main_0() -> i32 {
         NonCopy::constructor_1(arr.as_pointer().decay().offset(__tmp_0));
     }
     (*arr.borrow_mut())[(0) as usize].tag = 7;
-    ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(42));
+    {
+        let mut __tmp_1: Value<i32>;
         CxxVector::push_back_rvalue(
             (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(42));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));
     assert!(
         (CxxVector::size((field_ptr!(arr.decay().offset(1), data)).bind_lvalue_const()) == 1_usize)

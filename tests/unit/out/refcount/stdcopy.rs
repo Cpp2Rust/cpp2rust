@@ -56,13 +56,20 @@ fn main_0() -> i32 {
             );
         };
     };
-    object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
-        (widened.clone()),
-        (
-            3_usize,
-            (Rc::new(RefCell::new(0_i64)).as_pointer()).bind_lvalue_const()
+    object!(widened, CxxVector<i64>, |widened| {
+        let mut __tmp_0: Value<i64>;
+        Constructor::constructor(
+            (widened.clone()),
+            (
+                3_usize,
+                ({
+                    __tmp_0 = Rc::new(RefCell::new(0_i64));
+                    __tmp_0.as_pointer()
+                })
+                .bind_lvalue_const(),
+            ),
         )
-    ));
+    });
     {
         let __v: Value<RandomAccessIterator<i64>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -100,14 +107,14 @@ fn main_0() -> i32 {
                 == 3_i64)
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
-        let __tmp_0: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_1: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Constructor::constructor(
             (constructed.clone()),
             (
                 3_usize,
                 ({
-                    Degrees::constructor_1(__tmp_0.as_pointer(), 0);
-                    __tmp_0.as_pointer()
+                    Degrees::constructor_1(__tmp_1.as_pointer(), 0);
+                    __tmp_1.as_pointer()
                 })
                 .bind_lvalue_const(),
             ),
@@ -160,11 +167,16 @@ fn main_0() -> i32 {
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
     object!(floating, CxxVector<f64>, |floating| {
+        let mut __tmp_2: Value<f64>;
         Constructor::constructor(
             (floating.clone()),
             (
                 2_usize,
-                (Rc::new(RefCell::new(0_f64)).as_pointer()).bind_lvalue_const(),
+                ({
+                    __tmp_2 = Rc::new(RefCell::new(0_f64));
+                    __tmp_2.as_pointer()
+                })
+                .bind_lvalue_const(),
             ),
         )
     });

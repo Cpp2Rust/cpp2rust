@@ -30,27 +30,39 @@ fn main_0() -> i32 {
     object!(v, CxxVector<Item>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    ({
-        let __tmp_0: Value<Item> = Rc::new(RefCell::new(Item { key: 3, value: 30 }));
+    {
+        let mut __tmp_0: Value<Item>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_0 = Rc::new(RefCell::new(Item { key: 3, value: 30 }));
+                __tmp_0.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_1: Value<Item> = Rc::new(RefCell::new(Item { key: 1, value: 10 }));
+    };
+    {
+        let mut __tmp_1: Value<Item>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_1 = Rc::new(RefCell::new(Item { key: 1, value: 10 }));
+                __tmp_1.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
-    ({
-        let __tmp_2: Value<Item> = Rc::new(RefCell::new(Item { key: 2, value: 20 }));
+    };
+    {
+        let mut __tmp_2: Value<Item>;
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
+            ({
+                __tmp_2 = Rc::new(RefCell::new(Item { key: 2, value: 20 }));
+                __tmp_2.as_pointer()
+            })
+            .bind_rvalue(),
         )
-    });
+    };
     {
         let __first: Value<RandomAccessIterator<Item>> = Rc::new(RefCell::new(CxxVector::begin(
             (v.as_pointer()).bind_lvalue(),

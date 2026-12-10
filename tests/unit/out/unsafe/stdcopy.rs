@@ -49,17 +49,27 @@ unsafe fn main_0() -> i32 {
         }
         __out
     };
-    object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
-        (widened),
-        (3_usize, (&mut 0_i64).bind_lvalue_const())
-    ));
+    object!(widened, CxxVector<i64>, |widened| {
+        let mut __tmp_1: i64;
+        Constructor::constructor(
+            (widened),
+            (
+                3_usize,
+                ({
+                    __tmp_1 = 0_i64;
+                    &mut __tmp_1
+                })
+                .bind_lvalue_const(),
+            ),
+        )
+    });
     {
-        let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
+        let mut __tmp_2 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = CxxVector::begin((&mut widened).bind_lvalue());
         while NotEqualComparable::is_not_equal(
             (&__first).bind_lvalue_const(),
-            (&__tmp_1).bind_lvalue_const(),
+            (&__tmp_2).bind_lvalue_const(),
         ) {
             {
                 let (__lhs, __arg0) = (
@@ -78,26 +88,26 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut widened).bind_lvalue(), 2_usize)) == (3_i64))
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
-        let mut __tmp_2: Degrees = ZeroInitialization::zero_init();
+        let mut __tmp_3: Degrees = ZeroInitialization::zero_init();
         Constructor::constructor(
             (constructed),
             (
                 3_usize,
                 ({
-                    Degrees::constructor_1(&raw mut __tmp_2, 0);
-                    &mut __tmp_2
+                    Degrees::constructor_1(&raw mut __tmp_3, 0);
+                    &mut __tmp_3
                 })
                 .bind_lvalue_const(),
             ),
         )
     });
     {
-        let mut __tmp_3 = { input.as_mut_ptr().offset((3) as isize) };
+        let mut __tmp_4 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = CxxVector::begin((&mut constructed).bind_lvalue());
         while NotEqualComparable::is_not_equal(
             (&__first).bind_lvalue_const(),
-            (&__tmp_3).bind_lvalue_const(),
+            (&__tmp_4).bind_lvalue_const(),
         ) {
             {
                 let (__lhs, __arg0) = (
@@ -121,15 +131,26 @@ unsafe fn main_0() -> i32 {
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, CxxVector<f64>, |floating| {
-        Constructor::constructor((floating), (2_usize, (&mut 0_f64).bind_lvalue_const()))
+        let mut __tmp_5: f64;
+        Constructor::constructor(
+            (floating),
+            (
+                2_usize,
+                ({
+                    __tmp_5 = 0_f64;
+                    &mut __tmp_5
+                })
+                .bind_lvalue_const(),
+            ),
+        )
     });
     {
-        let mut __tmp_4 = { wide.as_mut_ptr().offset((2) as isize) };
+        let mut __tmp_6 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
         let mut __out = CxxVector::begin((&mut floating).bind_lvalue());
         while NotEqualComparable::is_not_equal(
             (&__first).bind_lvalue_const(),
-            (&__tmp_4).bind_lvalue_const(),
+            (&__tmp_6).bind_lvalue_const(),
         ) {
             {
                 let (__lhs, __arg0) = (

@@ -85,13 +85,15 @@ unsafe fn main_0() -> i32 {
     object!(d, Chain, |d| Chain::copy(&raw const c, d,));
     assert!(((d.v) == (111)) && ((c.v) == (11)));
     object!(g, Chain::constructor_1(20));
-    assert!(
-        (({
-            let mut _c: Chain = ZeroInitialization::zero_init();
-            Chain::constructor_3(&raw mut _c, RvalueRef::bind(Chain::self_(&raw mut g)));
-            consume_0(ParameterObject::bind(&mut _c))
-        }) == (21))
-    );
+    {
+        let mut __tmp_1: Chain = ZeroInitialization::zero_init();
+        assert!(
+            (({
+                Chain::constructor_3(&raw mut __tmp_1, RvalueRef::bind(Chain::self_(&raw mut g)));
+                consume_0(ParameterObject::bind(&mut __tmp_1))
+            }) == (21))
+        )
+    };
     object!(e, Chain::constructor_1(30));
     object!(f, Chain, |f| Chain::take(&raw mut e, f,));
     assert!(((f.v) == (31)) && ((e.v) == (0)));

@@ -204,7 +204,7 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_2: Value<Temporary>;
+        let mut __tmp_2: Value<Temporary>;
         match ((match {
             __tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() })));
             __tmp_2.as_pointer()
@@ -1586,7 +1586,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    let __tmp_76: Value<Temporary>;
+                    let mut __tmp_76: Value<Temporary>;
                     match ((match {
                         __tmp_76 = Rc::new(RefCell::new(({ make_temporary_5() })));
                         __tmp_76.as_pointer()
@@ -1615,7 +1615,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    let __tmp_79: Value<Nested>;
+                    let mut __tmp_79: Value<Nested>;
                     match ((match {
                         __tmp_79 = Rc::new(RefCell::new(({ make_nested_6() })));
                         __tmp_79.as_pointer()
@@ -1644,7 +1644,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    let __tmp_82: Value<Temporary>;
+                    let mut __tmp_82: Value<Temporary>;
                     match ((match {
                         __tmp_82 = Rc::new(RefCell::new(({ make_temporary_5() })));
                         __tmp_82.as_pointer()
@@ -1751,8 +1751,8 @@ fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                let __tmp_85: Value<Nested>;
-                                let __tmp_87: Value<Temporary>;
+                                let mut __tmp_85: Value<Nested>;
+                                let mut __tmp_87: Value<Temporary>;
                                 {
                                     match (if (choose != 0) {
                                         (match {
@@ -1862,8 +1862,8 @@ fn main_0() -> i32 {
                             }
                             before = temporary_calls_4.with(|rc| *rc.borrow());
                             {
-                                let __tmp_90: Value<Nested>;
-                                let __tmp_92: Value<Temporary>;
+                                let mut __tmp_90: Value<Nested>;
+                                let mut __tmp_92: Value<Temporary>;
                                 {
                                     match (if (choose != 0) {
                                         (match {
@@ -2427,7 +2427,7 @@ fn main_0() -> i32 {
         >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_111: Value<Option<Value<Noncopy>>>;
+        let mut __tmp_111: Value<Option<Value<Noncopy>>>;
         match ({
             __tmp_111 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
                 <Noncopy>::default(),
@@ -2465,7 +2465,7 @@ fn main_0() -> i32 {
         >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_113: Value<Option<Value<Noncopy>>>;
+        let mut __tmp_113: Value<Option<Value<Noncopy>>>;
         match ({
             __tmp_113 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
                 <Noncopy>::default(),

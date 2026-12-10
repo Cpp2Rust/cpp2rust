@@ -49,7 +49,7 @@ pub fn note_3(mut v: i32) {
     calls_0.with(|rc| *rc.borrow_mut() += v);
 }
 pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
-    let __tmp_0: Value<Pair>;
+    let mut __tmp_0: Value<Pair>;
     let field: Ptr<i32> = field_ptr!(
         {
             __tmp_0 = Rc::new(RefCell::new(({ make_pair_1() })));
@@ -57,7 +57,7 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
         },
         y
     );
-    let __tmp_1: Value<Nested>;
+    let mut __tmp_1: Value<Nested>;
     let nested: Ptr<i32> = field_ptr!(
         field_ptr!(
             {
@@ -68,7 +68,7 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
         ),
         x
     );
-    let __tmp_2: Value<Pair>;
+    let mut __tmp_2: Value<Pair>;
     let element: Ptr<i32> = array_field_ptr!(
         {
             __tmp_2 = Rc::new(RefCell::new(({ make_pair_1() })));
@@ -77,9 +77,12 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
         arr
     )
     .offset((1) as isize);
-    let __tmp_3: Value<i32> = Rc::new(RefCell::new(if c { { ({ make_pair_1() }).x } } else { v }));
-    let chosen: Ptr<i32> = __tmp_3.as_pointer();
-    let __tmp_4: Value<Pair>;
+    let mut __tmp_3: Value<i32>;
+    let chosen: Ptr<i32> = {
+        __tmp_3 = Rc::new(RefCell::new(if c { { ({ make_pair_1() }).x } } else { v }));
+        __tmp_3.as_pointer()
+    };
+    let mut __tmp_4: Value<Pair>;
     let comma: Ptr<i32> = {
         ({ note_3(10) });
         field_ptr!(
@@ -90,7 +93,7 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
             x
         )
     };
-    let __tmp_5: Value<Pair>;
+    let mut __tmp_5: Value<Pair>;
     let rvalue: Ptr<i32> = field_ptr!(
         {
             __tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })));

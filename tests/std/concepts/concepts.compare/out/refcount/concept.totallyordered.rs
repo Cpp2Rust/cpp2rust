@@ -389,40 +389,52 @@ pub fn test_8() {
         Rc::new(RefCell::new(p1_one_direction_with_other_type_Temperature {
             degrees: -5_i32,
         }));
-    assert!(
-        ({
-            let _other: Value<i32> = Rc::new(RefCell::new(0));
-            p1_one_direction_with_other_type_Temperature::operator_lt(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
-        })
-    );
-    assert!(
-        !({
-            let _other: Value<i32> = Rc::new(RefCell::new(-10_i32));
-            p1_one_direction_with_other_type_Temperature::operator_lt(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
-        })
-    );
-    assert!(
-        ({
-            let _other: Value<i32> = Rc::new(RefCell::new(-5_i32));
-            p1_one_direction_with_other_type_Temperature::operator_ge(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
-        })
-    );
+    {
+        let mut __tmp_0: Value<i32>;
+        assert!(
+            ({
+                __tmp_0 = Rc::new(RefCell::new(0));
+                p1_one_direction_with_other_type_Temperature::operator_lt(
+                    cold.as_pointer(),
+                    __tmp_0.as_pointer(),
+                )
+            })
+        )
+    };
     assert!(
         !({
-            let _other: Value<i32> = Rc::new(RefCell::new(0));
-            p1_one_direction_with_other_type_Temperature::operator_ge(
-                cold.as_pointer(),
-                _other.as_pointer(),
-            )
+            let mut __tmp_1: Value<i32>;
+            ({
+                __tmp_1 = Rc::new(RefCell::new(-10_i32));
+                p1_one_direction_with_other_type_Temperature::operator_lt(
+                    cold.as_pointer(),
+                    __tmp_1.as_pointer(),
+                )
+            })
+        })
+    );
+    {
+        let mut __tmp_2: Value<i32>;
+        assert!(
+            ({
+                __tmp_2 = Rc::new(RefCell::new(-5_i32));
+                p1_one_direction_with_other_type_Temperature::operator_ge(
+                    cold.as_pointer(),
+                    __tmp_2.as_pointer(),
+                )
+            })
+        )
+    };
+    assert!(
+        !({
+            let mut __tmp_3: Value<i32>;
+            ({
+                __tmp_3 = Rc::new(RefCell::new(0));
+                p1_one_direction_with_other_type_Temperature::operator_ge(
+                    cold.as_pointer(),
+                    __tmp_3.as_pointer(),
+                )
+            })
         })
     );
 }

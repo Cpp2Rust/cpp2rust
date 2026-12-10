@@ -30,25 +30,36 @@ fn main_0() -> i32 {
         'loop_: while (bound < 2) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+                    let mut __tmp_1: Value<CxxInitializerList<i32>>;
+                    let mut __tmp_0: Value<CxxInitializerList<CxxVector<i32>>>;
                     Constructor::constructor(
                         (rows.clone()),
-                        ((Rc::new(RefCell::new(CxxInitializerList::new({
-                            let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-                                (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
-                            ));
-                            {
-                                Constructor::constructor(
-                                    (__v.as_pointer().decay().offset(0)),
-                                    ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
-                                        .as_pointer())
-                                    .bind_parameter_object(),),
-                                );
-                            };
-                            *Box::<[_; 1]>::try_from(Rc::try_unwrap(__v).ok().unwrap().into_inner())
+                        (({
+                            __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new({
+                                let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+                                    (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
+                                ));
+                                {
+                                    Constructor::constructor(
+                                        (__v.as_pointer().decay().offset(0)),
+                                        (({
+                                            __tmp_1 =
+                                                Rc::new(RefCell::new(CxxInitializerList::new([
+                                                    1, 2, 3,
+                                                ])));
+                                            __tmp_1.as_pointer()
+                                        })
+                                        .bind_parameter_object(),),
+                                    );
+                                };
+                                *Box::<[_; 1]>::try_from(
+                                    Rc::try_unwrap(__v).ok().unwrap().into_inner(),
+                                )
                                 .ok()
                                 .unwrap()
-                        })))
-                        .as_pointer())
+                            })));
+                            __tmp_0.as_pointer()
+                        })
                         .bind_parameter_object(),),
                     )
                 });
@@ -97,7 +108,7 @@ fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        let mut __tmp_0 =
+                        let mut __tmp_2 =
                             { ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) }) };
                         let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
                             let __v: Value<CxxVector<i32>> =
@@ -132,7 +143,7 @@ fn main_0() -> i32 {
                         }));
                         object!(@guard __init);
                         CxxVector::push_back_rvalue(
-                            ((__tmp_0).clone()).bind_lvalue(),
+                            ((__tmp_2).clone()).bind_lvalue(),
                             RvalueRef::<CxxVector<i32>>::bind(__init.as_pointer()),
                         )
                     };

@@ -56,10 +56,13 @@ pub unsafe fn test_1() {
     let mut n: Map<i32, (i32, i32)> = Map::new();
     {
         let mut __tmp_0: i32;
-        (*{
-            __tmp_0 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_0, || 0_i32))
-        }) = 2
+        (*m.subscript_move(
+            {
+                __tmp_0 = 1;
+                &mut __tmp_0
+            },
+            || 0_i32,
+        )) = 2
     };
     {
         MoveAssignable::move_assign((&mut n).bind_lvalue().as_ptr(), (&mut m).bind_rvalue());
@@ -68,10 +71,13 @@ pub unsafe fn test_1() {
     {
         let mut __tmp_1: i32;
         assert!(
-            ((*{
-                __tmp_1 = 1;
-                &raw mut (*n.subscript_move(&mut __tmp_1, || 0_i32))
-            }) == (2))
+            ((*n.subscript_move(
+                {
+                    __tmp_1 = 1;
+                    &mut __tmp_1
+                },
+                || 0_i32
+            )) == (2))
         )
     };
     assert!(((n.len()) == (1_usize)));
@@ -85,18 +91,24 @@ pub unsafe fn test_2() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     {
         let mut __tmp_2: i32;
-        (*{
-            __tmp_2 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_2, || 0_i32))
-        }) = 2
+        (*m.subscript_move(
+            {
+                __tmp_2 = 1;
+                &mut __tmp_2
+            },
+            || 0_i32,
+        )) = 2
     };
     {
         let mut __tmp_3: i32;
         assert!(
-            ((*{
-                __tmp_3 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_3, || 0_i32))
-            }) == (2))
+            ((*m.subscript_move(
+                {
+                    __tmp_3 = 1;
+                    &mut __tmp_3
+                },
+                || 0_i32
+            )) == (2))
         )
     };
     assert!(((m.len()) == (1_usize)));
