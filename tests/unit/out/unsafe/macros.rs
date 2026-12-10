@@ -9,19 +9,19 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn base_name_0(mut path: *const libc::c_char) -> *const libc::c_char {
     let mut slash: *const libc::c_char =
-        (libc::strrchr(path, (('/' as libc::c_char) as i32)) as *const libc::c_char);
-    return if !(slash).is_null() {
-        slash.offset((1) as isize)
+        (libc::strrchr({ path }, (('/' as libc::c_char) as i32)) as *const libc::c_char);
+    return if !({ slash }).is_null() {
+        { slash }.offset((1) as isize)
     } else {
-        path
+        { path }
     };
 }
 pub unsafe fn log_1(mut file: *const libc::c_char, mut line: i32, mut func: *const libc::c_char) {
     libc::printf(
         c"%s %d %s\n".as_ptr() as *const libc::c_char,
-        (file),
-        (line),
-        (func),
+        ({ file }),
+        ({ line }),
+        ({ func }),
     );
 }
 pub unsafe fn line_2() -> i32 {
@@ -46,8 +46,10 @@ unsafe fn main_0() -> i32 {
     log_1(c"macros.cpp".as_ptr(), 20, c"main".as_ptr());
     assert!(((line!() as u32) > (0_u32)));
     assert!(
-        (((*base_name_0(concat!(file!(), "\0").as_ptr() as *const libc::c_char,)
-            .offset((0) as isize)) as i32)
+        (({
+            (*base_name_0(concat!(file!(), "\0").as_ptr() as *const libc::c_char)
+                .offset((0) as isize))
+        } as i32)
             != (('\0' as libc::c_char) as i32))
     );
     assert!(((line_2()) > (0)));

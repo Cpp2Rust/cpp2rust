@@ -36,9 +36,9 @@ pub struct S {
 pub fn set_bytes_0(mut p: Ptr<u8>, mut n: usize, mut v: u8) {
     {
         let mut i: usize = 0_usize;
-        'loop_: while (i < n) {
+        'loop_: while ({ i } < { n }) {
             'for_body: {
-                elem!(p, i).write(v);
+                elem!(p, { i }).write({ v });
             }
             i.postfix_inc();
         }
@@ -47,9 +47,9 @@ pub fn set_bytes_0(mut p: Ptr<u8>, mut n: usize, mut v: u8) {
 pub fn all_bytes_1(mut p: Ptr<u8>, mut n: usize, mut v: u8) -> i32 {
     {
         let mut i: usize = 0_usize;
-        'loop_: while (i < n) {
+        'loop_: while ({ i } < { n }) {
             'for_body: {
-                if ({ ((elem!(p, i).read()) as i32) } != { (v as i32) }) {
+                if ({ ({ (elem!(p, { i }).read()) } as i32) } != { ({ v } as i32) }) {
                     return 0;
                 }
             }
@@ -60,38 +60,38 @@ pub fn all_bytes_1(mut p: Ptr<u8>, mut n: usize, mut v: u8) -> i32 {
 }
 pub fn check_final_2(mut s: Ptr<S>) {
     assert!(
-        (s.with(|__s| __s.x)
+        ({ s.with(|__s| __s.x) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((19) as u8) as u64))) as i32))
     );
     assert!(
-        ((s.with(|__s| __s.in_.a) as i32)
+        (({ s.with(|__s| __s.in_.a) } as i32)
             == ((((72340172838076673_u64 as u64).wrapping_mul((((35) as u8) as u64))) as i16)
                 as i32))
     );
     assert!(
-        (s.with(|__s| __s.in_.b)
+        ({ s.with(|__s| __s.in_.b) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((51) as u8) as u64))) as i32))
     );
     assert!(
-        ((((array_elem!(s, bytes, 0).read()) as i32) == 67)
-            && (((array_elem!(s, bytes, 1).read()) as i32) == 83))
+        ((({ (array_elem!(s, bytes, 0).read()) } as i32) == 67)
+            && (({ (array_elem!(s, bytes, 1).read()) } as i32) == 83))
     );
     assert!(
-        ((((array_elem!(s, bytes, 2).read()) as i32) == 99)
-            && (((array_elem!(s, bytes, 3).read()) as i32) == 115))
+        ((({ (array_elem!(s, bytes, 2).read()) } as i32) == 99)
+            && (({ (array_elem!(s, bytes, 3).read()) } as i32) == 115))
     );
     assert!(
-        (((array_elem!(s, arr, 0).read())
+        (({ (array_elem!(s, arr, 0).read()) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((131) as u8) as u64))) as i32))
-            && ((array_elem!(s, arr, 1).read())
+            && ({ (array_elem!(s, arr, 1).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((147) as u8) as u64))) as i32)))
     );
     assert!(
-        ((array_elem!(s, arr, 2).read())
+        ({ (array_elem!(s, arr, 2).read()) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((11) as u8) as u64))) as i32))
     );
     assert!(
-        (s.with(|__s| __s.tail)
+        ({ s.with(|__s| __s.tail) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((27) as u8) as u64))) as i64))
     );
 }
@@ -103,7 +103,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         let mut sb: Ptr<u8> = (s).reinterpret_cast::<u8>().offset((0_usize) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<i32>(), ((16) as u8)) });
         assert!(
-            ((s).with(|__s| __s.x)
+            ({ (s).with(|__s| __s.x) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((16) as u8) as u64))) as i32))
         );
         assert!(
@@ -138,7 +138,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            ((s).with(|__s| __s.x)
+            ({ (s).with(|__s| __s.x) }
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((16) + 2) as u8) as u64)))
                     as i32))
         );
@@ -182,7 +182,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             .offset(((4_usize as usize).wrapping_add((0_usize as usize))) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<i16>(), ((32) as u8)) });
         assert!(
-            (((s).with(|__s| __s.in_.a) as i32)
+            (({ (s).with(|__s| __s.in_.a) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((32) as u8) as u64))) as i16)
                     as i32))
         );
@@ -218,7 +218,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            (((s).with(|__s| __s.in_.a) as i32)
+            (({ (s).with(|__s| __s.in_.a) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((32) + 2) as u8) as u64)))
                     as i16) as i32))
         );
@@ -262,7 +262,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             .offset(((4_usize as usize).wrapping_add((4_usize as usize))) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<i32>(), ((48) as u8)) });
         assert!(
-            ((s).with(|__s| __s.in_.b)
+            ({ (s).with(|__s| __s.in_.b) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((48) as u8) as u64))) as i32))
         );
         assert!(
@@ -297,7 +297,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            ((s).with(|__s| __s.in_.b)
+            ({ (s).with(|__s| __s.in_.b) }
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((48) + 2) as u8) as u64)))
                     as i32))
         );
@@ -342,7 +342,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             .offset(((12_usize as usize).wrapping_add(0_usize)) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<u8>(), ((64) as u8)) });
         assert!(
-            (((array_elem!((s), bytes, 0).read()) as i32)
+            (({ (array_elem!((s), bytes, 0).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((64) as u8) as u64))) as u8)
                     as i32))
         );
@@ -376,7 +376,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            (((array_elem!((s), bytes, 0).read()) as i32)
+            (({ (array_elem!((s), bytes, 0).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((64) + 2) as u8) as u64)))
                     as u8) as i32))
         );
@@ -421,7 +421,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             .offset(((12_usize as usize).wrapping_add(1_usize)) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<u8>(), ((80) as u8)) });
         assert!(
-            (((array_elem!((s), bytes, 1).read()) as i32)
+            (({ (array_elem!((s), bytes, 1).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((80) as u8) as u64))) as u8)
                     as i32))
         );
@@ -455,7 +455,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            (((array_elem!((s), bytes, 1).read()) as i32)
+            (({ (array_elem!((s), bytes, 1).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((80) + 2) as u8) as u64)))
                     as u8) as i32))
         );
@@ -500,7 +500,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             .offset(((12_usize as usize).wrapping_add(2_usize)) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<u8>(), ((96) as u8)) });
         assert!(
-            (((array_elem!((s), bytes, 2).read()) as i32)
+            (({ (array_elem!((s), bytes, 2).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((96) as u8) as u64))) as u8)
                     as i32))
         );
@@ -534,7 +534,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            (((array_elem!((s), bytes, 2).read()) as i32)
+            (({ (array_elem!((s), bytes, 2).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((96) + 2) as u8) as u64)))
                     as u8) as i32))
         );
@@ -579,7 +579,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             .offset(((12_usize as usize).wrapping_add(3_usize)) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<u8>(), ((112) as u8)) });
         assert!(
-            (((array_elem!((s), bytes, 3).read()) as i32)
+            (({ (array_elem!((s), bytes, 3).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((112) as u8) as u64))) as u8)
                     as i32))
         );
@@ -615,7 +615,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            (((array_elem!((s), bytes, 3).read()) as i32)
+            (({ (array_elem!((s), bytes, 3).read()) } as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((112) + 2) as u8) as u64)))
                     as u8) as i32))
         );
@@ -662,7 +662,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         );
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<i32>(), ((128) as u8)) });
         assert!(
-            ((array_elem!((s), arr, 0).read())
+            ({ (array_elem!((s), arr, 0).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((128) as u8) as u64))) as i32))
         );
         assert!(
@@ -697,7 +697,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            ((array_elem!((s), arr, 0).read())
+            ({ (array_elem!((s), arr, 0).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((128) + 2) as u8) as u64)))
                     as i32))
         );
@@ -744,7 +744,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         );
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<i32>(), ((144) as u8)) });
         assert!(
-            ((array_elem!((s), arr, 1).read())
+            ({ (array_elem!((s), arr, 1).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((144) as u8) as u64))) as i32))
         );
         assert!(
@@ -779,7 +779,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            ((array_elem!((s), arr, 1).read())
+            ({ (array_elem!((s), arr, 1).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((144) + 2) as u8) as u64)))
                     as i32))
         );
@@ -826,7 +826,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         );
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<i32>(), ((8) as u8)) });
         assert!(
-            ((array_elem!((s), arr, 2).read())
+            ({ (array_elem!((s), arr, 2).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((8) as u8) as u64))) as i32))
         );
         assert!((({ all_bytes_1((sb).clone(), ::std::mem::size_of::<i32>(), ((8) as u8),) }) != 0));
@@ -859,7 +859,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            ((array_elem!((s), arr, 2).read())
+            ({ (array_elem!((s), arr, 2).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((8) + 2) as u8) as u64)))
                     as i32))
         );
@@ -901,7 +901,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         let mut sb: Ptr<u8> = (s).reinterpret_cast::<u8>().offset((32_usize) as isize);
         ({ set_bytes_0((fb).clone(), ::std::mem::size_of::<i64>(), ((24) as u8)) });
         assert!(
-            ((s).with(|__s| __s.tail)
+            ({ (s).with(|__s| __s.tail) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((24) as u8) as u64))) as i64))
         );
         assert!(
@@ -936,7 +936,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
             )
         });
         assert!(
-            ((s).with(|__s| __s.tail)
+            ({ (s).with(|__s| __s.tail) }
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((24) + 2) as u8) as u64)))
                     as i64))
         );
@@ -974,17 +974,17 @@ pub fn check_struct_3(mut s: Ptr<S>) {
     ({ check_final_2((s).clone()) });
     ({ set_bytes_0((field_ptr!(s, in_)).reinterpret_cast::<u8>(), 8usize, 33_u8) });
     assert!(
-        (((s.with(|__s| __s.in_.a) as i32)
+        ((({ s.with(|__s| __s.in_.a) } as i32)
             == ((((72340172838076673_u64 as u64).wrapping_mul((((33) as u8) as u64))) as i16)
                 as i32))
-            && (s.with(|__s| __s.in_.b)
+            && ({ s.with(|__s| __s.in_.b) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((33) as u8) as u64))) as i32)))
     );
     let mut in_: In = In {
         a: (((72340172838076673_u64 as u64).wrapping_mul((((35) as u8) as u64))) as i16),
         b: (((72340172838076673_u64 as u64).wrapping_mul((((51) as u8) as u64))) as i32),
     };
-    field!(s, in_).write(in_);
+    field!(s, in_).write({ in_ });
     assert!(
         (({
             all_bytes_1(
@@ -1011,9 +1011,9 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         )
     });
     assert!(
-        (((array_elem!(s, arr, 0).read())
+        (({ (array_elem!(s, arr, 0).read()) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((133) as u8) as u64))) as i32))
-            && ((array_elem!(s, arr, 2).read())
+            && ({ (array_elem!(s, arr, 2).read()) }
                 == (((72340172838076673_u64 as u64).wrapping_mul((((133) as u8) as u64))) as i32)))
     );
     ({
@@ -1024,7 +1024,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         )
     });
     assert!(
-        ((array_elem!(s, arr, 1).read())
+        ({ (array_elem!(s, arr, 1).read()) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((134) as u8) as u64))) as i32))
     );
     array_elem!(s, arr, 0)
@@ -1049,15 +1049,17 @@ pub fn check_struct_3(mut s: Ptr<S>) {
     array_elem!(s, bytes, 2).write(99_u8);
     array_elem!(s, bytes, 3).write(115_u8);
     assert!(
-        ({ (ib.read()) } == {
-            ((array_field_ptr!(s, bytes))
-                .reinterpret_cast::<i32>()
-                .read())
+        ({ { (ib.read()) } } == {
+            {
+                ((array_field_ptr!(s, bytes))
+                    .reinterpret_cast::<i32>()
+                    .read())
+            }
         })
     );
     let mut v: AnyPtr = (field_ptr!(field_ptr!(s, in_), b)).to_any();
     v.reinterpret_cast::<i32>().write(11);
-    assert!((s.with(|__s| __s.in_.b) == 11));
+    assert!(({ s.with(|__s| __s.in_.b) } == 11));
     let twelve: Value<i32> = Rc::new(RefCell::new(12));
     {
         let mut __tmp_0 = { (field_ptr!(s, x)).to_any() };
@@ -1067,7 +1069,7 @@ pub fn check_struct_3(mut s: Ptr<S>) {
         );
         (__tmp_0).clone()
     };
-    assert!((s.with(|__s| __s.x) == 12));
+    assert!(({ s.with(|__s| __s.x) } == 12));
     {
         let mut __tmp_1 = { (field_ptr!(field_ptr!(s, in_), b)).to_any() };
         __tmp_1.memset((51) as u8, ::std::mem::size_of::<i32>());
@@ -1123,7 +1125,7 @@ fn main_0() -> i32 {
     };
     let mut view: Ptr<S> = raw_.reinterpret_cast::<S>();
     ({ check_struct_3((view).clone()) });
-    assert!((((elem!(raw_, 32_usize).read()) as i32) == 27));
+    assert!((({ (elem!(raw_, 32_usize).read()) } as i32) == 27));
     ({
         set_bytes_0(
             raw_.offset((16_usize) as isize),
@@ -1132,11 +1134,11 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ((array_elem!(view, arr, 0).read())
+        ({ (array_elem!(view, arr, 0).read()) }
             == (((72340172838076673_u64 as u64).wrapping_mul((((119) as u8) as u64))) as i32))
     );
     array_elem!(view, bytes, 3).write(17_u8);
-    assert!((((elem!(raw_, (12_usize as usize).wrapping_add(3_usize)).read()) as i32) == 17));
+    assert!((({ (elem!(raw_, (12_usize as usize).wrapping_add(3_usize)).read()) } as i32) == 17));
     libcc2rs::c_free((raw_).to_any());
     return 0;
 }

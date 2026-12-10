@@ -9,14 +9,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut value_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 5 });
 pub unsafe fn param_shadow_1(mut value: i32) -> i32 {
-    return ((value) + (1));
+    return (({ value }) + (1));
 }
 pub unsafe fn local_shadow_2() -> i32 {
     let mut value: i32 = 99;
-    return value;
+    return { value };
 }
 pub unsafe fn read_global_3() -> i32 {
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut value_0));
+    return { (*std::cell::LazyCell::force_mut(&mut *&raw mut value_0)) };
 }
 pub fn main() {
     unsafe {

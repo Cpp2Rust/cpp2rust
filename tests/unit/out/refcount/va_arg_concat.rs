@@ -10,7 +10,7 @@ pub fn sum_ints_0(first: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let first: Value<i32> = Rc::new(RefCell::new(first));
     let args: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
-    let mut total: i32 = (*first.borrow());
+    let mut total: i32 = { (*first.borrow()) };
     (*args.borrow_mut()) = __args.decay();
     let mut val: i32 = 0_i32;
     'loop_: while (({
@@ -18,9 +18,9 @@ pub fn sum_ints_0(first: i32, __args: Box<[VaArg]>) -> i32 {
         val
     }) != 0)
     {
-        total += val;
+        total += { val };
     }
-    return total;
+    return { total };
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -45,7 +45,7 @@ fn main_0() -> i32 {
     object!(cat, Cat::constructor_1());
     animal = (cat.as_pointer()).to_dyn::<dyn Animal>(|w| w);
     let mut eat2: bool = ({ (*animal.upgrade().deref()).bark() });
-    assert!((eat1) && (!(eat2)));
+    assert!(({ eat1 }) && (!({ eat2 })));
     return 0;
 }
 impl Animal for Cat {

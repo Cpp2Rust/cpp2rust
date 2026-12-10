@@ -26,21 +26,21 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
         field!(this, copies).write(0);
         field!(this, moves).write(0);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, copies).write(({ o.with(|__s| __s.copies) } + 1));
+        field!(this, moves).write({ o.with(|__s| __s.moves) });
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, copies).write({ o.with(|__s| __s.copies) });
+        field!(this, moves).write(({ o.with(|__s| __s.moves) } + 1));
         field!(o, v).write(0);
     }
 }
@@ -70,11 +70,11 @@ fn main_0() -> i32 {
     assert!(
         ((({ chosen_overload_0(a.as_pointer(),) }) as i32) == (Overload_kLvalueOverload as i32))
     );
-    assert!(({ (*a.borrow()).v } == 5));
+    assert!(({ { (*a.borrow()).v } } == 5));
     assert!(
         ((({ chosen_overload_1(a.as_pointer(),) }) as i32) == (Overload_kRvalueOverload as i32))
     );
-    assert!(({ (*a.borrow()).v } == 5));
+    assert!(({ { (*a.borrow()).v } } == 5));
     object!(b, Tracked::constructor_1(6));
     object!(moved, Tracked, |moved| {
         temporary!(__tmp_0: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -86,10 +86,10 @@ fn main_0() -> i32 {
             copy_or_move_into_param_4(moved.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
         })
     });
-    assert!(({ (*moved.borrow()).v } == 6));
-    assert!(({ (*moved.borrow()).copies } == 0));
-    assert!(({ (*moved.borrow()).moves } == 2));
-    assert!(({ (*b.borrow()).v } == 0));
+    assert!(({ { (*moved.borrow()).v } } == 6));
+    assert!(({ { (*moved.borrow()).copies } } == 0));
+    assert!(({ { (*moved.borrow()).moves } } == 2));
+    assert!(({ { (*b.borrow()).v } } == 0));
     object!(c, Tracked::constructor_1(7));
     object!(copied, Tracked, |copied| {
         temporary!(__tmp_1: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -101,10 +101,10 @@ fn main_0() -> i32 {
             copy_or_move_into_param_4(copied.clone(), ParameterObject::bind(__tmp_1.as_pointer()))
         })
     });
-    assert!(({ (*copied.borrow()).v } == 7));
-    assert!(({ (*copied.borrow()).copies } == 1));
-    assert!(({ (*copied.borrow()).moves } == 1));
-    assert!(({ (*c.borrow()).v } == 7));
+    assert!(({ { (*copied.borrow()).v } } == 7));
+    assert!(({ { (*copied.borrow()).copies } } == 1));
+    assert!(({ { (*copied.borrow()).moves } } == 1));
+    assert!(({ { (*c.borrow()).v } } == 7));
     let i: Value<i32> = Rc::new(RefCell::new(8));
     assert!(
         ((({ chosen_overload_2(i.as_pointer(),) }) as i32) == (Overload_kIntLvalueOverload as i32))
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
     assert!(
         ((({ chosen_overload_3(i.as_pointer(),) }) as i32) == (Overload_kIntRvalueOverload as i32))
     );
-    assert!(({ ((*i.borrow()) == 8) }));
+    assert!(({ ({ (*i.borrow()) } == 8) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

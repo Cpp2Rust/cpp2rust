@@ -7,16 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn next_0() -> i32 {
-    return (*(*counter_1.with(Value::clone).borrow_mut()).prefix_inc());
+    return { (*(*counter_1.with(Value::clone).borrow_mut()).prefix_inc()) };
 }
 thread_local!(
     static counter_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn marker_2(mut tag: u8) -> u8 {
-    return ((((tag as i32) << 3) | 2) as u8);
+    return (((({ tag } as i32) << 3) | 2) as u8);
 }
 thread_local!(
-    pub static signature_3: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static signature_3: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ({ marker_2(1_u8) }),
         4_u8,
         (('B' as i8) as u8),
@@ -30,7 +30,7 @@ thread_local!(
 );
 thread_local!(
     pub static depends_on_call_6: Value<i32> =
-        Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
+        Rc::new(RefCell::new(({ from_call_5.with(|rc| *rc.borrow()) } + 1)));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -47,7 +47,7 @@ impl Ctor {
         this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut x: i32) {
-        field!(this, v).write(x);
+        field!(this, v).write({ x });
     }
 }
 impl Default for Ctor {
@@ -94,7 +94,7 @@ thread_local!(
     pub static member_10: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
 pub fn local_static_12() -> i32 {
-    return (once_13.with(|rc| *rc.borrow()) + { local_ctor_14.with(|rc| *rc.borrow()).v });
+    return ({ once_13.with(|rc| *rc.borrow()) } + { { local_ctor_14.with(|rc| *rc.borrow()).v } });
 }
 thread_local!(
     static once_13: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
@@ -137,24 +137,28 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(
-        ((({
-            let __idx0 = (0) as usize;
-            signature_3.with(|rc| rc.borrow()[__idx0])
-        }) as i32)
+        (({
+            ({
+                let __idx0 = (0) as usize;
+                signature_3.with(|rc| rc.borrow()[__idx0])
+            })
+        } as i32)
             == 10)
     );
     assert!(
-        ((({
-            let __idx0 = (1) as usize;
-            signature_3.with(|rc| rc.borrow()[__idx0])
-        }) as i32)
+        (({
+            ({
+                let __idx0 = (1) as usize;
+                signature_3.with(|rc| rc.borrow()[__idx0])
+            })
+        } as i32)
             == 4)
     );
-    assert!(((single_4.with(|rc| *rc.borrow()) as i32) == 18));
-    assert!((from_call_5.with(|rc| *rc.borrow()) == 1));
-    assert!((depends_on_call_6.with(|rc| *rc.borrow()) == 2));
-    assert!(({ default_ctor_7.with(|rc| *rc.borrow()).v } == 2));
-    assert!(({ arg_ctor_8.with(|rc| *rc.borrow()).v } == 7));
+    assert!((({ single_4.with(|rc| *rc.borrow()) } as i32) == 18));
+    assert!(({ from_call_5.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ depends_on_call_6.with(|rc| *rc.borrow()) } == 2));
+    assert!(({ { default_ctor_7.with(|rc| *rc.borrow()).v } } == 2));
+    assert!(({ { arg_ctor_8.with(|rc| *rc.borrow()).v } } == 7));
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"abc").with_c_str(|__s| {
@@ -164,13 +168,13 @@ fn main_0() -> i32 {
             })
         })
     );
-    assert!((member_10.with(|rc| *rc.borrow()) == 3));
-    assert!(({ inline_member_11.with(|rc| *rc.borrow()).v } == 5));
+    assert!(({ member_10.with(|rc| *rc.borrow()) } == 3));
+    assert!(({ { inline_member_11.with(|rc| *rc.borrow()).v } } == 5));
     assert!((({ local_static_12() }) == 7));
     assert!((({ local_static_12() }) == 7));
     field!(({ Singleton::instance() }), hits).with_mut(|__v| __v.postfix_inc());
     field!(({ Singleton::instance() }), hits).with_mut(|__v| __v.postfix_inc());
-    assert!((({ Singleton::instance() }).with(|__s| __s.hits) == 2));
+    assert!(({ ({ Singleton::instance() }).with(|__s| __s.hits) } == 2));
     assert!((({ Singleton::instance() }) == ({ Singleton::instance() })));
     return 0;
 }

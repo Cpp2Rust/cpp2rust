@@ -9,8 +9,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn sum_then_product_0(mut first: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
-    let mut sum: i32 = first;
-    let mut product: i32 = first;
+    let mut sum: i32 = { first };
+    let mut product: i32 = { first };
     ap = __args.as_ptr();
     let mut val: i32 = 0_i32;
     'loop_: while (({
@@ -18,7 +18,7 @@ pub unsafe fn sum_then_product_0(mut first: i32, __args: Box<[VaArg]>) -> i32 {
         val
     }) != (0))
     {
-        sum += val;
+        sum += { val };
     }
     ap = __args.as_ptr();
     'loop_: while (({
@@ -26,9 +26,9 @@ pub unsafe fn sum_then_product_0(mut first: i32, __args: Box<[VaArg]>) -> i32 {
         val
     }) != (0))
     {
-        product *= val;
+        product *= { val };
     }
-    return ((sum) + (product));
+    return (({ sum }) + ({ product }));
 }
 pub fn main() {
     unsafe {

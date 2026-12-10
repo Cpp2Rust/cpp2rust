@@ -20,19 +20,19 @@ pub struct Movable {
 }
 impl Movable {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write(x);
-        (&raw mut (*this).y).write(y);
+        (&raw mut (*this).x).write({ x });
+        (&raw mut (*this).y).write({ y });
     }
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Movable>>) {
         let other = (other.as_ptr() as *const Movable);
-        (&raw mut (*this).x).write((*other).x);
-        (&raw mut (*this).y).write((*other).y);
+        (&raw mut (*this).x).write({ (*other).x });
+        (&raw mut (*this).y).write({ (*other).y });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Movable>) {
         let other = (other.as_ptr() as *mut Movable);
-        (&raw mut (*this).x).write((*other).x);
-        (&raw mut (*this).y).write((*other).y);
+        (&raw mut (*this).x).write({ (*other).x });
+        (&raw mut (*this).y).write({ (*other).y });
         (*other).x = 0;
         (*other).y = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
@@ -77,45 +77,35 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(m, Movable::constructor_1(3, 4));
     object!(__decomp_2, Movable::constructor_3(RvalueRef::bind(&mut m)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    assert!(((__decomp_2.x) == (3)));
-    assert!(((__decomp_2.y) == (4)));
-    assert!(((m.x) == (0)));
-    assert!(((m.y) == (0)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == (1)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!((({ __decomp_2.x }) == (3)));
+    assert!((({ __decomp_2.y }) == (4)));
+    assert!((({ m.x }) == (0)));
+    assert!((({ m.y }) == (0)));
     object!(h, Holder, |h| {
-        temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        {
-            Constructor::constructor(
-                (&raw mut (*h).xs),
-                ((temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        (temporary!(__tmp_1 = [1, 2, 3,]) as *const i32),
-                        3
-                    )
-                ))
-                .bind_parameter_object(),),
-            );
-            Constructor::constructor(
-                (&raw mut (*h).ys),
-                ((temporary!(
-                    __tmp_2 =
-                        CxxInitializerList::new((temporary!(__tmp_3 = [4, 5,]) as *const i32), 2)
-                ))
-                .bind_parameter_object(),),
-            );
-        }
+        Constructor::constructor(
+            (&raw mut (*h).xs),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                    .bind_parameter_object(),
+            ),
+        );
+        Constructor::constructor(
+            (&raw mut (*h).ys),
+            (
+                (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2)))
+                    .bind_parameter_object(),
+            ),
+        );
     });
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,
     ));
     assert!(((CxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
-    assert!(((*CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), 2_usize)) == (3)));
-    assert!(((*CxxVector::element((&mut __decomp_3.ys).bind_lvalue(), 0_usize)) == (4)));
+    assert!((({ (*CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), 2_usize)) }) == (3)));
+    assert!((({ (*CxxVector::element((&mut __decomp_3.ys).bind_lvalue(), 0_usize)) }) == (4)));
     assert!(CxxVector::empty((&mut h.xs).bind_lvalue_const()));
     assert!(CxxVector::empty((&mut h.ys).bind_lvalue_const()));
     return 0;

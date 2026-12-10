@@ -24,20 +24,13 @@ impl Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
-        temporary!(__tmp_1: [ i32 ; 4] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        {
-            Constructor::constructor(
-                (&raw mut (*__return).values),
-                ((temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        (temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32),
-                        4
-                    )
-                ))
-                .bind_parameter_object(),),
-            );
-        }
+        Constructor::constructor(
+            (&raw mut (*__return).values),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4]) as *const i32), 4)))
+                    .bind_parameter_object(),
+            ),
+        );
     };
     return;
 }
@@ -52,7 +45,7 @@ impl H {
     pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = (values.as_ptr() as *const CxxVector<i32>);
         (&raw mut (*this).last)
-            .write((*CxxVector::element_const((values).bind_lvalue_const(), 3_usize)));
+            .write({ (*CxxVector::element_const(({ values }).bind_lvalue_const(), 3_usize)) });
     }
 }
 pub fn main() {
@@ -63,13 +56,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(h, H, |h| {
-        temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
         H::constructor_1(
             h,
-            LvalueRef::bind(&(*(temporary!(__tmp_2, make_0(&raw mut __tmp_2,)))).values),
+            LvalueRef::bind(&(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values),
         )
     });
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ({ h.last }));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

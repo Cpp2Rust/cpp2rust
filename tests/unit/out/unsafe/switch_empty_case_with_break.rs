@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn empty_case_with_break_0(mut x: i32) -> i32 {
     let mut r: i32 = 5;
     'switch: {
-        match { x } {
+        match { { x } } {
             __v if __v == 1 => {
                 break 'switch;
             }
@@ -24,7 +24,7 @@ pub unsafe fn empty_case_with_break_0(mut x: i32) -> i32 {
             }
         }
     };
-    return r;
+    return { r };
 }
 pub fn main() {
     unsafe {

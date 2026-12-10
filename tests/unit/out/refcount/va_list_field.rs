@@ -15,14 +15,14 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        'loop_: while ({ i } < { (*n.borrow()) }) {
             'for_body: {
                 total += { (*guard.borrow()).ap.clone() }.with_mut(|__v| __v.arg::<i32>());
             }
             i.prefix_inc();
         }
     }
-    return total;
+    return { total };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -43,7 +43,7 @@ impl Guard_1 {
 }
 impl Destructible for Guard_1 {
     fn destroy(this: Ptr<Self>) {
-        if this.with(|__s| __s.active) {}
+        if { this.with(|__s| __s.active) } {}
     }
 }
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
@@ -57,14 +57,14 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        'loop_: while ({ i } < { (*n.borrow()) }) {
             'for_body: {
                 total += cursor.ap.with_mut(|__v| __v.arg::<i32>());
             }
             i.prefix_inc();
         }
     };
-    return total;
+    return { total };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

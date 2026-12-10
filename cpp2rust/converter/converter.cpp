@@ -312,6 +312,16 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       extended ? materialized_temp_bindings_ : full_expression_temporaries_;
   assert(declarations && "temporary outside the scope of its lifetime");
   auto type = bound_type.getNonReferenceType();
+  if (inline_temporaries_ && !extended && !type.isDestructedType() &&
+      !GetTemporaryPlacementInitializer(ctx_, init, type)) {
+    bool outer_borrows = std::exchange(borrows_, false);
+    Temporary temporary;
+    temporary.ref = TemporaryPointer(
+        std::format("({})", TemporaryValue(init, bound_type)), type, false);
+    temporary.expression = temporary.ref;
+    borrows_ = outer_borrows;
+    return temporary;
+  }
   bool is_static = extended && in_const_initializer_;
   Temporary temporary{.name = NewTempName()};
   const auto &name = temporary.name;
@@ -942,12 +952,9 @@ bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) {
     return false;
   }
   for (auto f : decl->fields()) {
-    if (auto ptr_ty = f->getType()->getAs<clang::PointerType>()) {
-      if (ptr_ty->getPointeeType()->isFunctionType()) {
-        if (!FunctionPointerImplementsCopy()) {
-          return false;
-        }
-      }
+    if (f->getType()->isFunctionPointerType() &&
+        !TypeIsCopyable(f->getType())) {
+      return false;
     }
 
     // Look recursively into fields that are RecordDecl, or arrays of them
@@ -1918,6 +1925,8 @@ bool Converter::Convert(clang::Expr *expr,
     }
   }
   computed_expr_type_ = ComputedExprType::Unknown;
+  ScopedValue inline_args(inline_temporaries_,
+                          inline_temporaries_ && !IsUserCall(ctx_, expr));
   bool result = TraverseStmt(expr);
   if (expr && computed_expr_type_ == ComputedExprType::Unknown) {
     expr->dump();
@@ -1936,6 +1945,7 @@ bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
 }
 
 void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
+  ScopedValue inline_args(inline_temporaries_, false);
   std::string declarations;
   ScopedValue scope(full_expression_temporaries_, &declarations);
   auto start = rs_code_->size();
@@ -3084,8 +3094,18 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto type = expr->getType();
   switch (expr->getCastKind()) {
   case clang::CastKind::CK_LValueToRValue: {
-    PushExprKind push(*this, ExprKind::RValue);
-    Convert(sub_expr);
+    std::string str;
+    {
+      Buffer buf(*this);
+      PushExprKind push(*this, ExprKind::RValue);
+      Convert(sub_expr);
+      str = std::move(buf).str();
+    }
+    if (TypeIsCopyable(type) && !IsVaListType(type)) {
+      EmitFresh(std::format("{{ {} }}", str));
+      break;
+    }
+    StrCat(str);
     // The value may have been copied out already.
     if (!isFresh()) {
       SetValueFreshness(type);
@@ -3122,6 +3142,14 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     break;
   }
   case clang::CastKind::CK_NoOp: {
+    if (expr->isPRValue() && sub_expr->isGLValue()) {
+      PushExprKind push(*this, ExprKind::RValue);
+      Convert(sub_expr);
+      if (!isFresh()) {
+        SetValueFreshness(type);
+      }
+      break;
+    }
     const char *suffix = nullptr;
     bool type_changed = false;
     if (type->isPointerType() && sub_expr->getType()->isPointerType()) {
@@ -4061,6 +4089,12 @@ void Converter::ConvertDeclRefValue(clang::Expr *expr, clang::ValueDecl *decl) {
     return;
   }
 
+  if (type->getAs<clang::ReferenceType>() && isAddrOf() &&
+      TypeIsCopyable(ctx_.getPointerType(type.getNonReferenceType()))) {
+    EmitFresh(std::format("{{ {} }}", str));
+    return;
+  }
+
   StrCat(str);
   SetValueFreshness(expr->getType());
 }
@@ -4835,6 +4869,8 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
   }
   HoistMaterializedTempBindings hoist_temps(*this, /*as_block=*/true);
   auto ctor = expr->getConstructor();
+  ScopedValue inline_args(inline_temporaries_,
+                          !IsUserDefinedDecl(ctor->getParent()));
   bool is_derived = IsDerivedCopyOrMove(ctor);
   bool is_init = is_derived || GetInitMethod(ctor).has_value();
   std::string args;
@@ -6682,6 +6718,12 @@ void Converter::PlaceholderCtx::dump() const {
 
 std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
                                           const PlaceholderCtx &ph_ctx) {
+  bool is_call = clang::isa<clang::CallExpr, clang::CXXConstructExpr>(expr);
+  ScopedValue inline_args(
+      inline_temporaries_,
+      rule_temporaries_in_place_ && !ph_ctx.conditional &&
+          (is_call ? !CallCanReturnArg(ctx_, expr, ph_ctx.arg_idx)
+                   : inline_temporaries_));
   if (arg->getType()->isFunctionPointerType()) {
     return ConvertFnPtrPlaceholder(arg);
   }
@@ -7113,8 +7155,8 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     }
     if (by_value && !type->isRecordType()) {
       all_args[i] = clang::ImplicitCastExpr::Create(
-          ctx_, type, clang::CK_LValueToRValue, all_args[i], nullptr,
-          clang::VK_PRValue, clang::FPOptionsOverride());
+          ctx_, type, clang::CK_NoOp, all_args[i], nullptr, clang::VK_PRValue,
+          clang::FPOptionsOverride());
     }
 
     // The variable is passed instead of a temporary.

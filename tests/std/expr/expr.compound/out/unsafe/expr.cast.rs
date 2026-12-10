@@ -16,29 +16,22 @@ pub unsafe fn take_1(r: *mut i32) {
 pub unsafe fn test_2() {
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
-    set_0((cr).cast_mut());
-    assert!(((v) == (7)));
-    take_1((cr).cast_mut());
-    assert!(((v) == (8)));
-    object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_1: [ i32 ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (vec_),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1,]) as *const i32), 1)
-            ))
-            .bind_parameter_object(),),
+    set_0(({ cr }).cast_mut());
+    assert!((({ v }) == (7)));
+    take_1(({ cr }).cast_mut());
+    assert!((({ v }) == (8)));
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (vec_),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let cvec: *const CxxVector<i32> = &vec_;
-    {
-        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            ((cvec).cast_mut()).bind_lvalue(),
-            (temporary!(__tmp_2 = 2)).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue(
+        (({ cvec }).cast_mut()).bind_lvalue(),
+        (&mut (2)).bind_rvalue(),
+    );
     assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {

@@ -27,13 +27,13 @@ pub fn agg_0(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             total = 0;
-            if (n < 0) {
+            if ({ n } < 0) {
                 goto!('out);
             }
             total = 1;
         }
         'out: {
-            return total;
+            return { total };
         }
     });
     panic!("ub: non-void function does not return a value")

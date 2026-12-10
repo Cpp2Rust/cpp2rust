@@ -11,11 +11,11 @@ pub unsafe fn test_0() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let alias: *mut i32 = &mut x;
-    (*alias) = y;
-    assert!(((x) == (2)));
-    assert!(((alias) == (&mut x as *mut i32)));
+    (*alias) = { y };
+    assert!((({ x }) == (2)));
+    assert!((({ alias }) == (&mut x as *mut i32)));
     y = 9;
-    assert!(((*alias) == (2)));
+    assert!((({ (*alias) }) == (2)));
 }
 pub unsafe fn test_1() {
     let mut x: i32 = 1;
@@ -23,38 +23,38 @@ pub unsafe fn test_1() {
     let mut pointer: *mut i32 = (&mut x as *mut i32);
     let alias: *mut *mut i32 = &mut pointer;
     (*alias) = (&mut y as *mut i32);
-    assert!(((pointer) == (&mut y as *mut i32)));
-    (*(*alias)) = 7;
-    assert!(((y) == (7)));
-    assert!(((x) == (1)));
+    assert!((({ pointer }) == (&mut y as *mut i32)));
+    (*{ (*alias) }) = 7;
+    assert!((({ y }) == (7)));
+    assert!((({ x }) == (1)));
 }
 pub unsafe fn assign_through_2(target: *mut i32, mut value: i32) {
-    (*target) = value;
+    (*target) = { value };
 }
 pub unsafe fn as_lvalue_reference_3(target: *mut i32) -> *mut i32 {
-    return target;
+    return { target };
 }
 pub unsafe fn test_4() {
     let mut x: i32 = 1;
     assign_through_2(&mut x, 5);
-    assert!(((x) == (5)));
+    assert!((({ x }) == (5)));
     let lvalue_of_lvalue: *mut i32 = &mut x;
     let rvalue_of_lvalue: *mut i32 = &mut x;
     let lvalue_of_rvalue: *mut i32 = &mut x;
     (*lvalue_of_lvalue) = 6;
-    assert!(((x) == (6)));
+    assert!((({ x }) == (6)));
     (*rvalue_of_lvalue) = 7;
-    assert!(((x) == (7)));
+    assert!((({ x }) == (7)));
     (*lvalue_of_rvalue) = 8;
-    assert!(((x) == (8)));
-    assert!(((lvalue_of_lvalue) == (&mut x as *mut i32)));
-    assert!(((rvalue_of_lvalue) == (&mut x as *mut i32)));
-    assert!(((lvalue_of_rvalue) == (&mut x as *mut i32)));
+    assert!((({ x }) == (8)));
+    assert!((({ lvalue_of_lvalue }) == (&mut x as *mut i32)));
+    assert!((({ rvalue_of_lvalue }) == (&mut x as *mut i32)));
+    assert!((({ lvalue_of_rvalue }) == (&mut x as *mut i32)));
     (*as_lvalue_reference_3(&mut x)) = 9;
-    assert!(((x) == (9)));
+    assert!((({ x }) == (9)));
 }
 pub unsafe fn take_5(value: *mut i32) -> i32 {
-    return (*value);
+    return { (*value) };
 }
 pub unsafe fn test_6() {
     let mut x: i32 = 4;

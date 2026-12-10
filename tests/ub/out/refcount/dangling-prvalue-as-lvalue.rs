@@ -14,27 +14,22 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (v.clone()),
-            ((temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     let b: Ptr<i32> = {
-        temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             foo_0(
                 Indirection::indirection(
                     (temporary!(
-                        __tmp_2 = Rc::new(RefCell::new(CxxVector::begin(
+                        __tmp_0 = Rc::new(RefCell::new(CxxVector::begin(
                             (v.as_pointer()).bind_lvalue()
                         )))
                     ))
@@ -45,6 +40,6 @@ fn main_0() -> i32 {
         })
     };
     CxxVector::clear((v.as_pointer()).bind_lvalue());
-    return (b.read());
+    return { (b.read()) };
 }
 pub fn __cpp2rust_init_globals() {}

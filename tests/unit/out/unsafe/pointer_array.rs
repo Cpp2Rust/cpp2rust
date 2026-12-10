@@ -17,9 +17,9 @@ pub struct StackArray {
 pub unsafe fn IncrementAll_0(s: *mut StackArray) {
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (3)) {
+        'loop_: while (({ i }) < (3)) {
             'for_body: {
-                (*(*s).arr[(i) as usize]) += 1;
+                (*{ (*s).arr[({ i }) as usize] }) += 1;
             }
             i.prefix_inc();
         }
@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
         ],
     };
     IncrementAll_0(&mut s);
-    assert!(((x) == (3)));
+    assert!((({ x }) == (3)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

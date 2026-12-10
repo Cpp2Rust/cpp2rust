@@ -16,7 +16,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: i32 = 1;
     let mut ptr: *mut i32 = (&mut v as *mut i32);
-    assert!(((*ptr) == (1)));
+    assert!((({ (*{ ptr }) }) == (1)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

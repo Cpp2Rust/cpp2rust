@@ -15,7 +15,7 @@ pub struct Val {
     pub x: i32,
 }
 pub unsafe fn sum_0(mut a: Val, mut b: Val) -> i32 {
-    return ((a.x) + (b.x));
+    return (({ a.x }) + ({ b.x }));
 }
 pub fn main() {
     unsafe {
@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
     );
     tally.spec::<fn()>(0).call();
     tally.spec::<fn()>(1).call();
-    assert!(((total) == (7)));
+    assert!((({ total }) == (7)));
     let mut v: Val = Val { x: 5 };
     let mut acc: i32 = 0;
     let mut pick: FnPtr<Generic> = lambda!(
@@ -81,15 +81,15 @@ unsafe fn main_0() -> i32 {
     pick.spec::<fn()>(0).call();
     pick.spec::<fn()>(1).call();
     pick.spec::<fn()>(2).call();
-    assert!(((acc) == (30)));
+    assert!((({ acc }) == (30)));
     let mut cast_to: FnPtr<Generic> = lambda!(
         Generic,
         {},
         |mut x: i32| -> i32 {
-            return ((x as i32) / (2));
+            return (({ x } as i32) / (2));
         },
         |mut x: i32| -> f64 {
-            return ((x as f64) / (2_f64));
+            return (({ x } as f64) / (2_f64));
         }
     );
     assert!(((cast_to.spec::<fn(i32) -> i32>(0).call(5,)) == (2)));

@@ -65,11 +65,11 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
-            (&last).bind_lvalue_const(),
-            (&first).bind_lvalue_const(),
+            (&{ last }).bind_lvalue_const(),
+            (&{ first }).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&first).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&{ first }).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -102,20 +102,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_2: [ i32 ; 6] = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (v),
-            ((temporary!(
-                __tmp_1 = CxxInitializerList::new(
-                    (temporary!(__tmp_2 = [1, 3, 0, 2, 8, 7,]) as *const i32),
-                    6
-                )
-            ))
-            .bind_parameter_object(),),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 3, 0, 2, 8, 7,]) as *const i32), 6)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     ({
         let _first: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
         let _last: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());

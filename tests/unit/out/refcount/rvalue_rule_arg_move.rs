@@ -27,16 +27,16 @@ pub struct Elem {
 }
 impl Elem {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write({ o.with(|__s| __s.v) });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Elem>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write({ o.with(|__s| __s.v) });
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -51,58 +51,49 @@ fn main_0() -> i32 {
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    {
-        temporary!(__tmp_0: Value<RandomAccessIterator<Elem> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::insert_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            {
-                let __v: Value<RandomAccessIterator<Elem>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyConstructible::copy_constructor(
-                    (__v.as_pointer()),
-                    (temporary!(
-                        __tmp_0 =
-                            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
-                    ))
-                    .bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            (a.as_pointer()).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: Value<RandomAccessIterator<Elem> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::insert(
-            (v.as_pointer()).bind_lvalue(),
-            {
-                let __v: Value<RandomAccessIterator<Elem>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyConstructible::copy_constructor(
-                    (__v.as_pointer()),
-                    (temporary!(
-                        __tmp_1 =
-                            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
-                    ))
-                    .bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            (b.as_pointer()).bind_lvalue_const(),
-        )
-    };
-    let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
-        && (moves_1.with(|rc| *rc.borrow()) == 1))
-        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1))
-        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 2);
+    CxxVector::insert_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        {
+            let __v: Value<RandomAccessIterator<Elem>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))))
+                    .as_pointer())
+                .bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+        (a.as_pointer()).bind_rvalue(),
+    );
+    CxxVector::insert(
+        (v.as_pointer()).bind_lvalue(),
+        {
+            let __v: Value<RandomAccessIterator<Elem>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))))
+                    .as_pointer())
+                .bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+        (b.as_pointer()).bind_lvalue_const(),
+    );
+    let mut ok: bool = ((({ copies_0.with(|rc| *rc.borrow()) } == 1)
+        && ({ moves_1.with(|rc| *rc.borrow()) } == 1))
+        && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) }
+            == 1))
+        && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) } == 2);
     let mut pa: Ptr<Elem> = (a.as_pointer());
     printf!(
         b"%d %d %d\n",
-        copies_0.with(|rc| *rc.borrow()),
-        moves_1.with(|rc| *rc.borrow()),
-        pa.with(|__s| __s.v)
+        { copies_0.with(|rc| *rc.borrow()) },
+        { moves_1.with(|rc| *rc.borrow()) },
+        { pa.with(|__s| __s.v) }
     );
-    return if ok { 0 } else { 1 };
+    return if { ok } { 0 } else { 1 };
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

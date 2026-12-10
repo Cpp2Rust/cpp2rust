@@ -35,16 +35,16 @@ unsafe fn main_0() -> i32 {
     let mut mutable_empty_arr: [libc::c_char; 1] = [0 as libc::c_char; 1];
     let immutable_empty_arr: [libc::c_char; 1] = [0 as libc::c_char; 1];
     foo_mut_0(c"world".as_ptr().cast_mut());
-    foo_mut_0(mutable_string);
+    foo_mut_0({ mutable_string });
     foo_mut_0(mutable_string_arr.as_mut_ptr());
     foo_const_1((c"world".as_ptr().cast_mut()).cast_const());
-    foo_const_1((mutable_string).cast_const());
-    foo_const_1(immutable_string);
+    foo_const_1(({ mutable_string }).cast_const());
+    foo_const_1({ immutable_string });
     foo_const_1((mutable_string_arr.as_mut_ptr()).cast_const());
     foo_const_1(immutable_string_arr.as_ptr());
     foo_const_1((c"".as_ptr().cast_mut()).cast_const());
-    foo_const_1((mutable_empty).cast_const());
-    foo_const_1(immutable_empty);
+    foo_const_1(({ mutable_empty }).cast_const());
+    foo_const_1({ immutable_empty });
     foo_const_1((mutable_empty_arr.as_mut_ptr()).cast_const());
     foo_const_1(immutable_empty_arr.as_ptr());
     let inited_through_init_list: [libc::c_char; 21] =

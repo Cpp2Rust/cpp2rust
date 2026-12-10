@@ -8,8 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn foo_0() -> i32 {
     kX1_4.with(|rc| *rc.borrow_mut() += 1);
-    return ((kX1_4.with(|rc| *rc.borrow()) + kX2_5.with(|rc| *rc.borrow()))
-        + static_i_1.with(|rc| *rc.borrow()));
+    return (({ kX1_4.with(|rc| *rc.borrow()) } + { kX2_5.with(|rc| *rc.borrow()) }) + {
+        static_i_1.with(|rc| *rc.borrow())
+    });
 }
 thread_local!(
     static static_i_1: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -51,7 +52,7 @@ thread_local!(
 pub struct S_8 {}
 impl S_8 {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
+        return { (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc()) };
     }
 }
 pub fn main() {

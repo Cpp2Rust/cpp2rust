@@ -7,16 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn cmp_int_0(mut a: AnyPtr, mut b: AnyPtr) -> i32 {
-    let mut x: i32 = (a.reinterpret_cast::<i32>().read());
-    let mut y: i32 = (b.reinterpret_cast::<i32>().read());
-    return (((x > y) as i32) - ((x < y) as i32));
+    let mut x: i32 = { (a.reinterpret_cast::<i32>().read()) };
+    let mut y: i32 = { (b.reinterpret_cast::<i32>().read()) };
+    return ((({ x } > { y }) as i32) - (({ x } < { y }) as i32));
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([5, 2, 9, 1, 7, 3, 8, 4])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 2, 9, 1, 7, 3, 8, 4])));
     {
         let __base = (arr.decay()).to_any().reinterpret_cast::<u8>();
         for __i in 0..8_usize {
@@ -46,9 +46,15 @@ fn main_0() -> i32 {
     };
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 7) {
+        'loop_: while ({ i } < 7) {
             'for_body: {
-                assert!(({ ((*arr.borrow())[(i) as usize] <= (*arr.borrow())[(i + 1) as usize]) }));
+                assert!(
+                    ({
+                        ({ (*arr.borrow())[({ i }) as usize] } <= {
+                            (*arr.borrow())[({ i } + 1) as usize]
+                        })
+                    })
+                );
             }
             i.prefix_inc();
         }
@@ -76,7 +82,7 @@ fn main_0() -> i32 {
     }
     .reinterpret_cast::<i32>();
     assert!((!((hit).is_null())));
-    assert!(((hit.read()) == 7));
+    assert!(({ (hit.read()) } == 7));
     let miss_key: Value<i32> = Rc::new(RefCell::new(42));
     let mut miss: Ptr<i32> = {
         let mut __tmp_1 = { (miss_key.as_pointer()).to_any() };

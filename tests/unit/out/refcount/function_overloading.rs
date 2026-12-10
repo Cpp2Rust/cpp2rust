@@ -7,19 +7,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn foo_0(mut x: i32) -> i32 {
-    return x;
+    return { x };
 }
 pub fn foo_1(mut x: Ptr<i32>) -> i32 {
-    return (x.read());
+    return { (x.read()) };
 }
 pub fn foo_2(mut x: Ptr<i32>, mut y: Ptr<i32>) -> i32 {
-    return ({ (x.read()) } + { (y.read()) });
+    return ({ { (x.read()) } } + { { (y.read()) } });
 }
 pub fn foo_3(mut x: Ptr<i32>, mut y: Ptr<i32>, z: Ptr<i32>) -> i32 {
-    return ({ ({ (x.read()) } + { (y.read()) }) } + { (z.read()) });
+    return ({ ({ { (x.read()) } } + { { (y.read()) } }) } + { { (z.read()) } });
 }
 pub fn bar_4(x: Ptr<i32>) -> i32 {
-    return (x.read());
+    return { (x.read()) };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -53,14 +53,14 @@ fn main_0() -> i32 {
     out += ({ foo_3((x.as_pointer()), (x.as_pointer()), x.as_pointer()) });
     out += ({ foo_2((x.as_pointer()), (x.as_pointer())) });
     let mut bar: i32 = 5;
-    out += ((bar + ({ foo_0(0) })) + ({ foo_1((x.as_pointer())) }));
+    out += (({ bar } + ({ foo_0(0) })) + ({ foo_1((x.as_pointer())) }));
     let foo1: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
     let foo2: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
     ({ Foo::foo_2(foo1.as_pointer()) });
     ({ Foo::method_3(foo1.as_pointer(), 1) });
     ({ Foo::foo_1(foo2.as_pointer()) });
     ({ Foo::method_4(foo2.as_pointer(), 2) });
-    assert!((out == 13));
+    assert!(({ out } == 13));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -17,7 +17,7 @@ pub struct Celsius {
 }
 impl Celsius {
     pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
-        field!(this, degrees).write(d);
+        field!(this, degrees).write({ d });
     }
 }
 #[derive(TypeTraits)]
@@ -30,7 +30,7 @@ pub struct Meters {
 }
 impl Meters {
     pub fn to_i32(this: Ptr<Self>) -> i32 {
-        return this.with(|__s| __s.value);
+        return { this.with(|__s| __s.value) };
     }
 }
 operators!(
@@ -66,7 +66,7 @@ pub struct Label {
 impl Label {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Const<Celsius>>) {
         let c = c.as_pointer();
-        field!(this, id).write(c.with(|__s| __s.degrees));
+        field!(this, id).write({ c.with(|__s| __s.degrees) });
     }
 }
 #[derive(TypeTraits)]
@@ -85,11 +85,11 @@ impl Owner {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Const<Celsius>>) {
         let c = c.as_pointer();
         field!(this, taken).write(0);
-        field!(this, copied).write(c.with(|__s| __s.degrees));
+        field!(this, copied).write({ c.with(|__s| __s.degrees) });
     }
     pub fn constructor_2(this: Ptr<Self>, c: RvalueRef<Celsius>) {
         let c = c.as_pointer();
-        field!(this, taken).write(c.with(|__s| __s.degrees));
+        field!(this, taken).write({ c.with(|__s| __s.degrees) });
         field!(this, copied).write(0);
     }
 }
@@ -104,7 +104,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>, mut c: Celsius) {
-        field!(this, value).write(c.degrees);
+        field!(this, value).write({ c.degrees });
     }
 }
 #[derive(TypeTraits)]
@@ -118,7 +118,7 @@ pub struct Fallback {
 }
 impl Fallback {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+        field!(this, value).write({ v });
     }
 }
 impl Constructor<()> for Fallback {
@@ -137,7 +137,7 @@ pub struct Span {
 }
 impl Span {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, total).write((x + y));
+        field!(this, total).write(({ x } + { y }));
     }
 }
 #[derive(TypeTraits)]
@@ -150,7 +150,7 @@ pub struct Gauge {
 }
 impl Gauge {
     pub fn operator_assign_1(this: Ptr<Self>, mut v: i32) -> Ptr<Gauge> {
-        field!(this, value).write((v * 2));
+        field!(this, value).write(({ v } * 2));
         return (this).clone();
     }
 }
@@ -174,14 +174,14 @@ pub struct Observer {
 impl Observer {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Counter>) {
         let c = c.as_pointer();
-        field!(this, seen).write(c.with(|__s| __s.hits));
+        field!(this, seen).write({ c.with(|__s| __s.hits) });
         field!(c, hits).with_mut(|__v| __v.postfix_inc());
     }
 }
 impl Tag {
     pub fn constructor_1_1(this: Ptr<Self>, u: LvalueRef<Const<Celsius>>) {
         let u = u.as_pointer();
-        field!(this, code).write((u.with(|__s| __s.degrees) + 100));
+        field!(this, code).write(({ u.with(|__s| __s.degrees) } + 100));
     }
 }
 #[derive(TypeTraits)]
@@ -206,7 +206,7 @@ impl Name {
     pub fn constructor_1(this: Ptr<Self>, s: Pointer<Const<i8>>) {
         let mut s = s.as_pointer();
         field!(this, len).write(0);
-        'loop_: while ((elem!(s, this.with(|__s| __s.len)).read()) != 0) {
+        'loop_: while ({ (elem!(s, { this.with(|__s| __s.len) }).read()) } != 0) {
             field!(this, len).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -219,32 +219,32 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let widened: Value<(Value<i64>, Value<u32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((-1_i32 as i64))),
+        Rc::new(RefCell::new(({ -1_i32 } as i64))),
         Rc::new(RefCell::new(2_u32)),
     )));
-    assert!(({ ((*(*widened.borrow()).0.borrow()) == -1_i64) }));
-    assert!(({ ((*(*widened.borrow()).1.borrow()) == 2_u32) }));
+    assert!(({ ({ (*(*widened.borrow()).0.borrow()) } == -1_i64) }));
+    assert!(({ ({ (*(*widened.borrow()).1.borrow()) } == 2_u32) }));
     let from_ints: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Celsius::constructor_1(__v.as_pointer(), 1);
+            Celsius::constructor_1(__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Celsius::constructor_1(__v.as_pointer(), 2);
+            Celsius::constructor_1(__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
-    assert!(({ (*(*from_ints.borrow()).0.borrow()).degrees } == 1));
-    assert!(({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2));
+    assert!(({ { (*(*from_ints.borrow()).0.borrow()).degrees } } == 1));
+    assert!(({ { (*(*from_ints.borrow()).1.borrow()).degrees } } == 2));
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(({ Meters::to_i32(m.as_pointer()) }))),
         Rc::new(RefCell::new((({ Meters::to_i32(m.as_pointer()) }) as i64))),
     )));
-    assert!(({ ((*(*from_operators.borrow()).0.borrow()) == 7) }));
-    assert!(({ ((*(*from_operators.borrow()).1.borrow()) == 7_i64) }));
+    assert!(({ ({ (*(*from_operators.borrow()).0.borrow()) } == 7) }));
+    assert!(({ ({ (*(*from_operators.borrow()).1.borrow()) } == 7_i64) }));
     object!(
         from_moved_pair,
         (Value<i64>, Value<f64>),
@@ -263,21 +263,21 @@ fn main_0() -> i32 {
                             (from_moved_pair.clone()).with(|__p| __p.0.as_pointer()),
                             ((*__tmp_0.upgrade().deref()).0.as_pointer(),),
                         );
-                        __return.write(((__arg0.read()) as i64));
+                        __return.write(({ (__arg0.read()) } as i64));
                     };
                     {
                         let (__return, (__arg0,)) = (
                             (from_moved_pair.clone()).with(|__p| __p.1.as_pointer()),
                             ((*__tmp_0.upgrade().deref()).1.as_pointer(),),
                         );
-                        __return.write(((__arg0.read()) as f64));
+                        __return.write(({ (__arg0.read()) } as f64));
                     };
                 }
             }
         }
     );
-    assert!(({ ((*(*from_moved_pair.borrow()).0.borrow()) == 3_i64) }));
-    assert!(({ ((*(*from_moved_pair.borrow()).1.borrow()) == 4_f64) }));
+    assert!(({ ({ (*(*from_moved_pair.borrow()).0.borrow()) } == 3_i64) }));
+    assert!(({ ({ (*(*from_moved_pair.borrow()).1.borrow()) } == 4_f64) }));
     let ints: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(5)),
         Rc::new(RefCell::new(6)),
@@ -291,19 +291,19 @@ fn main_0() -> i32 {
                     (from_copied_pair.clone()).with(|__p| __p.0.as_pointer()),
                     ((*ints.borrow()).0.as_pointer(),),
                 );
-                Celsius::constructor_1(__return.clone(), (__arg0.read()));
+                Celsius::constructor_1(__return.clone(), { (__arg0.read()) });
             };
             {
                 let (__return, (__arg0,)) = (
                     (from_copied_pair.clone()).with(|__p| __p.1.as_pointer()),
                     ((*ints.borrow()).1.as_pointer(),),
                 );
-                __return.write(((__arg0.read()) as i64));
+                __return.write(({ (__arg0.read()) } as i64));
             };
         }
     );
-    assert!(({ (*(*from_copied_pair.borrow()).0.borrow()).degrees } == 5));
-    assert!(({ ((*(*from_copied_pair.borrow()).1.borrow()) == 6_i64) }));
+    assert!(({ { (*(*from_copied_pair.borrow()).0.borrow()).degrees } } == 5));
+    assert!(({ ({ (*(*from_copied_pair.borrow()).1.borrow()) } == 6_i64) }));
     let meters: Value<(Value<Meters>, Value<Meters>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((Meters { value: 8 }))),
         Rc::new(RefCell::new((Meters { value: 9 }))),
@@ -328,17 +328,17 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ ((*(*from_operator_pair.borrow()).0.borrow()) == 8) }));
-    assert!(({ ((*(*from_operator_pair.borrow()).1.borrow()) == 9) }));
+    assert!(({ ({ (*(*from_operator_pair.borrow()).0.borrow()) } == 8) }));
+    assert!(({ ({ (*(*from_operator_pair.borrow()).1.borrow()) } == 9) }));
     let celsius: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Celsius::constructor_1(__v.as_pointer(), 10);
+            Celsius::constructor_1(__v.as_pointer(), { 10 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Celsius::constructor_1(__v.as_pointer(), 11);
+            Celsius::constructor_1(__v.as_pointer(), { 11 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
@@ -362,9 +362,9 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_record_pair.borrow()).0.borrow()).id } == 10));
-    assert!(({ (*(*from_record_pair.borrow()).1.borrow()).copied } == 11));
-    assert!(({ (*(*from_record_pair.borrow()).1.borrow()).taken } == 0));
+    assert!(({ { (*(*from_record_pair.borrow()).0.borrow()).id } } == 10));
+    assert!(({ { (*(*from_record_pair.borrow()).1.borrow()).copied } } == 11));
+    assert!(({ { (*(*from_record_pair.borrow()).1.borrow()).taken } } == 0));
     object!(
         from_moved_record_pair,
         (Value<Label>, Value<Owner>),
@@ -406,9 +406,9 @@ fn main_0() -> i32 {
             }
         }
     );
-    assert!(({ (*(*from_moved_record_pair.borrow()).0.borrow()).id } == 12));
-    assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).taken } == 13));
-    assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).copied } == 0));
+    assert!(({ { (*(*from_moved_record_pair.borrow()).0.borrow()).id } } == 12));
+    assert!(({ { (*(*from_moved_record_pair.borrow()).1.borrow()).taken } } == 13));
+    assert!(({ { (*(*from_moved_record_pair.borrow()).1.borrow()).copied } } == 0));
     object!(
         from_by_value_pair,
         (Value<Holder>, Value<Holder>),
@@ -429,8 +429,8 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_by_value_pair.borrow()).0.borrow()).value } == 10));
-    assert!(({ (*(*from_by_value_pair.borrow()).1.borrow()).value } == 11));
+    assert!(({ { (*(*from_by_value_pair.borrow()).0.borrow()).value } } == 10));
+    assert!(({ { (*(*from_by_value_pair.borrow()).1.borrow()).value } } == 11));
     object!(
         from_moved_by_value_pair,
         (Value<Holder>, Value<Holder>),
@@ -472,10 +472,10 @@ fn main_0() -> i32 {
             }
         }
     );
-    assert!(({ (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } == 14));
-    assert!(({ (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } == 15));
+    assert!(({ { (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } } == 14));
+    assert!(({ { (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } } == 15));
     object!(defaulted, Fallback::constructor_1(-1_i32));
-    assert!(({ (*defaulted.borrow()).value } == -1_i32));
+    assert!(({ { (*defaulted.borrow()).value } } == -1_i32));
     object!(
         from_defaulted_ctor,
         (Value<Fallback>, Value<i64>),
@@ -485,19 +485,19 @@ fn main_0() -> i32 {
                     (from_defaulted_ctor.clone()).with(|__p| __p.0.as_pointer()),
                     ((*ints.borrow()).0.as_pointer(),),
                 );
-                Fallback::constructor_1(__return.clone(), (__arg0.read()));
+                Fallback::constructor_1(__return.clone(), { (__arg0.read()) });
             };
             {
                 let (__return, (__arg0,)) = (
                     (from_defaulted_ctor.clone()).with(|__p| __p.1.as_pointer()),
                     ((*ints.borrow()).1.as_pointer(),),
                 );
-                __return.write(((__arg0.read()) as i64));
+                __return.write(({ (__arg0.read()) } as i64));
             };
         }
     );
-    assert!(({ (*(*from_defaulted_ctor.borrow()).0.borrow()).value } == 5));
-    assert!(({ ((*(*from_defaulted_ctor.borrow()).1.borrow()) == 6_i64) }));
+    assert!(({ { (*(*from_defaulted_ctor.borrow()).0.borrow()).value } } == 5));
+    assert!(({ ({ (*(*from_defaulted_ctor.borrow()).1.borrow()) } == 6_i64) }));
     object!(
         from_default_argument,
         (Value<Span>, Value<i64>),
@@ -507,19 +507,19 @@ fn main_0() -> i32 {
                     (from_default_argument.clone()).with(|__p| __p.0.as_pointer()),
                     ((*ints.borrow()).0.as_pointer(),),
                 );
-                Span::constructor_1(__return.clone(), (__arg0.read()), 10);
+                Span::constructor_1(__return.clone(), { (__arg0.read()) }, 10);
             };
             {
                 let (__return, (__arg0,)) = (
                     (from_default_argument.clone()).with(|__p| __p.1.as_pointer()),
                     ((*ints.borrow()).1.as_pointer(),),
                 );
-                __return.write(((__arg0.read()) as i64));
+                __return.write(({ (__arg0.read()) } as i64));
             };
         }
     );
-    assert!(({ (*(*from_default_argument.borrow()).0.borrow()).total } == 15));
-    assert!(({ ((*(*from_default_argument.borrow()).1.borrow()) == 6_i64) }));
+    assert!(({ { (*(*from_default_argument.borrow()).0.borrow()).total } } == 15));
+    assert!(({ ({ (*(*from_default_argument.borrow()).1.borrow()) } == 6_i64) }));
     let assigned: Value<(Value<Gauge>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(<Gauge>::default())),
         Rc::new(RefCell::new(0_i64)),
@@ -530,18 +530,18 @@ fn main_0() -> i32 {
                 (*assigned.borrow()).0.as_pointer(),
                 (*ints.borrow()).0.as_pointer(),
             );
-            Gauge::operator_assign_1((__lhs).clone(), (__arg0.read()));
+            Gauge::operator_assign_1((__lhs).clone(), { (__arg0.read()) });
         };
         {
             let (__lhs, __arg0) = (
                 (*assigned.borrow()).1.as_pointer(),
                 (*ints.borrow()).1.as_pointer(),
             );
-            __lhs.write(((__arg0.read()) as i64));
+            __lhs.write(({ (__arg0.read()) } as i64));
         };
     };
-    assert!(({ (*(*assigned.borrow()).0.borrow()).value } == 10));
-    assert!(({ ((*(*assigned.borrow()).1.borrow()) == 6_i64) }));
+    assert!(({ { (*(*assigned.borrow()).0.borrow()).value } } == 10));
+    assert!(({ ({ (*(*assigned.borrow()).1.borrow()) } == 6_i64) }));
     {
         temporary!(__tmp_7: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
@@ -557,20 +557,20 @@ fn main_0() -> i32 {
                         (*assigned.borrow()).0.as_pointer(),
                         (*__tmp_6.upgrade().deref()).0.as_pointer(),
                     );
-                    Gauge::operator_assign_1((__lhs).clone(), (__arg0.read()));
+                    Gauge::operator_assign_1((__lhs).clone(), { (__arg0.read()) });
                 };
                 {
                     let (__lhs, __arg0) = (
                         (*assigned.borrow()).1.as_pointer(),
                         (*__tmp_6.upgrade().deref()).1.as_pointer(),
                     );
-                    __lhs.write(((__arg0.read()) as i64));
+                    __lhs.write(({ (__arg0.read()) } as i64));
                 };
             }
         }
     };
-    assert!(({ (*(*assigned.borrow()).0.borrow()).value } == 14));
-    assert!(({ ((*(*assigned.borrow()).1.borrow()) == 8_i64) }));
+    assert!(({ { (*(*assigned.borrow()).0.borrow()).value } } == 14));
+    assert!(({ ({ (*(*assigned.borrow()).1.borrow()) } == 8_i64) }));
     let counter: Value<Counter> = Rc::new(RefCell::new(Counter { hits: 3 }));
     let forwarded_mutable_ref: Value<(Value<Observer>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
@@ -580,8 +580,8 @@ fn main_0() -> i32 {
         })),
         Rc::new(RefCell::new(0)),
     )));
-    assert!(({ (*(*forwarded_mutable_ref.borrow()).0.borrow()).seen } == 3));
-    assert!(({ (*counter.borrow()).hits } == 4));
+    assert!(({ { (*(*forwarded_mutable_ref.borrow()).0.borrow()).seen } } == 3));
+    assert!(({ { (*counter.borrow()).hits } } == 4));
     object!(
         from_template_ctor,
         (Value<Tag>, Value<Tag>),
@@ -602,8 +602,8 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110));
-    assert!(({ (*(*from_template_ctor.borrow()).1.borrow()).code } == 111));
+    assert!(({ { (*(*from_template_ctor.borrow()).0.borrow()).code } } == 110));
+    assert!(({ { (*(*from_template_ctor.borrow()).1.borrow()).code } } == 111));
     object!(lvalue_source, Celsius::constructor_1(16));
     object!(moved_source, Celsius::constructor_1(17));
     let forwarded_records: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new((
@@ -621,9 +621,9 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
-    assert!(({ (*(*forwarded_records.borrow()).0.borrow()).id } == 16));
-    assert!(({ (*(*forwarded_records.borrow()).1.borrow()).taken } == 17));
-    assert!(({ (*(*forwarded_records.borrow()).1.borrow()).copied } == 0));
+    assert!(({ { (*(*forwarded_records.borrow()).0.borrow()).id } } == 16));
+    assert!(({ { (*(*forwarded_records.borrow()).1.borrow()).taken } } == 17));
+    assert!(({ { (*(*forwarded_records.borrow()).1.borrow()).copied } } == 0));
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -642,8 +642,8 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
-    assert!(({ (*(*from_string_literals.borrow()).0.borrow()).len } == 2));
-    assert!(({ (*(*from_string_literals.borrow()).1.borrow()).len } == 3));
+    assert!(({ { (*(*from_string_literals.borrow()).0.borrow()).len } } == 2));
+    assert!(({ { (*(*from_string_literals.borrow()).1.borrow()).len } } == 3));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -9,11 +9,11 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn empty_switch_0(mut x: i32) -> i32 {
     'switch: {
-        match { x } {
+        match { { x } } {
             _ => {}
         }
     };
-    return x;
+    return { x };
 }
 pub fn main() {
     unsafe {

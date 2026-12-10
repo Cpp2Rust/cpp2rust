@@ -9,11 +9,11 @@ use std::rc::{Rc, Weak};
 pub fn conditional_log_0(mut verbose: i32, fmt: Ptr<i8>, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let fmt: Value<Ptr<i8>> = Rc::new(RefCell::new(fmt));
-    if (verbose != 0) {
+    if ({ verbose } != 0) {
         let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
         (*ap.borrow_mut()) = __args.decay();
         let mut result: i32 = (*ap.borrow_mut()).arg::<i32>();
-        return result;
+        return { result };
     }
     return -1_i32;
 }

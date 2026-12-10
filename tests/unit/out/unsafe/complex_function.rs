@@ -8,13 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0(mut x: i32) -> i32 {
-    return x;
+    return { x };
 }
 pub unsafe fn ptr_1(mut x: *mut i32) -> *mut i32 {
-    return x;
+    return { x };
 }
 pub unsafe fn bar_2(x: *mut i32) -> *mut i32 {
-    return x;
+    return { x };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -44,7 +44,7 @@ pub struct X3 {
 }
 impl X3 {
     pub unsafe fn get(this: *mut Self) -> *mut X2 {
-        return (*this).v;
+        return { (*this).v };
     }
 }
 #[repr(C)]
@@ -67,28 +67,29 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x1: i32 = 0;
-    let mut x2: i32 = foo_0(x1);
-    let mut x3: i32 = (((foo_0(x2)) + (foo_0(x1))) + (1));
+    let mut x2: i32 = foo_0({ x1 });
+    let mut x3: i32 = (((foo_0({ x2 })) + (foo_0({ x1 }))) + (1));
     x2 += 1;
-    x2 += foo_0(x1);
-    x3 += (((foo_0(x2)) + (foo_0(x3))) + (1));
+    x2 += foo_0({ x1 });
+    x3 += (((foo_0({ x2 })) + (foo_0({ x3 }))) + (1));
     let mut p1: *mut i32 = (&mut x1 as *mut i32);
-    let mut p2: *mut i32 = ptr_1(p1);
-    p1 = p2;
-    p2 = ptr_1(p1);
+    let mut p2: *mut i32 = ptr_1({ p1 });
+    p1 = { p2 };
+    p2 = ptr_1({ p1 });
     let r1: *mut i32 = &mut x1;
     let r2: *mut i32 = bar_2(&mut x1);
-    let r3: *mut i32 = bar_2(r1);
-    (*r2) += x1;
-    (*r3) += (*r1);
-    let mut x4: i32 = (((foo_0(x3)) + (*ptr_1((&mut x3 as *mut i32)))) + (*bar_2(&mut x2)));
+    let r3: *mut i32 = bar_2({ r1 });
+    (*r2) += { x1 };
+    (*r3) += { (*r1) };
+    let mut x4: i32 =
+        (((foo_0({ x3 })) + ({ (*ptr_1((&mut x3 as *mut i32))) })) + ({ (*bar_2(&mut x2)) }));
     let mut a: X1 = X1 { v: 0 };
     let mut b: X2 = X2 { v: &mut a };
     let mut c: X3 = X3 {
         v: (&mut b as *mut X2),
     };
     let mut d: X4 = X4 { v: c };
-    (*(*d.v.v).v).v = 0;
+    (*(*{ d.v.v }).v).v = 0;
     (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v = 0;
     d.v.v = (&mut b as *mut X2);
     let r4: *const i32 = &(*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v;
@@ -97,19 +98,20 @@ unsafe fn main_0() -> i32 {
     let r6: *mut X3 = X4::get(&raw mut d);
     let r7: *mut X3 = &mut d.v;
     let r8: *mut i32 = &mut (*X2::get(&raw mut (*X3::get(&raw mut d.v)))).v;
-    let mut x5: i32 = (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v;
+    let mut x5: i32 = { (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v };
     (*bar_2(&mut x1)) += 10;
     (*bar_2(&mut x1)).postfix_inc();
     let mut bar_out: i32 =
-        (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v));
-    let mut bar_inc: i32 = (*(*bar_2(&mut x1)).prefix_inc());
+        { (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)) };
+    let mut bar_inc: i32 = { (*(*bar_2(&mut x1)).prefix_inc()) };
     bar_inc = (*bar_2(&mut x1)).postfix_inc();
-    bar_inc = (((*bar_2(&mut x1)) + (foo_0(x4))) + (1));
+    bar_inc = ((({ (*bar_2(&mut x1)) }) + (foo_0({ x4 }))) + (1));
     (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)) += 10;
     (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)).postfix_inc();
-    let mut bar_inc2: i32 =
+    let mut bar_inc2: i32 = {
         (*(*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
-            .prefix_inc());
+            .prefix_inc())
+    };
     bar_inc2 = (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
         .postfix_inc();
     (*ptr_1((&mut x1 as *mut i32))).prefix_inc();
@@ -132,20 +134,26 @@ unsafe fn main_0() -> i32 {
     let mut ptr3: *mut i32 = (&mut (*ptr_1(
         (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
     )) as *mut i32);
-    let mut vptr: i32 = (*ptr_1(
-        (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
-    ));
+    let mut vptr: i32 = {
+        (*ptr_1(
+            (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
+        ))
+    };
     let mut pref: *mut i32 =
         (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v));
     (*(bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)))
         .postfix_inc();
     assert!(
-        ((((*ptr_1(
-            (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d,)),)),)).v
-                as *mut i32),
-        )) + (*bar_2(
-            &mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d,)),)),)).v,
-        ))) + (foo_0((*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d,)),)),)).v,)))
+        (((({
+            (*ptr_1(
+                (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v
+                    as *mut i32),
+            ))
+        }) + ({
+            (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
+        })) + (foo_0({
+            (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v
+        },)))
             == (54))
     );
     return 0;

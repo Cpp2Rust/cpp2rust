@@ -7,48 +7,33 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(a, CxxVector<i32>, |a| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (a.clone()),
-            ((temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
-    object!(b, CxxVector<i32>, |b| {
-        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (b.clone()),
-            ((temporary!(
-                __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
-    object!(c, CxxVector<i32>, |c| {
-        temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_4: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (c.clone()),
-            ((temporary!(
-                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
-                    3
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(a, CxxVector<i32>, |a| Constructor::constructor(
+        (a.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    object!(b, CxxVector<i32>, |b| Constructor::constructor(
+        (b.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    object!(c, CxxVector<i32>, |c| Constructor::constructor(
+        (c.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (a.as_pointer()).bind_lvalue_const(),
@@ -78,7 +63,7 @@ pub struct ordering_Key {
 }
 impl ordering_Key {
     pub fn operator_lt(this: Ptr<Self>, o: Ptr<ordering_Key>) -> bool {
-        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
+        return ({ { this.with(|__s| __s.v) } } < { { o.with(|__s| __s.v) } });
     }
 }
 operators!(
@@ -86,67 +71,46 @@ operators!(
     is_less = |__lhs, __rhs| { ({ ordering_Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn test_1() {
-    object!(a, CxxVector<ordering_Key>, |a| {
-        temporary!(__tmp_7: Value<Box<[ ordering_Key ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_6: Value<CxxInitializerList<ordering_Key> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (a.clone()),
-            ((temporary!(
-                __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(
-                        __tmp_7 = Rc::new(RefCell::new(Box::new([
-                            ordering_Key { v: 1 },
-                            ordering_Key { v: 2 },
-                        ])))
-                    )
-                    .decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
-    object!(b, CxxVector<ordering_Key>, |b| {
-        temporary!(__tmp_9: Value<Box<[ ordering_Key ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_8: Value<CxxInitializerList<ordering_Key> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (b.clone()),
-            ((temporary!(
-                __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(
-                        __tmp_9 = Rc::new(RefCell::new(Box::new([
-                            ordering_Key { v: 1 },
-                            ordering_Key { v: 3 },
-                        ])))
-                    )
-                    .decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
-    object!(c, CxxVector<ordering_Key>, |c| {
-        temporary!(__tmp_11: Value<Box<[ ordering_Key ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_10: Value<CxxInitializerList<ordering_Key> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (c.clone()),
-            ((temporary!(
-                __tmp_10 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(
-                        __tmp_11 = Rc::new(RefCell::new(Box::new([
-                            ordering_Key { v: 1 },
-                            ordering_Key { v: 2 },
-                            ordering_Key { v: 0 },
-                        ])))
-                    )
-                    .decay(),
-                    3
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(a, CxxVector<ordering_Key>, |a| Constructor::constructor(
+        (a.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([
+                ordering_Key { v: 1 },
+                ordering_Key { v: 2 },
+            ]))))
+            .decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    object!(b, CxxVector<ordering_Key>, |b| Constructor::constructor(
+        (b.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([
+                ordering_Key { v: 1 },
+                ordering_Key { v: 3 },
+            ]))))
+            .decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    object!(c, CxxVector<ordering_Key>, |c| Constructor::constructor(
+        (c.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([
+                ordering_Key { v: 1 },
+                ordering_Key { v: 2 },
+                ordering_Key { v: 0 },
+            ]))))
+            .decay(),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     assert!(
         ((LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
@@ -194,40 +158,30 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(a, CxxVector<f64>, |a| {
-        temporary!(__tmp_13: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_12: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (a.clone()),
-            ((temporary!(
-                __tmp_12 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(
-                        __tmp_13 = Rc::new(RefCell::new(Box::new([((f32::NAN) as f64), 1_f64,])))
-                    )
-                    .decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
-    object!(b, CxxVector<f64>, |b| {
-        temporary!(__tmp_15: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_14: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (b.clone()),
-            ((temporary!(
-                __tmp_14 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(
-                        __tmp_15 = Rc::new(RefCell::new(Box::new([((f32::NAN) as f64), 2_f64,])))
-                    )
-                    .decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(a, CxxVector<f64>, |a| Constructor::constructor(
+        (a.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from(
+                [((f32::NAN) as f64), 1_f64,]
+            ))))
+            .decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    object!(b, CxxVector<f64>, |b| Constructor::constructor(
+        (b.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from(
+                [((f32::NAN) as f64), 2_f64,]
+            ))))
+            .decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     assert!(
         (((LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),

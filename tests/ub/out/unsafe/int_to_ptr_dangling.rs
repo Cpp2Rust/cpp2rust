@@ -15,9 +15,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: *mut i32 = Box::leak(Box::new([1, 2])).as_mut_ptr();
-    let mut i: usize = (p as usize);
+    let mut i: usize = ({ p } as usize);
     {
-        let __p = p;
+        let __p = { p };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -26,6 +26,6 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    return (*(i as *mut i32).offset((1) as isize));
+    return { (*({ i } as *mut i32).offset((1) as isize)) };
 }
 pub unsafe fn __cpp2rust_init_globals() {}

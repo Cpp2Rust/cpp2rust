@@ -19,16 +19,16 @@ pub struct Elem {
 }
 impl Elem {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Elem>>) {
         let other = (other.as_ptr() as *const Elem);
-        (&raw mut (*this).v).write((((*other).v) + (100)));
+        (&raw mut (*this).v).write((({ (*other).v }) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Elem>) {
         let other = (other.as_ptr() as *mut Elem);
-        (&raw mut (*this).v).write((((*other).v) + (1000)));
+        (&raw mut (*this).v).write((({ (*other).v }) + (1000)));
         (*other).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
@@ -59,33 +59,46 @@ unsafe fn main_0() -> i32 {
         Elem::constructor_1(&raw mut (*t).a, 1);
         Elem::constructor_1(&raw mut (*t).b, 2);
     });
-    let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
-    let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
+    let mut base_copies: i32 = { (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) };
+    let mut base_moves: i32 = { (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) };
     object!(__decomp_3, Two, |__decomp_3| {
         <Two as CopyConstructible>::copy_constructor(__decomp_3, LvalueRef::bind(&t))
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (base_moves)));
-    assert!(((__decomp_3.a.v) == (101)));
-    assert!(((__decomp_3.b.v) == (102)));
+    assert!(
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) })
+            == (({ base_copies }) + (2)))
+    );
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == ({ base_moves })));
+    assert!((({ __decomp_3.a.v }) == (101)));
+    assert!((({ __decomp_3.b.v }) == (102)));
     let __decomp_4: *mut Two = &mut t;
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
-    assert!((((*__decomp_4).a.v) == (1)));
+    assert!(
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) })
+            == (({ base_copies }) + (2)))
+    );
+    assert!((({ (*__decomp_4).a.v }) == (1)));
     (*__decomp_4).a.v = 50;
-    assert!(((t.a.v) == (50)));
+    assert!((({ t.a.v }) == (50)));
     object!(__decomp_5, Two, |__decomp_5| {
         <Two as MoveConstructible>::move_constructor(__decomp_5, RvalueRef::bind(&mut t))
     });
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
-    assert!(((__decomp_5.a.v) == (1050)));
-    assert!(((__decomp_5.b.v) == (1002)));
-    assert!(((t.a.v) == (-1_i32)));
-    let mut before_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
-    let mut before_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
+    assert!(
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) })
+            == (({ base_moves }) + (2)))
+    );
+    assert!((({ __decomp_5.a.v }) == (1050)));
+    assert!((({ __decomp_5.b.v }) == (1002)));
+    assert!((({ t.a.v }) == (-1_i32)));
+    let mut before_copies: i32 = { (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) };
+    let mut before_moves: i32 = { (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) };
     object!(__decomp_6, Two, |__decomp_6| make_two_2(__decomp_6,));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (before_copies)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
-    assert!(((__decomp_6.a.v) == (1)));
+    assert!(
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == ({ before_copies }))
+    );
+    assert!(
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == ({ before_moves }))
+    );
+    assert!((({ __decomp_6.a.v }) == (1)));
     let mut p: (Elem, Elem) = {
         temporary!(__tmp_0: Elem = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Elem = ZeroInitialization::zero_init());
@@ -114,7 +127,7 @@ unsafe fn main_0() -> i32 {
             },
         )
     };
-    before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
+    before_copies = { (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) };
     object!(__decomp_7, (Elem, Elem), |__decomp_7| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).0,
@@ -128,10 +141,11 @@ unsafe fn main_0() -> i32 {
     let x: *mut Elem = &mut *__decomp_7.get_mut::<0>();
     let y: *mut Elem = &mut *__decomp_7.get_mut::<1>();
     assert!(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before_copies) + (2)))
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) })
+            == (({ before_copies }) + (2)))
     );
-    assert!((((*x).v) == ((p.0.v) + (100))));
-    assert!((((*y).v) == ((p.1.v) + (100))));
+    assert!((({ (*x).v }) == (({ p.0.v }) + (100))));
+    assert!((({ (*y).v }) == (({ p.1.v }) + (100))));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

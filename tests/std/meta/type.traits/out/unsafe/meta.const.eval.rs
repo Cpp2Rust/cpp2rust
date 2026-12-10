@@ -12,9 +12,9 @@ pub unsafe fn pick_0() -> i32 {
 }
 pub unsafe fn test_1() {
     let compile_time: bool = true;
-    assert!(compile_time);
+    assert!({ compile_time });
     let mut run_time: bool = false;
-    assert!(!(run_time));
+    assert!(!({ run_time }));
     assert!(((pick_0()) == (2)));
 }
 pub fn main() {

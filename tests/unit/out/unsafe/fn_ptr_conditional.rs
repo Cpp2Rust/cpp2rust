@@ -8,19 +8,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn inc_0(mut x: i32) -> i32 {
-    return ((x) + (1));
+    return (({ x }) + (1));
 }
 pub unsafe fn dec_1(mut x: i32) -> i32 {
-    return ((x) - (1));
+    return (({ x }) - (1));
 }
 pub unsafe fn identity_2(mut x: i32) -> i32 {
-    return x;
+    return { x };
 }
 pub unsafe fn pick_3(mut mode: i32) -> Option<unsafe fn(i32) -> i32> {
-    return if ((mode) > (0)) {
+    return if (({ mode }) > (0)) {
         Some(inc_0)
     } else {
-        if ((mode) < (0)) {
+        if (({ mode }) < (0)) {
             Some(dec_1)
         } else {
             Some(identity_2)
@@ -28,12 +28,12 @@ pub unsafe fn pick_3(mut mode: i32) -> Option<unsafe fn(i32) -> i32> {
     };
 }
 pub unsafe fn apply_4(mut fn_: Option<unsafe fn(i32) -> i32>, mut x: i32) -> i32 {
-    let mut actual: Option<unsafe fn(i32) -> i32> = if !(fn_).is_none() {
-        fn_
+    let mut actual: Option<unsafe fn(i32) -> i32> = if !({ fn_ }).is_none() {
+        { fn_ }
     } else {
         Some(identity_2)
     };
-    return (actual).unwrap()(x);
+    return ({ actual }).unwrap()({ x });
 }
 pub fn main() {
     unsafe {

@@ -112,15 +112,15 @@ pub fn test_ipv4_literal_0() {
         } == 0)
     );
     assert!(({ (!((*res.borrow()).is_null())) }));
-    assert!(({ ((*res.borrow()).with(|__s| __s.ai_family) == libc::AF_INET) }));
-    assert!(({ ((*res.borrow()).with(|__s| __s.ai_socktype) == libc::SOCK_STREAM) }));
-    assert!(({ (((*res.borrow()).with(|__s| __s.ai_addrlen) as usize) == 16usize) }));
+    assert!(({ ({ (*res.borrow()).with(|__s| __s.ai_family) } == libc::AF_INET) }));
+    assert!(({ ({ (*res.borrow()).with(|__s| __s.ai_socktype) } == libc::SOCK_STREAM) }));
+    assert!(({ (({ (*res.borrow()).with(|__s| __s.ai_addrlen) } as usize) == 16usize) }));
     assert!(({ (!(((*res.borrow()).with(|__s| __s.ai_addr.clone())).is_null())) }));
     let mut sin: Ptr<libcc2rs::SockaddrIn> = (*res.borrow())
         .with(|__s| __s.ai_addr.clone())
         .reinterpret_cast::<libcc2rs::SockaddrIn>();
-    assert!(((sin.with(|__s| __s.sin_family) as i32) == libc::AF_INET));
-    let port_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    assert!((({ sin.with(|__s| __s.sin_family) } as i32) == libc::AF_INET));
+    let port_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ((8080 / 256) as u8),
         ((8080 % 256) as u8),
     ])));
@@ -130,7 +130,8 @@ pub fn test_ipv4_literal_0() {
             .memcmp(&(port_be.decay()).to_any(), 2_usize)
             == 0)
     );
-    let addr_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([127_u8, 0_u8, 0_u8, 1_u8])));
+    let addr_be: Value<Box<[u8]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([127_u8, 0_u8, 0_u8, 1_u8])));
     assert!(
         ((field_ptr!(sin, sin_addr))
             .to_any()
@@ -257,14 +258,14 @@ pub fn test_ipv6_literal_1() {
         } == 0)
     );
     assert!(({ (!((*res.borrow()).is_null())) }));
-    assert!(({ ((*res.borrow()).with(|__s| __s.ai_family) == libc::AF_INET6) }));
-    assert!(({ (((*res.borrow()).with(|__s| __s.ai_addrlen) as usize) == 28usize) }));
+    assert!(({ ({ (*res.borrow()).with(|__s| __s.ai_family) } == libc::AF_INET6) }));
+    assert!(({ (({ (*res.borrow()).with(|__s| __s.ai_addrlen) } as usize) == 28usize) }));
     assert!(({ (!(((*res.borrow()).with(|__s| __s.ai_addr.clone())).is_null())) }));
     let mut sin6: Ptr<libcc2rs::SockaddrIn6> = (*res.borrow())
         .with(|__s| __s.ai_addr.clone())
         .reinterpret_cast::<libcc2rs::SockaddrIn6>();
-    assert!(((sin6.with(|__s| __s.sin6_family) as i32) == libc::AF_INET6));
-    let port_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    assert!((({ sin6.with(|__s| __s.sin6_family) } as i32) == libc::AF_INET6));
+    let port_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ((443 / 256) as u8),
         ((443 % 256) as u8),
     ])));
@@ -274,7 +275,7 @@ pub fn test_ipv6_literal_1() {
             .memcmp(&(port_be.decay()).to_any(), 2_usize)
             == 0)
     );
-    let addr_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    let addr_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         1_u8,
     ])));
@@ -394,11 +395,12 @@ pub fn test_null_hints_2() {
         } == 0)
     );
     assert!(({ (!((*res.borrow()).is_null())) }));
-    assert!(({ ((*res.borrow()).with(|__s| __s.ai_family) == libc::AF_INET) }));
+    assert!(({ ({ (*res.borrow()).with(|__s| __s.ai_family) } == libc::AF_INET) }));
     let mut sin: Ptr<libcc2rs::SockaddrIn> = (*res.borrow())
         .with(|__s| __s.ai_addr.clone())
         .reinterpret_cast::<libcc2rs::SockaddrIn>();
-    let addr_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([127_u8, 0_u8, 0_u8, 1_u8])));
+    let addr_be: Value<Box<[u8]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([127_u8, 0_u8, 0_u8, 1_u8])));
     assert!(
         ((field_ptr!(sin, sin_addr))
             .to_any()

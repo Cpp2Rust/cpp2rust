@@ -22,12 +22,16 @@ pub struct Buffer {
 impl Buffer {
     pub unsafe fn constructor_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).data).write([0_i32; 4]);
-        (&raw mut (*this).size).write(size);
+        (&raw mut (*this).size).write({ size });
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (({ i }) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
+                    (*this).data[({ i }) as usize] = if (({ i }) < ({ size })) {
+                        { i }
+                    } else {
+                        -1_i32
+                    };
                 }
                 i.prefix_inc();
             }
@@ -37,12 +41,12 @@ impl Buffer {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Buffer>>) {
         let o = (o.as_ptr() as *const Buffer);
         (&raw mut (*this).data).write([0_i32; 4]);
-        (&raw mut (*this).size).write((*o).size);
+        (&raw mut (*this).size).write({ (*o).size });
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (({ i }) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[({ i }) as usize] = { (*o).data[({ i }) as usize] };
                 }
                 i.prefix_inc();
             }
@@ -53,13 +57,13 @@ impl Buffer {
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Buffer>) {
         let o = (o.as_ptr() as *mut Buffer);
         (&raw mut (*this).data).write([0_i32; 4]);
-        (&raw mut (*this).size).write((*o).size);
+        (&raw mut (*this).size).write({ (*o).size });
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (({ i }) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
-                    (*o).data[(i) as usize] = -1_i32;
+                    (*this).data[({ i }) as usize] = { (*o).data[({ i }) as usize] };
+                    (*o).data[({ i }) as usize] = -1_i32;
                 }
                 i.prefix_inc();
             }
@@ -77,15 +81,15 @@ impl Destructible for Buffer {
 impl CopyAssignable for Buffer {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Buffer>>) -> *mut Buffer {
         let o = (o.as_ptr() as *const Buffer);
-        if (((this).cast_const()) == (o)) {
+        if (((this).cast_const()) == ({ o })) {
             return &mut (*this);
         }
-        (*this).size = (*o).size;
+        (*this).size = { (*o).size };
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (({ i }) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[({ i }) as usize] = { (*o).data[({ i }) as usize] };
                 }
                 i.prefix_inc();
             }
@@ -97,16 +101,16 @@ impl CopyAssignable for Buffer {
 impl MoveAssignable for Buffer {
     unsafe fn move_assign(this: *mut Self, o: RvalueRef<Buffer>) -> *mut Buffer {
         let o = (o.as_ptr() as *mut Buffer);
-        if ((this) == (o)) {
+        if ((this) == ({ o })) {
             return &mut (*this);
         }
-        (*this).size = (*o).size;
+        (*this).size = { (*o).size };
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (4)) {
+            'loop_: while (({ i }) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
-                    (*o).data[(i) as usize] = -1_i32;
+                    (*this).data[({ i }) as usize] = { (*o).data[({ i }) as usize] };
+                    (*o).data[({ i }) as usize] = -1_i32;
                 }
                 i.prefix_inc();
             }
@@ -117,7 +121,7 @@ impl MoveAssignable for Buffer {
     }
 }
 pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {
-    object!(b, Buffer::constructor_1(size));
+    object!(b, Buffer::constructor_1({ size }));
     Buffer::constructor_3(__return, RvalueRef::bind(&mut b));
     return;
 }
@@ -132,42 +136,44 @@ unsafe fn main_0() -> i32 {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (0))
+            ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) }) == (2))
+                && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) }) == (1)))
+                && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) }) == (0))
         );
         b.data[(0) as usize] = 100;
-        assert!(((a.data[(0) as usize]) == (0)));
+        assert!((({ a.data[(0) as usize] }) == (0)));
         object!(c, Buffer::constructor_3(RvalueRef::bind(&mut a)));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (1))
+            (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) }) == (3))
+                && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) }) == (1))
         );
-        assert!(((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32)));
-        assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
+        assert!((({ a.size }) == (0)) && (({ a.data[(0) as usize] }) == (-1_i32)));
+        assert!((({ c.size }) == (4)) && (({ c.data[(3) as usize] }) == (3)));
         object!(d, Buffer, |d| make_3(d, 2,));
         assert!(
-            ((d.size) == (2)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (2))
+            (({ d.size }) == (2))
+                && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) }) == (2))
         );
         assign!(d = b);
         assert!(
-            (((d.size) == (4)) && ((d.data[(0) as usize]) == (100)))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
+            ((({ d.size }) == (4)) && (({ d.data[(0) as usize] }) == (100)))
+                && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) }) == (2))
         );
         assign!(d = RvalueRef(c));
         assert!(
-            (((d.data[(0) as usize]) == (0)) && ((c.size) == (0)))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
+            ((({ d.data[(0) as usize] }) == (0)) && (({ c.size }) == (0)))
+                && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) }) == (3))
         );
         ({
             let _o: *mut Buffer = &mut d;
             assign!(d = RvalueRef(*_o))
         });
         assert!(
-            ((d.size) == (4)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
+            (({ d.size }) == (4))
+                && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) }) == (3))
         );
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (0)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) }) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

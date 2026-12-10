@@ -21,7 +21,7 @@ impl A {
         this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
     }
 }
 impl Default for A {
@@ -59,20 +59,20 @@ pub struct NoDefault {
 }
 impl NoDefault {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
     }
 }
 pub fn used_0(mut x: A) -> i32 {
-    return x.v;
+    return { x.v };
 }
 pub fn used_1(mut x: B) -> i32 {
-    return x.v;
+    return { x.v };
 }
 pub fn scaled_2(mut x: A, mut n: i32) -> i32 {
-    return (x.v * n);
+    return ({ x.v } * { n });
 }
 pub fn always_given_3(mut x: NoDefault) -> i32 {
-    return x.v;
+    return { x.v };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -85,10 +85,10 @@ pub struct S_NoDefault_ {
 }
 impl S_NoDefault_ {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
     }
     pub fn get(this: Ptr<Self>, mut t: NoDefault) -> i32 {
-        return (this.with(|__s| __s.v) + t.v);
+        return ({ this.with(|__s| __s.v) } + { t.v });
     }
 }
 pub fn main() {

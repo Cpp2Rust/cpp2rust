@@ -18,7 +18,7 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_0 = { (ssloc.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_1 = { (slen.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>({ fd }) {
                 Ok(__ss) => {
                     Sockaddr::encode(&__ss, &__tmp_0, &__tmp_1);
                     0
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_2 = { (sin.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_3 = { (inlen.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>({ fd }) {
                 Ok(__ss) => {
                     Sockaddr::encode(&__ss, &__tmp_2, &__tmp_3);
                     0

@@ -32,32 +32,32 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: *mut Pair = (Box::leak(Box::new(Pair { x: 1, y: 2 })) as *mut Pair);
-    let mut out: i32 = (((*p).x) + ((*p).y));
+    let mut out: i32 = (({ (*{ p }).x }) + ({ (*{ p }).y }));
     {
-        let __p = p;
+        let __p = { p };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    assert!(((out) == (3)));
+    assert!((({ out }) == (3)));
     let mut t: Triple = Triple {
         a: 1,
         b: 0_i32,
         p: <Pair>::default(),
     };
-    assert!(((t.a) == (1)));
-    assert!(((t.b) == (0)));
-    assert!(((t.p.x) == (0)) && ((t.p.y) == (0)));
+    assert!((({ t.a }) == (1)));
+    assert!((({ t.b }) == (0)));
+    assert!((({ t.p.x }) == (0)) && (({ t.p.y }) == (0)));
     let mut q: *mut Triple = (Box::leak(Box::new(Triple {
         a: 2,
         b: 3,
         p: <Pair>::default(),
     })) as *mut Triple);
-    assert!((((*q).a) == (2)));
-    assert!((((*q).b) == (3)));
-    assert!((((*q).p.x) == (0)) && (((*q).p.y) == (0)));
+    assert!((({ (*{ q }).a }) == (2)));
+    assert!((({ (*{ q }).b }) == (3)));
+    assert!((({ (*{ q }).p.x }) == (0)) && (({ (*{ q }).p.y }) == (0)));
     {
-        let __p = q;
+        let __p = { q };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }

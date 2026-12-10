@@ -25,19 +25,19 @@ pub struct Movable {
 }
 impl Movable {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
+        field!(this, x).write({ x });
+        field!(this, y).write({ y });
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Movable>>) {
         let other = other.as_pointer();
-        field!(this, x).write(other.with(|__s| __s.x));
-        field!(this, y).write(other.with(|__s| __s.y));
+        field!(this, x).write({ other.with(|__s| __s.x) });
+        field!(this, y).write({ other.with(|__s| __s.y) });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable>) {
         let other = other.as_pointer();
-        field!(this, x).write(other.with(|__s| __s.x));
-        field!(this, y).write(other.with(|__s| __s.y));
+        field!(this, x).write({ other.with(|__s| __s.x) });
+        field!(this, y).write({ other.with(|__s| __s.y) });
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
@@ -87,39 +87,31 @@ fn main_0() -> i32 {
         __decomp_2,
         Movable::constructor_3(RvalueRef::bind(m.as_pointer()))
     );
-    assert!((moves_1.with(|rc| *rc.borrow()) == 1));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    assert!(({ (*__decomp_2.borrow()).x } == 3));
-    assert!(({ (*__decomp_2.borrow()).y } == 4));
-    assert!(({ (*m.borrow()).x } == 0));
-    assert!(({ (*m.borrow()).y } == 0));
+    assert!(({ moves_1.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
+    assert!(({ { (*__decomp_2.borrow()).x } } == 3));
+    assert!(({ { (*__decomp_2.borrow()).y } } == 4));
+    assert!(({ { (*m.borrow()).x } } == 0));
+    assert!(({ { (*m.borrow()).y } } == 0));
     object!(h, Holder, |h| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            Constructor::constructor(
-                (field_ptr!(h.clone(), xs)),
-                ((temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
-                        3
-                    )))
-                ))
-                .bind_parameter_object(),),
-            );
-            Constructor::constructor(
-                (field_ptr!(h.clone(), ys)),
-                ((temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5,])))).decay(),
-                        2
-                    )))
-                ))
-                .bind_parameter_object(),),
-            );
-        }
+        Constructor::constructor(
+            (field_ptr!(h.clone(), xs)),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                3,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
+        );
+        Constructor::constructor(
+            (field_ptr!(h.clone(), ys)),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
+                2,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
+        );
     });
     object!(__decomp_3, Holder, |__decomp_3| ({
         Holder::extract(h.as_pointer(), __decomp_3.clone())
@@ -131,20 +123,22 @@ fn main_0() -> i32 {
         (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue_const()) == 2_usize)
     );
     assert!(
-        ((CxxVector::element(
-            (field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue(),
-            2_usize
-        )
-        .read())
-            == 3)
+        ({
+            (CxxVector::element(
+                (field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue(),
+                2_usize,
+            )
+            .read())
+        } == 3)
     );
     assert!(
-        ((CxxVector::element(
-            (field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue(),
-            0_usize
-        )
-        .read())
-            == 4)
+        ({
+            (CxxVector::element(
+                (field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue(),
+                0_usize,
+            )
+            .read())
+        } == 4)
     );
     assert!(CxxVector::empty(
         (field_ptr!(h.as_pointer(), xs)).bind_lvalue_const()

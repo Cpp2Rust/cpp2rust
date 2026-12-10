@@ -35,18 +35,18 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Counted>>) {
         let other = (other.as_ptr() as *const Counted);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*this).value).write((({ (*other).value }) + (100)));
     }
 }
 pub unsafe fn twice_0(v: *const i64) -> i64 {
-    return ((*v) * (2_i64));
+    return (({ (*v) }) * (2_i64));
 }
 pub unsafe fn sum_1(p: *const Pair) -> i32 {
-    return (((*p).first) + ((*p).second));
+    return (({ (*p).first }) + ({ (*p).second }));
 }
 pub fn main() {
     unsafe {
@@ -58,10 +58,10 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 1;
     let mut y: i32 = {
         x = 2;
-        ((x) + (1))
+        (({ x }) + (1))
     };
-    assert!(((x) == (2)));
-    assert!(((y) == (3)));
+    assert!((({ x }) == (2)));
+    assert!((({ y }) == (3)));
     let mut z: i32 = {
         {
             1;
@@ -69,17 +69,19 @@ unsafe fn main_0() -> i32 {
         };
         3
     };
-    assert!(((z) == (3)));
+    assert!((({ z }) == (3)));
     let mut counter: i32 = 0;
     let mut w: i32 = {
         {
-            counter.postfix_inc();
-            counter.postfix_inc()
-        };
-        counter
+            {
+                counter.postfix_inc();
+                counter.postfix_inc()
+            };
+            counter
+        }
     };
-    assert!(((counter) == (2)));
-    assert!(((w) == (2)));
+    assert!((({ counter }) == (2)));
+    assert!((({ w }) == (2)));
     let mut a: i32 = 0;
     let mut b: i32 = 0;
     if {
@@ -87,22 +89,18 @@ unsafe fn main_0() -> i32 {
             a = 1;
             b = 2
         };
-        (((a) + (b)) > (0))
+        ((({ a }) + ({ b })) > (0))
     } {
-        assert!(((a) == (1)));
-        assert!(((b) == (2)));
+        assert!((({ a }) == (1)));
+        assert!((({ b }) == (2)));
     }
-    object!(v1, CxxVector<i32>, |v1| {
-        temporary!(__tmp_1: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (v1),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1, 2,]) as *const i32), 2)
-            ))
-            .bind_parameter_object(),),
+    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
+        (v1),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     object!(
         v2,
         CxxVector<i32>,
@@ -115,14 +113,8 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const()
         )
     );
-    {
-        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v2).bind_lvalue(),
-            (temporary!(__tmp_2 = 3)).bind_rvalue(),
-        )
-    };
-    assert!(((a) == (5)));
+    CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
+    assert!((({ a }) == (5)));
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
     let mut p1: Pair = Pair {
@@ -134,14 +126,14 @@ unsafe fn main_0() -> i32 {
         p1
     };
     p2.first = 10;
-    assert!(((p1.first) == (1)));
-    assert!(((p2.first) == (10)));
+    assert!((({ p1.first }) == (1)));
+    assert!((({ p2.first }) == (10)));
     {
-        temporary!(__tmp_3: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i64 = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_3 = (a as i64));
-                twice_0(&mut __tmp_3)
+                temporary!(__tmp_0 = ({ a } as i64));
+                twice_0(&mut __tmp_0)
             }) == (10_i64))
         )
     };
@@ -153,13 +145,13 @@ unsafe fn main_0() -> i32 {
             })),
         )) == (3))
     );
-    assert!(((a) == (7)));
+    assert!((({ a }) == (7)));
     object!(c, Counted, |c| {
         a = 8;
         Counted::constructor_1(c, 4)
     });
-    assert!(((a) == (8)));
-    assert!(((c.value) == (4)));
+    assert!((({ a }) == (8)));
+    assert!((({ c.value }) == (4)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

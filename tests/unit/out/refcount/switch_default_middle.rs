@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn default_middle_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { x } {
+        match { { x } } {
             __v if __v == 1 => {
                 r = 1;
                 break 'switch;
@@ -24,7 +24,7 @@ pub fn default_middle_0(mut x: i32) -> i32 {
             }
         }
     };
-    return r;
+    return { r };
 }
 pub fn main() {
     __cpp2rust_init_globals();

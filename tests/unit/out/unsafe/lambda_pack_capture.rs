@@ -11,13 +11,13 @@ pub unsafe fn sum_0() -> i32 {
     return 0;
 }
 pub unsafe fn sum_1(mut t: i32, mut u_1: i32, mut u_2: i32) -> i32 {
-    return ((t) + (sum_2(u_1, u_2)));
+    return (({ t }) + (sum_2({ u_1 }, { u_2 })));
 }
 pub unsafe fn sum_2(mut t: i32, mut u: i32) -> i32 {
-    return ((t) + (sum_3(u)));
+    return (({ t }) + (sum_3({ u })));
 }
 pub unsafe fn sum_3(mut t: i32) -> i32 {
-    return ((t) + (sum_0()));
+    return (({ t }) + (sum_0()));
 }
 pub unsafe fn by_value_4() -> i32 {
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
@@ -31,12 +31,12 @@ pub unsafe fn by_value_4() -> i32 {
 pub unsafe fn by_value_5(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
-            let t_0: i32 = t_0;
-            let t_1: i32 = t_1;
-            let t_2: i32 = t_2;
+            let t_0: i32 = { t_0 };
+            let t_1: i32 = { t_1 };
+            let t_2: i32 = { t_2 };
         },
         || -> i32 {
-            return sum_1(t_0, t_1, t_2);
+            return sum_1({ t_0 }, { t_1 }, { t_2 });
         }
     );
     {
@@ -66,17 +66,17 @@ pub unsafe fn by_ref_6(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
         }
     );
     f.call();
-    return sum_1(t_0, t_1, t_2);
+    return sum_1({ t_0 }, { t_1 }, { t_2 });
 }
 pub unsafe fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
-            let xs_0: i32 = ((t_0) + (1));
-            let xs_1: i32 = ((t_1) + (1));
-            let xs_2: i32 = ((t_2) + (1));
+            let xs_0: i32 = (({ t_0 }) + (1));
+            let xs_1: i32 = (({ t_1 }) + (1));
+            let xs_2: i32 = (({ t_2 }) + (1));
         },
         || -> i32 {
-            return sum_1(xs_0, xs_1, xs_2);
+            return sum_1({ xs_0 }, { xs_1 }, { xs_2 });
         }
     );
     return f.call();
@@ -84,11 +84,11 @@ pub unsafe fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
 pub unsafe fn implicit_8(mut t_0: i32, mut t_1: i32) -> i32 {
     return lambda!(
         {
-            let t_0: i32 = t_0;
-            let t_1: i32 = t_1;
+            let t_0: i32 = { t_0 };
+            let t_1: i32 = { t_1 };
         },
         || -> i32 {
-            return sum_2(t_0, t_1);
+            return sum_2({ t_0 }, { t_1 });
         }
     )
     .call();

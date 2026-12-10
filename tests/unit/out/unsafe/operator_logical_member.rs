@@ -16,20 +16,20 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_not(this: *const Self) -> bool {
-        return (((*this).v) == (0));
+        return (({ (*this).v }) == (0));
     }
     pub unsafe fn operator_and(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) != (0)) && (((*o).v) != (0));
+        return (({ (*this).v }) != (0)) && (({ (*o).v }) != (0));
     }
     pub unsafe fn operator_or(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) != (0)) || (((*o).v) != (0));
+        return (({ (*this).v }) != (0)) || (({ (*o).v }) != (0));
     }
 }
 operators!(
     S,
     logical_not = |__lhs| -> bool { S::operator_not(&raw const (*__lhs),) },
-    logical_and = |__lhs, __rhs| -> bool { S::operator_and(&raw const (*__lhs), __rhs,) },
-    logical_or = |__lhs, __rhs| -> bool { S::operator_or(&raw const (*__lhs), __rhs,) },
+    logical_and = |__lhs, __rhs| -> bool { S::operator_and(&raw const (*__lhs), { __rhs },) },
+    logical_or = |__lhs, __rhs| -> bool { S::operator_or(&raw const (*__lhs), { __rhs },) },
 );
 pub fn main() {
     unsafe {

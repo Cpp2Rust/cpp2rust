@@ -20,29 +20,29 @@ pub struct Key {
 }
 impl Key {
     pub unsafe fn constructor_1(this: *mut Self, mut k: i32) {
-        (&raw mut (*this).k).write(k);
+        (&raw mut (*this).k).write({ k });
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Key>>) {
         let o = (o.as_ptr() as *const Key);
-        (&raw mut (*this).k).write((*o).k);
+        (&raw mut (*this).k).write({ (*o).k });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Key>) {
         let o = (o.as_ptr() as *mut Key);
-        (&raw mut (*this).k).write((*o).k);
+        (&raw mut (*this).k).write({ (*o).k });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
     pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
-        return (((*this).k) < ((*o).k));
+        return (({ (*this).k }) < ({ (*o).k }));
     }
 }
 operators!(
     Key,
-    is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), __rhs,) },
+    is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), { __rhs },) },
 );
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
-    Key::constructor_1(__return, k);
+    Key::constructor_1(__return, { k });
     return;
 }
 pub fn main() {
@@ -60,29 +60,29 @@ unsafe fn main_0() -> i32 {
     object!(c, Key::constructor_1(3));
     (*m.subscript(&a, || 0_i32)) = 10;
     ok = ((ok as i32)
-        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)) as i32))
+        & ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (1)) as i32))
         != 0;
     (*m.subscript(&b, || 0_i32)) = 20;
     ok = ((ok as i32)
-        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
+        & ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (2)) as i32))
         != 0;
     (*m.subscript(&a, || 0_i32)) = 11;
     ok = ((ok as i32)
-        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
+        & ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (2)) as i32))
         != 0;
     {
         temporary!(__tmp_0: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
-            & ((((*Indirection::indirection(
-                (temporary!(__tmp_0 = m.find(&a))).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .1) == (11)) as i32))
+            & ((({
+                (*Indirection::indirection((temporary!(__tmp_0 = m.find(&a))).bind_lvalue_const())
+                    .as_ptr())
+                .1
+            }) == (11)) as i32))
             != 0
     };
-    ok = ((ok as i32) & ((((*m.get(&b).expect("out of range!")).1) == (20)) as i32)) != 0;
+    ok = ((ok as i32) & ((({ ((*m.get(&b).expect("out of range!")).1) }) == (20)) as i32)) != 0;
     ok = ((ok as i32)
-        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
+        & ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (2)) as i32))
         != 0;
     {
         temporary!(__tmp_1: Key = ZeroInitialization::zero_init());
@@ -99,17 +99,17 @@ unsafe fn main_0() -> i32 {
         )) = 41
     };
     ok = ((ok as i32)
-        & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)))
+        & ((((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)) }) == (2))
+            && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == (1)))
+            && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (2)))
             as i32))
         != 0;
     (*m.subscript_move(&mut c, || 0_i32)) = 30;
     (*m.subscript_move(&mut c, || 0_i32)) = 31;
     ok = ((ok as i32)
-        & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)))
-            && ((c.k) == (3))) as i32))
+        & ((((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == (2))
+            && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (2)))
+            && (({ c.k }) == (3))) as i32))
         != 0;
     ok = ((ok as i32) & (((m.len()) == (4_usize)) as i32)) != 0;
     {
@@ -122,8 +122,8 @@ unsafe fn main_0() -> i32 {
         )) += 1
     };
     ok = ((ok as i32)
-        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2))
-            && ((*m.subscript(&a, || 0_i32)) == (12))) as i32))
+        & (((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (2))
+            && (({ (*m.subscript(&a, || 0_i32)) }) == (12))) as i32))
         != 0;
     let mut first: *const Key = {
         temporary!(__tmp_4: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
@@ -139,7 +139,7 @@ unsafe fn main_0() -> i32 {
         )) = 0
     };
     ok = ((ok as i32)
-        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
+        & ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == (3)) as i32))
         != 0;
     {
         temporary!(__tmp_6: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
@@ -149,15 +149,16 @@ unsafe fn main_0() -> i32 {
             )
             .as_ptr())
             .0 as *const Key)
-                == (first)) as i32))
+                == ({ first })) as i32))
             != 0
     };
     object!(n, Map<Key, (Key, i32)> , |n| CopyConstructible::copy_constructor((n), (&raw const *& mut m ).bind_lvalue_const()) );
     ok = ((ok as i32)
-        & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
+        & ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == ((2) + (5)))
+            as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((n.len()) == (5_usize)) && ((*n.subscript(&a, || 0_i32)) == (12))) as i32))
+        & ((((n.len()) == (5_usize)) && (({ (*n.subscript(&a, || 0_i32)) }) == (12))) as i32))
         != 0;
     m.erase(&m.find(&a));
     ok = ((ok as i32) & (((m.erase_key(&b)) == (1_usize)) as i32)) != 0;
@@ -173,8 +174,8 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     ok = ((ok as i32)
-        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (7))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)))
+        & (((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (7))
+            && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == (3)))
             as i32))
         != 0;
     ok = ((ok as i32) & ((((m.len()) == (2_usize)) && ((n.len()) == (5_usize))) as i32)) != 0;
@@ -182,23 +183,23 @@ unsafe fn main_0() -> i32 {
     {
         'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
             let entry: *const (Key, i32) =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-            sum += (((*entry).0.k) * ((*entry).1));
+                &(*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr());
+            sum += (({ (*entry).0.k }) * ({ (*entry).1 }));
         }
     }
-    ok = ((ok as i32) & (((sum) == (((3) * (31)) + ((4) * (41)))) as i32)) != 0;
+    ok = ((ok as i32) & ((({ sum }) == (((3) * (31)) + ((4) * (41)))) as i32)) != 0;
     ok = ((ok as i32)
-        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (7))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)))
+        & (((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (7))
+            && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == (3)))
             as i32))
         != 0;
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)),
+        ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }),
+        ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }),
+        ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)) }),
     );
-    return if ok { 0 } else { 1 };
+    return if { ok } { 0 } else { 1 };
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

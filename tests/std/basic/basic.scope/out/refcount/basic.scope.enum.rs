@@ -21,7 +21,7 @@ pub fn test_1() {
     assert!(((p1_enumerator_initializer_finds_earlier_enumerator_Step_first as i32) == 2));
     assert!(((p1_enumerator_initializer_finds_earlier_enumerator_Step_second as i32) == 10));
     assert!(((p1_enumerator_initializer_finds_earlier_enumerator_Stride_single as i32) == 101));
-    assert!((first_0.with(|rc| *rc.borrow()) == 100));
+    assert!(({ first_0.with(|rc| *rc.borrow()) } == 100));
 }
 pub type p1_scoped_enumerator_does_not_hide_outer_name_Power = i32;
 pub const p1_scoped_enumerator_does_not_hide_outer_name_Power_off:
@@ -32,12 +32,12 @@ thread_local!(
     pub static off_2: Value<i32> = Rc::new(RefCell::new(40));
 );
 pub fn test_3() {
-    assert!((off_2.with(|rc| *rc.borrow()) == 40));
+    assert!(({ off_2.with(|rc| *rc.borrow()) } == 40));
     assert!(((p1_scoped_enumerator_does_not_hide_outer_name_Power_off as i32) == 3));
     off_2.with(|rc| {
         *rc.borrow_mut() += (p1_scoped_enumerator_does_not_hide_outer_name_Power_on as i32)
     });
-    assert!((off_2.with(|rc| *rc.borrow()) == 48));
+    assert!(({ off_2.with(|rc| *rc.borrow()) } == 48));
     assert!(((p1_scoped_enumerator_does_not_hide_outer_name_Power_off as i32) == 3));
 }
 pub fn main() {

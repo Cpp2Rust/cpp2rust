@@ -1288,6 +1288,9 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   }
 
   case clang::CastKind::CK_NoOp:
+    if (expr->isPRValue() && sub_expr->isGLValue()) {
+      break;
+    }
     Convert(sub_expr);
     return false;
 
@@ -1645,7 +1648,7 @@ void ConverterRefCount::ConvertArrayInitList(clang::InitListExpr *expr) {
     break;
   case ConversionKind::Pointee:
   case ConversionKind::FullRefCount:
-    StrCat("Box::new(");
+    StrCat("Box::<[_]>::from(");
     Converter::ConvertArrayInitList(expr);
     StrCat(')');
     break;
@@ -2035,8 +2038,7 @@ bool ConverterRefCount::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
   if (BuildsInStorage(expr)) {
     return Converter::VisitArrayInitLoopExpr(expr);
   }
-  // Arrays are boxed slices, also when they are elements of arrays.
-  StrCat(array_init_indices_.empty() ? "Box::new" : "Box::<[_]>::from");
+  StrCat("Box::<[_]>::from");
   PushParen outer(*this);
   PushConversionKind push(*this, ConversionKind::Unboxed);
   return Converter::VisitArrayInitLoopExpr(expr);
@@ -2046,7 +2048,7 @@ void ConverterRefCount::ConvertArrayCXXConstructExpr(
     clang::CXXConstructExpr *expr) {
   bool boxed = getConversionKind() != ConversionKind::Unboxed;
   if (boxed) {
-    StrCat("Box::new");
+    StrCat("Box::<[_]>::from");
   }
   PushParen outer(*this, boxed);
   StrCat(std::format("std::array::from_fn::<_, {}, _>",
@@ -2144,7 +2146,7 @@ bool ConverterRefCount::VisitImplicitValueInitExpr(
   }
   PushConversionKind push(*this, ConversionKind::Unboxed);
   if (ctx_.getAsConstantArrayType(expr->getType())) {
-    StrCat("Box::new(");
+    StrCat("Box::<[_]>::from(");
     Converter::VisitImplicitValueInitExpr(expr);
     StrCat(')');
     MarkFresh();

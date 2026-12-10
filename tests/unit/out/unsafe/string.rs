@@ -23,7 +23,7 @@ pub unsafe fn counted_string_0(__return: *mut Vec<libc::c_char>, calls: *mut i32
 }
 pub unsafe fn counted_ref_1(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
     (*calls).prefix_inc();
-    return s;
+    return { s };
 }
 pub fn main() {
     unsafe {
@@ -48,11 +48,11 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut s1, |__p| unsafe { Destructible::destroy(__p) });
     assert!(((s1.len() - 1) == (5_usize)));
     assert!(((s1.len() - 1) == (s1.len() - 1)));
-    assert!(((s1[(0_usize)] as i32) == (('h' as libc::c_char) as i32)));
-    assert!(((s1[(1_usize)] as i32) == (('e' as libc::c_char) as i32)));
-    assert!(((s1[(2_usize)] as i32) == (('l' as libc::c_char) as i32)));
-    assert!(((s1[(3_usize)] as i32) == (('l' as libc::c_char) as i32)));
-    assert!(((s1[(4_usize)] as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ s1[(0_usize)] } as i32) == (('h' as libc::c_char) as i32)));
+    assert!((({ s1[(1_usize)] } as i32) == (('e' as libc::c_char) as i32)));
+    assert!((({ s1[(2_usize)] } as i32) == (('l' as libc::c_char) as i32)));
+    assert!((({ s1[(3_usize)] } as i32) == (('l' as libc::c_char) as i32)));
+    assert!((({ s1[(4_usize)] } as i32) == (('o' as libc::c_char) as i32)));
     assert!(
         s1 == {
             std::slice::from_raw_parts(
@@ -90,11 +90,11 @@ unsafe fn main_0() -> i32 {
         })
     );
     let mut p1: *const libc::c_char = (s1.as_mut_ptr()).cast_const();
-    assert!((((*p1.offset((0) as isize)) as i32) == (('h' as libc::c_char) as i32)));
-    assert!((((*p1.offset((1) as isize)) as i32) == (('e' as libc::c_char) as i32)));
-    assert!((((*p1.offset((2) as isize)) as i32) == (('l' as libc::c_char) as i32)));
-    assert!((((*p1.offset((3) as isize)) as i32) == (('l' as libc::c_char) as i32)));
-    assert!((((*p1.offset((4) as isize)) as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ (*{ p1 }.offset((0) as isize)) } as i32) == (('h' as libc::c_char) as i32)));
+    assert!((({ (*{ p1 }.offset((1) as isize)) } as i32) == (('e' as libc::c_char) as i32)));
+    assert!((({ (*{ p1 }.offset((2) as isize)) } as i32) == (('l' as libc::c_char) as i32)));
+    assert!((({ (*{ p1 }.offset((3) as isize)) } as i32) == (('l' as libc::c_char) as i32)));
+    assert!((({ (*{ p1 }.offset((4) as isize)) } as i32) == (('o' as libc::c_char) as i32)));
     let mut s2: Vec<libc::c_char> = vec![('a' as libc::c_char); (10_usize) as usize]
         .iter()
         .cloned()
@@ -105,11 +105,12 @@ unsafe fn main_0() -> i32 {
     let mut p2: *const libc::c_char = (s2.as_mut_ptr()).cast_const();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (s2.len() - 1)) {
+        'loop_: while (({ i } as usize) < (s2.len() - 1)) {
             'for_body: {
                 assert!(
-                    (((*p2.offset((i) as isize)) as i32) == (('a' as libc::c_char) as i32))
-                        && ((s2[(i as usize)] as i32) == (('a' as libc::c_char) as i32))
+                    (({ (*{ p2 }.offset(({ i }) as isize)) } as i32)
+                        == (('a' as libc::c_char) as i32))
+                        && (({ s2[({ i } as usize)] } as i32) == (('a' as libc::c_char) as i32))
                 );
             }
             i.prefix_inc();
@@ -119,15 +120,16 @@ unsafe fn main_0() -> i32 {
     assert!(((s2.len() - 1) == (s2.len() - 1)));
     s2[(0_usize)] = ('b' as libc::c_char);
     s2[(1_usize)] = ('c' as libc::c_char);
-    assert!(((s2[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((s2[(1_usize)] as i32) == (('c' as libc::c_char) as i32)));
+    assert!((({ s2[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ s2[(1_usize)] } as i32) == (('c' as libc::c_char) as i32)));
     {
         let mut i: u32 = 2_u32;
-        'loop_: while ((i as usize) < (s2.len() - 1)) {
+        'loop_: while (({ i } as usize) < (s2.len() - 1)) {
             'for_body: {
                 assert!(
-                    (((*p2.offset((i) as isize)) as i32) == (('a' as libc::c_char) as i32))
-                        && ((s2[(i as usize)] as i32) == (('a' as libc::c_char) as i32))
+                    (({ (*{ p2 }.offset(({ i }) as isize)) } as i32)
+                        == (('a' as libc::c_char) as i32))
+                        && (({ s2[({ i } as usize)] } as i32) == (('a' as libc::c_char) as i32))
                 );
             }
             i.prefix_inc();
@@ -150,9 +152,12 @@ unsafe fn main_0() -> i32 {
     let mut p3: *const libc::c_char = (s3.as_mut_ptr()).cast_const();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (s3.len() - 1)) {
+        'loop_: while (({ i } as usize) < (s3.len() - 1)) {
             'for_body: {
-                assert!((((*p3.offset((i) as isize)) as i32) == (s3[(i as usize)] as i32)));
+                assert!(
+                    (({ (*{ p3 }.offset(({ i }) as isize)) } as i32)
+                        == ({ s3[({ i } as usize)] } as i32))
+                );
             }
             i.prefix_inc();
         }
@@ -182,9 +187,12 @@ unsafe fn main_0() -> i32 {
     let mut p4: *const libc::c_char = (s4.as_mut_ptr()).cast_const();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (s4.len() - 1)) {
+        'loop_: while (({ i } as usize) < (s4.len() - 1)) {
             'for_body: {
-                assert!((((*p4.offset((i) as isize)) as i32) == (s4[(i as usize)] as i32)));
+                assert!(
+                    (({ (*{ p4 }.offset(({ i }) as isize)) } as i32)
+                        == ({ s4[({ i } as usize)] } as i32))
+                );
             }
             i.prefix_inc();
         }
@@ -208,9 +216,12 @@ unsafe fn main_0() -> i32 {
     let mut p5: *const libc::c_char = (s5.as_mut_ptr()).cast_const();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (s5.len() - 1)) {
+        'loop_: while (({ i } as usize) < (s5.len() - 1)) {
             'for_body: {
-                assert!((((*p5.offset((i) as isize)) as i32) == (s5[(i as usize)] as i32)));
+                assert!(
+                    (({ (*{ p5 }.offset(({ i }) as isize)) } as i32)
+                        == ({ s5[({ i } as usize)] } as i32))
+                );
             }
             i.prefix_inc();
         }
@@ -234,9 +245,9 @@ unsafe fn main_0() -> i32 {
     let _dtor_string =
         std::mem::DropGuard::new(&raw mut string, |__p| unsafe { Destructible::destroy(__p) });
     assert!(((string.len() - 1) == (3_usize)));
-    assert!(((string[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((string[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((string[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
+    assert!((({ string[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ string[(1_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ string[(2_usize)] } as i32) == (('r' as libc::c_char) as i32)));
     assert!(
         string == {
             std::slice::from_raw_parts(
@@ -252,9 +263,9 @@ unsafe fn main_0() -> i32 {
         string.push(0)
     };
     assert!(((string.len() - 1) == (3_usize)));
-    assert!(((string[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((string[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((string[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
+    assert!((({ string[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ string[(1_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ string[(2_usize)] } as i32) == (('r' as libc::c_char) as i32)));
     assert!(
         string == {
             std::slice::from_raw_parts(
@@ -270,15 +281,15 @@ unsafe fn main_0() -> i32 {
         string.push(0)
     };
     assert!(((string.len() - 1) == (5_usize)));
-    assert!(((string[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((string[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((string[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
-    assert!(((string[(3_usize)] as i32) == (0)));
-    assert!(((string[(4_usize)] as i32) == (0)));
+    assert!((({ string[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ string[(1_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ string[(2_usize)] } as i32) == (('r' as libc::c_char) as i32)));
+    assert!((({ string[(3_usize)] } as i32) == (0)));
+    assert!((({ string[(4_usize)] } as i32) == (0)));
     string[(3_usize)] = ('a' as libc::c_char);
     string[(4_usize)] = ('b' as libc::c_char);
-    assert!(((string[(3_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((string[(4_usize)] as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ string[(3_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ string[(4_usize)] } as i32) == (('b' as libc::c_char) as i32)));
     string[(3_usize)] = (0 as libc::c_char);
     string[(4_usize)] = (0 as libc::c_char);
     {
@@ -287,10 +298,10 @@ unsafe fn main_0() -> i32 {
         string.push(0)
     };
     assert!(((string.len() - 1) == (4_usize)));
-    assert!(((string[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((string[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((string[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
-    assert!(((string[(3_usize)] as i32) == (0)));
+    assert!((({ string[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ string[(1_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ string[(2_usize)] } as i32) == (('r' as libc::c_char) as i32)));
+    assert!((({ string[(3_usize)] } as i32) == (0)));
     let mut result: Vec<libc::c_char> = {
         let mut __tmp2 = (string).clone();
         __tmp2.pop();
@@ -304,14 +315,14 @@ unsafe fn main_0() -> i32 {
     let _dtor_result =
         std::mem::DropGuard::new(&raw mut result, |__p| unsafe { Destructible::destroy(__p) });
     assert!(((result.len() - 1) == (8_usize)));
-    assert!(((result[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((result[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((result[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
-    assert!(((result[(3_usize)] as i32) == (0)));
-    assert!(((result[(4_usize)] as i32) == ((' ' as libc::c_char) as i32)));
-    assert!(((result[(5_usize)] as i32) == (('f' as libc::c_char) as i32)));
-    assert!(((result[(6_usize)] as i32) == (('o' as libc::c_char) as i32)));
-    assert!(((result[(7_usize)] as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ result[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ result[(1_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ result[(2_usize)] } as i32) == (('r' as libc::c_char) as i32)));
+    assert!((({ result[(3_usize)] } as i32) == (0)));
+    assert!((({ result[(4_usize)] } as i32) == ((' ' as libc::c_char) as i32)));
+    assert!((({ result[(5_usize)] } as i32) == (('f' as libc::c_char) as i32)));
+    assert!((({ result[(6_usize)] } as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ result[(7_usize)] } as i32) == (('o' as libc::c_char) as i32)));
     let mut substr_0: Vec<libc::c_char> = {
         let __range = 5_usize
             ..::std::cmp::min(
@@ -326,9 +337,9 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(__p)
     });
     assert!(((substr_0.len() - 1) == (3_usize)));
-    assert!(((substr_0[(0_usize)] as i32) == (('f' as libc::c_char) as i32)));
-    assert!(((substr_0[(1_usize)] as i32) == (('o' as libc::c_char) as i32)));
-    assert!(((substr_0[(2_usize)] as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ substr_0[(0_usize)] } as i32) == (('f' as libc::c_char) as i32)));
+    assert!((({ substr_0[(1_usize)] } as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ substr_0[(2_usize)] } as i32) == (('o' as libc::c_char) as i32)));
     let mut substr_1: Vec<libc::c_char> = {
         let __range = 0_usize
             ..::std::cmp::min(
@@ -343,11 +354,11 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(__p)
     });
     assert!(((substr_1.len() - 1) == (5_usize)));
-    assert!(((substr_1[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((substr_1[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((substr_1[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
-    assert!(((substr_1[(3_usize)] as i32) == (0)));
-    assert!(((substr_1[(4_usize)] as i32) == ((' ' as libc::c_char) as i32)));
+    assert!((({ substr_1[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ substr_1[(1_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ substr_1[(2_usize)] } as i32) == (('r' as libc::c_char) as i32)));
+    assert!((({ substr_1[(3_usize)] } as i32) == (0)));
+    assert!((({ substr_1[(4_usize)] } as i32) == ((' ' as libc::c_char) as i32)));
     let mut substr_2: Vec<libc::c_char> = {
         let __range = 0_usize
             ..::std::cmp::min(
@@ -362,14 +373,14 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(__p)
     });
     assert!(((substr_2.len() - 1) == (8_usize)));
-    assert!(((substr_2[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
-    assert!(((substr_2[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
-    assert!(((substr_2[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
-    assert!(((substr_2[(3_usize)] as i32) == (0)));
-    assert!(((substr_2[(4_usize)] as i32) == ((' ' as libc::c_char) as i32)));
-    assert!(((substr_2[(5_usize)] as i32) == (('f' as libc::c_char) as i32)));
-    assert!(((substr_2[(6_usize)] as i32) == (('o' as libc::c_char) as i32)));
-    assert!(((substr_2[(7_usize)] as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ substr_2[(0_usize)] } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((({ substr_2[(1_usize)] } as i32) == (('a' as libc::c_char) as i32)));
+    assert!((({ substr_2[(2_usize)] } as i32) == (('r' as libc::c_char) as i32)));
+    assert!((({ substr_2[(3_usize)] } as i32) == (0)));
+    assert!((({ substr_2[(4_usize)] } as i32) == ((' ' as libc::c_char) as i32)));
+    assert!((({ substr_2[(5_usize)] } as i32) == (('f' as libc::c_char) as i32)));
+    assert!((({ substr_2[(6_usize)] } as i32) == (('o' as libc::c_char) as i32)));
+    assert!((({ substr_2[(7_usize)] } as i32) == (('o' as libc::c_char) as i32)));
     let mut pos: usize = match result.iter().rposition(|&c| {
         ::std::ffi::CStr::from_ptr(c"b".as_ptr())
             .to_bytes()
@@ -378,7 +389,7 @@ unsafe fn main_0() -> i32 {
         Some(idx) => idx,
         None => usize::MAX,
     };
-    assert!(((pos) == (0_usize)));
+    assert!((({ pos }) == (0_usize)));
     pos = match result.iter().rposition(|&c| {
         ::std::ffi::CStr::from_ptr(c"f".as_ptr())
             .to_bytes()
@@ -387,7 +398,7 @@ unsafe fn main_0() -> i32 {
         Some(idx) => idx,
         None => usize::MAX,
     };
-    assert!(((pos) == (5_usize)));
+    assert!((({ pos }) == (5_usize)));
     pos = match result.iter().rposition(|&c| {
         ::std::ffi::CStr::from_ptr(c"o".as_ptr())
             .to_bytes()
@@ -396,7 +407,7 @@ unsafe fn main_0() -> i32 {
         Some(idx) => idx,
         None => usize::MAX,
     };
-    assert!(((pos) == (7_usize)));
+    assert!((({ pos }) == (7_usize)));
     pos = match result.iter().rposition(|&c| {
         ::std::ffi::CStr::from_ptr(c"x".as_ptr())
             .to_bytes()
@@ -405,7 +416,7 @@ unsafe fn main_0() -> i32 {
         Some(idx) => idx,
         None => usize::MAX,
     };
-    assert!(((pos) == ((-1_i64 as u64) as usize)));
+    assert!((({ pos }) == ((-1_i64 as u64) as usize)));
     let mut bytes: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"a\xe9".as_ptr(),
         (0..)
@@ -443,7 +454,7 @@ unsafe fn main_0() -> i32 {
             .find(|&__i| __hay[__i..].starts_with(__needle))
             .unwrap_or(usize::MAX)
     };
-    assert!(((pos) == (5_usize)));
+    assert!((({ pos }) == (5_usize)));
     pos = {
         let __hay = &result[..result.len() - 1];
         let __needle = ::std::slice::from_raw_parts(c"oo".as_ptr(), libc::strlen(c"oo".as_ptr()));
@@ -451,7 +462,7 @@ unsafe fn main_0() -> i32 {
             .find(|&__i| __hay[__i..].starts_with(__needle))
             .unwrap_or(usize::MAX)
     };
-    assert!(((pos) == (6_usize)));
+    assert!((({ pos }) == (6_usize)));
     pos = {
         let __hay = &result[..result.len() - 1];
         let __needle = ::std::slice::from_raw_parts(c"x".as_ptr(), libc::strlen(c"x".as_ptr()));
@@ -459,7 +470,7 @@ unsafe fn main_0() -> i32 {
             .find(|&__i| __hay[__i..].starts_with(__needle))
             .unwrap_or(usize::MAX)
     };
-    assert!(((pos) == ((-1_i64 as u64) as usize)));
+    assert!((({ pos }) == ((-1_i64 as u64) as usize)));
     let mut string_to_cast: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"cast".as_ptr(),
         (0..).take_while(|&i| *c"cast".as_ptr().add(i) != 0).count() + 1,
@@ -470,14 +481,20 @@ unsafe fn main_0() -> i32 {
     });
     let mut output_data: *mut u8 =
         ((&mut string_to_cast[(0_usize)] as *mut libc::c_char) as *mut libc::c_char as *mut u8);
-    assert!((((*output_data) as i32) == (('c' as libc::c_char) as i32)));
-    assert!((((*output_data.offset((1) as isize)) as i32) == (('a' as libc::c_char) as i32)));
-    assert!((((*output_data.offset((2) as isize)) as i32) == (('s' as libc::c_char) as i32)));
-    assert!((((*output_data.offset((3) as isize)) as i32) == (('t' as libc::c_char) as i32)));
+    assert!((({ (*{ output_data }) } as i32) == (('c' as libc::c_char) as i32)));
+    assert!(
+        (({ (*{ output_data }.offset((1) as isize)) } as i32) == (('a' as libc::c_char) as i32))
+    );
+    assert!(
+        (({ (*{ output_data }.offset((2) as isize)) } as i32) == (('s' as libc::c_char) as i32))
+    );
+    assert!(
+        (({ (*{ output_data }.offset((3) as isize)) } as i32) == (('t' as libc::c_char) as i32))
+    );
     let mut diff: i64 = (-3_i32 as i64);
-    assert!(((diff) < (0_i64)));
+    assert!((({ diff }) < (0_i64)));
     diff += 6_i64;
-    assert!(((diff) == (3_i64)));
+    assert!((({ diff }) == (3_i64)));
     let mut substr_pos: usize = 1_usize;
     let mut once: Vec<libc::c_char> = {
         let mut __tmp_0 = { substr_pos.postfix_inc() };
@@ -495,7 +512,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"position: %s %zu\n".as_ptr() as *const libc::c_char,
         (once.as_ptr()),
-        (substr_pos),
+        ({ substr_pos }),
     );
     let mut substr_count: usize = 2_usize;
     {
@@ -513,7 +530,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"count: %s %zu\n".as_ptr() as *const libc::c_char,
         (once.as_ptr()),
-        (substr_count),
+        ({ substr_count }),
     );
     let mut receiver_calls: i32 = 0;
     {
@@ -528,9 +545,10 @@ unsafe fn main_0() -> i32 {
                     let __range = 1_usize
                         ..::std::cmp::min(
                             1_usize + 2_usize,
-                            (*(__tmp_1 as *const Vec<libc::c_char>)).len() - 1,
+                            (*({ __tmp_1 } as *const Vec<libc::c_char>)).len() - 1,
                         );
-                    let mut __tmp1 = (&*(__tmp_1 as *const Vec<libc::c_char>))[__range].to_vec();
+                    let mut __tmp1 =
+                        (&*({ __tmp_1 } as *const Vec<libc::c_char>))[__range].to_vec();
                     __tmp1.push(0);
                     __tmp1
                 }
@@ -540,7 +558,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
         (once.as_ptr()),
-        (receiver_calls),
+        ({ receiver_calls }),
     );
     let mut ref_calls: i32 = 0;
     let mut target: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -568,7 +586,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"reference receiver: %s %d\n".as_ptr() as *const libc::c_char,
         (target.as_ptr()),
-        (ref_calls),
+        ({ ref_calls }),
     );
     {
         temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -604,7 +622,7 @@ unsafe fn main_0() -> i32 {
         c"element receiver: %s %s %d\n".as_ptr() as *const libc::c_char,
         (targets[(0) as usize].as_ptr()),
         (targets[(1) as usize].as_ptr()),
-        (target_index),
+        ({ target_index }),
     );
     let mut chained: Vec<libc::c_char> = vec![0];
     let _dtor_chained = std::mem::DropGuard::new(&raw mut chained, |__p| unsafe {
@@ -677,13 +695,13 @@ unsafe fn main_0() -> i32 {
     {
         self_.splice(
             self_.len() - 1..self_.len() - 1,
-            ::std::vec::from_elem(self_[(0_usize)], 2_usize as usize),
+            ::std::vec::from_elem({ self_[(0_usize)] }, 2_usize as usize),
         );
     };
     {
-        (*self_ptr).splice(
-            (*self_ptr).len() - 1..(*self_ptr).len() - 1,
-            ::std::vec::from_elem((&mut (*self_ptr))[(1_usize)], 1_usize as usize),
+        (*{ self_ptr }).splice(
+            (*{ self_ptr }).len() - 1..(*{ self_ptr }).len() - 1,
+            ::std::vec::from_elem({ (&mut (*{ self_ptr }))[(1_usize)] }, 1_usize as usize),
         );
     };
     assert!(
@@ -700,14 +718,14 @@ unsafe fn main_0() -> i32 {
     );
     {
         {
-            (*self_ptr).splice(
-                (*self_ptr).len() - 1..(*self_ptr).len() - 1,
+            (*{ self_ptr }).splice(
+                (*{ self_ptr }).len() - 1..(*{ self_ptr }).len() - 1,
                 ::std::vec::from_elem(('c' as libc::c_char), 1_usize as usize),
             );
         };
         {
-            (*self_ptr).splice(
-                (*self_ptr).len() - 1..(*self_ptr).len() - 1,
+            (*{ self_ptr }).splice(
+                (*{ self_ptr }).len() - 1..(*{ self_ptr }).len() - 1,
                 ::std::vec::from_elem(('d' as libc::c_char), 1_usize as usize),
             );
         }
@@ -748,7 +766,7 @@ unsafe fn main_0() -> i32 {
         {
             local.splice(
                 local.len() - 1..local.len() - 1,
-                ::std::vec::from_elem(local[(0_usize)], 1_usize as usize),
+                ::std::vec::from_elem({ local[(0_usize)] }, 1_usize as usize),
             );
         };
         {
@@ -771,11 +789,11 @@ unsafe fn main_0() -> i32 {
         }
     );
     let mut t0: usize = (s1.len() - 1);
-    let mut t1: usize = (t0).wrapping_add(((*p1) as usize));
-    let mut t2: usize = (t1).wrapping_add((s2.len() - 1));
-    let mut t3: usize = (t2).wrapping_add((s3.len() - 1));
-    let mut t4: usize = (t3).wrapping_add((s4.len() - 1));
-    assert!((((t4).wrapping_add((s5.len() - 1))) == (139_usize)));
+    let mut t1: usize = ({ t0 }).wrapping_add(({ (*{ p1 }) } as usize));
+    let mut t2: usize = ({ t1 }).wrapping_add((s2.len() - 1));
+    let mut t3: usize = ({ t2 }).wrapping_add((s3.len() - 1));
+    let mut t4: usize = ({ t3 }).wrapping_add((s4.len() - 1));
+    assert!(((({ t4 }).wrapping_add((s5.len() - 1))) == (139_usize)));
     {
         temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
@@ -944,7 +962,7 @@ unsafe fn main_0() -> i32 {
             }
         )
     };
-    let mut label: Vec<libc::c_char> = (t0 as u64)
+    let mut label: Vec<libc::c_char> = ({ t0 } as u64)
         .format_into(&mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as libc::c_char)
@@ -961,14 +979,14 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         }
     );
-    let mut five: i32 = (t0 as i32);
+    let mut five: i32 = ({ t0 } as i32);
     let mut bits: u32 = 4294967280_u32;
     {
         temporary!(__tmp_15: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_15 = (-five)
+                __tmp_15 = (-{ five })
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -981,7 +999,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             }) && ((*temporary!(
-                __tmp_16 = (!bits)
+                __tmp_16 = (!{ bits })
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)

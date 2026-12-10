@@ -8,17 +8,17 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn strlen_0(mut s: Ptr<i8>) -> usize {
     let mut count: usize = 0_usize;
-    'loop_: while ((s.postfix_inc().read()) != 0) {
+    'loop_: while ({ (s.postfix_inc().read()) } != 0) {
         count.prefix_inc();
     }
-    return count;
+    return { count };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    let s: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('s' as i8),
         ('t' as i8),
         ('r' as i8),

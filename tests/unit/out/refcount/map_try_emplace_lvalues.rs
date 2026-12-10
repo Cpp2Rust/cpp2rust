@@ -30,9 +30,11 @@ impl Item {
         let counter = counter.as_pointer();
         field!(this, value).write({
             {
-                counter.with_mut(|__v| *__v = *__v + amount)
-            };
-            (counter.read())
+                {
+                    counter.with_mut(|__v| *__v = *__v + { amount })
+                };
+                (counter.read())
+            }
         });
         (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -71,7 +73,7 @@ pub struct Temporary {
 impl Temporary {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(5);
-        field!(this, data).write(Box::new([6, 7]));
+        field!(this, data).write(Box::<[_]>::from([6, 7]));
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -224,7 +226,7 @@ thread_local!(
                             Rc::new(RefCell::new(copy_constructed(
                                 global_key_8.with(|v| v.as_pointer()).clone(),
                             ))),
-                            Rc::new(RefCell::new((__tmp_0.read()))),
+                            Rc::new(RefCell::new({ (__tmp_0.read()) })),
                         )
                     },
                 );
@@ -241,7 +243,7 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
-        match (if global_choose_13.with(|rc| *rc.borrow()) {
+        match (if { global_choose_13.with(|rc| *rc.borrow()) } {
             ({
                 let __tmp_4 = global_a_11.with(|v| v.as_pointer());
                 __tmp_4.with_mut(|__v| {
@@ -268,7 +270,7 @@ thread_local!(
                             Rc::new(RefCell::new(copy_constructed(
                                 conditional_key_9.with(|v| v.as_pointer()).clone(),
                             ))),
-                            Rc::new(RefCell::new((__tmp_3.read()))),
+                            Rc::new(RefCell::new({ (__tmp_3.read()) })),
                         )
                     },
                 );
@@ -310,7 +312,7 @@ thread_local!(
                             Rc::new(RefCell::new(copy_constructed(
                                 owned_key_10.with(|v| v.as_pointer()).clone(),
                             ))),
-                            Rc::new(RefCell::new((__tmp_6.read()))),
+                            Rc::new(RefCell::new({ (__tmp_6.read()) })),
                         )
                     },
                 );
@@ -329,10 +331,12 @@ pub fn main() {
 fn main_0() -> i32 {
     assert!(
         ({
-            (*(*global_temporary_14.with(Value::clone).borrow())
-                .1
-                .borrow())
-                && ((*(*Indirection::indirection(
+            ({
+                (*(*global_temporary_14.with(Value::clone).borrow())
+                    .1
+                    .borrow())
+            }) && ({
+                (*(*Indirection::indirection(
                     ({
                         (*global_temporary_14.with(Value::clone).borrow())
                             .0
@@ -345,34 +349,37 @@ fn main_0() -> i32 {
                 .deref())
                 .1
                 .borrow())
-                    == 5)
+            } == 5)
         })
     );
     assert!(
         ({
-            (*(*global_owned_16.with(Value::clone).borrow()).1.borrow())
-                && ((*(*Indirection::indirection(
-                    ({
-                        (*global_owned_16.with(Value::clone).borrow())
-                            .0
-                            .as_pointer()
-                    })
-                    .bind_lvalue_const(),
-                )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                    == 5)
+            ({ (*(*global_owned_16.with(Value::clone).borrow()).1.borrow()) })
+                && ({
+                    (*(*Indirection::indirection(
+                        ({
+                            (*global_owned_16.with(Value::clone).borrow())
+                                .0
+                                .as_pointer()
+                        })
+                        .bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                    .1
+                    .borrow())
+                } == 5)
         })
     );
     assert!(
         ({
-            (((*(*global_conditional_15.with(Value::clone).borrow())
-                .1
-                .borrow())
-                && ((*(*Indirection::indirection(
+            ((({
+                (*(*global_conditional_15.with(Value::clone).borrow())
+                    .1
+                    .borrow())
+            }) && ({
+                (*(*Indirection::indirection(
                     ({
                         (*global_conditional_15.with(Value::clone).borrow())
                             .0
@@ -385,9 +392,9 @@ fn main_0() -> i32 {
                 .deref())
                 .1
                 .borrow())
-                    == 1))
-                && (global_a_11.with(|rc| *rc.borrow()) == 0))
-                && (global_b_12.with(|rc| *rc.borrow()) == 1)
+            } == 1))
+                && ({ global_a_11.with(|rc| *rc.borrow()) } == 0))
+                && ({ global_b_12.with(|rc| *rc.borrow()) } == 1)
         })
     );
     let m: Value<Map<i32, (Value<i32>, Value<Item>)>> = Rc::new(RefCell::new(Map::new()));
@@ -408,7 +415,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind(counter.as_pointer()),
-                                (__tmp_8.read()),
+                                { (__tmp_8.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -449,7 +456,7 @@ fn main_0() -> i32 {
                                 Item::constructor_2(
                                     __v.as_pointer(),
                                     LvalueRef::bind((__tmp_11).clone()),
-                                    (__tmp_13.read()),
+                                    { (__tmp_13.read()) },
                                 );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
@@ -464,9 +471,9 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            ((((*counter.borrow()) == 4) && (made_0.with(|rc| *rc.borrow()) == 0))
-                && (visits_1.with(|rc| *rc.borrow()) == 2))
-                && (!(*(*hit.borrow()).1.borrow()))
+            ((({ (*counter.borrow()) } == 4) && ({ made_0.with(|rc| *rc.borrow()) } == 0))
+                && ({ visits_1.with(|rc| *rc.borrow()) } == 2))
+                && (!({ (*(*hit.borrow()).1.borrow()) }))
         })
     );
     (*key.borrow_mut()).prefix_inc();
@@ -495,7 +502,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_15).clone()),
-                                (__tmp_17.read()),
+                                { (__tmp_17.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -510,8 +517,8 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            (((*counter.borrow()) == 7) && (made_0.with(|rc| *rc.borrow()) == 1))
-                && (*(*inserted.borrow()).1.borrow())
+            (({ (*counter.borrow()) } == 7) && ({ made_0.with(|rc| *rc.borrow()) } == 1))
+                && ({ (*(*inserted.borrow()).1.borrow()) })
         })
     );
     let assigned: Value<(
@@ -538,7 +545,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_19).clone()),
-                                (__tmp_22.read()),
+                                { (__tmp_22.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -553,8 +560,8 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            (((*counter.borrow()) == 9) && (made_0.with(|rc| *rc.borrow()) == 1))
-                && (!(*(*assigned.borrow()).1.borrow()))
+            (({ (*counter.borrow()) } == 9) && ({ made_0.with(|rc| *rc.borrow()) } == 1))
+                && (!({ (*(*assigned.borrow()).1.borrow()) }))
         })
     );
     (*key.borrow_mut()).prefix_inc();
@@ -582,7 +589,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_24).clone()),
-                                (__tmp_27.read()),
+                                { (__tmp_27.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -597,27 +604,29 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            (((*counter.borrow()) == 15) && (made_0.with(|rc| *rc.borrow()) == 2))
-                && (*(*compound.borrow()).1.borrow())
+            (({ (*counter.borrow()) } == 15) && ({ made_0.with(|rc| *rc.borrow()) } == 2))
+                && ({ (*(*compound.borrow()).1.borrow()) })
         })
     );
     assert!(
         ({
-            (Indirection::indirection(
-                ({ (*inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
-            )
-            .as_pointer()
-            .with(|__s| (*__s.1.borrow()).value)
-                == 7)
-                && (Indirection::indirection(
-                    ({ (*compound.borrow()).0.as_pointer() }).bind_lvalue_const(),
+            ({
+                Indirection::indirection(
+                    ({ (*inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
                 )
                 .as_pointer()
                 .with(|__s| (*__s.1.borrow()).value)
-                    == 15)
+            } == 7)
+                && ({
+                    Indirection::indirection(
+                        ({ (*compound.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .with(|__s| (*__s.1.borrow()).value)
+                } == 15)
         })
     );
-    let array: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
+    let array: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 0])));
     let mut index: i32 = 0;
     (*key.borrow_mut()).prefix_inc();
     {
@@ -642,7 +651,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_29).clone()),
-                                (__tmp_31.read()),
+                                { (__tmp_31.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -657,8 +666,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            ((index == 1) && ((*array.borrow())[(0) as usize] == 4))
-                && (made_0.with(|rc| *rc.borrow()) == 3)
+            (({ index } == 1) && ({ (*array.borrow())[(0) as usize] } == 4))
+                && ({ made_0.with(|rc| *rc.borrow()) } == 3)
         })
     );
     (*key.borrow_mut()).prefix_inc();
@@ -683,7 +692,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_33).clone()),
-                                (__tmp_36.read()),
+                                { (__tmp_36.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -698,14 +707,14 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            ((index == 2) && ((*array.borrow())[(1) as usize] == 8))
-                && (made_0.with(|rc| *rc.borrow()) == 4)
+            (({ index } == 2) && ({ (*array.borrow())[(1) as usize] } == 8))
+                && ({ made_0.with(|rc| *rc.borrow()) } == 4)
         })
     );
     {
         temporary!(__tmp_42: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            match ({ ((*counter.borrow()) + 1) }, counter.as_pointer()) {
+            match ({ ({ (*counter.borrow()) } + 1) }, counter.as_pointer()) {
                 (__tmp_40, __tmp_39) => {
                     __tmp_39.write(__tmp_40);
                     __tmp_39
@@ -723,7 +732,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_38).clone()),
-                                (__tmp_41.read()),
+                                { (__tmp_41.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -736,14 +745,14 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!(({ ((*counter.borrow()) == 16) && (made_0.with(|rc| *rc.borrow()) == 4) }));
+    assert!(({ ({ (*counter.borrow()) } == 16) && ({ made_0.with(|rc| *rc.borrow()) } == 4) }));
     let a: Value<i32> = Rc::new(RefCell::new(0));
     let b: Value<i32> = Rc::new(RefCell::new(0));
     let mut choose: bool = false;
     {
         temporary!(__tmp_47: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            if choose {
+            if { choose } {
                 ({
                     let __tmp_44 = a.as_pointer();
                     __tmp_44.with_mut(|__v| {
@@ -772,7 +781,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_43).clone()),
-                                (__tmp_46.read()),
+                                { (__tmp_46.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -787,14 +796,15 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*a.borrow()) == 0) && ((*b.borrow()) == 1)) && (made_0.with(|rc| *rc.borrow()) == 4)
+            (({ (*a.borrow()) } == 0) && ({ (*b.borrow()) } == 1))
+                && ({ made_0.with(|rc| *rc.borrow()) } == 4)
         })
     );
     choose = true;
     {
         temporary!(__tmp_52: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            if choose {
+            if { choose } {
                 ({
                     let __tmp_49 = a.as_pointer();
                     __tmp_49.with_mut(|__v| {
@@ -823,7 +833,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_48).clone()),
-                                (__tmp_51.read()),
+                                { (__tmp_51.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -838,7 +848,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*a.borrow()) == 1) && ((*b.borrow()) == 1)) && (made_0.with(|rc| *rc.borrow()) == 4)
+            (({ (*a.borrow()) } == 1) && ({ (*b.borrow()) } == 1))
+                && ({ made_0.with(|rc| *rc.borrow()) } == 4)
         })
     );
     {
@@ -860,7 +871,7 @@ fn main_0() -> i32 {
                             Item::constructor_2(
                                 __v.as_pointer(),
                                 LvalueRef::bind((__tmp_53).clone()),
-                                (__tmp_54.read()),
+                                { (__tmp_54.read()) },
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
@@ -873,7 +884,7 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!(({ ((*counter.borrow()) == 17) && (made_0.with(|rc| *rc.borrow()) == 4) }));
+    assert!(({ ({ (*counter.borrow()) } == 17) && ({ made_0.with(|rc| *rc.borrow()) } == 4) }));
     let unsigned_map: Value<Map<i32, (Value<i32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_unsigned_map = std::mem::DropGuard::new(unsigned_map.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
@@ -895,7 +906,7 @@ fn main_0() -> i32 {
                     Map::emplace(unsigned_map.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new((__tmp_56.read()))),
+                            Rc::new(RefCell::new({ (__tmp_56.read()) })),
                         )
                     });
                 (
@@ -907,19 +918,20 @@ fn main_0() -> i32 {
     ));
     assert!(
         ({
-            ((*n.borrow()) == 0_u32)
-                && ((*(*Indirection::indirection(
-                    ({ (*wrapped.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                    == 0_u32)
+            ({ (*n.borrow()) } == 0_u32)
+                && ({
+                    (*(*Indirection::indirection(
+                        ({ (*wrapped.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                    .1
+                    .borrow())
+                } == 0_u32)
         })
     );
-    let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([255_u8, 0_u8])));
+    let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([255_u8, 0_u8])));
     index = 0;
     (*key.borrow_mut()).prefix_inc();
     let narrowed: Value<(
@@ -938,7 +950,7 @@ fn main_0() -> i32 {
                     Map::emplace(unsigned_map.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new(((__tmp_59.read()) as u32))),
+                            Rc::new(RefCell::new(({ (__tmp_59.read()) } as u32))),
                         )
                     });
                 (
@@ -950,16 +962,17 @@ fn main_0() -> i32 {
     ));
     assert!(
         ({
-            ((index == 1) && (((*bytes.borrow())[(0) as usize] as i32) == 1))
-                && ((*(*Indirection::indirection(
-                    ({ (*narrowed.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                    == 1_u32)
+            (({ index } == 1) && (({ (*bytes.borrow())[(0) as usize] } as i32) == 1))
+                && ({
+                    (*(*Indirection::indirection(
+                        ({ (*narrowed.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                    .1
+                    .borrow())
+                } == 1_u32)
         })
     );
     let changed: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
@@ -988,7 +1001,7 @@ fn main_0() -> i32 {
                     Map::emplace(changed.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new((__tmp_62.read()))),
+                            Rc::new(RefCell::new({ (__tmp_62.read()) })),
                         )
                     });
                 (
@@ -1000,16 +1013,17 @@ fn main_0() -> i32 {
     ));
     assert!(
         ({
-            (((*effects.borrow()) == 1) && (*(*erased.borrow()).1.borrow()))
-                && ((*(*Indirection::indirection(
-                    ({ (*erased.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                    == 1)
+            (({ (*effects.borrow()) } == 1) && ({ (*(*erased.borrow()).1.borrow()) }))
+                && ({
+                    (*(*Indirection::indirection(
+                        ({ (*erased.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                    .1
+                    .borrow())
+                } == 1)
         })
     );
     let updated: Value<(
@@ -1034,7 +1048,7 @@ fn main_0() -> i32 {
                     Map::emplace(changed.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new((__tmp_64.read()))),
+                            Rc::new(RefCell::new({ (__tmp_64.read()) })),
                         )
                     });
                 (
@@ -1046,16 +1060,17 @@ fn main_0() -> i32 {
     ));
     assert!(
         ({
-            (((*effects.borrow()) == 2) && (!(*(*updated.borrow()).1.borrow())))
-                && ((*(*Indirection::indirection(
-                    ({ (*updated.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                    == 2)
+            (({ (*effects.borrow()) } == 2) && (!({ (*(*updated.borrow()).1.borrow()) })))
+                && ({
+                    (*(*Indirection::indirection(
+                        ({ (*updated.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                    .1
+                    .borrow())
+                } == 2)
         })
     );
     let pointers: Value<Map<i32, (Value<i32>, Value<Ptr<i32>>)>> =
@@ -1108,20 +1123,22 @@ fn main_0() -> i32 {
     );
     {
         let mut hit: i32 = 0;
-        'loop_: while (hit < 2) {
+        'loop_: while ({ hit } < 2) {
             'for_body: {
                 let values: Value<Map<i32, (Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 let _dtor_values = std::mem::DropGuard::new(values.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
-                let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 1, 2, 3, 4, 5])));
-                if (hit != 0) {
+                let keys: Value<Box<[i32]>> =
+                    Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 3, 4, 5])));
+                if ({ hit } != 0) {
                     {
                         'loop_: for __begin3 in
                             Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                         {
-                            let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
+                            let k: Value<i32> =
+                                Rc::new(RefCell::new({ ((__begin3.read()).read()) }));
                             ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .write(42);
                         }
@@ -1152,7 +1169,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(0).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_69.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_69.read()) })),
                                     )
                                 });
                             (
@@ -1181,7 +1198,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(1).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_71.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_71.read()) })),
                                     )
                                 });
                             (
@@ -1210,7 +1227,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(2).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_73.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_73.read()) })),
                                     )
                                 });
                             (
@@ -1239,7 +1256,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(3).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_75.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_75.read()) })),
                                     )
                                 });
                             (
@@ -1267,7 +1284,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(4).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_77.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_77.read()) })),
                                     )
                                 });
                             (
@@ -1295,7 +1312,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(5).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_80.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_80.read()) })),
                                     )
                                 });
                             (
@@ -1307,36 +1324,43 @@ fn main_0() -> i32 {
                 ));
                 assert!(
                     ({
-                        ((((((*moved.borrow()) == 1) && ((*forwarded.borrow()) == 1))
-                            && ((*xvalue.borrow()) == 1))
-                            && ((*lvalue.borrow()) == 1))
-                            && ((*assigned.borrow()) == 5))
-                            && ((*nested.borrow()) == 1)
+                        ((((({ (*moved.borrow()) } == 1) && ({ (*forwarded.borrow()) } == 1))
+                            && ({ (*xvalue.borrow()) } == 1))
+                            && ({ (*lvalue.borrow()) } == 1))
+                            && ({ (*assigned.borrow()) } == 5))
+                            && ({ (*nested.borrow()) } == 1)
                     })
                 );
                 assert!(
                     ({
-                        (((((((*(*r0.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32))
-                            && (((*(*r1.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32)))
-                            && (((*(*r2.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32)))
-                            && (((*(*r3.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32)))
-                            && (((*(*r4.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32)))
-                            && (((*(*r5.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32))
+                        ((((((({ (*(*r0.borrow()).1.borrow()) }) as i32)
+                            == (!({ hit } != 0) as i32))
+                            && ((({ (*(*r1.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*r2.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*r3.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*r4.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*r5.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32))
                     })
                 );
                 {
                     'loop_: for __begin2 in
                         Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                     {
-                        let k: Value<i32> = Rc::new(RefCell::new(((__begin2.read()).read())));
+                        let k: Value<i32> = Rc::new(RefCell::new({ ((__begin2.read()).read()) }));
                         assert!(
-                            ((({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
-                                .read())
-                                == (if (hit != 0) {
-                                    42
-                                } else {
-                                    if ((*k.borrow()) == 4) { 5 } else { 1 }
-                                }))
+                            ({
+                                (({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
+                                    .read())
+                            } == (if ({ hit } != 0) {
+                                42
+                            } else {
+                                if ({ (*k.borrow()) } == 4) { 5 } else { 1 }
+                            }))
                         );
                     }
                 }
@@ -1346,11 +1370,11 @@ fn main_0() -> i32 {
     }
     {
         let mut hit: i32 = 0;
-        'loop_: while (hit < 2) {
+        'loop_: while ({ hit } < 2) {
             'for_body: {
                 {
                     let mut choose: i32 = 0;
-                    'loop_: while (choose < 2) {
+                    'loop_: while ({ choose } < 2) {
                         'for_body: {
                             let selected: Value<Map<i32, (Value<i32>, Value<Item>)>> =
                                 Rc::new(RefCell::new(Map::new()));
@@ -1359,15 +1383,15 @@ fn main_0() -> i32 {
                                     Destructible::destroy(__p.as_pointer())
                                 });
                             let keys: Value<Box<[i32]>> =
-                                Rc::new(RefCell::new(Box::new([0, 1, 2])));
-                            if (hit != 0) {
+                                Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2])));
+                            if ({ hit } != 0) {
                                 {
                                     'loop_: for __begin4 in Iterator::new(
                                         keys.decay(),
                                         keys.decay().offset((3_i64) as isize),
                                     ) {
                                         let k: Value<i32> =
-                                            Rc::new(RefCell::new(((__begin4.read()).read())));
+                                            Rc::new(RefCell::new({ ((__begin4.read()).read()) }));
                                         field!(
                                             ({
                                                 (*selected.borrow_mut())
@@ -1393,7 +1417,7 @@ fn main_0() -> i32 {
                             )> = Rc::new(RefCell::new({
                                 temporary!(__tmp_87: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 match (
-                                    if (choose != 0) {
+                                    if ({ choose } != 0) {
                                         ({
                                             let __tmp_84 = a.as_pointer();
                                             __tmp_84.with_mut(|__v| {
@@ -1429,7 +1453,7 @@ fn main_0() -> i32 {
                                                         Item::constructor_2(
                                                             __v.as_pointer(),
                                                             LvalueRef::bind((__tmp_83).clone()),
-                                                            (__tmp_86.read()),
+                                                            { (__tmp_86.read()) },
                                                         );
                                                         Rc::try_unwrap(__v)
                                                             .ok()
@@ -1452,7 +1476,7 @@ fn main_0() -> i32 {
                             )> = Rc::new(RefCell::new({
                                 temporary!(__tmp_94: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 match (
-                                    if (choose != 0) {
+                                    if ({ choose } != 0) {
                                         (match ({ 5 }, c.as_pointer()) {
                                             (__tmp_90, __tmp_89) => {
                                                 __tmp_89.write(__tmp_90);
@@ -1486,7 +1510,7 @@ fn main_0() -> i32 {
                                                         Item::constructor_2(
                                                             __v.as_pointer(),
                                                             LvalueRef::bind((__tmp_88).clone()),
-                                                            (__tmp_93.read()),
+                                                            { (__tmp_93.read()) },
                                                         );
                                                         Rc::try_unwrap(__v)
                                                             .ok()
@@ -1509,7 +1533,7 @@ fn main_0() -> i32 {
                             )> = Rc::new(RefCell::new({
                                 temporary!(__tmp_101: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 match (
-                                    if (choose != 0) {
+                                    if ({ choose } != 0) {
                                         (match ({ 1 }, e.as_pointer()) {
                                             (__tmp_97, __tmp_96) => {
                                                 __tmp_96.with_mut(|__v| *__v = (*__v) + __tmp_97);
@@ -1543,7 +1567,7 @@ fn main_0() -> i32 {
                                                         Item::constructor_2(
                                                             __v.as_pointer(),
                                                             LvalueRef::bind((__tmp_95).clone()),
-                                                            (__tmp_100.read()),
+                                                            { (__tmp_100.read()) },
                                                         );
                                                         Rc::try_unwrap(__v)
                                                             .ok()
@@ -1562,100 +1586,104 @@ fn main_0() -> i32 {
                             }));
                             assert!(
                                 ({
-                                    ((*a.borrow())
-                                        == (if (choose != 0) {
-                                            (if (hit != 0) { 1 } else { 3 })
+                                    ({ (*a.borrow()) }
+                                        == (if ({ choose } != 0) {
+                                            (if ({ hit } != 0) { 1 } else { 3 })
                                         } else {
                                             0
                                         }))
-                                        && ((*b.borrow())
-                                            == (if (choose != 0) {
+                                        && ({ (*b.borrow()) }
+                                            == (if ({ choose } != 0) {
                                                 0
                                             } else {
-                                                (if (hit != 0) { 1 } else { 3 })
+                                                (if ({ hit } != 0) { 1 } else { 3 })
                                             }))
                                 })
                             );
                             assert!(
                                 ({
-                                    ((*c.borrow())
-                                        == (if (choose != 0) {
-                                            (if (hit != 0) { 5 } else { 7 })
+                                    ({ (*c.borrow()) }
+                                        == (if ({ choose } != 0) {
+                                            (if ({ hit } != 0) { 5 } else { 7 })
                                         } else {
                                             0
                                         }))
-                                        && ((*d.borrow())
-                                            == (if (choose != 0) {
+                                        && ({ (*d.borrow()) }
+                                            == (if ({ choose } != 0) {
                                                 0
                                             } else {
-                                                (if (hit != 0) { 6 } else { 8 })
+                                                (if ({ hit } != 0) { 6 } else { 8 })
                                             }))
                                 })
                             );
                             assert!(
                                 ({
-                                    ((*e.borrow())
-                                        == (if (choose != 0) {
-                                            (if (hit != 0) { 1 } else { 3 })
+                                    ({ (*e.borrow()) }
+                                        == (if ({ choose } != 0) {
+                                            (if ({ hit } != 0) { 1 } else { 3 })
                                         } else {
                                             0
                                         }))
-                                        && ((*f.borrow())
-                                            == (if (choose != 0) {
+                                        && ({ (*f.borrow()) }
+                                            == (if ({ choose } != 0) {
                                                 0
                                             } else {
-                                                (if (hit != 0) { 2 } else { 4 })
+                                                (if ({ hit } != 0) { 2 } else { 4 })
                                             }))
                                 })
                             );
                             assert!(
                                 ({
-                                    ((((*(*prefix.borrow()).1.borrow()) as i32)
-                                        == (!(hit != 0) as i32))
-                                        && (((*(*assignment.borrow()).1.borrow()) as i32)
-                                            == (!(hit != 0) as i32)))
-                                        && (((*(*compound.borrow()).1.borrow()) as i32)
-                                            == (!(hit != 0) as i32))
+                                    (((({ (*(*prefix.borrow()).1.borrow()) }) as i32)
+                                        == (!({ hit } != 0) as i32))
+                                        && ((({ (*(*assignment.borrow()).1.borrow()) }) as i32)
+                                            == (!({ hit } != 0) as i32)))
+                                        && ((({ (*(*compound.borrow()).1.borrow()) }) as i32)
+                                            == (!({ hit } != 0) as i32))
                                 })
                             );
                             assert!(
                                 ({
-                                    (Indirection::indirection(
-                                        ({ (*prefix.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                                    )
-                                    .as_pointer()
-                                    .with(|__s| (*__s.1.borrow()).value)
-                                        == (if (hit != 0) { 42 } else { 3 }))
+                                    ({
+                                        Indirection::indirection(
+                                            ({ (*prefix.borrow()).0.as_pointer() })
+                                                .bind_lvalue_const(),
+                                        )
+                                        .as_pointer()
+                                        .with(|__s| (*__s.1.borrow()).value)
+                                    } == (if ({ hit } != 0) { 42 } else { 3 }))
                                 })
                             );
                             assert!(
                                 ({
-                                    (Indirection::indirection(
-                                        ({ (*assignment.borrow()).0.as_pointer() })
-                                            .bind_lvalue_const(),
-                                    )
-                                    .as_pointer()
-                                    .with(|__s| (*__s.1.borrow()).value)
-                                        == (if (hit != 0) {
-                                            42
-                                        } else {
-                                            if (choose != 0) { 7 } else { 8 }
-                                        }))
+                                    ({
+                                        Indirection::indirection(
+                                            ({ (*assignment.borrow()).0.as_pointer() })
+                                                .bind_lvalue_const(),
+                                        )
+                                        .as_pointer()
+                                        .with(|__s| (*__s.1.borrow()).value)
+                                    } == (if ({ hit } != 0) {
+                                        42
+                                    } else {
+                                        if ({ choose } != 0) { 7 } else { 8 }
+                                    }))
                                 })
                             );
                             assert!(
                                 ({
-                                    (Indirection::indirection(
-                                        ({ (*compound.borrow()).0.as_pointer() })
-                                            .bind_lvalue_const(),
-                                    )
-                                    .as_pointer()
-                                    .with(|__s| (*__s.1.borrow()).value)
-                                        == (if (hit != 0) {
-                                            42
-                                        } else {
-                                            if (choose != 0) { 3 } else { 4 }
-                                        }))
+                                    ({
+                                        Indirection::indirection(
+                                            ({ (*compound.borrow()).0.as_pointer() })
+                                                .bind_lvalue_const(),
+                                        )
+                                        .as_pointer()
+                                        .with(|__s| (*__s.1.borrow()).value)
+                                    } == (if ({ hit } != 0) {
+                                        42
+                                    } else {
+                                        if ({ choose } != 0) { 3 } else { 4 }
+                                    }))
                                 })
                             );
                         }
@@ -1667,19 +1695,20 @@ fn main_0() -> i32 {
                 let _dtor_values = std::mem::DropGuard::new(values.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
-                let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 1, 2])));
-                if (hit != 0) {
+                let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2])));
+                if ({ hit } != 0) {
                     {
                         'loop_: for __begin3 in
                             Iterator::new(keys.decay(), keys.decay().offset((3_i64) as isize))
                         {
-                            let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
+                            let k: Value<i32> =
+                                Rc::new(RefCell::new({ ((__begin3.read()).read()) }));
                             ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .write(42);
                         }
                     }
                 }
-                let mut before: i32 = temporary_calls_4.with(|rc| *rc.borrow());
+                let mut before: i32 = { temporary_calls_4.with(|rc| *rc.borrow()) };
                 let mut index: i32 = 0;
                 let member: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
@@ -1699,7 +1728,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(0).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_102.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_102.read()) })),
                                     )
                                 });
                             (
@@ -1727,7 +1756,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(1).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_105.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_105.read()) })),
                                     )
                                 });
                             (
@@ -1756,7 +1785,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(2).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_108.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_108.read()) })),
                                     )
                                 });
                             (
@@ -1767,49 +1796,56 @@ fn main_0() -> i32 {
                     }
                 }));
                 assert!(
-                    (temporary_calls_4.with(|rc| *rc.borrow()) == (before + 3)) && (index == 1)
+                    ({ temporary_calls_4.with(|rc| *rc.borrow()) } == ({ before } + 3))
+                        && ({ index } == 1)
                 );
                 assert!(
                     ({
-                        ((((*(*member.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32))
-                            && (((*(*nested.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32)))
-                            && (((*(*element.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32))
+                        (((({ (*(*member.borrow()).1.borrow()) }) as i32)
+                            == (!({ hit } != 0) as i32))
+                            && ((({ (*(*nested.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*element.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32))
                     })
                 );
                 assert!(
                     ({
-                        (((*(*Indirection::indirection(
-                            ({ (*member.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                        )
-                        .as_pointer()
-                        .upgrade()
-                        .deref())
-                        .1
-                        .borrow())
-                            == (if (hit != 0) { 42 } else { 5 }))
-                            && ((*(*Indirection::indirection(
-                                ({ (*nested.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                        (({
+                            (*(*Indirection::indirection(
+                                ({ (*member.borrow()).0.as_pointer() }).bind_lvalue_const(),
                             )
                             .as_pointer()
                             .upgrade()
                             .deref())
                             .1
                             .borrow())
-                                == (if (hit != 0) { 42 } else { 5 })))
-                            && ((*(*Indirection::indirection(
-                                ({ (*element.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                            )
-                            .as_pointer()
-                            .upgrade()
-                            .deref())
-                            .1
-                            .borrow())
-                                == (if (hit != 0) { 42 } else { 6 }))
+                        } == (if ({ hit } != 0) { 42 } else { 5 }))
+                            && ({
+                                (*(*Indirection::indirection(
+                                    ({ (*nested.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                                )
+                                .as_pointer()
+                                .upgrade()
+                                .deref())
+                                .1
+                                .borrow())
+                            } == (if ({ hit } != 0) { 42 } else { 5 })))
+                            && ({
+                                (*(*Indirection::indirection(
+                                    ({ (*element.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                                )
+                                .as_pointer()
+                                .upgrade()
+                                .deref())
+                                .1
+                                .borrow())
+                            } == (if ({ hit } != 0) { 42 } else { 6 }))
                     })
                 );
                 {
                     let mut choose: i32 = 0;
-                    'loop_: while (choose < 2) {
+                    'loop_: while ({ choose } < 2) {
                         'for_body: {
                             let references: Value<Map<i32, (Value<i32>, Value<Held>)>> =
                                 Rc::new(RefCell::new(Map::new()));
@@ -1818,7 +1854,7 @@ fn main_0() -> i32 {
                                     Destructible::destroy(__p.as_pointer())
                                 });
                             let ordinary: Value<i32> = Rc::new(RefCell::new(9));
-                            if (hit != 0) {
+                            if ({ hit } != 0) {
                                 {
                                     let (__it, __inserted) = Map::emplace(
                                         references.as_pointer(),
@@ -1847,14 +1883,14 @@ fn main_0() -> i32 {
                                     )
                                 };
                             }
-                            before = temporary_calls_4.with(|rc| *rc.borrow());
+                            before = { temporary_calls_4.with(|rc| *rc.borrow()) };
                             index = 0;
                             let mut value: i32 = 0;
                             {
                                 temporary!(__tmp_113: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 temporary!(__tmp_115: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
-                                    match (if (choose != 0) {
+                                    match (if ({ choose } != 0) {
                                         (match temporary!(
                                             __tmp_113 =
                                                 Rc::new(RefCell::new(({ make_nested_6() })))
@@ -1907,26 +1943,28 @@ fn main_0() -> i32 {
                                             )
                                         }
                                     };
-                                    value = (({
-                                        (*references.borrow_mut())
-                                            .subscript(key.as_pointer(), || {
-                                                <Held>::default_constructed()
-                                            })
-                                    })
-                                    .with(|__s| __s.ptr.clone())
-                                    .read())
+                                    value = {
+                                        (({
+                                            (*references.borrow_mut())
+                                                .subscript(key.as_pointer(), || {
+                                                    <Held>::default_constructed()
+                                                })
+                                        })
+                                        .with(|__s| __s.ptr.clone())
+                                        .read())
+                                    }
                                 }
                             };
                             assert!(
-                                (temporary_calls_4.with(|rc| *rc.borrow()) == (before + 1))
-                                    && (index == (if (choose != 0) { 0 } else { 1 }))
+                                ({ temporary_calls_4.with(|rc| *rc.borrow()) } == ({ before } + 1))
+                                    && ({ index } == (if ({ choose } != 0) { 0 } else { 1 }))
                             );
                             assert!(
-                                (value
-                                    == (if (hit != 0) {
+                                ({ value }
+                                    == (if ({ hit } != 0) {
                                         9
                                     } else {
-                                        if (choose != 0) { 5 } else { 6 }
+                                        if ({ choose } != 0) { 5 } else { 6 }
                                     }))
                             );
                             let arrays: Value<Map<i32, (Value<i32>, Value<Held>)>> =
@@ -1935,8 +1973,8 @@ fn main_0() -> i32 {
                                 Destructible::destroy(__p.as_pointer())
                             });
                             let ordinary_array: Value<Box<[i32]>> =
-                                Rc::new(RefCell::new(Box::new([9, 10])));
-                            if (hit != 0) {
+                                Rc::new(RefCell::new(Box::<[_]>::from([9, 10])));
+                            if ({ hit } != 0) {
                                 {
                                     temporary!(__tmp_117: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                     match (temporary!(__tmp_117 = Rc::new(RefCell::new(0))),) {
@@ -1957,7 +1995,7 @@ fn main_0() -> i32 {
                                                             Held::constructor_3(
                                                                 __v.as_pointer(),
                                                                 ordinary_array.decay(),
-                                                                (__tmp_116.read()),
+                                                                { (__tmp_116.read()) },
                                                             );
                                                             Rc::try_unwrap(__v)
                                                                 .ok()
@@ -1975,14 +2013,14 @@ fn main_0() -> i32 {
                                     }
                                 };
                             }
-                            before = temporary_calls_4.with(|rc| *rc.borrow());
+                            before = { temporary_calls_4.with(|rc| *rc.borrow()) };
                             {
                                 temporary!(__tmp_120: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 temporary!(__tmp_122: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 temporary!(__tmp_124: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (
-                                        if (choose != 0) {
+                                        if ({ choose } != 0) {
                                             (match temporary!(
                                                 __tmp_120 =
                                                     Rc::new(RefCell::new(({ make_nested_6() })))
@@ -2019,7 +2057,7 @@ fn main_0() -> i32 {
                                                             Held::constructor_3(
                                                                 __v.as_pointer(),
                                                                 (__tmp_118).clone(),
-                                                                (__tmp_123.read()),
+                                                                { (__tmp_123.read()) },
                                                             );
                                                             Rc::try_unwrap(__v)
                                                                 .ok()
@@ -2035,22 +2073,24 @@ fn main_0() -> i32 {
                                             )
                                         }
                                     };
-                                    value = (elem!(
-                                        ({
-                                            (*arrays.borrow_mut())
-                                                .subscript(key.as_pointer(), || {
-                                                    <Held>::default_constructed()
-                                                })
-                                        })
-                                        .with(|__s| __s.ptr.clone()),
-                                        1
-                                    )
-                                    .read())
+                                    value = {
+                                        (elem!(
+                                            ({
+                                                (*arrays.borrow_mut())
+                                                    .subscript(key.as_pointer(), || {
+                                                        <Held>::default_constructed()
+                                                    })
+                                            })
+                                            .with(|__s| __s.ptr.clone()),
+                                            1
+                                        )
+                                        .read())
+                                    }
                                 }
                             };
                             assert!(
-                                (temporary_calls_4.with(|rc| *rc.borrow()) == (before + 1))
-                                    && (value == (if (hit != 0) { 10 } else { 7 }))
+                                ({ temporary_calls_4.with(|rc| *rc.borrow()) } == ({ before } + 1))
+                                    && ({ value } == (if ({ hit } != 0) { 10 } else { 7 }))
                             );
                         }
                         choose.prefix_inc();
@@ -2062,26 +2102,28 @@ fn main_0() -> i32 {
     }
     {
         let mut hit: i32 = 0;
-        'loop_: while (hit < 2) {
+        'loop_: while ({ hit } < 2) {
             'for_body: {
                 let values: Value<Map<i32, (Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 let _dtor_values = std::mem::DropGuard::new(values.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
-                let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 1, 2, 3, 4, 5])));
-                if (hit != 0) {
+                let keys: Value<Box<[i32]>> =
+                    Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 3, 4, 5])));
+                if ({ hit } != 0) {
                     {
                         'loop_: for __begin3 in
                             Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                         {
-                            let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
+                            let k: Value<i32> =
+                                Rc::new(RefCell::new({ ((__begin3.read()).read()) }));
                             ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .write(42);
                         }
                     }
                 }
-                let mut before: i32 = temporary_calls_4.with(|rc| *rc.borrow());
+                let mut before: i32 = { temporary_calls_4.with(|rc| *rc.borrow()) };
                 let mut index: i32 = 0;
                 let arrow: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
@@ -2110,7 +2152,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(0).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_125.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_125.read()) })),
                                     )
                                 });
                             (
@@ -2150,7 +2192,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(1).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_127.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_127.read()) })),
                                     )
                                 });
                             (
@@ -2188,7 +2230,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(2).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_129.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_129.read()) })),
                                     )
                                 });
                             (
@@ -2225,7 +2267,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(3).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_131.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_131.read()) })),
                                     )
                                 });
                             (
@@ -2262,7 +2304,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(4).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_133.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_133.read()) })),
                                     )
                                 });
                             (
@@ -2304,7 +2346,7 @@ fn main_0() -> i32 {
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(5).clone(),
                                         ))),
-                                        Rc::new(RefCell::new((__tmp_135.read()))),
+                                        Rc::new(RefCell::new({ (__tmp_135.read()) })),
                                     )
                                 });
                             (
@@ -2315,39 +2357,45 @@ fn main_0() -> i32 {
                     }
                 }));
                 assert!(
-                    (temporary_calls_4.with(|rc| *rc.borrow()) == (before + 6)) && (index == 1)
+                    ({ temporary_calls_4.with(|rc| *rc.borrow()) } == ({ before } + 6))
+                        && ({ index } == 1)
                 );
                 assert!(
                     ({
-                        (((((((*(*arrow.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32))
-                            && (((*(*nested.borrow()).1.borrow()) as i32)
-                                == (!(hit != 0) as i32)))
-                            && (((*(*element.borrow()).1.borrow()) as i32)
-                                == (!(hit != 0) as i32)))
-                            && (((*(*get.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32)))
-                            && (((*(*deref.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32)))
-                            && (((*(*indirect.borrow()).1.borrow()) as i32) == (!(hit != 0) as i32))
+                        ((((((({ (*(*arrow.borrow()).1.borrow()) }) as i32)
+                            == (!({ hit } != 0) as i32))
+                            && ((({ (*(*nested.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*element.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*get.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*deref.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32)))
+                            && ((({ (*(*indirect.borrow()).1.borrow()) }) as i32)
+                                == (!({ hit } != 0) as i32))
                     })
                 );
                 {
                     'loop_: for __begin2 in
                         Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                     {
-                        let k: Value<i32> = Rc::new(RefCell::new(((__begin2.read()).read())));
+                        let k: Value<i32> = Rc::new(RefCell::new({ ((__begin2.read()).read()) }));
                         assert!(
-                            ((({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
-                                .read())
-                                == (if (hit != 0) {
-                                    42
-                                } else {
-                                    if ((*k.borrow()) == 2) { 6 } else { 5 }
-                                }))
+                            ({
+                                (({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
+                                    .read())
+                            } == (if ({ hit } != 0) {
+                                42
+                            } else {
+                                if ({ (*k.borrow()) } == 2) { 6 } else { 5 }
+                            }))
                         );
                     }
                 }
                 {
                     let mut choose: i32 = 0;
-                    'loop_: while (choose < 2) {
+                    'loop_: while ({ choose } < 2) {
                         'for_body: {
                             let references: Value<Map<i32, (Value<i32>, Value<Held>)>> =
                                 Rc::new(RefCell::new(Map::new()));
@@ -2356,7 +2404,7 @@ fn main_0() -> i32 {
                                     Destructible::destroy(__p.as_pointer())
                                 });
                             let ordinary: Value<i32> = Rc::new(RefCell::new(9));
-                            if (hit != 0) {
+                            if ({ hit } != 0) {
                                 {
                                     let (__it, __inserted) = Map::emplace(
                                         references.as_pointer(),
@@ -2385,14 +2433,14 @@ fn main_0() -> i32 {
                                     )
                                 };
                             }
-                            before = temporary_calls_4.with(|rc| *rc.borrow());
+                            before = { temporary_calls_4.with(|rc| *rc.borrow()) };
                             index = 0;
                             let mut value: i32 = 0;
                             {
                                 temporary!(__tmp_138: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 temporary!(__tmp_139: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
-                                    match (if (choose != 0) {
+                                    match (if ({ choose } != 0) {
                                         (field_ptr!(
                                             (*temporary!(
                                                 __tmp_138 = Rc::new(RefCell::new(Some(Rc::new(
@@ -2473,26 +2521,28 @@ fn main_0() -> i32 {
                                             )
                                         }
                                     };
-                                    value = (({
-                                        (*references.borrow_mut())
-                                            .subscript(key.as_pointer(), || {
-                                                <Held>::default_constructed()
-                                            })
-                                    })
-                                    .with(|__s| __s.ptr.clone())
-                                    .read())
+                                    value = {
+                                        (({
+                                            (*references.borrow_mut())
+                                                .subscript(key.as_pointer(), || {
+                                                    <Held>::default_constructed()
+                                                })
+                                        })
+                                        .with(|__s| __s.ptr.clone())
+                                        .read())
+                                    }
                                 }
                             };
                             assert!(
-                                (temporary_calls_4.with(|rc| *rc.borrow()) == (before + 1))
-                                    && (index == (if (choose != 0) { 0 } else { 1 }))
+                                ({ temporary_calls_4.with(|rc| *rc.borrow()) } == ({ before } + 1))
+                                    && ({ index } == (if ({ choose } != 0) { 0 } else { 1 }))
                             );
                             assert!(
-                                (value
-                                    == (if (hit != 0) {
+                                ({ value }
+                                    == (if ({ hit } != 0) {
                                         9
                                     } else {
-                                        if (choose != 0) { 5 } else { 6 }
+                                        if ({ choose } != 0) { 5 } else { 6 }
                                     }))
                             );
                             let owners: Value<Map<i32, (Value<i32>, Value<Held>)>> =
@@ -2544,16 +2594,19 @@ fn main_0() -> i32 {
                                             )
                                         }
                                     };
-                                    value = (({
-                                        (*owners.borrow_mut()).subscript(key.as_pointer(), || {
-                                            <Held>::default_constructed()
+                                    value = {
+                                        (({
+                                            (*owners.borrow_mut())
+                                                .subscript(key.as_pointer(), || {
+                                                    <Held>::default_constructed()
+                                                })
                                         })
-                                    })
-                                    .with(|__s| __s.ptr.clone())
-                                    .read())
+                                        .with(|__s| __s.ptr.clone())
+                                        .read())
+                                    }
                                 }
                             };
-                            assert!((value == 5));
+                            assert!(({ value } == 5));
                         }
                         choose.prefix_inc();
                     }
@@ -2654,35 +2707,41 @@ fn main_0() -> i32 {
             }
         }
     }));
-    assert!(({ (*(*move_new.borrow()).1.borrow()) && (!(*(*move_hit.borrow()).1.borrow())) }));
     assert!(
         ({
-            (({
-                (*(*(*Indirection::indirection(
-                    ({ (*move_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                .0
-                .borrow())
-                .as_pointer()
-            })
-            .with(|__s| __s.n)
-                == 5)
-                && ((*(*(*Indirection::indirection(
-                    ({ (*move_hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer()
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
-                .1
-                .borrow())
-                    == 7)
+            ({ (*(*move_new.borrow()).1.borrow()) }) && (!({ (*(*move_hit.borrow()).1.borrow()) }))
+        })
+    );
+    assert!(
+        ({
+            ({
+                ({
+                    (*(*(*Indirection::indirection(
+                        ({ (*move_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                    .1
+                    .borrow())
+                    .0
+                    .borrow())
+                    .as_pointer()
+                })
+                .with(|__s| __s.n)
+            } == 5)
+                && ({
+                    (*(*(*Indirection::indirection(
+                        ({ (*move_hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                    .1
+                    .borrow())
+                    .1
+                    .borrow())
+                } == 7)
         })
     );
     let strings: Value<Map<i32, (Value<i32>, Value<Vec<i8>>)>> = Rc::new(RefCell::new(Map::new()));
@@ -2747,7 +2806,8 @@ fn main_0() -> i32 {
     ));
     assert!(
         ({
-            ((visits_1.with(|rc| *rc.borrow()) == 3) && (!(*(*string_hit.borrow()).1.borrow())))
+            (({ visits_1.with(|rc| *rc.borrow()) } == 3)
+                && (!({ (*(*string_hit.borrow()).1.borrow()) })))
                 && (Ptr::<i8>::from_string_literal(b"value").with_c_str(|__s| {
                     (*text.borrow())[..(*text.borrow()).len().saturating_sub(1)] == *__s
                 }))
@@ -2789,7 +2849,8 @@ fn main_0() -> i32 {
     ));
     assert!(
         ({
-            ((visits_1.with(|rc| *rc.borrow()) == 4) && (*(*string_new.borrow()).1.borrow()))
+            (({ visits_1.with(|rc| *rc.borrow()) } == 4)
+                && ({ (*(*string_new.borrow()).1.borrow()) }))
                 && (match ((*Indirection::indirection(
                     ({ (*string_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
                 )

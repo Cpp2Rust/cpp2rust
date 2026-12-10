@@ -18,7 +18,7 @@ pub struct S_2_ {
 }
 impl S_2_ {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return (this.with(|__s| __s.v) - this.with(|__s| __s.w));
+        return ({ this.with(|__s| __s.v) } - { this.with(|__s| __s.w) });
     }
 }
 #[derive(TypeTraits)]
@@ -31,7 +31,7 @@ pub struct S_1_ {
 }
 impl S_1_ {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return (this.with(|__s| __s.v) * 1);
+        return ({ this.with(|__s| __s.v) } * 1);
     }
 }
 #[derive(TypeTraits)]
@@ -44,17 +44,17 @@ pub struct S_3_ {
 }
 impl S_3_ {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return (this.with(|__s| __s.v) * 3);
+        return ({ this.with(|__s| __s.v) } * 3);
     }
 }
 pub fn scale_0(mut x: i32) -> i32 {
-    return (x * 1);
+    return ({ x } * 1);
 }
 pub fn scale_1(mut x: i32) -> i32 {
-    return (x * 3);
+    return ({ x } * 3);
 }
 pub fn scale_2(mut x: i32) -> i32 {
-    return (x - 2);
+    return ({ x } - 2);
 }
 pub fn get_float_3() -> f32 {
     return f32::NAN;
@@ -90,16 +90,16 @@ fn main_0() -> i32 {
     assert!((({ scale_1(7,) }) == 21));
     let mut f_nan: f32 = ({ get_float_3() });
     let mut f_inf: f32 = ({ get_float_4() });
-    assert!((f_nan != f_nan));
-    assert!((f_inf < 0_f32));
+    assert!(({ f_nan } != { f_nan }));
+    assert!(({ f_inf } < 0_f32));
     let mut d_nan: f64 = ({ get_double_5() });
     let mut d_inf: f64 = ({ get_double_6() });
-    assert!((d_nan != d_nan));
-    assert!((d_inf < 0_f64));
+    assert!(({ d_nan } != { d_nan }));
+    assert!(({ d_inf } < 0_f64));
     let mut ld_nan: f64 = ({ get_long_double_7() });
     let mut ld_inf: f64 = ({ get_long_double_8() });
-    assert!((ld_nan != ld_nan));
-    assert!((ld_inf < 0_f64));
+    assert!(({ ld_nan } != { ld_nan }));
+    assert!(({ ld_inf } < 0_f64));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

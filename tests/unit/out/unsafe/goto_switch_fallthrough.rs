@@ -12,7 +12,7 @@ pub unsafe fn sm_0(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             ret = 0;
-            switch!(match n {
+            switch!(match { n } {
                 __v if __v == 0 => {
                     ret += 1;
                 }
@@ -28,7 +28,7 @@ pub unsafe fn sm_0(mut n: i32) -> i32 {
             ret += 1000;
         }
         'out: {
-            return ret;
+            return { ret };
         }
     });
     panic!("ub: non-void function does not return a value")

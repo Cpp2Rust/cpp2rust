@@ -17,13 +17,13 @@ pub struct Eq {
 }
 impl Eq {
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Eq) -> bool {
-        return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
+        return (({ (*this).a }) == ({ (*_a0).a })) && (({ (*this).b }) == ({ (*_a0).b }));
     }
 }
 operators!(
     Eq,
-    is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), { __rhs },)) },
 );
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -37,15 +37,17 @@ pub struct Cmp {
 impl Cmp {
     pub unsafe fn operator_cmp(this: *const Self, _a0: *const Cmp) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).a }), &({ (*_a0).a })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).b), &((*_a0).b)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).b }), &({ (*_a0).b })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -53,21 +55,23 @@ impl Cmp {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Cmp) -> bool {
-        return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
+        return (({ (*this).a }) == ({ (*_a0).a })) && (({ (*this).b }) == ({ (*_a0).b }));
     }
 }
 operators!(
     Cmp,
-    is_equal = |__lhs, __rhs| { Cmp::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Cmp::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater = |__lhs, __rhs| { libcc2rs::is_gt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| { Cmp::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { !(Cmp::operator_eq(&raw const (*__lhs), { __rhs },)) },
+    is_less =
+        |__lhs, __rhs| { libcc2rs::is_lt(Cmp::operator_cmp(&raw const (*__lhs), { __rhs },)) },
+    is_greater =
+        |__lhs, __rhs| { libcc2rs::is_gt(Cmp::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_lteq(Cmp::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gteq(Cmp::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Cmp::operator_cmp(&raw const (*__lhs), __rhs)
+        Cmp::operator_cmp(&raw const (*__lhs), { __rhs })
     },
 );
 #[repr(C)]
@@ -80,12 +84,13 @@ pub struct Both {
 }
 impl Both {
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Both) -> bool {
-        return (((*this).a) == ((*_a0).a));
+        return (({ (*this).a }) == ({ (*_a0).a }));
     }
     pub unsafe fn operator_cmp(this: *const Self, _a0: *const Both) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).a }), &({ (*_a0).a })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -95,17 +100,18 @@ impl Both {
 }
 operators!(
     Both,
-    is_equal = |__lhs, __rhs| { Both::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Both::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| { Both::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { !(Both::operator_eq(&raw const (*__lhs), { __rhs },)) },
+    is_less =
+        |__lhs, __rhs| { libcc2rs::is_lt(Both::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gt(Both::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_lteq(Both::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gteq(Both::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Both::operator_cmp(&raw const (*__lhs), __rhs)
+        Both::operator_cmp(&raw const (*__lhs), { __rhs })
     },
 );
 #[repr(C)]
@@ -118,8 +124,9 @@ pub struct OrdOnly {
 impl OrdOnly {
     pub unsafe fn operator_cmp(this: *const Self, _a0: *const OrdOnly) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).a }), &({ (*_a0).a })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -130,13 +137,15 @@ impl OrdOnly {
 operators!(
     OrdOnly,
     is_less =
-        |__lhs, __rhs| { libcc2rs::is_lt(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_lt(OrdOnly::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gt(OrdOnly::operator_cmp(&raw const (*__lhs), { __rhs },)) },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(OrdOnly::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(OrdOnly::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
 );
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -149,8 +158,9 @@ pub struct Inner {
 impl Inner {
     pub unsafe fn operator_cmp(this: *const Self, _a0: *const Inner) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).x), &((*_a0).x)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).x }), &({ (*_a0).x })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -158,22 +168,23 @@ impl Inner {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Inner) -> bool {
-        return (((*this).x) == ((*_a0).x));
+        return (({ (*this).x }) == ({ (*_a0).x }));
     }
 }
 operators!(
     Inner,
-    is_equal = |__lhs, __rhs| { Inner::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Inner::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| { Inner::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { !(Inner::operator_eq(&raw const (*__lhs), { __rhs },)) },
+    is_less =
+        |__lhs, __rhs| { libcc2rs::is_lt(Inner::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gt(Inner::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_lteq(Inner::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gteq(Inner::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Inner::operator_cmp(&raw const (*__lhs), __rhs)
+        Inner::operator_cmp(&raw const (*__lhs), { __rhs })
     },
 );
 #[repr(C)]
@@ -197,8 +208,9 @@ impl Outer {
             }
         }
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).y), &((*_a0).y)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).y }), &({ (*_a0).y })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -209,22 +221,23 @@ impl Outer {
         return ({
             let _arg0: *const Inner = &(*_a0).i;
             Inner::operator_eq(&raw const (*this).i, _arg0)
-        }) && (((*this).y) == ((*_a0).y));
+        }) && (({ (*this).y }) == ({ (*_a0).y }));
     }
 }
 operators!(
     Outer,
-    is_equal = |__lhs, __rhs| { Outer::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Outer::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| { Outer::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { !(Outer::operator_eq(&raw const (*__lhs), { __rhs },)) },
+    is_less =
+        |__lhs, __rhs| { libcc2rs::is_lt(Outer::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gt(Outer::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_lteq(Outer::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_gteq(Outer::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Outer::operator_cmp(&raw const (*__lhs), __rhs)
+        Outer::operator_cmp(&raw const (*__lhs), { __rhs })
     },
 );
 #[repr(C)]
@@ -237,18 +250,19 @@ pub struct Secondary {
 }
 impl Secondary {
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Secondary) -> bool {
-        return (((*this).a) == ((*_a0).a));
+        return (({ (*this).a }) == ({ (*_a0).a }));
     }
     pub unsafe fn operator_ne(this: *const Self, _a0: *const Secondary) -> bool {
-        return !(Secondary::operator_eq(&raw const (*this), _a0));
+        return !(Secondary::operator_eq(&raw const (*this), { _a0 }));
     }
     pub unsafe fn operator_cmp(
         this: *const Self,
         _a0: *const Secondary,
     ) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).a }), &({ (*_a0).a })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -256,24 +270,26 @@ impl Secondary {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_lt(this: *const Self, _a0: *const Secondary) -> bool {
-        return libcc2rs::is_lt(Secondary::operator_cmp(&raw const (*this), _a0));
+        return libcc2rs::is_lt(Secondary::operator_cmp(&raw const (*this), { _a0 }));
     }
     pub unsafe fn operator_ge(this: *const Self, _a0: *const Secondary) -> bool {
-        return libcc2rs::is_gteq(Secondary::operator_cmp(&raw const (*this), _a0));
+        return libcc2rs::is_gteq(Secondary::operator_cmp(&raw const (*this), { _a0 }));
     }
 }
 operators!(
     Secondary,
-    is_equal = |__lhs, __rhs| { Secondary::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { Secondary::operator_ne(&raw const (*__lhs), __rhs,) },
-    is_less = |__lhs, __rhs| { Secondary::operator_lt(&raw const (*__lhs), __rhs,) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Secondary::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Secondary::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal = |__lhs, __rhs| { Secondary::operator_ge(&raw const (*__lhs), __rhs,) },
+    is_equal = |__lhs, __rhs| { Secondary::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { Secondary::operator_ne(&raw const (*__lhs), { __rhs },) },
+    is_less = |__lhs, __rhs| { Secondary::operator_lt(&raw const (*__lhs), { __rhs },) },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(Secondary::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(Secondary::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
+    is_greater_equal = |__lhs, __rhs| { Secondary::operator_ge(&raw const (*__lhs), { __rhs },) },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Secondary::operator_cmp(&raw const (*__lhs), __rhs)
+        Secondary::operator_cmp(&raw const (*__lhs), { __rhs })
     },
 );
 #[repr(C)]
@@ -290,8 +306,9 @@ impl PtrMember {
         _a0: *const PtrMember,
     ) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: libcc2rs::StrongOrdering =
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).p), &((*_a0).p)));
+            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&({ (*this).p }), &({ (*_a0).p })),
+            );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -299,23 +316,27 @@ impl PtrMember {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, _a0: *const PtrMember) -> bool {
-        return (((*this).p) == ((*_a0).p));
+        return (({ (*this).p }) == ({ (*_a0).p }));
     }
 }
 operators!(
     PtrMember,
-    is_equal = |__lhs, __rhs| { PtrMember::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(PtrMember::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less =
-        |__lhs, __rhs| { libcc2rs::is_lt(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| { PtrMember::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { !(PtrMember::operator_eq(&raw const (*__lhs), { __rhs },)) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(PtrMember::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(PtrMember::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(PtrMember::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(PtrMember::operator_cmp(&raw const (*__lhs), { __rhs }))
+    },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        PtrMember::operator_cmp(&raw const (*__lhs), __rhs)
+        PtrMember::operator_cmp(&raw const (*__lhs), { __rhs })
     },
 );
 pub fn main() {

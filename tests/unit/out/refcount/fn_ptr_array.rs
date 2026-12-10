@@ -7,13 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn add_0(mut a: i32, mut b: i32) -> i32 {
-    return (a + b);
+    return ({ a } + { b });
 }
 pub fn sub_1(mut a: i32, mut b: i32) -> i32 {
-    return (a - b);
+    return ({ a } - { b });
 }
 pub fn mul_2(mut a: i32, mut b: i32) -> i32 {
-    return (a * b);
+    return ({ a } * { b });
 }
 pub fn main() {
     __cpp2rust_init_globals();

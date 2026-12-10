@@ -24,8 +24,16 @@ unsafe fn main_0() -> i32 {
     let mut i2: i32 = 1;
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (true as u8),);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (false as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) != (i2)) as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) == (i2)) as u8),);
+    write!(
+        (*libcc2rs::cout_unsafe()),
+        "{:}\n",
+        ((({ i1 }) != ({ i2 })) as u8),
+    );
+    write!(
+        (*libcc2rs::cout_unsafe()),
+        "{:}\n",
+        ((({ i1 }) == ({ i2 })) as u8),
+    );
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (foo_0() as u8),);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (bar_1() as u8),);
     return 0;

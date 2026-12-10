@@ -18,7 +18,7 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
         ({
             let mut __tmp_1 = { (full.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_2 = { (actual.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>({ fd }) {
                 Ok(__ss) => {
                     Sockaddr::encode(&__ss, &__tmp_1, &__tmp_2);
                     0
@@ -30,17 +30,18 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
             }
         } == 0)
     );
-    assert!((({ (*full.borrow()).ss_family } as i32) == 1));
-    assert!(({ (((*actual.borrow()) as usize) >= 2_usize) }));
-    assert!(({ (((*actual.borrow()) as usize) < 128usize) }));
+    assert!((({ { (*full.borrow()).ss_family } } as i32) == 1));
+    assert!(({ (({ (*actual.borrow()) } as usize) >= 2_usize) }));
+    assert!(({ (({ (*actual.borrow()) } as usize) < 128usize) }));
     if !(path).is_null() {
         let mut path_len: libc::socklen_t = (((2_usize as usize)
             .wrapping_add(path.to_c_string_iterator().count()))
             as libc::socklen_t);
         assert!(
             ({
-                (((*actual.borrow()) == path_len)
-                    || ((*actual.borrow()) == (path_len).wrapping_add((1 as libc::socklen_t))))
+                (({ (*actual.borrow()) } == { path_len })
+                    || ({ (*actual.borrow()) }
+                        == ({ path_len }).wrapping_add((1 as libc::socklen_t))))
             })
         );
         assert!(
@@ -55,8 +56,8 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
     } else {
         assert!(
             ({
-                ((((*actual.borrow()) as usize) == 2_usize)
-                    || (((*actual.borrow()) as usize) == 16usize))
+                ((({ (*actual.borrow()) } as usize) == 2_usize)
+                    || (({ (*actual.borrow()) } as usize) == 16usize))
             })
         );
     }
@@ -67,19 +68,19 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
         } else {
             Ptr::<i8>::from_string_literal(b"unnamed")
         },
-        ((*actual.borrow()) as u32)
+        ({ (*actual.borrow()) } as u32)
     );
     let mut capacities: [libc::socklen_t; 6] = [
         (0 as libc::socklen_t),
         (1 as libc::socklen_t),
         (2 as libc::socklen_t),
-        (*actual.borrow()).wrapping_sub((1 as libc::socklen_t)),
-        (*actual.borrow()),
-        (*actual.borrow()).wrapping_add((1 as libc::socklen_t)),
+        ({ (*actual.borrow()) }).wrapping_sub((1 as libc::socklen_t)),
+        { (*actual.borrow()) },
+        ({ (*actual.borrow()) }).wrapping_add((1 as libc::socklen_t)),
     ];
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
+        'loop_: while (({ i } as usize)
             < (::std::mem::size_of::<[libc::socklen_t; 6]>() as usize)
                 .wrapping_div((::std::mem::size_of::<libc::socklen_t>() as usize)))
         {
@@ -91,13 +92,15 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                     __tmp_3.memset((165) as u8, ::std::mem::size_of::<[u8; 136]>());
                     (__tmp_3).clone()
                 };
-                let len: Value<libc::socklen_t> = Rc::new(RefCell::new(capacities[(i) as usize]));
+                let len: Value<libc::socklen_t> =
+                    Rc::new(RefCell::new({ capacities[({ i }) as usize] }));
                 assert!(
                     ({
                         let mut __tmp_4 = { out.decay().reinterpret_cast::<libcc2rs::Sockaddr>() };
                         let mut __tmp_5 = { (len.as_pointer()) };
-                        match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd)
-                        {
+                        match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>({
+                            fd
+                        }) {
                             Ok(__ss) => {
                                 Sockaddr::encode(&__ss, &__tmp_4, &__tmp_5);
                                 0
@@ -109,23 +112,24 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                         }
                     } == 0)
                 );
-                assert!(({ ((*len.borrow()) == (*actual.borrow())) }));
-                let mut copied: u32 = (if (capacities[(i) as usize] < (*actual.borrow())) {
-                    capacities[(i) as usize]
-                } else {
-                    (*actual.borrow())
-                } as u32);
+                assert!(({ ({ (*len.borrow()) } == { (*actual.borrow()) }) }));
+                let mut copied: u32 =
+                    (if ({ capacities[({ i }) as usize] } < { (*actual.borrow()) }) {
+                        { capacities[({ i }) as usize] }
+                    } else {
+                        { (*actual.borrow()) }
+                    } as u32);
                 assert!(
                     ((out.decay())
                         .to_any()
-                        .memcmp(&(full.as_pointer()).to_any(), (copied as usize))
+                        .memcmp(&(full.as_pointer()).to_any(), ({ copied } as usize))
                         == 0)
                 );
                 {
-                    let mut j: u32 = copied;
-                    'loop_: while ((j as usize) < ::std::mem::size_of::<[u8; 136]>()) {
+                    let mut j: u32 = { copied };
+                    'loop_: while (({ j } as usize) < ::std::mem::size_of::<[u8; 136]>()) {
                         'for_body: {
-                            assert!(({ (((*out.borrow())[(j) as usize] as i32) == 165) }));
+                            assert!(({ (({ (*out.borrow())[({ j }) as usize] } as i32) == 165) }));
                         }
                         j.prefix_inc();
                     }
@@ -167,8 +171,8 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!((fd >= 0));
-    ({ check_name_0(fd, Ptr::<i8>::null()) });
+    assert!(({ fd } >= 0));
+    ({ check_name_0({ fd }, Ptr::<i8>::null()) });
     let addr: Value<libcc2rs::SockaddrStorage> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_6 = { (addr.as_pointer()).to_any() };
@@ -180,7 +184,7 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_7 = { (addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_8 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>({ fd }) {
                 Ok(__ss) => {
                     Sockaddr::encode(&__ss, &__tmp_7, &__tmp_8);
                     0
@@ -211,7 +215,7 @@ fn main_0() -> i32 {
                     .count()
             )) as libc::socklen_t)
         ) {
-            Some(__addr) => match nix::sys::socket::bind(fd, &*__addr) {
+            Some(__addr) => match nix::sys::socket::bind({ fd }, &*__addr) {
                 Ok(()) => 0,
                 Err(__e) => {
                     libcc2rs::cpp2rust_errno().write(__e as i32);
@@ -224,8 +228,8 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    ({ check_name_0(fd, array_field_ptr!(un, sun_path)) });
-    assert!((FdRegistry::close(fd) == 0));
+    ({ check_name_0({ fd }, array_field_ptr!(un, sun_path)) });
+    assert!((FdRegistry::close({ fd }) == 0));
     assert!(
         (match array_field_ptr!(un, sun_path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,

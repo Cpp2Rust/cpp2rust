@@ -27,8 +27,8 @@ pub unsafe fn test_s6_addr_access_0() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                (((*(ap as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *const ::libc::c_void)
-                    as *const u8,
+                (((*({ ap } as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr()
+                    as *const ::libc::c_void) as *const u8,
                 16_usize,
             );
             let sb = core::slice::from_raw_parts(
@@ -46,25 +46,26 @@ pub unsafe fn test_s6_addr_access_0() {
         }) == (0))
     );
     ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(0) as usize] = 32_u8;
-    ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(1) as usize] = 1_u8;
+    ((*({ ap } as *mut ::libc::in6_addr)).s6_addr)[(1) as usize] = 1_u8;
     assert!(
-        (((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(0) as usize] as i32) == (32))
-            && ((((*(ap as *mut ::libc::in6_addr)).s6_addr)[(1) as usize] as i32) == (1)))
+        ((({ ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(0) as usize] } as i32) == (32))
+            && (({ ((*({ ap } as *mut ::libc::in6_addr)).s6_addr)[(1) as usize] } as i32) == (1)))
     );
     ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] =
         ((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) + 4) as u8;
-    ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(15) as usize].postfix_inc();
-    assert!(((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) == (6)));
+    ((*({ ap } as *mut ::libc::in6_addr)).s6_addr)[(15) as usize].postfix_inc();
+    assert!((({ ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] } as i32) == (6)));
     let mut bytes: *mut u8 = ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr();
-    (*bytes.offset((2) as isize)) = 7_u8;
-    assert!(((((*(ap as *mut ::libc::in6_addr)).s6_addr)[(2) as usize] as i32) == (7)));
+    (*{ bytes }.offset((2) as isize)) = 7_u8;
+    assert!((({ ((*({ ap } as *mut ::libc::in6_addr)).s6_addr)[(2) as usize] } as i32) == (7)));
     let mut fourth: *mut u8 =
-        (&mut ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] as *mut u8);
-    (*fourth) = 8_u8;
-    assert!(((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] as i32) == (8)));
+        (&mut ((*({ ap } as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] as *mut u8);
+    (*{ fourth }) = 8_u8;
+    assert!((({ ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] } as i32) == (8)));
     {
-        let mut __tmp_2 =
-            { (((*(ap as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *mut ::libc::c_void) };
+        let mut __tmp_2 = {
+            (((*({ ap } as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *mut ::libc::c_void)
+        };
         let mut __tmp_3 = { (loopback.as_ptr() as *const ::libc::c_void) };
         if 16_usize != 0 {
             ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, 16_usize)
@@ -115,9 +116,9 @@ unsafe fn main_0() -> i32 {
         }) == (1))
     );
     assert!(
-        (((((buf[(0) as usize] as i32) == (1)) && ((buf[(1) as usize] as i32) == (2)))
-            && ((buf[(2) as usize] as i32) == (3)))
-            && ((buf[(3) as usize] as i32) == (4)))
+        ((((({ buf[(0) as usize] } as i32) == (1)) && (({ buf[(1) as usize] } as i32) == (2)))
+            && (({ buf[(2) as usize] } as i32) == (3)))
+            && (({ buf[(3) as usize] } as i32) == (4)))
     );
     assert!(
         (({
@@ -155,7 +156,7 @@ unsafe fn main_0() -> i32 {
             )
         }) == (1))
     );
-    assert!((((buf[(0) as usize] as i32) == (0)) && ((buf[(15) as usize] as i32) == (1))));
+    assert!(((({ buf[(0) as usize] } as i32) == (0)) && (({ buf[(15) as usize] } as i32) == (1))));
     assert!(
         (({
             unsafe extern "C" {
@@ -169,8 +170,8 @@ unsafe fn main_0() -> i32 {
         }) == (1))
     );
     assert!(
-        ((((buf[(0) as usize] as i32) == (32)) && ((buf[(1) as usize] as i32) == (1)))
-            && ((buf[(15) as usize] as i32) == (5)))
+        (((({ buf[(0) as usize] } as i32) == (32)) && (({ buf[(1) as usize] } as i32) == (1)))
+            && (({ buf[(15) as usize] } as i32) == (5)))
     );
     let mut text: [libc::c_char; 64] = [(0 as libc::c_char); 64];
     let mut four: [u8; 4] = [10_u8, 0_u8, 0_u8, 1_u8];

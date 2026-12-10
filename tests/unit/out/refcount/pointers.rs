@@ -25,17 +25,17 @@ impl Test {
         return (field_ptr!(this, x));
     }
     pub fn update(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write((x + y));
+        field!(this, x).write(({ x } + { y }));
     }
 }
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     x.prefix_inc();
-    ({ Test::update((t).clone(), x, y) });
-    x = t.with(|__s| (__s).x);
-    y = t.with(|__s| __s.x);
-    ({ Test::update((t).clone(), x, y) });
+    ({ Test::update((t).clone(), { x }, { y }) });
+    x = { t.with(|__s| (__s).x) };
+    y = { t.with(|__s| __s.x) };
+    ({ Test::update((t).clone(), { x }, { y }) });
     return t;
 }
 pub fn main() {
@@ -52,8 +52,9 @@ fn main_0() -> i32 {
         ({ Test::as_ptr((t3).clone()) }).with_mut(|__v| *__v = *__v + 10)
     };
     assert!(
-        (({ ({ t3.with(|__s| __s.x) } + { t2.with(|__s| __s.x) }) } + { { (*t1.borrow()).x } })
-            == 75)
+        (({ ({ { t3.with(|__s| __s.x) } } + { { t2.with(|__s| __s.x) } }) } + {
+            { { (*t1.borrow()).x } }
+        }) == 75)
     );
     return 0;
 }

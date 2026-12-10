@@ -16,64 +16,64 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_eq(this: *const Self, mut o: i32) -> bool {
-        return (((*this).v) == (o));
+        return (({ (*this).v }) == ({ o }));
     }
     pub unsafe fn operator_ne(this: *const Self, mut o: i32) -> bool {
-        return (((*this).v) != (o));
+        return (({ (*this).v }) != ({ o }));
     }
     pub unsafe fn operator_lt(this: *const Self, mut o: i32) -> bool {
-        return (((*this).v) < (o));
+        return (({ (*this).v }) < ({ o }));
     }
     pub unsafe fn operator_gt(this: *const Self, mut o: f64) -> bool {
-        return (((*this).v as f64) > (o));
+        return (({ (*this).v } as f64) > ({ o }));
     }
     pub unsafe fn operator_le(this: *const Self, mut o: i64) -> bool {
-        return (((*this).v as i64) <= (o));
+        return (({ (*this).v } as i64) <= ({ o }));
     }
     pub unsafe fn operator_ge(this: *const Self, mut o: *const libc::c_char) -> bool {
-        return (((*this).v) >= (((*o) as i32) - (('0' as libc::c_char) as i32)));
+        return (({ (*this).v }) >= (({ (*{ o }) } as i32) - (('0' as libc::c_char) as i32)));
     }
 }
 operators!(
     S,
     i32,
-    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), (*__rhs),) },
-    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), (*__rhs),) },
-    is_less = |__lhs, __rhs| { S::operator_lt(&raw const (*__lhs), (*__rhs),) },
-    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) },
-    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) },
+    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), { (*__rhs) },) },
+    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), { (*__rhs) },) },
+    is_less = |__lhs, __rhs| { S::operator_lt(&raw const (*__lhs), { (*__rhs) },) },
+    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), ({ (*__rhs) } as f64),) },
+    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), ({ (*__rhs) } as i64),) },
 );
 operators!(
     i32,
     S,
     is_equal = |__lhs, __rhs| {
         ({
-            let _a: i32 = (*__lhs);
-            operator_eq_0(_a, __rhs)
+            let _a: i32 = { (*__lhs) };
+            operator_eq_0(_a, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
-            let _a: i32 = (*__lhs);
-            operator_ne_1(_a, __rhs)
+            let _a: i32 = { (*__lhs) };
+            operator_ne_1(_a, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _a: i32 = (*__lhs);
-            operator_lt_2(_a, __rhs)
+            let _a: i32 = { (*__lhs) };
+            operator_lt_2(_a, { __rhs })
         })
     },
     is_greater = |__lhs, __rhs| {
         ({
-            let _a: f64 = ((*__lhs) as f64);
-            operator_gt_3(_a, __rhs)
+            let _a: f64 = ({ (*__lhs) } as f64);
+            operator_gt_3(_a, { __rhs })
         })
     },
     is_less_equal = |__lhs, __rhs| {
         ({
-            let _a: i64 = ((*__lhs) as i64);
-            operator_le_4(_a, __rhs)
+            let _a: i64 = ({ (*__lhs) } as i64);
+            operator_le_4(_a, { __rhs })
         })
     },
 );
@@ -82,132 +82,132 @@ operators!(
     i32,
     is_less = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| {
         ({
-            let _a: *mut S = __lhs;
-            operator_lt_5(_a, (*__rhs))
+            let _a: *mut S = { __lhs };
+            operator_lt_5(_a, { (*__rhs) })
         })
     },
 );
 operators!(
     S,
     f64,
-    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), ((*__rhs) as i32),) },
-    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) },
-    is_less = |__lhs, __rhs| { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) },
-    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), (*__rhs),) },
-    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) },
+    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), ({ (*__rhs) } as i32),) },
+    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), ({ (*__rhs) } as i32),) },
+    is_less = |__lhs, __rhs| { S::operator_lt(&raw const (*__lhs), ({ (*__rhs) } as i32),) },
+    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), { (*__rhs) },) },
+    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), ({ (*__rhs) } as i64),) },
 );
 operators!(
     f64,
     S,
     is_equal = |__lhs, __rhs| {
         ({
-            let _a: i32 = ((*__lhs) as i32);
-            operator_eq_0(_a, __rhs)
+            let _a: i32 = ({ (*__lhs) } as i32);
+            operator_eq_0(_a, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
-            let _a: i32 = ((*__lhs) as i32);
-            operator_ne_1(_a, __rhs)
+            let _a: i32 = ({ (*__lhs) } as i32);
+            operator_ne_1(_a, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _a: i32 = ((*__lhs) as i32);
-            operator_lt_2(_a, __rhs)
+            let _a: i32 = ({ (*__lhs) } as i32);
+            operator_lt_2(_a, { __rhs })
         })
     },
     is_greater = |__lhs, __rhs| {
         ({
-            let _a: f64 = (*__lhs);
-            operator_gt_3(_a, __rhs)
+            let _a: f64 = { (*__lhs) };
+            operator_gt_3(_a, { __rhs })
         })
     },
     is_less_equal = |__lhs, __rhs| {
         ({
-            let _a: i64 = ((*__lhs) as i64);
-            operator_le_4(_a, __rhs)
+            let _a: i64 = ({ (*__lhs) } as i64);
+            operator_le_4(_a, { __rhs })
         })
     },
 );
 operators!(
     S,
     i64,
-    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), ((*__rhs) as i32),) },
-    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) },
-    is_less = |__lhs, __rhs| { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) },
-    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) },
-    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), (*__rhs),) },
+    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), ({ (*__rhs) } as i32),) },
+    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), ({ (*__rhs) } as i32),) },
+    is_less = |__lhs, __rhs| { S::operator_lt(&raw const (*__lhs), ({ (*__rhs) } as i32),) },
+    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), ({ (*__rhs) } as f64),) },
+    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), { (*__rhs) },) },
 );
 operators!(
     i64,
     S,
     is_equal = |__lhs, __rhs| {
         ({
-            let _a: i32 = ((*__lhs) as i32);
-            operator_eq_0(_a, __rhs)
+            let _a: i32 = ({ (*__lhs) } as i32);
+            operator_eq_0(_a, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
-            let _a: i32 = ((*__lhs) as i32);
-            operator_ne_1(_a, __rhs)
+            let _a: i32 = ({ (*__lhs) } as i32);
+            operator_ne_1(_a, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _a: i32 = ((*__lhs) as i32);
-            operator_lt_2(_a, __rhs)
+            let _a: i32 = ({ (*__lhs) } as i32);
+            operator_lt_2(_a, { __rhs })
         })
     },
     is_greater = |__lhs, __rhs| {
         ({
-            let _a: f64 = ((*__lhs) as f64);
-            operator_gt_3(_a, __rhs)
+            let _a: f64 = ({ (*__lhs) } as f64);
+            operator_gt_3(_a, { __rhs })
         })
     },
     is_less_equal = |__lhs, __rhs| {
         ({
-            let _a: i64 = (*__lhs);
-            operator_le_4(_a, __rhs)
+            let _a: i64 = { (*__lhs) };
+            operator_le_4(_a, { __rhs })
         })
     },
 );
 operators!(
     S,
     *const libc::c_char,
-    is_greater_equal = |__lhs, __rhs| { S::operator_ge(&raw const (*__lhs), (*__rhs),) },
+    is_greater_equal = |__lhs, __rhs| { S::operator_ge(&raw const (*__lhs), { (*__rhs) },) },
 );
 operators!(
     *const libc::c_char,
     S,
     is_greater_equal = |__lhs, __rhs| {
         ({
-            let _a: *const libc::c_char = (*__lhs);
-            operator_ge_6(_a, __rhs)
+            let _a: *const libc::c_char = { (*__lhs) };
+            operator_ge_6(_a, { __rhs })
         })
     },
 );
 pub unsafe fn operator_eq_0(mut a: i32, b: *const S) -> bool {
-    return ((a) == ((*b).v));
+    return (({ a }) == ({ (*b).v }));
 }
 pub unsafe fn operator_ne_1(mut a: i32, b: *const S) -> bool {
-    return ((a) != ((*b).v));
+    return (({ a }) != ({ (*b).v }));
 }
 pub unsafe fn operator_lt_2(mut a: i32, b: *const S) -> bool {
-    return ((a) < ((*b).v));
+    return (({ a }) < ({ (*b).v }));
 }
 pub unsafe fn operator_gt_3(mut a: f64, b: *const S) -> bool {
-    return ((a) > ((*b).v as f64));
+    return (({ a }) > ({ (*b).v } as f64));
 }
 pub unsafe fn operator_le_4(mut a: i64, b: *const S) -> bool {
-    return ((a) <= ((*b).v as i64));
+    return (({ a }) <= ({ (*b).v } as i64));
 }
 pub unsafe fn operator_ge_6(mut a: *const libc::c_char, b: *const S) -> bool {
-    return ((((*a) as i32) - (('0' as libc::c_char) as i32)) >= ((*b).v));
+    return ((({ (*{ a }) } as i32) - (('0' as libc::c_char) as i32)) >= ({ (*b).v }));
 }
 pub unsafe fn operator_lt_5(a: *mut S, mut b: i32) -> bool {
-    return ((((*a).v) + (1)) < (b));
+    return ((({ (*a).v }) + (1)) < ({ b }));
 }
 pub fn main() {
     unsafe {

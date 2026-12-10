@@ -17,7 +17,7 @@ pub struct p1_constructible_from_Meters {
 }
 impl p1_constructible_from_Meters {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
 }
 #[repr(C)]
@@ -30,7 +30,7 @@ pub struct p1_constructible_from_Ratio {
 }
 impl p1_constructible_from_Ratio {
     pub unsafe fn to_i32(this: *const Self) -> i32 {
-        return (((*this).numerator) / ((*this).denominator));
+        return (({ (*this).numerator }) / ({ (*this).denominator }));
     }
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
@@ -50,7 +50,7 @@ pub unsafe fn test_0() {
         |converted| {
             {
                 let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
-                p1_constructible_from_Meters::constructor_1(__return, (*__arg0));
+                p1_constructible_from_Meters::constructor_1(__return, { (*__arg0) });
             };
             {
                 let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
@@ -58,7 +58,7 @@ pub unsafe fn test_0() {
             };
         }
     );
-    assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
+    assert!((({ converted.0.value }) == (2)) && (({ converted.1 }) == (3)));
 }
 #[repr(C)]
 #[derive(
@@ -73,14 +73,14 @@ pub struct p1_copy_constructible_NonConstCopy {
 }
 impl p1_copy_constructible_NonConstCopy {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
         other: LvalueRef<p1_copy_constructible_NonConstCopy>,
     ) {
         let other = (other.as_ptr() as *mut p1_copy_constructible_NonConstCopy);
-        (&raw mut (*this).value).write((((*other).value) + (1)));
+        (&raw mut (*this).value).write((({ (*other).value }) + (1)));
     }
 }
 const _: () = assert!(
@@ -101,7 +101,7 @@ pub unsafe fn test_1() {
         copy,
         p1_copy_constructible_NonConstCopy::constructor_2(LvalueRef::bind(&mut original))
     );
-    assert!(((copy.value) == (2)));
+    assert!((({ copy.value }) == (2)));
 }
 pub fn main() {
     unsafe {

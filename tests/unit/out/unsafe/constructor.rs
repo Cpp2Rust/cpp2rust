@@ -20,13 +20,13 @@ pub struct S {
 }
 impl S {
     pub unsafe fn const_method(this: *const Self) -> i32 {
-        return (((*this).v) * (2));
+        return (({ (*this).v }) * (2));
     }
     pub unsafe fn mut_method(this: *mut Self) {
         (*this).v += 1;
     }
     pub unsafe fn constructor_1(this: *mut Self, mut init: i32) {
-        (&raw mut (*this).v).write(init);
+        (&raw mut (*this).v).write({ init });
         S::mut_method(this);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
             S::const_method((this).cast_const());
@@ -52,11 +52,11 @@ pub struct Point {
 }
 impl Point {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write(x);
-        (&raw mut (*this).y).write(y);
+        (&raw mut (*this).x).write({ x });
+        (&raw mut (*this).y).write({ y });
     }
     pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
-        Point::constructor_1(this, v, ((v) + (1)));
+        Point::constructor_1(this, { v }, (({ v }) + (1)));
         (*this).y *= 10;
     }
     pub unsafe fn constructor_3(this: *mut Self) {
@@ -73,16 +73,16 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         object!(s, S::constructor_1(3));
-        assert!(((s.v) == (4)));
-        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (8)));
+        assert!((({ s.v }) == (4)));
+        assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) }) == (8)));
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (18)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) }) == (18)));
     object!(p, Point::constructor_3());
-    assert!(((p.x) == (104)));
-    assert!(((p.y) == (50)));
+    assert!((({ p.x }) == (104)));
+    assert!((({ p.y }) == (50)));
     object!(q, Point::constructor_2(7));
-    assert!(((q.x) == (7)));
-    assert!(((q.y) == (80)));
+    assert!((({ q.x }) == (7)));
+    assert!((({ q.y }) == (80)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

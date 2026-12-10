@@ -38,11 +38,11 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!((s >= 0));
+    assert!(({ s } >= 0));
     let on: Value<i32> = Rc::new(RefCell::new(1));
     assert!(
         (libcc2rs::c_setsockopt(
-            s,
+            { s },
             libc::SOL_SOCKET,
             libc::SO_KEEPALIVE,
             (on.as_pointer()).to_any()
@@ -50,7 +50,7 @@ fn main_0() -> i32 {
     );
     assert!(
         (libcc2rs::c_setsockopt(
-            s,
+            { s },
             libc::IPPROTO_TCP,
             libc::TCP_NODELAY,
             (on.as_pointer()).to_any()
@@ -66,7 +66,7 @@ fn main_0() -> i32 {
             let mut __tmp_1 = { (len.as_pointer()) };
             match (libc::SOL_SOCKET, libc::SO_ERROR) {
                 (::libc::SOL_SOCKET, ::libc::SO_ERROR) => {
-                    match FdRegistry::with_fd(s, |__fd| {
+                    match FdRegistry::with_fd({ s }, |__fd| {
                         nix::sys::socket::getsockopt(&__fd, nix::sys::socket::sockopt::SocketError)
                     }) {
                         Ok(__err) => {
@@ -87,8 +87,8 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    assert!(({ ((*err.borrow()) == 0) }));
-    assert!((FdRegistry::close(s) == 0));
+    assert!(({ ({ (*err.borrow()) } == 0) }));
+    assert!((FdRegistry::close({ s }) == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

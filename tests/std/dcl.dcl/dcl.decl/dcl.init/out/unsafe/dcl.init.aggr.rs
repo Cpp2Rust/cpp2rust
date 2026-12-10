@@ -28,14 +28,14 @@ pub struct p4_2_elements_from_initializer_clauses_S {
 }
 impl p4_2_elements_from_initializer_clauses_S {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
         other: LvalueRef<Const<p4_2_elements_from_initializer_clauses_S>>,
     ) {
         let other = (other.as_ptr() as *const p4_2_elements_from_initializer_clauses_S);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*this).value).write((({ (*other).value }) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
@@ -104,11 +104,11 @@ impl p4_2_elements_from_initializer_clauses_Holder {
         {
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 &raw mut (*&raw mut (*this).pair).first,
-                v,
+                { v },
             );
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 &raw mut (*&raw mut (*this).pair).second,
-                ((v) + (1)),
+                (({ v }) + (1)),
             );
         };
     }
@@ -118,10 +118,10 @@ pub unsafe fn make_explicit_1(
     mut v: i32,
 ) {
     {
-        p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*__return).first, v);
+        p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*__return).first, { v });
         p4_2_elements_from_initializer_clauses_S::constructor_1(
             &raw mut (*__return).second,
-            ((v) + (1)),
+            (({ v }) + (1)),
         );
     };
     return;
@@ -131,16 +131,16 @@ pub unsafe fn make_braced_2(
     mut v: i32,
 ) {
     {
-        p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*__return).first, v);
+        p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*__return).first, { v });
         p4_2_elements_from_initializer_clauses_S::constructor_1(
             &raw mut (*__return).second,
-            ((v) + (1)),
+            (({ v }) + (1)),
         );
     };
     return;
 }
 pub unsafe fn sum_3(pair: *const p4_2_elements_from_initializer_clauses_Pair) -> i32 {
-    return (((*pair).first.value) + ((*pair).second.value));
+    return (({ (*pair).first.value }) + ({ (*pair).second.value }));
 }
 pub unsafe fn test_4() {
     object!(
@@ -151,8 +151,8 @@ pub unsafe fn test_4() {
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*local).second, 2);
         }
     );
-    assert!(((local.first.value) == (1)));
-    assert!(((local.second.value) == (2)));
+    assert!((({ local.first.value }) == (1)));
+    assert!((({ local.second.value }) == (2)));
     object!(
         copy_list,
         p4_2_elements_from_initializer_clauses_Pair,
@@ -164,38 +164,39 @@ pub unsafe fn test_4() {
             );
         }
     );
-    assert!(((copy_list.first.value) == (3)));
-    assert!(((copy_list.second.value) == (4)));
+    assert!((({ copy_list.first.value }) == (3)));
+    assert!((({ copy_list.second.value }) == (4)));
     object!(
         from_explicit,
         p4_2_elements_from_initializer_clauses_Pair,
         |from_explicit| make_explicit_1(from_explicit, 5,)
     );
-    assert!(((from_explicit.first.value) == (5)));
-    assert!(((from_explicit.second.value) == (6)));
+    assert!((({ from_explicit.first.value }) == (5)));
+    assert!((({ from_explicit.second.value }) == (6)));
     object!(
         from_braced,
         p4_2_elements_from_initializer_clauses_Pair,
         |from_braced| make_braced_2(from_braced, 7,)
     );
-    assert!(((from_braced.first.value) == (7)));
-    assert!(((from_braced.second.value) == (8)));
+    assert!((({ from_braced.first.value }) == (7)));
+    assert!((({ from_braced.second.value }) == (8)));
     {
         temporary!(__tmp_0: p4_2_elements_from_initializer_clauses_Pair = ZeroInitialization::zero_init());
         assert!(
-            (((*temporary!(__tmp_0, {
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*&raw mut __tmp_0).first,
-                    9,
-                );
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*&raw mut __tmp_0).second,
-                    10,
-                );
-            }))
-            .second
-            .value)
-                == (10))
+            (({
+                (*temporary!(__tmp_0, {
+                    p4_2_elements_from_initializer_clauses_S::constructor_1(
+                        &raw mut (*&raw mut __tmp_0).first,
+                        9,
+                    );
+                    p4_2_elements_from_initializer_clauses_S::constructor_1(
+                        &raw mut (*&raw mut __tmp_0).second,
+                        10,
+                    );
+                }))
+                .second
+                .value
+            }) == (10))
         )
     };
     {
@@ -224,8 +225,8 @@ pub unsafe fn test_4() {
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*mixed).object, 14);
         }
     );
-    assert!(((mixed.number) == (13)));
-    assert!(((mixed.object.value) == (14)));
+    assert!((({ mixed.number }) == (13)));
+    assert!((({ mixed.object.value }) == (14)));
     object!(
         outer,
         p4_2_elements_from_initializer_clauses_Outer,
@@ -243,9 +244,9 @@ pub unsafe fn test_4() {
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*outer).last, 17);
         }
     );
-    assert!(((outer.pair.first.value) == (15)));
-    assert!(((outer.pair.second.value) == (16)));
-    assert!(((outer.last.value) == (17)));
+    assert!((({ outer.pair.first.value }) == (15)));
+    assert!((({ outer.pair.second.value }) == (16)));
+    assert!((({ outer.last.value }) == (17)));
     object!(
         elided,
         p4_2_elements_from_initializer_clauses_Outer,
@@ -263,19 +264,19 @@ pub unsafe fn test_4() {
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*elided).last, 20);
         }
     );
-    assert!(((elided.pair.first.value) == (18)));
-    assert!(((elided.last.value) == (20)));
+    assert!((({ elided.pair.first.value }) == (18)));
+    assert!((({ elided.last.value }) == (20)));
     object!(
         holder,
         p4_2_elements_from_initializer_clauses_Holder::constructor_1(21)
     );
-    assert!(((holder.pair.first.value) == (21)));
-    assert!(((holder.pair.second.value) == (22)));
+    assert!((({ holder.pair.first.value }) == (21)));
+    assert!((({ holder.pair.second.value }) == (22)));
     let mut yes: bool = true;
     object!(
         chosen,
         p4_2_elements_from_initializer_clauses_Pair,
-        |chosen| if yes {
+        |chosen| if { yes } {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
                     &raw mut (*chosen).first,
@@ -299,7 +300,7 @@ pub unsafe fn test_4() {
             };
         }
     );
-    assert!(((chosen.first.value) == (23)));
+    assert!((({ chosen.first.value }) == (23)));
     let mut allocated: *mut p4_2_elements_from_initializer_clauses_Pair = {
         let __p: *mut p4_2_elements_from_initializer_clauses_Pair = Box::leak(Box::new(
             <p4_2_elements_from_initializer_clauses_Pair>::zero_init(),
@@ -310,14 +311,14 @@ pub unsafe fn test_4() {
         };
         __p
     };
-    assert!((((*allocated).second.value) == (28)));
+    assert!((({ (*{ allocated }).second.value }) == (28)));
     {
-        let __p = allocated;
+        let __p = { allocated };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
 }
 pub static mut copies_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
@@ -340,14 +341,14 @@ pub struct p4_2_array_elements_from_initializer_clauses_S {
 }
 impl p4_2_array_elements_from_initializer_clauses_S {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
         other: LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S>>,
     ) {
         let other = (other.as_ptr() as *const p4_2_array_elements_from_initializer_clauses_S);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*this).value).write((({ (*other).value }) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)).prefix_inc();
     }
 }
@@ -392,7 +393,7 @@ impl p4_2_array_elements_from_initializer_clauses_WithArray {
 pub unsafe fn second_of_6(
     items: *const [p4_2_array_elements_from_initializer_clauses_S; 2],
 ) -> i32 {
-    return (*items)[(1) as usize].value;
+    return { (*items)[(1) as usize].value };
 }
 pub unsafe fn test_7() {
     let mut items: [p4_2_array_elements_from_initializer_clauses_S; 2] =
@@ -407,8 +408,8 @@ pub unsafe fn test_7() {
             2,
         );
     };
-    assert!(((items[(0) as usize].value) == (1)));
-    assert!(((items[(1) as usize].value) == (2)));
+    assert!((({ items[(0) as usize].value }) == (1)));
+    assert!((({ items[(1) as usize].value }) == (2)));
     let mut converted: [p4_2_array_elements_from_initializer_clauses_S; 2] =
         ZeroInitialization::zero_init();
     {
@@ -421,8 +422,8 @@ pub unsafe fn test_7() {
             4,
         );
     };
-    assert!(((converted[(0) as usize].value) == (3)));
-    assert!(((converted[(1) as usize].value) == (4)));
+    assert!((({ converted[(0) as usize].value }) == (3)));
+    assert!((({ converted[(1) as usize].value }) == (4)));
     let mut pairs: [p4_2_array_elements_from_initializer_clauses_Pair; 2] =
         ZeroInitialization::zero_init();
     {
@@ -447,8 +448,8 @@ pub unsafe fn test_7() {
             );
         };
     };
-    assert!(((pairs[(0) as usize].second.value) == (6)));
-    assert!(((pairs[(1) as usize].first.value) == (7)));
+    assert!((({ pairs[(0) as usize].second.value }) == (6)));
+    assert!((({ pairs[(1) as usize].first.value }) == (7)));
     let mut grid: [[p4_2_array_elements_from_initializer_clauses_S; 2]; 2] =
         ZeroInitialization::zero_init();
     {
@@ -473,8 +474,8 @@ pub unsafe fn test_7() {
             );
         };
     };
-    assert!(((grid[(0) as usize][(1) as usize].value) == (10)));
-    assert!(((grid[(1) as usize][(0) as usize].value) == (11)));
+    assert!((({ grid[(0) as usize][(1) as usize].value }) == (10)));
+    assert!((({ grid[(1) as usize][(0) as usize].value }) == (11)));
     object!(
         holder,
         p4_2_array_elements_from_initializer_clauses_WithArray,
@@ -491,8 +492,8 @@ pub unsafe fn test_7() {
             };
         }
     );
-    assert!(((holder.items[(0) as usize].value) == (13)));
-    assert!(((holder.items[(1) as usize].value) == (14)));
+    assert!((({ holder.items[(0) as usize].value }) == (13)));
+    assert!((({ holder.items[(1) as usize].value }) == (14)));
     {
         temporary!(__tmp_3: [ p4_2_array_elements_from_initializer_clauses_S ; 2] = ZeroInitialization::zero_init());
         assert!(
@@ -511,7 +512,7 @@ pub unsafe fn test_7() {
             }) == (16))
         )
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)) == (0)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)) }) == (0)));
 }
 pub static mut copies_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
@@ -534,14 +535,14 @@ pub struct p5_2_remaining_elements_from_empty_list_S {
 }
 impl p5_2_remaining_elements_from_empty_list_S {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
         other: LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S>>,
     ) {
         let other = (other.as_ptr() as *const p5_2_remaining_elements_from_empty_list_S);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*this).value).write((({ (*other).value }) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)).prefix_inc();
     }
 }
@@ -577,9 +578,9 @@ pub unsafe fn test_9() {
             );
         }
     };
-    assert!(((filled[(0) as usize].value) == (1)));
-    assert!(((filled[(1) as usize].value) == (7)));
-    assert!(((filled[(3) as usize].value) == (7)));
+    assert!((({ filled[(0) as usize].value }) == (1)));
+    assert!((({ filled[(1) as usize].value }) == (7)));
+    assert!((({ filled[(3) as usize].value }) == (7)));
     let mut empty: [p5_2_remaining_elements_from_empty_list_S; 3] = ZeroInitialization::zero_init();
     {
         for __tmp_5 in 0..3 {
@@ -589,8 +590,8 @@ pub unsafe fn test_9() {
             );
         }
     };
-    assert!(((empty[(0) as usize].value) == (7)));
-    assert!(((empty[(2) as usize].value) == (7)));
+    assert!((({ empty[(0) as usize].value }) == (7)));
+    assert!((({ empty[(2) as usize].value }) == (7)));
     object!(
         partial,
         p5_2_remaining_elements_from_empty_list_Pair,
@@ -599,8 +600,8 @@ pub unsafe fn test_9() {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut (*partial).second, 7);
         }
     );
-    assert!(((partial.first.value) == (2)));
-    assert!(((partial.second.value) == (7)));
+    assert!((({ partial.first.value }) == (2)));
+    assert!((({ partial.second.value }) == (7)));
     let mut pairs: [p5_2_remaining_elements_from_empty_list_Pair; 3] =
         ZeroInitialization::zero_init();
     {
@@ -627,9 +628,9 @@ pub unsafe fn test_9() {
             };
         }
     };
-    assert!(((pairs[(0) as usize].second.value) == (4)));
-    assert!(((pairs[(2) as usize].first.value) == (7)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) == (0)));
+    assert!((({ pairs[(0) as usize].second.value }) == (4)));
+    assert!((({ pairs[(2) as usize].first.value }) == (7)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)) }) == (0)));
 }
 pub fn main() {
     unsafe {

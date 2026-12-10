@@ -8,11 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn double_it_0(mut v: i32) -> i32 {
-    return ((v) * (2));
+    return (({ v }) * (2));
 }
 pub unsafe fn switch_on_call_1(mut x: i32) -> i32 {
     'switch: {
-        match { double_it_0(x) } {
+        match { double_it_0({ x }) } {
             __v if __v == 0 => {
                 return 100;
             }

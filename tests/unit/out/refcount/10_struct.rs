@@ -30,13 +30,13 @@ pub struct Graph {
 }
 impl Graph {
     pub fn push(this: Ptr<Self>, mut src: u32, mut dst: u32) {
-        elem!(this.with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
-            dst: dst,
-            next: (elem!(this.with(|__s| __s.adj.clone()), src).read()),
+        elem!(this.with(|__s| __s.adj.clone()), { src }).write(Ptr::alloc(GraphNode {
+            dst: { dst },
+            next: (elem!(this.with(|__s| __s.adj.clone()), { src }).read()),
         }));
-        elem!(this.with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
-            dst: src,
-            next: (elem!(this.with(|__s| __s.adj.clone()), dst).read()),
+        elem!(this.with(|__s| __s.adj.clone()), { dst }).write(Ptr::alloc(GraphNode {
+            dst: { src },
+            next: (elem!(this.with(|__s| __s.adj.clone()), { dst }).read()),
         }));
     }
 }
@@ -95,7 +95,7 @@ fn main_0() -> i32 {
         V: 5_u32,
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([3, 1, 4])));
     object!(it, Partial::constructor_2(Pointer::bind(arr.decay())));
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
@@ -108,7 +108,7 @@ fn main_0() -> i32 {
         i: 7,
         d: Ptr::<Declared>::null(),
     };
-    if (s.i != 7) || (!((s.d).is_null())) {
+    if ({ s.i } != 7) || (!((s.d).is_null())) {
         return 1;
     }
     return 0;

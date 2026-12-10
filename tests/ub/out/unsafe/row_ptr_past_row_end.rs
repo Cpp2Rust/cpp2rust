@@ -16,6 +16,6 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut rows: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
     let mut p: *mut i32 = rows[(0) as usize].as_mut_ptr();
-    return (*p.offset((3) as isize));
+    return { (*{ p }.offset((3) as isize)) };
 }
 pub unsafe fn __cpp2rust_init_globals() {}

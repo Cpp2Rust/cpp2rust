@@ -32,18 +32,24 @@ impl LifetimeTracked {
     pub fn reset() {
         ctorCount_0.with(|rc| {
             *rc.borrow_mut() = {
-                copyCount_1.with(|rc| {
-                    *rc.borrow_mut() = {
-                        dtorCount_2.with(|rc| {
-                            *rc.borrow_mut() = {
-                                useCount_3.with(|rc| *rc.borrow_mut() = 0);
-                                useCount_3.with(|rc| *rc.borrow())
+                {
+                    copyCount_1.with(|rc| {
+                        *rc.borrow_mut() = {
+                            {
+                                dtorCount_2.with(|rc| {
+                                    *rc.borrow_mut() = {
+                                        {
+                                            useCount_3.with(|rc| *rc.borrow_mut() = 0);
+                                            useCount_3.with(|rc| *rc.borrow())
+                                        }
+                                    }
+                                });
+                                dtorCount_2.with(|rc| *rc.borrow())
                             }
-                        });
-                        dtorCount_2.with(|rc| *rc.borrow())
-                    }
-                });
-                copyCount_1.with(|rc| *rc.borrow())
+                        }
+                    });
+                    copyCount_1.with(|rc| *rc.borrow())
+                }
             }
         });
     }
@@ -81,7 +87,7 @@ pub struct AssertsDtorCountAtExit {
 }
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: Ptr<Self>) {
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
+        assert!(({ dtorCount_2.with(|rc| *rc.borrow()) } == { this.with(|__s| __s.expected) }));
     }
 }
 pub fn instance_4() -> Ptr<LifetimeTracked> {
@@ -116,15 +122,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 0));
     ({ LifetimeTracked::use_(({ instance_4() })) });
     ({ b_use_7() });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
-    assert!((({ instance_4() }).with(|__s| __s.uses) == 2));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ useCount_3.with(|rc| *rc.borrow()) } == 2));
+    assert!(({ ({ instance_4() }).with(|__s| __s.uses) } == 2));
     assert!((({ instance_4() }) == ({ b_address_8() })));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ copyCount_1.with(|rc| *rc.borrow()) } == 0));
     return 0;
 }
 pub fn b_use_7() {

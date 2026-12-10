@@ -58,10 +58,10 @@ unsafe fn main_0() -> i32 {
     ];
     let mut table_size: usize = 4_usize;
     {
-        let mut __tmp_0 = { ((&mut table[(table_size)] as *mut Entry) as *mut ::libc::c_void) };
+        let mut __tmp_0 = { ((&mut table[({ table_size })] as *mut Entry) as *mut ::libc::c_void) };
         let mut __tmp_1 = { ((&mut table[(0) as usize] as *mut Entry) as *const ::libc::c_void) };
         let mut __tmp_2 = {
-            ((table_size as u64).wrapping_mul((::std::mem::size_of::<Entry>() as u64)) as usize)
+            (({ table_size } as u64).wrapping_mul((::std::mem::size_of::<Entry>() as u64)) as usize)
         };
         if __tmp_2 != 0 {
             ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, __tmp_2)
@@ -69,20 +69,20 @@ unsafe fn main_0() -> i32 {
         __tmp_0
     };
     assert!(
-        ((table[(4) as usize].bits as i32) == (1))
-            && ((table[(4) as usize].value as i32) == (4369))
+        (({ table[(4) as usize].bits } as i32) == (1))
+            && (({ table[(4) as usize].value } as i32) == (4369))
     );
     assert!(
-        ((table[(5) as usize].bits as i32) == (2))
-            && ((table[(5) as usize].value as i32) == (8738))
+        (({ table[(5) as usize].bits } as i32) == (2))
+            && (({ table[(5) as usize].value } as i32) == (8738))
     );
     assert!(
-        ((table[(6) as usize].bits as i32) == (3))
-            && ((table[(6) as usize].value as i32) == (13107))
+        (({ table[(6) as usize].bits } as i32) == (3))
+            && (({ table[(6) as usize].value } as i32) == (13107))
     );
     assert!(
-        ((table[(7) as usize].bits as i32) == (4))
-            && ((table[(7) as usize].value as i32) == (17476))
+        (({ table[(7) as usize].bits } as i32) == (4))
+            && (({ table[(7) as usize].value } as i32) == (17476))
     );
     return 0;
 }

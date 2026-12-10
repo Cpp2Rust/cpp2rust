@@ -8,40 +8,27 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(a, CxxVector<i32>, |a| {
-        temporary!(__tmp_1: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (a),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1, 2,]) as *const i32), 2)
-            ))
-            .bind_parameter_object(),),
+    object!(a, CxxVector<i32>, |a| Constructor::constructor(
+        (a),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
-    object!(b, CxxVector<i32>, |b| {
-        temporary!(__tmp_3: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (b),
-            ((temporary!(
-                __tmp_2 = CxxInitializerList::new((temporary!(__tmp_3 = [1, 2,]) as *const i32), 2)
-            ))
-            .bind_parameter_object(),),
+    ));
+    object!(b, CxxVector<i32>, |b| Constructor::constructor(
+        (b),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
-    object!(c, CxxVector<i32>, |c| {
-        temporary!(__tmp_5: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (c),
-            ((temporary!(
-                __tmp_4 =
-                    CxxInitializerList::new((temporary!(__tmp_5 = [1, 2, 3,]) as *const i32), 3)
-            ))
-            .bind_parameter_object(),),
+    ));
+    object!(c, CxxVector<i32>, |c| Constructor::constructor(
+        (c),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (&mut a).bind_lvalue_const(),
@@ -70,64 +57,42 @@ pub struct ordering_Key {
 }
 impl ordering_Key {
     pub unsafe fn operator_lt(this: *const Self, o: *const ordering_Key) -> bool {
-        return (((*this).v) < ((*o).v));
+        return (({ (*this).v }) < ({ (*o).v }));
     }
 }
 operators!(
     ordering_Key,
-    is_less = |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), __rhs,) },
+    is_less = |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), { __rhs },) },
 );
 pub unsafe fn test_1() {
-    object!(a, CxxVector<ordering_Key>, |a| {
-        temporary!(__tmp_7: [ ordering_Key ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: CxxInitializerList<ordering_Key> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (a),
-            ((temporary!(
-                __tmp_6 = CxxInitializerList::new(
-                    (temporary!(__tmp_7 = [ordering_Key { v: 1 }, ordering_Key { v: 2 },])
-                        as *const ordering_Key),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
-        )
-    });
-    object!(b, CxxVector<ordering_Key>, |b| {
-        temporary!(__tmp_9: [ ordering_Key ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_8: CxxInitializerList<ordering_Key> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (b),
-            ((temporary!(
-                __tmp_8 = CxxInitializerList::new(
-                    (temporary!(__tmp_9 = [ordering_Key { v: 1 }, ordering_Key { v: 3 },])
-                        as *const ordering_Key),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
-        )
-    });
-    object!(c, CxxVector<ordering_Key>, |c| {
-        temporary!(__tmp_11: [ ordering_Key ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: CxxInitializerList<ordering_Key> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (c),
-            ((temporary!(
-                __tmp_10 = CxxInitializerList::new(
-                    (temporary!(
-                        __tmp_11 = [
-                            ordering_Key { v: 1 },
-                            ordering_Key { v: 2 },
-                            ordering_Key { v: 0 },
-                        ]
-                    ) as *const ordering_Key),
-                    3
-                )
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(a, CxxVector<ordering_Key>, |a| Constructor::constructor(
+        (a),
+        ((&mut (CxxInitializerList::new(
+            (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 2 },]) as *const ordering_Key),
+            2
+        )))
+            .bind_parameter_object(),)
+    ));
+    object!(b, CxxVector<ordering_Key>, |b| Constructor::constructor(
+        (b),
+        ((&mut (CxxInitializerList::new(
+            (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 3 },]) as *const ordering_Key),
+            2
+        )))
+            .bind_parameter_object(),)
+    ));
+    object!(c, CxxVector<ordering_Key>, |c| Constructor::constructor(
+        (c),
+        ((&mut (CxxInitializerList::new(
+            (&mut ([
+                ordering_Key { v: 1 },
+                ordering_Key { v: 2 },
+                ordering_Key { v: 0 },
+            ]) as *const ordering_Key),
+            3
+        )))
+            .bind_parameter_object(),)
+    ));
     assert!(
         ((LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut b).bind_lvalue_const()))
             && (!(LessThanComparable::is_less(
@@ -174,34 +139,26 @@ pub unsafe fn test_1() {
     );
 }
 pub unsafe fn test_2() {
-    object!(a, CxxVector<f64>, |a| {
-        temporary!(__tmp_13: [ f64 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: CxxInitializerList<f64> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (a),
-            ((temporary!(
-                __tmp_12 = CxxInitializerList::new(
-                    (temporary!(__tmp_13 = [((f32::NAN) as f64), 1_f64,]) as *const f64),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+    object!(a, CxxVector<f64>, |a| Constructor::constructor(
+        (a),
+        (
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 1_f64,]) as *const f64),
+                2
+            )))
+                .bind_parameter_object(),
         )
-    });
-    object!(b, CxxVector<f64>, |b| {
-        temporary!(__tmp_15: [ f64 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_14: CxxInitializerList<f64> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (b),
-            ((temporary!(
-                __tmp_14 = CxxInitializerList::new(
-                    (temporary!(__tmp_15 = [((f32::NAN) as f64), 2_f64,]) as *const f64),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+    ));
+    object!(b, CxxVector<f64>, |b| Constructor::constructor(
+        (b),
+        (
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 2_f64,]) as *const f64),
+                2
+            )))
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!(
         (((LessThanComparable::is_less(
             (&mut a).bind_lvalue_const(),

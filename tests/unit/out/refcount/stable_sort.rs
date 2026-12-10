@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([5, 2, 8, 1, 3])));
+    let arr1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 2, 8, 1, 3])));
     {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(arr1.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(arr1.decay().offset((5) as isize)));
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
             let __b = __at(__y);
             if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
-                    return (x < y);
+                    return ({ x } < { y });
                 }
             })
             .call(__a.read(), __b.read())
@@ -44,7 +44,7 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Less
             } else if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
-                    return (x < y);
+                    return ({ x } < { y });
                 }
             })
             .call(__b.read(), __a.read())

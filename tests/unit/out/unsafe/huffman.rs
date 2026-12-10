@@ -19,27 +19,27 @@ pub struct MinHeapNode {
 }
 impl MinHeapNode {
     pub unsafe fn IsLeaf(this: *const Self) -> bool {
-        return (((*this).left).is_null()) && (((*this).right).is_null());
+        return (({ (*this).left }).is_null()) && (({ (*this).right }).is_null());
     }
 }
 pub unsafe fn Swap_0(a: *mut MinHeapNode, b: *mut MinHeapNode) {
     let mut t: MinHeapNode = MinHeapNode {
-        data: (*a).data,
-        freq: (*a).freq,
-        left: (*a).left,
-        right: (*a).right,
+        data: { (*a).data },
+        freq: { (*a).freq },
+        left: { (*a).left },
+        right: { (*a).right },
     };
     (*a) = MinHeapNode {
-        data: (*b).data,
-        freq: (*b).freq,
-        left: (*b).left,
-        right: (*b).right,
+        data: { (*b).data },
+        freq: { (*b).freq },
+        left: { (*b).left },
+        right: { (*b).right },
     };
     (*b) = MinHeapNode {
-        data: t.data,
-        freq: t.freq,
-        left: t.left,
-        right: t.right,
+        data: { t.data },
+        freq: { t.freq },
+        left: { t.left },
+        right: { t.right },
     };
 }
 #[repr(C)]
@@ -66,9 +66,9 @@ impl MinHeap {
             .alloc
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
-            .add(((*this).next as usize))) = MinHeapNode {
-            data: data,
-            freq: freq,
+            .add(({ (*this).next } as usize))) = MinHeapNode {
+            data: { data },
+            freq: { freq },
             left: std::ptr::null_mut(),
             right: std::ptr::null_mut(),
         };
@@ -79,78 +79,98 @@ impl MinHeap {
             .add(((*this).next.postfix_inc() as usize))) as *mut MinHeapNode);
     }
     pub unsafe fn Heapify(this: *mut Self, mut idx: i32) {
-        let mut smallest: i32 = idx;
-        let mut left: i32 = (((2) * (idx)) + (1));
-        let mut right: i32 = (((2) * (idx)) + (2));
-        if ((left) < ((*this).size))
-            && (((*(*(*this)
-                .arr
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |s| {
-                    s.as_ptr() as *mut *mut MinHeapNode
+        let mut smallest: i32 = { idx };
+        let mut left: i32 = (((2) * ({ idx })) + (1));
+        let mut right: i32 = (((2) * ({ idx })) + (2));
+        if (({ left }) < ({ (*this).size }))
+            && (({
+                (*{
+                    (*(*this)
+                        .arr
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| {
+                            s.as_ptr() as *mut *mut MinHeapNode
+                        })
+                        .add(({ left } as usize)))
                 })
-                .add((left as usize))))
-            .freq)
-                < ((*(*(*this)
-                    .arr
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |s| {
-                        s.as_ptr() as *mut *mut MinHeapNode
-                    })
-                    .add((smallest as usize))))
-                .freq))
-        {
-            smallest = left;
-        }
-        if ((right) < ((*this).size))
-            && (((*(*(*this)
-                .arr
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |s| {
-                    s.as_ptr() as *mut *mut MinHeapNode
+                .freq
+            }) < ({
+                (*{
+                    (*(*this)
+                        .arr
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| {
+                            s.as_ptr() as *mut *mut MinHeapNode
+                        })
+                        .add(({ smallest } as usize)))
                 })
-                .add((right as usize))))
-            .freq)
-                < ((*(*(*this)
-                    .arr
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |s| {
-                        s.as_ptr() as *mut *mut MinHeapNode
-                    })
-                    .add((smallest as usize))))
-                .freq))
+                .freq
+            }))
         {
-            smallest = right;
+            smallest = { left };
         }
-        if ((smallest) != (idx)) {
+        if (({ right }) < ({ (*this).size }))
+            && (({
+                (*{
+                    (*(*this)
+                        .arr
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| {
+                            s.as_ptr() as *mut *mut MinHeapNode
+                        })
+                        .add(({ right } as usize)))
+                })
+                .freq
+            }) < ({
+                (*{
+                    (*(*this)
+                        .arr
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| {
+                            s.as_ptr() as *mut *mut MinHeapNode
+                        })
+                        .add(({ smallest } as usize)))
+                })
+                .freq
+            }))
+        {
+            smallest = { right };
+        }
+        if (({ smallest }) != ({ idx })) {
             ({
-                let _a: *mut MinHeapNode = &mut (*(*(*this)
-                    .arr
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |s| {
-                        s.as_ptr() as *mut *mut MinHeapNode
-                    })
-                    .add((smallest as usize))));
-                let _b: *mut MinHeapNode = &mut (*(*(*this)
-                    .arr
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |s| {
-                        s.as_ptr() as *mut *mut MinHeapNode
-                    })
-                    .add((idx as usize))));
+                let _a: *mut MinHeapNode = &mut (*{
+                    (*(*this)
+                        .arr
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| {
+                            s.as_ptr() as *mut *mut MinHeapNode
+                        })
+                        .add(({ smallest } as usize)))
+                });
+                let _b: *mut MinHeapNode = &mut (*{
+                    (*(*this)
+                        .arr
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| {
+                            s.as_ptr() as *mut *mut MinHeapNode
+                        })
+                        .add(({ idx } as usize)))
+                });
                 Swap_0(_a, _b)
             });
-            MinHeap::Heapify(this, smallest);
+            MinHeap::Heapify(this, { smallest });
         }
     }
     pub unsafe fn ExtractMin(this: *mut Self) -> *mut MinHeapNode {
-        let mut out: *mut MinHeapNode = (*(*this)
-            .arr
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |s| {
-                s.as_ptr() as *mut *mut MinHeapNode
-            })
-            .add(0_usize));
+        let mut out: *mut MinHeapNode = {
+            (*(*this)
+                .arr
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |s| {
+                    s.as_ptr() as *mut *mut MinHeapNode
+                })
+                .add(0_usize))
+        };
         (*this).size.prefix_dec();
         (*(*this)
             .arr
@@ -158,29 +178,35 @@ impl MinHeap {
             .map_or(::std::ptr::null_mut(), |s| {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
-            .add(0_usize)) = (*(*this)
-            .arr
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |s| {
-                s.as_ptr() as *mut *mut MinHeapNode
-            })
-            .add(((*this).size as usize)));
+            .add(0_usize)) = {
+            (*(*this)
+                .arr
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |s| {
+                    s.as_ptr() as *mut *mut MinHeapNode
+                })
+                .add(({ (*this).size } as usize)))
+        };
         MinHeap::Heapify(this, 0);
-        return out;
+        return { out };
     }
     pub unsafe fn Insert(this: *mut Self, mut node: *mut MinHeapNode) {
         (*this).size.prefix_inc();
-        let mut i: i32 = (((*this).size) - (1));
-        'loop_: while ((i) != (0))
-            && (((*node).freq)
-                < ((*(*(*this)
-                    .arr
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |s| {
-                        s.as_ptr() as *mut *mut MinHeapNode
+        let mut i: i32 = (({ (*this).size }) - (1));
+        'loop_: while (({ i }) != (0))
+            && (({ (*{ node }).freq })
+                < ({
+                    (*{
+                        (*(*this)
+                            .arr
+                            .as_deref()
+                            .map_or(::std::ptr::null_mut(), |s| {
+                                s.as_ptr() as *mut *mut MinHeapNode
+                            })
+                            .add((((({ i }) - (1)) / (2)) as usize)))
                     })
-                    .add(((((i) - (1)) / (2)) as usize))))
-                .freq))
+                    .freq
+                }))
         {
             (*(*this)
                 .arr
@@ -188,14 +214,16 @@ impl MinHeap {
                 .map_or(::std::ptr::null_mut(), |s| {
                     s.as_ptr() as *mut *mut MinHeapNode
                 })
-                .add((i as usize))) = (*(*this)
-                .arr
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |s| {
-                    s.as_ptr() as *mut *mut MinHeapNode
-                })
-                .add(((((i) - (1)) / (2)) as usize)));
-            i = (((i) - (1)) / (2));
+                .add(({ i } as usize))) = {
+                (*(*this)
+                    .arr
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| {
+                        s.as_ptr() as *mut *mut MinHeapNode
+                    })
+                    .add((((({ i }) - (1)) / (2)) as usize)))
+            };
+            i = ((({ i }) - (1)) / (2));
         }
         (*(*this)
             .arr
@@ -203,7 +231,7 @@ impl MinHeap {
             .map_or(::std::ptr::null_mut(), |s| {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
-            .add((i as usize))) = node;
+            .add(({ i } as usize))) = { node };
     }
     pub unsafe fn Build(
         this: *mut Self,
@@ -213,7 +241,7 @@ impl MinHeap {
     ) {
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (n)) {
+            'loop_: while (({ i }) < ({ n })) {
                 'for_body: {
                     (*(*this)
                         .arr
@@ -222,14 +250,18 @@ impl MinHeap {
                             s.as_ptr() as *mut *mut MinHeapNode
                         })
                         .add(((*this).size.postfix_inc() as usize))) = ({
-                        let _data: libc::c_char = (*(*data)
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut libc::c_char)
-                            .add((i as usize)));
-                        let _freq: i32 = (*(*freq)
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                            .add((i as usize)));
+                        let _data: libc::c_char = {
+                            (*(*data)
+                                .as_deref()
+                                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut libc::c_char)
+                                .add(({ i } as usize)))
+                        };
+                        let _freq: i32 = {
+                            (*(*freq)
+                                .as_deref()
+                                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                                .add(({ i } as usize)))
+                        };
                         MinHeap::Alloc(this, _data, _freq)
                     });
                 }
@@ -237,10 +269,10 @@ impl MinHeap {
             }
         }
         {
-            let mut i: i32 = ((((*this).size) - (2)) / (2));
-            'loop_: while ((i) >= (0)) {
+            let mut i: i32 = ((({ (*this).size }) - (2)) / (2));
+            'loop_: while (({ i }) >= (0)) {
                 'for_body: {
-                    MinHeap::Heapify(this, i);
+                    MinHeap::Heapify(this, { i });
                 }
                 i.prefix_dec();
             }
@@ -257,9 +289,9 @@ impl MinHeap {
 pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
     let mut minHeap: Option<Box<MinHeap>> = Some(Box::new(MinHeap {
         size: 0,
-        capacity: capacity,
+        capacity: { capacity },
         arr: Some(
-            (0..(capacity as usize))
+            (0..({ capacity } as usize))
                 .map(|_| std::ptr::null_mut())
                 .collect::<Box<[_]>>(),
         ),
@@ -283,21 +315,23 @@ pub unsafe fn Huffman_2(
     mut size: i32,
 ) {
     object!(minHeap, Option<Box<MinHeap>>, |minHeap| AllocMinHeap_1(
-        minHeap, size,
+        minHeap,
+        { size },
     ));
     MinHeap::Build(
         &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const MinHeap as *mut MinHeap
         })),
-        data,
-        freq,
-        size,
+        { data },
+        { freq },
+        { size },
     );
-    'loop_: while (((*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-        v as *const MinHeap as *mut MinHeap
-    }))
-    .size)
-        != (1))
+    'loop_: while (({
+        (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
+            v as *const MinHeap as *mut MinHeap
+        }))
+        .size
+    }) != (1))
     {
         let mut left: *mut MinHeapNode = MinHeap::ExtractMin(
             &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
@@ -314,15 +348,15 @@ pub unsafe fn Huffman_2(
                 v as *const MinHeap as *mut MinHeap
             })),
             ('$' as libc::c_char),
-            (((*left).freq) + ((*right).freq)),
+            (({ (*{ left }).freq }) + ({ (*{ right }).freq })),
         );
-        (*top).left = left;
-        (*top).right = right;
+        (*{ top }).left = { left };
+        (*{ top }).right = { right };
         MinHeap::Insert(
             &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
                 v as *const MinHeap as *mut MinHeap
             })),
-            top,
+            { top },
         );
     }
     __return.write(minHeap.take());
@@ -337,30 +371,34 @@ pub unsafe fn CollectCode_3(
     (*(*out)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add(((*next) as usize))) = 0;
+        .add(({ (*next) } as usize))) = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (top)) {
+        'loop_: while (({ i }) < ({ top })) {
             'for_body: {
                 (*(*out)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize))) = ((*(*out)
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize)))
-                    * (10));
+                    .add(({ (*next) } as usize))) = (({
+                    (*(*out)
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                        .add(({ (*next) } as usize)))
+                }) * (10));
                 (*(*out)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize))) = ((*(*out)
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize)))
-                    + (*(*arr)
+                    .add(({ (*next) } as usize))) = (({
+                    (*(*out)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                        .add((i as usize))));
+                        .add(({ (*next) } as usize)))
+                }) + ({
+                    (*(*arr)
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                        .add(({ i } as usize)))
+                }));
             }
             i.prefix_inc();
         }
@@ -374,22 +412,30 @@ pub unsafe fn CollectCodes_4(
     out: *mut Option<Box<[i32]>>,
     next: *mut i32,
 ) {
-    if !(((*root).left).is_null()) {
+    if !(({ (*{ root }).left }).is_null()) {
         (*(*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add((top as usize))) = 0;
-        CollectCodes_4((*root).left, arr, ((top) + (1)), out, next);
+            .add(({ top } as usize))) = 0;
+        CollectCodes_4({ (*{ root }).left }, { arr }, (({ top }) + (1)), { out }, {
+            next
+        });
     }
-    if !(((*root).right).is_null()) {
+    if !(({ (*{ root }).right }).is_null()) {
         (*(*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add((top as usize))) = 1;
-        CollectCodes_4((*root).right, arr, ((top) + (1)), out, next);
+            .add(({ top } as usize))) = 1;
+        CollectCodes_4(
+            { (*{ root }).right },
+            { arr },
+            (({ top }) + (1)),
+            { out },
+            { next },
+        );
     }
-    if MinHeapNode::IsLeaf(&raw const (*(root).cast_const())) {
-        CollectCode_3(arr, top, out, next);
+    if MinHeapNode::IsLeaf(&raw const (*({ root }).cast_const())) {
+        CollectCode_3({ arr }, { top }, { out }, { next });
     }
 }
 pub unsafe fn HuffmanCodes_5(
@@ -399,7 +445,10 @@ pub unsafe fn HuffmanCodes_5(
     mut size: i32,
 ) {
     object!(minHeap, Option<Box<MinHeap>>, |minHeap| Huffman_2(
-        minHeap, data, freq, size,
+        minHeap,
+        { data },
+        { freq },
+        { size },
     ));
     let mut root: *mut MinHeapNode = MinHeap::ExtractMin(
         &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
@@ -414,7 +463,7 @@ pub unsafe fn HuffmanCodes_5(
         std::mem::DropGuard::new(&raw mut out, |__p| unsafe { Destructible::destroy(__p) });
     let mut top: i32 = 0;
     let mut next: i32 = 0;
-    CollectCodes_4(root, &mut arr, top, &mut out, &mut next);
+    CollectCodes_4({ root }, &mut arr, { top }, &mut out, &mut next);
     __return.write(out.take());
     return;
 }
@@ -436,66 +485,78 @@ unsafe fn main_0() -> i32 {
     ];
     let mut arr2: [i32; 6] = [5, 9, 12, 13, 16, 45];
     let mut data: Option<Box<[libc::c_char]>> = Some(
-        (0..(size as usize))
+        (0..({ size } as usize))
             .map(|_| (0 as libc::c_char))
             .collect::<Box<[_]>>(),
     );
     let _dtor_data =
         std::mem::DropGuard::new(&raw mut data, |__p| unsafe { Destructible::destroy(__p) });
-    let mut freq: Option<Box<[i32]>> =
-        Some((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
+    let mut freq: Option<Box<[i32]>> = Some(
+        (0..({ size } as usize))
+            .map(|_| 0_i32)
+            .collect::<Box<[_]>>(),
+    );
     let _dtor_freq =
         std::mem::DropGuard::new(&raw mut freq, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (size)) {
+        'loop_: while (({ i }) < ({ size })) {
             'for_body: {
                 (*data
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut libc::c_char)
-                    .add((i as usize))) = arr1[(i) as usize];
+                    .add(({ i } as usize))) = { arr1[({ i }) as usize] };
                 (*freq
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add((i as usize))) = arr2[(i) as usize];
+                    .add(({ i } as usize))) = { arr2[({ i }) as usize] };
             }
             i.prefix_inc();
         }
     }
     object!(out, Option<Box<[i32]>>, |out| HuffmanCodes_5(
-        out, &mut data, &mut freq, size,
+        out,
+        &mut data,
+        &mut freq,
+        { size },
     ));
     assert!(
-        ((((((*out
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add(0_usize))
-            == (0))
-            && ((*out
+        (((((({
+            (*out
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(1_usize))
-                == (100)))
-            && ((*out
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(2_usize))
-                == (101)))
-            && ((*out
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(3_usize))
-                == (1100)))
-            && ((*out
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(4_usize))
-                == (1101)))
-            && ((*out
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(5_usize))
-                == (111))
+                .add(0_usize))
+        }) == (0))
+            && (({
+                (*out
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                    .add(1_usize))
+            }) == (100)))
+            && (({
+                (*out
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                    .add(2_usize))
+            }) == (101)))
+            && (({
+                (*out
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                    .add(3_usize))
+            }) == (1100)))
+            && (({
+                (*out
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                    .add(4_usize))
+            }) == (1101)))
+            && (({
+                (*out
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                    .add(5_usize))
+            }) == (111))
     );
     return 0;
 }

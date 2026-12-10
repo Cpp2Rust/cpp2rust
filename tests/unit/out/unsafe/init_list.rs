@@ -36,7 +36,7 @@ impl Holder {
     }
 }
 pub unsafe fn sum_1(p: *const Pair) -> i32 {
-    return (((*p).a) + ((*p).b));
+    return (({ (*p).a }) + ({ (*p).b }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -68,40 +68,35 @@ unsafe fn main_0() -> i32 {
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
-    object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (vec_),
-            ((temporary!(
-                __tmp_0 =
-                    CxxInitializerList::new((temporary!(__tmp_1 = [1, 2, 3,]) as *const i32), 3)
-            ))
-            .bind_parameter_object(),),
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (vec_),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     {
-        temporary!(__tmp_3: [ i32 ; 4] = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: [ i32 ; 4] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_2 =
-                    CxxInitializerList::new((temporary!(__tmp_3 = [1, 2, 3, 4,]) as *const i32), 4)
+                __tmp_0 =
+                    CxxInitializerList::new((temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32), 4)
             );
-            f_0(ParameterObject::bind(&mut __tmp_2))
+            f_0(ParameterObject::bind(&mut __tmp_0))
         })
     };
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
     Holder::operator_assign_1(&raw mut h, &mut p);
-    assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
+    assert!((({ h.p.a }) == (1)) && (({ h.p.b }) == (2)));
     assert!(((sum_1(&p,)) == (3)));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (({ i }) < (4)) {
             'for_body: {
-                assert!(((sevens[(i) as usize].v) == (7)));
+                assert!((({ sevens[({ i }) as usize].v }) == (7)));
             }
             i.postfix_inc();
         }

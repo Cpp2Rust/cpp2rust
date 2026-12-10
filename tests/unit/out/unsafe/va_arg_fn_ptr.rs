@@ -8,13 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn square_0(mut x: i32) -> i32 {
-    return ((x) * (x));
+    return (({ x }) * ({ x }));
 }
 pub unsafe fn negate_1(mut x: i32) -> i32 {
-    return -x;
+    return -{ x };
 }
 pub unsafe fn add_2(mut a: i32, mut b: i32) -> i32 {
-    return ((a) + (b));
+    return (({ a }) + ({ b }));
 }
 pub unsafe fn apply_unary_3(mut x: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
@@ -23,8 +23,8 @@ pub unsafe fn apply_unary_3(mut x: i32, __args: Box<[VaArg]>) -> i32 {
         *mut ::libc::c_void,
         Option<unsafe fn(i32) -> i32>,
     >(ap.arg::<*mut ::libc::c_void>());
-    let mut result: i32 = (fn_).unwrap()(x);
-    return result;
+    let mut result: i32 = ({ fn_ }).unwrap()({ x });
+    return { result };
 }
 pub unsafe fn apply_binary_4(mut a: i32, mut b: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
@@ -33,8 +33,8 @@ pub unsafe fn apply_binary_4(mut a: i32, mut b: i32, __args: Box<[VaArg]>) -> i3
         *mut ::libc::c_void,
         Option<unsafe fn(i32, i32) -> i32>,
     >(ap.arg::<*mut ::libc::c_void>());
-    let mut result: i32 = (fn_).unwrap()(a, b);
-    return result;
+    let mut result: i32 = ({ fn_ }).unwrap()({ a }, { b });
+    return { result };
 }
 pub unsafe fn not_supported_5(
     mut ctx: *mut ::libc::c_void,
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut vu: Option<unsafe fn(i32, Box<[VaArg]>) -> i32> = Some(apply_unary_3);
     assert!(
-        (((vu).unwrap()(
+        ((({ vu }).unwrap()(
             6,
             Box::new([(Some(square_0)
                 .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
@@ -99,9 +99,9 @@ unsafe fn main_0() -> i32 {
     vu = std::mem::transmute::<
         Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32>,
         Option<unsafe fn(i32, Box<[VaArg]>) -> i32>,
-    >(vb);
+    >({ vb });
     assert!(
-        (((vu).unwrap()(
+        ((({ vu }).unwrap()(
             2,
             Box::new([(Some(negate_1)
                 .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))

@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut first_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut second_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    ((*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) + (1))
+    (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) }) + (1))
 });
 pub fn main() {
     unsafe {
@@ -18,10 +18,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) == (0)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) }) == (0)));
     assert!(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut second_1))
-            == ((*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) + (1)))
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut second_1)) })
+            == (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut first_0)) }) + (1)))
     );
     return 0;
 }

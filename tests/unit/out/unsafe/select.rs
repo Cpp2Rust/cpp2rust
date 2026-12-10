@@ -18,7 +18,7 @@ unsafe fn main_0() -> i32 {
     assert!(((libc::pipe(fds.as_mut_ptr())) == (0)));
     let mut rset: ::libc::fd_set = std::mem::zeroed::<::libc::fd_set>();
     libc::FD_ZERO((&mut rset as *mut ::libc::fd_set));
-    libc::FD_SET(fds[(0) as usize], (&mut rset as *mut ::libc::fd_set));
+    libc::FD_SET({ fds[(0) as usize] }, (&mut rset as *mut ::libc::fd_set));
     let mut tv: ::libc::timeval = std::mem::zeroed();
     {
         let mut __tmp_0 = { ((&mut tv as *mut ::libc::timeval) as *mut ::libc::c_void) };
@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
     tv.tv_sec = (0 as ::libc::time_t);
     assert!(
         ((libc::select(
-            ((fds[(0) as usize]) + (1)),
+            (({ fds[(0) as usize] }) + (1)),
             (&mut rset as *mut ::libc::fd_set),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
@@ -40,24 +40,24 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         !(libc::FD_ISSET(
-            fds[(0) as usize],
+            { fds[(0) as usize] },
             (&mut rset as *mut ::libc::fd_set).cast_const()
         ) as i32
             != 0)
     );
     assert!(
         ((libc::write(
-            fds[(1) as usize],
+            { fds[(1) as usize] },
             (c"x".as_ptr().cast_mut() as *const ::libc::c_void),
             1_usize
         )) == (1_isize))
     );
     libc::FD_ZERO((&mut rset as *mut ::libc::fd_set));
-    libc::FD_SET(fds[(0) as usize], (&mut rset as *mut ::libc::fd_set));
+    libc::FD_SET({ fds[(0) as usize] }, (&mut rset as *mut ::libc::fd_set));
     tv.tv_sec = (1 as ::libc::time_t);
     assert!(
         ((libc::select(
-            ((fds[(0) as usize]) + (1)),
+            (({ fds[(0) as usize] }) + (1)),
             (&mut rset as *mut ::libc::fd_set),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
@@ -66,13 +66,13 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (libc::FD_ISSET(
-            fds[(0) as usize],
+            { fds[(0) as usize] },
             (&mut rset as *mut ::libc::fd_set).cast_const()
         ) as i32
             != 0)
     );
-    assert!(((libc::close(fds[(0) as usize])) == (0)));
-    assert!(((libc::close(fds[(1) as usize])) == (0)));
+    assert!(((libc::close({ fds[(0) as usize] })) == (0)));
+    assert!(((libc::close({ fds[(1) as usize] })) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

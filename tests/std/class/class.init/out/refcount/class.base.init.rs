@@ -19,8 +19,8 @@ pub struct p13_3_member_reads_earlier_member_Pair {
 }
 impl p13_3_member_reads_earlier_member_Pair {
     pub fn constructor_1(this: Ptr<Self>, mut first: i32) {
-        field!(this, first).write(first);
-        field!(this, second).write((this.with(|__s| __s.first) + 1));
+        field!(this, first).write({ first });
+        field!(this, second).write(({ this.with(|__s| __s.first) } + 1));
     }
 }
 pub fn test_0() {
@@ -28,8 +28,8 @@ pub fn test_0() {
         pair,
         p13_3_member_reads_earlier_member_Pair::constructor_1(5)
     );
-    assert!(({ (*pair.borrow()).first } == 5));
-    assert!(({ (*pair.borrow()).second } == 6));
+    assert!(({ { (*pair.borrow()).first } } == 5));
+    assert!(({ { (*pair.borrow()).second } } == 6));
 }
 pub fn main() {
     __cpp2rust_init_globals();

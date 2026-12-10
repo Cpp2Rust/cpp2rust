@@ -17,45 +17,45 @@ pub struct Node {
 }
 impl Node {
     pub unsafe fn SetNext(this: *mut Self, mut next: *mut Node) {
-        (*this).next = next;
+        (*this).next = { next };
     }
 }
 pub unsafe fn Find_0(mut head: *mut Node, mut idx: i32) -> *mut Node {
-    let mut curr: *mut Node = head;
+    let mut curr: *mut Node = { head };
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (idx)) {
+        'loop_: while (({ i }) < ({ idx })) {
             'for_body: {
-                curr = (*curr).next;
+                curr = { (*{ curr }).next };
             }
             i.postfix_inc();
         }
     }
-    return curr;
+    return { curr };
 }
 pub unsafe fn Append_1(head: *mut Node, new_node: *mut Node) {
-    let mut curr: *mut Node = (head);
-    'loop_: while !(((*curr).next).is_null()) {
-        curr = (*curr).next;
+    let mut curr: *mut Node = ({ head });
+    'loop_: while !(({ (*{ curr }).next }).is_null()) {
+        curr = { (*{ curr }).next };
     }
-    Node::SetNext(&raw mut (*curr), (new_node));
+    Node::SetNext(&raw mut (*{ curr }), ({ new_node }));
 }
 pub unsafe fn Delete_2(mut head: *mut Node, mut val: i32) -> *mut Node {
-    let mut curr: *mut Node = head;
+    let mut curr: *mut Node = { head };
     let mut prev: *mut Node = std::ptr::null_mut();
-    'loop_: while !((curr).is_null()) {
-        if (((*curr).val) == (val)) {
-            if !((prev).is_null()) {
-                (*prev).next = (*curr).next;
-                return head;
+    'loop_: while !(({ curr }).is_null()) {
+        if (({ (*{ curr }).val }) == ({ val })) {
+            if !(({ prev }).is_null()) {
+                (*{ prev }).next = { (*{ curr }).next };
+                return { head };
             } else {
-                return (*curr).next;
+                return { (*{ curr }).next };
             }
         }
-        prev = curr;
-        curr = (*curr).next;
+        prev = { curr };
+        curr = { (*{ curr }).next };
     }
-    return head;
+    return { head };
 }
 pub fn main() {
     unsafe {
@@ -97,22 +97,23 @@ unsafe fn main_0() -> i32 {
         val: -2_i32,
         next: std::ptr::null_mut(),
     };
-    Append_1(&mut (*head), &mut n1);
-    Append_1(&mut (*head), &mut n2);
-    Append_1(&mut (*head), &mut n3);
-    Append_1(&mut (*head), &mut n4);
-    Append_1(&mut (*head), &mut n5);
-    Append_1(&mut (*head), &mut n6);
-    Append_1(&mut (*head), &mut n7);
-    head = Delete_2(head, 5);
-    head = Delete_2(head, 0);
-    head = Delete_2(head, -2_i32);
+    Append_1(&mut (*{ head }), &mut n1);
+    Append_1(&mut (*{ head }), &mut n2);
+    Append_1(&mut (*{ head }), &mut n3);
+    Append_1(&mut (*{ head }), &mut n4);
+    Append_1(&mut (*{ head }), &mut n5);
+    Append_1(&mut (*{ head }), &mut n6);
+    Append_1(&mut (*{ head }), &mut n7);
+    head = Delete_2({ head }, 5);
+    head = Delete_2({ head }, 0);
+    head = Delete_2({ head }, -2_i32);
     assert!(
-        (((((((*Find_0(head, 0,)).val) == (4)) && (((*Find_0(head, 1,)).val) == (3)))
-            && (((*Find_0(head, 2,)).val) == (2)))
-            && (((*Find_0(head, 3,)).val) == (1)))
-            && (((*Find_0(head, 4,)).val) == (-1_i32)))
-            && ((Find_0(head, 5,)).is_null())
+        (((((({ (*Find_0({ head }, 0,)).val }) == (4))
+            && (({ (*Find_0({ head }, 1,)).val }) == (3)))
+            && (({ (*Find_0({ head }, 2,)).val }) == (2)))
+            && (({ (*Find_0({ head }, 3,)).val }) == (1)))
+            && (({ (*Find_0({ head }, 4,)).val }) == (-1_i32)))
+            && ((Find_0({ head }, 5,)).is_null())
     );
     return 0;
 }

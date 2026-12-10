@@ -15,13 +15,13 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(1.5_f64)),
         Rc::new(RefCell::new(2)),
     )));
-    let mut first: f64 = (({ (*p.borrow()).get_value::<0>().as_pointer() }).read());
-    let mut second: i32 = (({ (*p.borrow()).get_value::<1>().as_pointer() }).read());
+    let mut first: f64 = { (({ (*p.borrow()).get_value::<0>().as_pointer() }).read()) };
+    let mut second: i32 = { (({ (*p.borrow()).get_value::<1>().as_pointer() }).read()) };
     let ref_: Ptr<i32> = ({ (*p.borrow()).get_value::<1>().as_pointer() });
     ref_.write(7);
-    assert!((first == 1.5_f64));
-    assert!((second == 2));
-    assert!(({ ((*(*p.borrow()).1.borrow()) == 7) }));
+    assert!(({ first } == 1.5_f64));
+    assert!(({ second } == 2));
+    assert!(({ ({ (*(*p.borrow()).1.borrow()) } == 7) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

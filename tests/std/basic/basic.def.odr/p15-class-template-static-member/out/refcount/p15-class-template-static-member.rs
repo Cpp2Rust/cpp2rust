@@ -32,18 +32,24 @@ impl LifetimeTracked {
     pub fn reset() {
         ctorCount_0.with(|rc| {
             *rc.borrow_mut() = {
-                copyCount_1.with(|rc| {
-                    *rc.borrow_mut() = {
-                        dtorCount_2.with(|rc| {
-                            *rc.borrow_mut() = {
-                                useCount_3.with(|rc| *rc.borrow_mut() = 0);
-                                useCount_3.with(|rc| *rc.borrow())
+                {
+                    copyCount_1.with(|rc| {
+                        *rc.borrow_mut() = {
+                            {
+                                dtorCount_2.with(|rc| {
+                                    *rc.borrow_mut() = {
+                                        {
+                                            useCount_3.with(|rc| *rc.borrow_mut() = 0);
+                                            useCount_3.with(|rc| *rc.borrow())
+                                        }
+                                    }
+                                });
+                                dtorCount_2.with(|rc| *rc.borrow())
                             }
-                        });
-                        dtorCount_2.with(|rc| *rc.borrow())
-                    }
-                });
-                copyCount_1.with(|rc| *rc.borrow())
+                        }
+                    });
+                    copyCount_1.with(|rc| *rc.borrow())
+                }
             }
         });
     }
@@ -114,11 +120,11 @@ fn main_0() -> i32 {
     ({ LifetimeTracked::use_(member_4.with(|v| v.as_pointer())) });
     ({ b_use_int_6() });
     ({ b_use_long_7() });
-    assert!(({ (*member_4.with(Value::clone).borrow()).uses } == 2));
-    assert!(({ (*member_5.with(Value::clone).borrow()).uses } == 1));
+    assert!(({ { (*member_4.with(Value::clone).borrow()).uses } } == 2));
+    assert!(({ { (*member_5.with(Value::clone).borrow()).uses } } == 1));
     assert!(((member_4.with(|v| v.as_pointer())) == ({ b_int_address_8() })));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
-    assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 2));
+    assert!(({ copyCount_1.with(|rc| *rc.borrow()) } == 0));
     return 0;
 }
 pub fn b_use_int_6() {

@@ -21,7 +21,7 @@ fn main_0() -> i32 {
     let one: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
         |mut x: i32| -> i32 {
             {
-                return (x + 1);
+                return ({ x } + 1);
             }
         },
     )));
@@ -30,7 +30,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(FnPtr::<fn(i32, i32, i32) -> i32>::new(
             |mut x: i32, mut y: i32, mut z: i32| -> i32 {
                 {
-                    return (((x * 100) + (y * 10)) + z);
+                    return ((({ x } * 100) + ({ y } * 10)) + { z });
                 }
             },
         )));
@@ -40,16 +40,16 @@ fn main_0() -> i32 {
     let constants: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return ((x + (3)) + (4));
+                return (({ x } + { (3) }) + { (4) });
             }
         }),
     ));
     assert!(({ (({ (*constants.borrow()).call(1,) }) == 8) }));
-    let mut n: i32 = (k + m);
+    let mut n: i32 = ({ k } + { m });
     let derived: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x + ((3) + (4)));
+                return ({ x } + { ({ (3) } + { (4) }) });
             }
         }),
     ));
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
     let implicit: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x + (3));
+                return ({ x } + { (3) });
             }
         }),
     ));
@@ -66,7 +66,7 @@ fn main_0() -> i32 {
         |mut x: i32| -> i32 {
             {
                 x += 1;
-                return x;
+                return { x };
             }
         },
     )));
@@ -76,17 +76,17 @@ fn main_0() -> i32 {
             {
                 let x: Value<i32> = Rc::new(RefCell::new(x));
                 let mut p: Ptr<i32> = (x.as_pointer());
-                p.write(((p.read()) * 2));
-                return (*x.borrow());
+                p.write(({ (p.read()) } * 2));
+                return { (*x.borrow()) };
             }
         }),
     ));
     assert!(({ (({ (*through_ptr.borrow()).call(4,) }) == 8) }));
     let mut seed: i32 = 5;
-    let boxed: Value<i32> = Rc::new(RefCell::new(({ (*through_ptr.borrow()).call(seed) })));
+    let boxed: Value<i32> = Rc::new(RefCell::new(({ (*through_ptr.borrow()).call({ seed }) })));
     let mut boxed_ptr: Ptr<i32> = (boxed.as_pointer());
-    assert!(((boxed_ptr.read()) == 10));
-    assert!((seed == 5));
+    assert!(({ (boxed_ptr.read()) } == 10));
+    assert!(({ seed } == 5));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

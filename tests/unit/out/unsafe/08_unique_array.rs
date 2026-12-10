@@ -25,18 +25,18 @@ unsafe fn main_0() -> i32 {
     let mut g_ptr: *mut i32 = g
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |s| s.as_mut_ptr());
-    (*g_ptr.offset((0) as isize)) = 13;
-    (*g_ptr.offset((1) as isize)) = 14;
+    (*{ g_ptr }.offset((0) as isize)) = 13;
+    (*{ g_ptr }.offset((1) as isize)) = 14;
     assert!(
-        (((*g
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add(0_usize))
-            + (*g
-                .as_deref()
+        ((({
+            (*g.as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(1_usize)))
-            == (27))
+                .add(0_usize))
+        }) + ({
+            (*g.as_deref()
+                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                .add(1_usize))
+        })) == (27))
     );
     return 0;
 }

@@ -16,9 +16,9 @@ pub unsafe fn print_moved_from_0(
         let __range = 0_usize
             ..::std::cmp::min(
                 0_usize + 0_usize,
-                (*(from as *const Vec<libc::c_char>)).len() - 1,
+                (*({ from } as *const Vec<libc::c_char>)).len() - 1,
             );
-        let mut __tmp1 = (&*(from as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (&*({ from } as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -26,12 +26,12 @@ pub unsafe fn print_moved_from_0(
         std::mem::DropGuard::new(&raw mut sub, |__p| unsafe { Destructible::destroy(__p) });
     libc::printf(
         c"%s: %zu %zu %d %zu %d [%s]\n".as_ptr() as *const libc::c_char,
-        (label),
+        ({ label }),
         ((*from).len() - 1),
         (sub.len() - 1),
-        ((*(*from).as_ptr().offset((0) as isize)) as i32),
+        ({ (*(*from).as_ptr().offset((0) as isize)) } as i32),
         ((*to).len() - 1),
-        ((*sub.as_ptr().offset((0) as isize)) as i32),
+        ({ (*sub.as_ptr().offset((0) as isize)) } as i32),
         ((*to).as_ptr()),
     );
 }

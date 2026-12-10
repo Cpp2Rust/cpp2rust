@@ -11,7 +11,7 @@ pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_char) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     __return.write({
-        let mut __tmp_0 = { s };
+        let mut __tmp_0 = { { s } };
         std::slice::from_raw_parts(
             __tmp_0,
             (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,
@@ -27,20 +27,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, CxxVector<u8>, |vec_| {
-        temporary!(__tmp_2: [ u8 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: CxxInitializerList<u8> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (vec_),
-            ((temporary!(
-                __tmp_1 = CxxInitializerList::new(
-                    (temporary!(__tmp_2 = [195_u8, 167_u8,]) as *const u8),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+    object!(vec_, CxxVector<u8>, |vec_| Constructor::constructor(
+        (vec_),
+        (
+            (&mut (CxxInitializerList::new((&mut ([195_u8, 167_u8,]) as *const u8), 2)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"foo.".as_ptr(),
@@ -49,11 +42,11 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_str =
         std::mem::DropGuard::new(&raw mut str, |__p| unsafe { Destructible::destroy(__p) });
-    write!((*libcc2rs::cout_unsafe()), "{:} a", i,);
+    write!((*libcc2rs::cout_unsafe()), "{:} a", { i },);
     (*libcc2rs::cout_unsafe()).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) } as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) } as u8] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -75,22 +68,22 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((*libcc2rs::cout_unsafe()), "{:x}.\n", i,);
+    write!((*libcc2rs::cout_unsafe()), "{:x}.\n", { i },);
     write!((*libcc2rs::cout_unsafe()), "Hello, World!\n",);
     (*libcc2rs::cout_unsafe()).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) } as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) } as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),
     );
     {
-        temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
             &([
-                (&(*temporary!(__tmp_3, make_1(&raw mut __tmp_3, c"once".as_ptr(),)))
+                (&(*temporary!(__tmp_1, make_1(&raw mut __tmp_1, c"once".as_ptr(),)))
                     .split_last()
                     .unwrap()
                     .1
@@ -103,9 +96,9 @@ unsafe fn main_0() -> i32 {
         );
     };
     {
-        temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
-            &(*temporary!(__tmp_4, make_1(&raw mut __tmp_4, c"alone".as_ptr(),)))
+            &(*temporary!(__tmp_2, make_1(&raw mut __tmp_2, c"alone".as_ptr(),)))
                 .split_last()
                 .unwrap()
                 .1
@@ -115,14 +108,14 @@ unsafe fn main_0() -> i32 {
         );
     };
     write!((*libcc2rs::cout_unsafe()), "\n",);
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (2)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) }) == (2)));
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
-    let mut ubytes: *const u8 = (bytes as *const u8);
+    let mut ubytes: *const u8 = ({ bytes } as *const u8);
     (*libcc2rs::cout_unsafe()).write_all(
         &([
-            (::std::ffi::CStr::from_ptr(bytes as *const libc::c_char).to_bytes() as &[u8]),
+            (::std::ffi::CStr::from_ptr({ bytes } as *const libc::c_char).to_bytes() as &[u8]),
             (&[('|' as libc::c_char) as u8] as &[u8]),
-            (::std::ffi::CStr::from_ptr(ubytes as *const libc::c_char).to_bytes() as &[u8]),
+            (::std::ffi::CStr::from_ptr({ ubytes } as *const libc::c_char).to_bytes() as &[u8]),
             (&[('|' as libc::c_char) as u8] as &[u8]),
             (b"\xff" as &[u8]),
             (b"\n" as &[u8]),

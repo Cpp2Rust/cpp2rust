@@ -11,46 +11,46 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([1_i8, 2_i8, 3_i8])));
+    let arr: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_i8, 2_i8, 3_i8])));
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += (1_u8 as i32);
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += (1_i8 as i32);
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += (1_u16 as i32);
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += (1_i16 as i32);
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += 1_u32;
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += (1 as i32);
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += 1_u64;
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     {
         let mut p: Ptr<i8> = (arr.decay().offset(0));
         p += 1_i64;
-        assert!((((p.read()) as i32) == 2));
+        assert!((({ (p.read()) } as i32) == 2));
     }
     return 0;
 }

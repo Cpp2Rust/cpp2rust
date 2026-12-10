@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn escape_0(mut ptr: *mut i32) {
     {
-        let __p = ptr;
+        let __p = { ptr };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }
@@ -23,9 +23,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut alloc: *mut i32 = (Box::leak(Box::new(1)) as *mut i32);
-    escape_0(alloc);
+    escape_0({ alloc });
     {
-        let __p = alloc;
+        let __p = { alloc };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }

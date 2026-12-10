@@ -22,14 +22,14 @@ unsafe fn main_0() -> i32 {
     let mut count: i32 = 0;
     {
         let mut c: color = color_RED;
-        'loop_: while ((c as u32) < ((color_COLOR_LAST as i32) as u32)) {
+        'loop_: while (({ c } as u32) < ((color_COLOR_LAST as i32) as u32)) {
             'for_body: {
                 count.postfix_inc();
             }
             c.postfix_inc();
         }
     }
-    assert!(((count) == (3)));
+    assert!((({ count }) == (3)));
     let mut c: color = color_RED;
     assert!(((c.postfix_inc() as u32) == ((color_RED as i32) as u32)));
     assert!((((*c.prefix_inc()) as u32) == ((color_BLUE as i32) as u32)));

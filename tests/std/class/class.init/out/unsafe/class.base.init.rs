@@ -18,8 +18,8 @@ pub struct p13_3_member_reads_earlier_member_Pair {
 }
 impl p13_3_member_reads_earlier_member_Pair {
     pub unsafe fn constructor_1(this: *mut Self, mut first: i32) {
-        (&raw mut (*this).first).write(first);
-        (&raw mut (*this).second).write((((*this).first) + (1)));
+        (&raw mut (*this).first).write({ first });
+        (&raw mut (*this).second).write((({ (*this).first }) + (1)));
     }
 }
 pub unsafe fn test_0() {
@@ -27,8 +27,8 @@ pub unsafe fn test_0() {
         pair,
         p13_3_member_reads_earlier_member_Pair::constructor_1(5)
     );
-    assert!(((pair.first) == (5)));
-    assert!(((pair.second) == (6)));
+    assert!((({ pair.first }) == (5)));
+    assert!((({ pair.second }) == (6)));
 }
 pub fn main() {
     unsafe {

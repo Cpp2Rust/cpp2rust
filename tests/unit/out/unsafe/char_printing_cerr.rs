@@ -14,20 +14,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, CxxVector<u8>, |vec_| {
-        temporary!(__tmp_1: [ u8 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<u8> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (vec_),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new(
-                    (temporary!(__tmp_1 = [195_u8, 167_u8,]) as *const u8),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+    object!(vec_, CxxVector<u8>, |vec_| Constructor::constructor(
+        (vec_),
+        (
+            (&mut (CxxInitializerList::new((&mut ([195_u8, 167_u8,]) as *const u8), 2)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"bar.".as_ptr(),
@@ -36,11 +29,11 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_str =
         std::mem::DropGuard::new(&raw mut str, |__p| unsafe { Destructible::destroy(__p) });
-    write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
+    write!((*libcc2rs::cerr_unsafe()), "{:} a", { i },);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) } as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) } as u8] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -62,13 +55,13 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((*libcc2rs::cerr_unsafe()), "{:x}.\n", i,);
+    write!((*libcc2rs::cerr_unsafe()), "{:x}.\n", { i },);
     write!((*libcc2rs::cerr_unsafe()), "Hello, World!\n",);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) } as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
+            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) } as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),

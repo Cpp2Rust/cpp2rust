@@ -170,7 +170,10 @@ public:
   std::string ConvertFnPtrPlaceholder(clang::Expr *arg) override;
 
   // FnPtr does not implement Copy
-  bool FunctionPointerImplementsCopy() const override { return false; }
+  bool TypeIsCopyable(clang::QualType ty) override {
+    return !ty->isPointerType() && !ty->isFunctionType() &&
+           Converter::TypeIsCopyable(ty);
+  }
 
   bool VisitStringLiteral(clang::StringLiteral *expr) override;
 

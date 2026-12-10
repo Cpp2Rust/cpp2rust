@@ -30,20 +30,20 @@ impl MinHeapNode {
 }
 pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
     let mut t: MinHeapNode = MinHeapNode {
-        data: a.with(|__s| __s.data),
-        freq: a.with(|__s| __s.freq),
+        data: { a.with(|__s| __s.data) },
+        freq: { a.with(|__s| __s.freq) },
         left: a.with(|__s| __s.left.clone()),
         right: a.with(|__s| __s.right.clone()),
     };
     a.write(MinHeapNode {
-        data: b.with(|__s| __s.data),
-        freq: b.with(|__s| __s.freq),
+        data: { b.with(|__s| __s.data) },
+        freq: { b.with(|__s| __s.freq) },
         left: b.with(|__s| __s.left.clone()),
         right: b.with(|__s| __s.right.clone()),
     });
     b.write(MinHeapNode {
-        data: t.data,
-        freq: t.freq,
+        data: { t.data },
+        freq: { t.freq },
         left: (t.left).clone(),
         right: (t.right).clone(),
     });
@@ -73,10 +73,10 @@ impl MinHeap {
     pub fn Alloc(this: Ptr<Self>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
         this.with(|__s| __s.alloc.clone())
             .decay()
-            .offset((this.with(|__s| __s.next) as usize))
+            .offset(({ this.with(|__s| __s.next) } as usize))
             .write(MinHeapNode {
-                data: data,
-                freq: freq,
+                data: { data },
+                freq: { freq },
                 left: Ptr::<MinHeapNode>::null(),
                 right: Ptr::<MinHeapNode>::null(),
             });
@@ -86,57 +86,63 @@ impl MinHeap {
             .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize)));
     }
     pub fn Heapify(this: Ptr<Self>, mut idx: i32) {
-        let mut smallest: i32 = idx;
-        let mut left: i32 = ((2 * idx) + 1);
-        let mut right: i32 = ((2 * idx) + 2);
-        if (left < this.with(|__s| __s.size))
-            && ((this
-                .with(|__s| __s.arr.clone())
-                .decay()
-                .offset((left as usize))
-                .read())
-            .with(|__s| __s.freq)
-                < (this
+        let mut smallest: i32 = { idx };
+        let mut left: i32 = ((2 * { idx }) + 1);
+        let mut right: i32 = ((2 * { idx }) + 2);
+        if ({ left } < { this.with(|__s| __s.size) })
+            && ({
+                (this
                     .with(|__s| __s.arr.clone())
                     .decay()
-                    .offset((smallest as usize))
+                    .offset(({ left } as usize))
                     .read())
-                .with(|__s| __s.freq))
-        {
-            smallest = left;
-        }
-        if (right < this.with(|__s| __s.size))
-            && ((this
-                .with(|__s| __s.arr.clone())
-                .decay()
-                .offset((right as usize))
-                .read())
-            .with(|__s| __s.freq)
-                < (this
+                .with(|__s| __s.freq)
+            } < {
+                (this
                     .with(|__s| __s.arr.clone())
                     .decay()
-                    .offset((smallest as usize))
+                    .offset(({ smallest } as usize))
                     .read())
-                .with(|__s| __s.freq))
+                .with(|__s| __s.freq)
+            })
         {
-            smallest = right;
+            smallest = { left };
         }
-        if (smallest != idx) {
+        if ({ right } < { this.with(|__s| __s.size) })
+            && ({
+                (this
+                    .with(|__s| __s.arr.clone())
+                    .decay()
+                    .offset(({ right } as usize))
+                    .read())
+                .with(|__s| __s.freq)
+            } < {
+                (this
+                    .with(|__s| __s.arr.clone())
+                    .decay()
+                    .offset(({ smallest } as usize))
+                    .read())
+                .with(|__s| __s.freq)
+            })
+        {
+            smallest = { right };
+        }
+        if ({ smallest } != { idx }) {
             ({
                 Swap_0(
                     (this
                         .with(|__s| __s.arr.clone())
                         .decay()
-                        .offset((smallest as usize))
+                        .offset(({ smallest } as usize))
                         .read()),
                     (this
                         .with(|__s| __s.arr.clone())
                         .decay()
-                        .offset((idx as usize))
+                        .offset(({ idx } as usize))
                         .read()),
                 )
             });
-            ({ MinHeap::Heapify(this.clone(), smallest) });
+            ({ MinHeap::Heapify(this.clone(), { smallest }) });
         }
     }
     pub fn ExtractMin(this: Ptr<Self>) -> Ptr<MinHeapNode> {
@@ -155,7 +161,7 @@ impl MinHeap {
                 (this
                     .with(|__s| __s.arr.clone())
                     .decay()
-                    .offset((this.with(|__s| __s.size) as usize))
+                    .offset(({ this.with(|__s| __s.size) } as usize))
                     .read()),
             );
         ({ MinHeap::Heapify(this.clone(), 0) });
@@ -165,32 +171,34 @@ impl MinHeap {
         field!(this, size).with_mut(|__v| {
             __v.prefix_inc();
         });
-        let mut i: i32 = (this.with(|__s| __s.size) - 1);
-        'loop_: while (i != 0)
-            && ({ node.with(|__s| __s.freq) } < {
-                (this
-                    .with(|__s| __s.arr.clone())
-                    .decay()
-                    .offset((((i - 1) / 2) as usize))
-                    .read())
-                .with(|__s| __s.freq)
+        let mut i: i32 = ({ this.with(|__s| __s.size) } - 1);
+        'loop_: while ({ i } != 0)
+            && ({ { node.with(|__s| __s.freq) } } < {
+                {
+                    (this
+                        .with(|__s| __s.arr.clone())
+                        .decay()
+                        .offset(((({ i } - 1) / 2) as usize))
+                        .read())
+                    .with(|__s| __s.freq)
+                }
             })
         {
             this.with(|__s| __s.arr.clone())
                 .decay()
-                .offset((i as usize))
+                .offset(({ i } as usize))
                 .write(
                     (this
                         .with(|__s| __s.arr.clone())
                         .decay()
-                        .offset((((i - 1) / 2) as usize))
+                        .offset(((({ i } - 1) / 2) as usize))
                         .read()),
                 );
-            i = ((i - 1) / 2);
+            i = (({ i } - 1) / 2);
         }
         this.with(|__s| __s.arr.clone())
             .decay()
-            .offset((i as usize))
+            .offset(({ i } as usize))
             .write((node).clone());
     }
     pub fn Build(
@@ -201,13 +209,19 @@ impl MinHeap {
     ) {
         {
             let mut i: i32 = 0;
-            'loop_: while (i < n) {
+            'loop_: while ({ i } < { n }) {
                 'for_body: {
                     let __rhs = ({
                         MinHeap::Alloc(
                             this.clone(),
-                            (({ (*data.upgrade().deref()).decay().offset((i as usize)) }).read()),
-                            (({ (*freq.upgrade().deref()).decay().offset((i as usize)) }).read()),
+                            {
+                                (({ (*data.upgrade().deref()).decay().offset(({ i } as usize)) })
+                                    .read())
+                            },
+                            {
+                                (({ (*freq.upgrade().deref()).decay().offset(({ i } as usize)) })
+                                    .read())
+                            },
                         )
                     });
                     this.with(|__s| __s.arr.clone())
@@ -219,10 +233,10 @@ impl MinHeap {
             }
         }
         {
-            let mut i: i32 = ((this.with(|__s| __s.size) - 2) / 2);
-            'loop_: while (i >= 0) {
+            let mut i: i32 = (({ this.with(|__s| __s.size) } - 2) / 2);
+            'loop_: while ({ i } >= 0) {
                 'for_body: {
-                    ({ MinHeap::Heapify(this.clone(), i) });
+                    ({ MinHeap::Heapify(this.clone(), { i }) });
                 }
                 i.prefix_dec();
             }
@@ -240,9 +254,9 @@ pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) 
     let minHeap: Value<Option<Value<MinHeap>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(MinHeap {
             size: 0,
-            capacity: capacity,
+            capacity: { capacity },
             arr: Some(Rc::new(RefCell::new(
-                (0..(capacity as usize))
+                (0..({ capacity } as usize))
                     .map(|_| Ptr::<MinHeapNode>::null())
                     .collect::<Box<[_]>>(),
             ))),
@@ -266,17 +280,17 @@ pub fn Huffman_2(
     mut size: i32,
 ) {
     object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
-        AllocMinHeap_1(minHeap.clone(), size)
+        AllocMinHeap_1(minHeap.clone(), { size })
     }));
     ({
         MinHeap::Build(
             ({ (*minHeap.borrow()).as_pointer() }),
             (data).clone(),
             (freq).clone(),
-            size,
+            { size },
         )
     });
-    'loop_: while (({ (*minHeap.borrow()).as_pointer() }).with(|__s| (__s).size) != 1) {
+    'loop_: while ({ ({ (*minHeap.borrow()).as_pointer() }).with(|__s| (__s).size) } != 1) {
         let mut left: Ptr<MinHeapNode> =
             ({ MinHeap::ExtractMin(({ (*minHeap.borrow()).as_pointer() })) });
         let mut right: Ptr<MinHeapNode> =
@@ -285,7 +299,7 @@ pub fn Huffman_2(
             MinHeap::Alloc(
                 ({ (*minHeap.borrow()).as_pointer() }),
                 ('$' as i8),
-                ({ left.with(|__s| __s.freq) } + { right.with(|__s| __s.freq) }),
+                ({ { left.with(|__s| __s.freq) } } + { { right.with(|__s| __s.freq) } }),
             )
         });
         field!(top, left).write((left).clone());
@@ -304,41 +318,46 @@ pub fn CollectCode_3(
     ({
         (*out.upgrade().deref())
             .decay()
-            .offset(((next.read()) as usize))
+            .offset(({ (next.read()) } as usize))
     })
     .write(0);
     {
         let mut i: i32 = 0;
-        'loop_: while (i < top) {
+        'loop_: while ({ i } < { top }) {
             'for_body: {
                 ({
                     (*out.upgrade().deref())
                         .decay()
-                        .offset(((next.read()) as usize))
-                })
-                .write(
-                    ((({
-                        (*out.upgrade().deref())
-                            .decay()
-                            .offset(((next.read()) as usize))
-                    })
-                    .read())
-                        * 10),
-                );
-                ({
-                    (*out.upgrade().deref())
-                        .decay()
-                        .offset(((next.read()) as usize))
+                        .offset(({ (next.read()) } as usize))
                 })
                 .write(
                     ({
                         (({
                             (*out.upgrade().deref())
                                 .decay()
-                                .offset(((next.read()) as usize))
+                                .offset(({ (next.read()) } as usize))
                         })
                         .read())
-                    } + { (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read()) }),
+                    } * 10),
+                );
+                ({
+                    (*out.upgrade().deref())
+                        .decay()
+                        .offset(({ (next.read()) } as usize))
+                })
+                .write(
+                    ({
+                        {
+                            (({
+                                (*out.upgrade().deref())
+                                    .decay()
+                                    .offset(({ (next.read()) } as usize))
+                            })
+                            .read())
+                        }
+                    } + {
+                        { (({ (*arr.upgrade().deref()).decay().offset(({ i } as usize)) }).read()) }
+                    }),
                 );
             }
             i.prefix_inc();
@@ -356,31 +375,31 @@ pub fn CollectCodes_4(
     next: Ptr<i32>,
 ) {
     if !((root.with(|__s| __s.left.clone())).is_null()) {
-        ({ (*arr.upgrade().deref()).decay().offset((top as usize)) }).write(0);
+        ({ (*arr.upgrade().deref()).decay().offset(({ top } as usize)) }).write(0);
         ({
             CollectCodes_4(
                 root.with(|__s| __s.left.clone()),
                 (arr).clone(),
-                (top + 1),
+                ({ top } + 1),
                 (out).clone(),
                 (next).clone(),
             )
         });
     }
     if !((root.with(|__s| __s.right.clone())).is_null()) {
-        ({ (*arr.upgrade().deref()).decay().offset((top as usize)) }).write(1);
+        ({ (*arr.upgrade().deref()).decay().offset(({ top } as usize)) }).write(1);
         ({
             CollectCodes_4(
                 root.with(|__s| __s.right.clone()),
                 (arr).clone(),
-                (top + 1),
+                ({ top } + 1),
                 (out).clone(),
                 (next).clone(),
             )
         });
     }
     if ({ MinHeapNode::IsLeaf((root).clone()) }) {
-        ({ CollectCode_3((arr).clone(), top, (out).clone(), (next).clone()) });
+        ({ CollectCode_3((arr).clone(), { top }, (out).clone(), (next).clone()) });
     }
 }
 pub fn HuffmanCodes_5(
@@ -390,7 +409,7 @@ pub fn HuffmanCodes_5(
     mut size: i32,
 ) {
     object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
-        Huffman_2(minHeap.clone(), (data).clone(), (freq).clone(), size)
+        Huffman_2(minHeap.clone(), (data).clone(), (freq).clone(), { size })
     }));
     let mut root: Ptr<MinHeapNode> =
         ({ MinHeap::ExtractMin(({ (*minHeap.borrow()).as_pointer() })) });
@@ -410,7 +429,7 @@ pub fn HuffmanCodes_5(
         CollectCodes_4(
             (root).clone(),
             arr.as_pointer(),
-            top,
+            { top },
             out.as_pointer(),
             next.as_pointer(),
         )
@@ -434,35 +453,40 @@ fn main_0() -> i32 {
     ];
     let mut arr2: [i32; 6] = [5, 9, 12, 13, 16, 45];
     let data: Value<Option<Value<Box<[i8]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-        (0..(size as usize)).map(|_| 0_i8).collect::<Box<[_]>>(),
+        (0..({ size } as usize)).map(|_| 0_i8).collect::<Box<[_]>>(),
     )))));
     let _dtor_data =
         std::mem::DropGuard::new(data.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let freq: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
-        RefCell::new((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
-    ))));
+    let freq: Value<Option<Value<Box<[i32]>>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+            (0..({ size } as usize))
+                .map(|_| 0_i32)
+                .collect::<Box<[_]>>(),
+        )))));
     let _dtor_freq =
         std::mem::DropGuard::new(freq.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < size) {
+        'loop_: while ({ i } < { size }) {
             'for_body: {
-                ({ (*data.borrow()).decay().offset((i as usize)) }).write(arr1[(i) as usize]);
-                ({ (*freq.borrow()).decay().offset((i as usize)) }).write(arr2[(i) as usize]);
+                ({ (*data.borrow()).decay().offset(({ i } as usize)) })
+                    .write({ arr1[({ i }) as usize] });
+                ({ (*freq.borrow()).decay().offset(({ i } as usize)) })
+                    .write({ arr2[({ i }) as usize] });
             }
             i.prefix_inc();
         }
     }
     object!(out, Option<Value<Box<[i32]>>>, |out| ({
-        HuffmanCodes_5(out.clone(), data.as_pointer(), freq.as_pointer(), size)
+        HuffmanCodes_5(out.clone(), data.as_pointer(), freq.as_pointer(), { size })
     }));
     assert!(
-        ((((((({ (*out.borrow()).decay().offset(0_usize) }).read()) == 0)
-            && ((({ (*out.borrow()).decay().offset(1_usize) }).read()) == 100))
-            && ((({ (*out.borrow()).decay().offset(2_usize) }).read()) == 101))
-            && ((({ (*out.borrow()).decay().offset(3_usize) }).read()) == 1100))
-            && ((({ (*out.borrow()).decay().offset(4_usize) }).read()) == 1101))
-            && ((({ (*out.borrow()).decay().offset(5_usize) }).read()) == 111)
+        ((((({ (({ (*out.borrow()).decay().offset(0_usize) }).read()) } == 0)
+            && ({ (({ (*out.borrow()).decay().offset(1_usize) }).read()) } == 100))
+            && ({ (({ (*out.borrow()).decay().offset(2_usize) }).read()) } == 101))
+            && ({ (({ (*out.borrow()).decay().offset(3_usize) }).read()) } == 1100))
+            && ({ (({ (*out.borrow()).decay().offset(4_usize) }).read()) } == 1101))
+            && ({ (({ (*out.borrow()).decay().offset(5_usize) }).read()) } == 111)
     );
     return 0;
 }

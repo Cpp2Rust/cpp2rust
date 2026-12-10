@@ -17,13 +17,13 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub fn constructor_1(this: Ptr<Self>, mut amount: i32) {
-        field!(this, amount).write((amount + 1));
+        field!(this, amount).write(({ amount } + 1));
         amount += 10;
-        assert!((amount == 14));
-        assert!((this.with(|__s| __s.amount) == 5));
+        assert!(({ amount } == 14));
+        assert!(({ this.with(|__s| __s.amount) } == 5));
     }
     pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
-        return (this.with(|__s| __s.amount) + amount);
+        return ({ this.with(|__s| __s.amount) } + { amount });
     }
 }
 pub fn test_0() {
@@ -31,7 +31,7 @@ pub fn test_0() {
         object,
         p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
-    assert!(({ (*object.borrow()).amount } == 5));
+    assert!(({ { (*object.borrow()).amount } } == 5));
     assert!(
         (({
             p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
@@ -40,21 +40,21 @@ pub fn test_0() {
             )
         }) == 25)
     );
-    assert!(({ (*object.borrow()).amount } == 5));
+    assert!(({ { (*object.borrow()).amount } } == 5));
 }
 thread_local!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(3));
 );
 pub fn scale_2(mut rate: i32) -> i32 {
     rate *= 2;
-    return rate;
+    return { rate };
 }
 pub fn read_rate_3() -> i32 {
-    return rate_1.with(|rc| *rc.borrow());
+    return { rate_1.with(|rc| *rc.borrow()) };
 }
 pub fn test_4() {
     assert!((({ scale_2(5,) }) == 10));
-    assert!((rate_1.with(|rc| *rc.borrow()) == 3));
+    assert!(({ rate_1.with(|rc| *rc.borrow()) } == 3));
     assert!((({ read_rate_3() }) == 3));
 }
 pub fn test_5() {
@@ -67,14 +67,14 @@ pub fn test_5() {
         |mut amount: i32| -> i32 {
             amount *= 2;
             {
-                total.with_mut(|__v| *__v = *__v + amount)
+                total.with_mut(|__v| *__v = *__v + { amount })
             };
-            return amount;
+            return { amount };
         }
     )));
     assert!(({ (({ (*add_doubled.borrow()).call(4,) }) == 8) }));
-    assert!(({ ((*total.borrow()) == 8) }));
-    assert!((amount == 6));
+    assert!(({ ({ (*total.borrow()) } == 8) }));
+    assert!(({ amount } == 6));
 }
 pub fn main() {
     __cpp2rust_init_globals();

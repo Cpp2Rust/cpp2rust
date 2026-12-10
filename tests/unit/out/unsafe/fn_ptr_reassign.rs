@@ -8,13 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn add_0(mut a: i32, mut b: i32) -> i32 {
-    return ((a) + (b));
+    return (({ a }) + ({ b }));
 }
 pub unsafe fn sub_1(mut a: i32, mut b: i32) -> i32 {
-    return ((a) - (b));
+    return (({ a }) - ({ b }));
 }
 pub unsafe fn mul_2(mut a: i32, mut b: i32) -> i32 {
-    return ((a) * (b));
+    return (({ a }) * ({ b }));
 }
 pub fn main() {
     unsafe {
@@ -24,16 +24,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut fn_: Option<unsafe fn(i32, i32) -> i32> = Some(add_0);
-    assert!((((fn_).unwrap()(3, 4,)) == (7)));
+    assert!(((({ fn_ }).unwrap()(3, 4,)) == (7)));
     fn_ = Some(sub_1);
-    assert!((((fn_).unwrap()(10, 3,)) == (7)));
+    assert!(((({ fn_ }).unwrap()(10, 3,)) == (7)));
     fn_ = Some(mul_2);
-    assert!((((fn_).unwrap()(6, 7,)) == (42)));
+    assert!(((({ fn_ }).unwrap()(6, 7,)) == (42)));
     fn_ = None;
-    assert!((fn_).is_none());
+    assert!(({ fn_ }).is_none());
     fn_ = Some(add_0);
-    assert!(!((fn_).is_none()));
-    assert!((((fn_).unwrap()(1, 1,)) == (2)));
+    assert!(!(({ fn_ }).is_none()));
+    assert!(((({ fn_ }).unwrap()(1, 1,)) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

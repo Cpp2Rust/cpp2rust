@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn extract_nth_0(mut n: i32, mut ap: *const VaArg) -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (({ i }) < ({ n })) {
             'for_body: {
                 ap.arg::<i32>();
             }
@@ -20,13 +20,13 @@ pub unsafe fn extract_nth_0(mut n: i32, mut ap: *const VaArg) -> i32 {
     return ap.arg::<i32>();
 }
 pub unsafe fn middle_layer_1(mut n: i32, mut ap: *const VaArg) -> i32 {
-    return extract_nth_0(n, ap);
+    return extract_nth_0({ n }, ap);
 }
 pub unsafe fn top_level_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut result: i32 = middle_layer_1(n, ap);
-    return result;
+    let mut result: i32 = middle_layer_1({ n }, ap);
+    return { result };
 }
 pub fn main() {
     unsafe {

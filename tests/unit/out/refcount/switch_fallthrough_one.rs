@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn fallthrough_one_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
-    switch!(match x {
+    switch!(match { x } {
         __v if __v == 1 => {
             r += 10;
         }
@@ -21,7 +21,7 @@ pub fn fallthrough_one_0(mut x: i32) -> i32 {
             break;
         }
     });
-    return r;
+    return { r };
 }
 pub fn main() {
     __cpp2rust_init_globals();

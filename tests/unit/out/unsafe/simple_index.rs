@@ -14,18 +14,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<bool>, |v| {
-        temporary!(__tmp_1: [ bool ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<bool> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (v),
-            ((temporary!(
-                __tmp_0 =
-                    CxxInitializerList::new((temporary!(__tmp_1 = [true,]) as *const bool), 1)
-            ))
-            .bind_parameter_object(),),
+    object!(v, CxxVector<bool>, |v| Constructor::constructor(
+        (v),
+        (
+            (&mut (CxxInitializerList::new((&mut ([true,]) as *const bool), 1)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!(*CxxVector::element((&mut v).bind_lvalue(), 0_usize));
     let mut r: *mut bool = CxxVector::element((&mut v).bind_lvalue(), 0_usize);
     let mut copy: *mut bool = r;

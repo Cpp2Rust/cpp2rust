@@ -26,18 +26,20 @@ pub unsafe fn test_ipv4_literal_0() {
             (&mut res as *mut *mut ::libc::addrinfo)
         )) == (0))
     );
-    assert!((!((res).is_null())));
-    assert!((((*res).ai_family) == (libc::AF_INET)));
-    assert!((((*res).ai_socktype) == (libc::SOCK_STREAM)));
-    assert!((((*res).ai_addrlen as usize) == (::std::mem::size_of::<::libc::sockaddr_in>())));
-    assert!((!(((*res).ai_addr).is_null())));
-    let mut sin: *mut ::libc::sockaddr_in = ((*res).ai_addr as *mut ::libc::sockaddr_in);
-    assert!((((*sin).sin_family as i32) == (libc::AF_INET)));
+    assert!((!(({ res }).is_null())));
+    assert!((({ (*{ res }).ai_family }) == (libc::AF_INET)));
+    assert!((({ (*{ res }).ai_socktype }) == (libc::SOCK_STREAM)));
+    assert!(
+        (({ (*{ res }).ai_addrlen } as usize) == (::std::mem::size_of::<::libc::sockaddr_in>()))
+    );
+    assert!((!(({ (*{ res }).ai_addr }).is_null())));
+    let mut sin: *mut ::libc::sockaddr_in = ({ (*{ res }).ai_addr } as *mut ::libc::sockaddr_in);
+    assert!((({ (*{ sin }).sin_family } as i32) == (libc::AF_INET)));
     let mut port_be: [u8; 2] = [(((8080) / (256)) as u8), (((8080) % (256)) as u8)];
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&mut (*sin).sin_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
+                ((&mut (*{ sin }).sin_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
                     as *const u8,
                 2_usize,
             );
@@ -59,7 +61,7 @@ pub unsafe fn test_ipv4_literal_0() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
+                ((&mut (*{ sin }).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
                     as *const u8,
                 4_usize,
             );
@@ -77,7 +79,7 @@ pub unsafe fn test_ipv4_literal_0() {
             diff
         }) == (0))
     );
-    libc::freeaddrinfo(res);
+    libc::freeaddrinfo({ res });
 }
 pub unsafe fn test_ipv6_literal_1() {
     let mut hints: ::libc::addrinfo = std::mem::zeroed();
@@ -98,17 +100,19 @@ pub unsafe fn test_ipv6_literal_1() {
             (&mut res as *mut *mut ::libc::addrinfo)
         )) == (0))
     );
-    assert!((!((res).is_null())));
-    assert!((((*res).ai_family) == (libc::AF_INET6)));
-    assert!((((*res).ai_addrlen as usize) == (::std::mem::size_of::<::libc::sockaddr_in6>())));
-    assert!((!(((*res).ai_addr).is_null())));
-    let mut sin6: *mut ::libc::sockaddr_in6 = ((*res).ai_addr as *mut ::libc::sockaddr_in6);
-    assert!((((*sin6).sin6_family as i32) == (libc::AF_INET6)));
+    assert!((!(({ res }).is_null())));
+    assert!((({ (*{ res }).ai_family }) == (libc::AF_INET6)));
+    assert!(
+        (({ (*{ res }).ai_addrlen } as usize) == (::std::mem::size_of::<::libc::sockaddr_in6>()))
+    );
+    assert!((!(({ (*{ res }).ai_addr }).is_null())));
+    let mut sin6: *mut ::libc::sockaddr_in6 = ({ (*{ res }).ai_addr } as *mut ::libc::sockaddr_in6);
+    assert!((({ (*{ sin6 }).sin6_family } as i32) == (libc::AF_INET6)));
     let mut port_be: [u8; 2] = [(((443) / (256)) as u8), (((443) % (256)) as u8)];
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&mut (*sin6).sin6_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
+                ((&mut (*{ sin6 }).sin6_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
                     as *const u8,
                 2_usize,
             );
@@ -133,7 +137,7 @@ pub unsafe fn test_ipv6_literal_1() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&mut (*sin6).sin6_addr as *mut ::libc::in6_addr) as *const ::libc::c_void)
+                ((&mut (*{ sin6 }).sin6_addr as *mut ::libc::in6_addr) as *const ::libc::c_void)
                     as *const u8,
                 16_usize,
             );
@@ -151,7 +155,7 @@ pub unsafe fn test_ipv6_literal_1() {
             diff
         }) == (0))
     );
-    libc::freeaddrinfo(res);
+    libc::freeaddrinfo({ res });
 }
 pub unsafe fn test_null_hints_2() {
     let mut res: *mut ::libc::addrinfo = std::ptr::null_mut();
@@ -163,14 +167,14 @@ pub unsafe fn test_null_hints_2() {
             (&mut res as *mut *mut ::libc::addrinfo)
         )) == (0))
     );
-    assert!((!((res).is_null())));
-    assert!((((*res).ai_family) == (libc::AF_INET)));
-    let mut sin: *mut ::libc::sockaddr_in = ((*res).ai_addr as *mut ::libc::sockaddr_in);
+    assert!((!(({ res }).is_null())));
+    assert!((({ (*{ res }).ai_family }) == (libc::AF_INET)));
+    let mut sin: *mut ::libc::sockaddr_in = ({ (*{ res }).ai_addr } as *mut ::libc::sockaddr_in);
     let mut addr_be: [u8; 4] = [127_u8, 0_u8, 0_u8, 1_u8];
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
+                ((&mut (*{ sin }).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
                     as *const u8,
                 4_usize,
             );
@@ -188,7 +192,7 @@ pub unsafe fn test_null_hints_2() {
             diff
         }) == (0))
     );
-    libc::freeaddrinfo(res);
+    libc::freeaddrinfo({ res });
 }
 pub fn main() {
     unsafe {

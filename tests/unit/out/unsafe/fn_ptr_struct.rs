@@ -16,10 +16,10 @@ pub struct Handler {
     pub cb: Option<unsafe fn(i32) -> i32>,
 }
 pub unsafe fn double_it_0(mut x: i32) -> i32 {
-    return ((x) * (2));
+    return (({ x }) * (2));
 }
 pub unsafe fn negate_1(mut x: i32) -> i32 {
-    return -x;
+    return -{ x };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -28,13 +28,13 @@ pub unsafe fn negate_1(mut x: i32) -> i32 {
 pub struct S {}
 impl S {
     pub unsafe fn pick_1(mut x: i32) -> i32 {
-        return ((x) + (1));
+        return (({ x }) + (1));
     }
     pub unsafe fn pick_2(mut x: i64) -> i32 {
-        return ((x as i32) + (2));
+        return (({ x } as i32) + (2));
     }
     pub unsafe fn solo(mut x: i32) -> i32 {
-        return ((x) + (3));
+        return (({ x }) + (3));
     }
 }
 #[repr(C)]
@@ -46,15 +46,15 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
-        (&raw mut (*this).data_).write(data);
+        (&raw mut (*this).data_).write({ data });
     }
     pub unsafe fn constructor_2(this: *mut Self, x: RvalueRef<MoveOnly>) {
         let x = (x.as_ptr() as *mut MoveOnly);
-        (&raw mut (*this).data_).write((*x).data_);
+        (&raw mut (*this).data_).write({ (*x).data_ });
         (*x).data_ = 0;
     }
     pub unsafe fn get(this: *const Self) -> i32 {
-        return (*this).data_;
+        return { (*this).data_ };
     }
 }
 pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
@@ -75,14 +75,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut p1: Option<unsafe fn(i32) -> i32> = (Some(S::pick_1));
     let mut p2: Option<unsafe fn(i32) -> i32> = Some(S::solo);
-    assert!((((p1).unwrap()(5,)) == (6)));
-    assert!((((p2).unwrap()(5,)) == (8)));
+    assert!(((({ p1 }).unwrap()(5,)) == (6)));
+    assert!(((({ p2 }).unwrap()(5,)) == (8)));
     assert!(((S::pick_2(5_i64,)) == (7)));
     let mut h3: Handler = Handler {
         tag: 3,
         cb: (Some(S::pick_1)),
     };
-    assert!((((h3.cb).unwrap()(1,)) == (2)));
+    assert!(((({ (h3.cb) }).unwrap()(1,)) == (2)));
     let mut h1: Handler = Handler {
         tag: 1,
         cb: Some(double_it_0),
@@ -91,14 +91,14 @@ unsafe fn main_0() -> i32 {
         tag: 2,
         cb: Some(negate_1),
     };
-    assert!(!((h1.cb).is_none()));
-    assert!((((h1.cb).unwrap()(5,)) == (10)));
-    assert!((((h2.cb).unwrap()(7,)) == (-7_i32)));
+    assert!(!(({ (h1.cb) }).is_none()));
+    assert!(((({ (h1.cb) }).unwrap()(5,)) == (10)));
+    assert!(((({ (h2.cb) }).unwrap()(7,)) == (-7_i32)));
     (h1.cb) = Some(negate_1);
-    assert!((((h1.cb).unwrap()(3,)) == (-3_i32)));
-    assert!(((h1.cb) == (h2.cb)));
+    assert!(((({ (h1.cb) }).unwrap()(3,)) == (-3_i32)));
+    assert!((({ (h1.cb) }) == ({ (h2.cb) })));
     let mut mk: Option<unsafe fn(*mut MoveOnly)> = Some(make_move_only_2);
-    object!(m, MoveOnly, |m| (mk).unwrap()(m,));
+    object!(m, MoveOnly, |m| ({ mk }).unwrap()(m,));
     assert!(((MoveOnly::get(&raw const m,)) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
         Some(scale_move_only_3);
@@ -109,7 +109,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_0,
                 MoveOnly::constructor_2(&raw mut __tmp_0, RvalueRef::bind(&mut m))
             );
-            (sc).unwrap()(n, ParameterObject::bind(&mut __tmp_0))
+            ({ sc }).unwrap()(n, ParameterObject::bind(&mut __tmp_0))
         })
     });
     assert!(((MoveOnly::get(&raw const n,)) == (40)));

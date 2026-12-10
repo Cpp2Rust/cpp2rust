@@ -17,10 +17,10 @@ pub struct Item {
     pub value: i32,
 }
 pub fn Compare_0(a: Ptr<Item>, b: Ptr<Item>) -> bool {
-    return ({ a.with(|__s| __s.key) } < { b.with(|__s| __s.key) });
+    return ({ { a.with(|__s| __s.key) } } < { { b.with(|__s| __s.key) } });
 }
 pub fn CompareDesc_1(a: Ptr<Item>, b: Ptr<Item>) -> bool {
-    return ({ a.with(|__s| __s.key) } > { b.with(|__s| __s.key) });
+    return ({ { a.with(|__s| __s.key) } } > { { b.with(|__s| __s.key) } });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -30,27 +30,18 @@ fn main_0() -> i32 {
     object!(v, CxxVector<Item>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    {
-        temporary!(__tmp_0: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(Item { key: 3, value: 30 })))).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(Item { key: 1, value: 10 })))).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_2: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(Item { key: 2, value: 20 })))).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(Item { key: 3, value: 30 }))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(Item { key: 1, value: 10 }))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(Item { key: 2, value: 20 }))).as_pointer()).bind_rvalue(),
+    );
     {
         let __first: Value<RandomAccessIterator<Item>> = Rc::new(RefCell::new(CxxVector::begin(
             (v.as_pointer()).bind_lvalue(),
@@ -86,9 +77,15 @@ fn main_0() -> i32 {
         });
         reorder(__order, __at);
     };
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) == 1));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) == 2));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) == 3));
+    assert!(
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) } == 1)
+    );
+    assert!(
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) } == 2)
+    );
+    assert!(
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) } == 3)
+    );
     {
         let __first: Value<RandomAccessIterator<Item>> = Rc::new(RefCell::new(CxxVector::begin(
             (v.as_pointer()).bind_lvalue(),
@@ -124,9 +121,15 @@ fn main_0() -> i32 {
         });
         reorder(__order, __at);
     };
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) == 3));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) == 2));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) == 1));
+    assert!(
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) } == 3)
+    );
+    assert!(
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) } == 2)
+    );
+    assert!(
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) } == 1)
+    );
     assert!(
         ({
             (Compare_0)(

@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn cases_and_default_stacked_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { x } {
+        match { { x } } {
             __v if __v == 3 => {
                 r = 3;
                 break 'switch;
@@ -20,7 +20,7 @@ pub fn cases_and_default_stacked_0(mut x: i32) -> i32 {
             }
         }
     };
-    return r;
+    return { r };
 }
 pub fn main() {
     __cpp2rust_init_globals();

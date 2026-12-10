@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn operator_eq_0(_a0: *const Defaulted, _a1: *const Defaulted) -> bool {
-    return (((*_a0).a) == ((*_a1).a)) && (((*_a0).b) == ((*_a1).b));
+    return (({ (*_a0).a }) == ({ (*_a1).a })) && (({ (*_a0).b }) == ({ (*_a1).b }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -22,14 +22,14 @@ operators!(
     Defaulted,
     is_equal = |__lhs, __rhs| {
         ({
-            let _arg0: *const Defaulted = __lhs;
-            operator_eq_0(_arg0, __rhs)
+            let _arg0: *const Defaulted = { __lhs };
+            operator_eq_0(_arg0, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            let _arg0: *const Defaulted = __lhs;
-            operator_eq_0(_arg0, __rhs)
+            let _arg0: *const Defaulted = { __lhs };
+            operator_eq_0(_arg0, { __rhs })
         })
     },
 );
@@ -39,7 +39,7 @@ pub unsafe fn operator_cmp_1(
 ) -> libcc2rs::StrongOrdering {
     {
         let mut cmp: libcc2rs::StrongOrdering =
-            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*_a0).a), &((*_a1).a)));
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&({ (*_a0).a }), &({ (*_a1).a })));
         if !(libcc2rs::is_eq(cmp)) {
             return cmp;
         }
@@ -47,7 +47,7 @@ pub unsafe fn operator_cmp_1(
     return (libcc2rs::STRONG_ORDERING_EQUAL);
 }
 pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) -> bool {
-    return (((*_a0).a) == ((*_a1).a));
+    return (({ (*_a0).a }) == ({ (*_a1).a }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -61,64 +61,64 @@ operators!(
     DefaultedOrd,
     is_equal = |__lhs, __rhs| {
         ({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_eq_2(_arg0, __rhs)
+            let _arg0: *const DefaultedOrd = { __lhs };
+            operator_eq_2(_arg0, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_eq_2(_arg0, __rhs)
+            let _arg0: *const DefaultedOrd = { __lhs };
+            operator_eq_2(_arg0, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
             ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
+                let _arg0: *const DefaultedOrd = { __lhs };
+                operator_cmp_1(_arg0, { __rhs })
             }),
         )
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(
             ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
+                let _arg0: *const DefaultedOrd = { __lhs };
+                operator_cmp_1(_arg0, { __rhs })
             }),
         )
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(
             ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
+                let _arg0: *const DefaultedOrd = { __lhs };
+                operator_cmp_1(_arg0, { __rhs })
             }),
         )
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(
             ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
+                let _arg0: *const DefaultedOrd = { __lhs };
+                operator_cmp_1(_arg0, { __rhs })
             }),
         )
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         ({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_cmp_1(_arg0, __rhs)
+            let _arg0: *const DefaultedOrd = { __lhs };
+            operator_cmp_1(_arg0, { __rhs })
         })
     },
 );
 pub unsafe fn operator_eq_3(x: *const Inline, y: *const Inline) -> bool {
-    return (((*x).a) == ((*y).a));
+    return (({ (*x).a }) == ({ (*y).a }));
 }
 pub unsafe fn operator_lt_4(x: *const Inline, y: *const Inline) -> bool {
-    return (((*x).a) < ((*y).a));
+    return (({ (*x).a }) < ({ (*y).a }));
 }
 pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
     return Inline {
-        a: (((*x).a) + ((*y).a)),
+        a: (({ (*x).a }) + ({ (*y).a })),
     };
 }
 #[repr(C)]
@@ -132,27 +132,27 @@ operators!(
     Inline,
     is_equal = |__lhs, __rhs| {
         ({
-            let _x: *const Inline = __lhs;
-            operator_eq_3(_x, __rhs)
+            let _x: *const Inline = { __lhs };
+            operator_eq_3(_x, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            let _x: *const Inline = __lhs;
-            operator_eq_3(_x, __rhs)
+            let _x: *const Inline = { __lhs };
+            operator_eq_3(_x, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _x: *const Inline = __lhs;
-            operator_lt_4(_x, __rhs)
+            let _x: *const Inline = { __lhs };
+            operator_lt_4(_x, { __rhs })
         })
     },
     addition = |__return, __lhs, __rhs| -> Inline {
         __return.write(
             ({
-                let _x: *const Inline = __lhs;
-                operator_add_5(_x, __rhs)
+                let _x: *const Inline = { __lhs };
+                operator_add_5(_x, { __rhs })
             }),
         );
     },
@@ -168,34 +168,34 @@ operators!(
     OutOfLine,
     is_equal = |__lhs, __rhs| {
         ({
-            let _x: *const OutOfLine = __lhs;
-            operator_eq_6(_x, __rhs)
+            let _x: *const OutOfLine = { __lhs };
+            operator_eq_6(_x, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
-            let _x: *const OutOfLine = __lhs;
-            operator_ne_7(_x, __rhs)
+            let _x: *const OutOfLine = { __lhs };
+            operator_ne_7(_x, { __rhs })
         })
     },
 );
 pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
-    return (((*x).a) == ((*y).a));
+    return (({ (*x).a }) == ({ (*y).a }));
 }
 pub unsafe fn operator_ne_7(x: *const OutOfLine, y: *const OutOfLine) -> bool {
     return !({
-        let _x: *const OutOfLine = x;
-        operator_eq_6(_x, y)
+        let _x: *const OutOfLine = { x };
+        operator_eq_6(_x, { y })
     });
 }
 pub unsafe fn operator_eq_8(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
-    return (((*x).v) == ((*y).v));
+    return (({ (*x).v }) == ({ (*y).v }));
 }
 pub unsafe fn operator_lt_9(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
-    return (((*x).v) < ((*y).v));
+    return (({ (*x).v }) < ({ (*y).v }));
 }
 pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool {
-    return (((*x).v as i64) == ((*y).v));
+    return (({ (*x).v } as i64) == ({ (*y).v }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -208,28 +208,28 @@ operators!(
     Tmpl_int_,
     is_equal = |__lhs, __rhs| {
         ({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_eq_8(_x, __rhs)
+            let _x: *const Tmpl_int_ = { __lhs };
+            operator_eq_8(_x, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_eq_8(_x, __rhs)
+            let _x: *const Tmpl_int_ = { __lhs };
+            operator_eq_8(_x, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_lt_9(_x, __rhs)
+            let _x: *const Tmpl_int_ = { __lhs };
+            operator_lt_9(_x, { __rhs })
         })
     },
 );
 pub unsafe fn operator_eq_11(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
-    return (((*x).v) == ((*y).v));
+    return (({ (*x).v }) == ({ (*y).v }));
 }
 pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
-    return (((*x).v) < ((*y).v));
+    return (({ (*x).v }) < ({ (*y).v }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -242,20 +242,20 @@ operators!(
     Tmpl_long_,
     is_equal = |__lhs, __rhs| {
         ({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_eq_11(_x, __rhs)
+            let _x: *const Tmpl_long_ = { __lhs };
+            operator_eq_11(_x, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_eq_11(_x, __rhs)
+            let _x: *const Tmpl_long_ = { __lhs };
+            operator_eq_11(_x, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_lt_12(_x, __rhs)
+            let _x: *const Tmpl_long_ = { __lhs };
+            operator_lt_12(_x, { __rhs })
         })
     },
 );
@@ -263,7 +263,7 @@ pub unsafe fn operator_eq_13(
     _a0: *const TmplDefaulted_int_,
     _a1: *const TmplDefaulted_int_,
 ) -> bool {
-    return (((*_a0).v) == ((*_a1).v));
+    return (({ (*_a0).v }) == ({ (*_a1).v }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -276,14 +276,14 @@ operators!(
     TmplDefaulted_int_,
     is_equal = |__lhs, __rhs| {
         ({
-            let _arg0: *const TmplDefaulted_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
+            let _arg0: *const TmplDefaulted_int_ = { __lhs };
+            operator_eq_13(_arg0, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            let _arg0: *const TmplDefaulted_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
+            let _arg0: *const TmplDefaulted_int_ = { __lhs };
+            operator_eq_13(_arg0, { __rhs })
         })
     },
 );

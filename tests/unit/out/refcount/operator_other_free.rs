@@ -20,14 +20,14 @@ operators!(
 );
 pub fn operator_comma_0(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
-        v: ({ (a.with(|__s| __s.v) * 10) } + { b.with(|__s| __s.v) }),
+        v: ({ ({ a.with(|__s| __s.v) } * 10) } + { { b.with(|__s| __s.v) } }),
     };
 }
 pub fn operator_literal__k_1(mut v: u64) -> i64 {
-    return (((v).wrapping_mul(1000_u64)) as i64);
+    return ((({ v }).wrapping_mul(1000_u64)) as i64);
 }
 pub fn operator_literal__half_2(mut v: f64) -> f64 {
-    return (v / 2_f64);
+    return ({ v } / 2_f64);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -36,20 +36,22 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-    assert!(({ ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }).v } == 34));
+    assert!(({ { ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }).v } } == 34));
     {
         temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                ({
-                    temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(
-                            ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) })
-                        ))
-                    );
-                    operator_comma_0(__tmp_0.as_pointer(), s.as_pointer())
-                })
-                .v
+                {
+                    ({
+                        temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(
+                                ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) })
+                            ))
+                        );
+                        operator_comma_0(__tmp_0.as_pointer(), s.as_pointer())
+                    })
+                    .v
+                }
             } == 343)
         )
     };

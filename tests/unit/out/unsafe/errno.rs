@@ -9,26 +9,26 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_errno_0() {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
-    assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (0)));
+    assert!((({ (*libcc2rs::cpp2rust_errno_unsafe()) }) == (0)));
     (*libcc2rs::cpp2rust_errno_unsafe()) = 42;
-    assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (42)));
-    let mut saved: i32 = (*libcc2rs::cpp2rust_errno_unsafe());
-    assert!(((saved) == (42)));
+    assert!((({ (*libcc2rs::cpp2rust_errno_unsafe()) }) == (42)));
+    let mut saved: i32 = { (*libcc2rs::cpp2rust_errno_unsafe()) };
+    assert!((({ saved }) == (42)));
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
 }
 pub unsafe fn test_errno_preserved_across_strdup_1() {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 99;
     let mut d: *mut libc::c_char = c_strdup((c"hello".as_ptr().cast_mut()).cast_const());
-    assert!((!((d).is_null())));
-    assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (99)));
-    c_free((d as *mut ::libc::c_void));
+    assert!((!(({ d }).is_null())));
+    assert!((({ (*libcc2rs::cpp2rust_errno_unsafe()) }) == (99)));
+    c_free(({ d } as *mut ::libc::c_void));
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
 }
 pub unsafe fn test_errno_from_fseek_2() {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
-    let mut r: i32 = libc::fseek(c_stdin(), 0_i64 as ::libc::c_long, ::libc::SEEK_SET);
-    assert!(((r) == (-1_i32)));
-    assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ESPIPE)));
+    let mut r: i32 = libc::fseek({ c_stdin() }, 0_i64 as ::libc::c_long, ::libc::SEEK_SET);
+    assert!((({ r }) == (-1_i32)));
+    assert!((({ (*libcc2rs::cpp2rust_errno_unsafe()) }) == (libc::ESPIPE)));
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
 }
 pub fn main() {

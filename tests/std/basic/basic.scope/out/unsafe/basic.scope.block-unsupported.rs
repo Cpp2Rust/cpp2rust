@@ -14,8 +14,8 @@ pub unsafe fn test_1() {
     {
         2;
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_0)) == (1)));
-    assert!(((code) == (1)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_0)) }) == (1)));
+    assert!((({ code }) == (1)));
 }
 pub static mut handler_runs_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -23,10 +23,12 @@ pub unsafe fn test_3() {
     let mut stage: i32 = 10;
     {
         let mut stage: i32 = 20;
-        stage;
+        {
+            stage
+        };
     };
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_2)) == (1)));
-    assert!(((stage) == (10)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_2)) }) == (1)));
+    assert!((({ stage }) == (10)));
 }
 pub fn main() {
     unsafe {

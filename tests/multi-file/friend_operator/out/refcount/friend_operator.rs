@@ -35,16 +35,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
-        && ({ x.with(|__s| __s.b) } == { y.with(|__s| __s.b) });
+    return ({ { x.with(|__s| __s.a) } } == { { y.with(|__s| __s.a) } })
+        && ({ { x.with(|__s| __s.b) } } == { { y.with(|__s| __s.b) } });
 }
 pub fn operator_ne_1(x: Ptr<S>, y: Ptr<S>) -> bool {
     return !({ operator_eq_0((x).clone(), (y).clone()) });
 }
 pub fn operator_lt_2(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) })
-        || (({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
-            && ({ x.with(|__s| __s.b) } < { y.with(|__s| __s.b) }));
+    return ({ { x.with(|__s| __s.a) } } < { { y.with(|__s| __s.a) } })
+        || (({ { x.with(|__s| __s.a) } } == { { y.with(|__s| __s.a) } })
+            && ({ { x.with(|__s| __s.b) } } < { { y.with(|__s| __s.b) } }));
 }
 pub fn compare_3(x: Ptr<S>, y: Ptr<S>) -> i32 {
     if ({ operator_lt_2((x).clone(), (y).clone()) }) {

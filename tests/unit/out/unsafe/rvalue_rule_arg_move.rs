@@ -23,16 +23,16 @@ pub struct Elem {
 }
 impl Elem {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Elem>>) {
         let o = (o.as_ptr() as *const Elem);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*this).v).write({ (*o).v });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Elem>) {
         let o = (o.as_ptr() as *mut Elem);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*this).v).write({ (*o).v });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
@@ -49,50 +49,43 @@ unsafe fn main_0() -> i32 {
     CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    {
-        temporary!(__tmp_0: RandomAccessIterator<Elem> = ZeroInitialization::zero_init());
-        CxxVector::insert_rvalue(
-            (&mut v).bind_lvalue(),
-            {
-                let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
-                CopyConstructible::copy_constructor(
-                    (&raw mut __v),
-                    (temporary!(__tmp_0 = CxxVector::end((&mut v).bind_lvalue())))
-                        .bind_lvalue_const(),
-                );
-                __v
-            },
-            (&mut a).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: RandomAccessIterator<Elem> = ZeroInitialization::zero_init());
-        CxxVector::insert(
-            (&mut v).bind_lvalue(),
-            {
-                let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
-                CopyConstructible::copy_constructor(
-                    (&raw mut __v),
-                    (temporary!(__tmp_1 = CxxVector::end((&mut v).bind_lvalue())))
-                        .bind_lvalue_const(),
-                );
-                __v
-            },
-            (&mut b).bind_lvalue_const(),
-        )
-    };
-    let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
-        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
-        && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (2));
+    CxxVector::insert_rvalue(
+        (&mut v).bind_lvalue(),
+        {
+            let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),
+            );
+            __v
+        },
+        (&mut a).bind_rvalue(),
+    );
+    CxxVector::insert(
+        (&mut v).bind_lvalue(),
+        {
+            let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),
+            );
+            __v
+        },
+        (&mut b).bind_lvalue_const(),
+    );
+    let mut ok: bool = (((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) })
+        == (1))
+        && (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }) == (1)))
+        && (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v }) == (1)))
+        && (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v }) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)),
-        ((*pa).v),
+        ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }),
+        ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) }),
+        ({ (*{ pa }).v }),
     );
-    return if ok { 0 } else { 1 };
+    return if { ok } { 0 } else { 1 };
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

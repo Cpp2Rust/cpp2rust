@@ -234,7 +234,7 @@ unsafe fn main_0() -> i32 {
         0,
         0,
         0,
-        ((t.v) - (3)),
+        (({ t.v }) - (3)),
     );
 }
 pub unsafe fn __cpp2rust_init_globals() {}

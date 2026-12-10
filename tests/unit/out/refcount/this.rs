@@ -22,12 +22,12 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>, mut a: i32) {
-        field!(this, a_).write(a);
+        field!(this, a_).write({ a });
         field!(this, self__).write(Ptr::<S>::null());
     }
     pub fn constructor_2(this: Ptr<Self>, mut a: i32, other: Pointer<S>) {
         let mut other = other.as_pointer();
-        field!(this, a_).write(a);
+        field!(this, a_).write({ a });
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
             field!(this, self__).write(Ptr::<S>::null());
@@ -37,7 +37,7 @@ impl S {
     }
     pub fn constructor_3(this: Ptr<Self>, mut a: i32, other: Pointer<Const<S>>) {
         let mut other = other.as_pointer();
-        field!(this, a_).write(a);
+        field!(this, a_).write({ a });
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
             field!(this, self__).write(Ptr::<S>::null());
@@ -54,10 +54,10 @@ impl S {
         return (this).clone();
     }
     pub fn set_from_this(this: Ptr<Self>) {
-        field!(this, a_).write((this.with(|__s| __s.a_) + 1));
+        field!(this, a_).write(({ this.with(|__s| __s.a_) } + 1));
     }
     pub fn get(this: Ptr<Self>) -> i32 {
-        return this.with(|__s| __s.a_);
+        return { this.with(|__s| __s.a_) };
     }
     pub fn twice(this: Ptr<Self>) -> i32 {
         return (({ S::get(this.clone()) }) * 2);
@@ -89,7 +89,7 @@ impl S {
         if (this == other) {
             return false;
         }
-        field!(this, a_).write(other.with(|__s| __s.a_));
+        field!(this, a_).write({ other.with(|__s| __s.a_) });
         field!(this, self__).write(other.with(|__s| __s.self__.clone()));
         return true;
     }
@@ -97,7 +97,7 @@ impl S {
         if (this == other) {
             return false;
         }
-        field!(this, a_).write(other.with(|__s| __s.a_));
+        field!(this, a_).write({ other.with(|__s| __s.a_) });
         field!(this, self__).write(other.with(|__s| __s.self__.clone()));
         return true;
     }
@@ -116,7 +116,7 @@ pub struct D {
 }
 impl D {
     pub fn constructor_1(this: Ptr<Self>, mut a: i32) {
-        field!(this, a_).write(a);
+        field!(this, a_).write({ a });
         {
             field!(this, a_).with_mut(|__v| *__v = *__v * 2)
         };
@@ -130,25 +130,25 @@ fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
     let ref_: Ptr<S> = ({ S::returns_this_reference(s.as_pointer()) });
     field!(ref_, a_).with_mut(|__v| __v.postfix_inc());
-    assert!(({ (*s.borrow()).a_ } == 2));
+    assert!(({ { (*s.borrow()).a_ } } == 2));
     let mut ptr: Ptr<S> = ({ S::returns_this_pointer(s.as_pointer()) });
     field!(ptr, a_).with_mut(|__v| __v.postfix_inc());
-    assert!(({ (*s.borrow()).a_ } == 3));
+    assert!(({ { (*s.borrow()).a_ } } == 3));
     ({ S::inc(({ S::inc(({ S::inc(s.as_pointer()) })) })) });
-    assert!(({ (*s.borrow()).a_ } == 6));
+    assert!(({ { (*s.borrow()).a_ } } == 6));
     ({ S::set_from_this(s.as_pointer()) });
-    assert!(({ (*s.borrow()).a_ } == 7));
+    assert!(({ { (*s.borrow()).a_ } } == 7));
     assert!((({ S::twice(s.as_pointer(),) }) == 14));
     ({ S::link(s.as_pointer()) });
     assert!(({ { (*s.borrow()).self__.clone() } } == { (s.as_pointer()) }));
     field!({ (*s.borrow()).self__.clone() }, a_).with_mut(|__v| __v.postfix_inc());
-    assert!(({ (*s.borrow()).a_ } == 8));
+    assert!(({ { (*s.borrow()).a_ } } == 8));
     ({ S::bump_me(s.as_pointer()) });
-    assert!(({ (*s.borrow()).a_ } == 9));
+    assert!(({ { (*s.borrow()).a_ } } == 9));
     object!(d, D::constructor_1(3));
-    assert!(({ (*d.borrow()).a_ } == 6));
+    assert!(({ { (*d.borrow()).a_ } } == 6));
     let cr: Ptr<S> = ({ S::cref(s.as_pointer()) });
-    assert!((cr.with(|__s| __s.a_) == 9));
+    assert!(({ cr.with(|__s| __s.a_) } == 9));
     object!(t, S::constructor_1(0));
     assert!(({ S::is(s.as_pointer(), (s.as_pointer()),) }));
     assert!(!({ S::is(s.as_pointer(), (t.as_pointer()),) }));
@@ -159,7 +159,7 @@ fn main_0() -> i32 {
     };
     let mut q: Ptr<S> = ({ S::returns_this_pointer((p).clone()) });
     field!(q, a_).with_mut(|__v| __v.postfix_inc());
-    assert!((p.with(|__s| __s.a_) == 2));
+    assert!(({ p.with(|__s| __s.a_) } == 2));
     p.delete();
     let mut h: Ptr<S> = {
         let __p = Ptr::alloc(<S>::zero_init());
@@ -168,7 +168,7 @@ fn main_0() -> i32 {
     };
     ({ S::destroy((h).clone()) });
     ({ S::reset(s.as_pointer()) });
-    assert!(({ (*s.borrow()).a_ } == 0));
+    assert!(({ { (*s.borrow()).a_ } } == 0));
     assert!(({ (*s.borrow()).self__.clone() }).is_null());
     assert!(
         ((({ S::copy_if_different(s.as_pointer(), (s.as_pointer()),) }) as i32) == (false as i32))
@@ -182,7 +182,7 @@ fn main_0() -> i32 {
         ((({ S::copy_if_different(s.as_pointer(), (other.as_pointer()),) }) as i32)
             == (true as i32))
     );
-    assert!(({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }));
+    assert!(({ { (*s.borrow()).a_ } } == { { (*other.borrow()).a_ } }));
     assert!(({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }));
     object!(u, S::constructor_2(1, Pointer::bind((s.as_pointer()))));
     assert!(({ { (*u.borrow()).self__.clone() } } == { (s.as_pointer()) }));

@@ -7,13 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn identity_0(mut x: i32) -> i32 {
-    return x;
+    return { x };
 }
 pub fn apply_1(mut x: i32, mut fn_: FnPtr<fn(i32) -> i32>) -> i32 {
     if !(fn_).is_null() {
-        return ({ fn_.call(x) });
+        return ({ fn_.call({ x }) });
     }
-    return x;
+    return { x };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -25,7 +25,7 @@ fn main_0() -> i32 {
     assert!((({ apply_1(5, FnPtr::<fn(i32) -> i32>::new(identity_0),) }) == 5));
     let mut negate: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
         {
-            return -x;
+            return -{ x };
         }
     });
     assert!((({ apply_1(5, (negate).clone(),) }) == -5_i32));

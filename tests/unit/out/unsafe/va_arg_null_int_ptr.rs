@@ -13,18 +13,18 @@ pub unsafe fn first_nonnull_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut result: i32 = -1_i32;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (count)) {
+        'loop_: while (({ i }) < ({ count })) {
             'for_body: {
                 let mut p: *mut i32 = ap.arg::<*mut i32>();
-                if (!((p).is_null())) {
-                    result = (*p);
+                if (!(({ p }).is_null())) {
+                    result = { (*{ p }) };
                     break 'loop_;
                 }
             }
             i.postfix_inc();
         }
     };
-    return result;
+    return { result };
 }
 pub fn main() {
     unsafe {

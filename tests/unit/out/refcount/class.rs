@@ -19,24 +19,24 @@ pub struct Pair {
 impl Pair {
     pub fn NOP(this: Ptr<Self>) {}
     pub fn GetFirst(this: Ptr<Self>) -> i32 {
-        return this.with(|__s| __s.first);
+        return { this.with(|__s| __s.first) };
     }
     pub fn GetSecond(this: Ptr<Self>) -> i32 {
-        return this.with(|__s| __s.second);
+        return { this.with(|__s| __s.second) };
     }
     pub fn Set(this: Ptr<Self>, field: Ptr<i32>, mut new_val: i32) -> i32 {
         ({ Pair::NOP(this.clone()) });
-        let mut old_val: i32 = (field.read());
-        field.write(new_val);
-        return old_val;
+        let mut old_val: i32 = { (field.read()) };
+        field.write({ new_val });
+        return { old_val };
     }
     pub fn SetFirst(this: Ptr<Self>, mut new_first: i32) -> i32 {
         return (({ Pair::GetFirst(this.clone()) })
-            + ({ Pair::Set(this.clone(), field_ptr!(this, first), new_first) }));
+            + ({ Pair::Set(this.clone(), field_ptr!(this, first), { new_first }) }));
     }
     pub fn SetSecond(this: Ptr<Self>, mut new_second: i32) -> i32 {
         return (({ Pair::GetSecond(this.clone()) })
-            + ({ Pair::Set(this.clone(), field_ptr!(this, second), new_second) }));
+            + ({ Pair::Set(this.clone(), field_ptr!(this, second), { new_second }) }));
     }
 }
 #[derive(TypeTraits)]
@@ -52,9 +52,9 @@ pub struct Route {
 }
 impl Route {
     pub fn SetCost(this: Ptr<Self>, mut new_cost: f64) -> f64 {
-        let mut old_cost: f64 = this.with(|__s| __s.cost);
-        field!(this, cost).write(new_cost);
-        return old_cost;
+        let mut old_cost: f64 = { this.with(|__s| __s.cost) };
+        field!(this, cost).write({ new_cost });
+        return { old_cost };
     }
 }
 #[derive(TypeTraits)]
@@ -72,13 +72,13 @@ impl Counter {
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
-        return this.with(|__s| __s.v);
+        return { this.with(|__s| __s.v) };
     }
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<Counter>) -> bool {
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+        return ({ { this.with(|__s| __s.v) } } == { { o.with(|__s| __s.v) } });
     }
 }
 operators!(
@@ -108,7 +108,7 @@ impl Tally {
     }
 }
 pub fn RandomRoute_0(route: Ptr<Route>) -> i32 {
-    if ((route.with(|__s| __s.path.first) % 2) != 0) {
+    if (({ route.with(|__s| __s.path.first) } % 2) != 0) {
         return ({
             Pair::SetFirst(
                 field_ptr!(route, path),
@@ -153,7 +153,7 @@ fn main_0() -> i32 {
     assert!(
         ((((({ RandomRoute_0(route1.as_pointer(),) }) + ({ RandomRoute_0(route2.as_pointer(),) }))
             as f64)
-            + old_cost)
+            + { old_cost })
             == 9_f64)
     );
     let c1: Value<Counter> = Rc::new(RefCell::new(Counter { v: 3, calls: 0 }));
@@ -164,16 +164,16 @@ fn main_0() -> i32 {
     assert!((({ Counter::Get((pc).clone(),) }) == 3));
     assert!(({ Counter::operator_eq(c1.as_pointer(), c2.as_pointer(),) }));
     assert!(({ Counter::operator_eq(c2.as_pointer(), c1.as_pointer(),) }));
-    assert!(({ (*c1.borrow()).calls } == 3));
-    assert!(({ (*c2.borrow()).calls } == 2));
+    assert!(({ { (*c1.borrow()).calls } } == 3));
+    assert!(({ { (*c2.borrow()).calls } } == 2));
     let t: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));
     let ct: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));
     let rt: Ptr<Tally> = t.as_pointer();
     assert!((({ Tally::SameNameBetweenConstAndNonConst_1(t.as_pointer(),) }) == 1));
     assert!((({ Tally::SameNameBetweenConstAndNonConst_2(ct.as_pointer(),) }) == 2));
     assert!((({ Tally::SameNameBetweenConstAndNonConst_2((rt).clone(),) }) == 2));
-    assert!(({ (*t.borrow()).calls } == 11));
-    assert!(({ (*ct.borrow()).calls } == 10));
+    assert!(({ { (*t.borrow()).calls } } == 11));
+    assert!(({ { (*ct.borrow()).calls } } == 10));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

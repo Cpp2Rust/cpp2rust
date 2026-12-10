@@ -11,7 +11,7 @@ pub const anon_0_ALPHA: anon_0 = 7;
 pub fn a_value_1() -> i32 {
     let mut x: i32 = 0;
     x |= (anon_0_ALPHA as i32);
-    return x;
+    return { x };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -27,6 +27,6 @@ pub const anon_3_BETA: anon_3 = 9;
 pub fn b_value_2() -> i32 {
     let mut x: i32 = 0;
     x |= (anon_3_BETA as i32);
-    return x;
+    return { x };
 }
 pub fn __cpp2rust_init_globals() {}

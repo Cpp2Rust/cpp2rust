@@ -23,21 +23,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, CxxVector<u8>, |vec_| {
-        temporary!(__tmp_1: Value<Box<[ u8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (vec_.clone()),
-            ((temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([195_u8, 167_u8,]))))
-                        .decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(vec_, CxxVector<u8>, |vec_| Constructor::constructor(
+        (vec_.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([195_u8, 167_u8,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"foo.").to_c_bytes();
@@ -46,12 +40,12 @@ fn main_0() -> i32 {
     }));
     let _dtor_str =
         std::mem::DropGuard::new(str.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    write!(libcc2rs::cout(), "{:} a", i,);
+    write!(libcc2rs::cout(), "{:} a", { i },);
     libcc2rs::cout().write_all(
         &([
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) as u8]
+            (&[{ (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) } as u8]
                 as &[u8]),
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) as u8]
+            (&[{ (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) } as u8]
                 as &[u8]),
             (&[('o' as i8) as u8] as &[u8]),
             (&(*str.borrow())
@@ -74,28 +68,28 @@ fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!(libcc2rs::cout(), "{:x}.\n", i,);
+    write!(libcc2rs::cout(), "{:x}.\n", { i },);
     write!(libcc2rs::cout(), "Hello, World!\n",);
     libcc2rs::cout().write_all(
         &([
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) as u8]
+            (&[{ (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) } as u8]
                 as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) as u8]
+            (&[{ (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) } as u8]
                 as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
         ]
         .concat()),
     );
     {
-        temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         libcc2rs::cout().write_all(
             &([
                 (&(*temporary!(
-                    __tmp_2,
+                    __tmp_0,
                     ({
                         make_1(
-                            __tmp_2.as_pointer(),
+                            __tmp_0.as_pointer(),
                             Ptr::<i8>::from_string_literal(b"once"),
                         )
                     })
@@ -114,13 +108,13 @@ fn main_0() -> i32 {
         );
     };
     {
-        temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         libcc2rs::cout().write_all(
             &(*temporary!(
-                __tmp_3,
+                __tmp_1,
                 ({
                     make_1(
-                        __tmp_3.as_pointer(),
+                        __tmp_1.as_pointer(),
                         Ptr::<i8>::from_string_literal(b"alone"),
                     )
                 })
@@ -136,7 +130,7 @@ fn main_0() -> i32 {
         );
     };
     write!(libcc2rs::cout(), "\n",);
-    assert!((made_0.with(|rc| *rc.borrow()) == 2));
+    assert!(({ made_0.with(|rc| *rc.borrow()) } == 2));
     let mut bytes: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xe9\xc3\xa9");
     let mut ubytes: Ptr<u8> = bytes.reinterpret_cast::<u8>();
     libcc2rs::cout().write_all(

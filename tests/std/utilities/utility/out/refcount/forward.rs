@@ -8,9 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     let mut source: i32 = 1;
-    let mut target: i32 = source;
-    assert!((target == 1));
-    assert!((source == 1));
+    let mut target: i32 = { source };
+    assert!(({ target } == 1));
+    assert!(({ source } == 1));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -26,15 +26,15 @@ pub fn test_1() {
     let mut source: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 1, y: 2 };
     let mut target: p9_move_trivially_copyable_Point = source;
-    assert!((target.x == 1) && (target.y == 2));
-    assert!((source.x == 1) && (source.y == 2));
+    assert!(({ target.x } == 1) && ({ target.y } == 2));
+    assert!(({ source.x } == 1) && ({ source.y } == 2));
     let mut assigned: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 0, y: 0 };
     let mut other: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 3, y: 4 };
     assigned = other;
-    assert!((assigned.x == 3) && (assigned.y == 4));
-    assert!((other.x == 3) && (other.y == 4));
+    assert!(({ assigned.x } == 3) && ({ assigned.y } == 4));
+    assert!(({ other.x } == 3) && ({ other.y } == 4));
     object!(
         points,
         CxxVector<p9_move_trivially_copyable_Point>,
@@ -50,11 +50,13 @@ pub fn test_1() {
         (element.as_pointer()).bind_rvalue(),
     );
     assert!(
-        (CxxVector::element((points.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.x) == 5)
-            && (CxxVector::element((points.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.y)
-                == 6)
+        ({ CxxVector::element((points.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.x) }
+            == 5)
+            && ({
+                CxxVector::element((points.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.y)
+            } == 6)
     );
-    assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
+    assert!(({ { (*element.borrow()).x } } == 5) && ({ { (*element.borrow()).y } } == 6));
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -66,11 +68,11 @@ pub struct p10_move_constructor_A {
 }
 impl p10_move_constructor_A {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
     }
     pub fn constructor_2(this: Ptr<Self>, other: RvalueRef<p10_move_constructor_A>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
         field!(other, value).write(0);
     }
 }
@@ -80,8 +82,8 @@ pub fn test_2() {
         target,
         p10_move_constructor_A::constructor_2(RvalueRef::bind(source.as_pointer()))
     );
-    assert!(({ (*target.borrow()).value } == 1));
-    assert!(({ (*source.borrow()).value } == 0));
+    assert!(({ { (*target.borrow()).value } } == 1));
+    assert!(({ { (*source.borrow()).value } } == 0));
     object!(values, CxxVector<p10_move_constructor_A>, |values| {
         DefaultConstructible::default_constructor((values.clone()))
     });
@@ -91,10 +93,11 @@ pub fn test_2() {
         (element.as_pointer()).bind_rvalue(),
     );
     assert!(
-        (CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value)
-            == 2)
+        ({
+            CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value)
+        } == 2)
     );
-    assert!(({ (*element.borrow()).value } == 0));
+    assert!(({ { (*element.borrow()).value } } == 0));
 }
 pub fn main() {
     __cpp2rust_init_globals();

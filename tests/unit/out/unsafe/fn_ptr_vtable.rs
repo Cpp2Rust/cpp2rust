@@ -18,15 +18,15 @@ pub struct Vtable {
 }
 pub static mut storage_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn int_create_1(mut val: i32) -> *mut ::libc::c_void {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) = val;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) = { val };
     return ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) as *mut i32)
         as *mut ::libc::c_void);
 }
 pub unsafe fn int_get_2(mut p: *mut ::libc::c_void) -> i32 {
-    return (*(p as *mut i32));
+    return { (*({ p } as *mut i32)) };
 }
 pub unsafe fn int_destroy_3(mut p: *mut ::libc::c_void) {
-    (*(p as *mut i32)) = 0;
+    (*({ p } as *mut i32)) = 0;
 }
 pub fn main() {
     unsafe {
@@ -40,15 +40,15 @@ unsafe fn main_0() -> i32 {
         get: Some(int_get_2),
         destroy: Some(int_destroy_3),
     };
-    assert!(!((vt.create).is_none()));
-    assert!(!((vt.get).is_none()));
-    assert!(!((vt.destroy).is_none()));
-    let mut obj: *mut ::libc::c_void = (vt.create).unwrap()(42);
-    assert!((((vt.get).unwrap()(obj,)) == (42)));
-    (vt.destroy).unwrap()(obj);
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) == (0)));
+    assert!(!(({ (vt.create) }).is_none()));
+    assert!(!(({ (vt.get) }).is_none()));
+    assert!(!(({ (vt.destroy) }).is_none()));
+    let mut obj: *mut ::libc::c_void = ({ (vt.create) }).unwrap()(42);
+    assert!(((({ (vt.get) }).unwrap()({ obj },)) == (42)));
+    ({ (vt.destroy) }).unwrap()({ obj });
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) }) == (0)));
     (vt.get) = None;
-    assert!((vt.get).is_none());
+    assert!(({ (vt.get) }).is_none());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

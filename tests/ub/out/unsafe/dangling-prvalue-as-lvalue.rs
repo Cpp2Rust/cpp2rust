@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0(a: *const i32) -> *const i32 {
-    return a;
+    return { a };
 }
 pub fn main() {
     unsafe {
@@ -17,28 +17,24 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_1: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (v),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1, 2,]) as *const i32), 2)
-            ))
-            .bind_parameter_object(),),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let b: *const i32 = {
-        temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         foo_0(
             &(*Indirection::indirection(
-                (temporary!(__tmp_2 = CxxVector::begin((&mut v).bind_lvalue())))
+                (temporary!(__tmp_0 = CxxVector::begin((&mut v).bind_lvalue())))
                     .bind_lvalue_const(),
             )
             .as_ptr()),
         )
     };
     CxxVector::clear((&mut v).bind_lvalue());
-    return (*b);
+    return { (*b) };
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
         ) {
             let c: *mut libc::c_char =
-                &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &mut (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr());
             (*c).prefix_inc();
         }
     }
@@ -39,8 +39,8 @@ unsafe fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
         ) {
             let c: *mut libc::c_char =
-                &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-            libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ((*c) as i32));
+                &mut (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr());
+            libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ({ (*c) } as i32));
         }
     }
     {
@@ -49,35 +49,29 @@ unsafe fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
         ) {
             let mut c: libc::c_char =
-                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-            libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
+                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
+            libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ({ c } as i32));
         }
     }
     object!(v, CxxVector<*mut i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    {
-        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_0 = (Box::leak(Box::new(2)) as *mut i32))).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_1 = (Box::leak(Box::new(3)) as *mut i32))).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue(
+        (&mut v).bind_lvalue(),
+        (&mut (Box::leak(Box::new(2)) as *mut i32)).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (&mut v).bind_lvalue(),
+        (&mut (Box::leak(Box::new(3)) as *mut i32)).bind_rvalue(),
+    );
     {
         'loop_: for __begin1 in Iterator::new(
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
             let mut p: *mut i32 =
-                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-            libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));
+                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
+            libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ({ (*{ p }) }));
         }
     }
     return 0;

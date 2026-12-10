@@ -44,15 +44,17 @@ unsafe fn main_0() -> i32 {
         .bind_lvalue(),
         2_usize,
     )) = 5_u8;
-    assert!((((*CxxVector::element((get_1()).bind_lvalue(), 1_usize)) as i32) == (4)));
+    assert!(((({ (*CxxVector::element((get_1()).bind_lvalue(), 1_usize)) }) as i32) == (4)));
     assert!(
-        (((*CxxVector::element(
-            (v.as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const CxxVector<u8>
-                    as *mut CxxVector<u8>))
-            .bind_lvalue(),
-            2_usize
-        )) as i32)
+        ((({
+            (*CxxVector::element(
+                (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
+                    v as *const CxxVector<u8> as *mut CxxVector<u8>
+                }))
+                .bind_lvalue(),
+                2_usize,
+            ))
+        }) as i32)
             == (5))
     );
     return 0;

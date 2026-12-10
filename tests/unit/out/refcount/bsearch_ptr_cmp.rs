@@ -7,14 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn int_cmp_0(mut v1: AnyPtr, mut v2: AnyPtr) -> i32 {
-    return ({ (v1.reinterpret_cast::<i32>().read()) } - { (v2.reinterpret_cast::<i32>().read()) });
+    return ({ { (v1.reinterpret_cast::<i32>().read()) } } - {
+        { (v2.reinterpret_cast::<i32>().read()) }
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let a1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut vptr1: AnyPtr = {
         let mut __tmp_0 = { (a1.decay().offset(0)).to_any() };
         let __base = (a1.decay()).to_any().reinterpret_cast::<u8>();

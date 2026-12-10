@@ -8,9 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn cmp_int_0(mut a: *const ::libc::c_void, mut b: *const ::libc::c_void) -> i32 {
-    let mut x: i32 = (*(a as *const i32));
-    let mut y: i32 = (*(b as *const i32));
-    return ((((x) > (y)) as i32) - (((x) < (y)) as i32));
+    let mut x: i32 = { (*({ a } as *const i32)) };
+    let mut y: i32 = { (*({ b } as *const i32)) };
+    return (((({ x }) > ({ y })) as i32) - ((({ x }) < ({ y })) as i32));
 }
 pub fn main() {
     unsafe {
@@ -34,9 +34,9 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (7)) {
+        'loop_: while (({ i }) < (7)) {
             'for_body: {
-                assert!(((arr[(i) as usize]) <= (arr[((i) + (1)) as usize])));
+                assert!((({ arr[({ i }) as usize] }) <= ({ arr[(({ i }) + (1)) as usize] })));
             }
             i.prefix_inc();
         }
@@ -55,8 +55,8 @@ unsafe fn main_0() -> i32 {
                 as *const (),
         )),
     )) as *mut i32);
-    assert!((!((hit).is_null())));
-    assert!(((*hit) == (7)));
+    assert!((!(({ hit }).is_null())));
+    assert!((({ (*{ hit }) }) == (7)));
     let mut miss_key: i32 = 42;
     let mut miss: *mut i32 = ((libc::bsearch(
         ((&mut miss_key as *mut i32) as *const ::libc::c_void),
@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
                 as *const (),
         )),
     )) as *mut i32);
-    assert!(((miss).is_null()));
+    assert!((({ miss }).is_null()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

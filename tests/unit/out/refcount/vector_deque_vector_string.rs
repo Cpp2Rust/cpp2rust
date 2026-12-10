@@ -351,7 +351,7 @@ fn main_0() -> i32 {
         let __n = (*d.borrow()).len() - 1;
         d.decay().offset((__n) as isize)
     };
-    assert!(((d.decay().read()) == 5) && ((c.read()) == 2));
+    assert!(({ (d.decay().read()) } == 5) && ({ (c.read()) } == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

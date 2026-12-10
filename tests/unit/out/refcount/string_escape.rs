@@ -16,17 +16,19 @@ fn main_0() -> i32 {
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (i
+        'loop_: while ({ i }
             < (((::std::mem::size_of::<[i8; 41]>() as usize)
                 .wrapping_div((::std::mem::size_of::<i8>() as usize))) as i32))
         {
             'for_body: {
                 assert!(
-                    ({ ((elem!(special, i).read()) as i32) } == {
-                        (({
-                            let __idx0 = (i) as usize;
-                            expected_0.with(|rc| rc.borrow()[__idx0])
-                        }) as i32)
+                    ({ ({ (elem!(special, { i }).read()) } as i32) } == {
+                        ({
+                            ({
+                                let __idx0 = ({ i }) as usize;
+                                expected_0.with(|rc| rc.borrow()[__idx0])
+                            })
+                        } as i32)
                     })
                 );
             }
@@ -36,7 +38,7 @@ fn main_0() -> i32 {
     return 0;
 }
 thread_local!(
-    static expected_0: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    static expected_0: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         7_i8,
         8_i8,
         9_i8,

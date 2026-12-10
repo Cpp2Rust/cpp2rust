@@ -45,12 +45,14 @@ pub fn test_0() {
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 0_usize);
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 2_usize);
     assert!(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 0)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.w) == 7)
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) } == 0)
+            && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.w) }
+                == 7)
     );
     assert!(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 0)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.w) == 7)
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) } == 0)
+            && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.w) }
+                == 7)
     );
 }
 #[derive(TypeTraits)]
@@ -63,22 +65,16 @@ pub struct p18_copy_insertable_only_Fixed {
 }
 pub fn test_1() {
     object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
-        temporary!(__tmp_1: Value<Box<[ p18_copy_insertable_only_Fixed ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<p18_copy_insertable_only_Fixed> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
-            ((temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(
-                        __tmp_1 =
-                            Rc::new(RefCell::new(Box::new([p18_copy_insertable_only_Fixed {
-                                v: 1,
-                            },])))
-                    )
-                    .decay(),
-                    1
-                )))
-            ))
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([
+                    p18_copy_insertable_only_Fixed { v: 1 },
+                ]))))
+                .decay(),
+                1,
+            ))))
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });
@@ -95,21 +91,19 @@ pub fn test_1() {
         ) {
             let f: Ptr<p18_copy_insertable_only_Fixed> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-            assert!((f.with(|__s| __s.v) == 1));
+            assert!(({ f.with(|__s| __s.v) } == 1));
         }
     }
-    {
-        temporary!(__tmp_2: Value<p18_copy_insertable_only_Fixed > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::resize_value(
-            (v.as_pointer()).bind_lvalue(),
-            2_usize,
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }))))
-                .bind_lvalue_const(),
-        )
-    };
+    CxxVector::resize_value(
+        (v.as_pointer()).bind_lvalue(),
+        2_usize,
+        ((Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }))).as_pointer())
+            .bind_lvalue_const(),
+    );
     assert!(
         (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 1)
+            && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) }
+                == 1)
     );
 }
 pub fn main() {

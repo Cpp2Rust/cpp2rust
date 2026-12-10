@@ -19,11 +19,11 @@ pub struct S {
 impl S {
     pub fn add(this: Ptr<Self>, mut k: i32) {
         {
-            field!(this, n).with_mut(|__v| *__v = *__v + k)
+            field!(this, n).with_mut(|__v| *__v = *__v + { k })
         };
     }
     pub fn scaled(this: Ptr<Self>) -> i32 {
-        return (this.with(|__s| __s.n) * this.with(|__s| __s.step));
+        return ({ this.with(|__s| __s.n) } * { this.with(|__s| __s.step) });
     }
     pub fn bump(this: Ptr<Self>, mut by: i32) {
         let inc: Value<FnPtr<fn(i32)>> = Rc::new(RefCell::new(lambda!(
@@ -32,12 +32,12 @@ impl S {
             },
             |mut k: i32| {
                 {
-                    field!((*this_.borrow()), n).with_mut(|__v| *__v = *__v + k)
+                    field!((*this_.borrow()), n).with_mut(|__v| *__v = *__v + { k })
                 };
             }
         )));
-        ({ (*inc.borrow()).call(by) });
-        ({ (*inc.borrow()).call(by) });
+        ({ (*inc.borrow()).call({ by }) });
+        ({ (*inc.borrow()).call({ by }) });
     }
     pub fn bump_via_method(this: Ptr<Self>, mut by: i32) {
         let inc: Value<FnPtr<fn(i32)>> = Rc::new(RefCell::new(lambda!(
@@ -45,10 +45,10 @@ impl S {
                 let this_: Value<Ptr<S>> = Rc::new(RefCell::new((this).clone()));
             },
             |mut k: i32| {
-                ({ S::add({ (*this_.borrow()).clone() }, k) });
+                ({ S::add({ (*this_.borrow()).clone() }, { k }) });
             }
         )));
-        ({ (*inc.borrow()).call(by) });
+        ({ (*inc.borrow()).call({ by }) });
     }
     pub fn read_scaled(this: Ptr<Self>) -> i32 {
         let get: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -69,9 +69,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { n: 0, step: 2 }));
     ({ S::bump(s.as_pointer(), 3) });
-    assert!(({ (*s.borrow()).n } == 6));
+    assert!(({ { (*s.borrow()).n } } == 6));
     ({ S::bump_via_method(s.as_pointer(), 4) });
-    assert!(({ (*s.borrow()).n } == 10));
+    assert!(({ { (*s.borrow()).n } } == 10));
     assert!((({ S::read_scaled(s.as_pointer(),) }) == 20));
     return 0;
 }

@@ -25,31 +25,26 @@ impl S {
     }
 }
 pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {
-    CxxVector::push_back((v).bind_lvalue(), (&mut k).bind_lvalue_const());
+    CxxVector::push_back(({ v }).bind_lvalue(), (&mut k).bind_lvalue_const());
 }
 pub unsafe fn run_1(mut h: *mut S) {
     ({
-        let _v: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
-        let _k: i32 = (*h).tag;
+        let _v: *mut CxxVector<i32> = (&mut (*{ h }).v as *mut CxxVector<i32>);
+        let _k: i32 = { (*{ h }).tag };
         add_0(_v, _k)
     });
-    let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
-    {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (pv).bind_lvalue(),
-            (temporary!(
-                __tmp_0 = ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32)
-            ))
+    let mut pv: *mut CxxVector<i32> = (&mut (*{ h }).v as *mut CxxVector<i32>);
+    CxxVector::push_back_rvalue(
+        ({ pv }).bind_lvalue(),
+        (&mut ((CxxVector::size((({ pv }).cast_const()).bind_lvalue_const())) as i32))
             .bind_rvalue(),
-        )
-    };
-    assert!(
-        (((CxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize)) == (7)))
-            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), 1_usize)) == (1))
     );
-    assert!((((*h).tag) == (7)));
+    assert!(
+        (((CxxVector::size((&mut (*{ h }).v).bind_lvalue_const())) == (2_usize))
+            && (({ (*CxxVector::element((&mut (*{ h }).v).bind_lvalue(), 0_usize)) }) == (7)))
+            && (({ (*CxxVector::element((&mut (*{ h }).v).bind_lvalue(), 1_usize)) }) == (1))
+    );
+    assert!((({ (*{ h }).tag }) == (7)));
 }
 pub fn main() {
     unsafe {
@@ -66,10 +61,10 @@ unsafe fn main_0() -> i32 {
         S::constructor_1(__p);
         __p
     };
-    (*heap).tag = 7;
-    run_1(heap);
+    (*{ heap }).tag = 7;
+    run_1({ heap });
     {
-        let __p = heap;
+        let __p = { heap };
         if !__p.is_null() {
             Destructible::destroy(__p);
             ::std::mem::drop(Box::from_raw(__p))

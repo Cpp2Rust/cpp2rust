@@ -17,7 +17,7 @@ pub struct S_int_ {
 }
 impl S_int_ {
     pub unsafe fn set(this: *mut Self, mut v: i32) {
-        (*this).x = v;
+        (*this).x = { v };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -42,10 +42,10 @@ unsafe fn main_0() -> i32 {
 }
 impl S_int_ {
     pub unsafe fn get(this: *mut Self) -> i32 {
-        return (*this).x;
+        return { (*this).x };
     }
 }
 pub unsafe fn f_0(mut p: *mut S_int_) -> i32 {
-    return S_int_::get(&raw mut (*p));
+    return S_int_::get(&raw mut (*{ p }));
 }
 pub unsafe fn __cpp2rust_init_globals() {}

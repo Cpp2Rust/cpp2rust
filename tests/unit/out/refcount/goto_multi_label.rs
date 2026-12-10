@@ -11,20 +11,20 @@ pub fn classify_0(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             ret = 0;
-            if (n < 0) {
+            if ({ n } < 0) {
                 goto!('error);
             }
-            if (n == 0) {
+            if ({ n } == 0) {
                 goto!('out);
             }
-            ret = n;
+            ret = { n };
             goto!('out);
         }
         'error: {
             ret = -1_i32;
         }
         'out: {
-            return ret;
+            return { ret };
         }
     });
     panic!("ub: non-void function does not return a value")

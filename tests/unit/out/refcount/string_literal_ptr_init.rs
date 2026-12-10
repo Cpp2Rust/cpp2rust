@@ -22,7 +22,7 @@ pub fn probe_two_0() -> i32 {
     return 1;
 }
 thread_local!(
-    pub static table_1: Value<Box<[label]>> = Rc::new(RefCell::new(Box::new([
+    pub static table_1: Value<Box<[label]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         label {
             name: Ptr::<i8>::from_string_literal(b"first"),
             probe: FnPtr::<fn() -> i32>::null(),
@@ -41,27 +41,31 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(
-        (((elem!(
-            {
-                (*table_1.with(Value::clone).borrow())[(0) as usize]
-                    .name
-                    .clone()
-            },
-            0
-        )
-        .read()) as i32)
+        (({
+            (elem!(
+                {
+                    (*table_1.with(Value::clone).borrow())[(0) as usize]
+                        .name
+                        .clone()
+                },
+                0
+            )
+            .read())
+        } as i32)
             == ('f' as i32))
     );
     assert!(
-        (((elem!(
-            {
-                (*table_1.with(Value::clone).borrow())[(0) as usize]
-                    .name
-                    .clone()
-            },
-            4
-        )
-        .read()) as i32)
+        (({
+            (elem!(
+                {
+                    (*table_1.with(Value::clone).borrow())[(0) as usize]
+                        .name
+                        .clone()
+                },
+                4
+            )
+            .read())
+        } as i32)
             == ('t' as i32))
     );
     assert!(
@@ -72,17 +76,19 @@ fn main_0() -> i32 {
         })
         .is_null())
     );
-    assert!(({ (*table_1.with(Value::clone).borrow())[(0) as usize].mask } == 16));
+    assert!(({ { (*table_1.with(Value::clone).borrow())[(0) as usize].mask } } == 16));
     assert!(
-        (((elem!(
-            {
-                (*table_1.with(Value::clone).borrow())[(1) as usize]
-                    .name
-                    .clone()
-            },
-            0
-        )
-        .read()) as i32)
+        (({
+            (elem!(
+                {
+                    (*table_1.with(Value::clone).borrow())[(1) as usize]
+                        .name
+                        .clone()
+                },
+                0
+            )
+            .read())
+        } as i32)
             == ('s' as i32))
     );
     assert!(
@@ -95,13 +101,13 @@ fn main_0() -> i32 {
             .call()
         }) == 1)
     );
-    assert!(({ (*table_1.with(Value::clone).borrow())[(1) as usize].mask } == 32));
+    assert!(({ { (*table_1.with(Value::clone).borrow())[(1) as usize].mask } } == 32));
     let mut tail: Ptr<i8> = (Ptr::<i8>::from_string_literal(b"ab.cd").offset(2));
-    assert!((((elem!(tail, 0).read()) as i32) == ('.' as i32)));
-    assert!((((elem!(tail, 1).read()) as i32) == ('c' as i32)));
-    assert!((((elem!(tail, 2).read()) as i32) == ('d' as i32)));
+    assert!((({ (elem!(tail, 0).read()) } as i32) == ('.' as i32)));
+    assert!((({ (elem!(tail, 1).read()) } as i32) == ('c' as i32)));
+    assert!((({ (elem!(tail, 2).read()) } as i32) == ('d' as i32)));
     let mut have: i32 = 0;
-    let mut p: AnyPtr = if (have != 0) {
+    let mut p: AnyPtr = if ({ have } != 0) {
         ({
             (*table_1.with(Value::clone).borrow())[(0) as usize]
                 .name
@@ -111,9 +117,9 @@ fn main_0() -> i32 {
     } else {
         (Ptr::<i8>::from_string_literal(b"")).to_any()
     };
-    assert!((((elem!((p.reinterpret_cast::<i8>()), 0).read()) as i32) == ('\0' as i32)));
+    assert!((({ (elem!((p.reinterpret_cast::<i8>()), 0).read()) } as i32) == ('\0' as i32)));
     have = 1;
-    p = if (have != 0) {
+    p = if ({ have } != 0) {
         ({
             (*table_1.with(Value::clone).borrow())[(0) as usize]
                 .name
@@ -123,7 +129,7 @@ fn main_0() -> i32 {
     } else {
         (Ptr::<i8>::from_string_literal(b"")).to_any()
     };
-    assert!((((elem!((p.reinterpret_cast::<i8>()), 0).read()) as i32) == ('f' as i32)));
+    assert!((({ (elem!((p.reinterpret_cast::<i8>()), 0).read()) } as i32) == ('f' as i32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

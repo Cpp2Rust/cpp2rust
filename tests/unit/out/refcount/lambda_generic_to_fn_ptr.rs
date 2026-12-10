@@ -15,10 +15,10 @@ fn main_0() -> i32 {
         Generic,
         {},
         |mut x: i32| -> i32 {
-            return -x;
+            return -{ x };
         },
         |mut x: f64| -> f64 {
-            return -x;
+            return -{ x };
         }
     )));
     let mut fi: FnPtr<fn(i32) -> i32> = (*negate.borrow()).clone().spec::<fn(i32) -> i32>(0);
@@ -29,10 +29,10 @@ fn main_0() -> i32 {
         Generic,
         {},
         |mut x: i32| -> i32 {
-            return (x * x);
+            return ({ x } * { x });
         },
         |mut x: f64| -> f64 {
-            return (x * x);
+            return ({ x } * { x });
         }
     )));
     let mut si: FnPtr<fn(i32) -> i32> = (*square.borrow()).clone().spec::<fn(i32) -> i32>(0);

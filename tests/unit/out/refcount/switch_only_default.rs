@@ -9,14 +9,14 @@ use std::rc::{Rc, Weak};
 pub fn only_default_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { x } {
+        match { { x } } {
             _ => {
                 r = 42;
                 break 'switch;
             }
         }
     };
-    return r;
+    return { r };
 }
 pub fn main() {
     __cpp2rust_init_globals();

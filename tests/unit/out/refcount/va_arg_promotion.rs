@@ -14,10 +14,10 @@ pub fn test_promotions_0(count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut a: i32 = (*ap.borrow_mut()).arg::<i32>();
     let mut b: i32 = (*ap.borrow_mut()).arg::<i32>();
     let mut c: f64 = (*ap.borrow_mut()).arg::<f64>();
-    assert!((a == 65));
-    assert!((b == 10));
-    assert!((c == 3_f64));
-    return ((a + b) + (c as i32));
+    assert!(({ a } == 65));
+    assert!(({ b } == 10));
+    assert!(({ c } == 3_f64));
+    return (({ a } + { b }) + ({ c } as i32));
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -31,7 +31,11 @@ fn main_0() -> i32 {
         (({
             test_promotions_0(
                 3,
-                Box::new([(x as i32).into(), (y as i32).into(), (z as f64).into()]),
+                Box::new([
+                    ({ x } as i32).into(),
+                    ({ y } as i32).into(),
+                    ({ z } as f64).into(),
+                ]),
             )
         }) == 78)
     );

@@ -33,9 +33,9 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!((fd >= 0));
+    assert!(({ fd } >= 0));
     assert!(
-        (match FdRegistry::with_fd(fd, |__fd| {
+        (match FdRegistry::with_fd({ fd }, |__fd| {
             (Ptr::<i8>::from_string_literal(b"hello world"))
                 .to_any()
                 .reinterpret_cast::<u8>()
@@ -56,7 +56,7 @@ fn main_0() -> i32 {
                 2 => nix::unistd::Whence::SeekEnd,
                 __w => panic!("lseek: unsupported whence {__w}"),
             };
-            match FdRegistry::with_fd(fd, |__fd| {
+            match FdRegistry::with_fd({ fd }, |__fd| {
                 nix::unistd::lseek(__fd, (0 as ::libc::off_t), __whence)
             }) {
                 Ok(__off) => __off,
@@ -75,7 +75,7 @@ fn main_0() -> i32 {
                 2 => nix::unistd::Whence::SeekEnd,
                 __w => panic!("lseek: unsupported whence {__w}"),
             };
-            match FdRegistry::with_fd(fd, |__fd| {
+            match FdRegistry::with_fd({ fd }, |__fd| {
                 nix::unistd::lseek(__fd, (6 as ::libc::off_t), __whence)
             }) {
                 Ok(__off) => __off,
@@ -95,7 +95,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_1 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd(fd, |__fd| {
+            match FdRegistry::with_fd({ fd }, |__fd| {
                 __tmp_1
                     .reinterpret_cast::<u8>()
                     .with_slice_mut(::std::mem::size_of::<[i8; 16]>(), |__buf| {
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(
-        (match FdRegistry::with_fd(fd, |__fd| nix::unistd::ftruncate(
+        (match FdRegistry::with_fd({ fd }, |__fd| nix::unistd::ftruncate(
             __fd,
             (5 as ::libc::off_t)
         )) {
@@ -146,7 +146,7 @@ fn main_0() -> i32 {
                 2 => nix::unistd::Whence::SeekEnd,
                 __w => panic!("lseek: unsupported whence {__w}"),
             };
-            match FdRegistry::with_fd(fd, |__fd| {
+            match FdRegistry::with_fd({ fd }, |__fd| {
                 nix::unistd::lseek(__fd, (0 as ::libc::off_t), __whence)
             }) {
                 Ok(__off) => __off,
@@ -157,7 +157,7 @@ fn main_0() -> i32 {
             }
         } == (5 as ::libc::off_t))
     );
-    assert!((FdRegistry::close(fd) == 0));
+    assert!((FdRegistry::close({ fd }) == 0));
     assert!(
         (match path.with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,

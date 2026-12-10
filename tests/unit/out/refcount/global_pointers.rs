@@ -25,7 +25,7 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static entries_1: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
+    pub static entries_1: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Entry {
             name: Ptr::<i8>::from_string_literal(b"first"),
             p: Ptr::<i32>::null(),
@@ -37,11 +37,12 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static arr_of_pointers_2: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
-        Ptr::<i8>::null(),
-        Ptr::<i8>::null(),
-        Ptr::<i8>::null(),
-    ])));
+    pub static arr_of_pointers_2: Value<Box<[Ptr<i8>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Ptr::<i8>::null(),
+            Ptr::<i8>::null(),
+            Ptr::<i8>::null(),
+        ])));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -51,11 +52,11 @@ fn main_0() -> i32 {
     assert!(({ (*single_entry_0.with(Value::clone).borrow()).p.clone() }).is_null());
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while ({ i } < 2) {
             'for_body: {
                 assert!(
                     ({
-                        (*entries_1.with(Value::clone).borrow())[(i) as usize]
+                        (*entries_1.with(Value::clone).borrow())[({ i }) as usize]
                             .p
                             .clone()
                     })
@@ -63,7 +64,7 @@ fn main_0() -> i32 {
                 );
                 assert!(
                     ({
-                        let __idx0 = (i) as usize;
+                        let __idx0 = ({ i }) as usize;
                         arr_of_pointers_2.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .is_null()

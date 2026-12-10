@@ -18,6 +18,6 @@ fn main_0() -> i32 {
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new((x.as_pointer())));
     ({ null_0((p.as_pointer())) });
     let r: Ptr<i32> = (*p.borrow()).clone();
-    return (r.read());
+    return { (r.read()) };
 }
 pub fn __cpp2rust_init_globals() {}

@@ -22,9 +22,9 @@ fn main_0() -> i32 {
     elem!(g_ptr, 0).write(13);
     elem!(g_ptr, 1).write(14);
     assert!(
-        (((({ (*g.borrow()).decay().offset(0_usize) }).read())
-            + (({ (*g.borrow()).decay().offset(1_usize) }).read()))
-            == 27)
+        (({ (({ (*g.borrow()).decay().offset(0_usize) }).read()) } + {
+            (({ (*g.borrow()).decay().offset(1_usize) }).read())
+        }) == 27)
     );
     return 0;
 }

@@ -14,14 +14,14 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (({ i }) < ({ n })) {
             'for_body: {
                 total += (*guard.ap).arg::<i32>();
             }
             i.prefix_inc();
         }
     }
-    return total;
+    return { total };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -33,13 +33,13 @@ pub struct Guard_1 {
 }
 impl Guard_1 {
     pub unsafe fn constructor_1(this: *mut Self, val: *mut *const VaArg) {
-        (&raw mut (*this).ap).write(val);
+        (&raw mut (*this).ap).write({ val });
         (&raw mut (*this).active).write(true);
     }
 }
 impl Destructible for Guard_1 {
     unsafe fn destroy(this: *mut Self) {
-        if (*this).active {}
+        if { (*this).active } {}
     }
 }
 pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
@@ -51,14 +51,14 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (n)) {
+        'loop_: while (({ i }) < ({ n })) {
             'for_body: {
-                total += (*cursor.ap).arg::<i32>();
+                total += (*{ cursor.ap }).arg::<i32>();
             }
             i.prefix_inc();
         }
     };
-    return total;
+    return { total };
 }
 #[repr(C)]
 #[derive(TypeTraits)]

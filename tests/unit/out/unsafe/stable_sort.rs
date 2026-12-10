@@ -21,7 +21,7 @@ unsafe fn main_0() -> i32 {
         ::std::slice::from_raw_parts_mut(__tmp_0, len).sort_by(|x, y| {
             if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 unsafe {
-                    return ((x) < (y));
+                    return (({ x }) < ({ y }));
                 }
             })
             .call(*x, *y)
@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
                 std::cmp::Ordering::Less
             } else if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 unsafe {
-                    return ((x) < (y));
+                    return (({ x }) < ({ y }));
                 }
             })
             .call(*y, *x)

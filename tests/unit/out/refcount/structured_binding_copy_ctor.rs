@@ -32,13 +32,13 @@ pub struct Counted {
 }
 impl Counted {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
+        field!(this, x).write({ x });
+        field!(this, y).write({ y });
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.as_pointer();
-        field!(this, x).write((other.with(|__s| __s.x) * 2));
-        field!(this, y).write((other.with(|__s| __s.y) * 2));
+        field!(this, x).write(({ other.with(|__s| __s.x) } * 2));
+        field!(this, y).write(({ other.with(|__s| __s.y) } * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -56,22 +56,22 @@ fn main_0() -> i32 {
         __decomp_2,
         Counted::constructor_2(LvalueRef::bind(s.as_pointer()))
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (*__decomp_2.borrow()).x } == 2));
-    assert!(({ (*__decomp_2.borrow()).y } == 4));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ { (*__decomp_2.borrow()).x } } == 2));
+    assert!(({ { (*__decomp_2.borrow()).y } } == 4));
     let __decomp_3: Ptr<Counted> = s.as_pointer();
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!((__decomp_3.with(|__s| __s.x) == 1));
-    assert!((__decomp_3.with(|__s| __s.y) == 2));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ __decomp_3.with(|__s| __s.x) } == 1));
+    assert!(({ __decomp_3.with(|__s| __s.y) } == 2));
     let __decomp_4: Ptr<Counted> = s.as_pointer();
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!((__decomp_4.with(|__s| __s.x) == 1));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ __decomp_4.with(|__s| __s.x) } == 1));
     object!(__decomp_5, Counted, |__decomp_5| ({
         make_counted_1(__decomp_5.clone())
     }));
-    assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!(({ (*__decomp_5.borrow()).x } == 5));
-    assert!(({ (*__decomp_5.borrow()).y } == 6));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ { (*__decomp_5.borrow()).x } } == 5));
+    assert!(({ { (*__decomp_5.borrow()).y } } == 6));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

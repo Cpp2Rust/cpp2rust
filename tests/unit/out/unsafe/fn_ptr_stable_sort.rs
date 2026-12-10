@@ -16,10 +16,10 @@ pub struct Item {
     pub value: i32,
 }
 pub unsafe fn Compare_0(a: *const Item, b: *const Item) -> bool {
-    return (((*a).key) < ((*b).key));
+    return (({ (*a).key }) < ({ (*b).key }));
 }
 pub unsafe fn CompareDesc_1(a: *const Item, b: *const Item) -> bool {
-    return (((*a).key) > ((*b).key));
+    return (({ (*a).key }) > ({ (*b).key }));
 }
 pub fn main() {
     unsafe {
@@ -31,37 +31,28 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<Item>, |v| {
         DefaultConstructible::default_constructor((v))
     });
+    CxxVector::push_back_rvalue(
+        (&mut v).bind_lvalue(),
+        (&mut (Item { key: 3, value: 30 })).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (&mut v).bind_lvalue(),
+        (&mut (Item { key: 1, value: 10 })).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (&mut v).bind_lvalue(),
+        (&mut (Item { key: 2, value: 20 })).bind_rvalue(),
+    );
     {
-        temporary!(__tmp_0: Item = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_0 = Item { key: 3, value: 30 })).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: Item = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_1 = Item { key: 1, value: 10 })).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_2: Item = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_2 = Item { key: 2, value: 20 })).bind_rvalue(),
-        )
-    };
-    {
-        let mut __tmp_3 = { CxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __tmp_0 = { CxxVector::begin((&mut v).bind_lvalue()) };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
             (&CxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_3).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Item {
-            Subscripting::subscripting((&__tmp_3).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -84,19 +75,19 @@ unsafe fn main_0() -> i32 {
             std::ptr::write(__at(__i), __v);
         }
     };
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (1)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).key) == (2)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).key) == (3)));
+    assert!((({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).key }) == (1)));
+    assert!((({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).key }) == (2)));
+    assert!((({ (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).key }) == (3)));
     {
-        let mut __tmp_4 = { CxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __tmp_1 = { CxxVector::begin((&mut v).bind_lvalue()) };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
             (&CxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_4).bind_lvalue_const(),
+            (&__tmp_1).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Item {
-            Subscripting::subscripting((&__tmp_4).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -120,9 +111,9 @@ unsafe fn main_0() -> i32 {
             std::ptr::write(__at(__i), __v);
         }
     };
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (3)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).key) == (2)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).key) == (1)));
+    assert!((({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).key }) == (3)));
+    assert!((({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).key }) == (2)));
+    assert!((({ (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).key }) == (1)));
     assert!(
         ({
             let _a: *const Item = &(*CxxVector::element((&mut v).bind_lvalue(), 2_usize));

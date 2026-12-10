@@ -13,7 +13,7 @@ impl p1_template_constructor_from_own_type_Probe {
         u: LvalueRef<p1_template_constructor_from_own_type_Probe>,
     ) {
         let u = (u.as_ptr() as *mut p1_template_constructor_from_own_type_Probe);
-        (&raw mut (*this).value).write((((*u).value) + (1)));
+        (&raw mut (*this).value).write((({ (*u).value }) + (1)));
     }
 }
 #[repr(C)]
@@ -27,7 +27,7 @@ pub struct p1_template_constructor_from_own_type_Probe {
 }
 impl p1_template_constructor_from_own_type_Probe {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
 }
 pub unsafe fn test_0() {
@@ -39,7 +39,7 @@ pub unsafe fn test_0() {
         converted,
         p1_template_constructor_from_own_type_Probe::constructor_2_1(LvalueRef::bind(&mut probe))
     );
-    assert!(((converted.value) == (23)));
+    assert!((({ converted.value }) == (23)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -51,7 +51,7 @@ pub struct p1_implicit_conversion_by_constructor_Meters {
 }
 impl p1_implicit_conversion_by_constructor_Meters {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
 }
 pub unsafe fn test_1() {
@@ -59,7 +59,7 @@ pub unsafe fn test_1() {
         m,
         p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
     );
-    assert!(((m.value) == (5)));
+    assert!((({ m.value }) == (5)));
     let mut source: (i32, i32) = (3, 4);
     object!(
         copied,
@@ -67,15 +67,17 @@ pub unsafe fn test_1() {
         |copied| {
             {
                 let (__return, (__arg0,)) = (&raw mut (*(copied)).0, (&raw const source.0,));
-                p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*__arg0));
+                p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, {
+                    (*__arg0)
+                });
             };
             {
                 let (__return, (__arg0,)) = (&raw mut (*(copied)).1, (&raw const source.1,));
-                __return.write(((*__arg0) as i64));
+                __return.write(({ (*__arg0) } as i64));
             };
         }
     );
-    assert!(((copied.0.value) == (3)) && ((copied.1) == (4_i64)));
+    assert!((({ copied.0.value }) == (3)) && (({ copied.1 }) == (4_i64)));
     object!(
         moved,
         (p1_implicit_conversion_by_constructor_Meters, i64),
@@ -86,21 +88,20 @@ pub unsafe fn test_1() {
                     {
                         let (__return, (__arg0,)) =
                             (&raw mut (*(moved)).0, (&raw mut (*__tmp_0).0,));
-                        p1_implicit_conversion_by_constructor_Meters::constructor_1(
-                            __return,
-                            (*__arg0),
-                        );
+                        p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, {
+                            (*__arg0)
+                        });
                     };
                     {
                         let (__return, (__arg0,)) =
                             (&raw mut (*(moved)).1, (&raw mut (*__tmp_0).1,));
-                        __return.write(((*__arg0) as i64));
+                        __return.write(({ (*__arg0) } as i64));
                     };
                 }
             }
         }
     );
-    assert!(((moved.0.value) == (6)) && ((moved.1) == (7_i64)));
+    assert!((({ moved.0.value }) == (6)) && (({ moved.1 }) == (7_i64)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -112,14 +113,14 @@ pub struct p2_explicit_constructor_Celsius {
 }
 impl p2_explicit_constructor_Celsius {
     pub unsafe fn constructor_1(this: *mut Self, mut d: i32) {
-        (&raw mut (*this).degrees).write(d);
+        (&raw mut (*this).degrees).write({ d });
     }
 }
 pub unsafe fn test_2() {
     object!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
-    assert!(((direct.degrees) == (3)));
+    assert!((({ direct.degrees }) == (3)));
     object!(cast, p2_explicit_constructor_Celsius::constructor_1(4));
-    assert!(((cast.degrees) == (4)));
+    assert!((({ cast.degrees }) == (4)));
     object!(
         converted,
         (p2_explicit_constructor_Celsius, i32),
@@ -130,18 +131,18 @@ pub unsafe fn test_2() {
                     {
                         let (__return, (__arg0,)) =
                             (&raw mut (*(converted)).0, (&raw mut (*__tmp_2).0,));
-                        p2_explicit_constructor_Celsius::constructor_1(__return, (*__arg0));
+                        p2_explicit_constructor_Celsius::constructor_1(__return, { (*__arg0) });
                     };
                     {
                         let (__return, (__arg0,)) =
                             (&raw mut (*(converted)).1, (&raw mut (*__tmp_2).1,));
-                        __return.write((*__arg0));
+                        __return.write({ (*__arg0) });
                     };
                 }
             }
         }
     );
-    assert!(((converted.0.degrees) == (5)) && ((converted.1) == (6)));
+    assert!((({ converted.0.degrees }) == (5)) && (({ converted.1 }) == (6)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -168,7 +169,7 @@ impl p2_explicit_constructor_and_conversion_function_Target {
         (&raw mut (*this).from).write(1);
     }
     pub unsafe fn constructor_2(this: *mut Self, mut f: i32) {
-        (&raw mut (*this).from).write(f);
+        (&raw mut (*this).from).write({ f });
     }
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
@@ -192,9 +193,9 @@ pub unsafe fn test_3() {
             &source
         ))
     );
-    assert!(((direct.from) == (1)));
+    assert!((({ direct.from }) == (1)));
     let mut copied : p2_explicit_constructor_and_conversion_function_Target = p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( &raw const source , ) ;
-    assert!(((copied.from) == (2)));
+    assert!((({ copied.from }) == (2)));
 }
 pub fn main() {
     unsafe {

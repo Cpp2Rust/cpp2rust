@@ -26,9 +26,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut s_0)).is_null());
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut file_1)).is_null());
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut size_2)) == (0_usize)));
+    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut s_0)) }).is_null());
+    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut file_1)) }).is_null());
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut size_2)) }) == (0_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

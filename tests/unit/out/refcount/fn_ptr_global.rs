@@ -7,10 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn double_it_0(mut x: i32) -> i32 {
-    return (x * 2);
+    return ({ x } * 2);
 }
 pub fn triple_it_1(mut x: i32) -> i32 {
-    return (x * 3);
+    return ({ x } * 3);
 }
 thread_local!(
     pub static g_op_2: Value<FnPtr<fn(i32) -> i32>> =
@@ -21,9 +21,9 @@ pub fn set_op_3(mut fn_: FnPtr<fn(i32) -> i32>) {
 }
 pub fn call_op_4(mut x: i32) -> i32 {
     if !(*g_op_2.with(Value::clone).borrow()).is_null() {
-        return ({ (*g_op_2.with(Value::clone).borrow()).call(x) });
+        return ({ (*g_op_2.with(Value::clone).borrow()).call({ x }) });
     }
-    return x;
+    return { x };
 }
 pub fn main() {
     __cpp2rust_init_globals();

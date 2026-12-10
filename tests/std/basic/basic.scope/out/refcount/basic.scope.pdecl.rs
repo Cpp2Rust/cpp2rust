@@ -9,14 +9,14 @@ use std::rc::{Rc, Weak};
 pub fn test_0() {
     let mut level: i32 = 5;
     {
-        let mut saved: i32 = level;
-        let mut level: i32 = (saved + 1);
-        let mut next: i32 = (level + 1);
-        assert!((saved == 5));
-        assert!((level == 6));
-        assert!((next == 7));
+        let mut saved: i32 = { level };
+        let mut level: i32 = ({ saved } + 1);
+        let mut next: i32 = ({ level } + 1);
+        assert!(({ saved } == 5));
+        assert!(({ level } == 6));
+        assert!(({ next } == 7));
     }
-    assert!((level == 5));
+    assert!(({ level } == 5));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -45,10 +45,10 @@ pub fn test_1() {
         };
         assert!(({ { (*node.borrow()).next.clone() } } == { (node.as_pointer()) }));
         assert!(({ { (*node.borrow()).next.clone() } } != { (outer).clone() }));
-        assert!(({ (*node.borrow()).next.clone() }.with(|__s| __s.value) == 7));
+        assert!(({ { (*node.borrow()).next.clone() }.with(|__s| __s.value) } == 7));
     }
     assert!(({ (*node.borrow()).next.clone() }).is_null());
-    assert!(({ (*node.borrow()).value } == 3));
+    assert!(({ { (*node.borrow()).value } } == 3));
 }
 pub fn test_2() {
     let length: Value<i32> = Rc::new(RefCell::new(2));
@@ -59,10 +59,10 @@ pub fn test_2() {
                 .wrapping_div((::std::mem::size_of::<i32>() as usize))
                 == 2_usize)
         );
-        assert!((length[(0) as usize] == 7));
-        assert!((length[(1) as usize] == 8));
+        assert!(({ length[(0) as usize] } == 7));
+        assert!(({ length[(1) as usize] } == 8));
     }
-    assert!(({ ((*length.borrow()) == 2) }));
+    assert!(({ ({ (*length.borrow()) } == 2) }));
 }
 pub fn test_3() {
     let mut limit: i32 = 12;
@@ -70,7 +70,7 @@ pub fn test_3() {
         assert!(((anon_4_limit as i32) == 13));
         assert!(((anon_4_above as i32) == 14));
     }
-    assert!((limit == 12));
+    assert!(({ limit } == 12));
 }
 pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
@@ -164,24 +164,24 @@ pub fn test_6() {
     );
 }
 pub fn test_7() {
-    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 5, 9])));
+    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 5, 9])));
     let mut steps: i32 = 0;
     let mut sum: i32 = 0;
     {
         'loop_: for __begin1 in
             Iterator::new(values.decay(), values.decay().offset((3_i64) as isize))
         {
-            let mut values: i32 = ((__begin1.read()).read());
+            let mut values: i32 = { ((__begin1.read()).read()) };
             values *= 2;
             steps.prefix_inc();
-            sum += values;
+            sum += { values };
         }
     }
-    assert!((steps == 3));
-    assert!((sum == 32));
-    assert!(({ ((*values.borrow())[(0) as usize] == 2) }));
-    assert!(({ ((*values.borrow())[(1) as usize] == 5) }));
-    assert!(({ ((*values.borrow())[(2) as usize] == 9) }));
+    assert!(({ steps } == 3));
+    assert!(({ sum } == 32));
+    assert!(({ ({ (*values.borrow())[(0) as usize] } == 2) }));
+    assert!(({ ({ (*values.borrow())[(1) as usize] } == 5) }));
+    assert!(({ ({ (*values.borrow())[(2) as usize] } == 9) }));
 }
 pub fn main() {
     __cpp2rust_init_globals();

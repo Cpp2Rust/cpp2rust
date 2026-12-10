@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn classify_0(mut x: Ptr<i32>) -> i32 {
     {
-        return (x.read());
+        return { (x.read()) };
     }
     return 1;
 }
@@ -28,21 +28,21 @@ pub fn classify_2(mut x: i32) -> i32 {
 }
 pub fn keep_both_3(mut x: i32) -> i32 {
     {
-        return (x + 1);
+        return ({ x } + 1);
     }
     panic!("ub: non-void function does not return a value")
 }
 pub fn widen_4(mut v: u32) -> u64 {
     {}
-    return (v as u64);
+    return ({ v } as u64);
 }
 pub fn widen_5(mut v: u64) -> u64 {
     {
-        let mut hi: u64 = v;
+        let mut hi: u64 = { v };
         hi <<= 32;
-        return hi;
+        return { hi };
     }
-    return v;
+    return { v };
 }
 pub fn main() {
     __cpp2rust_init_globals();

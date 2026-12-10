@@ -41,11 +41,11 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(s1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ (((*s1.borrow()).len() - 1) == 5_usize) }));
     assert!(({ (((*s1.borrow()).len() - 1) == ((*s1.borrow()).len() - 1)) }));
-    assert!((({ (*s1.borrow())[0_usize] } as i32) == (('h' as i8) as i32)));
-    assert!((({ (*s1.borrow())[1_usize] } as i32) == (('e' as i8) as i32)));
-    assert!((({ (*s1.borrow())[2_usize] } as i32) == (('l' as i8) as i32)));
-    assert!((({ (*s1.borrow())[3_usize] } as i32) == (('l' as i8) as i32)));
-    assert!((({ (*s1.borrow())[4_usize] } as i32) == (('o' as i8) as i32)));
+    assert!((({ { (*s1.borrow())[0_usize] } } as i32) == (('h' as i8) as i32)));
+    assert!((({ { (*s1.borrow())[1_usize] } } as i32) == (('e' as i8) as i32)));
+    assert!((({ { (*s1.borrow())[2_usize] } } as i32) == (('l' as i8) as i32)));
+    assert!((({ { (*s1.borrow())[3_usize] } } as i32) == (('l' as i8) as i32)));
+    assert!((({ { (*s1.borrow())[4_usize] } } as i32) == (('o' as i8) as i32)));
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"hello")
@@ -65,11 +65,11 @@ fn main_0() -> i32 {
         })
     );
     let mut p1: Ptr<i8> = s1.decay();
-    assert!((((elem!(p1, 0).read()) as i32) == (('h' as i8) as i32)));
-    assert!((((elem!(p1, 1).read()) as i32) == (('e' as i8) as i32)));
-    assert!((((elem!(p1, 2).read()) as i32) == (('l' as i8) as i32)));
-    assert!((((elem!(p1, 3).read()) as i32) == (('l' as i8) as i32)));
-    assert!((((elem!(p1, 4).read()) as i32) == (('o' as i8) as i32)));
+    assert!((({ (elem!(p1, 0).read()) } as i32) == (('h' as i8) as i32)));
+    assert!((({ (elem!(p1, 1).read()) } as i32) == (('e' as i8) as i32)));
+    assert!((({ (elem!(p1, 2).read()) } as i32) == (('l' as i8) as i32)));
+    assert!((({ (elem!(p1, 3).read()) } as i32) == (('l' as i8) as i32)));
+    assert!((({ (elem!(p1, 4).read()) } as i32) == (('o' as i8) as i32)));
     let s2: Value<Vec<i8>> = Rc::new(RefCell::new(
         vec![('a' as i8); (10_usize) as usize]
             .iter()
@@ -82,11 +82,12 @@ fn main_0() -> i32 {
     let mut p2: Ptr<i8> = s2.decay();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < ((*s2.borrow()).len() - 1)) {
+        'loop_: while (({ i } as usize) < ((*s2.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
-                        && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
+                    (({ (elem!(p2, { i }).read()) } as i32) == (('a' as i8) as i32))
+                        && (({ { (*s2.borrow())[({ i } as usize)] } } as i32)
+                            == (('a' as i8) as i32))
                 );
             }
             i.prefix_inc();
@@ -96,15 +97,16 @@ fn main_0() -> i32 {
     assert!(({ (((*s2.borrow()).len() - 1) == ((*s2.borrow()).len() - 1)) }));
     (*s2.borrow_mut())[0_usize] = ('b' as i8);
     (*s2.borrow_mut())[1_usize] = ('c' as i8);
-    assert!((({ (*s2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*s2.borrow())[1_usize] } as i32) == (('c' as i8) as i32)));
+    assert!((({ { (*s2.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*s2.borrow())[1_usize] } } as i32) == (('c' as i8) as i32)));
     {
         let mut i: u32 = 2_u32;
-        'loop_: while ((i as usize) < ((*s2.borrow()).len() - 1)) {
+        'loop_: while (({ i } as usize) < ((*s2.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
-                        && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
+                    (({ (elem!(p2, { i }).read()) } as i32) == (('a' as i8) as i32))
+                        && (({ { (*s2.borrow())[({ i } as usize)] } } as i32)
+                            == (('a' as i8) as i32))
                 );
             }
             i.prefix_inc();
@@ -123,11 +125,11 @@ fn main_0() -> i32 {
     let mut p3: Ptr<i8> = s3.decay();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < ((*s3.borrow()).len() - 1)) {
+        'loop_: while (({ i } as usize) < ((*s3.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({ ((elem!(p3, i).read()) as i32) } == {
-                        ({ (*s3.borrow())[(i as usize)] } as i32)
+                    ({ ({ (elem!(p3, { i }).read()) } as i32) } == {
+                        ({ { (*s3.borrow())[({ i } as usize)] } } as i32)
                     })
                 );
             }
@@ -159,11 +161,11 @@ fn main_0() -> i32 {
     let mut p4: Ptr<i8> = s4.decay();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < ((*s4.borrow()).len() - 1)) {
+        'loop_: while (({ i } as usize) < ((*s4.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({ ((elem!(p4, i).read()) as i32) } == {
-                        ({ (*s4.borrow())[(i as usize)] } as i32)
+                    ({ ({ (elem!(p4, { i }).read()) } as i32) } == {
+                        ({ { (*s4.borrow())[({ i } as usize)] } } as i32)
                     })
                 );
             }
@@ -184,18 +186,18 @@ fn main_0() -> i32 {
     let mut p5: Ptr<i8> = s5.decay();
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < ((*s5.borrow()).len() - 1)) {
+        'loop_: while (({ i } as usize) < ((*s5.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({ ((elem!(p5, i).read()) as i32) } == {
-                        ({ (*s5.borrow())[(i as usize)] } as i32)
+                    ({ ({ (elem!(p5, { i }).read()) } as i32) } == {
+                        ({ { (*s5.borrow())[({ i } as usize)] } } as i32)
                     })
                 );
             }
             i.prefix_inc();
         }
     }
-    let arr: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    let arr: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('b' as i8),
         ('a' as i8),
         ('r' as i8),
@@ -215,9 +217,9 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     assert!(({ (((*string.borrow()).len() - 1) == 3_usize) }));
-    assert!((({ (*string.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*string.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*string.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
+    assert!((({ { (*string.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*string.borrow())[1_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*string.borrow())[2_usize] } } as i32) == (('r' as i8) as i32)));
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"bar").with_c_str(|__s| {
@@ -231,9 +233,9 @@ fn main_0() -> i32 {
         (*__b0).push(0)
     });
     assert!(({ (((*string.borrow()).len() - 1) == 3_usize) }));
-    assert!((({ (*string.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*string.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*string.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
+    assert!((({ { (*string.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*string.borrow())[1_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*string.borrow())[2_usize] } } as i32) == (('r' as i8) as i32)));
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"bar").with_c_str(|__s| {
@@ -247,15 +249,15 @@ fn main_0() -> i32 {
         (*__b0).push(0)
     });
     assert!(({ (((*string.borrow()).len() - 1) == 5_usize) }));
-    assert!((({ (*string.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*string.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*string.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
-    assert!((({ (*string.borrow())[3_usize] } as i32) == 0));
-    assert!((({ (*string.borrow())[4_usize] } as i32) == 0));
+    assert!((({ { (*string.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*string.borrow())[1_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*string.borrow())[2_usize] } } as i32) == (('r' as i8) as i32)));
+    assert!((({ { (*string.borrow())[3_usize] } } as i32) == 0));
+    assert!((({ { (*string.borrow())[4_usize] } } as i32) == 0));
     (*string.borrow_mut())[3_usize] = ('a' as i8);
     (*string.borrow_mut())[4_usize] = ('b' as i8);
-    assert!((({ (*string.borrow())[3_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*string.borrow())[4_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*string.borrow())[3_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*string.borrow())[4_usize] } } as i32) == (('b' as i8) as i32)));
     (*string.borrow_mut())[3_usize] = 0_i8;
     (*string.borrow_mut())[4_usize] = 0_i8;
     string.with_mut(|__b0| {
@@ -264,10 +266,10 @@ fn main_0() -> i32 {
         (*__b0).push(0)
     });
     assert!(({ (((*string.borrow()).len() - 1) == 4_usize) }));
-    assert!((({ (*string.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*string.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*string.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
-    assert!((({ (*string.borrow())[3_usize] } as i32) == 0));
+    assert!((({ { (*string.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*string.borrow())[1_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*string.borrow())[2_usize] } } as i32) == (('r' as i8) as i32)));
+    assert!((({ { (*string.borrow())[3_usize] } } as i32) == 0));
     let result: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut r = ({ (*string.borrow()).clone() });
         r.pop();
@@ -279,14 +281,14 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     assert!(({ (((*result.borrow()).len() - 1) == 8_usize) }));
-    assert!((({ (*result.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*result.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*result.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
-    assert!((({ (*result.borrow())[3_usize] } as i32) == 0));
-    assert!((({ (*result.borrow())[4_usize] } as i32) == ((' ' as i8) as i32)));
-    assert!((({ (*result.borrow())[5_usize] } as i32) == (('f' as i8) as i32)));
-    assert!((({ (*result.borrow())[6_usize] } as i32) == (('o' as i8) as i32)));
-    assert!((({ (*result.borrow())[7_usize] } as i32) == (('o' as i8) as i32)));
+    assert!((({ { (*result.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*result.borrow())[1_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*result.borrow())[2_usize] } } as i32) == (('r' as i8) as i32)));
+    assert!((({ { (*result.borrow())[3_usize] } } as i32) == 0));
+    assert!((({ { (*result.borrow())[4_usize] } } as i32) == ((' ' as i8) as i32)));
+    assert!((({ { (*result.borrow())[5_usize] } } as i32) == (('f' as i8) as i32)));
+    assert!((({ { (*result.borrow())[6_usize] } } as i32) == (('o' as i8) as i32)));
+    assert!((({ { (*result.borrow())[7_usize] } } as i32) == (('o' as i8) as i32)));
     let substr_0: Value<Vec<i8>> =
         Rc::new(RefCell::new(result.as_pointer().with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
@@ -299,9 +301,9 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     assert!(({ (((*substr_0.borrow()).len() - 1) == 3_usize) }));
-    assert!((({ (*substr_0.borrow())[0_usize] } as i32) == (('f' as i8) as i32)));
-    assert!((({ (*substr_0.borrow())[1_usize] } as i32) == (('o' as i8) as i32)));
-    assert!((({ (*substr_0.borrow())[2_usize] } as i32) == (('o' as i8) as i32)));
+    assert!((({ { (*substr_0.borrow())[0_usize] } } as i32) == (('f' as i8) as i32)));
+    assert!((({ { (*substr_0.borrow())[1_usize] } } as i32) == (('o' as i8) as i32)));
+    assert!((({ { (*substr_0.borrow())[2_usize] } } as i32) == (('o' as i8) as i32)));
     let substr_1: Value<Vec<i8>> =
         Rc::new(RefCell::new(result.as_pointer().with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
@@ -314,11 +316,11 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     assert!(({ (((*substr_1.borrow()).len() - 1) == 5_usize) }));
-    assert!((({ (*substr_1.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*substr_1.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*substr_1.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
-    assert!((({ (*substr_1.borrow())[3_usize] } as i32) == 0));
-    assert!((({ (*substr_1.borrow())[4_usize] } as i32) == ((' ' as i8) as i32)));
+    assert!((({ { (*substr_1.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*substr_1.borrow())[1_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*substr_1.borrow())[2_usize] } } as i32) == (('r' as i8) as i32)));
+    assert!((({ { (*substr_1.borrow())[3_usize] } } as i32) == 0));
+    assert!((({ { (*substr_1.borrow())[4_usize] } } as i32) == ((' ' as i8) as i32)));
     let substr_2: Value<Vec<i8>> =
         Rc::new(RefCell::new(result.as_pointer().with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
@@ -331,14 +333,14 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     assert!(({ (((*substr_2.borrow()).len() - 1) == 8_usize) }));
-    assert!((({ (*substr_2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
-    assert!((({ (*substr_2.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
-    assert!((({ (*substr_2.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
-    assert!((({ (*substr_2.borrow())[3_usize] } as i32) == 0));
-    assert!((({ (*substr_2.borrow())[4_usize] } as i32) == ((' ' as i8) as i32)));
-    assert!((({ (*substr_2.borrow())[5_usize] } as i32) == (('f' as i8) as i32)));
-    assert!((({ (*substr_2.borrow())[6_usize] } as i32) == (('o' as i8) as i32)));
-    assert!((({ (*substr_2.borrow())[7_usize] } as i32) == (('o' as i8) as i32)));
+    assert!((({ { (*substr_2.borrow())[0_usize] } } as i32) == (('b' as i8) as i32)));
+    assert!((({ { (*substr_2.borrow())[1_usize] } } as i32) == (('a' as i8) as i32)));
+    assert!((({ { (*substr_2.borrow())[2_usize] } } as i32) == (('r' as i8) as i32)));
+    assert!((({ { (*substr_2.borrow())[3_usize] } } as i32) == 0));
+    assert!((({ { (*substr_2.borrow())[4_usize] } } as i32) == ((' ' as i8) as i32)));
+    assert!((({ { (*substr_2.borrow())[5_usize] } } as i32) == (('f' as i8) as i32)));
+    assert!((({ { (*substr_2.borrow())[6_usize] } } as i32) == (('o' as i8) as i32)));
+    assert!((({ { (*substr_2.borrow())[7_usize] } } as i32) == (('o' as i8) as i32)));
     let mut pos: usize = Ptr::<i8>::from_string_literal(b"b").with_c_str(|__lookup| {
         (*result.borrow())
             .iter()
@@ -346,7 +348,7 @@ fn main_0() -> i32 {
             .rposition(|&x| __lookup.contains(&x))
             .unwrap_or(usize::MAX)
     });
-    assert!((pos == 0_usize));
+    assert!(({ pos } == 0_usize));
     pos = Ptr::<i8>::from_string_literal(b"f").with_c_str(|__lookup| {
         (*result.borrow())
             .iter()
@@ -354,7 +356,7 @@ fn main_0() -> i32 {
             .rposition(|&x| __lookup.contains(&x))
             .unwrap_or(usize::MAX)
     });
-    assert!((pos == 5_usize));
+    assert!(({ pos } == 5_usize));
     pos = Ptr::<i8>::from_string_literal(b"o").with_c_str(|__lookup| {
         (*result.borrow())
             .iter()
@@ -362,7 +364,7 @@ fn main_0() -> i32 {
             .rposition(|&x| __lookup.contains(&x))
             .unwrap_or(usize::MAX)
     });
-    assert!((pos == 7_usize));
+    assert!(({ pos } == 7_usize));
     pos = Ptr::<i8>::from_string_literal(b"x").with_c_str(|__lookup| {
         (*result.borrow())
             .iter()
@@ -370,7 +372,7 @@ fn main_0() -> i32 {
             .rposition(|&x| __lookup.contains(&x))
             .unwrap_or(usize::MAX)
     });
-    assert!((pos == ((-1_i64 as u64) as usize)));
+    assert!(({ pos } == ((-1_i64 as u64) as usize)));
     let bytes: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"a\xe9").to_c_bytes();
         __bytes.push(0);
@@ -408,7 +410,7 @@ fn main_0() -> i32 {
                 .unwrap_or(usize::MAX)
         })
     };
-    assert!((pos == 5_usize));
+    assert!(({ pos } == 5_usize));
     pos = {
         let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
         Ptr::<i8>::from_string_literal(b"oo").with_c_str(|__needle| {
@@ -417,7 +419,7 @@ fn main_0() -> i32 {
                 .unwrap_or(usize::MAX)
         })
     };
-    assert!((pos == 6_usize));
+    assert!(({ pos } == 6_usize));
     pos = {
         let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
         Ptr::<i8>::from_string_literal(b"x").with_c_str(|__needle| {
@@ -426,7 +428,7 @@ fn main_0() -> i32 {
                 .unwrap_or(usize::MAX)
         })
     };
-    assert!((pos == ((-1_i64 as u64) as usize)));
+    assert!(({ pos } == ((-1_i64 as u64) as usize)));
     let string_to_cast: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"cast").to_c_bytes();
         __bytes.push(0);
@@ -437,14 +439,14 @@ fn main_0() -> i32 {
     });
     let mut output_data: Ptr<u8> =
         (string_to_cast.decay().offset(0_usize)).reinterpret_cast::<u8>();
-    assert!((((output_data.read()) as i32) == (('c' as i8) as i32)));
-    assert!((((elem!(output_data, 1).read()) as i32) == (('a' as i8) as i32)));
-    assert!((((elem!(output_data, 2).read()) as i32) == (('s' as i8) as i32)));
-    assert!((((elem!(output_data, 3).read()) as i32) == (('t' as i8) as i32)));
+    assert!((({ (output_data.read()) } as i32) == (('c' as i8) as i32)));
+    assert!((({ (elem!(output_data, 1).read()) } as i32) == (('a' as i8) as i32)));
+    assert!((({ (elem!(output_data, 2).read()) } as i32) == (('s' as i8) as i32)));
+    assert!((({ (elem!(output_data, 3).read()) } as i32) == (('t' as i8) as i32)));
     let mut diff: i64 = (-3_i32 as i64);
-    assert!((diff < 0_i64));
+    assert!(({ diff } < 0_i64));
     diff += 6_i64;
-    assert!((diff == 3_i64));
+    assert!(({ diff } == 3_i64));
     let mut substr_pos: usize = 1_usize;
     let once: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __tmp_1 = { substr_pos.postfix_inc() };
@@ -458,7 +460,7 @@ fn main_0() -> i32 {
     }));
     let _dtor_once =
         std::mem::DropGuard::new(once.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    printf!(b"position: %s %zu\n", once.decay(), substr_pos);
+    printf!(b"position: %s %zu\n", once.decay(), { substr_pos });
     let mut substr_count: usize = 2_usize;
     {
         (*once.borrow_mut()) = {
@@ -472,7 +474,7 @@ fn main_0() -> i32 {
             })
         };
     };
-    printf!(b"count: %s %zu\n", once.decay(), substr_count);
+    printf!(b"count: %s %zu\n", once.decay(), { substr_count });
     let receiver_calls: Value<i32> = Rc::new(RefCell::new(0));
     {
         temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -490,11 +492,9 @@ fn main_0() -> i32 {
             });
         }
     };
-    printf!(
-        b"receiver: %s %d\n",
-        once.decay(),
+    printf!(b"receiver: %s %d\n", once.decay(), {
         (*receiver_calls.borrow())
-    );
+    });
     let ref_calls: Value<i32> = Rc::new(RefCell::new(0));
     let target: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
@@ -520,11 +520,9 @@ fn main_0() -> i32 {
         }
     }
     .write(('A' as i8));
-    printf!(
-        b"reference receiver: %s %d\n",
-        target.decay(),
+    printf!(b"reference receiver: %s %d\n", target.decay(), {
         (*ref_calls.borrow())
-    );
+    });
     {
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
@@ -532,7 +530,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone()))).decay()
         )
     };
-    let targets: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(Box::new([
+    let targets: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         {
             let mut __bytes = Ptr::<i8>::from_string_literal(b"cd").to_c_bytes();
             __bytes.push(0);
@@ -559,7 +557,7 @@ fn main_0() -> i32 {
         b"element receiver: %s %s %d\n",
         targets.decay().offset(0).decay(),
         targets.decay().offset(1).decay(),
-        target_index
+        { target_index }
     );
     let chained: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_chained = std::mem::DropGuard::new(chained.clone(), |__p| {
@@ -621,7 +619,7 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(self_.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let self_ptr: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new((self_.as_pointer())));
     {
-        let mut __tmp_9 = { { (*self_.borrow())[0_usize] } };
+        let mut __tmp_9 = { { { (*self_.borrow())[0_usize] } } };
         self_.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((*__b0).len() + 2_usize, __tmp_9);
@@ -629,7 +627,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_10 = { (index!((*self_ptr.borrow()), 1_usize).read()) };
+        let mut __tmp_10 = { { (index!((*self_ptr.borrow()), 1_usize).read()) } };
         (*self_ptr.borrow()).with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((*__b0).len() + 1_usize, __tmp_10);
@@ -682,7 +680,7 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(local.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         {
-            let mut __tmp_11 = { { (*local.borrow())[0_usize] } };
+            let mut __tmp_11 = { { { (*local.borrow())[0_usize] } } };
             local.with_mut(|__b0| {
                 (*__b0).pop();
                 (*__b0).resize((*__b0).len() + 1_usize, __tmp_11);
@@ -707,11 +705,11 @@ fn main_0() -> i32 {
         })
     );
     let mut t0: usize = ((*s1.borrow()).len() - 1);
-    let mut t1: usize = (t0).wrapping_add(((p1.read()) as usize));
-    let mut t2: usize = (t1).wrapping_add(((*s2.borrow()).len() - 1));
-    let mut t3: usize = (t2).wrapping_add(((*s3.borrow()).len() - 1));
-    let mut t4: usize = (t3).wrapping_add(((*s4.borrow()).len() - 1));
-    assert!(({ ((t4).wrapping_add(((*s5.borrow()).len() - 1)) == 139_usize) }));
+    let mut t1: usize = ({ t0 }).wrapping_add(({ (p1.read()) } as usize));
+    let mut t2: usize = ({ t1 }).wrapping_add(((*s2.borrow()).len() - 1));
+    let mut t3: usize = ({ t2 }).wrapping_add(((*s3.borrow()).len() - 1));
+    let mut t4: usize = ({ t3 }).wrapping_add(((*s4.borrow()).len() - 1));
+    assert!(({ (({ t4 }).wrapping_add(((*s5.borrow()).len() - 1)) == 139_usize) }));
     {
         temporary!(__tmp_14: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
@@ -887,7 +885,7 @@ fn main_0() -> i32 {
         })
     };
     let label: Value<Vec<i8>> = Rc::new(RefCell::new(
-        (t0 as u64)
+        ({ t0 } as u64)
             .format_into(&mut std::fmt::NumBuffer::new())
             .bytes()
             .map(|__b| __b as i8)
@@ -903,7 +901,7 @@ fn main_0() -> i32 {
             })
         })
     );
-    let mut five: i32 = (t0 as i32);
+    let mut five: i32 = ({ t0 } as i32);
     let mut bits: u32 = 4294967280_u32;
     {
         temporary!(__tmp_30: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -911,7 +909,7 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_30 = Rc::new(RefCell::new(
-                    (-five)
+                    (-{ five })
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
@@ -929,7 +927,7 @@ fn main_0() -> i32 {
                 }
             }) && (match (temporary!(
                 __tmp_32 = Rc::new(RefCell::new(
-                    (!bits)
+                    (!{ bits })
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)

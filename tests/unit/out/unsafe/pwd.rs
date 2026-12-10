@@ -9,20 +9,20 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_getpwuid_0() {
     let mut pw: *mut ::libc::passwd = libc::getpwuid(libc::geteuid());
-    assert!((!((pw).is_null())));
-    assert!((((*pw).pw_uid) == (libc::geteuid())));
-    assert!(((libc::strlen(((*pw).pw_name).cast_const())) > (0_usize)));
-    assert!((!(((*pw).pw_dir).is_null())));
+    assert!((!(({ pw }).is_null())));
+    assert!((({ (*{ pw }).pw_uid }) == (libc::geteuid())));
+    assert!(((libc::strlen(({ (*{ pw }).pw_name }).cast_const())) > (0_usize)));
+    assert!((!(({ (*{ pw }).pw_dir }).is_null())));
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((*pw).pw_name),
+        ({ (*{ pw }).pw_name }),
     );
 }
 pub unsafe fn test_getpwuid_missing_1() {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     let mut pw: *mut ::libc::passwd = libc::getpwuid((2147483646 as ::libc::uid_t));
-    assert!(((pw).is_null()));
-    assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (0)));
+    assert!((({ pw }).is_null()));
+    assert!((({ (*libcc2rs::cpp2rust_errno_unsafe()) }) == (0)));
 }
 pub unsafe fn test_getpwuid_r_2() {
     let mut pw: ::libc::passwd = std::mem::zeroed();
@@ -37,15 +37,20 @@ pub unsafe fn test_getpwuid_r_2() {
             (&mut result as *mut *mut ::libc::passwd)
         )) == (0))
     );
-    assert!(((result) == (&mut pw as *mut ::libc::passwd)));
-    assert!(((pw.pw_uid) == (libc::geteuid())));
-    assert!(((libc::strlen((pw.pw_name).cast_const())) > (0_usize)));
+    assert!((({ result }) == (&mut pw as *mut ::libc::passwd)));
+    assert!((({ pw.pw_uid }) == (libc::geteuid())));
+    assert!(((libc::strlen(({ pw.pw_name }).cast_const())) > (0_usize)));
     let mut pw2: *mut ::libc::passwd = libc::getpwuid(libc::geteuid());
-    assert!((!((pw2).is_null())));
-    assert!(((libc::strcmp((pw.pw_name).cast_const(), ((*pw2).pw_name).cast_const())) == (0)));
+    assert!((!(({ pw2 }).is_null())));
+    assert!(
+        ((libc::strcmp(
+            ({ pw.pw_name }).cast_const(),
+            ({ (*{ pw2 }).pw_name }).cast_const()
+        )) == (0))
+    );
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        (pw.pw_name),
+        ({ pw.pw_name }),
     );
 }
 pub unsafe fn test_getpwuid_r_erange_3() {
@@ -61,7 +66,7 @@ pub unsafe fn test_getpwuid_r_erange_3() {
             (&mut result as *mut *mut ::libc::passwd)
         )) == (libc::ERANGE))
     );
-    assert!(((result).is_null()));
+    assert!((({ result }).is_null()));
 }
 pub fn main() {
     unsafe {

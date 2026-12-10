@@ -25,28 +25,34 @@ impl p1_memberwise_in_declaration_order_Date {
         _a0: Ptr<p1_memberwise_in_declaration_order_Date>,
     ) -> libcc2rs::StrongOrdering {
         {
-            let cmp: Value<libcc2rs::StrongOrdering> =
-                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.year)), &(_a0.with(|__s| __s.year))),
-                )));
+            let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                    &({ this.with(|__s| __s.year) }),
+                    &({ _a0.with(|__s| __s.year) }),
+                )),
+            ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
             }
         }
         {
-            let cmp: Value<libcc2rs::StrongOrdering> =
-                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.month)), &(_a0.with(|__s| __s.month))),
-                )));
+            let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                    &({ this.with(|__s| __s.month) }),
+                    &({ _a0.with(|__s| __s.month) }),
+                )),
+            ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
             }
         }
         {
-            let cmp: Value<libcc2rs::StrongOrdering> =
-                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.day)), &(_a0.with(|__s| __s.day))),
-                )));
+            let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                    &({ this.with(|__s| __s.day) }),
+                    &({ _a0.with(|__s| __s.day) }),
+                )),
+            ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
             }
@@ -54,9 +60,9 @@ impl p1_memberwise_in_declaration_order_Date {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<p1_memberwise_in_declaration_order_Date>) -> bool {
-        return ({ this.with(|__s| __s.year) } == { _a0.with(|__s| __s.year) })
-            && (({ this.with(|__s| __s.month) } == { _a0.with(|__s| __s.month) })
-                && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
+        return ({ { this.with(|__s| __s.year) } } == { { _a0.with(|__s| __s.year) } })
+            && (({ { this.with(|__s| __s.month) } } == { { _a0.with(|__s| __s.month) } })
+                && ({ { this.with(|__s| __s.day) } } == { { _a0.with(|__s| __s.day) } }));
     }
 }
 operators!(
@@ -227,8 +233,8 @@ impl p2_common_comparison_category_Reading {
             let cmp: Value<libcc2rs::PartialOrdering> =
                 Rc::new(RefCell::new(libcc2rs::PartialOrdering::from(
                     libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                        &(this.with(|__s| __s.sensor)),
-                        &(_a0.with(|__s| __s.sensor)),
+                        &({ this.with(|__s| __s.sensor) }),
+                        &({ _a0.with(|__s| __s.sensor) }),
                     )),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
@@ -238,8 +244,8 @@ impl p2_common_comparison_category_Reading {
         {
             let cmp: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
                 libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
-                    &(this.with(|__s| __s.value)),
-                    &(_a0.with(|__s| __s.value)),
+                    &({ this.with(|__s| __s.value) }),
+                    &({ _a0.with(|__s| __s.value) }),
                 )),
             ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
@@ -251,8 +257,8 @@ impl p2_common_comparison_category_Reading {
         );
     }
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<p2_common_comparison_category_Reading>) -> bool {
-        return ({ this.with(|__s| __s.sensor) } == { _a0.with(|__s| __s.sensor) })
-            && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
+        return ({ { this.with(|__s| __s.sensor) } } == { { _a0.with(|__s| __s.sensor) } })
+            && ({ { this.with(|__s| __s.value) } } == { { _a0.with(|__s| __s.value) } });
     }
 }
 operators!(
@@ -361,8 +367,8 @@ impl weak_ordering_from_user_operator_Fraction {
         other: Ptr<weak_ordering_from_user_operator_Fraction>,
     ) -> libcc2rs::WeakOrdering {
         return libcc2rs::WeakOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &({ this.with(|__s| __s.numerator) } * { other.with(|__s| __s.denominator) }),
-            &({ other.with(|__s| __s.numerator) } * { this.with(|__s| __s.denominator) }),
+            &({ { this.with(|__s| __s.numerator) } } * { { other.with(|__s| __s.denominator) } }),
+            &({ { other.with(|__s| __s.numerator) } } * { { this.with(|__s| __s.denominator) } }),
         )));
     }
 }
@@ -474,28 +480,30 @@ pub fn test_2() {
         })
     ));
     assert!(
-        (if LessThanComparable::is_less(
-            third.as_pointer().clone().bind_lvalue_const(),
-            half.as_pointer().clone().bind_lvalue_const(),
-        ) {
-            half.as_pointer()
-        } else {
-            third.as_pointer()
-        }
-        .with(|__s| __s.denominator)
-            == 2)
+        ({
+            if LessThanComparable::is_less(
+                third.as_pointer().clone().bind_lvalue_const(),
+                half.as_pointer().clone().bind_lvalue_const(),
+            ) {
+                half.as_pointer()
+            } else {
+                third.as_pointer()
+            }
+            .with(|__s| __s.denominator)
+        } == 2)
     );
     assert!(
-        (if LessThanComparable::is_less(
-            half.as_pointer().clone().bind_lvalue_const(),
-            third.as_pointer().clone().bind_lvalue_const(),
-        ) {
-            half.as_pointer()
-        } else {
-            third.as_pointer()
-        }
-        .with(|__s| __s.denominator)
-            == 3)
+        ({
+            if LessThanComparable::is_less(
+                half.as_pointer().clone().bind_lvalue_const(),
+                third.as_pointer().clone().bind_lvalue_const(),
+            ) {
+                half.as_pointer()
+            } else {
+                third.as_pointer()
+            }
+            .with(|__s| __s.denominator)
+        } == 3)
     );
 }
 #[derive(TypeTraits)]
@@ -513,14 +521,14 @@ impl partial_ordering_from_user_operator_Interval {
         this: Ptr<Self>,
         other: Ptr<partial_ordering_from_user_operator_Interval>,
     ) -> libcc2rs::PartialOrdering {
-        if ({ this.with(|__s| __s.high) } < { other.with(|__s| __s.low) }) {
+        if ({ { this.with(|__s| __s.high) } } < { { other.with(|__s| __s.low) } }) {
             return (*libcc2rs::partial_ordering_less().upgrade().deref());
         }
-        if ({ other.with(|__s| __s.high) } < { this.with(|__s| __s.low) }) {
+        if ({ { other.with(|__s| __s.high) } } < { { this.with(|__s| __s.low) } }) {
             return (*libcc2rs::partial_ordering_greater().upgrade().deref());
         }
-        if ({ this.with(|__s| __s.low) } == { other.with(|__s| __s.low) })
-            && ({ this.with(|__s| __s.high) } == { other.with(|__s| __s.high) })
+        if ({ { this.with(|__s| __s.low) } } == { { other.with(|__s| __s.low) } })
+            && ({ { this.with(|__s| __s.high) } } == { { other.with(|__s| __s.high) } })
         {
             return (*libcc2rs::partial_ordering_equivalent().upgrade().deref());
         }

@@ -19,16 +19,22 @@ pub struct Edge {
     pub weight: f64,
 }
 pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end: i32) -> i32 {
-    let pivot: Ptr<Edge> = ({ (*arr.upgrade().deref()).decay().offset((start as usize)) });
+    let pivot: Ptr<Edge> = ({
+        (*arr.upgrade().deref())
+            .decay()
+            .offset(({ start } as usize))
+    });
     let mut count: i32 = 0;
     {
-        let mut i: i32 = (start + 1);
-        'loop_: while (i <= end) {
+        let mut i: i32 = ({ start } + 1);
+        'loop_: while ({ i } <= { end }) {
             'for_body: {
                 if ({
-                    ({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
-                        .with(|__s| __s.weight)
-                } <= { pivot.with(|__s| __s.weight) })
+                    {
+                        ({ (*arr.upgrade().deref()).decay().offset(({ i } as usize)) })
+                            .with(|__s| __s.weight)
+                    }
+                } <= { { pivot.with(|__s| __s.weight) } })
                 {
                     count.postfix_inc();
                 }
@@ -36,70 +42,119 @@ pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
             i.prefix_inc();
         }
     }
-    let mut pidx: i32 = (start + count);
+    let mut pidx: i32 = ({ start } + { count });
     let mut tmp: Edge = Edge {
-        u: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).with(|__s| __s.u),
-        v: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).with(|__s| __s.v),
-        weight: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) })
-            .with(|__s| __s.weight),
+        u: { ({ (*arr.upgrade().deref()).decay().offset(({ pidx } as usize)) }).with(|__s| __s.u) },
+        v: { ({ (*arr.upgrade().deref()).decay().offset(({ pidx } as usize)) }).with(|__s| __s.v) },
+        weight: {
+            ({ (*arr.upgrade().deref()).decay().offset(({ pidx } as usize)) })
+                .with(|__s| __s.weight)
+        },
     };
-    ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).write(Edge {
-        u: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).with(|__s| __s.u),
-        v: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).with(|__s| __s.v),
-        weight: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) })
-            .with(|__s| __s.weight),
+    ({ (*arr.upgrade().deref()).decay().offset(({ pidx } as usize)) }).write(Edge {
+        u: {
+            ({
+                (*arr.upgrade().deref())
+                    .decay()
+                    .offset(({ start } as usize))
+            })
+            .with(|__s| __s.u)
+        },
+        v: {
+            ({
+                (*arr.upgrade().deref())
+                    .decay()
+                    .offset(({ start } as usize))
+            })
+            .with(|__s| __s.v)
+        },
+        weight: {
+            ({
+                (*arr.upgrade().deref())
+                    .decay()
+                    .offset(({ start } as usize))
+            })
+            .with(|__s| __s.weight)
+        },
     });
-    ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).write(Edge {
-        u: tmp.u,
-        v: tmp.v,
-        weight: tmp.weight,
+    ({
+        (*arr.upgrade().deref())
+            .decay()
+            .offset(({ start } as usize))
+    })
+    .write(Edge {
+        u: { tmp.u },
+        v: { tmp.v },
+        weight: { tmp.weight },
     });
-    let mut i: i32 = start;
-    let mut j: i32 = end;
-    'loop_: while (i < pidx) && (j > pidx) {
+    let mut i: i32 = { start };
+    let mut j: i32 = { end };
+    'loop_: while ({ i } < { pidx }) && ({ j } > { pidx }) {
         'loop_: while ({
-            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.weight)
-        } <= { pivot.with(|__s| __s.weight) })
+            {
+                ({ (*arr.upgrade().deref()).decay().offset(({ i } as usize)) })
+                    .with(|__s| __s.weight)
+            }
+        } <= { { pivot.with(|__s| __s.weight) } })
         {
             i.prefix_inc();
         }
         'loop_: while ({
-            ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.weight)
-        } > { pivot.with(|__s| __s.weight) })
+            {
+                ({ (*arr.upgrade().deref()).decay().offset(({ j } as usize)) })
+                    .with(|__s| __s.weight)
+            }
+        } > { { pivot.with(|__s| __s.weight) } })
         {
             j.prefix_dec();
         }
-        if (i < pidx) && (j > pidx) {
+        if ({ i } < { pidx }) && ({ j } > { pidx }) {
             tmp = Edge {
-                u: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.u),
-                v: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.v),
-                weight: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
-                    .with(|__s| __s.weight),
+                u: {
+                    ({ (*arr.upgrade().deref()).decay().offset(({ i } as usize)) })
+                        .with(|__s| __s.u)
+                },
+                v: {
+                    ({ (*arr.upgrade().deref()).decay().offset(({ i } as usize)) })
+                        .with(|__s| __s.v)
+                },
+                weight: {
+                    ({ (*arr.upgrade().deref()).decay().offset(({ i } as usize)) })
+                        .with(|__s| __s.weight)
+                },
             };
-            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).write(Edge {
-                u: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.u),
-                v: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.v),
-                weight: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) })
-                    .with(|__s| __s.weight),
+            ({ (*arr.upgrade().deref()).decay().offset(({ i } as usize)) }).write(Edge {
+                u: {
+                    ({ (*arr.upgrade().deref()).decay().offset(({ j } as usize)) })
+                        .with(|__s| __s.u)
+                },
+                v: {
+                    ({ (*arr.upgrade().deref()).decay().offset(({ j } as usize)) })
+                        .with(|__s| __s.v)
+                },
+                weight: {
+                    ({ (*arr.upgrade().deref()).decay().offset(({ j } as usize)) })
+                        .with(|__s| __s.weight)
+                },
             });
-            ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).write(Edge {
-                u: tmp.u,
-                v: tmp.v,
-                weight: tmp.weight,
+            ({ (*arr.upgrade().deref()).decay().offset(({ j } as usize)) }).write(Edge {
+                u: { tmp.u },
+                v: { tmp.v },
+                weight: { tmp.weight },
             });
             i.postfix_inc();
             j.postfix_dec();
         }
     }
-    return pidx;
+    return { pidx };
 }
 pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end: i32) {
-    if (start >= end) {
+    if ({ start } >= { end }) {
         return;
     }
-    let mut p: i32 = ({ partition_0((arr).clone(), start, end) });
-    ({ quicksort_1((arr).clone(), start, (p - 1)) });
-    ({ quicksort_1((arr).clone(), (p + 1), end) });
+    let mut p: i32 = ({ partition_0((arr).clone(), { start }, { end }) });
+    ({ quicksort_1((arr).clone(), { start }, ({ p } - 1)) });
+    ({ quicksort_1((arr).clone(), ({ p } + 1), { end }) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -122,15 +177,15 @@ impl DisjointSet {
     pub fn makeSet(this: Ptr<Self>) {
         {
             let mut i: i32 = 0;
-            'loop_: while (i < this.with(|__s| __s.n)) {
+            'loop_: while ({ i } < { this.with(|__s| __s.n) }) {
                 'for_body: {
                     this.with(|__s| __s.parent.clone())
                         .decay()
-                        .offset((i as usize))
-                        .write(i);
+                        .offset(({ i } as usize))
+                        .write({ i });
                     this.with(|__s| __s.rank.clone())
                         .decay()
-                        .offset((i as usize))
+                        .offset(({ i } as usize))
                         .write(1);
                 }
                 i.postfix_inc();
@@ -138,85 +193,92 @@ impl DisjointSet {
         }
     }
     pub fn find(this: Ptr<Self>, mut x: i32) -> i32 {
-        if ((this
-            .with(|__s| __s.parent.clone())
-            .decay()
-            .offset((x as usize))
-            .read())
-            != x)
+        if ({
+            (this
+                .with(|__s| __s.parent.clone())
+                .decay()
+                .offset(({ x } as usize))
+                .read())
+        } != { x })
         {
             let __rhs = ({
-                DisjointSet::find(
-                    this.clone(),
+                DisjointSet::find(this.clone(), {
                     (this
                         .with(|__s| __s.parent.clone())
                         .decay()
-                        .offset((x as usize))
-                        .read()),
-                )
+                        .offset(({ x } as usize))
+                        .read())
+                })
             });
             this.with(|__s| __s.parent.clone())
                 .decay()
-                .offset((x as usize))
+                .offset(({ x } as usize))
                 .write(__rhs);
         }
-        return (this
-            .with(|__s| __s.parent.clone())
-            .decay()
-            .offset((x as usize))
-            .read());
+        return {
+            (this
+                .with(|__s| __s.parent.clone())
+                .decay()
+                .offset(({ x } as usize))
+                .read())
+        };
     }
     pub fn merge(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        let mut xset: i32 = ({ DisjointSet::find(this.clone(), x) });
-        let mut yset: i32 = ({ DisjointSet::find(this.clone(), y) });
-        if (xset == yset) {
+        let mut xset: i32 = ({ DisjointSet::find(this.clone(), { x }) });
+        let mut yset: i32 = ({ DisjointSet::find(this.clone(), { y }) });
+        if ({ xset } == { yset }) {
             return;
         }
-        if ((this
-            .with(|__s| __s.rank.clone())
-            .decay()
-            .offset((xset as usize))
-            .read())
-            < (this
+        if ({
+            (this
                 .with(|__s| __s.rank.clone())
                 .decay()
-                .offset((yset as usize))
-                .read()))
-        {
-            this.with(|__s| __s.parent.clone())
-                .decay()
-                .offset((xset as usize))
-                .write(yset);
-        } else if ((this
-            .with(|__s| __s.rank.clone())
-            .decay()
-            .offset((xset as usize))
-            .read())
-            > (this
+                .offset(({ xset } as usize))
+                .read())
+        } < {
+            (this
                 .with(|__s| __s.rank.clone())
                 .decay()
-                .offset((yset as usize))
-                .read()))
-        {
+                .offset(({ yset } as usize))
+                .read())
+        }) {
             this.with(|__s| __s.parent.clone())
                 .decay()
-                .offset((yset as usize))
-                .write(xset);
+                .offset(({ xset } as usize))
+                .write({ yset });
+        } else if ({
+            (this
+                .with(|__s| __s.rank.clone())
+                .decay()
+                .offset(({ xset } as usize))
+                .read())
+        } > {
+            (this
+                .with(|__s| __s.rank.clone())
+                .decay()
+                .offset(({ yset } as usize))
+                .read())
+        }) {
+            this.with(|__s| __s.parent.clone())
+                .decay()
+                .offset(({ yset } as usize))
+                .write({ xset });
         } else {
             this.with(|__s| __s.parent.clone())
                 .decay()
-                .offset((yset as usize))
-                .write(xset);
+                .offset(({ yset } as usize))
+                .write({ xset });
             this.with(|__s| __s.rank.clone())
                 .decay()
-                .offset((xset as usize))
+                .offset(({ xset } as usize))
                 .write(
-                    ((this
-                        .with(|__s| __s.rank.clone())
-                        .decay()
-                        .offset((xset as usize))
-                        .read())
-                        + 1),
+                    ({
+                        (this
+                            .with(|__s| __s.rank.clone())
+                            .decay()
+                            .offset(({ xset } as usize))
+                            .read())
+                    } + 1),
                 );
         }
     }
@@ -250,19 +312,25 @@ impl Graph {
     }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
-    ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });
+    ({
+        quicksort_1(
+            field_ptr!(graph, edges),
+            0,
+            ({ graph.with(|__s| __s.E) } - 1),
+        )
+    });
     let set: Value<DisjointSet> = Rc::new(RefCell::new(DisjointSet {
         rank: Some(Rc::new(RefCell::new(
-            (0..(graph.with(|__s| __s.V) as usize))
+            (0..({ graph.with(|__s| __s.V) } as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
         ))),
         parent: Some(Rc::new(RefCell::new(
-            (0..(graph.with(|__s| __s.V) as usize))
+            (0..({ graph.with(|__s| __s.V) } as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
         ))),
-        n: graph.with(|__s| __s.V),
+        n: { graph.with(|__s| __s.V) },
     }));
     let _dtor_set =
         std::mem::DropGuard::new(set.clone(), |__p| Destructible::destroy(__p.as_pointer()));
@@ -270,34 +338,40 @@ pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { graph.with(|__s| __s.E) }) {
+        'loop_: while ({ { i } } < { { graph.with(|__s| __s.E) } }) {
             'for_body: {
-                let mut x: i32 = graph
-                    .with(|__s| __s.edges.clone())
-                    .decay()
-                    .offset((i as usize))
-                    .with(|__s| __s.u);
-                let mut y: i32 = graph
-                    .with(|__s| __s.edges.clone())
-                    .decay()
-                    .offset((i as usize))
-                    .with(|__s| __s.v);
-                let mut w: f64 = graph
-                    .with(|__s| __s.edges.clone())
-                    .decay()
-                    .offset((i as usize))
-                    .with(|__s| __s.weight);
-                if (({ DisjointSet::find(set.as_pointer(), x) })
-                    != ({ DisjointSet::find(set.as_pointer(), y) }))
+                let mut x: i32 = {
+                    graph
+                        .with(|__s| __s.edges.clone())
+                        .decay()
+                        .offset(({ i } as usize))
+                        .with(|__s| __s.u)
+                };
+                let mut y: i32 = {
+                    graph
+                        .with(|__s| __s.edges.clone())
+                        .decay()
+                        .offset(({ i } as usize))
+                        .with(|__s| __s.v)
+                };
+                let mut w: f64 = {
+                    graph
+                        .with(|__s| __s.edges.clone())
+                        .decay()
+                        .offset(({ i } as usize))
+                        .with(|__s| __s.weight)
+                };
+                if (({ DisjointSet::find(set.as_pointer(), { x }) })
+                    != ({ DisjointSet::find(set.as_pointer(), { y }) }))
                 {
-                    ({ DisjointSet::merge(set.as_pointer(), x, y) });
-                    total_weight += w;
+                    ({ DisjointSet::merge(set.as_pointer(), { x }, { y }) });
+                    total_weight += { w };
                 }
             }
             i.prefix_inc();
         }
     }
-    return total_weight;
+    return { total_weight };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -308,12 +382,12 @@ fn main_0() -> i32 {
     let mut E: i32 = 5;
     let graph: Value<Graph> = Rc::new(RefCell::new(Graph {
         edges: Some(Rc::new(RefCell::new(
-            (0..(E as usize))
+            (0..({ E } as usize))
                 .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
         ))),
-        V: V,
-        E: E,
+        V: { V },
+        E: { E },
     }));
     let _dtor_graph =
         std::mem::DropGuard::new(graph.clone(), |__p| Destructible::destroy(__p.as_pointer()));
@@ -358,7 +432,7 @@ fn main_0() -> i32 {
             weight: 5_f64,
         });
     let mut total_weight: f64 = ({ MSTKruskal_2(graph.as_pointer()) });
-    assert!((total_weight == 19_f64));
+    assert!(({ total_weight } == 19_f64));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

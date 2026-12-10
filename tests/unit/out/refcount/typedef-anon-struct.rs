@@ -48,14 +48,16 @@ fn main_0() -> i32 {
     );
     assert!((CxxVector::size((field_ptr!(o.as_pointer(), runs)).bind_lvalue_const()) == 1_usize));
     assert!(
-        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), 0_usize)
-            .with(|__s| __s.block_idx)
-            == 1)
+        ({
+            CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), 0_usize)
+                .with(|__s| __s.block_idx)
+        } == 1)
     );
     assert!(
-        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), 0_usize)
-            .with(|__s| __s.num_extra_zero_runs)
-            == 2)
+        ({
+            CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), 0_usize)
+                .with(|__s| __s.num_extra_zero_runs)
+        } == 2)
     );
     return 0;
 }

@@ -18,13 +18,13 @@ unsafe fn main_0() -> i32 {
         (c"/dev/null".as_ptr().cast_mut()).cast_const() as *const i8,
         ::libc::O_RDONLY as i32,
     );
-    libc::close(fd);
+    libc::close({ fd });
     let mut buf: [libc::c_char; 4] = [(0 as libc::c_char); 4];
     let mut n: isize = libc::read(
-        fd,
+        { fd },
         (buf.as_mut_ptr() as *mut ::libc::c_void),
         ::std::mem::size_of::<[libc::c_char; 4]>(),
     );
-    return if ((n) == (-1_i32 as isize)) { 0 } else { 1 };
+    return if (({ n }) == (-1_i32 as isize)) { 0 } else { 1 };
 }
 pub unsafe fn __cpp2rust_init_globals() {}

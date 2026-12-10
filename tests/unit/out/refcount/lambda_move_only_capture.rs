@@ -17,7 +17,7 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, p).write(Ptr::alloc(v));
+        field!(this, p).write(Ptr::alloc({ v }));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Owner>) {
         let o = o.as_pointer();
@@ -34,7 +34,7 @@ impl Owner {
                 }));
             },
             || -> i32 {
-                return ({ (*self_.borrow()).p.clone() }.read());
+                return { ({ (*self_.borrow()).p.clone() }.read()) };
             }
         );
     }
@@ -59,7 +59,7 @@ fn main_0() -> i32 {
             }));
         },
         || -> i32 {
-            return ({ (*h.borrow()).p.clone() }.read());
+            return { ({ (*h.borrow()).p.clone() }.read()) };
         }
     )));
     let _dtor_f =
@@ -82,7 +82,7 @@ fn main_0() -> i32 {
         },
         || {
             {
-                let __rhs = ({ (*h.borrow()).p.clone() }.read());
+                let __rhs = { ({ (*h.borrow()).p.clone() }.read()) };
                 total.with_mut(|__v| *__v = *__v + __rhs)
             };
             { (*h.borrow()).p.clone() }.write(0);
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
     });
     ({ (*consume.borrow()).call() });
     ({ (*consume.borrow()).call() });
-    assert!(({ ((*total.borrow()) == 7) }));
+    assert!(({ ({ (*total.borrow()) } == 7) }));
     object!(o2, Owner::constructor_1(9));
     let t: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(({ Owner::take(o2.as_pointer()) })));
     let _dtor_t =

@@ -37,18 +37,18 @@ pub struct Counted {
 }
 impl Counted {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+        field!(this, value).write({ v });
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.as_pointer();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write(({ other.with(|__s| __s.value) } + 100));
     }
 }
 pub fn twice_0(v: Ptr<i64>) -> i64 {
-    return ((v.read()) * 2_i64);
+    return ({ (v.read()) } * 2_i64);
 }
 pub fn sum_1(p: Ptr<Pair>) -> i32 {
-    return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
+    return ({ { p.with(|__s| __s.first) } } + { { p.with(|__s| __s.second) } });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -58,10 +58,10 @@ fn main_0() -> i32 {
     let mut x: i32 = 1;
     let mut y: i32 = {
         x = 2;
-        (x + 1)
+        ({ x } + 1)
     };
-    assert!((x == 2));
-    assert!((y == 3));
+    assert!(({ x } == 2));
+    assert!(({ y } == 3));
     let mut z: i32 = {
         {
             1;
@@ -69,17 +69,19 @@ fn main_0() -> i32 {
         };
         3
     };
-    assert!((z == 3));
+    assert!(({ z } == 3));
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     let mut w: i32 = {
         {
-            (*counter.borrow_mut()).postfix_inc();
-            (*counter.borrow_mut()).postfix_inc()
-        };
-        (*counter.borrow())
+            {
+                (*counter.borrow_mut()).postfix_inc();
+                (*counter.borrow_mut()).postfix_inc()
+            };
+            (*counter.borrow())
+        }
     };
-    assert!(({ ((*counter.borrow()) == 2) }));
-    assert!((w == 2));
+    assert!(({ ({ (*counter.borrow()) } == 2) }));
+    assert!(({ w } == 2));
     let mut a: i32 = 0;
     let mut b: i32 = 0;
     if {
@@ -87,25 +89,20 @@ fn main_0() -> i32 {
             a = 1;
             b = 2
         };
-        ((a + b) > 0)
+        (({ a } + { b }) > 0)
     } {
-        assert!((a == 1));
-        assert!((b == 2));
+        assert!(({ a } == 1));
+        assert!(({ b } == 2));
     }
-    object!(v1, CxxVector<i32>, |v1| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (v1.clone()),
-            ((temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
-                    2
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
+        (v1.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     object!(
         v2,
         CxxVector<i32>,
@@ -118,14 +115,11 @@ fn main_0() -> i32 {
             .bind_lvalue_const()
         )
     );
-    {
-        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v2.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(3)))).bind_rvalue(),
-        )
-    };
-    assert!((a == 5));
+    CxxVector::push_back_rvalue(
+        (v2.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
+    );
+    assert!(({ a } == 5));
     assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
     let p1: Value<Pair> = Rc::new(RefCell::new(Pair {
@@ -137,14 +131,14 @@ fn main_0() -> i32 {
         (*p1.borrow())
     };
     p2.first = 10;
-    assert!(({ (*p1.borrow()).first } == 1));
-    assert!((p2.first == 10));
+    assert!(({ { (*p1.borrow()).first } } == 1));
+    assert!(({ p2.first } == 10));
     {
-        temporary!(__tmp_3: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_3 = Rc::new(RefCell::new((a as i64))));
-                twice_0(__tmp_3.as_pointer())
+                temporary!(__tmp_0 = Rc::new(RefCell::new(({ a } as i64))));
+                twice_0(__tmp_0.as_pointer())
             }) == 10_i64)
         )
     };
@@ -156,13 +150,13 @@ fn main_0() -> i32 {
             })
         }) == 3)
     );
-    assert!((a == 7));
+    assert!(({ a } == 7));
     object!(c, Counted, |c| {
         a = 8;
         Counted::constructor_1(c.clone(), 4)
     });
-    assert!((a == 8));
-    assert!(({ (*c.borrow()).value } == 4));
+    assert!(({ a } == 8));
+    assert!(({ { (*c.borrow()).value } } == 4));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

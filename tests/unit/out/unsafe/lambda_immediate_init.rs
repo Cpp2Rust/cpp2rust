@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn pick_0(mut x: i32) -> i32 {
-    return x;
+    return { x };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -46,14 +46,14 @@ pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
             let mut s: i32 = 0;
             {
                 let mut i: i32 = 1;
-                'loop_: while ((i) <= (4)) {
+                'loop_: while (({ i }) <= (4)) {
                     'for_body: {
-                        s += i;
+                        s += { i };
                     }
                     i.postfix_inc();
                 }
             }
-            return s;
+            return { s };
         }
     })
     .call()
@@ -77,8 +77,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((pick_0(1,)) == (1)));
     let mut s: S = <S>::default();
-    assert!(((s.k) == (4)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
+    assert!((({ s.k }) == (4)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) }) == (10)));
     let mut a: i32 = 2;
     let c: i32 = lambda!(
         {
@@ -86,12 +86,12 @@ unsafe fn main_0() -> i32 {
         },
         || -> i32 {
             (*a).postfix_inc();
-            return ((*a) * (10));
+            return (({ (*a) }) * (10));
         }
     )
     .call();
-    assert!(((c) == (30)));
-    assert!(((a) == (3)));
+    assert!((({ c }) == (30)));
+    assert!((({ a }) == (3)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

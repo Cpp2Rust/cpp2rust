@@ -14,31 +14,26 @@ fn main_0() -> i32 {
     object!(vec_, CxxVector<u32>, |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
-    {
-        temporary!(__tmp_0: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (vec_.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(67305985_u32)))).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (vec_.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(134678021_u32)))).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue(
+        (vec_.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(67305985_u32))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (vec_.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(134678021_u32))).as_pointer()).bind_rvalue(),
+    );
     let mut bytes: Ptr<u8> =
         CxxVector::data((vec_.as_pointer()).bind_lvalue()).reinterpret_cast::<u8>();
-    assert!((((elem!(bytes, 0).read()) as i32) == 1));
-    assert!((((elem!(bytes, 1).read()) as i32) == 2));
-    assert!((((elem!(bytes, 2).read()) as i32) == 3));
-    assert!((((elem!(bytes, 3).read()) as i32) == 4));
-    assert!((((elem!(bytes, 4).read()) as i32) == 5));
-    assert!((((elem!(bytes, 7).read()) as i32) == 8));
+    assert!((({ (elem!(bytes, 0).read()) } as i32) == 1));
+    assert!((({ (elem!(bytes, 1).read()) } as i32) == 2));
+    assert!((({ (elem!(bytes, 2).read()) } as i32) == 3));
+    assert!((({ (elem!(bytes, 3).read()) } as i32) == 4));
+    assert!((({ (elem!(bytes, 4).read()) } as i32) == 5));
+    assert!((({ (elem!(bytes, 7).read()) } as i32) == 8));
     elem!(bytes, 4).write(255_u8);
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) == 134678271_u32)
+        ({ (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) }
+            == 134678271_u32)
     );
     return 0;
 }

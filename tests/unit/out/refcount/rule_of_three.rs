@@ -35,12 +35,16 @@ pub struct Buffer {
 impl Buffer {
     pub fn constructor_1(this: Ptr<Self>, mut size: i32) {
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(size);
+        field!(this, size).write({ size });
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            'loop_: while ({ i } < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write(if (i < size) { i } else { -1_i32 });
+                    array_elem!(this, data, { i }).write(if ({ i } < { size }) {
+                        { i }
+                    } else {
+                        -1_i32
+                    });
                 }
                 i.prefix_inc();
             }
@@ -50,12 +54,12 @@ impl Buffer {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
         let o = o.as_pointer();
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(this, size).write({ o.with(|__s| __s.size) });
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            'loop_: while ({ i } < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, { i }).write({ (array_elem!(o, data, { i }).read()) });
                 }
                 i.prefix_inc();
             }
@@ -75,12 +79,12 @@ impl CopyAssignable for Buffer {
         if (this == (o)) {
             return (this).clone();
         }
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(this, size).write({ o.with(|__s| __s.size) });
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            'loop_: while ({ i } < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, { i }).write({ (array_elem!(o, data, { i }).read()) });
                 }
                 i.prefix_inc();
             }
@@ -93,14 +97,14 @@ pub fn sum_2(b: Ptr<Buffer>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { b.with(|__s| __s.size) }) {
+        'loop_: while ({ { i } } < { { b.with(|__s| __s.size) } }) {
             'for_body: {
-                s += (array_elem!(b, data, i).read());
+                s += { (array_elem!(b, data, { i }).read()) };
             }
             i.prefix_inc();
         }
     }
-    return s;
+    return { s };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -110,32 +114,43 @@ fn main_0() -> i32 {
     {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(a.as_pointer())));
-        assert!((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1));
+        assert!(
+            ({ alive_0.with(|rc| *rc.borrow()) } == 2)
+                && ({ copies_1.with(|rc| *rc.borrow()) } == 1)
+        );
         array_elem!(b.as_pointer(), data, 0).write(100);
-        assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
+        assert!(({ (array_elem!(a.as_pointer(), data, 0).read()) } == 0));
         object!(c, Buffer::constructor_1(2));
         assign!(c = a);
         assert!(
-            ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
+            ({ { (*c.borrow()).size } } == 4)
+                && ({ (array_elem!(c.as_pointer(), data, 3).read()) } == 3)
         );
-        assert!((alive_0.with(|rc| *rc.borrow()) == 3) && (copies_1.with(|rc| *rc.borrow()) == 2));
+        assert!(
+            ({ alive_0.with(|rc| *rc.borrow()) } == 3)
+                && ({ copies_1.with(|rc| *rc.borrow()) } == 2)
+        );
         assign!(c = c);
-        assert!((copies_1.with(|rc| *rc.borrow()) == 2));
+        assert!(({ copies_1.with(|rc| *rc.borrow()) } == 2));
         assert!((({ sum_2(a.as_pointer(),) }) == 6));
         assert!((({ sum_2(b.as_pointer(),) }) == 106));
         object!(d, Buffer::constructor_2(LvalueRef::bind(a.as_pointer())));
-        assert!((alive_0.with(|rc| *rc.borrow()) == 4) && (copies_1.with(|rc| *rc.borrow()) == 3));
         assert!(
-            ({ (*a.borrow()).size } == 4) && ((array_elem!(a.as_pointer(), data, 3).read()) == 3)
+            ({ alive_0.with(|rc| *rc.borrow()) } == 4)
+                && ({ copies_1.with(|rc| *rc.borrow()) } == 3)
+        );
+        assert!(
+            ({ { (*a.borrow()).size } } == 4)
+                && ({ (array_elem!(a.as_pointer(), data, 3).read()) } == 3)
         );
         assign!(d = b);
-        assert!((copies_1.with(|rc| *rc.borrow()) == 4));
+        assert!(({ copies_1.with(|rc| *rc.borrow()) } == 4));
         assert!(
-            ((array_elem!(b.as_pointer(), data, 0).read()) == 100)
-                && ((array_elem!(d.as_pointer(), data, 0).read()) == 100)
+            ({ (array_elem!(b.as_pointer(), data, 0).read()) } == 100)
+                && ({ (array_elem!(d.as_pointer(), data, 0).read()) } == 100)
         );
     }
-    assert!((alive_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ alive_0.with(|rc| *rc.borrow()) } == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

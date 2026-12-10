@@ -12,8 +12,8 @@ pub unsafe fn test_0() {
     let plain: *mut i32 = &mut x;
     let read_only: *const i32 = &x;
     (*plain) = 2;
-    assert!(((*read_only) == (2)));
-    assert!(((read_only) == ((&mut x as *mut i32).cast_const())));
+    assert!((({ (*read_only) }) == (2)));
+    assert!((({ read_only }) == ((&mut x as *mut i32).cast_const())));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -23,7 +23,7 @@ pub struct p5_3_reference_to_rvalue_Counter {
     pub count: i32,
 }
 pub unsafe fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
-    return p5_3_reference_to_rvalue_Counter { count: count };
+    return p5_3_reference_to_rvalue_Counter { count: { count } };
 }
 pub unsafe fn test_2() {
     temporary!(__tmp_0: p5_3_reference_to_rvalue_Counter = ZeroInitialization::zero_init());
@@ -31,15 +31,15 @@ pub unsafe fn test_2() {
     temporary!(__tmp_1: p5_3_reference_to_rvalue_Counter = ZeroInitialization::zero_init());
     let owned: *mut p5_3_reference_to_rvalue_Counter = temporary!(__tmp_1 = make_1(4,));
     (*owned).count += 1;
-    assert!((((*kept).count) == (3)));
-    assert!((((*owned).count) == (5)));
+    assert!((({ (*kept).count }) == (3)));
+    assert!((({ (*owned).count }) == (5)));
     temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
     let number: *const i32 = temporary!(__tmp_2 = 7);
     temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
     let temporary: *mut i32 = temporary!(__tmp_3 = 8);
     (*temporary) += 1;
-    assert!(((*number) == (7)));
-    assert!(((*temporary) == (9)));
+    assert!((({ (*number) }) == (7)));
+    assert!((({ (*temporary) }) == (9)));
 }
 pub unsafe fn which_3(_a0: *mut i32) -> i32 {
     return 1;
@@ -90,8 +90,8 @@ pub unsafe fn test_10() {
     let mut x: i32 = 1;
     let moved: *mut i32 = &mut x;
     (*moved) = 6;
-    assert!(((x) == (6)));
-    assert!(((moved) == (&mut x as *mut i32)));
+    assert!((({ x }) == (6)));
+    assert!((({ moved }) == (&mut x as *mut i32)));
 }
 pub fn main() {
     unsafe {

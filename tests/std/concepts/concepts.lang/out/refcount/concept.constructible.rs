@@ -17,7 +17,7 @@ pub struct p1_constructible_from_Meters {
 }
 impl p1_constructible_from_Meters {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+        field!(this, value).write({ v });
     }
 }
 #[derive(TypeTraits)]
@@ -32,7 +32,7 @@ pub struct p1_constructible_from_Ratio {
 }
 impl p1_constructible_from_Ratio {
     pub fn to_i32(this: Ptr<Self>) -> i32 {
-        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
+        return ({ this.with(|__s| __s.numerator) } / { this.with(|__s| __s.denominator) });
     }
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
@@ -57,7 +57,7 @@ pub fn test_0() {
                     (converted.clone()).with(|__p| __p.0.as_pointer()),
                     ((*source.borrow()).0.as_pointer(),),
                 );
-                p1_constructible_from_Meters::constructor_1(__return.clone(), (__arg0.read()));
+                p1_constructible_from_Meters::constructor_1(__return.clone(), { (__arg0.read()) });
             };
             {
                 let (__return, (__arg0,)) = (
@@ -70,8 +70,8 @@ pub fn test_0() {
     );
     assert!(
         ({
-            ({ (*(*converted.borrow()).0.borrow()).value } == 2)
-                && ((*(*converted.borrow()).1.borrow()) == 3)
+            ({ { (*(*converted.borrow()).0.borrow()).value } } == 2)
+                && ({ (*(*converted.borrow()).1.borrow()) } == 3)
         })
     );
 }
@@ -89,11 +89,11 @@ pub struct p1_copy_constructible_NonConstCopy {
 }
 impl p1_copy_constructible_NonConstCopy {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+        field!(this, value).write({ v });
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<p1_copy_constructible_NonConstCopy>) {
         let other = other.as_pointer();
-        field!(this, value).write((other.with(|__s| __s.value) + 1));
+        field!(this, value).write(({ other.with(|__s| __s.value) } + 1));
     }
 }
 const _: () = assert!(
@@ -114,7 +114,7 @@ pub fn test_1() {
         copy,
         p1_copy_constructible_NonConstCopy::constructor_2(LvalueRef::bind(original.as_pointer()))
     );
-    assert!(({ (*copy.borrow()).value } == 2));
+    assert!(({ { (*copy.borrow()).value } } == 2));
 }
 pub fn main() {
     __cpp2rust_init_globals();

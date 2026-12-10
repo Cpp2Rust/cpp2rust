@@ -19,17 +19,17 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub unsafe fn insert(this: *mut Self, mut v: i32) {
-        let mut i: i32 = (*this).size;
-        'loop_: while ((i) > (0))
+        let mut i: i32 = { (*this).size };
+        'loop_: while (({ i }) > (0))
             && ({
-                let _b: i32 = (*this).items[((i) - (1)) as usize];
-                (*this).cmp.call(v, _b)
+                let _b: i32 = { (*this).items[(({ i }) - (1)) as usize] };
+                (*this).cmp.call({ v }, _b)
             })
         {
-            (*this).items[(i) as usize] = (*this).items[((i) - (1)) as usize];
+            (*this).items[({ i }) as usize] = { (*this).items[(({ i }) - (1)) as usize] };
             i.postfix_dec();
         }
-        (*this).items[(i) as usize] = v;
+        (*this).items[({ i }) as usize] = { v };
         (*this).size.postfix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -38,7 +38,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         (&raw mut (*this).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 unsafe {
-                    return ((a) > (b));
+                    return (({ a }) > ({ b }));
                 }
             },
         ));
@@ -56,17 +56,17 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub unsafe fn insert(this: *mut Self, mut v: i32) {
-        let mut i: i32 = (*this).size;
-        'loop_: while ((i) > (0))
+        let mut i: i32 = { (*this).size };
+        'loop_: while (({ i }) > (0))
             && ({
-                let _b: i32 = (*this).items[((i) - (1)) as usize];
-                (*this).cmp.call(v, _b)
+                let _b: i32 = { (*this).items[(({ i }) - (1)) as usize] };
+                (*this).cmp.call({ v }, _b)
             })
         {
-            (*this).items[(i) as usize] = (*this).items[((i) - (1)) as usize];
+            (*this).items[({ i }) as usize] = { (*this).items[(({ i }) - (1)) as usize] };
             i.postfix_dec();
         }
-        (*this).items[(i) as usize] = v;
+        (*this).items[({ i }) as usize] = { v };
         (*this).size.postfix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -75,7 +75,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         (&raw mut (*this).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 unsafe {
-                    return ((a) < (b));
+                    return (({ a }) < ({ b }));
                 }
             },
         ));
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     let mut greater: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) > (b));
+                return (({ a }) > ({ b }));
             }
         });
     object!(
@@ -101,9 +101,9 @@ unsafe fn main_0() -> i32 {
     Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 2);
     Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 7);
     Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 4);
-    assert!(((desc.items[(0) as usize]) == (7)));
-    assert!(((desc.items[(1) as usize]) == (4)));
-    assert!(((desc.items[(2) as usize]) == (2)));
+    assert!((({ desc.items[(0) as usize] }) == (7)));
+    assert!((({ desc.items[(1) as usize] }) == (4)));
+    assert!((({ desc.items[(2) as usize] }) == (2)));
     object!(
         asc,
         Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::constructor_1()
@@ -111,13 +111,13 @@ unsafe fn main_0() -> i32 {
     Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 2);
     Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 7);
     Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 4);
-    assert!(((asc.items[(0) as usize]) == (2)));
-    assert!(((asc.items[(1) as usize]) == (4)));
-    assert!(((asc.items[(2) as usize]) == (7)));
+    assert!((({ asc.items[(0) as usize] }) == (2)));
+    assert!((({ asc.items[(1) as usize] }) == (4)));
+    assert!((({ asc.items[(2) as usize] }) == (7)));
     let mut fresh: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) > (b));
+                return (({ a }) > ({ b }));
             }
         });
     assert!((fresh.call(3, 1,) as bool));
@@ -125,7 +125,7 @@ unsafe fn main_0() -> i32 {
     let mut assigned: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) > (b));
+                return (({ a }) > ({ b }));
             }
         });
     assigned = (greater).clone();
@@ -133,7 +133,7 @@ unsafe fn main_0() -> i32 {
     let mut less: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
-                return ((a) < (b));
+                return (({ a }) < ({ b }));
             }
         });
     assert!((less.call(1, 3,) as bool));

@@ -17,7 +17,7 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 1;
     let mut p: *mut i32 = (&mut x as *mut i32);
     {
-        let __p = p;
+        let __p = { p };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }

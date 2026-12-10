@@ -688,6 +688,11 @@ bool HasReceiver(clang::Expr *expr);
 std::optional<clang::QualType> GetParamType(clang::Expr *expr,
                                             unsigned arg_idx);
 
+bool IsUserCall(clang::ASTContext &ctx, const clang::Expr *expr);
+
+bool CallCanReturnArg(clang::ASTContext &ctx, clang::Expr *expr,
+                      unsigned arg_idx);
+
 std::optional<clang::QualType> GetParamImplicitConvertTarget(clang::Expr *expr,
                                                              unsigned arg_idx);
 

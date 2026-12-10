@@ -61,7 +61,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let buf: Value<Box<[u8]>> = Rc::new(RefCell::new((0..64).map(|_| 0_u8).collect::<Box<[u8]>>()));
-    let p: Value<Box<[packed]>> = Rc::new(RefCell::new(Box::new([
+    let p: Value<Box<[packed]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         packed {
             a: 1,
             b: 2_i8,
@@ -81,7 +81,9 @@ fn main_0() -> i32 {
         (__tmp_0).clone()
     };
     assert!(
-        ({ (((*buf.borrow())[((8usize as usize).wrapping_add(4_usize)) as usize] as i32) == 6) })
+        ({
+            (({ (*buf.borrow())[((8usize as usize).wrapping_add(4_usize)) as usize] } as i32) == 6)
+        })
     );
     let p2: Value<Box<[packed]>> = Rc::new(RefCell::new(
         (0..2)
@@ -94,12 +96,12 @@ fn main_0() -> i32 {
         (__tmp_1).clone()
     };
     assert!(
-        (((({ (*p2.borrow())[(1) as usize].a } == 5)
-            && (({ (*p2.borrow())[(1) as usize].b } as i32) == 6))
-            && (({ (*p2.borrow())[(1) as usize].c } as i32) == 7))
-            && (({ (*p2.borrow())[(1) as usize].d } as i32) == 8))
+        (((({ { (*p2.borrow())[(1) as usize].a } } == 5)
+            && (({ { (*p2.borrow())[(1) as usize].b } } as i32) == 6))
+            && (({ { (*p2.borrow())[(1) as usize].c } } as i32) == 7))
+            && (({ { (*p2.borrow())[(1) as usize].d } } as i32) == 8))
     );
-    let r: Value<Box<[reordered]>> = Rc::new(RefCell::new(Box::new([
+    let r: Value<Box<[reordered]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         reordered {
             a: 1_i8,
             b: 2,
@@ -117,7 +119,9 @@ fn main_0() -> i32 {
         (__tmp_2).clone()
     };
     assert!(
-        ({ (((*buf.borrow())[((12usize as usize).wrapping_add(8_usize)) as usize] as i32) == 6) })
+        ({
+            (({ (*buf.borrow())[((12usize as usize).wrapping_add(8_usize)) as usize] } as i32) == 6)
+        })
     );
     let r2: Value<Box<[reordered]>> = Rc::new(RefCell::new(
         (0..2)
@@ -130,11 +134,11 @@ fn main_0() -> i32 {
         (__tmp_3).clone()
     };
     assert!(
-        (((({ (*r2.borrow())[(1) as usize].a } as i32) == 4)
-            && ({ (*r2.borrow())[(1) as usize].b } == 5))
-            && (({ (*r2.borrow())[(1) as usize].c } as i32) == 6))
+        (((({ { (*r2.borrow())[(1) as usize].a } } as i32) == 4)
+            && ({ { (*r2.borrow())[(1) as usize].b } } == 5))
+            && (({ { (*r2.borrow())[(1) as usize].c } } as i32) == 6))
     );
-    let n: Value<Box<[nested]>> = Rc::new(RefCell::new(Box::new([
+    let n: Value<Box<[nested]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         nested {
             t: tail {
                 a: 1_i8,
@@ -156,7 +160,10 @@ fn main_0() -> i32 {
         (__tmp_4).clone()
     };
     assert!(
-        ({ (((*buf.borrow())[((24usize as usize).wrapping_add(16_usize)) as usize] as i32) == 6) })
+        ({
+            (({ (*buf.borrow())[((24usize as usize).wrapping_add(16_usize)) as usize] } as i32)
+                == 6)
+        })
     );
     let n2: Value<Box<[nested]>> = Rc::new(RefCell::new(
         (0..2)
@@ -169,11 +176,11 @@ fn main_0() -> i32 {
         (__tmp_5).clone()
     };
     assert!(
-        (((({ (*n2.borrow())[(1) as usize].t.a } as i32) == 4)
-            && ({ (*n2.borrow())[(1) as usize].t.b } == 5.5_f64))
-            && (({ (*n2.borrow())[(1) as usize].c } as i32) == 6))
+        (((({ { (*n2.borrow())[(1) as usize].t.a } } as i32) == 4)
+            && ({ { (*n2.borrow())[(1) as usize].t.b } } == 5.5_f64))
+            && (({ { (*n2.borrow())[(1) as usize].c } } as i32) == 6))
     );
-    let a: Value<Box<[array]>> = Rc::new(RefCell::new(Box::new([
+    let a: Value<Box<[array]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         array {
             name: i8::array_from_literal(b"ab\0"),
             x: 1,
@@ -190,7 +197,7 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*buf.borrow())[((8usize as usize).wrapping_add(1_usize)) as usize] as i32)
+            (({ (*buf.borrow())[((8usize as usize).wrapping_add(1_usize)) as usize] } as i32)
                 == ('d' as i32))
         })
     );
@@ -203,9 +210,9 @@ fn main_0() -> i32 {
         (__tmp_7).clone()
     };
     assert!(
-        (((((array_elem!(a2.decay().offset(1), name, 1).read()) as i32) == ('d' as i32))
-            && (((array_elem!(a2.decay().offset(1), name, 2).read()) as i32) == 0))
-            && ({ (*a2.borrow())[(1) as usize].x } == 2))
+        (((({ (array_elem!(a2.decay().offset(1), name, 1).read()) } as i32) == ('d' as i32))
+            && (({ (array_elem!(a2.decay().offset(1), name, 2).read()) } as i32) == 0))
+            && ({ { (*a2.borrow())[(1) as usize].x } } == 2))
     );
     return 0;
 }

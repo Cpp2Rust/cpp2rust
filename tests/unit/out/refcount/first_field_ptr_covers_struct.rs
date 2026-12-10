@@ -43,9 +43,9 @@ fn main_0() -> i32 {
         (__tmp_0).clone()
     };
     assert!(
-        ((((p.with(|__s| __s.x) == 1) && ((p.with(|__s| __s.in_.a) as i32) == 2))
-            && ((p.with(|__s| __s.in_.b) as i32) == 3))
-            && (p.with(|__s| __s.z) == 4))
+        (((({ p.with(|__s| __s.x) } == 1) && (({ p.with(|__s| __s.in_.a) } as i32) == 2))
+            && (({ p.with(|__s| __s.in_.b) } as i32) == 3))
+            && ({ p.with(|__s| __s.z) } == 4))
     );
     let n: Value<In> = Rc::new(RefCell::new(In { a: 5_i16, b: 6_i16 }));
     {
@@ -54,21 +54,21 @@ fn main_0() -> i32 {
         (__tmp_1).clone()
     };
     assert!(
-        ((((p.with(|__s| __s.x) == 1) && ((p.with(|__s| __s.in_.a) as i32) == 5))
-            && ((p.with(|__s| __s.in_.b) as i32) == 6))
-            && (p.with(|__s| __s.z) == 4))
+        (((({ p.with(|__s| __s.x) } == 1) && (({ p.with(|__s| __s.in_.a) } as i32) == 5))
+            && (({ p.with(|__s| __s.in_.b) } as i32) == 6))
+            && ({ p.with(|__s| __s.z) } == 4))
     );
     let mut bz: Ptr<u8> = (field_ptr!(p, z)).reinterpret_cast::<u8>();
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while ({ i } < 4) {
             'for_body: {
-                elem!(bz, i).write(1_u8);
+                elem!(bz, { i }).write(1_u8);
             }
             i.postfix_inc();
         }
     }
-    assert!(((p.with(|__s| __s.z) == 16843009) && ((p.with(|__s| __s.in_.b) as i32) == 6)));
+    assert!((({ p.with(|__s| __s.z) } == 16843009) && (({ p.with(|__s| __s.in_.b) } as i32) == 6)));
     libcc2rs::c_free((p).to_any());
     return 0;
 }

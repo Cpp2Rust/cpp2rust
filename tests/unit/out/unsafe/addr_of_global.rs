@@ -47,17 +47,25 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(0) as usize]).value) == (1))
+        (({
+            (*{ (*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(0) as usize] }).value
+        }) == (1))
     );
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(1) as usize]).value) == (2))
+        (({
+            (*{ (*std::cell::LazyCell::force_mut(&mut *&raw mut items_3))[(1) as usize] }).value
+        }) == (2))
     );
-    assert!((((*(*std::cell::LazyCell::force_mut(&mut *&raw mut obj_4)).p).value) == (42)));
+    assert!((({ (*{ (*std::cell::LazyCell::force_mut(&mut *&raw mut obj_4)).p }).value }) == (42)));
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(0) as usize]).value) == (1))
+        (({
+            (*{ (*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(0) as usize] }).value
+        }) == (1))
     );
     assert!(
-        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(1) as usize]).value) == (2))
+        (({
+            (*{ (*std::cell::LazyCell::force_mut(&mut *&raw mut cache_5))[(1) as usize] }).value
+        }) == (2))
     );
     return 0;
 }

@@ -25,22 +25,22 @@ pub struct p1_each_relation_is_an_operator_Score {
 }
 impl p1_each_relation_is_an_operator_Score {
     pub fn operator_eq(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        return ({ this.with(|__s| __s.points) } == { other.with(|__s| __s.points) });
+        return ({ { this.with(|__s| __s.points) } } == { { other.with(|__s| __s.points) } });
     }
     pub fn operator_lt(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        return ({ this.with(|__s| __s.points) } < { other.with(|__s| __s.points) });
+        return ({ { this.with(|__s| __s.points) } } < { { other.with(|__s| __s.points) } });
     }
     pub fn operator_gt(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
         (*greater_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ this.with(|__s| __s.points) } > { other.with(|__s| __s.points) });
+        return ({ { this.with(|__s| __s.points) } } > { { other.with(|__s| __s.points) } });
     }
     pub fn operator_le(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
         (*less_equal_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ this.with(|__s| __s.points) } <= { other.with(|__s| __s.points) });
+        return ({ { this.with(|__s| __s.points) } } <= { { other.with(|__s| __s.points) } });
     }
     pub fn operator_ge(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
         (*greater_equal_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
+        return ({ { this.with(|__s| __s.points) } } >= { { other.with(|__s| __s.points) } });
     }
 }
 operators!(
@@ -103,9 +103,9 @@ pub fn test_3() {
             p1_each_relation_is_an_operator_Score::operator_ge(low.as_pointer(), high.as_pointer())
         })
     );
-    assert!((greater_calls_0.with(|rc| *rc.borrow()) == 1));
-    assert!((less_equal_calls_1.with(|rc| *rc.borrow()) == 2));
-    assert!((greater_equal_calls_2.with(|rc| *rc.borrow()) == 2));
+    assert!(({ greater_calls_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ less_equal_calls_1.with(|rc| *rc.borrow()) } == 2));
+    assert!(({ greater_equal_calls_2.with(|rc| *rc.borrow()) } == 2));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -118,15 +118,15 @@ pub struct p1_relations_from_three_way_Level {
 }
 impl p1_relations_from_three_way_Level {
     pub fn operator_eq(this: Ptr<Self>, other: Ptr<p1_relations_from_three_way_Level>) -> bool {
-        return ({ this.with(|__s| __s.depth) } == { other.with(|__s| __s.depth) });
+        return ({ { this.with(|__s| __s.depth) } } == { { other.with(|__s| __s.depth) } });
     }
     pub fn operator_cmp(
         this: Ptr<Self>,
         other: Ptr<p1_relations_from_three_way_Level>,
     ) -> libcc2rs::StrongOrdering {
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(this.with(|__s| __s.depth)),
-            &(other.with(|__s| __s.depth)),
+            &({ this.with(|__s| __s.depth) }),
+            &({ other.with(|__s| __s.depth) }),
         ));
     }
 }
@@ -223,8 +223,8 @@ impl p1_operator_preferred_over_three_way_Level {
         other: Ptr<p1_operator_preferred_over_three_way_Level>,
     ) -> libcc2rs::StrongOrdering {
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(this.with(|__s| __s.depth)),
-            &(other.with(|__s| __s.depth)),
+            &({ this.with(|__s| __s.depth) }),
+            &({ other.with(|__s| __s.depth) }),
         ));
     }
     pub fn operator_gt(
@@ -232,7 +232,7 @@ impl p1_operator_preferred_over_three_way_Level {
         other: Ptr<p1_operator_preferred_over_three_way_Level>,
     ) -> bool {
         (*greater_calls_5.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
+        return ({ { this.with(|__s| __s.depth) } } > { { other.with(|__s| __s.depth) } });
     }
 }
 operators!(
@@ -293,7 +293,7 @@ pub fn test_6() {
             )
         })
     );
-    assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
+    assert!(({ greater_calls_5.with(|rc| *rc.borrow()) } == 1));
     assert!(libcc2rs::is_lt(
         ({
             p1_operator_preferred_over_three_way_Level::operator_cmp(
@@ -310,7 +310,7 @@ pub fn test_6() {
             )
         })
     ));
-    assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
+    assert!(({ greater_calls_5.with(|rc| *rc.borrow()) } == 1));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -322,10 +322,10 @@ pub struct p1_some_relations_Deadline {
 }
 impl p1_some_relations_Deadline {
     pub fn operator_gt(this: Ptr<Self>, other: Ptr<p1_some_relations_Deadline>) -> bool {
-        return ({ this.with(|__s| __s.day) } > { other.with(|__s| __s.day) });
+        return ({ { this.with(|__s| __s.day) } } > { { other.with(|__s| __s.day) } });
     }
     pub fn operator_le(this: Ptr<Self>, other: Ptr<p1_some_relations_Deadline>) -> bool {
-        return ({ this.with(|__s| __s.day) } <= { other.with(|__s| __s.day) });
+        return ({ { this.with(|__s| __s.day) } } <= { { other.with(|__s| __s.day) } });
     }
 }
 operators!(
@@ -358,10 +358,10 @@ pub struct p1_one_direction_with_other_type_Temperature {
 }
 impl p1_one_direction_with_other_type_Temperature {
     pub fn operator_lt(this: Ptr<Self>, other: Ptr<i32>) -> bool {
-        return ({ this.with(|__s| __s.degrees) } < { (other.read()) });
+        return ({ { this.with(|__s| __s.degrees) } } < { { (other.read()) } });
     }
     pub fn operator_ge(this: Ptr<Self>, other: Ptr<i32>) -> bool {
-        return ({ this.with(|__s| __s.degrees) } >= { (other.read()) });
+        return ({ { this.with(|__s| __s.degrees) } } >= { { (other.read()) } });
     }
 }
 operators!(

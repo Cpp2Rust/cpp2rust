@@ -16,11 +16,11 @@ pub fn retry_0(mut n: i32) -> i32 {
         }
         'again: {
             count += 1;
-            acc += n;
-            if (count < 3) {
+            acc += { n };
+            if ({ count } < 3) {
                 goto!('again);
             }
-            return acc;
+            return { acc };
         }
     });
     panic!("ub: non-void function does not return a value")

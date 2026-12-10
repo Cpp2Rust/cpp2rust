@@ -24,7 +24,7 @@ unsafe fn main_0() -> i32 {
         (c"irrelevant-file".as_ptr().cast_mut()).cast_const(),
         (c"r".as_ptr().cast_mut()).cast_const(),
     );
-    assert!(((fp).is_null()));
+    assert!((({ fp }).is_null()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

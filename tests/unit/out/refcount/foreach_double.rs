@@ -14,46 +14,40 @@ fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    {
-        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(2)))).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(3)))).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
+    );
     let mut square: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut e1: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                .as_pointer()
-                .read());
+            let mut e1: i32 = {
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                    .as_pointer()
+                    .read())
+            };
             {
                 'loop_: for __begin2 in Iterator::new(
                     CxxVector::begin((v.as_pointer()).bind_lvalue()),
                     CxxVector::end((v.as_pointer()).bind_lvalue()),
                 ) {
-                    let mut e2: i32 =
+                    let mut e2: i32 = {
                         (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer()
-                            .read());
-                    square += (e1 * e2);
+                            .read())
+                    };
+                    square += ({ e1 } * { e2 });
                 }
             }
         }
@@ -73,7 +67,7 @@ fn main_0() -> i32 {
                     let e2: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += ({ (e1.read()) } * { (e2.read()) });
+                    square += ({ { (e1.read()) } } * { { (e2.read()) } });
                 }
             }
         }
@@ -93,7 +87,7 @@ fn main_0() -> i32 {
                     let e2: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += ({ (e1.read()) } * { (e2.read()) });
+                    square += ({ { (e1.read()) } } * { { (e2.read()) } });
                 }
             }
         }
@@ -113,7 +107,7 @@ fn main_0() -> i32 {
                     let e2: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += ({ (e1.read()) } * { (e2.read()) });
+                    square += ({ { (e1.read()) } } * { { (e2.read()) } });
                 }
             }
         }
@@ -157,12 +151,12 @@ fn main_0() -> i32 {
                     let col: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += (col.read());
+                    square += { (col.read()) };
                 }
             }
         }
     }
-    assert!((square == 144));
+    assert!(({ square } == 144));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

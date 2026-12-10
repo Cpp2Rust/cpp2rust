@@ -21,7 +21,7 @@ impl A {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
 }
 impl Default for A {
@@ -57,20 +57,20 @@ pub struct NoDefault {
 }
 impl NoDefault {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
 }
 pub unsafe fn used_0(mut x: A) -> i32 {
-    return x.v;
+    return { x.v };
 }
 pub unsafe fn used_1(mut x: B) -> i32 {
-    return x.v;
+    return { x.v };
 }
 pub unsafe fn scaled_2(mut x: A, mut n: i32) -> i32 {
-    return ((x.v) * (n));
+    return (({ x.v }) * ({ n }));
 }
 pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
-    return x.v;
+    return { x.v };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -82,10 +82,10 @@ pub struct S_NoDefault_ {
 }
 impl S_NoDefault_ {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
     pub unsafe fn get(this: *const Self, mut t: NoDefault) -> i32 {
-        return (((*this).v) + (t.v));
+        return (({ (*this).v }) + ({ t.v }));
     }
 }
 pub fn main() {

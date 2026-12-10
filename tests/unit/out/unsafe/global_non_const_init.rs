@@ -8,11 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn next_0() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1)).prefix_inc());
+    return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1)).prefix_inc()) };
 }
 static mut counter_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn marker_2(mut tag: u8) -> u8 {
-    return ((((tag as i32) << (3)) | (2)) as u8);
+    return (((({ tag } as i32) << (3)) | (2)) as u8);
 }
 pub static mut signature_3: std::cell::LazyCell<[u8; 3]> =
     std::cell::LazyCell::new(|| unsafe { [marker_2(1_u8), 4_u8, (('B' as libc::c_char) as u8)] });
@@ -21,7 +21,7 @@ pub static mut single_4: std::cell::LazyCell<u8> =
 pub static mut from_call_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { next_0() });
 pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    ((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) + (1))
+    (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) }) + (1))
 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -37,7 +37,7 @@ impl Ctor {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut x: i32) {
-        (&raw mut (*this).v).write(x);
+        (&raw mut (*this).v).write({ x });
     }
 }
 impl Default for Ctor {
@@ -83,8 +83,8 @@ pub struct Holder {}
 pub static mut member_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { next_0() });
 pub unsafe fn local_static_12() -> i32 {
-    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut once_13))
-        + ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_ctor_14)).v));
+    return (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut once_13)) })
+        + ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut local_ctor_14)).v }));
 }
 static mut once_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { next_0() });
 static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
@@ -125,18 +125,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut signature_3))[(0) as usize] as i32)
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut signature_3))[(0) as usize] } as i32)
             == (10))
     );
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut signature_3))[(1) as usize] as i32)
+        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut signature_3))[(1) as usize] } as i32)
             == (4))
     );
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut single_4)) as i32) == (18)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut depends_on_call_6)) == (2)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut default_ctor_7)).v) == (2)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut arg_ctor_8)).v) == (7)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut single_4)) } as i32) == (18)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) }) == (1)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut depends_on_call_6)) }) == (2)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut default_ctor_7)).v }) == (2)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut arg_ctor_8)).v }) == (7)));
     assert!(
         (*std::cell::LazyCell::force_mut(&mut *&raw mut str_9)) == {
             std::slice::from_raw_parts(
@@ -146,13 +146,13 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         }
     );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_10)) == (3)));
-    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut inline_member_11)).v) == (5)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut member_10)) }) == (3)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut inline_member_11)).v }) == (5)));
     assert!(((local_static_12()) == (7)));
     assert!(((local_static_12()) == (7)));
     (*Singleton::instance()).hits.postfix_inc();
     (*Singleton::instance()).hits.postfix_inc();
-    assert!((((*Singleton::instance()).hits) == (2)));
+    assert!((({ (*Singleton::instance()).hits }) == (2)));
     assert!(((Singleton::instance()) == (Singleton::instance())));
     return 0;
 }

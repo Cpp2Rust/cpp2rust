@@ -26,22 +26,22 @@ impl Tracked {
         this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write({ o.with(|__s| __s.v) });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_4(this: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write({ o.with(|__s| __s.v) });
     }
 }
 impl CopyAssignable for Tracked {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write({ o.with(|__s| __s.v) });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
@@ -49,7 +49,7 @@ impl CopyAssignable for Tracked {
 impl MoveAssignable for Tracked {
     fn move_assign(this: Ptr<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write({ o.with(|__s| __s.v) });
         return (this).clone();
     }
 }
@@ -63,10 +63,10 @@ impl Default for Tracked {
     }
 }
 pub fn operator_lt_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
-    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+    return ({ { a.with(|__s| __s.v) } } < { { b.with(|__s| __s.v) } });
 }
 pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
-    return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
+    return ({ { a.with(|__s| __s.v) } } > { { b.with(|__s| __s.v) } });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -81,7 +81,7 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
     }
 }
 operators!(
@@ -89,7 +89,7 @@ operators!(
     is_less = |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
-    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+    return ({ { a.with(|__s| __s.v) } } < { { b.with(|__s| __s.v) } });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -161,13 +161,13 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        (((({ (*arr.borrow())[(0) as usize].v } == 1)
-            && ({ (*arr.borrow())[(1) as usize].v } == 1))
-            && ({ (*arr.borrow())[(2) as usize].v } == 3))
-            && ({ (*arr.borrow())[(3) as usize].v } == 4))
-            && ({ (*arr.borrow())[(4) as usize].v } == 5)
+        (((({ { (*arr.borrow())[(0) as usize].v } } == 1)
+            && ({ { (*arr.borrow())[(1) as usize].v } } == 1))
+            && ({ { (*arr.borrow())[(2) as usize].v } } == 3))
+            && ({ { (*arr.borrow())[(3) as usize].v } } == 4))
+            && ({ { (*arr.borrow())[(4) as usize].v } } == 5)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     object!(vec_, CxxVector<Tracked>, |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
@@ -175,7 +175,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 2);
+            Tracked::constructor_2(__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -187,7 +187,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 7);
+            Tracked::constructor_2(__v.as_pointer(), { 7 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -199,7 +199,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
+            Tracked::constructor_2(__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -211,7 +211,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 8);
+            Tracked::constructor_2(__v.as_pointer(), { 8 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -247,15 +247,19 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
-                == 2))
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
-                == 7))
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
-                == 8)
+        ((({ CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) }
+            == 1)
+            && ({
+                CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
+            } == 2))
+            && ({
+                CxxVector::element((vec_.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
+            } == 7))
+            && ({
+                CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
+            } == 8)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     {
         let __first: Value<RandomAccessIterator<Tracked>> = Rc::new(RefCell::new(
             CxxVector::begin((vec_.as_pointer()).bind_lvalue()),
@@ -293,11 +297,12 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 8)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
-                == 1)
+        ({ CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) } == 8)
+            && ({
+                CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
+            } == 1)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     {
         let __first: Value<RandomAccessIterator<Tracked>> = Rc::new(RefCell::new(
             CxxVector::begin((vec_.as_pointer()).bind_lvalue()),
@@ -327,7 +332,7 @@ fn main_0() -> i32 {
             if FnPtr::<fn(Ptr<Tracked>, Ptr<Tracked>) -> bool>::new(
                 |a: Ptr<Tracked>, b: Ptr<Tracked>| -> bool {
                     {
-                        return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+                        return ({ { a.with(|__s| __s.v) } } < { { b.with(|__s| __s.v) } });
                     }
                 },
             )
@@ -337,7 +342,7 @@ fn main_0() -> i32 {
             } else if FnPtr::<fn(Ptr<Tracked>, Ptr<Tracked>) -> bool>::new(
                 |a: Ptr<Tracked>, b: Ptr<Tracked>| -> bool {
                     {
-                        return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+                        return ({ { a.with(|__s| __s.v) } } < { { b.with(|__s| __s.v) } });
                     }
                 },
             )
@@ -351,11 +356,12 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
-                == 8)
+        ({ CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) } == 1)
+            && ({
+                CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
+            } == 8)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<Tracked> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -411,13 +417,16 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
-                == 8))
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
-                == 2)
+        (({ CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) }
+            == 1)
+            && ({
+                CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
+            } == 8))
+            && ({
+                CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
+            } == 2)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
@@ -429,7 +438,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
+            Tracked::constructor_2(__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -441,7 +450,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 2);
+            Tracked::constructor_2(__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -453,7 +462,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 3);
+            Tracked::constructor_2(__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -491,7 +500,7 @@ fn main_0() -> i32 {
             && (CxxVector::size((field_ptr!(bags.decay().offset(2), items)).bind_lvalue_const())
                 == 2_usize)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::constructor(
         (bag_vec.clone()),
         (3_usize,)
@@ -499,7 +508,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 4);
+            Tracked::constructor_2(__v.as_pointer(), { 4 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -515,7 +524,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 5);
+            Tracked::constructor_2(__v.as_pointer(), { 5 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -531,7 +540,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 6);
+            Tracked::constructor_2(__v.as_pointer(), { 6 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -584,18 +593,19 @@ fn main_0() -> i32 {
             ))
             .bind_lvalue_const()
         ) == 1_usize))
-            && (CxxVector::element(
-                (field_ptr!(
-                    CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 2_usize),
-                    items
-                ))
-                .bind_lvalue(),
-                1_usize
-            )
-            .with(|__s| __s.v)
-                == 5)
+            && ({
+                CxxVector::element(
+                    (field_ptr!(
+                        CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 2_usize),
+                        items
+                    ))
+                    .bind_lvalue(),
+                    1_usize,
+                )
+                .with(|__s| __s.v)
+            } == 5)
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<Bag> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_4: Value<RandomAccessIterator<Bag> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -726,7 +736,7 @@ fn main_0() -> i32 {
             bags.decay().offset(0)
         }) == (bags.decay().offset(2)))
     );
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_bag_map = std::mem::DropGuard::new(bag_map.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
@@ -750,52 +760,47 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_10: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((*(*Indirection::indirection(
-                (temporary!(
-                    __tmp_10 = Rc::new(RefCell::new(bag_map.as_pointer().with(
-                        |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
-                            __m.find(&bags.decay().offset(2))
-                        }
-                    )))
-                ))
-                .bind_lvalue_const()
-            )
-            .as_pointer()
-            .upgrade()
-            .deref())
-            .1
-            .borrow())
-                == 2)
+            ({
+                (*(*Indirection::indirection(
+                    (temporary!(
+                        __tmp_10 = Rc::new(RefCell::new(bag_map.as_pointer().with(
+                            |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
+                                __m.find(&bags.decay().offset(2))
+                            }
+                        )))
+                    ))
+                    .bind_lvalue_const(),
+                )
+                .as_pointer()
+                .upgrade()
+                .deref())
+                .1
+                .borrow())
+            } == 2)
         )
     };
-    {
-        temporary!(__tmp_11: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_12: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(Cpp17EqualityComparable::is_equal(
-            (temporary!(
-                __tmp_11 = Rc::new(RefCell::new(bag_map.as_pointer().with(
-                    |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1))
-                )))
-            ))
-            .bind_lvalue_const(),
-            (temporary!(
-                __tmp_12 = Rc::new(RefCell::new(
-                    bag_map
-                        .as_pointer()
-                        .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.end())
-                ))
-            ))
-            .bind_lvalue_const()
-        ))
-    };
-    assert!((copies_0.with(|rc| *rc.borrow()) == 0));
+    assert!(Cpp17EqualityComparable::is_equal(
+        ((Rc::new(RefCell::new(bag_map.as_pointer().with(
+            |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1))
+        ))))
+        .as_pointer())
+        .bind_lvalue_const(),
+        ((Rc::new(RefCell::new(
+            bag_map
+                .as_pointer()
+                .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.end())
+        )))
+        .as_pointer())
+        .bind_lvalue_const()
+    ));
+    assert!(({ copies_0.with(|rc| *rc.borrow()) } == 0));
     object!(moves, CxxVector<MoveOnly>, |moves| {
         DefaultConstructible::default_constructor((moves.clone()))
     });
     {
         let __init: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_1(__v.as_pointer(), 3);
+            MoveOnly::constructor_1(__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -807,7 +812,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_1(__v.as_pointer(), 1);
+            MoveOnly::constructor_1(__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -819,7 +824,7 @@ fn main_0() -> i32 {
     {
         let __init: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_1(__v.as_pointer(), 2);
+            MoveOnly::constructor_1(__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -855,11 +860,14 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        ((CxxVector::element((moves.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
-                == 2))
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
-                == 3)
+        (({ CxxVector::element((moves.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) }
+            == 1)
+            && ({
+                CxxVector::element((moves.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
+            } == 2))
+            && ({
+                CxxVector::element((moves.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
+            } == 3)
     );
     {
         let __first: Value<RandomAccessIterator<MoveOnly>> = Rc::new(RefCell::new(
@@ -890,7 +898,7 @@ fn main_0() -> i32 {
             if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
                 |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
                     {
-                        return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
+                        return ({ { a.with(|__s| __s.v) } } > { { b.with(|__s| __s.v) } });
                     }
                 },
             )
@@ -900,7 +908,7 @@ fn main_0() -> i32 {
             } else if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
                 |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
                     {
-                        return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
+                        return ({ { a.with(|__s| __s.v) } } > { { b.with(|__s| __s.v) } });
                     }
                 },
             )
@@ -914,13 +922,16 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        ((CxxVector::element((moves.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 3)
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
-                == 2))
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
-                == 1)
+        (({ CxxVector::element((moves.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) }
+            == 3)
+            && ({
+                CxxVector::element((moves.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
+            } == 2))
+            && ({
+                CxxVector::element((moves.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
+            } == 1)
     );
-    return copies_0.with(|rc| *rc.borrow());
+    return { copies_0.with(|rc| *rc.borrow()) };
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

@@ -68,7 +68,7 @@ pub fn address_taken_8(n: Ptr<node>) -> Ptr<node> {
 }
 pub fn ret_struct_9(mut a: i32, mut n: Ptr<node>) -> pair_t {
     let mut p: pair_t = <pair_t>::default();
-    p.a = a;
+    p.a = { a };
     p.n = (n).clone();
     return p;
 }
@@ -87,19 +87,16 @@ pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    {
-        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+    );
     MoveConstructible::move_constructor((__return.clone()), (v.as_pointer()).bind_rvalue());
     return;
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
     'loop_: while !(n.with(|__s| __s.next.clone())).is_null() {
-        if (n.with(|__s| __s.value) == 2) {
+        if ({ n.with(|__s| __s.value) } == 2) {
             return n;
         }
         n = n.with(|__s| __s.next.clone());
@@ -132,25 +129,25 @@ fn main_0() -> i32 {
     assert!((({ ret_global_7() }) == (a.as_pointer())));
     assert!((({ address_taken_8((a.as_pointer()),) }) == (a.as_pointer())));
     let mut p: pair_t = ({ ret_struct_9(4, (a.as_pointer())) });
-    assert!((p.a == 4) && ({ (p.n).clone() } == { (a.as_pointer()) }));
+    assert!(({ p.a } == 4) && ({ (p.n).clone() } == { (a.as_pointer()) }));
     let q: Value<pair_t> = Rc::new(RefCell::new(({ ret_struct_param_10((p).clone()) })));
     assert!(
-        ({ (*q.borrow()).a } == 4) && ({ { (*q.borrow()).n.clone() } } == { (a.as_pointer()) })
+        ({ { (*q.borrow()).a } } == 4) && ({ { (*q.borrow()).n.clone() } } == { (a.as_pointer()) })
     );
     let mut r: pair_t = ({ ret_struct_ref_11(q.as_pointer()) });
-    assert!((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));
+    assert!(({ r.a } == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));
     {
-        temporary!(__tmp_2: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (CxxVector::size(
                 (temporary!(
-                    __tmp_1,
+                    __tmp_0,
                     ({
-                        temporary!(__tmp_2, ({ ret_vec_local_13(__tmp_2.as_pointer(),) }));
+                        temporary!(__tmp_1, ({ ret_vec_local_13(__tmp_1.as_pointer(),) }));
                         ret_vec_12(
-                            __tmp_1.as_pointer(),
-                            ParameterObject::bind(__tmp_2.as_pointer()),
+                            __tmp_0.as_pointer(),
+                            ParameterObject::bind(__tmp_1.as_pointer()),
                         )
                     })
                 ))

@@ -19,8 +19,8 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>, mut a: i32, mut b: i32) {
-        field!(this, a).write(a);
-        field!(this, b).write(b);
+        field!(this, a).write({ a });
+        field!(this, b).write({ b });
     }
 }
 pub fn main() {
@@ -30,8 +30,8 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s1, S::constructor_1(1, 2));
     let s2: Ptr<S> = s1.as_pointer();
-    assert!((s2.with(|__s| __s.a) == 1));
-    assert!((s2.with(|__s| __s.b) == 2));
+    assert!(({ s2.with(|__s| __s.a) } == 1));
+    assert!(({ s2.with(|__s| __s.b) } == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

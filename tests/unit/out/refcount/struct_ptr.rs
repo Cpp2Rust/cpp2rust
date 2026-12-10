@@ -23,13 +23,15 @@ fn main_0() -> i32 {
     let mut ptr: Ptr<XX> = (obj.as_pointer());
     field!(ptr, x).write(2);
     let mut c: bool = false;
-    let mut r: i32 = if c {
-        { (*obj.borrow()).x }
-    } else {
-        ptr.with(|__s| __s.x)
+    let mut r: i32 = {
+        if { c } {
+            { (*obj.borrow()).x }
+        } else {
+            ptr.with(|__s| __s.x)
+        }
     };
     let mut p: Ptr<i32> = (field_ptr!(obj.as_pointer(), x));
-    assert!((({ (p.read()) } + { r }) == 4));
+    assert!((({ { (p.read()) } } + { { r } }) == 4));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

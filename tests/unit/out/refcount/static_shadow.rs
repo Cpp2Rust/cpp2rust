@@ -10,14 +10,14 @@ thread_local!(
     pub static value_0: Value<i32> = Rc::new(RefCell::new(5));
 );
 pub fn param_shadow_1(mut value: i32) -> i32 {
-    return (value + 1);
+    return ({ value } + 1);
 }
 pub fn local_shadow_2() -> i32 {
     let mut value: i32 = 99;
-    return value;
+    return { value };
 }
 pub fn read_global_3() -> i32 {
-    return value_0.with(|rc| *rc.borrow());
+    return { value_0.with(|rc| *rc.borrow()) };
 }
 pub fn main() {
     __cpp2rust_init_globals();

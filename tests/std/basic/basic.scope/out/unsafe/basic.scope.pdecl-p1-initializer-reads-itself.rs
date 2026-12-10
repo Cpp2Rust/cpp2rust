@@ -17,8 +17,8 @@ unsafe fn main_0() -> i32 {
     let mut level: u8 = 12_u8;
     {
         let mut level: u8 = 0_u8;
-        level = level;
-        return (level as i32);
+        level = { level };
+        return ({ level } as i32);
     }
     0
 }

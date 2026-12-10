@@ -8,10 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0(mut a: i32, mut b: i32) -> i32 {
-    return ((a) + (b));
+    return (({ a }) + ({ b }));
 }
 pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
-    return ((a) == (b));
+    return (({ a }) == ({ b }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -23,7 +23,7 @@ pub struct Bar {
 }
 impl Bar {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
 }
 impl Constructor<()> for Bar {
@@ -33,13 +33,13 @@ impl Constructor<()> for Bar {
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn next_3() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)).prefix_inc());
+    return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)).prefix_inc()) };
 }
 pub unsafe fn lazy_4(mut x: i32) -> i32 {
-    return x;
+    return { x };
 }
 pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
-    return (*b).v;
+    return { (*b).v };
 }
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -49,13 +49,13 @@ pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new
     }
 });
 pub unsafe fn by_global_ref_7(b: *const Bar) -> i32 {
-    return (*b).v;
+    return { (*b).v };
 }
 pub unsafe fn shifted_8(mut x: i32, mut y: i32) -> i32 {
-    return ((x) + (y));
+    return (({ x }) + ({ y }));
 }
 pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
-    return (*r)[(0) as usize];
+    return { (*r)[(0) as usize] };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -67,7 +67,7 @@ pub struct Holder_int_ {
 }
 impl Holder_int_ {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
 }
 pub fn main() {
@@ -90,10 +90,10 @@ unsafe fn main_0() -> i32 {
             == (true as i32))
     );
     object!(b, Bar::constructor_1(1));
-    assert!(((b.v) == (1)));
+    assert!((({ b.v }) == (1)));
     {
         temporary!(__tmp_0: Bar = ZeroInitialization::zero_init());
-        assert!((((*temporary!(__tmp_0, Bar::constructor_1(&raw mut __tmp_0, 2))).v) == (2)))
+        assert!((({ (*temporary!(__tmp_0, Bar::constructor_1(&raw mut __tmp_0, 2))).v }) == (2)))
     };
     let mut arr: [Bar; 3] = ZeroInitialization::zero_init();
     {
@@ -101,12 +101,12 @@ unsafe fn main_0() -> i32 {
             Bar::constructor_1(&raw mut (*&raw mut arr)[__tmp_1], 1);
         }
     };
-    assert!(((arr[(0) as usize].v) == (1)));
-    assert!(((arr[(2) as usize].v) == (1)));
+    assert!((({ arr[(0) as usize].v }) == (1)));
+    assert!((({ arr[(2) as usize].v }) == (1)));
     assert!(((lazy_4(5,)) == (5)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (0)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) }) == (0)));
     assert!(((lazy_4(next_3(),)) == (1)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (1)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) }) == (1)));
     {
         temporary!(__tmp_2: Bar = ZeroInitialization::zero_init());
         assert!(
@@ -139,7 +139,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     object!(h, Holder_int_::constructor_1(4));
-    assert!(((h.v) == (4)));
+    assert!((({ h.v }) == (4)));
     assert!(((shifted_8(3, -1_i32,)) == (2)));
     assert!(((shifted_8(3, 4,)) == (7)));
     {

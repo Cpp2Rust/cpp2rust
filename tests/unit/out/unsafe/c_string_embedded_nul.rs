@@ -22,8 +22,8 @@ unsafe fn main_0() -> i32 {
         ('d' as libc::c_char),
         ('\0' as libc::c_char),
     ];
-    libc::fputs((buf.as_mut_ptr()).cast_const(), c_stdout());
-    libc::fputc((('|' as libc::c_char) as i32), c_stdout());
+    libc::fputs((buf.as_mut_ptr()).cast_const(), { c_stdout() });
+    libc::fputc((('|' as libc::c_char) as i32), { c_stdout() });
     libc::puts((buf.as_mut_ptr()).cast_const());
     let mut s: Vec<libc::c_char> = {
         let mut __tmp_0 = { (buf.as_mut_ptr()).cast_const() };
@@ -59,9 +59,11 @@ unsafe fn main_0() -> i32 {
         (0 as libc::c_char),
     ])
         .as_ptr();
-    let mut t: Vec<libc::c_char> =
-        std::slice::from_raw_parts(lit, (0..).take_while(|&i| *lit.add(i) != 0).count() + 1)
-            .to_vec();
+    let mut t: Vec<libc::c_char> = std::slice::from_raw_parts(
+        { lit },
+        (0..).take_while(|&i| *{ lit }.add(i) != 0).count() + 1,
+    )
+    .to_vec();
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
     libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (t.len() - 1));
     return 0;

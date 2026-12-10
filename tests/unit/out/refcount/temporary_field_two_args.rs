@@ -46,42 +46,32 @@ impl Outer {
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Constructor::constructor(
+            (field_ptr!(__return.clone(), values)),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                3,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
+        );
         {
             Constructor::constructor(
-                (field_ptr!(__return.clone(), values)),
-                ((temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
-                        3
-                    )))
-                ))
+                (field_ptr!(field_ptr!(__return.clone(), inner), values)),
+                (((Rc::new(RefCell::new(CxxInitializerList::new(
+                    (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay(),
+                    3,
+                ))))
+                .as_pointer())
                 .bind_parameter_object(),),
             );
-            {
-                Constructor::constructor(
-                    (field_ptr!(field_ptr!(__return.clone(), inner), values)),
-                    ((temporary!(
-                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5, 6,]))))
-                                .decay(),
-                            3
-                        )))
-                    ))
-                    .bind_parameter_object(),),
-                );
-            };
-        }
+        };
     };
     return;
 }
 pub fn two_1(a: Ptr<CxxVector<i32>>, b: Ptr<CxxVector<i32>>) -> i32 {
-    return ({ (CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize).read()) } + {
-        (CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize).read())
-    });
+    return ({ { (CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize).read()) } }
+        + { { (CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize).read()) } });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -89,17 +79,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        temporary!(__tmp_5: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_7: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             ({
                 two_1(
-                    (match temporary!(__tmp_5, ({ make_0(__tmp_5.as_pointer(),) })) {
-                        __tmp_4 => field_ptr!(__tmp_4, values),
+                    (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
+                        __tmp_0 => field_ptr!(__tmp_0, values),
                     }),
-                    (match temporary!(__tmp_7, ({ make_0(__tmp_7.as_pointer(),) })) {
-                        __tmp_6 => field_ptr!(field_ptr!(__tmp_6, inner), values),
+                    (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
+                        __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
                     }),
                 )
             })

@@ -19,13 +19,13 @@ pub struct Tracker {
 }
 impl Tracker {
     pub fn constructor_1(this: Ptr<Self>, mut tag: i32) {
-        field!(this, tag).write(tag);
-        printf!(b"construct %d\n", tag);
+        field!(this, tag).write({ tag });
+        printf!(b"construct %d\n", { tag });
     }
 }
 impl Destructible for Tracker {
     fn destroy(this: Ptr<Self>) {
-        printf!(b"destroy %d\n", this.with(|__s| __s.tag));
+        printf!(b"destroy %d\n", { this.with(|__s| __s.tag) });
     }
 }
 thread_local!(
@@ -43,7 +43,7 @@ thread_local!(
 );
 pub fn exit_from_nested_call_1() {
     printf!(b"local static %d\n", {
-        (*local_static_2.with(Value::clone).borrow()).tag
+        { (*local_static_2.with(Value::clone).borrow()).tag }
     });
     object!(automatic, Tracker::constructor_1(3));
     libcc2rs::cpp2rust_exit(0);

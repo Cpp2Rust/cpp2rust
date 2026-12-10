@@ -32,7 +32,7 @@ pub fn base_name_0(mut path: Ptr<i8>) -> Ptr<i8> {
     };
 }
 pub fn log_1(mut file: Ptr<i8>, mut line: i32, mut func: Ptr<i8>) {
-    printf!(b"%s %d %s\n", (file).clone(), line, (func).clone());
+    printf!(b"%s %d %s\n", (file).clone(), { line }, (func).clone());
 }
 pub fn line_2() -> i32 {
     return (line!() as u32 as i32);
@@ -60,11 +60,13 @@ fn main_0() -> i32 {
     });
     assert!((line!() as u32 > 0_u32));
     assert!(
-        (((elem!(
-            ({ base_name_0(Ptr::<i8>::from_string_literal(file!().as_bytes()),) }),
-            0
-        )
-        .read()) as i32)
+        (({
+            (elem!(
+                ({ base_name_0(Ptr::<i8>::from_string_literal(file!().as_bytes()),) }),
+                0
+            )
+            .read())
+        } as i32)
             != (('\0' as i8) as i32))
     );
     assert!((({ line_2() }) > 0));

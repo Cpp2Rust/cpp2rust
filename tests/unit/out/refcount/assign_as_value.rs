@@ -37,7 +37,7 @@ fn main_0() -> i32 {
             }),
         }
     };
-    assert!((i == 1));
+    assert!(({ i } == 1));
     assert!(({ ({ (*p.borrow()).clone() } == { buf.decay() }) }));
     assert!(({ (q).clone() } == { buf.decay() }));
     let mut out: i8 = 0_i8;
@@ -58,7 +58,7 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!(((out as i32) == ('x' as i32)));
+    assert!((({ out } as i32) == ('x' as i32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

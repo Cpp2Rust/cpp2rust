@@ -42,15 +42,16 @@ unsafe fn main_0() -> i32 {
     v.b = 3735928559_u32;
     let mut base: *mut u8 = ((&mut v as *mut Layout) as *mut u8);
     let mut bp: *mut u32 =
-        ((base.offset((::std::mem::offset_of!(Layout, b)) as isize)) as *mut u32);
-    assert!(((*bp) == (3735928559_u32)));
-    (*((base.offset((::std::mem::offset_of!(Layout, b)) as isize)) as *mut u32)) = 305419896_u32;
-    assert!(((v.b) == (305419896_u32)));
+        (({ base }.offset((::std::mem::offset_of!(Layout, b)) as isize)) as *mut u32);
+    assert!((({ (*{ bp }) }) == (3735928559_u32)));
+    (*(({ base }.offset((::std::mem::offset_of!(Layout, b)) as isize)) as *mut u32)) =
+        305419896_u32;
+    assert!((({ v.b }) == (305419896_u32)));
     let mut text: *const libc::c_char = c"example-body".as_ptr();
-    let mut len: usize = (libc::strlen(text)).wrapping_add(1_usize);
+    let mut len: usize = (libc::strlen({ text })).wrapping_add(1_usize);
     let mut total: usize =
-        ((::std::mem::offset_of!(Frame, body) as u64).wrapping_add((len as u64)) as usize);
-    assert!(((total) == ((2_usize).wrapping_add(len))));
+        ((::std::mem::offset_of!(Frame, body) as u64).wrapping_add(({ len } as u64)) as usize);
+    assert!((({ total }) == ((2_usize).wrapping_add({ len }))));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -17,6 +17,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Ptr<i32> = ({ dangling_0() });
-    return (x.read());
+    return { (x.read()) };
 }
 pub fn __cpp2rust_init_globals() {}

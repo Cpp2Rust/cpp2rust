@@ -124,10 +124,10 @@ pub struct Boxed_short_ {
 }
 impl Boxed_short_ {
     pub fn twice(mut v: i16) -> i16 {
-        return (((v as i32) + (v as i32)) as i16);
+        return ((({ v } as i32) + ({ v } as i32)) as i16);
     }
     pub fn plus(this: Ptr<Self>, mut other: i16) -> i16 {
-        return (((this.with(|__s| __s.value) as i32) + (other as i32)) as i16);
+        return ((({ this.with(|__s| __s.value) } as i32) + ({ other } as i32)) as i16);
     }
 }
 #[derive(TypeTraits)]
@@ -140,10 +140,10 @@ pub struct Boxed_int_ {
 }
 impl Boxed_int_ {
     pub fn twice(mut v: i32) -> i32 {
-        return (v + v);
+        return ({ v } + { v });
     }
     pub fn plus(this: Ptr<Self>, mut other: i32) -> i32 {
-        return (this.with(|__s| __s.value) + other);
+        return ({ this.with(|__s| __s.value) } + { other });
     }
 }
 #[derive(TypeTraits)]
@@ -156,10 +156,10 @@ pub struct Boxed_long_ {
 }
 impl Boxed_long_ {
     pub fn twice(mut v: i64) -> i64 {
-        return (v + v);
+        return ({ v } + { v });
     }
     pub fn plus(this: Ptr<Self>, mut other: i64) -> i64 {
-        return (this.with(|__s| __s.value) + other);
+        return ({ this.with(|__s| __s.value) } + { other });
     }
 }
 #[derive(TypeTraits)]
@@ -174,7 +174,7 @@ pub struct Outer_int__Inner_int_ {
 }
 impl Outer_int__Inner_int_ {
     pub fn sum(this: Ptr<Self>) -> i32 {
-        return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
+        return (({ this.with(|__s| __s.t) } as i32) + ({ this.with(|__s| __s.u) } as i32));
     }
 }
 #[derive(TypeTraits)]
@@ -188,8 +188,8 @@ pub struct Outer_int_ {
 impl Outer_int_ {
     pub fn with(this: Ptr<Self>, mut n: i32) -> Outer_int__Inner_int_ {
         return Outer_int__Inner_int_ {
-            t: this.with(|__s| __s.v),
-            u: n,
+            t: { this.with(|__s| __s.v) },
+            u: { n },
         };
     }
 }
@@ -205,7 +205,7 @@ pub struct Outer_long__Inner_int_ {
 }
 impl Outer_long__Inner_int_ {
     pub fn sum(this: Ptr<Self>) -> i32 {
-        return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
+        return (({ this.with(|__s| __s.t) } as i32) + ({ this.with(|__s| __s.u) } as i32));
     }
 }
 #[derive(TypeTraits)]
@@ -220,7 +220,7 @@ pub struct Outer_long__Inner_char_ {
 }
 impl Outer_long__Inner_char_ {
     pub fn sum(this: Ptr<Self>) -> i32 {
-        return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
+        return (({ this.with(|__s| __s.t) } as i32) + ({ this.with(|__s| __s.u) } as i32));
     }
 }
 #[derive(TypeTraits)]
@@ -234,8 +234,8 @@ pub struct Outer_long_ {
 impl Outer_long_ {
     pub fn with(this: Ptr<Self>, mut n: i32) -> Outer_long__Inner_int_ {
         return Outer_long__Inner_int_ {
-            t: this.with(|__s| __s.v),
-            u: n,
+            t: { this.with(|__s| __s.v) },
+            u: { n },
         };
     }
 }
@@ -255,22 +255,21 @@ fn main_0() -> i32 {
     object!(ev, CxxVector<Elem>, |ev| {
         DefaultConstructible::default_constructor((ev.clone()))
     });
-    {
-        temporary!(__tmp_0: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (ev.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(Elem { i: 2 })))).bind_rvalue(),
-        )
-    };
-    assert!((CxxVector::element((ev.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.i) == 2));
+    CxxVector::push_back_rvalue(
+        (ev.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(Elem { i: 2 }))).as_pointer()).bind_rvalue(),
+    );
+    assert!(
+        ({ CxxVector::element((ev.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.i) } == 2)
+    );
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     {
-        temporary!(__tmp_1: Value<Outer_int__Inner_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Outer_int__Inner_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 Outer_int__Inner_int_::sum(temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(({ Outer_int_::with(oi.as_pointer(), 4,) })))
+                    __tmp_0 = Rc::new(RefCell::new(({ Outer_int_::with(oi.as_pointer(), 4,) })))
                 ))
             }) == 7)
         )
@@ -281,11 +280,11 @@ fn main_0() -> i32 {
         u: ('a' as i8),
     }));
     {
-        temporary!(__tmp_2: Value<Outer_long__Inner_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Outer_long__Inner_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 Outer_long__Inner_int_::sum(temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(({ Outer_long_::with(ol.as_pointer(), 2,) })))
+                    __tmp_1 = Rc::new(RefCell::new(({ Outer_long_::with(ol.as_pointer(), 2,) })))
                 ))
             }) == 7)
         )
@@ -300,30 +299,30 @@ fn main_0() -> i32 {
     object!(imc, MyContainer_int_::constructor_1());
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
     {
-        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
-            MyContainer_int_::push_back(imc.as_pointer(), __tmp_3.as_pointer())
+            temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
+            MyContainer_int_::push_back(imc.as_pointer(), __tmp_2.as_pointer())
         })
     };
     assert!(
         (({ MyContainer_int_::size(imc.as_pointer(),) }) == 1_usize)
-            && ((({ MyContainer_int_::back_4(imc.as_pointer(),) }).read()) == 1)
+            && ({ (({ MyContainer_int_::back_4(imc.as_pointer(),) }).read()) } == 1)
     );
     ({ MyContainer_int_::pop_back(imc.as_pointer()) });
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
     object!(cmc, MyContainer_char_::constructor_1());
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
     {
-        temporary!(__tmp_4: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_4 = Rc::new(RefCell::new(('a' as i8))));
-            MyContainer_char_::push_back(cmc.as_pointer(), __tmp_4.as_pointer())
+            temporary!(__tmp_3 = Rc::new(RefCell::new(('a' as i8))));
+            MyContainer_char_::push_back(cmc.as_pointer(), __tmp_3.as_pointer())
         })
     };
     assert!(
         (({ MyContainer_char_::size(cmc.as_pointer(),) }) == 1_usize)
-            && (((({ MyContainer_char_::back_4(cmc.as_pointer(),) }).read()) as i32)
+            && (({ (({ MyContainer_char_::back_4(cmc.as_pointer(),) }).read()) } as i32)
                 == (('a' as i8) as i32))
     );
     ({ MyContainer_char_::pop_back(cmc.as_pointer()) });
@@ -331,15 +330,15 @@ fn main_0() -> i32 {
     object!(fmc, MyContainer_float_::constructor_1());
     assert!(({ MyContainer_float_::empty(fmc.as_pointer(),) }));
     {
-        temporary!(__tmp_5: Value<f32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<f32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_5 = Rc::new(RefCell::new((1_f64 as f32))));
-            MyContainer_float_::push_back(fmc.as_pointer(), __tmp_5.as_pointer())
+            temporary!(__tmp_4 = Rc::new(RefCell::new((1_f64 as f32))));
+            MyContainer_float_::push_back(fmc.as_pointer(), __tmp_4.as_pointer())
         })
     };
     assert!(
         (({ MyContainer_float_::size(fmc.as_pointer(),) }) == 1_usize)
-            && (((({ MyContainer_float_::back_4(fmc.as_pointer(),) }).read()) as f64) == 1_f64)
+            && (({ (({ MyContainer_float_::back_4(fmc.as_pointer(),) }).read()) } as f64) == 1_f64)
     );
     ({ MyContainer_float_::pop_back(fmc.as_pointer()) });
     assert!(({ MyContainer_float_::empty(fmc.as_pointer(),) }));

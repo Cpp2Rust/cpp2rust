@@ -14,20 +14,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (v),
-            ((temporary!(
-                __tmp_0 =
-                    CxxInitializerList::new((temporary!(__tmp_1 = [1, 2, 3,]) as *const i32), 3)
-            ))
-            .bind_parameter_object(),),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let mut idx: usize = CxxVector::size((&mut v).bind_lvalue_const());
-    let mut p: *mut i32 = (&mut *CxxVector::at((&mut v).bind_lvalue(), idx));
-    return (((p).is_null()) as i32);
+    let mut p: *mut i32 = (&mut *CxxVector::at((&mut v).bind_lvalue(), { idx }));
+    return ((({ p }).is_null()) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

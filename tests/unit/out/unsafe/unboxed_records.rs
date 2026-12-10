@@ -48,37 +48,38 @@ impl Default for Counter {
     }
 }
 pub unsafe fn set_0(mut p: *mut i32, mut v: i32) {
-    (*p) = v;
+    (*{ p }) = { v };
 }
 pub unsafe fn get_1(c: *const Cookie) -> i32 {
-    return (*c).x;
+    return { (*c).x };
 }
 pub unsafe fn first_2(mut p: *const i32) -> i32 {
-    return (*p.offset((0) as isize));
+    return { (*{ p }.offset((0) as isize)) };
 }
 pub unsafe fn consume_3(cookie: *const Cookie) -> i32 {
     let mut c: Cookie = (*cookie);
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (4)) {
+        'loop_: while (({ i }) < (4)) {
             'for_body: {
-                (*c.data.offset((i) as isize)) = ((*c.in_.offset((i) as isize)) * (c.x));
-                sum += (*c.data.offset((i) as isize));
+                (*{ c.data }.offset(({ i }) as isize)) =
+                    (({ (*{ c.in_ }.offset(({ i }) as isize)) }) * ({ c.x }));
+                sum += { (*{ c.data }.offset(({ i }) as isize)) };
             }
             i.prefix_inc();
         }
     }
-    c.x = sum;
-    c.inner.a += c.x;
-    c.arr[(1) as usize] = c.inner.a;
-    (*c.data) = ((c.arr[(1) as usize]) + (first_2(c.in_)));
+    c.x = { sum };
+    c.inner.a += { c.x };
+    c.arr[(1) as usize] = { c.inner.a };
+    (*{ c.data }) = (({ c.arr[(1) as usize] }) + (first_2({ c.in_ })));
     ({
-        let _p: *mut i32 = c.data.offset((1) as isize);
-        let _v: i32 = first_2((c.data).cast_const());
+        let _p: *mut i32 = { c.data }.offset((1) as isize);
+        let _v: i32 = first_2(({ c.data }).cast_const());
         set_0(_p, _v)
     });
-    return ((c.x) + (c.inner.b));
+    return (({ c.x }) + ({ c.inner.b }));
 }
 pub fn main() {
     unsafe {
@@ -97,21 +98,21 @@ unsafe fn main_0() -> i32 {
     cookie.inner.b = 3;
     assert!(((consume_3(&cookie,)) == (23)));
     assert!(
-        (((data[(0) as usize]) == (22)) && ((data[(1) as usize]) == (22)))
-            && ((data[(3) as usize]) == (8))
+        ((({ data[(0) as usize] }) == (22)) && (({ data[(1) as usize] }) == (22)))
+            && (({ data[(3) as usize] }) == (8))
     );
     assert!(((get_1(&cookie,)) == (2)));
     let mut local: Inner = <Inner>::default();
     local.a = 4;
-    local.b = ((local.a) * (2));
+    local.b = (({ local.a }) * (2));
     local.a.postfix_inc();
-    assert!((((local.a) + (local.b)) == (13)));
+    assert!(((({ local.a }) + ({ local.b })) == (13)));
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
     set_0((&mut field_addr.b as *mut i32), 7);
-    assert!(((field_addr.b) == (7)));
+    assert!((({ field_addr.b }) == (7)));
     let mut counter: Counter = <Counter>::default();
     Counter::inc(&raw mut counter);
-    assert!(((counter.n) == (1)));
+    assert!((({ counter.n }) == (1)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

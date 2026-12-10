@@ -25,18 +25,18 @@ impl Test {
         return (&mut (*this).x as *mut i32);
     }
     pub unsafe fn update(this: *mut Self, mut x: i32, mut y: i32) {
-        (*this).x = ((x) + (y));
+        (*this).x = (({ x }) + ({ y }));
     }
 }
 pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     x.prefix_inc();
-    Test::update(&raw mut (*t), x, y);
-    x = (*t).x;
-    y = (*t).x;
-    Test::update(&raw mut (*t), x, y);
-    return t;
+    Test::update(&raw mut (*{ t }), { x }, { y });
+    x = { (*{ t }).x };
+    y = { (*{ t }).x };
+    Test::update(&raw mut (*{ t }), { x }, { y });
+    return { t };
 }
 pub fn main() {
     unsafe {
@@ -48,10 +48,10 @@ unsafe fn main_0() -> i32 {
     let mut t1: Test = Test { x: 100 };
     let mut t2: *mut Test = Update_0((&mut t1 as *mut Test));
     let mut t3: *mut Test = std::ptr::null_mut();
-    t3 = t2;
-    (*t3).x = 15;
-    (*Test::as_ptr(&raw mut (*t3))) += 10;
-    assert!((((((*t3).x) + ((*t2).x)) + (t1.x)) == (75)));
+    t3 = { t2 };
+    (*{ t3 }).x = 15;
+    (*Test::as_ptr(&raw mut (*{ t3 }))) += 10;
+    assert!((((({ (*{ t3 }).x }) + ({ (*{ t2 }).x })) + ({ t1.x })) == (75)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

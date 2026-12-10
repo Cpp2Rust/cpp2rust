@@ -15,7 +15,7 @@ pub struct Inner {
     pub b: i32,
 }
 pub fn sum_inner_0(mut i: Ptr<Inner>) -> i32 {
-    return ({ i.with(|__s| __s.a) } + { i.with(|__s| __s.b) });
+    return ({ { i.with(|__s| __s.a) } } + { { i.with(|__s| __s.b) } });
 }
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(16)]
@@ -59,10 +59,12 @@ fn main_0() -> i32 {
     field!(anon_1::inner(field_ptr!(outer.as_pointer(), u)), b).write(4);
     assert!((({ sum_inner_0((anon_1::inner(field_ptr!(outer.as_pointer(), u))).clone(),) }) == 7));
     assert!(
-        ((((elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 0).read()) as u8) as i32) == 3)
+        ((({ (elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 0).read()) } as u8) as i32)
+            == 3)
     );
     assert!(
-        ((((elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 4).read()) as u8) as i32) == 4)
+        ((({ (elem!(anon_1::raw_(field_ptr!(outer.as_pointer(), u)), 4).read()) } as u8) as i32)
+            == 4)
     );
     return 0;
 }

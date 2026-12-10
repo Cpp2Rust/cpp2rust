@@ -11,9 +11,9 @@ pub unsafe fn test_time_0() {
     let mut t1: ::libc::time_t = libc::time(std::ptr::null_mut());
     let mut t2: ::libc::time_t = (0 as ::libc::time_t);
     let mut t3: ::libc::time_t = libc::time((&mut t2 as *mut ::libc::time_t));
-    assert!(((t1) > (1500000000 as ::libc::time_t)));
-    assert!(((t2) == (t3)));
-    assert!(((t3) >= (t1)));
+    assert!((({ t1 }) > (1500000000 as ::libc::time_t)));
+    assert!((({ t2 }) == ({ t3 })));
+    assert!((({ t3 }) >= ({ t1 })));
 }
 pub unsafe fn print_tm_1(mut t: ::libc::time_t) {
     let mut tm: ::libc::tm = std::mem::zeroed();
@@ -29,17 +29,17 @@ pub unsafe fn print_tm_1(mut t: ::libc::time_t) {
             .as_ptr()
             .cast_mut())
         .cast_const() as *const libc::c_char,
-        (tm.tm_year),
-        (tm.tm_mon),
-        (tm.tm_mday),
-        (tm.tm_hour),
-        (tm.tm_min),
-        (tm.tm_sec),
-        (tm.tm_wday),
-        (tm.tm_yday),
-        (tm.tm_zone),
-        (tm.tm_gmtoff),
-        (tm.tm_isdst),
+        ({ tm.tm_year }),
+        ({ tm.tm_mon }),
+        ({ tm.tm_mday }),
+        ({ tm.tm_hour }),
+        ({ tm.tm_min }),
+        ({ tm.tm_sec }),
+        ({ tm.tm_wday }),
+        ({ tm.tm_yday }),
+        ({ tm.tm_zone }),
+        ({ tm.tm_gmtoff }),
+        ({ tm.tm_isdst }),
     );
 }
 pub unsafe fn test_gmtime_r_2() {
@@ -68,17 +68,17 @@ pub unsafe fn print_local_tm_3(mut t: ::libc::time_t) {
             .as_ptr()
             .cast_mut())
         .cast_const() as *const libc::c_char,
-        (tm.tm_year),
-        (tm.tm_mon),
-        (tm.tm_mday),
-        (tm.tm_hour),
-        (tm.tm_min),
-        (tm.tm_sec),
-        (tm.tm_wday),
-        (tm.tm_yday),
-        (tm.tm_zone),
-        (tm.tm_gmtoff),
-        (tm.tm_isdst),
+        ({ tm.tm_year }),
+        ({ tm.tm_mon }),
+        ({ tm.tm_mday }),
+        ({ tm.tm_hour }),
+        ({ tm.tm_min }),
+        ({ tm.tm_sec }),
+        ({ tm.tm_wday }),
+        ({ tm.tm_yday }),
+        ({ tm.tm_zone }),
+        ({ tm.tm_gmtoff }),
+        ({ tm.tm_isdst }),
     );
 }
 pub unsafe fn test_localtime_r_4() {

@@ -19,8 +19,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 3;
-    let mut c: Color = ((n) as Color);
-    return if ((c as i32) == (Color_BLUE as i32)) {
+    let mut c: Color = (({ n }) as Color);
+    return if (({ c } as i32) == (Color_BLUE as i32)) {
         0
     } else {
         1

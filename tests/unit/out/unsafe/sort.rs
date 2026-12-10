@@ -17,86 +17,26 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (10)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (9)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (8)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (7)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (4)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (5)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (6)).bind_rvalue());
     {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_0 = 10)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_1 = 1)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_2 = 9)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_3 = 2)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_4 = 8)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_5 = 3)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_6 = 7)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_7 = 4)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_8 = 5)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_9 = 6)).bind_rvalue(),
-        )
-    };
-    {
-        let mut __tmp_10 = { CxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __tmp_0 = { CxxVector::begin((&mut v).bind_lvalue()) };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
             (&CxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_10).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&__tmp_10).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -122,16 +62,18 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
+        'loop_: while (({ i } as usize)
             < ((CxxVector::size((&mut v).bind_lvalue_const())).wrapping_sub(1_usize)))
         {
             'for_body: {
                 assert!(
-                    ((*CxxVector::element((&mut v).bind_lvalue(), (i as usize)))
-                        < (*CxxVector::element(
-                            (&mut v).bind_lvalue(),
-                            (((i).wrapping_add(1_u32)) as usize)
-                        )))
+                    (({ (*CxxVector::element((&mut v).bind_lvalue(), ({ i } as usize))) })
+                        < ({
+                            (*CxxVector::element(
+                                (&mut v).bind_lvalue(),
+                                ((({ i }).wrapping_add(1_u32)) as usize),
+                            ))
+                        }))
                 );
             }
             i.prefix_inc();

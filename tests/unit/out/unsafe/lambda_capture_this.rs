@@ -17,10 +17,10 @@ pub struct S {
 }
 impl S {
     pub unsafe fn add(this: *mut Self, mut k: i32) {
-        (*this).n += k;
+        (*this).n += { k };
     }
     pub unsafe fn scaled(this: *const Self) -> i32 {
-        return (((*this).n) * ((*this).step));
+        return (({ (*this).n }) * ({ (*this).step }));
     }
     pub unsafe fn bump(this: *mut Self, mut by: i32) {
         let mut inc: FnPtr<fn(i32)> = lambda!(
@@ -28,11 +28,11 @@ impl S {
                 let this_: *mut S = this;
             },
             |mut k: i32| {
-                (*this_).n += k;
+                (*this_).n += { k };
             }
         );
-        inc.call(by);
-        inc.call(by);
+        inc.call({ by });
+        inc.call({ by });
     }
     pub unsafe fn bump_via_method(this: *mut Self, mut by: i32) {
         let mut inc: FnPtr<fn(i32)> = lambda!(
@@ -40,10 +40,10 @@ impl S {
                 let this_: *mut S = this;
             },
             |mut k: i32| {
-                S::add(&raw mut (*this_), k);
+                S::add(&raw mut (*this_), { k });
             }
         );
-        inc.call(by);
+        inc.call({ by });
     }
     pub unsafe fn read_scaled(this: *const Self) -> i32 {
         let mut get: FnPtr<fn() -> i32> = lambda!(
@@ -66,9 +66,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 0, step: 2 };
     S::bump(&raw mut s, 3);
-    assert!(((s.n) == (6)));
+    assert!((({ s.n }) == (6)));
     S::bump_via_method(&raw mut s, 4);
-    assert!(((s.n) == (10)));
+    assert!((({ s.n }) == (10)));
     assert!(((S::read_scaled(&raw const s,)) == (20)));
     return 0;
 }

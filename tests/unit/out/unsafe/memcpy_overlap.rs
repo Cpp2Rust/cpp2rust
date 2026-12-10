@@ -30,12 +30,12 @@ unsafe fn main_0() -> i32 {
         }
         __tmp_0
     };
-    assert!(((buf[(0) as usize] as i32) == (1)));
-    assert!(((buf[(1) as usize] as i32) == (2)));
-    assert!(((buf[(2) as usize] as i32) == (1)));
-    assert!(((buf[(3) as usize] as i32) == (2)));
-    assert!(((buf[(4) as usize] as i32) == (3)));
-    assert!(((buf[(5) as usize] as i32) == (4)));
+    assert!((({ buf[(0) as usize] } as i32) == (1)));
+    assert!((({ buf[(1) as usize] } as i32) == (2)));
+    assert!((({ buf[(2) as usize] } as i32) == (1)));
+    assert!((({ buf[(3) as usize] } as i32) == (2)));
+    assert!((({ buf[(4) as usize] } as i32) == (3)));
+    assert!((({ buf[(5) as usize] } as i32) == (4)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

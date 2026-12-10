@@ -7,36 +7,36 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn apply_0(mut x: i32, mut fn_: FnPtr<fn(i32) -> i32>) -> i32 {
-    return ({ fn_.call(x) });
+    return ({ fn_.call({ x }) });
 }
 pub fn call_nttp_1(mut x: i32) -> i32 {
     return ({
         (FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x - 1);
+                return ({ x } - 1);
             }
         }))
-        .call(x)
+        .call({ x })
     });
 }
 pub fn call_nttp_2(mut x: i32) -> i32 {
     return ({
         (FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x * 10);
+                return ({ x } * 10);
             }
         }))
-        .call(x)
+        .call({ x })
     });
 }
 pub fn call_nttp_3(mut x: i32) -> i32 {
     return ({
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x + 100);
+                return ({ x } + 100);
             }
         })
-        .call(x)
+        .call({ x })
     });
 }
 pub fn main() {
@@ -46,14 +46,14 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut fresh: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
         {
-            return -x;
+            return -{ x };
         }
     });
     assert!((({ fresh.call(5,) }) == -5_i32));
     let twice: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
         |mut x: i32| -> i32 {
             {
-                return (x * 2);
+                return ({ x } * 2);
             }
         },
     )));
@@ -64,7 +64,7 @@ fn main_0() -> i32 {
     assert!((({ named.call(3,) }) == -3_i32));
     let mut p: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
         {
-            return (x * 3);
+            return ({ x } * 3);
         }
     });
     assert!((({ p.call(2,) }) == 6));
@@ -82,14 +82,14 @@ fn main_0() -> i32 {
                     let mut s: i32 = 0;
                     {
                         let mut i: i32 = 0;
-                        'loop_: while (i < (*n.borrow())) {
+                        'loop_: while ({ i } < { (*n.borrow()) }) {
                             'for_body: {
                                 s += (*ap.borrow_mut()).arg::<i32>();
                             }
                             i.postfix_inc();
                         }
                     };
-                    return s;
+                    return { s };
                 }
             },
         )));

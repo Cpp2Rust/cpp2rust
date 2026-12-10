@@ -8,16 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn get_0(v: *const V) -> i32 {
-    return (*v).x;
+    return { (*v).x };
 }
 pub unsafe fn operator_eq_1(a: *const V, b: *const V) -> bool {
-    return (((*a).x) == ((*b).x));
+    return (({ (*a).x }) == ({ (*b).x }));
 }
 pub unsafe fn scaled_2(v: *const V, mut k: i32) -> i32 {
-    return (((*v).x) * (k));
+    return (({ (*v).x }) * ({ k }));
 }
 pub unsafe fn scaled_3(v: *const V, mut k: f64) -> f64 {
-    return (((*v).x as f64) * (k));
+    return (({ (*v).x } as f64) * ({ k }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -30,13 +30,13 @@ operators!(
     V,
     is_equal = |__lhs, __rhs| {
         ({
-            let _a: *const V = __lhs;
-            operator_eq_1(_a, __rhs)
+            let _a: *const V = { __lhs };
+            operator_eq_1(_a, { __rhs })
         })
     },
 );
 pub unsafe fn get_4(w: *const W_int_) -> i32 {
-    return (*w).x;
+    return { (*w).x };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -46,7 +46,7 @@ pub struct W_int_ {
     pub x: i32,
 }
 pub unsafe fn get_5(w: *const W_long_) -> i64 {
-    return (*w).x;
+    return { (*w).x };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -63,7 +63,7 @@ pub struct D {
     pub x: i32,
 }
 pub unsafe fn declared_then_defined_6(d: *const D) -> i32 {
-    return (((*d).x) + (1));
+    return (({ (*d).x }) + (1));
 }
 pub fn main() {
     unsafe {

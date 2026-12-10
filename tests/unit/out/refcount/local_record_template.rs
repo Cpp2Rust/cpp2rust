@@ -7,26 +7,26 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn get_0(mut t: Local_1) -> i32 {
-    return (t.x as i32);
+    return ({ t.x } as i32);
 }
 pub fn get_2(mut t: Local_3) -> i32 {
-    return t.x;
+    return { t.x };
 }
 pub fn get_4(mut t: Local_5) -> i32 {
-    return t.x;
+    return { t.x };
 }
 pub fn get_6(mut t: Local_7) -> i32 {
-    return (t.x as i32);
+    return ({ t.x } as i32);
 }
 pub fn twice_8(mut t: Local_3) -> i32 {
-    return (t.x * 2);
+    return ({ t.x } * 2);
 }
 pub fn wrap_9(mut v: i32) -> i32 {
-    let mut l: Local_5 = Local_5 { x: v };
+    let mut l: Local_5 = Local_5 { x: { v } };
     return ({ get_4(l) });
 }
 pub fn wrap_10(mut v: i64) -> i32 {
-    let mut l: Local_7 = Local_7 { x: v };
+    let mut l: Local_7 = Local_7 { x: { v } };
     return ({ get_6(l) });
 }
 #[derive(TypeTraits)]
@@ -47,7 +47,7 @@ pub struct Local_7 {
 }
 pub fn other_11() -> i32 {
     let mut l: Local_1 = Local_1 { x: 3_i64, y: 4_i64 };
-    return (({ get_0(l) }) + (l.y as i32));
+    return (({ get_0(l) }) + ({ l.y } as i32));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

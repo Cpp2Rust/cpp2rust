@@ -25,11 +25,11 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
-        return (this.with(|__s| __s.value) != 0);
+        return ({ this.with(|__s| __s.value) } != 0);
     }
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -43,7 +43,9 @@ pub fn test_2() {
     'loop_: loop {
         object!(
             condition,
-            p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
+            p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1({
+                remaining
+            })
         );
         if !({
             p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
@@ -53,14 +55,14 @@ pub fn test_2() {
             break;
         }
         iterations.prefix_inc();
-        assert!(({ (*condition.borrow()).value } == remaining));
-        assert!((ctorCount_0.with(|rc| *rc.borrow()) == iterations));
-        assert!((dtorCount_1.with(|rc| *rc.borrow()) == (iterations - 1)));
+        assert!(({ { (*condition.borrow()).value } } == { remaining }));
+        assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == { iterations }));
+        assert!(({ dtorCount_1.with(|rc| *rc.borrow()) } == ({ iterations } - 1)));
         remaining.prefix_dec();
     }
-    assert!((iterations == 2));
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 3));
-    assert!((dtorCount_1.with(|rc| *rc.borrow()) == 3));
+    assert!(({ iterations } == 2));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 3));
+    assert!(({ dtorCount_1.with(|rc| *rc.borrow()) } == 3));
 }
 thread_local!(
     pub static ctorCount_3: Value<i32> = Rc::new(RefCell::new(0));
@@ -81,11 +83,11 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
-        return (this.with(|__s| __s.value) != 0);
+        return ({ this.with(|__s| __s.value) } != 0);
     }
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
@@ -100,7 +102,7 @@ pub fn test_5() {
     'loop_: loop {
         object!(
             condition,
-            p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
+            p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1({ remaining })
         );
         if !({
             p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(condition.as_pointer())
@@ -108,20 +110,20 @@ pub fn test_5() {
             break;
         }
         remaining.prefix_dec();
-        if ({ (*condition.borrow()).value } == 3) {
+        if ({ { (*condition.borrow()).value } } == 3) {
             continued.prefix_inc();
             continue 'loop_;
         }
-        assert!((ctorCount_3.with(|rc| *rc.borrow()) == 2));
-        assert!((dtorCount_4.with(|rc| *rc.borrow()) == 1));
+        assert!(({ ctorCount_3.with(|rc| *rc.borrow()) } == 2));
+        assert!(({ dtorCount_4.with(|rc| *rc.borrow()) } == 1));
         completed.prefix_inc();
         break;
     }
-    assert!((continued == 1));
-    assert!((completed == 1));
-    assert!((remaining == 1));
-    assert!((ctorCount_3.with(|rc| *rc.borrow()) == 2));
-    assert!((dtorCount_4.with(|rc| *rc.borrow()) == 2));
+    assert!(({ continued } == 1));
+    assert!(({ completed } == 1));
+    assert!(({ remaining } == 1));
+    assert!(({ ctorCount_3.with(|rc| *rc.borrow()) } == 2));
+    assert!(({ dtorCount_4.with(|rc| *rc.borrow()) } == 2));
 }
 pub fn main() {
     __cpp2rust_init_globals();

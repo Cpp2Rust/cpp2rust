@@ -22,7 +22,7 @@ pub unsafe fn fn_0(__return: *mut Vec<libc::c_char>, v: ParameterObject<Vec<libc
     return;
 }
 pub unsafe fn fn2_1(v: *const Vec<libc::c_char>) -> *const Vec<libc::c_char> {
-    return v;
+    return { v };
 }
 pub unsafe fn log_to_2(
     mut out: *mut ::libc::FILE,
@@ -31,20 +31,24 @@ pub unsafe fn log_to_2(
     mut args_3: i32,
 ) {
     libc::fprintf(
-        out as *mut ::libc::FILE,
-        fmt as *const libc::c_char,
-        (args_2),
-        (args_3),
+        { out } as *mut ::libc::FILE,
+        { fmt } as *const libc::c_char,
+        ({ args_2 }),
+        ({ args_3 }),
     );
 }
 pub unsafe fn log_to_3(mut out: *mut ::libc::FILE, mut fmt: *const libc::c_char, mut args: i32) {
-    libc::fprintf(out as *mut ::libc::FILE, fmt as *const libc::c_char, (args));
+    libc::fprintf(
+        { out } as *mut ::libc::FILE,
+        { fmt } as *const libc::c_char,
+        ({ args }),
+    );
 }
 pub unsafe fn log_fmt_4(mut fmt: *const libc::c_char, mut v: i32) {
-    libc::printf(fmt as *const libc::c_char, (v));
+    libc::printf({ fmt } as *const libc::c_char, ({ v }));
 }
 pub unsafe fn put_5(out: *mut ::libc::FILE, mut s: *const libc::c_char) {
-    libc::fputs(s, (out));
+    libc::fputs({ s }, ({ out }));
 }
 pub fn main() {
     unsafe {
@@ -54,23 +58,23 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     libc::fprintf(
-        c_stdout() as *mut ::libc::FILE,
+        { c_stdout() } as *mut ::libc::FILE,
         c"%s\n".as_ptr() as *const libc::c_char,
         (c"fprintf stdout".as_ptr()),
     );
     libc::fprintf(
-        c_stdout() as *mut ::libc::FILE,
+        { c_stdout() } as *mut ::libc::FILE,
         c"%d %u %ld\n".as_ptr() as *const libc::c_char,
         (1),
         (2_u32),
         (3_i64),
     );
     libc::fprintf(
-        c_stdout() as *mut ::libc::FILE,
+        { c_stdout() } as *mut ::libc::FILE,
         c"hello world".as_ptr() as *const libc::c_char,
     );
-    let mut in_: *mut ::libc::FILE = c_stdin();
-    assert!(!((in_).is_null()));
+    let mut in_: *mut ::libc::FILE = { c_stdin() };
+    assert!(!(({ in_ }).is_null()));
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
         (c"printf".as_ptr()),
@@ -111,31 +115,31 @@ unsafe fn main_0() -> i32 {
         c"%s\n".as_ptr() as *const libc::c_char,
         ((*fn2_1(&s)).as_ptr()),
     );
-    log_to_2(c_stdout(), c"%s %d\n".as_ptr(), c"runtime".as_ptr(), 4);
-    log_to_3(c_stderr(), c"%d\n".as_ptr(), 5);
+    log_to_2({ c_stdout() }, c"%s %d\n".as_ptr(), c"runtime".as_ptr(), 4);
+    log_to_3({ c_stderr() }, c"%d\n".as_ptr(), 5);
     log_fmt_4(c"%d\n".as_ptr(), 6);
     libc::printf(
         c"{} %ju %jd\n".as_ptr() as *const libc::c_char,
         (5_u64),
         (-6_i32 as i64),
     );
-    let mut fp: *mut ::libc::FILE = c_stdout();
-    put_5(&mut (*fp), c"value\n".as_ptr());
+    let mut fp: *mut ::libc::FILE = { c_stdout() };
+    put_5(&mut (*{ fp }), c"value\n".as_ptr());
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
     libc::printf(
         c"\xff%s|%c|%.1s|%5s\n".as_ptr() as *const libc::c_char,
-        (bytes),
-        ((*bytes.offset((0) as isize)) as i32),
-        (bytes.offset((1) as isize)),
-        (bytes),
+        ({ bytes }),
+        ({ (*{ bytes }.offset((0) as isize)) } as i32),
+        ({ bytes }.offset((1) as isize)),
+        ({ bytes }),
     );
     libc::fprintf(
-        c_stderr() as *mut ::libc::FILE,
+        { c_stderr() } as *mut ::libc::FILE,
         c"\xff%s\n".as_ptr() as *const libc::c_char,
-        (bytes),
+        ({ bytes }),
     );
     libc::printf(c"no newline, ".as_ptr() as *const libc::c_char);
-    put_5(&mut (*fp), c"then fputs\n".as_ptr());
+    put_5(&mut (*{ fp }), c"then fputs\n".as_ptr());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

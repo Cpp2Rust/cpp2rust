@@ -11,22 +11,22 @@ pub fn inner_0(mut count: i32, ap: Ptr<VaArg>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < count) {
+        'loop_: while ({ i } < { count }) {
             'for_body: {
                 total += (*ap.borrow_mut()).arg::<i32>();
             }
             i.postfix_inc();
         }
     }
-    return total;
+    return { total };
 }
 pub fn outer_1(count: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let count: Value<i32> = Rc::new(RefCell::new(count));
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
-    let mut result: i32 = ({ inner_0({ (*count.borrow()) }, { (*ap.borrow()).clone() }) });
-    return result;
+    let mut result: i32 = ({ inner_0({ { (*count.borrow()) } }, { (*ap.borrow()).clone() }) });
+    return { result };
 }
 pub fn main() {
     __cpp2rust_init_globals();

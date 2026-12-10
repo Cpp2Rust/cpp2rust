@@ -43,23 +43,23 @@ pub struct Sink {
 }
 pub fn write_count_1(mut s: Ptr<Sink>, mut count: i64) {
     'switch: {
-        match { (s.with(|__s| __s.width) as u32) } {
+        match { ({ s.with(|__s| __s.width) } as u32) } {
             __v if __v == ((Width_enum_W_64 as i32) as u32) => {
                 (anon_0::handle(field_ptr!(s, out)).read())
                     .reinterpret_cast::<i64>()
-                    .write(count);
+                    .write({ count });
                 break 'switch;
             }
             __v if __v == ((Width_enum_W_32 as i32) as u32) => {
                 (anon_0::handle(field_ptr!(s, out)).read())
                     .reinterpret_cast::<i32>()
-                    .write((count as i32));
+                    .write(({ count } as i32));
                 break 'switch;
             }
             __v if __v == ((Width_enum_W_16 as i32) as u32) => {
                 (anon_0::handle(field_ptr!(s, out)).read())
                     .reinterpret_cast::<i16>()
-                    .write((count as i16));
+                    .write(({ count } as i16));
                 break 'switch;
             }
             _ => {}
@@ -78,15 +78,15 @@ fn main_0() -> i32 {
     (*s.borrow_mut()).width = Width_enum_W_64;
     anon_0::handle(field_ptr!(s.as_pointer(), out)).write((buf64.as_pointer()).to_any());
     ({ write_count_1((s.as_pointer()), 1234605616436508552_i64) });
-    assert!(({ ((*buf64.borrow()) == 1234605616436508552_i64) }));
+    assert!(({ ({ (*buf64.borrow()) } == 1234605616436508552_i64) }));
     (*s.borrow_mut()).width = Width_enum_W_32;
     anon_0::handle(field_ptr!(s.as_pointer(), out)).write((buf32.as_pointer()).to_any());
     ({ write_count_1((s.as_pointer()), 305419896_i64) });
-    assert!(({ ((*buf32.borrow()) == 305419896) }));
+    assert!(({ ({ (*buf32.borrow()) } == 305419896) }));
     (*s.borrow_mut()).width = Width_enum_W_16;
     anon_0::handle(field_ptr!(s.as_pointer(), out)).write((buf16.as_pointer()).to_any());
     ({ write_count_1((s.as_pointer()), 4660_i64) });
-    assert!(({ (((*buf16.borrow()) as i32) == 4660) }));
+    assert!(({ (({ (*buf16.borrow()) } as i32) == 4660) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

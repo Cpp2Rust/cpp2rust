@@ -17,34 +17,29 @@ fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    {
-        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(2)))).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
+    );
     let mut sum: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut elem: i32 =
+            let mut elem: i32 = {
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                     .as_pointer()
-                    .read());
-            sum += elem;
+                    .read())
+            };
+            sum += { elem };
         }
     }
-    assert!((sum == 3));
+    assert!(({ sum } == 3));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

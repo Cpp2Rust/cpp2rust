@@ -9,42 +9,29 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-        temporary!(__tmp_3: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
         Constructor::constructor(
             (rows),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new(
-                    (temporary!(__tmp_1, {
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __tmp_1)[0]),
-                            ((temporary!(
-                                __tmp_2 = CxxInitializerList::new(
-                                    (temporary!(__tmp_3 = [1, 2, 3,]) as *const i32),
-                                    3
-                                )
-                            ))
-                            .bind_parameter_object(),),
-                        );
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __tmp_1)[1]),
-                            ((temporary!(
-                                __tmp_4 = CxxInitializerList::new(
-                                    (temporary!(__tmp_5 = [4, 5, 6,]) as *const i32),
-                                    3
-                                )
-                            ))
-                            .bind_parameter_object(),),
-                        );
-                    }) as *const CxxVector<i32>),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+            ((&mut (CxxInitializerList::new(
+                (temporary!(__tmp_0, {
+                    Constructor::constructor(
+                        (&raw mut (*&raw mut __tmp_0)[0]),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                                .bind_parameter_object(),
+                        ),
+                    );
+                    Constructor::constructor(
+                        (&raw mut (*&raw mut __tmp_0)[1]),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))
+                                .bind_parameter_object(),
+                        ),
+                    );
+                }) as *const CxxVector<i32>),
+                2,
+            )))
+                .bind_parameter_object(),),
         )
     });
     return CxxVector::data(
@@ -59,6 +46,6 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: *mut i32 = second_row_0();
-    return (*p.offset((0) as isize));
+    return { (*{ p }.offset((0) as isize)) };
 }
 pub unsafe fn __cpp2rust_init_globals() {}

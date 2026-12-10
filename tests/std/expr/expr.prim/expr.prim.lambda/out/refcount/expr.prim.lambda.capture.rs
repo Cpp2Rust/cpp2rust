@@ -22,7 +22,7 @@ pub fn test_0() {
             )));
             ({ (*increment.borrow()).call() });
             ({ (*increment.borrow()).call() });
-            return (*n.borrow());
+            return { (*n.borrow()) };
         })));
     assert!(
         ({

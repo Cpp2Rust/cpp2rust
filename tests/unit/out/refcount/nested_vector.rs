@@ -14,31 +14,27 @@ fn main_0() -> i32 {
     object!(v1, CxxVector<CxxVector<i32>>, |v1| {
         DefaultConstructible::default_constructor((v1.clone()))
     });
-    object!(v2, CxxVector<i32>, |v2| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (v2.clone()),
-            ((temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1,])))).decay(),
-                    1
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(v2, CxxVector<i32>, |v2| Constructor::constructor(
+        (v2.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay(),
+            1
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     CxxVector::push_back(
         (v1.as_pointer()).bind_lvalue(),
         (v2.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        ((CxxVector::at(
-            (CxxVector::back((v1.as_pointer()).bind_lvalue())).bind_lvalue(),
-            0_usize
-        )
-        .read())
-            == 1)
+        ({
+            (CxxVector::at(
+                (CxxVector::back((v1.as_pointer()).bind_lvalue())).bind_lvalue(),
+                0_usize,
+            )
+            .read())
+        } == 1)
     );
     return 0;
 }

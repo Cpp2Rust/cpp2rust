@@ -10,14 +10,14 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while ({ i } < { n }) {
             'for_body: {
-                total += (elem!(p, i).read());
+                total += { (elem!(p, { i }).read()) };
             }
             i.prefix_inc();
         }
     }
-    return total;
+    return { total };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -31,9 +31,9 @@ fn main_0() -> i32 {
         Ptr::alloc_array((0..4_usize).map(|_| 0_i32).collect::<Box<[i32]>>());
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while ({ i } < 4) {
             'for_body: {
-                elem!(filled, i).write((i + 1));
+                elem!(filled, { i }).write(({ i } + 1));
             }
             i.prefix_inc();
         }

@@ -16,11 +16,11 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<MoveOnly>) {
         let o = (o.as_ptr() as *mut MoveOnly);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*this).v).write({ (*o).v });
         (*o).v = 0;
     }
 }
@@ -38,11 +38,11 @@ impl ConstMove {
     }
     pub unsafe fn constructor_2(this: *mut Self, o: RvalueRef<ConstMove>) {
         let o = (o.as_ptr() as *mut ConstMove);
-        (&raw mut (*this).mark).write((((*o).mark) + (1)));
+        (&raw mut (*this).mark).write((({ (*o).mark }) + (1)));
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Const<ConstMove>>) {
         let o = (o.as_ptr() as *const ConstMove);
-        (&raw mut (*this).mark).write((((*o).mark) + (10)));
+        (&raw mut (*this).mark).write((({ (*o).mark }) + (10)));
     }
 }
 impl Default for ConstMove {
@@ -62,21 +62,21 @@ pub struct ThrowingMove {
 }
 impl ThrowingMove {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
         (&raw mut (*this).copies).write(0);
         (&raw mut (*this).moves).write(0);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<ThrowingMove>>) {
         let o = (o.as_ptr() as *const ThrowingMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        (&raw mut (*this).moves).write((*o).moves);
+        (&raw mut (*this).v).write({ (*o).v });
+        (&raw mut (*this).copies).write((({ (*o).copies }) + (1)));
+        (&raw mut (*this).moves).write({ (*o).moves });
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<ThrowingMove>) {
         let o = (o.as_ptr() as *mut ThrowingMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*this).v).write({ (*o).v });
+        (&raw mut (*this).copies).write({ (*o).copies });
+        (&raw mut (*this).moves).write((({ (*o).moves }) + (1)));
         (*o).v = 0;
     }
 }
@@ -94,30 +94,30 @@ pub struct NoexceptMove {
 }
 impl NoexceptMove {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).v).write({ v });
         (&raw mut (*this).copies).write(0);
         (&raw mut (*this).moves).write(0);
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<NoexceptMove>>) {
         let o = (o.as_ptr() as *const NoexceptMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        (&raw mut (*this).moves).write((*o).moves);
+        (&raw mut (*this).v).write({ (*o).v });
+        (&raw mut (*this).copies).write((({ (*o).copies }) + (1)));
+        (&raw mut (*this).moves).write({ (*o).moves });
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<NoexceptMove>) {
         let o = (o.as_ptr() as *mut NoexceptMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*this).v).write({ (*o).v });
+        (&raw mut (*this).copies).write({ (*o).copies });
+        (&raw mut (*this).moves).write((({ (*o).moves }) + (1)));
         (*o).v = 0;
     }
 }
 pub unsafe fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
     let m = (m.as_ptr() as *mut MoveOnly);
-    return (*m).v;
+    return { (*m).v };
 }
 pub unsafe fn make_1(__return: *mut MoveOnly, mut v: i32) {
-    object!(m, MoveOnly::constructor_1(v));
+    object!(m, MoveOnly::constructor_1({ v }));
     MoveOnly::constructor_3(__return, RvalueRef::bind(&mut m));
     return;
 }
@@ -130,16 +130,16 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(a, MoveOnly::constructor_1(1));
     object!(b, MoveOnly::constructor_3(RvalueRef::bind(&mut a)));
-    assert!(((b.v) == (1)));
-    assert!(((a.v) == (0)));
+    assert!((({ b.v }) == (1)));
+    assert!((({ a.v }) == (0)));
     object!(c, MoveOnly::constructor_3(RvalueRef::bind(&mut b)));
-    assert!(((c.v) == (1)));
-    assert!(((b.v) == (0)));
+    assert!((({ c.v }) == (1)));
+    assert!((({ b.v }) == (0)));
     object!(d, MoveOnly::constructor_3(RvalueRef::bind(&mut c)));
-    assert!(((d.v) == (1)));
-    assert!(((c.v) == (0)));
+    assert!((({ d.v }) == (1)));
+    assert!((({ c.v }) == (0)));
     object!(e, MoveOnly, |e| make_1(e, 5,));
-    assert!(((e.v) == (5)));
+    assert!((({ e.v }) == (5)));
     {
         temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
         assert!(
@@ -161,7 +161,7 @@ unsafe fn main_0() -> i32 {
             }) == (5))
         )
     };
-    assert!(((e.v) == (0)));
+    assert!((({ e.v }) == (0)));
     object!(vec_, CxxVector<MoveOnly>, |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
@@ -175,32 +175,32 @@ unsafe fn main_0() -> i32 {
     object!(f, MoveOnly::constructor_1(8));
     CxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut f).bind_rvalue());
     assert!(
-        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (7))
-            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (8))
+        (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v }) == (7))
+            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v }) == (8))
     );
-    assert!(((f.v) == (0)));
+    assert!((({ f.v }) == (0)));
     let mut m: ConstMove = <ConstMove>::default();
     object!(m1, ConstMove::constructor_2(RvalueRef::bind(&mut m)));
     let cm: ConstMove = <ConstMove>::default();
     object!(m2, ConstMove::constructor_3(RvalueRef::bind(&cm)));
-    assert!(((m1.mark) == (1)));
-    assert!(((m2.mark) == (10)));
+    assert!((({ m1.mark }) == (1)));
+    assert!((({ m2.mark }) == (10)));
     object!(t, ThrowingMove::constructor_1(1));
     object!(t1, ThrowingMove::constructor_2(LvalueRef::bind(&t)));
-    assert!(((t1.v) == (1)));
-    assert!(((t1.copies) == (1)));
-    assert!(((t1.moves) == (0)));
-    assert!(((t.v) == (1)));
+    assert!((({ t1.v }) == (1)));
+    assert!((({ t1.copies }) == (1)));
+    assert!((({ t1.moves }) == (0)));
+    assert!((({ t.v }) == (1)));
     object!(n, NoexceptMove::constructor_1(2));
     object!(n1, NoexceptMove::constructor_3(RvalueRef::bind(&mut n)));
-    assert!(((n1.v) == (2)));
-    assert!(((n1.copies) == (0)));
-    assert!(((n1.moves) == (1)));
-    assert!(((n.v) == (0)));
+    assert!((({ n1.v }) == (2)));
+    assert!((({ n1.copies }) == (0)));
+    assert!((({ n1.moves }) == (1)));
+    assert!((({ n.v }) == (0)));
     object!(g, MoveOnly::constructor_1(3));
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&mut g)));
-    assert!(((g1.v) == (3)));
-    assert!(((g.v) == (0)));
+    assert!((({ g1.v }) == (3)));
+    assert!((({ g.v }) == (0)));
     object!(nv, CxxVector<NoexceptMove>, |nv| {
         DefaultConstructible::default_constructor((nv))
     });
@@ -212,9 +212,9 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        ((((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).v) == (4))
-            && (((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).moves) == (1)))
-            && (((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).copies) == (0))
+        ((({ (*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).v }) == (4))
+            && (({ (*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).moves }) == (1)))
+            && (({ (*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).copies }) == (0))
     );
     return 0;
 }

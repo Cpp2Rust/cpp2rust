@@ -16,7 +16,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn twice(this: *const Self) -> i32 {
-        return (((*this).n) * (2));
+        return (({ (*this).n }) * (2));
     }
     pub unsafe fn modify_copy(this: *mut Self) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda!(
@@ -25,11 +25,11 @@ impl S {
             },
             || -> i32 {
                 (*(&raw mut this_)).n += 10;
-                return (*(&raw mut this_)).n;
+                return { (*(&raw mut this_)).n };
             }
         );
         let mut r: i32 = f.call();
-        return (((r) * (100)) + ((*this).n));
+        return ((({ r }) * (100)) + ({ (*this).n }));
     }
     pub unsafe fn snapshot(this: *mut Self) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda!(
@@ -47,10 +47,10 @@ impl S {
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: S = (*this);
-                let k: i32 = k;
+                let k: i32 = { k };
             },
             || -> i32 {
-                return (((*(&raw mut this_)).n) + (k));
+                return (({ (*(&raw mut this_)).n }) + ({ k }));
             }
         );
         (*this).n = 0;
@@ -66,11 +66,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 1 };
     assert!(((S::modify_copy(&raw mut s,)) == (1101)));
-    assert!(((s.n) == (1)));
+    assert!((({ s.n }) == (1)));
     assert!(((S::snapshot(&raw mut s,)) == (2)));
-    assert!(((s.n) == (99)));
+    assert!((({ s.n }) == (99)));
     assert!(((S::mixed(&raw mut s, 1,)) == (100)));
-    assert!(((s.n) == (0)));
+    assert!((({ s.n }) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

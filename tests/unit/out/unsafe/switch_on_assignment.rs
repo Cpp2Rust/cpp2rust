@@ -13,8 +13,10 @@ pub unsafe fn switch_on_assignment_0(mut x: i32) -> i32 {
     'switch: {
         match {
             {
-                y = ((x) + (1));
-                y
+                {
+                    y = (({ x }) + (1));
+                    y
+                }
             }
         } {
             __v if __v == 1 => {
@@ -26,12 +28,12 @@ pub unsafe fn switch_on_assignment_0(mut x: i32) -> i32 {
                 break 'switch;
             }
             _ => {
-                r = y;
+                r = { y };
                 break 'switch;
             }
         }
     };
-    return r;
+    return { r };
 }
 pub fn main() {
     unsafe {

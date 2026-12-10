@@ -3367,6 +3367,36 @@ std::optional<clang::QualType> GetParamType(clang::Expr *expr,
   return fn->getParamDecl(param_idx)->getType();
 }
 
+bool IsUserCall(clang::ASTContext &ctx, const clang::Expr *expr) {
+  if (auto *construct =
+          clang::dyn_cast_or_null<clang::CXXConstructExpr>(expr)) {
+    return IsUserDefinedDecl(construct->getConstructor()->getParent());
+  }
+  auto *call = clang::dyn_cast_or_null<clang::CallExpr>(expr);
+  return call && !Mapper::Contains(ctx, call);
+}
+
+bool CallCanReturnArg(clang::ASTContext &ctx, clang::Expr *expr,
+                      unsigned arg_idx) {
+  if (clang::isa<clang::CXXConstructExpr>(expr)) {
+    return false;
+  }
+  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
+  auto *fn = call ? call->getDirectCallee() : nullptr;
+  if (!fn) {
+    return true;
+  }
+  auto result = fn->getReturnType();
+  if (result->isPointerType()) {
+    return true;
+  }
+  if (!result->isReferenceType()) {
+    return false;
+  }
+  auto param = GetParamType(expr, arg_idx);
+  return !param || ctx.hasSameType(*param, result);
+}
+
 std::optional<clang::QualType> GetParamImplicitConvertTarget(clang::Expr *expr,
                                                              unsigned arg_idx) {
   auto type = GetParamType(expr, arg_idx);

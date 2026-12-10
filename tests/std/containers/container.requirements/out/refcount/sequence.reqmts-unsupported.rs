@@ -19,41 +19,38 @@ pub fn test_0() {
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
         |pairs| DefaultConstructible::default_constructor((pairs.clone()))
     );
-    {
-        temporary!(__tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::insert_rvalue(
-            (pairs.as_pointer()).bind_lvalue(),
-            {
-                let __v: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyConstructible::copy_constructor(
-                    (__v.as_pointer()),
-                    (temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
-                            (pairs.as_pointer()).bind_lvalue()
-                        )))
-                    ))
-                    .bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            (source.as_pointer()).bind_rvalue(),
-        )
-    };
+    CxxVector::insert_rvalue(
+        (pairs.as_pointer()).bind_lvalue(),
+        {
+            let __v: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                ((Rc::new(RefCell::new(CxxVector::end(
+                    (pairs.as_pointer()).bind_lvalue(),
+                ))))
+                .as_pointer())
+                .bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+        (source.as_pointer()).bind_rvalue(),
+    );
     assert!(
-        ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
-            .as_pointer()
-        })
-        .read())
-            == 1)
+        ({
+            (({
+                (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+                    .upgrade()
+                    .deref())
+                .0
+                .borrow())
+                .as_pointer()
+            })
+            .read())
+        } == 1)
     );
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
-    assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
+    assert!(({ ({ (*(*source.borrow()).1.borrow()) } == 2) }));
 }
 pub fn test_1() {
     let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -73,19 +70,20 @@ pub fn test_1() {
         (source.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
-            .as_pointer()
-        })
-        .read())
-            == 1)
+        ({
+            (({
+                (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+                    .upgrade()
+                    .deref())
+                .0
+                .borrow())
+                .as_pointer()
+            })
+            .read())
+        } == 1)
     );
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
-    assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
+    assert!(({ ({ (*(*source.borrow()).1.borrow()) } == 2) }));
 }
 pub fn main() {
     __cpp2rust_init_globals();

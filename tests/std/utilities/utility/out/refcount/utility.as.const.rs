@@ -16,10 +16,10 @@ pub struct p1_as_const_Counter {
 }
 impl p1_as_const_Counter {
     pub fn get_1(this: Ptr<Self>) -> i32 {
-        return (this.with(|__s| __s.value) + 1);
+        return ({ this.with(|__s| __s.value) } + 1);
     }
     pub fn get_2(this: Ptr<Self>) -> i32 {
-        return this.with(|__s| __s.value);
+        return { this.with(|__s| __s.value) };
     }
 }
 pub fn test_0() {
@@ -27,8 +27,8 @@ pub fn test_0() {
     let ref_: Ptr<i32> = number.as_pointer();
     assert!(({ (ref_).clone() } == { (number.as_pointer()) }));
     (*number.borrow_mut()) = 4;
-    assert!(((ref_.read()) == 4));
-    assert!(({ ((*number.borrow()) == 4) }));
+    assert!(({ (ref_.read()) } == 4));
+    assert!(({ ({ (*number.borrow()) } == 4) }));
     let mut pointer: Ptr<i32> = (number.as_pointer());
     assert!(({ (pointer).clone() } == { (number.as_pointer()) }));
     let counter: Value<p1_as_const_Counter> =

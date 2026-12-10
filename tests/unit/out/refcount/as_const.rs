@@ -48,14 +48,14 @@ fn main_0() -> i32 {
     assert!(((({ g_0(s.as_pointer(),) }) as i32) == (Overload_kMutableOverload as i32)));
     assert!(((({ g_1(s.as_pointer(),) }) as i32) == (Overload_kConstOverload as i32)));
     ({ S::value_ref_3(s.as_pointer()) }).write(9);
-    assert!(({ (*s.borrow()).v } == 9));
-    assert!(((({ S::value_ref_4(s.as_pointer(),) }).read()) == 9));
+    assert!(({ { (*s.borrow()).v } } == 9));
+    assert!(({ (({ S::value_ref_4(s.as_pointer(),) }).read()) } == 9));
     let cs: Ptr<S> = s.as_pointer();
     assert!(((({ S::f_2((cs).clone(),) }) as i32) == (Overload_kConstOverload as i32)));
-    assert!((cs.with(|__s| __s.v) == 9));
+    assert!(({ cs.with(|__s| __s.v) } == 9));
     let mut p: Ptr<S> = (s.as_pointer());
     field!(p, v).write(11);
-    assert!(({ (*s.borrow()).v } == 11));
+    assert!(({ { (*s.borrow()).v } } == 11));
     assert!(((({ S::f_1((p).clone(),) }) as i32) == (Overload_kMutableOverload as i32)));
     return 0;
 }

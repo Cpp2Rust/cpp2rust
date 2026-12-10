@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn sum_ints_0(mut first: i32, __args: Box<[VaArg]>) -> i32 {
     let mut args: *const VaArg = ::std::ptr::null();
-    let mut total: i32 = first;
+    let mut total: i32 = { first };
     args = __args.as_ptr();
     let mut val: i32 = 0_i32;
     'loop_: while (({
@@ -17,9 +17,9 @@ pub unsafe fn sum_ints_0(mut first: i32, __args: Box<[VaArg]>) -> i32 {
         val
     }) != (0))
     {
-        total += val;
+        total += { val };
     }
-    return total;
+    return { total };
 }
 pub fn main() {
     unsafe {

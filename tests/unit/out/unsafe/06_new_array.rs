@@ -8,10 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn take_0(p: *mut *mut libc::c_char) -> libc::c_char {
-    (*(*p).offset((0) as isize)) = (9 as libc::c_char);
-    let mut c: libc::c_char = (*(*p).offset((0) as isize));
+    (*{ (*p) }.offset((0) as isize)) = (9 as libc::c_char);
+    let mut c: libc::c_char = { (*{ (*p) }.offset((0) as isize)) };
     {
-        let __p = (*p);
+        let __p = { (*p) };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -20,7 +20,7 @@ pub unsafe fn take_0(p: *mut *mut libc::c_char) -> libc::c_char {
             )))
         }
     };
-    return c;
+    return { c };
 }
 pub fn main() {
     unsafe {
@@ -31,10 +31,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut e: *mut i32 =
         Box::leak((0..2_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
-    (*e.offset((0) as isize)) = 6;
-    (*e.offset((1) as isize)) = 7;
+    (*{ e }.offset((0) as isize)) = 6;
+    (*{ e }.offset((1) as isize)) = 7;
     {
-        let __p = e;
+        let __p = { e };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

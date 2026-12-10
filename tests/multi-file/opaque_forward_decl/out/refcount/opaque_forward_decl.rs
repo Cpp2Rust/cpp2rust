@@ -25,7 +25,7 @@ fn main_0() -> i32 {
         x: 42,
     }));
     ({ touch_0((c.as_pointer())) });
-    assert!(({ (*c.borrow()).x } == 42));
+    assert!(({ { (*c.borrow()).x } } == 42));
     assert!((({ (*c.borrow()).p.clone() }).is_null()));
     return 0;
 }

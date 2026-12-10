@@ -16,40 +16,40 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_eq(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) == ((*o).v));
+        return (({ (*this).v }) == ({ (*o).v }));
     }
     pub unsafe fn operator_ne(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) != ((*o).v));
+        return (({ (*this).v }) != ({ (*o).v }));
     }
     pub unsafe fn operator_lt_3(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) < ((*o).v));
+        return (({ (*this).v }) < ({ (*o).v }));
     }
     pub unsafe fn operator_gt(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) > ((*o).v));
+        return (({ (*this).v }) > ({ (*o).v }));
     }
     pub unsafe fn operator_le(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) <= ((*o).v));
+        return (({ (*this).v }) <= ({ (*o).v }));
     }
     pub unsafe fn operator_ge(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) >= ((*o).v));
+        return (({ (*this).v }) >= ({ (*o).v }));
     }
     pub unsafe fn operator_lt_7(this: *const Self, mut o: i32) -> bool {
-        return (((*this).v) < (o));
+        return (({ (*this).v }) < ({ o }));
     }
 }
 operators!(
     S,
-    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), __rhs,) },
-    is_less = |__lhs, __rhs| { S::operator_lt_3(&raw const (*__lhs), __rhs,) },
-    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), __rhs,) },
-    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), __rhs,) },
-    is_greater_equal = |__lhs, __rhs| { S::operator_ge(&raw const (*__lhs), __rhs,) },
+    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), { __rhs },) },
+    is_less = |__lhs, __rhs| { S::operator_lt_3(&raw const (*__lhs), { __rhs },) },
+    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), { __rhs },) },
+    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), { __rhs },) },
+    is_greater_equal = |__lhs, __rhs| { S::operator_ge(&raw const (*__lhs), { __rhs },) },
 );
 operators!(
     S,
     i32,
-    is_less = |__lhs, __rhs| { S::operator_lt_7(&raw const (*__lhs), (*__rhs),) },
+    is_less = |__lhs, __rhs| { S::operator_lt_7(&raw const (*__lhs), { (*__rhs) },) },
 );
 pub fn main() {
     unsafe {

@@ -102,22 +102,22 @@ operators!(
     },
 );
 pub unsafe fn operator_eq_0(mut a: X, mut b: X) -> i32 {
-    return if ((a.v) == (b.v)) { 2 } else { 0 };
+    return if (({ a.v }) == ({ b.v })) { 2 } else { 0 };
 }
 pub unsafe fn operator_ne_1(mut a: X, mut b: X) -> i32 {
-    return if ((a.v) != (b.v)) { 3 } else { 0 };
+    return if (({ a.v }) != ({ b.v })) { 3 } else { 0 };
 }
 pub unsafe fn operator_lt_2(mut a: X, mut b: X) -> i32 {
-    return if ((a.v) < (b.v)) { 4 } else { 0 };
+    return if (({ a.v }) < ({ b.v })) { 4 } else { 0 };
 }
 pub unsafe fn operator_gt_3(mut a: X, mut b: X) -> i32 {
-    return if ((a.v) > (b.v)) { 5 } else { 0 };
+    return if (({ a.v }) > ({ b.v })) { 5 } else { 0 };
 }
 pub unsafe fn operator_le_4(mut a: X, mut b: X) -> i32 {
-    return if ((a.v) <= (b.v)) { 6 } else { 0 };
+    return if (({ a.v }) <= ({ b.v })) { 6 } else { 0 };
 }
 pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
-    return if ((a.v) >= (b.v)) { 7 } else { 0 };
+    return if (({ a.v }) >= ({ b.v })) { 7 } else { 0 };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -136,7 +136,7 @@ pub struct Custom {
 impl Custom {
     pub unsafe fn operator_cmp(this: *const Self, o: *const Custom) -> Result {
         return Result {
-            r: (((*this).v) - ((*o).v)),
+            r: (({ (*this).v }) - ({ (*o).v })),
         };
     }
 }
@@ -150,26 +150,34 @@ pub struct Mixed {
 impl Mixed {
     pub unsafe fn operator_cmp(this: *const Self, o: *const Mixed) -> Result {
         return Result {
-            r: (((*this).v) - ((*o).v)),
+            r: (({ (*this).v }) - ({ (*o).v })),
         };
     }
     pub unsafe fn operator_lt(this: *const Self, o: *const Mixed) -> i32 {
-        return if (((*this).v) < ((*o).v)) { 8 } else { 0 };
+        return if (({ (*this).v }) < ({ (*o).v })) {
+            8
+        } else {
+            0
+        };
     }
     pub unsafe fn operator_eq(this: *const Self, o: *const Mixed) -> i32 {
-        return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
+        return if (({ (*this).v }) == ({ (*o).v })) {
+            9
+        } else {
+            0
+        };
     }
 }
 operators!(
     Mixed,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(Mixed::operator_eq(&raw const (*__lhs), __rhs));
+        __return.write(Mixed::operator_eq(&raw const (*__lhs), { __rhs }));
     },
-    is_equal = |__lhs, __rhs| { (Mixed::operator_eq(&raw const (*__lhs), __rhs,) != 0) },
+    is_equal = |__lhs, __rhs| { (Mixed::operator_eq(&raw const (*__lhs), { __rhs },) != 0) },
     less = |__return, __lhs, __rhs| -> i32 {
-        __return.write(Mixed::operator_lt(&raw const (*__lhs), __rhs));
+        __return.write(Mixed::operator_lt(&raw const (*__lhs), { __rhs }));
     },
-    is_less = |__lhs, __rhs| { (Mixed::operator_lt(&raw const (*__lhs), __rhs,) != 0) },
+    is_less = |__lhs, __rhs| { (Mixed::operator_lt(&raw const (*__lhs), { __rhs },) != 0) },
 );
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -182,10 +190,10 @@ pub struct MyBool {
 }
 impl MyBool {
     pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
     pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (*this).value;
+        return { (*this).value };
     }
 }
 operators!(
@@ -276,14 +284,14 @@ operators!(
 pub unsafe fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitialization::zero_init();
-        MyBool::constructor_1(&raw mut __v, ((a.v) == (b.v)));
+        MyBool::constructor_1(&raw mut __v, (({ a.v }) == ({ b.v })));
         __v
     };
 }
 pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitialization::zero_init();
-        MyBool::constructor_1(&raw mut __v, ((a.v) < (b.v)));
+        MyBool::constructor_1(&raw mut __v, (({ a.v }) < ({ b.v })));
         __v
     };
 }
@@ -299,10 +307,10 @@ pub struct RefBool {
 }
 impl RefBool {
     pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
-        (&raw mut (*this).value).write(v);
+        (&raw mut (*this).value).write({ v });
     }
     pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (*this).value;
+        return { (*this).value };
     }
 }
 operators!(
@@ -361,11 +369,11 @@ operators!(
     RefInt,
     equal = |__return, __lhs, __rhs| -> LvalueRef<RefBool> {
         __return.write(LvalueRef::bind(
-            &mut (*RefInt::operator_eq(&raw const (*__lhs), __rhs)),
+            &mut (*RefInt::operator_eq(&raw const (*__lhs), { __rhs })),
         ));
     },
     is_equal = |__lhs, __rhs| {
-        RefBool::to_bool(&raw const (*RefInt::operator_eq(&raw const (*__lhs), __rhs)))
+        RefBool::to_bool(&raw const (*RefInt::operator_eq(&raw const (*__lhs), { __rhs })))
     },
 );
 pub fn main() {
@@ -455,17 +463,17 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((xs[(0) as usize].v) == (1)) && ((xs[(1) as usize].v) == (2)))
-            && ((xs[(2) as usize].v) == (3))
+        ((({ xs[(0) as usize].v }) == (1)) && (({ xs[(1) as usize].v }) == (2)))
+            && (({ xs[(2) as usize].v }) == (3))
     );
     let mut p: Custom = Custom { v: 5 };
     let mut q: Custom = Custom { v: 2 };
     let mut r: Result = Custom::operator_cmp(&raw const p, &q);
-    assert!(((r.r) == (3)));
+    assert!((({ r.r }) == (3)));
     let mut m: Mixed = Mixed { v: 4 };
     let mut n: Mixed = Mixed { v: 4 };
     assert!(((Mixed::operator_eq(&raw const m, &n,)) == (9)));
-    assert!((((Mixed::operator_cmp(&raw const m, &n,)).r) == (0)));
+    assert!((({ (Mixed::operator_cmp(&raw const m, &n,)).r }) == (0)));
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
         let mut __tmp_3 = { ms.as_mut_ptr() };
@@ -501,8 +509,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((ms[(0) as usize].v) == (4)) && ((ms[(1) as usize].v) == (5)))
-            && ((ms[(2) as usize].v) == (6))
+        ((({ ms[(0) as usize].v }) == (4)) && (({ ms[(1) as usize].v }) == (5)))
+            && (({ ms[(2) as usize].v }) == (6))
     );
     assert!(
         (({
@@ -540,7 +548,7 @@ unsafe fn main_0() -> i32 {
         let _a: Boolish = b1;
         operator_lt_7(_a, b2)
     });
-    assert!(lt.value);
+    assert!({ lt.value });
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
     {
         let mut __tmp_6 = { bs.as_mut_ptr() };
@@ -576,8 +584,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((bs[(0) as usize].v) == (1)) && ((bs[(1) as usize].v) == (2)))
-            && ((bs[(2) as usize].v) == (3))
+        ((({ bs[(0) as usize].v }) == (1)) && (({ bs[(1) as usize].v }) == (2)))
+            && (({ bs[(2) as usize].v }) == (3))
     );
     let mut ri1: RefInt = RefInt { v: 1 };
     let mut ri2: RefInt = RefInt { v: 2 };

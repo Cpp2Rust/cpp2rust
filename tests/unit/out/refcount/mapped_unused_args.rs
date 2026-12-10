@@ -8,9 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn bump_0(mut calls: Ptr<i32>, mut delta: i32) -> i32 {
     {
-        calls.with_mut(|__v| *__v = *__v + delta)
+        calls.with_mut(|__v| *__v = *__v + { delta })
     };
-    return (calls.read());
+    return { (calls.read()) };
 }
 pub fn pick_1(a: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) -> Ptr<Box<[i32]>> {
     calls.with_mut(|__v| {
@@ -53,19 +53,17 @@ pub fn tag_7(mut calls: Ptr<i32>) -> Ptr<i8> {
     return Ptr::<i8>::from_string_literal(b"");
 }
 pub fn read_calls_8(mut calls: Ptr<i32>) -> i32 {
-    return if false { 1 } else { (calls.read()) };
+    return if false { 1 } else { { (calls.read()) } };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut size: usize = global_size_5.with(|rc| *rc.borrow());
-    printf!(
-        b"global n=%zu calls=%d\n",
-        size,
+    let mut size: usize = { global_size_5.with(|rc| *rc.borrow()) };
+    printf!(b"global n=%zu calls=%d\n", { size }, {
         global_calls_2.with(|rc| *rc.borrow())
-    );
+    });
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
         _,
         1,
@@ -75,14 +73,16 @@ fn main_0() -> i32 {
     let mut n: usize = match (({ pick_1(a.as_pointer(), (calls.as_pointer())) }),) {
         (__tmp_1,) => 1,
     };
-    printf!(b"array n=%zu calls=%d\n", n, (*calls.borrow()));
+    printf!(b"array n=%zu calls=%d\n", { n }, { (*calls.borrow()) });
     (*calls.borrow_mut()) = 0;
     let mut result: i64 = {
         let mut __tmp_2 = { (({ bump_0((calls.as_pointer()), 1) }) as i64) };
         let mut __tmp_3 = { (({ bump_0((calls.as_pointer()), 2) }) as i64) };
         __tmp_2
     };
-    printf!(b"order value=%ld calls=%d\n", result, (*calls.borrow()));
+    printf!(b"order value=%ld calls=%d\n", { result }, {
+        (*calls.borrow())
+    });
     (*calls.borrow_mut()) = 0;
     {
         temporary!(__tmp_5: Value<Box<[i32]> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
             (__tmp_4,) => 3,
         }
     };
-    printf!(b"temporary n=%zu calls=%d\n", n, (*calls.borrow()));
+    printf!(b"temporary n=%zu calls=%d\n", { n }, { (*calls.borrow()) });
     (*calls.borrow_mut()) = 0;
     let mut nan: f32 = {
         let mut __tmp_6 = { ({ tag_7((calls.as_pointer())) }) };
@@ -102,8 +102,8 @@ fn main_0() -> i32 {
     };
     printf!(
         b"pointer nan=%d calls=%d\n",
-        ((nan != nan) as i32),
-        (*calls.borrow())
+        (({ nan } != { nan }) as i32),
+        { (*calls.borrow()) }
     );
     (*calls.borrow_mut()) = 2;
     result = {
@@ -111,15 +111,17 @@ fn main_0() -> i32 {
         let mut __tmp_8 = { (({ bump_0((calls.as_pointer()), 2) }) as i64) };
         __tmp_7
     };
-    printf!(b"snapshot value=%ld state=%d\n", result, (*calls.borrow()));
+    printf!(b"snapshot value=%ld state=%d\n", { result }, {
+        (*calls.borrow())
+    });
     (*calls.borrow_mut()) = 0;
     result = 1_i64;
     printf!(
         b"pure n=%zu value=%ld folded=%ld calls=%d\n",
         1,
         10_i64,
-        result,
-        (*calls.borrow())
+        { result },
+        { (*calls.borrow()) }
     );
     0
 }

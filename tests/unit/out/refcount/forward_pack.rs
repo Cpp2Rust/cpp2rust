@@ -26,21 +26,21 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+        field!(this, v).write({ v });
         field!(this, copies).write(0);
         field!(this, moves).write(0);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, copies).write(({ o.with(|__s| __s.copies) } + 1));
+        field!(this, moves).write({ o.with(|__s| __s.moves) });
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, copies).write({ o.with(|__s| __s.copies) });
+        field!(this, moves).write(({ o.with(|__s| __s.moves) } + 1));
         field!(o, v).write(0);
     }
 }
@@ -59,17 +59,17 @@ pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
 pub fn forward_pack_4() -> i32 {
     let mut digits: i32 = 0;
     ();
-    return digits;
+    return { digits };
 }
 pub fn forward_pack_5(args: Ptr<Tracked>) -> i32 {
     let mut digits: i32 = 0;
-    digits = ({ (digits * 10) } + { (({ chosen_overload_0((args).clone()) }) as i32) });
-    return digits;
+    digits = ({ ({ digits } * 10) } + { (({ chosen_overload_0((args).clone()) }) as i32) });
+    return { digits };
 }
 pub fn forward_pack_6(args: Ptr<Tracked>) -> i32 {
     let mut digits: i32 = 0;
-    digits = ({ (digits * 10) } + { (({ chosen_overload_1((args).clone()) }) as i32) });
-    return digits;
+    digits = ({ ({ digits } * 10) } + { (({ chosen_overload_1((args).clone()) }) as i32) });
+    return { digits };
 }
 pub fn forward_pack_7(
     args_0: Ptr<Tracked>,
@@ -79,18 +79,20 @@ pub fn forward_pack_7(
 ) -> i32 {
     let mut digits: i32 = 0;
     {
-        digits = ({ (digits * 10) } + { (({ chosen_overload_0((args_0).clone()) }) as i32) });
+        digits = ({ ({ digits } * 10) } + { (({ chosen_overload_0((args_0).clone()) }) as i32) });
         {
-            digits = ({ (digits * 10) } + { (({ chosen_overload_1((args_1).clone()) }) as i32) });
+            digits =
+                ({ ({ digits } * 10) } + { (({ chosen_overload_1((args_1).clone()) }) as i32) });
             {
+                digits = ({ ({ digits } * 10) } + {
+                    (({ chosen_overload_2((args_2).clone()) }) as i32)
+                });
                 digits =
-                    ({ (digits * 10) } + { (({ chosen_overload_2((args_2).clone()) }) as i32) });
-                digits =
-                    ({ (digits * 10) } + { (({ chosen_overload_3((args_3).clone()) }) as i32) })
+                    ({ ({ digits } * 10) } + { (({ chosen_overload_3((args_3).clone()) }) as i32) })
             }
         }
     };
-    return digits;
+    return { digits };
 }
 impl Pair {
     pub fn constructor_1_1(this: Ptr<Self>, x: LvalueRef<Tracked>, y: RvalueRef<Tracked>) {
@@ -130,7 +132,7 @@ fn main_0() -> i32 {
     assert!((({ forward_pack_4() }) == 0));
     object!(a, Tracked::constructor_1(1));
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
-    assert!(({ (*a.borrow()).v } == 1));
+    assert!(({ { (*a.borrow()).v } } == 1));
     {
         temporary!(__tmp_0: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
@@ -157,8 +159,8 @@ fn main_0() -> i32 {
             }) == 1234)
         )
     };
-    assert!(({ (*a.borrow()).v } == 1));
-    assert!(({ ((*i.borrow()) == 3) }));
+    assert!(({ { (*a.borrow()).v } } == 1));
+    assert!(({ ({ (*i.borrow()) } == 3) }));
     object!(lhs, Tracked::constructor_1(6));
     object!(p, Pair, |p| {
         temporary!(__tmp_3: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -167,12 +169,12 @@ fn main_0() -> i32 {
             forward_pack_into_ctor_8(p.clone(), lhs.as_pointer(), __tmp_3.as_pointer())
         })
     });
-    assert!(({ (*p.borrow()).a.v } == 6));
-    assert!(({ (*p.borrow()).a.copies } == 1));
-    assert!(({ (*p.borrow()).b.v } == 7));
-    assert!(({ (*p.borrow()).b.copies } == 0));
-    assert!(({ (*p.borrow()).b.moves } == 1));
-    assert!(({ (*lhs.borrow()).v } == 6));
+    assert!(({ { (*p.borrow()).a.v } } == 6));
+    assert!(({ { (*p.borrow()).a.copies } } == 1));
+    assert!(({ { (*p.borrow()).b.v } } == 7));
+    assert!(({ { (*p.borrow()).b.copies } } == 0));
+    assert!(({ { (*p.borrow()).b.moves } } == 1));
+    assert!(({ { (*lhs.borrow()).v } } == 6));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

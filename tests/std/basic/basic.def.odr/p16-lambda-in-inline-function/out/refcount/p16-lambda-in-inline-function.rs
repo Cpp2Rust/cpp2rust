@@ -32,18 +32,24 @@ impl LifetimeTracked {
     pub fn reset() {
         ctorCount_0.with(|rc| {
             *rc.borrow_mut() = {
-                copyCount_1.with(|rc| {
-                    *rc.borrow_mut() = {
-                        dtorCount_2.with(|rc| {
-                            *rc.borrow_mut() = {
-                                useCount_3.with(|rc| *rc.borrow_mut() = 0);
-                                useCount_3.with(|rc| *rc.borrow())
+                {
+                    copyCount_1.with(|rc| {
+                        *rc.borrow_mut() = {
+                            {
+                                dtorCount_2.with(|rc| {
+                                    *rc.borrow_mut() = {
+                                        {
+                                            useCount_3.with(|rc| *rc.borrow_mut() = 0);
+                                            useCount_3.with(|rc| *rc.borrow())
+                                        }
+                                    }
+                                });
+                                dtorCount_2.with(|rc| *rc.borrow())
                             }
-                        });
-                        dtorCount_2.with(|rc| *rc.borrow())
-                    }
-                });
-                copyCount_1.with(|rc| *rc.borrow())
+                        }
+                    });
+                    copyCount_1.with(|rc| *rc.borrow())
+                }
             }
         });
     }
@@ -81,11 +87,11 @@ pub struct AssertsDtorCountAtExit {
 }
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: Ptr<Self>) {
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
+        assert!(({ dtorCount_2.with(|rc| *rc.borrow()) } == { this.with(|__s| __s.expected) }));
     }
 }
 pub fn f_4(mut cond: bool, mut p: FnPtr<fn()>) {
-    if cond {
+    if { cond } {
         ({
             f_4(
                 false,
@@ -127,13 +133,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 0));
     ({ f_4(true, FnPtr::<fn()>::null()) });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 1));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ useCount_3.with(|rc| *rc.borrow()) } == 1));
     ({ b_call_7() });
-    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
-    assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
+    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ useCount_3.with(|rc| *rc.borrow()) } == 2));
     return 0;
 }
 pub fn b_call_7() {

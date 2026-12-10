@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn double_it_0(mut x: i32) -> i32 {
-    return (x * 2);
+    return ({ x } * 2);
 }
 pub fn test_roundtrip_1() {
     let mut fn_: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(double_it_0);
@@ -43,14 +43,14 @@ pub fn test_void_ptr_to_fn_3() {
     assert!((({ fn_.call(5,) }) == 10));
 }
 pub fn add_offset_4(mut base: Ptr<i32>, mut offset: i32) -> i32 {
-    return ({ (base.read()) } + { offset });
+    return ({ { (base.read()) } } + { { offset } });
 }
 pub fn test_call_through_cast_5() {
     let mut gfn: FnPtr<fn(AnyPtr, i32) -> i32> =
         FnPtr::<fn(Ptr<i32>, i32) -> i32>::new(add_offset_4).cast::<fn(AnyPtr, i32) -> i32>();
     let val: Value<i32> = Rc::new(RefCell::new(100));
     let mut result: i32 = ({ gfn.call((val.as_pointer()).to_any(), 42) });
-    assert!((result == 142));
+    assert!(({ result } == 142));
 }
 pub fn test_null_cast_6() {
     let mut fn_: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::null();

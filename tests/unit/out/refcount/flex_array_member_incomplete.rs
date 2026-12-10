@@ -31,7 +31,7 @@ fn main_0() -> i32 {
         __tmp_0.memcpy(&(Ptr::<i8>::from_string_literal(b"xyz")).to_any(), 4_usize);
         (__tmp_0).clone()
     };
-    assert!((f.with(|__s| __s.n) == 4));
+    assert!(({ f.with(|__s| __s.n) } == 4));
     assert!(
         ({
             let mut __it1 = array_field_ptr!(f, tail).to_c_string_iterator();
@@ -48,7 +48,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    assert!((((array_elem!(f, tail, 1).read()) as i32) == ('y' as i32)));
+    assert!((({ (array_elem!(f, tail, 1).read()) } as i32) == ('y' as i32)));
     libcc2rs::c_free((f).to_any());
     let mut g: Ptr<F> =
         libcc2rs::c_malloc((4usize as usize).wrapping_add(8_usize)).reinterpret_cast::<F>();
@@ -62,8 +62,8 @@ fn main_0() -> i32 {
         );
         (__tmp_1).clone()
     };
-    assert!((((array_elem!(g, tail, 6).read()) as i32) == ('g' as i32)));
-    assert!((((array_elem!(g, tail, 7).read()) as i32) == ('\0' as i32)));
+    assert!((({ (array_elem!(g, tail, 6).read()) } as i32) == ('g' as i32)));
+    assert!((({ (array_elem!(g, tail, 7).read()) } as i32) == ('\0' as i32)));
     libcc2rs::c_free((g).to_any());
     return 0;
 }

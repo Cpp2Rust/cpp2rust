@@ -62,7 +62,7 @@ fn main_0() -> i32 {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
-    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([0_i8; 32])));
+    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 32])));
     let mut n: usize = libcc2rs::c_fread(
         (buf.decay()).to_any(),
         1_usize,
@@ -74,11 +74,11 @@ fn main_0() -> i32 {
         f.delete();
         __r
     };
-    assert!((n == 16_usize));
+    assert!(({ n } == 16_usize));
     assert!(
         ({
-            (((*buf.borrow())[(14) as usize] as i32) == (('4' as i8) as i32))
-                && (((*buf.borrow())[(15) as usize] as i32) == (('2' as i8) as i32))
+            (({ (*buf.borrow())[(14) as usize] } as i32) == (('4' as i8) as i32))
+                && (({ (*buf.borrow())[(15) as usize] } as i32) == (('2' as i8) as i32))
         })
     );
     match file

@@ -16,11 +16,11 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).p).write((Box::leak(Box::new(v)) as *mut i32));
+        (&raw mut (*this).p).write((Box::leak(Box::new({ v })) as *mut i32));
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Owner>) {
         let o = (o.as_ptr() as *mut Owner);
-        (&raw mut (*this).p).write((*o).p);
+        (&raw mut (*this).p).write({ (*o).p });
         (*o).p = std::ptr::null_mut();
     }
     pub unsafe fn take(this: *mut Self) -> FnPtr<fn() -> i32> {
@@ -33,7 +33,7 @@ impl Owner {
                 };
             },
             || -> i32 {
-                return (*self_.p);
+                return { (*{ self_.p }) };
             }
         );
     }
@@ -41,7 +41,7 @@ impl Owner {
 impl Destructible for Owner {
     unsafe fn destroy(this: *mut Self) {
         {
-            let __p = (*this).p;
+            let __p = { (*this).p };
             if !__p.is_null() {
                 ::std::mem::drop(Box::from_raw(__p))
             }
@@ -65,11 +65,11 @@ unsafe fn main_0() -> i32 {
             };
         },
         || -> i32 {
-            return (*h.p);
+            return { (*{ h.p }) };
         }
     );
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });
-    assert!((o.p).is_null());
+    assert!(({ o.p }).is_null());
     assert!(((f.call()) == (5)));
     let mut g: FnPtr<fn() -> i32> = f.move_from();
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
@@ -85,8 +85,8 @@ unsafe fn main_0() -> i32 {
             let total: *mut i32 = &mut total;
         },
         || {
-            (*total) += (*h.p);
-            (*h.p) = 0;
+            (*total) += { (*{ h.p }) };
+            (*{ h.p }) = 0;
         }
     );
     let _dtor_consume = std::mem::DropGuard::new(&raw mut consume, |__p| unsafe {
@@ -94,11 +94,11 @@ unsafe fn main_0() -> i32 {
     });
     consume.call();
     consume.call();
-    assert!(((total) == (7)));
+    assert!((({ total }) == (7)));
     object!(o2, Owner::constructor_1(9));
     let mut t: FnPtr<fn() -> i32> = Owner::take(&raw mut o2);
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
-    assert!((o2.p).is_null());
+    assert!(({ o2.p }).is_null());
     assert!(((t.call()) == (9)));
     return 0;
 }

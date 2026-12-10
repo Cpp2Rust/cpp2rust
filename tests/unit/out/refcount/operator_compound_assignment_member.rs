@@ -16,59 +16,59 @@ pub struct S {
 }
 impl S {
     pub fn operator_assign_1(this: Ptr<Self>, mut n: u32) -> Ptr<S> {
-        field!(this, v).write(n);
+        field!(this, v).write({ n });
         return (this).clone();
     }
     pub fn operator_add_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_add(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_add({ o.with(|__s| __s.v) }) });
         return (this).clone();
     }
     pub fn operator_sub_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_sub(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_sub({ o.with(|__s| __s.v) }) });
         return (this).clone();
     }
     pub fn operator_mul_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_mul(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_mul({ o.with(|__s| __s.v) }) });
         return (this).clone();
     }
     pub fn operator_div_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_div(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_div({ o.with(|__s| __s.v) }) });
         return (this).clone();
     }
     pub fn operator_rem_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_rem(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_rem({ o.with(|__s| __s.v) }) });
         return (this).clone();
     }
     pub fn operator_bitand_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
         {
-            let __rhs = o.with(|__s| __s.v);
+            let __rhs = { o.with(|__s| __s.v) };
             field!(this, v).with_mut(|__v| *__v = *__v & __rhs)
         };
         return (this).clone();
     }
     pub fn operator_bitor_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
         {
-            let __rhs = o.with(|__s| __s.v);
+            let __rhs = { o.with(|__s| __s.v) };
             field!(this, v).with_mut(|__v| *__v = *__v | __rhs)
         };
         return (this).clone();
     }
     pub fn operator_bitxor_assign(this: Ptr<Self>, o: Ptr<S>) -> Ptr<S> {
         {
-            let __rhs = o.with(|__s| __s.v);
+            let __rhs = { o.with(|__s| __s.v) };
             field!(this, v).with_mut(|__v| *__v = *__v ^ __rhs)
         };
         return (this).clone();
     }
     pub fn operator_shl_assign(this: Ptr<Self>, mut n: i32) -> Ptr<S> {
         {
-            field!(this, v).with_mut(|__v| *__v = *__v << n)
+            field!(this, v).with_mut(|__v| *__v = *__v << { n })
         };
         return (this).clone();
     }
     pub fn operator_shr_assign(this: Ptr<Self>, mut n: i32) -> Ptr<S> {
         {
-            field!(this, v).with_mut(|__v| *__v = *__v >> n)
+            field!(this, v).with_mut(|__v| *__v = *__v >> { n })
         };
         return (this).clone();
     }
@@ -104,10 +104,10 @@ operators!(
     S,
     i32,
     left_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(({ S::operator_shl_assign((__lhs).clone(), (__rhs.read())) })))
+        (LvalueRef::bind(({ S::operator_shl_assign((__lhs).clone(), { (__rhs.read()) }) })))
     },
     right_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(({ S::operator_shr_assign((__lhs).clone(), (__rhs.read())) })))
+        (LvalueRef::bind(({ S::operator_shr_assign((__lhs).clone(), { (__rhs.read()) }) })))
     },
 );
 pub fn main() {
@@ -118,38 +118,38 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 6_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 4_u32 }));
     S::operator_add_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 10_u32));
+    assert!(({ { (*a.borrow()).v } } == 10_u32));
     S::operator_sub_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!(({ { (*a.borrow()).v } } == 6_u32));
     S::operator_mul_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 24_u32));
+    assert!(({ { (*a.borrow()).v } } == 24_u32));
     S::operator_div_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!(({ { (*a.borrow()).v } } == 6_u32));
     S::operator_rem_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 2_u32));
+    assert!(({ { (*a.borrow()).v } } == 2_u32));
     S::operator_bitor_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!(({ { (*a.borrow()).v } } == 6_u32));
     S::operator_bitand_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 4_u32));
+    assert!(({ { (*a.borrow()).v } } == 4_u32));
     S::operator_bitxor_assign(a.as_pointer(), b.as_pointer());
-    assert!(({ (*a.borrow()).v } == 0_u32));
+    assert!(({ { (*a.borrow()).v } } == 0_u32));
     S::operator_assign_1(a.as_pointer(), 3_u32);
-    assert!(({ (*a.borrow()).v } == 3_u32));
+    assert!(({ { (*a.borrow()).v } } == 3_u32));
     S::operator_shl_assign(a.as_pointer(), 2);
-    assert!(({ (*a.borrow()).v } == 12_u32));
+    assert!(({ { (*a.borrow()).v } } == 12_u32));
     S::operator_shr_assign(a.as_pointer(), 1);
-    assert!(({ (*a.borrow()).v } == 6_u32));
+    assert!(({ { (*a.borrow()).v } } == 6_u32));
     S::operator_add_assign(
         ({ S::operator_add_assign(a.as_pointer(), b.as_pointer()) }),
         b.as_pointer(),
     );
-    assert!(({ (*a.borrow()).v } == 14_u32));
+    assert!(({ { (*a.borrow()).v } } == 14_u32));
     let mut c: S = S { v: 0_u32 };
     c = (*({ S::operator_assign_1(a.as_pointer(), 1_u32) })
         .upgrade()
         .deref());
-    assert!(({ (*a.borrow()).v } == 1_u32));
-    assert!((c.v == 1_u32));
+    assert!(({ { (*a.borrow()).v } } == 1_u32));
+    assert!(({ c.v } == 1_u32));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

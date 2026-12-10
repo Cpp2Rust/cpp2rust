@@ -17,7 +17,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(8)))));
+    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({ 8 })))));
     let _dtor_f =
         std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ (*f.borrow()).as_pointer() }).write(9);
@@ -29,7 +29,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (*f.borrow_mut()) =
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(9)))))))
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({ 9 })))))))
                     .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
@@ -50,7 +50,7 @@ fn main_0() -> i32 {
             .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
-    assert!(((({ (*f.borrow()).as_pointer() }).read()) == 10));
+    assert!(({ (({ (*f.borrow()).as_pointer() }).read()) } == 10));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_s6_addr_access_0() {
-    let loopback: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    let loopback: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         1_u8,
     ])));
@@ -27,19 +27,19 @@ pub fn test_s6_addr_access_0() {
     elem!(In6Addr::s6_addr(addr.as_pointer()), 0).write(32_u8);
     elem!(In6Addr::s6_addr((ap).clone()), 1).write(1_u8);
     assert!(
-        ((((elem!(In6Addr::s6_addr(addr.as_pointer()), 0).read()) as i32) == 32)
-            && (((elem!(In6Addr::s6_addr((ap).clone()), 1).read()) as i32) == 1))
+        ((({ (elem!(In6Addr::s6_addr(addr.as_pointer()), 0).read()) } as i32) == 32)
+            && (({ (elem!(In6Addr::s6_addr((ap).clone()), 1).read()) } as i32) == 1))
     );
     elem!(In6Addr::s6_addr(addr.as_pointer()), 15)
         .write({ (((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) + 4) as u8 });
     elem!(In6Addr::s6_addr((ap).clone()), 15).with_mut(|__v| __v.postfix_inc());
-    assert!((((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) == 6));
+    assert!((({ (elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) } as i32) == 6));
     let mut bytes: Ptr<u8> = In6Addr::s6_addr(addr.as_pointer());
     elem!(bytes, 2).write(7_u8);
-    assert!((((elem!(In6Addr::s6_addr((ap).clone()), 2).read()) as i32) == 7));
+    assert!((({ (elem!(In6Addr::s6_addr((ap).clone()), 2).read()) } as i32) == 7));
     let mut fourth: Ptr<u8> = (In6Addr::s6_addr((ap).clone()).offset((3) as isize));
     fourth.write(8_u8);
-    assert!((((elem!(In6Addr::s6_addr(addr.as_pointer()), 3).read()) as i32) == 8));
+    assert!((({ (elem!(In6Addr::s6_addr(addr.as_pointer()), 3).read()) } as i32) == 8));
     {
         let mut __tmp_1 = { (In6Addr::s6_addr((ap).clone())).to_any() };
         __tmp_1.memcpy(&(loopback.decay()).to_any(), 16_usize);
@@ -94,10 +94,10 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((((((*buf.borrow())[(0) as usize] as i32) == 1)
-                && (((*buf.borrow())[(1) as usize] as i32) == 2))
-                && (((*buf.borrow())[(2) as usize] as i32) == 3))
-                && (((*buf.borrow())[(3) as usize] as i32) == 4))
+            ((((({ (*buf.borrow())[(0) as usize] } as i32) == 1)
+                && (({ (*buf.borrow())[(1) as usize] } as i32) == 2))
+                && (({ (*buf.borrow())[(2) as usize] } as i32) == 3))
+                && (({ (*buf.borrow())[(3) as usize] } as i32) == 4))
         })
     );
     assert!(
@@ -201,8 +201,8 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((((*buf.borrow())[(0) as usize] as i32) == 0)
-                && (((*buf.borrow())[(15) as usize] as i32) == 1))
+            ((({ (*buf.borrow())[(0) as usize] } as i32) == 0)
+                && (({ (*buf.borrow())[(15) as usize] } as i32) == 1))
         })
     );
     assert!(
@@ -240,14 +240,14 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            (((((*buf.borrow())[(0) as usize] as i32) == 32)
-                && (((*buf.borrow())[(1) as usize] as i32) == 1))
-                && (((*buf.borrow())[(15) as usize] as i32) == 5))
+            (((({ (*buf.borrow())[(0) as usize] } as i32) == 32)
+                && (({ (*buf.borrow())[(1) as usize] } as i32) == 1))
+                && (({ (*buf.borrow())[(15) as usize] } as i32) == 5))
         })
     );
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
-    let four: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([10_u8, 0_u8, 0_u8, 1_u8])));
+    let four: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([10_u8, 0_u8, 0_u8, 1_u8])));
     assert!(
         ({
             let mut __it1 = {
@@ -300,7 +300,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    let sixteen: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([0_u8; 16])));
+    let sixteen: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 16])));
     (*sixteen.borrow_mut())[(15) as usize] = 1_u8;
     assert!(
         ({

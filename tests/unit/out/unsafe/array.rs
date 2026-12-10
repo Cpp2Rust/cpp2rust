@@ -19,9 +19,9 @@ unsafe fn main_0() -> i32 {
     let arr2: [i32; 5] = [1, 1, 1, 1, 1];
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (N)) {
+        'loop_: while (({ i }) < ({ N })) {
             'for_body: {
-                arr1[(i) as usize] = ((i) + (arr2[(i) as usize]));
+                arr1[({ i }) as usize] = (({ i }) + ({ arr2[({ i }) as usize] }));
             }
             i.prefix_inc();
         }
@@ -29,14 +29,14 @@ unsafe fn main_0() -> i32 {
     let mut fatorial: i32 = 1;
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (N)) {
+        'loop_: while (({ i }) < ({ N })) {
             'for_body: {
-                fatorial *= arr1[(i) as usize];
+                fatorial *= { arr1[({ i }) as usize] };
             }
             i.prefix_inc();
         }
     }
-    assert!(((fatorial) == (120)));
+    assert!((({ fatorial }) == (120)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

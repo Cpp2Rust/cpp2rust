@@ -8,11 +8,11 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     let value: Value<i32> = Rc::new(RefCell::new(1));
-    let mut forwarded: i32 = (*value.borrow());
-    assert!((forwarded == 1));
+    let mut forwarded: i32 = { (*value.borrow()) };
+    assert!(({ forwarded } == 1));
     let lvalue: Ptr<i32> = value.as_pointer();
     lvalue.write(2);
-    assert!(({ ((*value.borrow()) == 2) }));
+    assert!(({ ({ (*value.borrow()) } == 2) }));
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -25,15 +25,15 @@ pub struct p6_forward_like_Movable {
 }
 impl p6_forward_like_Movable {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p6_forward_like_Movable>>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p6_forward_like_Movable>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
         field!(other, value).write(0);
     }
 }
@@ -71,11 +71,15 @@ pub fn test_3() {
     object!(copied, p6_forward_like_Movable, |copied| ({
         take_1(copied.clone(), holder.as_pointer())
     }));
-    assert!(({ (*copied.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 1));
+    assert!(
+        ({ { (*copied.borrow()).value } } == 1) && ({ { (*holder.borrow()).member.value } } == 1)
+    );
     object!(moved, p6_forward_like_Movable, |moved| ({
         take_2(moved.clone(), holder.as_pointer())
     }));
-    assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
+    assert!(
+        ({ { (*moved.borrow()).value } } == 1) && ({ { (*holder.borrow()).member.value } } == 0)
+    );
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -87,18 +91,18 @@ pub struct p9_move_Movable {
 }
 impl p9_move_Movable {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
     }
     pub fn constructor_2(this: Ptr<Self>, other: RvalueRef<p9_move_Movable>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
         field!(other, value).write(0);
     }
 }
 pub fn test_4() {
     let mut number: i32 = 1;
-    let mut moved: i32 = number;
-    assert!((moved == 1) && (number == 1));
+    let mut moved: i32 = { number };
+    assert!(({ moved } == 1) && ({ number } == 1));
     let target: Value<i32> = Rc::new(RefCell::new(2));
     let mut pointer: Ptr<i32> = (target.as_pointer());
     let mut moved_pointer: Ptr<i32> = (pointer).clone();
@@ -111,7 +115,9 @@ pub fn test_4() {
         destination,
         p9_move_Movable::constructor_2(RvalueRef::bind(source.as_pointer()))
     );
-    assert!(({ (*destination.borrow()).value } == 3) && ({ (*source.borrow()).value } == 0));
+    assert!(
+        ({ { (*destination.borrow()).value } } == 3) && ({ { (*source.borrow()).value } } == 0)
+    );
     object!(strings, CxxVector<Vec<i8>>, |strings| {
         DefaultConstructible::default_constructor((strings.clone()))
     });
@@ -157,21 +163,21 @@ pub struct p10_forward_in_template_A {
 }
 impl p10_forward_in_template_A {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
         field!(this, copies).write(0);
         field!(this, moves).write(0);
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p10_forward_in_template_A>>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(this, value).write({ other.with(|__s| __s.value) });
+        field!(this, copies).write(({ other.with(|__s| __s.copies) } + 1));
         field!(this, moves).write(0);
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p10_forward_in_template_A>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
         field!(this, copies).write(0);
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
+        field!(this, moves).write(({ other.with(|__s| __s.moves) } + 1));
         field!(other, value).write(0);
     }
 }
@@ -189,18 +195,18 @@ pub fn test_7() {
         make_5(copied.clone(), a.as_pointer())
     }));
     assert!(
-        (({ (*copied.borrow()).value } == 1) && ({ (*copied.borrow()).copies } == 1))
-            && ({ (*copied.borrow()).moves } == 0)
+        (({ { (*copied.borrow()).value } } == 1) && ({ { (*copied.borrow()).copies } } == 1))
+            && ({ { (*copied.borrow()).moves } } == 0)
     );
-    assert!(({ (*a.borrow()).value } == 1));
+    assert!(({ { (*a.borrow()).value } } == 1));
     object!(moved, p10_forward_in_template_A, |moved| ({
         make_6(moved.clone(), a.as_pointer())
     }));
     assert!(
-        (({ (*moved.borrow()).value } == 1) && ({ (*moved.borrow()).copies } == 0))
-            && ({ (*moved.borrow()).moves } == 1)
+        (({ { (*moved.borrow()).value } } == 1) && ({ { (*moved.borrow()).copies } } == 0))
+            && ({ { (*moved.borrow()).moves } } == 1)
     );
-    assert!(({ (*a.borrow()).value } == 0));
+    assert!(({ { (*a.borrow()).value } } == 0));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -215,18 +221,18 @@ pub struct p11_move_if_noexcept_NoexceptMove {
 }
 impl p11_move_if_noexcept_NoexceptMove {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
     }
     pub fn constructor_2(
         this: Ptr<Self>,
         other: LvalueRef<Const<p11_move_if_noexcept_NoexceptMove>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_NoexceptMove>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
         field!(other, value).write(0);
     }
 }
@@ -241,18 +247,18 @@ pub struct p11_move_if_noexcept_ThrowingMove {
 }
 impl p11_move_if_noexcept_ThrowingMove {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
     }
     pub fn constructor_2(
         this: Ptr<Self>,
         other: LvalueRef<Const<p11_move_if_noexcept_ThrowingMove>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_ThrowingMove>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write({ other.with(|__s| __s.value) });
         field!(other, value).write(0);
     }
 }
@@ -265,7 +271,7 @@ pub fn test_8() {
         moved,
         p11_move_if_noexcept_NoexceptMove::constructor_3(RvalueRef::bind(moved_from.as_pointer()))
     );
-    assert!(({ (*moved.borrow()).value } == 1) && ({ (*moved_from.borrow()).value } == 0));
+    assert!(({ { (*moved.borrow()).value } } == 1) && ({ { (*moved_from.borrow()).value } } == 0));
     object!(
         copied_from,
         p11_move_if_noexcept_ThrowingMove::constructor_1(2)
@@ -274,7 +280,9 @@ pub fn test_8() {
         copied,
         p11_move_if_noexcept_ThrowingMove::constructor_2(LvalueRef::bind(copied_from.as_pointer()))
     );
-    assert!(({ (*copied.borrow()).value } == 2) && ({ (*copied_from.borrow()).value } == 2));
+    assert!(
+        ({ { (*copied.borrow()).value } } == 2) && ({ { (*copied_from.borrow()).value } } == 2)
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

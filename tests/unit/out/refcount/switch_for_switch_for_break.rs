@@ -10,16 +10,16 @@ pub fn for_switch_for_break_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        'loop_: while ({ i } < { n }) {
             'for_body: {
                 'switch: {
-                    match { i } {
+                    match { { i } } {
                         __v if __v == 1 => {
                             {
                                 let mut j: i32 = 0;
-                                'loop_: while (j < 10) {
+                                'loop_: while ({ j } < 10) {
                                     'for_body: {
-                                        if (j == 2) {
+                                        if ({ j } == 2) {
                                             break 'loop_;
                                         }
                                         r += 1;
@@ -40,7 +40,7 @@ pub fn for_switch_for_break_0(mut n: i32) -> i32 {
             i.prefix_inc();
         }
     }
-    return r;
+    return { r };
 }
 pub fn main() {
     __cpp2rust_init_globals();

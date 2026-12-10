@@ -17,23 +17,21 @@ unsafe fn main_0() -> i32 {
     object!(v1, CxxVector<CxxVector<i32>>, |v1| {
         DefaultConstructible::default_constructor((v1))
     });
-    object!(v2, CxxVector<i32>, |v2| {
-        temporary!(__tmp_1: [ i32 ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (v2),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1,]) as *const i32), 1)
-            ))
-            .bind_parameter_object(),),
+    object!(v2, CxxVector<i32>, |v2| Constructor::constructor(
+        (v2),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     CxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
     assert!(
-        ((*CxxVector::at(
-            (&mut *CxxVector::back((&mut v1).bind_lvalue())).bind_lvalue(),
-            0_usize
-        )) == (1))
+        (({
+            (*CxxVector::at(
+                (&mut *CxxVector::back((&mut v1).bind_lvalue())).bind_lvalue(),
+                0_usize,
+            ))
+        }) == (1))
     );
     return 0;
 }

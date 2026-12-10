@@ -60,21 +60,25 @@ fn main_0() -> i32 {
         };
         let mut n: usize =
             libcc2rs::c_fread((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
-        assert!((n == 10_usize));
+        assert!(({ n } == 10_usize));
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 10) {
+            'loop_: while ({ i } < 10) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
+                    assert!(({ (({ (*buf.borrow())[({ i }) as usize] } as i32) == 0) }));
                 }
                 i.prefix_inc();
             }
         }
         {
             let mut i: i32 = 10;
-            'loop_: while (i < 16) {
+            'loop_: while ({ i } < 16) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
+                    assert!(
+                        ({
+                            (({ (*buf.borrow())[({ i }) as usize] } as i32) == (('X' as i8) as i32))
+                        })
+                    );
                 }
                 i.prefix_inc();
             }
@@ -108,21 +112,25 @@ fn main_0() -> i32 {
         };
         let mut n: usize =
             ({ (fn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) });
-        assert!((n == 10_usize));
+        assert!(({ n } == 10_usize));
         {
             let mut i: i32 = 0;
-            'loop_: while (i < 10) {
+            'loop_: while ({ i } < 10) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
+                    assert!(({ (({ (*buf.borrow())[({ i }) as usize] } as i32) == 0) }));
                 }
                 i.prefix_inc();
             }
         }
         {
             let mut i: i32 = 10;
-            'loop_: while (i < 16) {
+            'loop_: while ({ i } < 16) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
+                    assert!(
+                        ({
+                            (({ (*buf.borrow())[({ i }) as usize] } as i32) == (('X' as i8) as i32))
+                        })
+                    );
                 }
                 i.prefix_inc();
             }
@@ -173,7 +181,7 @@ fn main_0() -> i32 {
         };
         let mut n: usize =
             libcc2rs::c_fwrite((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
-        assert!((n == 10_usize));
+        assert!(({ n } == 10_usize));
         {
             let __r = stream.with(|__f| __f.close());
             stream.delete();
@@ -203,7 +211,7 @@ fn main_0() -> i32 {
         };
         let mut n: usize =
             ({ (gn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) });
-        assert!((n == 10_usize));
+        assert!(({ n } == 10_usize));
         {
             let __r = stream.with(|__f| __f.close());
             stream.delete();

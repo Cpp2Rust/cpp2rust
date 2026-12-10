@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn mixed_literal_cases_0(mut x: i32) -> i32 {
     'switch: {
-        match { x } {
+        match { { x } } {
             __v if __v == -1_i32 => {
                 return 1;
             }

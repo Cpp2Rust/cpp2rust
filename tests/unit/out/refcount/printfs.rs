@@ -24,21 +24,21 @@ pub fn log_to_2(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args_2: Ptr<i8>, mut 
     libcc2rs::fprintf(
         (out).clone(),
         (fmt).clone(),
-        &Box::<[VaArg]>::from([((args_2).clone()).into(), (args_3).into()]),
+        &Box::<[VaArg]>::from([((args_2).clone()).into(), ({ args_3 }).into()]),
     );
 }
 pub fn log_to_3(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args: i32) {
     libcc2rs::fprintf(
         (out).clone(),
         (fmt).clone(),
-        &Box::<[VaArg]>::from([(args).into()]),
+        &Box::<[VaArg]>::from([({ args }).into()]),
     );
 }
 pub fn log_fmt_4(mut fmt: Ptr<i8>, mut v: i32) {
     libcc2rs::fprintf(
         libcc2rs::c_stdout(),
         (fmt).clone(),
-        &Box::<[VaArg]>::from([(v).into()]),
+        &Box::<[VaArg]>::from([({ v }).into()]),
     );
 }
 pub fn put_5(out: Ptr<CFile>, mut s: Ptr<i8>) {
@@ -123,7 +123,7 @@ fn main_0() -> i32 {
     printf!(
         b"\xff%s|%c|%.1s|%5s\n",
         (bytes).clone(),
-        ((elem!(bytes, 0).read()) as i32),
+        ({ (elem!(bytes, 0).read()) } as i32),
         bytes.offset((1) as isize),
         (bytes).clone()
     );

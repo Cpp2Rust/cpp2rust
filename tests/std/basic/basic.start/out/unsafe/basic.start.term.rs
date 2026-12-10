@@ -19,18 +19,21 @@ pub struct Tracker {
 }
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
-        (&raw mut (*this).tag).write(tag);
-        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag));
+        (&raw mut (*this).tag).write({ tag });
+        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, ({ tag }));
     }
     pub unsafe fn touch(this: *const Self) {
-        libc::printf(c"touch %d\n".as_ptr() as *const libc::c_char, ((*this).tag));
+        libc::printf(
+            c"touch %d\n".as_ptr() as *const libc::c_char,
+            ({ (*this).tag }),
+        );
     }
 }
 impl Destructible for Tracker {
     unsafe fn destroy(this: *mut Self) {
         libc::printf(
             c"destroy %d\n".as_ptr() as *const libc::c_char,
-            ((*this).tag),
+            ({ (*this).tag }),
         );
     }
 }
@@ -117,7 +120,7 @@ pub static mut after_7: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(
             let mut __v: Tracker = ZeroInitialization::zero_init();
             Tracker::constructor_1(
                 &raw mut __v,
-                (((*local_static_during_global_init_4()).tag) + (1)),
+                (({ (*local_static_during_global_init_4()).tag }) + (1)),
             );
             __v
         };
@@ -174,7 +177,7 @@ pub static mut capturing_11: std::cell::LazyCell<FnPtr<fn() -> i32>> =
                     };
                 },
                 || -> i32 {
-                    return captured.tag;
+                    return { captured.tag };
                 }
             );
             libcc2rs::register_static_destructor(|| {
@@ -192,7 +195,7 @@ pub unsafe fn test_14() {
     Tracker::touch(&raw const (*local_static_during_global_init_4()));
     libc::printf(
         c"trivial %d\n".as_ptr() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut trivial_9)).value),
+        ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut trivial_9)).value }),
     );
     Tracker::touch(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut member_10)));
     libc::printf(

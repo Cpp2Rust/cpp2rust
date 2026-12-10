@@ -17,30 +17,32 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_cmp(this: *const Self, o: *const S) -> libcc2rs::StrongOrdering {
-        if (((*this).v) < ((*o).v)) {
+        if (({ (*this).v }) < ({ (*o).v })) {
             return (libcc2rs::STRONG_ORDERING_LESS);
         }
-        if (((*this).v) > ((*o).v)) {
+        if (({ (*this).v }) > ({ (*o).v })) {
             return (libcc2rs::STRONG_ORDERING_GREATER);
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) == ((*o).v));
+        return (({ (*this).v }) == ({ (*o).v }));
     }
 }
 operators!(
     S,
-    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(S::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater = |__lhs, __rhs| { libcc2rs::is_gt(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_not_equal = |__lhs, __rhs| { !(S::operator_eq(&raw const (*__lhs), { __rhs },)) },
+    is_less = |__lhs, __rhs| { libcc2rs::is_lt(S::operator_cmp(&raw const (*__lhs), { __rhs },)) },
+    is_greater =
+        |__lhs, __rhs| { libcc2rs::is_gt(S::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
+        |__lhs, __rhs| { libcc2rs::is_lteq(S::operator_cmp(&raw const (*__lhs), { __rhs },)) },
     is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    three_way =
-        |__lhs, __rhs| -> libcc2rs::StrongOrdering { S::operator_cmp(&raw const (*__lhs), __rhs,) },
+        |__lhs, __rhs| { libcc2rs::is_gteq(S::operator_cmp(&raw const (*__lhs), { __rhs },)) },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        S::operator_cmp(&raw const (*__lhs), { __rhs })
+    },
 );
 pub fn main() {
     unsafe {

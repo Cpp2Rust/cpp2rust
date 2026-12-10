@@ -7,10 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
+    return ({ { x.with(|__s| __s.data_) } } == { { y.with(|__s| __s.data_) } });
 }
 pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
+    return ({ { x.with(|__s| __s.data_) } } < { { y.with(|__s| __s.data_) } });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -25,7 +25,7 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>, mut data: i32) {
-        field!(this, data_).write(data);
+        field!(this, data_).write({ data });
     }
 }
 operators!(

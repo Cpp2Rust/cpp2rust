@@ -8,13 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn inc_0(mut p: *mut i32) {
-    (*p) += 1;
+    (*{ p }) += 1;
 }
 pub unsafe fn add_1(mut p: *mut i32, mut n: i32) {
-    (*p) += n;
+    (*{ p }) += { n };
 }
 pub unsafe fn twice_2(mut n: i32) -> i32 {
-    return ((n) * (2));
+    return (({ n }) * (2));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -23,16 +23,16 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
 pub struct Access_S_ {}
 impl Access_S_ {
     pub unsafe fn get_1(this: *mut Self, mut p: *mut S) -> i32 {
-        return (*p).base;
+        return { (*{ p }).base };
     }
     pub unsafe fn get_2(this: *mut Self, mut p: *const S) -> i32 {
-        return (((*p).base) + (1));
+        return (({ (*{ p }).base }) + (1));
     }
     pub unsafe fn ref_3(this: *mut Self, r: *mut S) -> i32 {
-        return (((*r).base) + (2));
+        return (({ (*r).base }) + (2));
     }
     pub unsafe fn ref_4(this: *mut Self, r: *const S) -> i32 {
-        return (((*r).base) + (3));
+        return (({ (*r).base }) + (3));
     }
 }
 #[repr(C)]
@@ -44,47 +44,47 @@ pub struct S {
 }
 impl S {
     pub unsafe fn plain_4(this: *const Self, mut x: i32) -> i32 {
-        return (((*this).base) + (x));
+        return (({ (*this).base }) + ({ x }));
     }
     pub unsafe fn plain_5(this: *const Self, mut x: i64) -> i32 {
-        return ((((*this).base) + (x as i32)) + (1));
+        return ((({ (*this).base }) + ({ x } as i32)) + (1));
     }
     pub unsafe fn take_6(this: *const Self, x: *mut i32) -> i32 {
-        return ((((*this).base) + (*x)) + (1));
+        return ((({ (*this).base }) + ({ (*x) })) + (1));
     }
     pub unsafe fn take_7(this: *const Self, x: *mut i32) -> i32 {
-        return ((((*this).base) + (*x)) + (2));
+        return ((({ (*this).base }) + ({ (*x) })) + (2));
     }
     pub unsafe fn pick_8(this: *const Self, p: ParameterObject<(i32, i32)>) -> i32 {
         let p = (p.as_ptr() as *mut (i32, i32));
-        return (((*this).base) + ((*p).0));
+        return (({ (*this).base }) + ({ (*p).0 }));
     }
     pub unsafe fn pick_9(this: *const Self, p: ParameterObject<(i32, i64)>) -> i32 {
         let p = (p.as_ptr() as *mut (i32, i64));
-        return (((*this).base) + (((*p).1) as i32));
+        return (({ (*this).base }) + (({ (*p).1 }) as i32));
     }
     pub unsafe fn apply_10(
         this: *const Self,
         mut f: Option<unsafe fn(*mut i32)>,
         mut x: i32,
     ) -> i32 {
-        (f).unwrap()((&mut x as *mut i32));
-        return (((*this).base) + (x));
+        ({ f }).unwrap()((&mut x as *mut i32));
+        return (({ (*this).base }) + ({ x }));
     }
     pub unsafe fn apply_11(
         this: *const Self,
         mut f: Option<unsafe fn(*mut i32, i32)>,
         mut x: i32,
     ) -> i32 {
-        (f).unwrap()((&mut x as *mut i32), 10);
-        return (((*this).base) + (x));
+        ({ f }).unwrap()((&mut x as *mut i32), 10);
+        return (({ (*this).base }) + ({ x }));
     }
     pub unsafe fn apply_12(
         this: *const Self,
         mut f: Option<unsafe fn(i32) -> i32>,
         mut x: i32,
     ) -> i32 {
-        return (((*this).base) + ((f).unwrap()(x)));
+        return (({ (*this).base }) + (({ f }).unwrap()({ x })));
     }
     pub unsafe fn combine_13(
         this: *const Self,
@@ -93,7 +93,8 @@ impl S {
         mut q: *const i32,
         mut n: u64,
     ) -> i32 {
-        return (((((*this).base) + (((*p).1) as i32)) + ((f).unwrap()((*q)))) + (n as i32));
+        return (((({ (*this).base }) + (({ (*p).1 }) as i32)) + (({ f }).unwrap()({ (*{ q }) })))
+            + ({ n } as i32));
     }
     pub unsafe fn combine_14(
         this: *const Self,
@@ -102,26 +103,26 @@ impl S {
         mut q: *mut i32,
         mut n: u64,
     ) -> i32 {
-        (f).unwrap()(q, (n as i32));
-        return ((((*this).base) + ((*p).0)) + (*q));
+        ({ f }).unwrap()({ q }, ({ n } as i32));
+        return ((({ (*this).base }) + ({ (*p).0 })) + ({ (*{ q }) }));
     }
     pub unsafe fn width_1_char(this: *const Self, mut x: i32) -> i32 {
-        return (((*this).base) + ((x) * (::std::mem::size_of::<libc::c_char>() as i32)));
+        return (({ (*this).base }) + (({ x }) * (::std::mem::size_of::<libc::c_char>() as i32)));
     }
     pub unsafe fn width_1_int(this: *const Self, mut x: i32) -> i32 {
-        return (((*this).base) + ((x) * (::std::mem::size_of::<i32>() as i32)));
+        return (({ (*this).base }) + (({ x }) * (::std::mem::size_of::<i32>() as i32)));
     }
     pub unsafe fn scale_2_2(this: *const Self, mut x: i32) -> i32 {
-        return (((*this).base) + ((x) * (2)));
+        return (({ (*this).base }) + (({ x }) * (2)));
     }
     pub unsafe fn scale_2_3(this: *const Self, mut x: i32) -> i32 {
-        return (((*this).base) + ((x) * (3)));
+        return (({ (*this).base }) + (({ x }) * (3)));
     }
     pub unsafe fn count_3(this: *const Self, mut x: i32) -> i32 {
-        return ((((*this).base) + (x)) + (0 as i32));
+        return ((({ (*this).base }) + ({ x })) + (0 as i32));
     }
     pub unsafe fn count_3_int_long(this: *const Self, mut x: i32) -> i32 {
-        return ((((*this).base) + (x)) + (2 as i32));
+        return ((({ (*this).base }) + ({ x })) + (2 as i32));
     }
 }
 #[repr(C)]
@@ -211,16 +212,16 @@ unsafe fn main_0() -> i32 {
             }) == (107))
         )
     };
-    assert!(((z) == (6)));
+    assert!((({ z }) == (6)));
     let mut a: Access_S_ = <Access_S_>::default();
     let mut cs: *const S = (&mut s as *mut S).cast_const();
     let cr: *const S = &s;
     assert!(((Access_S_::get_1(&raw mut a, (&mut s as *mut S),)) == (100)));
-    assert!(((Access_S_::get_2(&raw mut a, cs,)) == (101)));
+    assert!(((Access_S_::get_2(&raw mut a, { cs },)) == (101)));
     assert!(((Access_S_::ref_3(&raw mut a, &mut s,)) == (102)));
-    assert!(((Access_S_::ref_4(&raw mut a, cr,)) == (103)));
+    assert!(((Access_S_::ref_4(&raw mut a, { cr },)) == (103)));
     let mut b: Box_ = Box_ { v: 4 };
-    assert!(((b.v) == (4)));
+    assert!((({ b.v }) == (4)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

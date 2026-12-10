@@ -16,28 +16,34 @@ pub unsafe fn check_buf_0(
     mut actual: libc::socklen_t,
 ) {
     {
-        let mut __tmp_0 = { (buf as *mut ::libc::c_void) };
+        let mut __tmp_0 = { ({ buf } as *mut ::libc::c_void) };
         let byte_0 = __tmp_0 as *mut u8;
-        for offset in 0..(size as usize) {
+        for offset in 0..({ size } as usize) {
             *byte_0.offset(offset as isize) = 165 as u8;
         }
         __tmp_0
     };
-    let mut len: libc::socklen_t = cap;
+    let mut len: libc::socklen_t = { cap };
     assert!(
         ((libc::getsockname(
-            fd,
-            (buf as *mut libc::sockaddr),
+            { fd },
+            ({ buf } as *mut libc::sockaddr),
             (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
-    let mut copied: u32 = (if ((cap) < (actual)) { cap } else { actual } as u32);
+    let mut copied: u32 = (if (({ cap }) < ({ actual })) {
+        { cap }
+    } else {
+        { actual }
+    } as u32);
     assert!(
         (({
-            let mut __tmp_1 = { (copied as usize) };
-            let sa =
-                core::slice::from_raw_parts((buf as *const ::libc::c_void) as *const u8, __tmp_1);
-            let sb = core::slice::from_raw_parts(full as *const u8, __tmp_1);
+            let mut __tmp_1 = { ({ copied } as usize) };
+            let sa = core::slice::from_raw_parts(
+                ({ buf } as *const ::libc::c_void) as *const u8,
+                __tmp_1,
+            );
+            let sb = core::slice::from_raw_parts({ full } as *const u8, __tmp_1);
             let mut diff = 0_i32;
             for (x, y) in sa.iter().zip(sb.iter()) {
                 if x != y {
@@ -49,18 +55,18 @@ pub unsafe fn check_buf_0(
         }) == (0))
     );
     {
-        let mut j: u32 = copied;
-        'loop_: while ((j) < (size)) {
+        let mut j: u32 = { copied };
+        'loop_: while (({ j }) < ({ size })) {
             'for_body: {
-                assert!((((*buf.offset((j) as isize)) as i32) == (165)));
+                assert!((({ (*{ buf }.offset(({ j }) as isize)) } as i32) == (165)));
             }
             j.prefix_inc();
         }
     }
 }
 pub unsafe fn check_name_1(mut family: i32) {
-    let mut fd: i32 = libc::socket(family, libc::SOCK_DGRAM, 0);
-    assert!(((fd) >= (0)));
+    let mut fd: i32 = libc::socket({ family }, libc::SOCK_DGRAM, 0);
+    assert!((({ fd }) >= (0)));
     let mut full: libc::sockaddr_storage = std::mem::zeroed();
     {
         let mut __tmp_2 = { ((&mut full as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
@@ -74,13 +80,13 @@ pub unsafe fn check_name_1(mut family: i32) {
         (::std::mem::size_of::<libc::sockaddr_storage>() as libc::socklen_t);
     assert!(
         ((libc::getsockname(
-            fd,
+            { fd },
             ((&mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
             (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
-    assert!(((full.ss_family as i32) == (family)));
-    let mut actual: libc::socklen_t = (if ((family) == (libc::AF_INET)) {
+    assert!((({ full.ss_family } as i32) == ({ family })));
+    let mut actual: libc::socklen_t = (if (({ family }) == (libc::AF_INET)) {
         ::std::mem::size_of::<::libc::sockaddr_in>()
     } else {
         ::std::mem::size_of::<::libc::sockaddr_in6>()
@@ -89,13 +95,13 @@ pub unsafe fn check_name_1(mut family: i32) {
         (0 as libc::socklen_t),
         (1 as libc::socklen_t),
         (2 as libc::socklen_t),
-        (actual).wrapping_sub((1 as libc::socklen_t)),
-        actual,
-        (actual).wrapping_add((1 as libc::socklen_t)),
+        ({ actual }).wrapping_sub((1 as libc::socklen_t)),
+        { actual },
+        ({ actual }).wrapping_add((1 as libc::socklen_t)),
     ];
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
+        'loop_: while (({ i } as usize)
             < ((::std::mem::size_of::<[libc::socklen_t; 6]>() as usize)
                 .wrapping_div((::std::mem::size_of::<libc::socklen_t>() as usize))))
         {
@@ -105,35 +111,35 @@ pub unsafe fn check_name_1(mut family: i32) {
                     let _buf: *mut u8 = out.as_mut_ptr();
                     let _size: u32 = (::std::mem::size_of::<[u8; 136]>() as u32);
                     check_buf_0(
-                        fd,
+                        { fd },
                         _buf,
                         _size,
-                        capacities[(i) as usize],
+                        { capacities[({ i }) as usize] },
                         ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
-                        actual,
+                        { actual },
                     )
                 });
-                let mut size: u32 = (if (capacities[(i) as usize] != 0) {
-                    capacities[(i) as usize]
+                let mut size: u32 = (if ({ capacities[({ i }) as usize] } != 0) {
+                    { capacities[({ i }) as usize] }
                 } else {
                     (1 as libc::socklen_t)
                 } as u32);
-                let mut small: *mut u8 = (c_malloc((size as usize)) as *mut u8);
-                assert!(!(small).is_null());
+                let mut small: *mut u8 = (c_malloc(({ size } as usize)) as *mut u8);
+                assert!(!({ small }).is_null());
                 check_buf_0(
-                    fd,
-                    small,
-                    size,
-                    capacities[(i) as usize],
+                    { fd },
+                    { small },
+                    { size },
+                    { capacities[({ i }) as usize] },
                     ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
-                    actual,
+                    { actual },
                 );
-                c_free((small as *mut ::libc::c_void));
+                c_free(({ small } as *mut ::libc::c_void));
             }
             i.prefix_inc();
         }
     }
-    assert!(((libc::close(fd)) == (0)));
+    assert!(((libc::close({ fd })) == (0)));
 }
 pub fn main() {
     unsafe {

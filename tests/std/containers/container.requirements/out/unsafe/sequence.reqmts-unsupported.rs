@@ -15,32 +15,29 @@ pub unsafe fn test_0() {
     object!(pairs, CxxVector<(Option<Box<i32>>, i32)>, |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
-    {
-        temporary!(__tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
-        CxxVector::insert_rvalue(
-            (&mut pairs).bind_lvalue(),
-            {
-                let mut __v: RandomAccessIterator<(Option<Box<i32>>, i32)> =
-                    ZeroInitialization::zero_init();
-                CopyConstructible::copy_constructor(
-                    (&raw mut __v),
-                    (temporary!(__tmp_0 = CxxVector::end((&mut pairs).bind_lvalue())))
-                        .bind_lvalue_const(),
-                );
-                __v
-            },
-            (&mut source).bind_rvalue(),
-        )
-    };
+    CxxVector::insert_rvalue(
+        (&mut pairs).bind_lvalue(),
+        {
+            let mut __v: RandomAccessIterator<(Option<Box<i32>>, i32)> =
+                ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut (CxxVector::end((&mut pairs).bind_lvalue()))).bind_lvalue_const(),
+            );
+            __v
+        },
+        (&mut source).bind_rvalue(),
+    );
     assert!(
-        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
-            .0
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (1))
+        (({
+            (*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+                .0
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        }) == (1))
     );
     assert!(source.0.is_none());
-    assert!(((source.1) == (2)));
+    assert!((({ source.1 }) == (2)));
 }
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
@@ -52,14 +49,15 @@ pub unsafe fn test_1() {
     });
     CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
-            .0
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-            == (1))
+        (({
+            (*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+                .0
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        }) == (1))
     );
     assert!(source.0.is_none());
-    assert!(((source.1) == (2)));
+    assert!((({ source.1 }) == (2)));
 }
 pub fn main() {
     unsafe {

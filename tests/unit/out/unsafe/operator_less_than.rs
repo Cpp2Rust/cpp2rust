@@ -17,14 +17,14 @@ pub struct Pair {
 }
 impl Pair {
     pub unsafe fn operator_lt(this: *mut Self, other: *const Pair) -> bool {
-        return (((*this).x) < ((*other).x))
-            || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
+        return (({ (*this).x }) < ({ (*other).x }))
+            || ((({ (*this).x }) == ({ (*other).x })) && (({ (*this).y }) < ({ (*other).y })));
     }
 }
 operators!(
     Pair,
     is_less = |__lhs: LvalueRef<Pair>, __rhs: LvalueRef<Const<Pair>>| {
-        Pair::operator_lt(&raw mut (*__lhs), __rhs)
+        Pair::operator_lt(&raw mut (*__lhs), { __rhs })
     },
 );
 pub fn main() {

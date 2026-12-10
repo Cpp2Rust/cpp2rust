@@ -16,13 +16,13 @@ pub struct S {
 }
 impl S {
     pub fn operator_not(this: Ptr<Self>) -> bool {
-        return (this.with(|__s| __s.v) == 0);
+        return ({ this.with(|__s| __s.v) } == 0);
     }
     pub fn operator_and(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return (this.with(|__s| __s.v) != 0) && (o.with(|__s| __s.v) != 0);
+        return ({ this.with(|__s| __s.v) } != 0) && ({ o.with(|__s| __s.v) } != 0);
     }
     pub fn operator_or(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return (this.with(|__s| __s.v) != 0) || (o.with(|__s| __s.v) != 0);
+        return ({ this.with(|__s| __s.v) } != 0) || ({ o.with(|__s| __s.v) } != 0);
     }
 }
 operators!(

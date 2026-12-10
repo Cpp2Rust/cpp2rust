@@ -21,7 +21,7 @@ pub struct p2_push_back_nothrow_move_Element {
 }
 impl p2_push_back_nothrow_move_Element {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+        (&raw mut (*this).value).write({ value });
         (&raw mut (*this).moves).write(0);
         (&raw mut (*this).copies).write(0);
     }
@@ -30,18 +30,18 @@ impl p2_push_back_nothrow_move_Element {
         other: LvalueRef<Const<p2_push_back_nothrow_move_Element>>,
     ) {
         let other = (other.as_ptr() as *const p2_push_back_nothrow_move_Element);
-        (&raw mut (*this).value).write((*other).value);
-        (&raw mut (*this).moves).write((*other).moves);
-        (&raw mut (*this).copies).write((((*other).copies) + (1)));
+        (&raw mut (*this).value).write({ (*other).value });
+        (&raw mut (*this).moves).write({ (*other).moves });
+        (&raw mut (*this).copies).write((({ (*other).copies }) + (1)));
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         other: RvalueRef<p2_push_back_nothrow_move_Element>,
     ) {
         let other = (other.as_ptr() as *mut p2_push_back_nothrow_move_Element);
-        (&raw mut (*this).value).write((*other).value);
-        (&raw mut (*this).moves).write((((*other).moves) + (1)));
-        (&raw mut (*this).copies).write((*other).copies);
+        (&raw mut (*this).value).write({ (*other).value });
+        (&raw mut (*this).moves).write((({ (*other).moves }) + (1)));
+        (&raw mut (*this).copies).write({ (*other).copies });
     }
 }
 pub unsafe fn test_0() {
@@ -71,14 +71,14 @@ pub unsafe fn test_0() {
         )
     };
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (2)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).copies) == (0))
+        ((({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value }) == (1))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves }) == (2)))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).copies }) == (0))
     );
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).value) == (2))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).moves) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).copies) == (0))
+        ((({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).value }) == (2))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).moves }) == (1)))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).copies }) == (0))
     );
 }
 #[repr(C)]
@@ -93,7 +93,7 @@ pub struct p2_push_back_throwing_move_copyable_Element {
 }
 impl p2_push_back_throwing_move_copyable_Element {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+        (&raw mut (*this).value).write({ value });
         (&raw mut (*this).moves).write(0);
         (&raw mut (*this).copies).write(0);
     }
@@ -102,18 +102,18 @@ impl p2_push_back_throwing_move_copyable_Element {
         other: LvalueRef<Const<p2_push_back_throwing_move_copyable_Element>>,
     ) {
         let other = (other.as_ptr() as *const p2_push_back_throwing_move_copyable_Element);
-        (&raw mut (*this).value).write((*other).value);
-        (&raw mut (*this).moves).write((*other).moves);
-        (&raw mut (*this).copies).write((((*other).copies) + (1)));
+        (&raw mut (*this).value).write({ (*other).value });
+        (&raw mut (*this).moves).write({ (*other).moves });
+        (&raw mut (*this).copies).write((({ (*other).copies }) + (1)));
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         other: RvalueRef<p2_push_back_throwing_move_copyable_Element>,
     ) {
         let other = (other.as_ptr() as *mut p2_push_back_throwing_move_copyable_Element);
-        (&raw mut (*this).value).write((*other).value);
-        (&raw mut (*this).moves).write((((*other).moves) + (1)));
-        (&raw mut (*this).copies).write((*other).copies);
+        (&raw mut (*this).value).write({ (*other).value });
+        (&raw mut (*this).moves).write((({ (*other).moves }) + (1)));
+        (&raw mut (*this).copies).write({ (*other).copies });
     }
 }
 pub unsafe fn test_1() {
@@ -145,14 +145,14 @@ pub unsafe fn test_1() {
         )
     };
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).copies) == (1))
+        ((({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value }) == (1))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves }) == (1)))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).copies }) == (1))
     );
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).value) == (2))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).moves) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).copies) == (0))
+        ((({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).value }) == (2))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).moves }) == (1)))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).copies }) == (0))
     );
 }
 #[repr(C)]
@@ -165,7 +165,7 @@ pub struct p2_push_back_throwing_move_not_copyable_Element {
 }
 impl p2_push_back_throwing_move_not_copyable_Element {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+        (&raw mut (*this).value).write({ value });
         (&raw mut (*this).moves).write(0);
     }
     pub unsafe fn constructor_3(
@@ -173,8 +173,8 @@ impl p2_push_back_throwing_move_not_copyable_Element {
         other: RvalueRef<p2_push_back_throwing_move_not_copyable_Element>,
     ) {
         let other = (other.as_ptr() as *mut p2_push_back_throwing_move_not_copyable_Element);
-        (&raw mut (*this).value).write((*other).value);
-        (&raw mut (*this).moves).write((((*other).moves) + (1)));
+        (&raw mut (*this).value).write({ (*other).value });
+        (&raw mut (*this).moves).write((({ (*other).moves }) + (1)));
     }
 }
 pub unsafe fn test_2() {
@@ -206,12 +206,12 @@ pub unsafe fn test_2() {
         )
     };
     assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (2))
+        (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value }) == (1))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves }) == (2))
     );
     assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).value) == (2))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).moves) == (1))
+        (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).value }) == (2))
+            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).moves }) == (1))
     );
 }
 #[repr(C)]
@@ -231,14 +231,14 @@ impl p2_push_back_vector_of_vectors_Element {
         other: LvalueRef<Const<p2_push_back_vector_of_vectors_Element>>,
     ) {
         let other = (other.as_ptr() as *const p2_push_back_vector_of_vectors_Element);
-        (&raw mut (*this).copies).write((((*other).copies) + (1)));
+        (&raw mut (*this).copies).write((({ (*other).copies }) + (1)));
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         other: RvalueRef<p2_push_back_vector_of_vectors_Element>,
     ) {
         let other = (other.as_ptr() as *mut p2_push_back_vector_of_vectors_Element);
-        (&raw mut (*this).copies).write((*other).copies);
+        (&raw mut (*this).copies).write({ (*other).copies });
     }
 }
 impl Default for p2_push_back_vector_of_vectors_Element {
@@ -260,20 +260,22 @@ pub unsafe fn test_3() {
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut inner).bind_lvalue_const());
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut inner).bind_lvalue_const());
     assert!(
-        (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
-            0_usize
-        ))
-        .copies)
-            == (1))
+        (({
+            (*CxxVector::element(
+                (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
+                0_usize,
+            ))
+            .copies
+        }) == (1))
     );
     assert!(
-        (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
-            0_usize
-        ))
-        .copies)
-            == (1))
+        (({
+            (*CxxVector::element(
+                (&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
+                0_usize,
+            ))
+            .copies
+        }) == (1))
     );
 }
 pub fn main() {

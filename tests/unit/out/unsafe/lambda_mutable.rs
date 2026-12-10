@@ -17,7 +17,7 @@ unsafe fn main_0() -> i32 {
     let mut start: i32 = 5;
     let mut next: FnPtr<fn() -> i32> = lambda!(
         {
-            let start: i32 = start;
+            let start: i32 = { start };
         },
         || -> i32 {
             return start.postfix_inc();
@@ -26,20 +26,20 @@ unsafe fn main_0() -> i32 {
     assert!(((next.call()) == (5)));
     assert!(((next.call()) == (6)));
     assert!(((next.call()) == (7)));
-    assert!(((start) == (5)));
+    assert!((({ start }) == (5)));
     let mut total: i32 = 0;
     let mut accumulate: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let total: i32 = total;
+            let total: i32 = { total };
         },
         |mut x: i32| -> i32 {
-            total += x;
-            return total;
+            total += { x };
+            return { total };
         }
     );
     assert!(((accumulate.call(1,)) == (1)));
     assert!(((accumulate.call(2,)) == (3)));
-    assert!(((total) == (0)));
+    assert!((({ total }) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

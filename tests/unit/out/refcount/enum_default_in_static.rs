@@ -26,9 +26,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ config_0.with(|rc| *rc.borrow()).count } == 0));
+    assert!(({ { config_0.with(|rc| *rc.borrow()).count } } == 0));
     assert!(
-        (({ config_0.with(|rc| *rc.borrow()).mode } as u32) == ((Mode_MODE_NONE as i32) as u32))
+        (({ { config_0.with(|rc| *rc.borrow()).mode } } as u32)
+            == ((Mode_MODE_NONE as i32) as u32))
     );
     return 0;
 }

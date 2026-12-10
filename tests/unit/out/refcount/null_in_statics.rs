@@ -48,11 +48,11 @@ fn main_0() -> i32 {
     assert!(({ (*cp_2.with(Value::clone).borrow()).is_null() }));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while ({ i } < 4) {
             'for_body: {
                 assert!(
                     ({
-                        let __idx0 = (i) as usize;
+                        let __idx0 = ({ i }) as usize;
                         arr_of_ptr_3.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .is_null()
@@ -64,11 +64,11 @@ fn main_0() -> i32 {
     assert!(({ (*pp_4.with(Value::clone).borrow()).is_null() }));
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while ({ i } < 3) {
             'for_body: {
                 assert!(
                     ({
-                        let __idx0 = (i) as usize;
+                        let __idx0 = ({ i }) as usize;
                         const_arr_of_ptr_5.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .is_null()

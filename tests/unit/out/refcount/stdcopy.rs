@@ -17,7 +17,7 @@ pub struct Degrees {
 }
 impl Degrees {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+        field!(this, value).write({ v });
     }
 }
 pub fn main() {
@@ -25,7 +25,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let input: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let input: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let output: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
@@ -45,7 +45,7 @@ fn main_0() -> i32 {
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                             .as_pointer(),
                     );
-                    __lhs.write((__arg0.read()));
+                    __lhs.write({ (__arg0.read()) });
                 };
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -56,16 +56,13 @@ fn main_0() -> i32 {
             );
         };
     };
-    object!(widened, CxxVector<i64>, |widened| {
-        temporary!(__tmp_0: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (widened.clone()),
-            (
-                3_usize,
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(0_i64)))).bind_lvalue_const(),
-            ),
+    object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
+        (widened.clone()),
+        (
+            3_usize,
+            ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const()
         )
-    });
+    ));
     {
         let __v: Value<RandomAccessIterator<i64>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -86,7 +83,7 @@ fn main_0() -> i32 {
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                             .as_pointer(),
                     );
-                    __lhs.write(((__arg0.read()) as i64));
+                    __lhs.write(({ (__arg0.read()) } as i64));
                 };
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -98,17 +95,17 @@ fn main_0() -> i32 {
         };
     };
     assert!(
-        ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize).read()) == 1_i64)
-            && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read())
+        ({ (CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize).read()) } == 1_i64)
+            && ({ (CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read()) }
                 == 3_i64)
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
-        temporary!(__tmp_1: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (constructed.clone()),
             (
                 3_usize,
-                (temporary!(__tmp_1, Degrees::constructor_1(__tmp_1.as_pointer(), 0)))
+                (temporary!(__tmp_0, Degrees::constructor_1(__tmp_0.as_pointer(), 0)))
                     .bind_lvalue_const(),
             ),
         )
@@ -136,7 +133,7 @@ fn main_0() -> i32 {
                     let __rhs = {
                         let __v: Value<Degrees> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Degrees::constructor_1(__v.as_pointer(), (__arg0.read()));
+                        Degrees::constructor_1(__v.as_pointer(), { (__arg0.read()) });
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     };
                     __lhs.write(__rhs);
@@ -151,21 +148,22 @@ fn main_0() -> i32 {
         };
     };
     assert!(
-        (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize)
-            .with(|__s| __s.value)
-            == 1)
-            && (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 2_usize)
+        ({
+            CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize)
                 .with(|__s| __s.value)
-                == 3)
+        } == 1)
+            && ({
+                CxxVector::element((constructed.as_pointer()).bind_lvalue(), 2_usize)
+                    .with(|__s| __s.value)
+            } == 3)
     );
-    let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
+    let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(floating, CxxVector<f64>, |floating| {
-        temporary!(__tmp_2: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (floating.clone()),
             (
                 2_usize,
-                (temporary!(__tmp_2 = Rc::new(RefCell::new(0_f64)))).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(0_f64))).as_pointer()).bind_lvalue_const(),
             ),
         )
     });
@@ -189,7 +187,7 @@ fn main_0() -> i32 {
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                             .as_pointer(),
                     );
-                    __lhs.write(((__arg0.read()) as f64));
+                    __lhs.write(({ (__arg0.read()) } as f64));
                 };
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -200,7 +198,9 @@ fn main_0() -> i32 {
             );
         };
     };
-    assert!(((CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) == 8_f64));
+    assert!(
+        ({ (CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) } == 8_f64)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -8,40 +8,27 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(a, CxxVector<i32>, |a| {
-        temporary!(__tmp_1: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (a),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1, 2,]) as *const i32), 2)
-            ))
-            .bind_parameter_object(),),
+    object!(a, CxxVector<i32>, |a| Constructor::constructor(
+        (a),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
-    object!(b, CxxVector<i32>, |b| {
-        temporary!(__tmp_3: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (b),
-            ((temporary!(
-                __tmp_2 = CxxInitializerList::new((temporary!(__tmp_3 = [1, 3,]) as *const i32), 2)
-            ))
-            .bind_parameter_object(),),
+    ));
+    object!(b, CxxVector<i32>, |b| Constructor::constructor(
+        (b),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 3,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
-    object!(c, CxxVector<i32>, |c| {
-        temporary!(__tmp_5: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (c),
-            ((temporary!(
-                __tmp_4 =
-                    CxxInitializerList::new((temporary!(__tmp_5 = [1, 2, 0,]) as *const i32), 3)
-            ))
-            .bind_parameter_object(),),
+    ));
+    object!(c, CxxVector<i32>, |c| Constructor::constructor(
+        (c),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 0,]) as *const i32), 3)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
             (CxxVector::compare_three_way(
@@ -103,52 +90,40 @@ impl p4_less_than_comparable_elements_Key {
         this: *const Self,
         o: *const p4_less_than_comparable_elements_Key,
     ) -> bool {
-        return (((*this).v) < ((*o).v));
+        return (({ (*this).v }) < ({ (*o).v }));
     }
 }
 operators!(
     p4_less_than_comparable_elements_Key,
     is_less = |__lhs, __rhs| {
-        p4_less_than_comparable_elements_Key::operator_lt(&raw const (*__lhs), __rhs)
+        p4_less_than_comparable_elements_Key::operator_lt(&raw const (*__lhs), { __rhs })
     },
 );
 pub unsafe fn test_1() {
     object!(a, CxxVector<p4_less_than_comparable_elements_Key>, |a| {
-        temporary!(__tmp_7: [ p4_less_than_comparable_elements_Key ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: CxxInitializerList<p4_less_than_comparable_elements_Key> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (a),
-            ((temporary!(
-                __tmp_6 = CxxInitializerList::new(
-                    (temporary!(
-                        __tmp_7 = [
-                            p4_less_than_comparable_elements_Key { v: 1 },
-                            p4_less_than_comparable_elements_Key { v: 2 },
-                        ]
-                    ) as *const p4_less_than_comparable_elements_Key),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+            ((&mut (CxxInitializerList::new(
+                (&mut ([
+                    p4_less_than_comparable_elements_Key { v: 1 },
+                    p4_less_than_comparable_elements_Key { v: 2 },
+                ]) as *const p4_less_than_comparable_elements_Key),
+                2,
+            )))
+                .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<p4_less_than_comparable_elements_Key>, |b| {
-        temporary!(__tmp_9: [ p4_less_than_comparable_elements_Key ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_8: CxxInitializerList<p4_less_than_comparable_elements_Key> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (b),
-            ((temporary!(
-                __tmp_8 = CxxInitializerList::new(
-                    (temporary!(
-                        __tmp_9 = [
-                            p4_less_than_comparable_elements_Key { v: 1 },
-                            p4_less_than_comparable_elements_Key { v: 3 },
-                        ]
-                    ) as *const p4_less_than_comparable_elements_Key),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+            ((&mut (CxxInitializerList::new(
+                (&mut ([
+                    p4_less_than_comparable_elements_Key { v: 1 },
+                    p4_less_than_comparable_elements_Key { v: 3 },
+                ]) as *const p4_less_than_comparable_elements_Key),
+                2,
+            )))
+                .bind_parameter_object(),),
         )
     });
     assert!({
@@ -216,10 +191,10 @@ impl p4_user_three_way_elements_Version {
         this: *const Self,
         o: *const p4_user_three_way_elements_Version,
     ) -> libcc2rs::StrongOrdering {
-        if (((*this).major) < ((*o).major)) {
+        if (({ (*this).major }) < ({ (*o).major })) {
             return (libcc2rs::STRONG_ORDERING_LESS);
         }
-        if (((*this).major) > ((*o).major)) {
+        if (({ (*this).major }) > ({ (*o).major })) {
             return (libcc2rs::STRONG_ORDERING_GREATER);
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
@@ -228,82 +203,70 @@ impl p4_user_three_way_elements_Version {
         this: *const Self,
         o: *const p4_user_three_way_elements_Version,
     ) -> bool {
-        return (((*this).major) == ((*o).major));
+        return (({ (*this).major }) == ({ (*o).major }));
     }
 }
 operators!(
     p4_user_three_way_elements_Version,
     is_equal = |__lhs, __rhs| {
-        p4_user_three_way_elements_Version::operator_eq(&raw const (*__lhs), __rhs)
+        p4_user_three_way_elements_Version::operator_eq(&raw const (*__lhs), { __rhs })
     },
     is_not_equal = |__lhs, __rhs| {
-        !(p4_user_three_way_elements_Version::operator_eq(&raw const (*__lhs), __rhs))
+        !(p4_user_three_way_elements_Version::operator_eq(&raw const (*__lhs), { __rhs }))
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(p4_user_three_way_elements_Version::operator_cmp(
             &raw const (*__lhs),
-            __rhs,
+            { __rhs },
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(p4_user_three_way_elements_Version::operator_cmp(
             &raw const (*__lhs),
-            __rhs,
+            { __rhs },
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(p4_user_three_way_elements_Version::operator_cmp(
             &raw const (*__lhs),
-            __rhs,
+            { __rhs },
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(p4_user_three_way_elements_Version::operator_cmp(
             &raw const (*__lhs),
-            __rhs,
+            { __rhs },
         ))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        p4_user_three_way_elements_Version::operator_cmp(&raw const (*__lhs), __rhs)
+        p4_user_three_way_elements_Version::operator_cmp(&raw const (*__lhs), { __rhs })
     },
 );
 pub unsafe fn test_2() {
     object!(a, CxxVector<p4_user_three_way_elements_Version>, |a| {
-        temporary!(__tmp_11: [ p4_user_three_way_elements_Version ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: CxxInitializerList<p4_user_three_way_elements_Version> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (a),
-            ((temporary!(
-                __tmp_10 = CxxInitializerList::new(
-                    (temporary!(
-                        __tmp_11 = [
-                            p4_user_three_way_elements_Version { major: 1 },
-                            p4_user_three_way_elements_Version { major: 2 },
-                        ]
-                    ) as *const p4_user_three_way_elements_Version),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+            ((&mut (CxxInitializerList::new(
+                (&mut ([
+                    p4_user_three_way_elements_Version { major: 1 },
+                    p4_user_three_way_elements_Version { major: 2 },
+                ]) as *const p4_user_three_way_elements_Version),
+                2,
+            )))
+                .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<p4_user_three_way_elements_Version>, |b| {
-        temporary!(__tmp_13: [ p4_user_three_way_elements_Version ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: CxxInitializerList<p4_user_three_way_elements_Version> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (b),
-            ((temporary!(
-                __tmp_12 = CxxInitializerList::new(
-                    (temporary!(
-                        __tmp_13 = [
-                            p4_user_three_way_elements_Version { major: 1 },
-                            p4_user_three_way_elements_Version { major: 3 },
-                        ]
-                    ) as *const p4_user_three_way_elements_Version),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+            ((&mut (CxxInitializerList::new(
+                (&mut ([
+                    p4_user_three_way_elements_Version { major: 1 },
+                    p4_user_three_way_elements_Version { major: 3 },
+                ]) as *const p4_user_three_way_elements_Version),
+                2,
+            )))
+                .bind_parameter_object(),),
         )
     });
     assert!({
@@ -332,34 +295,26 @@ pub unsafe fn test_2() {
     );
 }
 pub unsafe fn test_3() {
-    object!(a, CxxVector<f64>, |a| {
-        temporary!(__tmp_15: [ f64 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_14: CxxInitializerList<f64> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (a),
-            ((temporary!(
-                __tmp_14 = CxxInitializerList::new(
-                    (temporary!(__tmp_15 = [((f32::NAN) as f64), 1_f64,]) as *const f64),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+    object!(a, CxxVector<f64>, |a| Constructor::constructor(
+        (a),
+        (
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 1_f64,]) as *const f64),
+                2
+            )))
+                .bind_parameter_object(),
         )
-    });
-    object!(b, CxxVector<f64>, |b| {
-        temporary!(__tmp_17: [ f64 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: CxxInitializerList<f64> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (b),
-            ((temporary!(
-                __tmp_16 = CxxInitializerList::new(
-                    (temporary!(__tmp_17 = [((f32::NAN) as f64), 2_f64,]) as *const f64),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+    ));
+    object!(b, CxxVector<f64>, |b| Constructor::constructor(
+        (b),
+        (
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 2_f64,]) as *const f64),
+                2
+            )))
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
             (CxxVector::compare_three_way(
@@ -392,81 +347,55 @@ pub unsafe fn test_3() {
 }
 pub unsafe fn test_4() {
     object!(a, CxxVector<CxxVector<i32>>, |a| {
-        temporary!(__tmp_21: [ i32 ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_20: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_23: [ i32 ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_22: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_19: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_18: CxxInitializerList<CxxVector<i32>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
         Constructor::constructor(
             (a),
-            ((temporary!(
-                __tmp_18 = CxxInitializerList::new(
-                    (temporary!(__tmp_19, {
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __tmp_19)[0]),
-                            ((temporary!(
-                                __tmp_20 = CxxInitializerList::new(
-                                    (temporary!(__tmp_21 = [1,]) as *const i32),
-                                    1
-                                )
-                            ))
-                            .bind_parameter_object(),),
-                        );
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __tmp_19)[1]),
-                            ((temporary!(
-                                __tmp_22 = CxxInitializerList::new(
-                                    (temporary!(__tmp_23 = [2,]) as *const i32),
-                                    1
-                                )
-                            ))
-                            .bind_parameter_object(),),
-                        );
-                    }) as *const CxxVector<i32>),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+            ((&mut (CxxInitializerList::new(
+                (temporary!(__tmp_0, {
+                    Constructor::constructor(
+                        (&raw mut (*&raw mut __tmp_0)[0]),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([1]) as *const i32), 1)))
+                                .bind_parameter_object(),
+                        ),
+                    );
+                    Constructor::constructor(
+                        (&raw mut (*&raw mut __tmp_0)[1]),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([2]) as *const i32), 1)))
+                                .bind_parameter_object(),
+                        ),
+                    );
+                }) as *const CxxVector<i32>),
+                2,
+            )))
+                .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<CxxVector<i32>>, |b| {
-        temporary!(__tmp_27: [ i32 ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_26: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_29: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_28: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_25: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: CxxInitializerList<CxxVector<i32>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
         Constructor::constructor(
             (b),
-            ((temporary!(
-                __tmp_24 = CxxInitializerList::new(
-                    (temporary!(__tmp_25, {
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __tmp_25)[0]),
-                            ((temporary!(
-                                __tmp_26 = CxxInitializerList::new(
-                                    (temporary!(__tmp_27 = [1,]) as *const i32),
-                                    1
-                                )
-                            ))
-                            .bind_parameter_object(),),
-                        );
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __tmp_25)[1]),
-                            ((temporary!(
-                                __tmp_28 = CxxInitializerList::new(
-                                    (temporary!(__tmp_29 = [2, 0,]) as *const i32),
-                                    2
-                                )
-                            ))
-                            .bind_parameter_object(),),
-                        );
-                    }) as *const CxxVector<i32>),
-                    2
-                )
-            ))
-            .bind_parameter_object(),),
+            ((&mut (CxxInitializerList::new(
+                (temporary!(__tmp_1, {
+                    Constructor::constructor(
+                        (&raw mut (*&raw mut __tmp_1)[0]),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([1]) as *const i32), 1)))
+                                .bind_parameter_object(),
+                        ),
+                    );
+                    Constructor::constructor(
+                        (&raw mut (*&raw mut __tmp_1)[1]),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([2, 0]) as *const i32), 2)))
+                                .bind_parameter_object(),
+                        ),
+                    );
+                }) as *const CxxVector<i32>),
+                2,
+            )))
+                .bind_parameter_object(),),
         )
     });
     assert!({

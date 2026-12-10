@@ -25,21 +25,15 @@ impl Outer {
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            Constructor::constructor(
-                (field_ptr!(__return.clone(), values)),
-                ((temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3, 4,]))))
-                            .decay(),
-                        4
-                    )))
-                ))
-                .bind_parameter_object(),),
-            );
-        }
+        Constructor::constructor(
+            (field_ptr!(__return.clone(), values)),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])))).decay(),
+                4,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
+        );
     };
     return;
 }
@@ -54,9 +48,9 @@ pub struct H {
 impl H {
     pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = values.as_pointer();
-        field!(this, last).write(
-            (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read()),
-        );
+        field!(this, last).write({
+            (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read())
+        });
     }
 }
 pub fn main() {
@@ -65,17 +59,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(h, H, |h| {
-        temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         H::constructor_1(
             h.clone(),
             LvalueRef::bind(
-                (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
-                    __tmp_2 => field_ptr!(__tmp_2, values),
+                (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
+                    __tmp_0 => field_ptr!(__tmp_0, values),
                 }),
             ),
         )
     });
-    printf!(b"%d\n", { (*h.borrow()).last });
+    printf!(b"%d\n", { { (*h.borrow()).last } });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

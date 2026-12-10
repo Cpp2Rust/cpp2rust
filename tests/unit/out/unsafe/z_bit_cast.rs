@@ -23,8 +23,8 @@ unsafe fn main_0() -> i32 {
     bit_cast_1(((&mut a1[(0) as usize] as *mut u32) as *const ::libc::c_void));
     bit_cast_1(((&mut a1 as *mut [u32; 3]) as *const ::libc::c_void));
     let mut ptr: *mut ::libc::c_void = (a1.as_mut_ptr() as *mut ::libc::c_void);
-    assert!(((ptr) == (a1.as_mut_ptr() as *mut ::libc::c_void)));
-    assert!(((*(ptr as *mut u32).offset((0) as isize)) == (a1[(0) as usize])));
+    assert!((({ ptr }) == (a1.as_mut_ptr() as *mut ::libc::c_void)));
+    assert!((({ (*({ ptr } as *mut u32).offset((0) as isize)) }) == ({ a1[(0) as usize] })));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

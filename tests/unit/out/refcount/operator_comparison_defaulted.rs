@@ -18,8 +18,8 @@ pub struct Eq {
 }
 impl Eq {
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Eq>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+        return ({ { this.with(|__s| __s.a) } } == { { _a0.with(|__s| __s.a) } })
+            && ({ { this.with(|__s| __s.b) } } == { { _a0.with(|__s| __s.b) } });
     }
 }
 operators!(
@@ -43,7 +43,7 @@ impl Cmp {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&({ this.with(|__s| __s.a) }), &({ _a0.with(|__s| __s.a) })),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
@@ -52,7 +52,7 @@ impl Cmp {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.b)), &(_a0.with(|__s| __s.b))),
+                    std::cmp::Ord::cmp(&({ this.with(|__s| __s.b) }), &({ _a0.with(|__s| __s.b) })),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
@@ -61,8 +61,8 @@ impl Cmp {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Cmp>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+        return ({ { this.with(|__s| __s.a) } } == { { _a0.with(|__s| __s.a) } })
+            && ({ { this.with(|__s| __s.b) } } == { { _a0.with(|__s| __s.b) } });
     }
 }
 operators!(
@@ -96,13 +96,13 @@ pub struct Both {
 }
 impl Both {
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Both>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+        return ({ { this.with(|__s| __s.a) } } == { { _a0.with(|__s| __s.a) } });
     }
     pub fn operator_cmp(this: Ptr<Self>, _a0: Ptr<Both>) -> libcc2rs::StrongOrdering {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&({ this.with(|__s| __s.a) }), &({ _a0.with(|__s| __s.a) })),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
@@ -144,7 +144,7 @@ impl OrdOnly {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&({ this.with(|__s| __s.a) }), &({ _a0.with(|__s| __s.a) })),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
@@ -182,7 +182,7 @@ impl Inner {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.x)), &(_a0.with(|__s| __s.x))),
+                    std::cmp::Ord::cmp(&({ this.with(|__s| __s.x) }), &({ _a0.with(|__s| __s.x) })),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
@@ -191,7 +191,7 @@ impl Inner {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Inner>) -> bool {
-        return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
+        return ({ { this.with(|__s| __s.x) } } == { { _a0.with(|__s| __s.x) } });
     }
 }
 operators!(
@@ -239,7 +239,7 @@ impl Outer {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.y)), &(_a0.with(|__s| __s.y))),
+                    std::cmp::Ord::cmp(&({ this.with(|__s| __s.y) }), &({ _a0.with(|__s| __s.y) })),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
@@ -249,7 +249,7 @@ impl Outer {
     }
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Outer>) -> bool {
         return ({ Inner::operator_eq(field_ptr!(this, i), field_ptr!(_a0, i)) })
-            && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
+            && ({ { this.with(|__s| __s.y) } } == { { _a0.with(|__s| __s.y) } });
     }
 }
 operators!(
@@ -283,7 +283,7 @@ pub struct Secondary {
 }
 impl Secondary {
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+        return ({ { this.with(|__s| __s.a) } } == { { _a0.with(|__s| __s.a) } });
     }
     pub fn operator_ne(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
         return !({ Secondary::operator_eq((this).clone(), (_a0).clone()) });
@@ -292,7 +292,7 @@ impl Secondary {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&({ this.with(|__s| __s.a) }), &({ _a0.with(|__s| __s.a) })),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
@@ -462,7 +462,7 @@ fn main_0() -> i32 {
     assert!(({ Secondary::operator_lt(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ Secondary::operator_ge(s2.as_pointer(), s1.as_pointer(),) }));
     assert!(!({ Secondary::operator_lt(s2.as_pointer(), s1.as_pointer(),) }));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 0])));
     let p1: Value<PtrMember> = Rc::new(RefCell::new(PtrMember { p: arr.decay() }));
     let p2: Value<PtrMember> = Rc::new(RefCell::new(PtrMember {
         p: arr.decay().offset((1) as isize),

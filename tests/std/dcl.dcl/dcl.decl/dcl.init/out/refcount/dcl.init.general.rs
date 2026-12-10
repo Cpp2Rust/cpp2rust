@@ -30,18 +30,18 @@ thread_local!(
         Rc::new(RefCell::new(DataMemberPointer::null()));
 );
 pub fn test_1() {
-    assert!((static_pm_0.with(|rc| *rc.borrow())).is_null());
+    assert!(({ static_pm_0.with(|rc| *rc.borrow()) }).is_null());
     assert!(
-        (static_pm_0.with(|rc| *rc.borrow())
+        ({ static_pm_0.with(|rc| *rc.borrow()) }
             != DataMemberPointer::from_offset(offset_of_field!(
                 p6_1_zero_initialized_pointer_to_member_HasTwoInts,
                 first
             ) as isize))
     );
     let mut value_initialized: DataMemberPointer = DataMemberPointer::null();
-    assert!((value_initialized).is_null());
+    assert!(({ value_initialized }).is_null());
     assert!(
-        (value_initialized
+        ({ value_initialized }
             != DataMemberPointer::from_offset(offset_of_field!(
                 p6_1_zero_initialized_pointer_to_member_HasTwoInts,
                 first
@@ -49,9 +49,9 @@ pub fn test_1() {
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
         <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
-    assert!((holder.selector).is_null());
+    assert!(({ holder.selector }).is_null());
     assert!(
-        (holder.selector
+        ({ holder.selector }
             != DataMemberPointer::from_offset(offset_of_field!(
                 p6_1_zero_initialized_pointer_to_member_HasTwoInts,
                 first
@@ -88,30 +88,30 @@ thread_local!(
     pub static thread_local_long_9: Value<i64> = Rc::new(RefCell::new(0_i64));
 );
 pub fn next_count_10() -> i32 {
-    return (*(*counter_11.with(Value::clone).borrow_mut()).prefix_inc());
+    return { (*(*counter_11.with(Value::clone).borrow_mut()).prefix_inc()) };
 }
 pub fn test_12() {
-    assert!((static_int_2.with(|rc| *rc.borrow()) == 0));
-    assert!((static_double_3.with(|rc| *rc.borrow()) == 0_f64));
-    assert!(!(static_bool_4.with(|rc| *rc.borrow())));
-    assert!(((static_char_5.with(|rc| *rc.borrow()) as i32) == (('\0' as i8) as i32)));
+    assert!(({ static_int_2.with(|rc| *rc.borrow()) } == 0));
+    assert!(({ static_double_3.with(|rc| *rc.borrow()) } == 0_f64));
+    assert!(!({ static_bool_4.with(|rc| *rc.borrow()) }));
+    assert!((({ static_char_5.with(|rc| *rc.borrow()) } as i32) == (('\0' as i8) as i32)));
     assert!(({ (*static_pointer_6.with(Value::clone).borrow()).is_null() }));
     assert!(
-        (static_enum_7.with(|rc| *rc.borrow()) == ((0) as p6_1_zero_initialized_scalars_Color))
+        ({ static_enum_7.with(|rc| *rc.borrow()) } == ((0) as p6_1_zero_initialized_scalars_Color))
     );
-    assert!((static_enum_7.with(|rc| *rc.borrow()) != p6_1_zero_initialized_scalars_Color_red));
+    assert!(({ static_enum_7.with(|rc| *rc.borrow()) } != p6_1_zero_initialized_scalars_Color_red));
     assert!(({ (*static_function_pointer_8.with(Value::clone).borrow()).is_null() }));
-    assert!((thread_local_long_9.with(|rc| *rc.borrow()) == 0_i64));
+    assert!(({ thread_local_long_9.with(|rc| *rc.borrow()) } == 0_i64));
     assert!((({ next_count_10() }) == 1));
     assert!((({ next_count_10() }) == 2));
     let mut value_int: i32 = 0_i32;
     let mut value_double: f64 = 0_f64;
     let mut value_pointer: Ptr<i32> = Ptr::<i32>::null();
-    assert!((value_int == 0));
-    assert!((value_double == 0_f64));
+    assert!(({ value_int } == 0));
+    assert!(({ value_double } == 0_f64));
     assert!((value_pointer).is_null());
     let mut heap_int: Ptr<i32> = Ptr::alloc(0_i32);
-    assert!(((heap_int.read()) == 0));
+    assert!(({ (heap_int.read()) } == 0));
     heap_int.delete();
 }
 thread_local!(
@@ -154,26 +154,28 @@ thread_local!(
         Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
 );
 pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
-    assert!(((outer.with(|__s| __s.letter) as i32) == (('\0' as i8) as i32)));
-    assert!((outer.with(|__s| __s.inner.number) == 0));
-    assert!((outer.with(|__s| __s.inner.real) == 0_f64));
+    assert!((({ outer.with(|__s| __s.letter) } as i32) == (('\0' as i8) as i32)));
+    assert!(({ outer.with(|__s| __s.inner.number) } == 0));
+    assert!(({ outer.with(|__s| __s.inner.real) } == 0_f64));
     assert!((outer.with(|__s| __s.inner.pointer.clone())).is_null());
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while ({ i } < 3) {
             'for_body: {
-                assert!(((array_elem!(outer, numbers, i).read()) == 0));
+                assert!(({ (array_elem!(outer, numbers, { i }).read()) } == 0));
             }
             i.prefix_inc();
         }
     }
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while ({ i } < 2) {
             'for_body: {
-                assert!((array_elem!(outer, inners, i).with(|__s| __s.number) == 0));
-                assert!((array_elem!(outer, inners, i).with(|__s| __s.real) == 0_f64));
-                assert!((array_elem!(outer, inners, i).with(|__s| __s.pointer.clone())).is_null());
+                assert!(({ array_elem!(outer, inners, { i }).with(|__s| __s.number) } == 0));
+                assert!(({ array_elem!(outer, inners, { i }).with(|__s| __s.real) } == 0_f64));
+                assert!(
+                    (array_elem!(outer, inners, { i }).with(|__s| __s.pointer.clone())).is_null()
+                );
             }
             i.prefix_inc();
         }
@@ -213,13 +215,16 @@ thread_local!(
 );
 pub fn test_17() {
     assert!(
-        ((p6_3_zero_initialized_union_Number::integer(static_number_16.with(|v| v.as_pointer()))
-            .read())
-            == 0)
+        ({
+            (p6_3_zero_initialized_union_Number::integer(static_number_16.with(|v| v.as_pointer()))
+                .read())
+        } == 0)
     );
     let value_number: Value<p6_3_zero_initialized_union_Number> =
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
-    assert!(((p6_3_zero_initialized_union_Number::integer(value_number.as_pointer()).read()) == 0));
+    assert!(
+        ({ (p6_3_zero_initialized_union_Number::integer(value_number.as_pointer()).read()) } == 0)
+    );
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -253,13 +258,15 @@ thread_local!(
 pub fn test_21() {
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        'loop_: while ({ i } < 4) {
             'for_body: {
                 assert!(
-                    (({
-                        let __idx0 = (i) as usize;
-                        static_numbers_18.with(|rc| rc.borrow()[__idx0])
-                    }) == 0)
+                    ({
+                        ({
+                            let __idx0 = ({ i }) as usize;
+                            static_numbers_18.with(|rc| rc.borrow()[__idx0])
+                        })
+                    } == 0)
                 );
             }
             i.prefix_inc();
@@ -267,18 +274,20 @@ pub fn test_21() {
     }
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while ({ i } < 2) {
             'for_body: {
                 {
                     let mut j: i32 = 0;
-                    'loop_: while (j < 3) {
+                    'loop_: while ({ j } < 3) {
                         'for_body: {
                             assert!(
-                                (({
-                                    let __idx0 = (i) as usize;
-                                    let __idx1 = (j) as usize;
-                                    static_matrix_19.with(|rc| rc.borrow()[__idx0][__idx1])
-                                }) == 0)
+                                ({
+                                    ({
+                                        let __idx0 = ({ i }) as usize;
+                                        let __idx1 = ({ j }) as usize;
+                                        static_matrix_19.with(|rc| rc.borrow()[__idx0][__idx1])
+                                    })
+                                } == 0)
                             );
                         }
                         j.prefix_inc();
@@ -290,24 +299,28 @@ pub fn test_21() {
     }
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 2) {
+        'loop_: while ({ i } < 2) {
             'for_body: {
                 assert!(
                     ({
-                        ({
-                            let __idx0 = (i) as usize;
-                            static_pairs_20.with(|rc| rc.borrow()[__idx0])
-                        })
-                        .first
+                        {
+                            ({
+                                let __idx0 = ({ i }) as usize;
+                                static_pairs_20.with(|rc| rc.borrow()[__idx0])
+                            })
+                            .first
+                        }
                     } == 0)
                 );
                 assert!(
                     ({
-                        ({
-                            let __idx0 = (i) as usize;
-                            static_pairs_20.with(|rc| rc.borrow()[__idx0])
-                        })
-                        .second
+                        {
+                            ({
+                                let __idx0 = ({ i }) as usize;
+                                static_pairs_20.with(|rc| rc.borrow()[__idx0])
+                            })
+                            .second
+                        }
                     } == 0)
                 );
             }
@@ -318,9 +331,9 @@ pub fn test_21() {
         Ptr::alloc_array((0..3_usize).map(|_| 0_i32).collect::<Box<[i32]>>());
     {
         let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        'loop_: while ({ i } < 3) {
             'for_body: {
-                assert!(((elem!(heap_numbers, i).read()) == 0));
+                assert!(({ (elem!(heap_numbers, { i }).read()) } == 0));
             }
             i.prefix_inc();
         }
@@ -359,7 +372,7 @@ impl p7_2_default_initialized_array_S {
         other: LvalueRef<Const<p7_2_default_initialized_array_S>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write(({ other.with(|__s| __s.value) } + 100));
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -390,8 +403,8 @@ pub fn test_23() {
     for __tmp_1 in 0..3 {
         p7_2_default_initialized_array_S::constructor_1(items.as_pointer().decay().offset(__tmp_1));
     }
-    assert!(({ (*items.borrow())[(0) as usize].value } == 7));
-    assert!(({ (*items.borrow())[(2) as usize].value } == 7));
+    assert!(({ { (*items.borrow())[(0) as usize].value } } == 7));
+    assert!(({ { (*items.borrow())[(2) as usize].value } } == 7));
     let grid: Value<Box<[Box<[p7_2_default_initialized_array_S]>]>> = Rc::new(RefCell::new(
         (0..2)
             .map(|_| (0..3).map(|_| ZeroInitialization::zero_init()).collect())
@@ -408,13 +421,13 @@ pub fn test_23() {
             );
         }
     }
-    assert!(({ (*grid.borrow())[(0) as usize][(0) as usize].value } == 7));
-    assert!(({ (*grid.borrow())[(1) as usize][(2) as usize].value } == 7));
+    assert!(({ { (*grid.borrow())[(0) as usize][(0) as usize].value } } == 7));
+    assert!(({ { (*grid.borrow())[(1) as usize][(2) as usize].value } } == 7));
     object!(
         holder,
         p7_2_default_initialized_array_WithArray::constructor_1()
     );
-    assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 7));
+    assert!(({ array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) } == 7));
     let mut allocated: Ptr<p7_2_default_initialized_array_S> = {
         let __n = (2_usize) as usize;
         let __p = Ptr::alloc_array(
@@ -427,9 +440,9 @@ pub fn test_23() {
         }
         __p
     };
-    assert!((elem!(allocated, 1).with(|__s| __s.value) == 7));
+    assert!(({ elem!(allocated, 1).with(|__s| __s.value) } == 7));
     allocated.delete();
-    assert!((constructed_22.with(|rc| *rc.borrow()) == 13));
+    assert!(({ constructed_22.with(|rc| *rc.borrow()) } == 13));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -506,21 +519,21 @@ impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
 pub fn test_24() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
         <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
-    assert!((value.zeroed == 0));
-    assert!((value.five == 5));
+    assert!(({ value.zeroed } == 0));
+    assert!(({ value.five } == 5));
     let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> =
         Ptr::alloc(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::default());
-    assert!((heap.with(|__s| __s.zeroed) == 0));
-    assert!((heap.with(|__s| __s.five) == 5));
+    assert!(({ heap.with(|__s| __s.zeroed) } == 0));
+    assert!(({ heap.with(|__s| __s.five) } == 5));
     heap.delete();
     let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
         <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default();
-    assert!((holder.number == 0));
-    assert!((holder.member.untouched == 0));
+    assert!(({ holder.number } == 0));
+    assert!(({ holder.member.untouched } == 0));
     let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> =
         Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default());
-    assert!((heap_holder.with(|__s| __s.number) == 0));
-    assert!((heap_holder.with(|__s| __s.member.untouched) == 0));
+    assert!(({ heap_holder.with(|__s| __s.number) } == 0));
+    assert!(({ heap_holder.with(|__s| __s.member.untouched) } == 0));
     heap_holder.delete();
 }
 pub fn main() {

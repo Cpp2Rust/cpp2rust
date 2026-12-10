@@ -14,17 +14,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_1: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
-            (v),
-            ((temporary!(
-                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1, 2,]) as *const i32), 2)
-            ))
-            .bind_parameter_object(),),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
             let v: CxxVector<i32> = {
@@ -47,7 +43,7 @@ unsafe fn main_0() -> i32 {
     assert!(((f.call()) == (0)));
     let mut p: FnPtr<fn() -> i32> = lambda!(
         {
-            let u: Option<Box<i32>> = Some(Box::new(5));
+            let u: Option<Box<i32>> = Some(Box::new({ 5 }));
         },
         || -> i32 {
             return if !(u
@@ -55,8 +51,10 @@ unsafe fn main_0() -> i32 {
                 .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
             .is_null()
             {
-                (*u.as_deref()
-                    .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+                {
+                    (*u.as_deref()
+                        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+                }
             } else {
                 0
             };
@@ -70,10 +68,10 @@ unsafe fn main_0() -> i32 {
     let mut n: i32 = 0;
     let mut inner: FnPtr<fn() -> i32> = lambda!(
         {
-            let n: i32 = n;
+            let n: i32 = { n };
         },
         || -> i32 {
-            return (*n.prefix_inc());
+            return { (*n.prefix_inc()) };
         }
     );
     let mut outer: FnPtr<fn() -> i32> = lambda!(

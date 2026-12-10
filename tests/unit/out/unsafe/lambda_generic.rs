@@ -18,10 +18,10 @@ unsafe fn main_0() -> i32 {
         Generic,
         {},
         |mut x: i32| -> i32 {
-            return ((x) + (x));
+            return (({ x }) + ({ x }));
         },
         |mut x: f64| -> f64 {
-            return ((x) + (x));
+            return (({ x }) + ({ x }));
         }
     );
     assert!(((twice.spec::<fn(i32) -> i32>(0).call(4,)) == (8)));
@@ -30,13 +30,13 @@ unsafe fn main_0() -> i32 {
     let mut add_base: FnPtr<Generic> = lambda!(
         Generic,
         {
-            let base: i32 = base;
+            let base: i32 = { base };
         },
         |mut x: i32| -> i32 {
-            return ((x) + (base));
+            return (({ x }) + ({ base }));
         },
         |mut x: f64| -> f64 {
-            return ((x) + (base as f64));
+            return (({ x }) + ({ base } as f64));
         }
     );
     assert!(((add_base.spec::<fn(i32) -> i32>(0).call(5,)) == (15)));
@@ -48,23 +48,23 @@ unsafe fn main_0() -> i32 {
             let total: *mut i32 = &mut total;
         },
         |mut x: i32, mut y: i32| {
-            (*total) += ((x) * (y));
+            (*total) += (({ x }) * ({ y }));
         },
         |mut x: u32, mut y: u32| {
-            (*total) = (((*total) as u32).wrapping_add((x).wrapping_mul(y))) as i32;
+            (*total) = (((*total) as u32).wrapping_add(({ x }).wrapping_mul({ y }))) as i32;
         }
     );
     accumulate.spec::<fn(i32, i32)>(0).call(2, 3);
     accumulate.spec::<fn(u32, u32)>(1).call(4_u32, 5_u32);
-    assert!(((total) == (26)));
+    assert!((({ total }) == (26)));
     let mut sub: FnPtr<Generic> = lambda!(
         Generic,
         {},
         |mut x: i32, mut y: i32| -> i32 {
-            return ((x) - (y));
+            return (({ x }) - ({ y }));
         },
         |mut x: f64, mut y: f64| -> f64 {
-            return ((x) - (y));
+            return (({ x }) - ({ y }));
         }
     );
     assert!(((sub.spec::<fn(i32, i32) -> i32>(0).call(9, 4,)) == (5)));
@@ -72,13 +72,13 @@ unsafe fn main_0() -> i32 {
     let mut mixed: FnPtr<Generic> = lambda!(
         Generic,
         {
-            let base: i32 = base;
+            let base: i32 = { base };
         },
         |mut x: i32, mut y: i32| -> i32 {
-            return (((x) * (y)) + (base));
+            return ((({ x }) * ({ y })) + ({ base }));
         },
         |mut x: i32, mut y: f64| -> f64 {
-            return (((x as f64) * (y)) + (base as f64));
+            return ((({ x } as f64) * ({ y })) + ({ base } as f64));
         }
     );
     assert!(((mixed.spec::<fn(i32, i32) -> i32>(0).call(2, 3,)) == (16)));
@@ -86,13 +86,13 @@ unsafe fn main_0() -> i32 {
     let mut unused: FnPtr<Generic> = lambda!(Generic, {});
     let mut outer: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let base: i32 = base;
+            let base: i32 = { base };
         },
         |mut y: i32| -> i32 {
             let mut inner: FnPtr<Generic> = lambda!(Generic, {}, |mut z: i32| -> i32 {
-                return ((z) + (1));
+                return (({ z }) + (1));
             });
-            return ((inner.spec::<fn(i32) -> i32>(0).call(y)) + (base));
+            return ((inner.spec::<fn(i32) -> i32>(0).call({ y })) + ({ base }));
         }
     );
     assert!(((outer.call(5,)) == (16)));

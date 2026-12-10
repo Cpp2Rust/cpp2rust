@@ -20,7 +20,7 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*arr.borrow_mut())[1_usize] = ('b' as i8);
     let mut p: Ptr<i8> = arr.decay().offset((1) as isize);
-    assert!((((p.read()) as i32) == (('b' as i8) as i32)));
+    assert!((({ (p.read()) } as i32) == (('b' as i8) as i32)));
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"fbo").with_c_str(|__s| {

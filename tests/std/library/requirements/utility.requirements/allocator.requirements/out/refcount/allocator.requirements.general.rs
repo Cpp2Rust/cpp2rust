@@ -39,7 +39,7 @@ pub fn operator_eq_0(
     a: Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>,
     b: Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>,
 ) -> bool {
-    return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
+    return ({ { a.with(|__s| __s.id) } } == { { b.with(|__s| __s.id) } });
 }
 pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
@@ -59,18 +59,14 @@ pub fn test_1() {
         (n.as_pointer()).bind_lvalue().as_pointer(),
         (m.as_pointer()).bind_rvalue(),
     );
-    {
-        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))),) {
-                (__tmp_2,) => {
-                    ({ (*n.borrow_mut()).subscript_move(__tmp_2, || 0_i32) })
-                }
+    assert!(
+        ({
+            (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+                (__tmp_2,) => ({ (*n.borrow_mut()).subscript_move(__tmp_2, || 0_i32) }),
             }
             .read())
-                == 2)
-        )
-    };
+        } == 2)
+    );
     assert!(({ ((*n.borrow()).len() == 1_usize) }));
 }
 #[derive(TypeTraits)]
@@ -83,24 +79,20 @@ pub fn test_2() {
     let _dtor_m =
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))),) {
-            (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(__tmp_4 = Rc::new(RefCell::new(1))),) {
+            (__tmp_3,) => ({ (*m.borrow_mut()).subscript_move(__tmp_3, || 0_i32) }),
         }
         .write(2)
     };
-    {
-        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((match (temporary!(__tmp_7 = Rc::new(RefCell::new(1))),) {
-                (__tmp_6,) => {
-                    ({ (*m.borrow_mut()).subscript_move(__tmp_6, || 0_i32) })
-                }
+    assert!(
+        ({
+            (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+                (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move(__tmp_5, || 0_i32) }),
             }
             .read())
-                == 2)
-        )
-    };
+        } == 2)
+    );
     assert!(({ ((*m.borrow()).len() == 1_usize) }));
 }
 pub fn main() {

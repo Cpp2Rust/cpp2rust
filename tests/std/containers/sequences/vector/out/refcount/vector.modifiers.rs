@@ -23,7 +23,7 @@ pub struct p2_push_back_nothrow_move_Element {
 }
 impl p2_push_back_nothrow_move_Element {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
         field!(this, moves).write(0);
         field!(this, copies).write(0);
     }
@@ -32,15 +32,15 @@ impl p2_push_back_nothrow_move_Element {
         other: LvalueRef<Const<p2_push_back_nothrow_move_Element>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write(other.with(|__s| __s.moves));
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(this, value).write({ other.with(|__s| __s.value) });
+        field!(this, moves).write({ other.with(|__s| __s.moves) });
+        field!(this, copies).write(({ other.with(|__s| __s.copies) } + 1));
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p2_push_back_nothrow_move_Element>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
-        field!(this, copies).write(other.with(|__s| __s.copies));
+        field!(this, value).write({ other.with(|__s| __s.value) });
+        field!(this, moves).write(({ other.with(|__s| __s.moves) } + 1));
+        field!(this, copies).write({ other.with(|__s| __s.copies) });
     }
 }
 pub fn test_0() {
@@ -70,18 +70,24 @@ pub fn test_0() {
         )
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) == 1)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.moves)
-                == 2))
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.copies)
-                == 0)
+        (({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) }
+            == 1)
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.moves)
+            } == 2))
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.copies)
+            } == 0)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.value) == 2)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.moves)
-                == 1))
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.copies)
-                == 0)
+        (({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.value) }
+            == 2)
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.moves)
+            } == 1))
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.copies)
+            } == 0)
     );
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
@@ -99,7 +105,7 @@ pub struct p2_push_back_throwing_move_copyable_Element {
 }
 impl p2_push_back_throwing_move_copyable_Element {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
         field!(this, moves).write(0);
         field!(this, copies).write(0);
     }
@@ -108,18 +114,18 @@ impl p2_push_back_throwing_move_copyable_Element {
         other: LvalueRef<Const<p2_push_back_throwing_move_copyable_Element>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write(other.with(|__s| __s.moves));
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(this, value).write({ other.with(|__s| __s.value) });
+        field!(this, moves).write({ other.with(|__s| __s.moves) });
+        field!(this, copies).write(({ other.with(|__s| __s.copies) } + 1));
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         other: RvalueRef<p2_push_back_throwing_move_copyable_Element>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
-        field!(this, copies).write(other.with(|__s| __s.copies));
+        field!(this, value).write({ other.with(|__s| __s.value) });
+        field!(this, moves).write(({ other.with(|__s| __s.moves) } + 1));
+        field!(this, copies).write({ other.with(|__s| __s.copies) });
     }
 }
 pub fn test_1() {
@@ -151,18 +157,24 @@ pub fn test_1() {
         )
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) == 1)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.moves)
-                == 1))
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.copies)
-                == 1)
+        (({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) }
+            == 1)
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.moves)
+            } == 1))
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.copies)
+            } == 1)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.value) == 2)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.moves)
-                == 1))
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.copies)
-                == 0)
+        (({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.value) }
+            == 2)
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.moves)
+            } == 1))
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.copies)
+            } == 0)
     );
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
@@ -177,7 +189,7 @@ pub struct p2_push_back_throwing_move_not_copyable_Element {
 }
 impl p2_push_back_throwing_move_not_copyable_Element {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+        field!(this, value).write({ value });
         field!(this, moves).write(0);
     }
     pub fn constructor_3(
@@ -185,8 +197,8 @@ impl p2_push_back_throwing_move_not_copyable_Element {
         other: RvalueRef<p2_push_back_throwing_move_not_copyable_Element>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
+        field!(this, value).write({ other.with(|__s| __s.value) });
+        field!(this, moves).write(({ other.with(|__s| __s.moves) } + 1));
     }
 }
 pub fn test_2() {
@@ -224,14 +236,18 @@ pub fn test_2() {
         )
     };
     assert!(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) == 1)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.moves)
-                == 2)
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) }
+            == 1)
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.moves)
+            } == 2)
     );
     assert!(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.value) == 2)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.moves)
-                == 1)
+        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.value) }
+            == 2)
+            && ({
+                CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.moves)
+            } == 1)
     );
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
@@ -252,14 +268,14 @@ impl p2_push_back_vector_of_vectors_Element {
         other: LvalueRef<Const<p2_push_back_vector_of_vectors_Element>>,
     ) {
         let other = other.as_pointer();
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(this, copies).write(({ other.with(|__s| __s.copies) } + 1));
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         other: RvalueRef<p2_push_back_vector_of_vectors_Element>,
     ) {
         let other = other.as_pointer();
-        field!(this, copies).write(other.with(|__s| __s.copies));
+        field!(this, copies).write({ other.with(|__s| __s.copies) });
     }
 }
 impl Default for p2_push_back_vector_of_vectors_Element {
@@ -287,20 +303,22 @@ pub fn test_3() {
         (inner.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        (CxxVector::element(
-            (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
-            0_usize
-        )
-        .with(|__s| __s.copies)
-            == 1)
+        ({
+            CxxVector::element(
+                (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
+                0_usize,
+            )
+            .with(|__s| __s.copies)
+        } == 1)
     );
     assert!(
-        (CxxVector::element(
-            (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-            0_usize
-        )
-        .with(|__s| __s.copies)
-            == 1)
+        ({
+            CxxVector::element(
+                (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+                0_usize,
+            )
+            .with(|__s| __s.copies)
+        } == 1)
     );
 }
 pub fn main() {

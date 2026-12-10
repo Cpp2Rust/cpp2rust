@@ -17,7 +17,7 @@ pub struct S_int_ {
 }
 impl S_int_ {
     pub fn set(this: Ptr<Self>, mut v: i32) {
-        field!(this, x).write(v);
+        field!(this, x).write({ v });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -40,7 +40,7 @@ fn main_0() -> i32 {
 }
 impl S_int_ {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return this.with(|__s| __s.x);
+        return { this.with(|__s| __s.x) };
     }
 }
 pub fn f_0(mut p: Ptr<S_int_>) -> i32 {

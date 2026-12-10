@@ -17,13 +17,13 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub unsafe fn constructor_1(this: *mut Self, mut amount: i32) {
-        (&raw mut (*this).amount).write(((amount) + (1)));
+        (&raw mut (*this).amount).write((({ amount }) + (1)));
         amount += 10;
-        assert!(((amount) == (14)));
-        assert!((((*this).amount) == (5)));
+        assert!((({ amount }) == (14)));
+        assert!((({ (*this).amount }) == (5)));
     }
     pub unsafe fn add(this: *const Self, mut amount: i32) -> i32 {
-        return (((*this).amount) + (amount));
+        return (({ (*this).amount }) + ({ amount }));
     }
 }
 pub unsafe fn test_0() {
@@ -31,26 +31,26 @@ pub unsafe fn test_0() {
         object,
         p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
-    assert!(((object.amount) == (5)));
+    assert!((({ object.amount }) == (5)));
     assert!(
         ((p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
             &raw const object,
             20,
         )) == (25))
     );
-    assert!(((object.amount) == (5)));
+    assert!((({ object.amount }) == (5)));
 }
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 pub unsafe fn scale_2(mut rate: i32) -> i32 {
     rate *= 2;
-    return rate;
+    return { rate };
 }
 pub unsafe fn read_rate_3() -> i32 {
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1));
+    return { (*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1)) };
 }
 pub unsafe fn test_4() {
     assert!(((scale_2(5,)) == (10)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1)) == (3)));
+    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1)) }) == (3)));
     assert!(((read_rate_3()) == (3)));
 }
 pub unsafe fn test_5() {
@@ -62,13 +62,13 @@ pub unsafe fn test_5() {
         },
         |mut amount: i32| -> i32 {
             amount *= 2;
-            (*total) += amount;
-            return amount;
+            (*total) += { amount };
+            return { amount };
         }
     );
     assert!(((add_doubled.call(4,)) == (8)));
-    assert!(((total) == (8)));
-    assert!(((amount) == (6)));
+    assert!((({ total }) == (8)));
+    assert!((({ amount }) == (6)));
 }
 pub fn main() {
     unsafe {

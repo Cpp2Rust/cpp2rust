@@ -47,7 +47,7 @@ fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let out: Value<Vec<i8>> = Rc::new(RefCell::new(
         match (({ receiver_0(s.as_pointer(), calls.as_pointer()) }), {
-            ((*calls.borrow()) as usize)
+            ({ (*calls.borrow()) } as usize)
         }) {
             (__tmp_0, mut __tmp_1) => __tmp_0.with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
     ));
     let _dtor_out =
         std::mem::DropGuard::new(out.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    printf!(b"receiver: %s %d\n", out.decay(), (*calls.borrow()));
+    printf!(b"receiver: %s %d\n", out.decay(), { (*calls.borrow()) });
     (*calls.borrow_mut()) = 0;
     {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -78,7 +78,7 @@ fn main_0() -> i32 {
             });
         }
     };
-    printf!(b"temporary: %s %d\n", out.decay(), (*calls.borrow()));
+    printf!(b"temporary: %s %d\n", out.decay(), { (*calls.borrow()) });
     {
         (*out.borrow_mut()) = {
             let mut __tmp_3 = {
@@ -199,32 +199,28 @@ fn main_0() -> i32 {
         { (*text.borrow()).value.clone() }.decay()
     );
     object!(strings, CxxVector<Vec<i8>>, |strings| {
-        temporary!(__tmp_9: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_8: Value<CxxInitializerList<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         Constructor::constructor(
             (strings.clone()),
-            ((temporary!(
-                __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(
-                        __tmp_9 = Rc::new(RefCell::new(Box::new([
-                            {
-                                let mut __bytes =
-                                    Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
-                                __bytes.push(0);
-                                __bytes
-                            },
-                            {
-                                let mut __bytes =
-                                    Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
-                                __bytes.push(0);
-                                __bytes
-                            },
-                        ])))
-                    )
-                    .decay(),
-                    2
-                )))
-            ))
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                temporary!(
+                    __tmp_8 = Rc::new(RefCell::new(Box::<[_]>::from([
+                        {
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        },
+                        {
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        },
+                    ])))
+                )
+                .decay(),
+                2,
+            ))))
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });
@@ -241,7 +237,7 @@ fn main_0() -> i32 {
                 },
             );
     };
-    printf!(b"element: %s %zu\n", out.decay(), index);
+    printf!(b"element: %s %zu\n", out.decay(), { index });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

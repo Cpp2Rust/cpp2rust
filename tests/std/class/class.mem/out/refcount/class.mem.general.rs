@@ -26,9 +26,9 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
 impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub fn take(this: Ptr<Self>, mut amount: i32) -> i32 {
         {
-            field!(this, stock).with_mut(|__v| *__v = *__v - amount)
+            field!(this, stock).with_mut(|__v| *__v = *__v - { amount })
         };
-        return ((this.with(|__s| __s.stock)
+        return (({ this.with(|__s| __s.stock) }
             + ({ p7_1_function_body_names_later_member_HasLaterMembers::minimum(this.clone()) }))
             + (anon_2_reserve as i32));
     }
@@ -53,8 +53,8 @@ pub fn test_3() {
             p7_1_function_body_names_later_member_HasLaterMembers::take(object.as_pointer(), 3)
         }) == 38)
     );
-    assert!(({ (*object.borrow()).stock } == 6));
-    assert!((stock_0.with(|rc| *rc.borrow()) == 100));
+    assert!(({ { (*object.borrow()).stock } } == 6));
+    assert!(({ stock_0.with(|rc| *rc.borrow()) } == 100));
 }
 thread_local!(
     pub static step_4: Value<i32> = Rc::new(RefCell::new(100));
@@ -74,9 +74,9 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
 impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub fn advance(this: Ptr<Self>, mut amount: i32) -> i32 {
         {
-            field!(this, total).with_mut(|__v| *__v = *__v + amount)
+            field!(this, total).with_mut(|__v| *__v = *__v + { amount })
         };
-        return this.with(|__s| __s.total);
+        return { this.with(|__s| __s.total) };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -95,7 +95,7 @@ pub fn test_6() {
         (({
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
                 object.as_pointer(),
-                step_5.with(|rc| *rc.borrow()),
+                { step_5.with(|rc| *rc.borrow()) },
             )
         }) == 5)
     );
@@ -107,7 +107,7 @@ pub fn test_6() {
             )
         }) == 7)
     );
-    assert!((step_4.with(|rc| *rc.borrow()) == 100));
+    assert!(({ step_4.with(|rc| *rc.borrow()) } == 100));
 }
 thread_local!(
     pub static member_calls_7: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -116,7 +116,7 @@ thread_local!(
     pub static base_8: Value<i32> = Rc::new(RefCell::new(100));
 );
 pub fn scaled_9(mut amount: i32) -> i32 {
-    return (amount * 1000);
+    return ({ amount } * 1000);
 }
 thread_local!(
     pub static base_10: Value<i32> = Rc::new(RefCell::new(4));
@@ -135,19 +135,19 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub fn scaled(this: Ptr<Self>, mut amount: i32) -> i32 {
         (*member_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
-        return (amount * 10);
+        return ({ amount } * 10);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, first).write((base_10.with(|rc| *rc.borrow()) + 1));
-        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( this.clone() , this .with(|__s| __s . first ) , ) } ) );
+        field!(this, first).write(({ base_10.with(|rc| *rc.borrow()) } + 1));
+        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( this.clone() , { this .with(|__s| __s . first )  } , ) } ) );
     }
 }
 pub fn test_11() {
     object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());
-    assert!(({ (*object.borrow()).first } == 5));
-    assert!(({ (*object.borrow()).second } == 50));
-    assert!((member_calls_7.with(|rc| *rc.borrow()) == 1));
-    assert!((base_8.with(|rc| *rc.borrow()) == 100));
+    assert!(({ { (*object.borrow()).first } } == 5));
+    assert!(({ { (*object.borrow()).second } } == 50));
+    assert!(({ member_calls_7.with(|rc| *rc.borrow()) } == 1));
+    assert!(({ base_8.with(|rc| *rc.borrow()) } == 100));
 }
 pub fn main() {
     __cpp2rust_init_globals();

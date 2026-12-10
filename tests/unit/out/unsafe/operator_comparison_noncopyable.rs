@@ -8,10 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn operator_eq_0(x: *const S, y: *const S) -> bool {
-    return (((*x).data_) == ((*y).data_));
+    return (({ (*x).data_ }) == ({ (*y).data_ }));
 }
 pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
-    return (((*x).data_) < ((*y).data_));
+    return (({ (*x).data_ }) < ({ (*y).data_ }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -25,21 +25,21 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
-        (&raw mut (*this).data_).write(data);
+        (&raw mut (*this).data_).write({ data });
     }
 }
 operators!(
     S,
     is_equal = |__lhs, __rhs| {
         ({
-            let _x: *const S = __lhs;
-            operator_eq_0(_x, __rhs)
+            let _x: *const S = { __lhs };
+            operator_eq_0(_x, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _x: *const S = __lhs;
-            operator_lt_1(_x, __rhs)
+            let _x: *const S = { __lhs };
+            operator_lt_1(_x, { __rhs })
         })
     },
 );

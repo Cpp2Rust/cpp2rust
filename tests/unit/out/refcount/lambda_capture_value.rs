@@ -17,7 +17,7 @@ pub struct S {
     pub y: i32,
 }
 pub fn read_0(v: Ptr<i32>) -> i32 {
-    return (v.read());
+    return { (v.read()) };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -27,10 +27,10 @@ fn main_0() -> i32 {
     let factor: Value<i32> = Rc::new(RefCell::new(3));
     let scale: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let factor: Value<i32> = Rc::new(RefCell::new((*factor.borrow())));
+            let factor: Value<i32> = Rc::new(RefCell::new({ (*factor.borrow()) }));
         },
         |mut x: i32| -> i32 {
-            return (x * (*factor.borrow()));
+            return ({ x } * { (*factor.borrow()) });
         }
     )));
     assert!(({ (({ (*scale.borrow()).call(4,) }) == 12) }));
@@ -43,7 +43,7 @@ fn main_0() -> i32 {
             let p: Value<Ptr<i32>> = Rc::new(RefCell::new((*p.borrow()).clone()));
         },
         || -> i32 {
-            return ((*p.borrow()).read());
+            return { ((*p.borrow()).read()) };
         }
     )));
     (*slot.borrow_mut()) = 8;
@@ -54,7 +54,7 @@ fn main_0() -> i32 {
             let s: Value<S> = Rc::new(RefCell::new((*s.borrow())));
         },
         || -> i32 {
-            return ({ (*s.borrow()).x } + { (*s.borrow()).y });
+            return ({ { (*s.borrow()).x } } + { { (*s.borrow()).y } });
         }
     )));
     (*s.borrow_mut()).x = 50;
@@ -62,38 +62,38 @@ fn main_0() -> i32 {
     let mut base: i32 = 10;
     let shifted: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let y: Value<i32> = Rc::new(RefCell::new((base + 1)));
+            let y: Value<i32> = Rc::new(RefCell::new(({ base } + 1)));
         },
         |mut x: i32| -> i32 {
-            return (x + (*y.borrow()));
+            return ({ x } + { (*y.borrow()) });
         }
     )));
     assert!(({ (({ (*shifted.borrow()).call(5,) }) == 16) }));
     let k: Value<i32> = Rc::new(RefCell::new(3));
     let by_copy: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let k: Value<i32> = Rc::new(RefCell::new((*k.borrow())));
+            let k: Value<i32> = Rc::new(RefCell::new({ (*k.borrow()) }));
         },
         |mut x: i32| -> i32 {
-            return (x + (3));
+            return ({ x } + { (3) });
         }
     )));
     assert!(({ (({ (*by_copy.borrow()).call(1,) }) == 4) }));
     let by_copy_used: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let k: Value<i32> = Rc::new(RefCell::new((*k.borrow())));
+            let k: Value<i32> = Rc::new(RefCell::new({ (*k.borrow()) }));
         },
         |mut x: i32| -> i32 {
-            return (x + ({ read_0(k.as_pointer()) }));
+            return ({ x } + ({ read_0(k.as_pointer()) }));
         }
     )));
     assert!(({ (({ (*by_copy_used.borrow()).call(1,) }) == 4) }));
     let implicit_used: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let k: Value<i32> = Rc::new(RefCell::new((*k.borrow())));
+            let k: Value<i32> = Rc::new(RefCell::new({ (*k.borrow()) }));
         },
         |mut x: i32| -> i32 {
-            return (x + ({ read_0(k.as_pointer()) }));
+            return ({ x } + ({ read_0(k.as_pointer()) }));
         }
     )));
     assert!(({ (({ (*implicit_used.borrow()).call(1,) }) == 4) }));
@@ -102,7 +102,7 @@ fn main_0() -> i32 {
             let k: Ptr<i32> = k.as_pointer();
         },
         |mut x: i32| -> i32 {
-            return (x + (3));
+            return ({ x } + { (3) });
         }
     )));
     assert!(({ (({ (*by_ref.borrow()).call(1,) }) == 4) }));

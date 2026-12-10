@@ -114,22 +114,22 @@ operators!(
     },
 );
 pub fn operator_eq_0(mut a: X, mut b: X) -> i32 {
-    return if (a.v == b.v) { 2 } else { 0 };
+    return if ({ a.v } == { b.v }) { 2 } else { 0 };
 }
 pub fn operator_ne_1(mut a: X, mut b: X) -> i32 {
-    return if (a.v != b.v) { 3 } else { 0 };
+    return if ({ a.v } != { b.v }) { 3 } else { 0 };
 }
 pub fn operator_lt_2(mut a: X, mut b: X) -> i32 {
-    return if (a.v < b.v) { 4 } else { 0 };
+    return if ({ a.v } < { b.v }) { 4 } else { 0 };
 }
 pub fn operator_gt_3(mut a: X, mut b: X) -> i32 {
-    return if (a.v > b.v) { 5 } else { 0 };
+    return if ({ a.v } > { b.v }) { 5 } else { 0 };
 }
 pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
-    return if (a.v <= b.v) { 6 } else { 0 };
+    return if ({ a.v } <= { b.v }) { 6 } else { 0 };
 }
 pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
-    return if (a.v >= b.v) { 7 } else { 0 };
+    return if ({ a.v } >= { b.v }) { 7 } else { 0 };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -150,7 +150,7 @@ pub struct Custom {
 impl Custom {
     pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Custom>) -> Result {
         return Result {
-            r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
+            r: ({ { this.with(|__s| __s.v) } } - { { o.with(|__s| __s.v) } }),
         };
     }
 }
@@ -165,18 +165,18 @@ pub struct Mixed {
 impl Mixed {
     pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Mixed>) -> Result {
         return Result {
-            r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
+            r: ({ { this.with(|__s| __s.v) } } - { { o.with(|__s| __s.v) } }),
         };
     }
     pub fn operator_lt(this: Ptr<Self>, o: Ptr<Mixed>) -> i32 {
-        return if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
+        return if ({ { this.with(|__s| __s.v) } } < { { o.with(|__s| __s.v) } }) {
             8
         } else {
             0
         };
     }
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<Mixed>) -> i32 {
-        return if ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) }) {
+        return if ({ { this.with(|__s| __s.v) } } == { { o.with(|__s| __s.v) } }) {
             9
         } else {
             0
@@ -207,10 +207,10 @@ pub struct MyBool {
 }
 impl MyBool {
     pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
-        field!(this, value).write(v);
+        field!(this, value).write({ v });
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
-        return this.with(|__s| __s.value);
+        return { this.with(|__s| __s.value) };
     }
 }
 operators!(
@@ -316,14 +316,14 @@ operators!(
 pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MyBool::constructor_1(__v.as_pointer(), (a.v == b.v));
+        MyBool::constructor_1(__v.as_pointer(), ({ a.v } == { b.v }));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MyBool::constructor_1(__v.as_pointer(), (a.v < b.v));
+        MyBool::constructor_1(__v.as_pointer(), ({ a.v } < { b.v }));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -340,10 +340,10 @@ pub struct RefBool {
 }
 impl RefBool {
     pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
-        field!(this, value).write(v);
+        field!(this, value).write({ v });
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
-        return this.with(|__s| __s.value);
+        return { this.with(|__s| __s.value) };
     }
 }
 operators!(
@@ -431,7 +431,11 @@ fn main_0() -> i32 {
     assert!((({ operator_gt_3(b, a,) }) == 5));
     assert!((({ operator_le_4(a, c,) }) == 6));
     assert!((({ operator_ge_5(a, c,) }) == 7));
-    let xs: Value<Box<[X]>> = Rc::new(RefCell::new(Box::new([X { v: 3 }, X { v: 1 }, X { v: 2 }])));
+    let xs: Value<Box<[X]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        X { v: 3 },
+        X { v: 1 },
+        X { v: 2 },
+    ])));
     {
         let __first: Value<Ptr<X>> = Rc::new(RefCell::new(xs.decay()));
         let __last: Value<Ptr<X>> = Rc::new(RefCell::new(xs.decay().offset((3) as isize)));
@@ -455,18 +459,19 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        (({ (*xs.borrow())[(0) as usize].v } == 1) && ({ (*xs.borrow())[(1) as usize].v } == 2))
-            && ({ (*xs.borrow())[(2) as usize].v } == 3)
+        (({ { (*xs.borrow())[(0) as usize].v } } == 1)
+            && ({ { (*xs.borrow())[(1) as usize].v } } == 2))
+            && ({ { (*xs.borrow())[(2) as usize].v } } == 3)
     );
     let p: Value<Custom> = Rc::new(RefCell::new(Custom { v: 5 }));
     let q: Value<Custom> = Rc::new(RefCell::new(Custom { v: 2 }));
     let mut r: Result = ({ Custom::operator_cmp(p.as_pointer(), q.as_pointer()) });
-    assert!((r.r == 3));
+    assert!(({ r.r } == 3));
     let m: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     let n: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     assert!((({ Mixed::operator_eq(m.as_pointer(), n.as_pointer(),) }) == 9));
-    assert!(({ ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) }).r } == 0));
-    let ms: Value<Box<[Mixed]>> = Rc::new(RefCell::new(Box::new([
+    assert!(({ { ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) }).r } } == 0));
+    let ms: Value<Box<[Mixed]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Mixed { v: 6 },
         Mixed { v: 4 },
         Mixed { v: 5 },
@@ -494,8 +499,9 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        (({ (*ms.borrow())[(0) as usize].v } == 4) && ({ (*ms.borrow())[(1) as usize].v } == 5))
-            && ({ (*ms.borrow())[(2) as usize].v } == 6)
+        (({ { (*ms.borrow())[(0) as usize].v } } == 4)
+            && ({ { (*ms.borrow())[(1) as usize].v } } == 5))
+            && ({ { (*ms.borrow())[(2) as usize].v } } == 6)
     );
     assert!((({ Mixed::operator_lt(ms.decay().offset(0), ms.decay().offset(1),) }) == 8));
     let mut b1: Boolish = Boolish { v: 1 };
@@ -521,8 +527,8 @@ fn main_0() -> i32 {
         )
     };
     let mut lt: MyBool = ({ operator_lt_7(b1, b2) });
-    assert!(lt.value);
-    let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::new([
+    assert!({ lt.value });
+    let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Boolish { v: 3 },
         Boolish { v: 1 },
         Boolish { v: 2 },
@@ -550,16 +556,19 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        (({ (*bs.borrow())[(0) as usize].v } == 1) && ({ (*bs.borrow())[(1) as usize].v } == 2))
-            && ({ (*bs.borrow())[(2) as usize].v } == 3)
+        (({ { (*bs.borrow())[(0) as usize].v } } == 1)
+            && ({ { (*bs.borrow())[(1) as usize].v } } == 2))
+            && ({ { (*bs.borrow())[(2) as usize].v } } == 3)
     );
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
     assert!(
         ({ RefBool::to_bool(({ RefInt::operator_eq(ri1.as_pointer(), ri2.as_pointer(),) }),) })
     );
-    let ris: Value<Box<[RefInt]>> =
-        Rc::new(RefCell::new(Box::new([RefInt { v: 1 }, RefInt { v: 2 }])));
+    let ris: Value<Box<[RefInt]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        RefInt { v: 1 },
+        RefInt { v: 2 },
+    ])));
     assert!(
         ({
             let __v: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

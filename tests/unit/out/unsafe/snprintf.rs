@@ -170,7 +170,7 @@ unsafe fn main_0() -> i32 {
             (123),
         )) == (3))
     );
-    assert!(((buf[(0) as usize] as i32) == ('Z' as i32)));
+    assert!((({ buf[(0) as usize] } as i32) == ('Z' as i32)));
     let mut fmt: [libc::c_char; 8] = [(0 as libc::c_char); 8];
     fmt[(0) as usize] = (('%' as i32) as libc::c_char);
     fmt[(1) as usize] = (('5' as i32) as libc::c_char);

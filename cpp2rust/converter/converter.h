@@ -596,15 +596,9 @@ public:
   std::string ConvertFnPtrCallee(clang::Expr *arg);
   virtual std::string ConvertFnPtrPlaceholder(clang::Expr *arg);
 
-  // Option<fn> implements Copy
-  virtual bool FunctionPointerImplementsCopy() const { return true; }
-
-  bool TypeIsCopyable(clang::QualType ty) {
-    if (ty->isFunctionPointerType() || ty->isFunctionType()) {
-      return FunctionPointerImplementsCopy();
-    }
-    if (ty->isBuiltinType() || ty->isEnumeralType() ||
-        ty->isMemberDataPointerType()) {
+  virtual bool TypeIsCopyable(clang::QualType ty) {
+    if (ty->isPointerType() || ty->isFunctionType() || ty->isBuiltinType() ||
+        ty->isEnumeralType() || ty->isMemberDataPointerType()) {
       return true;
     }
     if (ty->getAsRecordDecl()) {
@@ -1280,6 +1274,8 @@ protected:
     return temp && extending_decl_ &&
            temp->getExtendingDecl() == extending_decl_;
   }
+  bool inline_temporaries_ = false;
+
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
   // Whether the placeholders of the rule being converted put the temporaries

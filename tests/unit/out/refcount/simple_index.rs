@@ -11,20 +11,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<bool>, |v| {
-        temporary!(__tmp_1: Value<Box<[ bool ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
-            (v.clone()),
-            ((temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([true,])))).decay(),
-                    1
-                )))
-            ))
-            .bind_parameter_object(),),
-        )
-    });
+    object!(v, CxxVector<bool>, |v| Constructor::constructor(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay(),
+            1
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     assert!(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read());
     let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
     let mut copy: Ptr<bool> = (r).clone();

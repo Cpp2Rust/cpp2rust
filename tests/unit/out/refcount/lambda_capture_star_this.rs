@@ -16,7 +16,7 @@ pub struct S {
 }
 impl S {
     pub fn twice(this: Ptr<Self>) -> i32 {
-        return (this.with(|__s| __s.n) * 2);
+        return ({ this.with(|__s| __s.n) } * 2);
     }
     pub fn modify_copy(this: Ptr<Self>) -> i32 {
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -27,11 +27,11 @@ impl S {
                 {
                     field!(this_.as_pointer(), n).with_mut(|__v| *__v = *__v + 10)
                 };
-                return this_.as_pointer().with(|__s| __s.n);
+                return { this_.as_pointer().with(|__s| __s.n) };
             }
         )));
         let mut r: i32 = ({ (*f.borrow()).call() }).clone();
-        return ((r * 100) + this.with(|__s| __s.n));
+        return (({ r } * 100) + { this.with(|__s| __s.n) });
     }
     pub fn snapshot(this: Ptr<Self>) -> i32 {
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -50,10 +50,10 @@ impl S {
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {
                 let this_: Value<S> = Rc::new(RefCell::new((*this.upgrade().deref())));
-                let k: Value<i32> = Rc::new(RefCell::new((*k.borrow())));
+                let k: Value<i32> = Rc::new(RefCell::new({ (*k.borrow()) }));
             },
             || -> i32 {
-                return (this_.as_pointer().with(|__s| __s.n) + (*k.borrow()));
+                return ({ this_.as_pointer().with(|__s| __s.n) } + { (*k.borrow()) });
             }
         )));
         field!(this, n).write(0);
@@ -67,11 +67,11 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { n: 1 }));
     assert!((({ S::modify_copy(s.as_pointer(),) }) == 1101));
-    assert!(({ (*s.borrow()).n } == 1));
+    assert!(({ { (*s.borrow()).n } } == 1));
     assert!((({ S::snapshot(s.as_pointer(),) }) == 2));
-    assert!(({ (*s.borrow()).n } == 99));
+    assert!(({ { (*s.borrow()).n } } == 99));
     assert!((({ S::mixed(s.as_pointer(), 1,) }) == 100));
-    assert!(({ (*s.borrow()).n } == 0));
+    assert!(({ { (*s.borrow()).n } } == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

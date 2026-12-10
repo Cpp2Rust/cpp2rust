@@ -37,7 +37,7 @@ pub fn make_pair_1() -> Pair {
     return Pair {
         x: 1,
         y: 2,
-        arr: Box::new([3, 4]),
+        arr: Box::<[_]>::from([3, 4]),
     };
 }
 pub fn make_nested_2() -> Nested {
@@ -46,7 +46,7 @@ pub fn make_nested_2() -> Nested {
     };
 }
 pub fn note_3(mut v: i32) {
-    calls_0.with(|rc| *rc.borrow_mut() += v);
+    calls_0.with(|rc| *rc.borrow_mut() += { v });
 }
 pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     temporary!(__tmp_0: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -69,8 +69,13 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     )
     .offset((1) as isize);
     temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-    let chosen: Ptr<i32> =
-        temporary!(__tmp_3 = Rc::new(RefCell::new(if c { { ({ make_pair_1() }).x } } else { v })));
+    let chosen: Ptr<i32> = temporary!(
+        __tmp_3 = Rc::new(RefCell::new(if { c } {
+            { { ({ make_pair_1() }).x } }
+        } else {
+            { v }
+        }))
+    );
     temporary!(__tmp_4: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let comma: Ptr<i32> = {
         ({ note_3(10) });
@@ -84,14 +89,14 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
         temporary!(__tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })))),
         y
     );
-    assert!(((field.read()) == 2));
-    assert!(((nested.read()) == 1));
-    assert!(((element.read()) == 4));
-    assert!(((chosen.read()) == 1));
-    assert!(((comma.read()) == 1));
-    assert!(((rvalue.read()) == 2));
-    assert!(((once_5.with(Ptr::clone).read()) == 3));
-    assert!((calls_0.with(|rc| *rc.borrow()) == 18));
+    assert!(({ (field.read()) } == 2));
+    assert!(({ (nested.read()) } == 1));
+    assert!(({ (element.read()) } == 4));
+    assert!(({ (chosen.read()) } == 1));
+    assert!(({ (comma.read()) } == 1));
+    assert!(({ (rvalue.read()) } == 2));
+    assert!(({ (once_5.with(Ptr::clone).read()) } == 3));
+    assert!(({ calls_0.with(|rc| *rc.borrow()) } == 18));
 }
 thread_local!(
     static __tmp_6: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
@@ -110,9 +115,9 @@ fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let r: Ptr<i32> = x.as_pointer();
     r.write(5);
-    assert!(({ ((*x.borrow()) == 5) }));
+    assert!(({ ({ (*x.borrow()) } == 5) }));
     ({ extended_temporaries_4(true, 7) });
-    assert!(((global_field_6.with(Ptr::clone).read()) == 1));
+    assert!(({ (global_field_6.with(Ptr::clone).read()) } == 1));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

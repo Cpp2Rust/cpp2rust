@@ -20,20 +20,8 @@ unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_0 = 1)).bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(__tmp_1 = 2)).bind_rvalue(),
-        )
-    };
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut sum: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(
@@ -41,11 +29,11 @@ unsafe fn main_0() -> i32 {
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
             let mut elem: i32 =
-                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-            sum += elem;
+                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
+            sum += { elem };
         }
     }
-    assert!(((sum) == (3)));
+    assert!((({ sum }) == (3)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

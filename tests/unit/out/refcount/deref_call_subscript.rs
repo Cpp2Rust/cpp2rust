@@ -39,9 +39,11 @@ fn main_0() -> i32 {
     let _dtor_v =
         std::mem::DropGuard::new(v.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), 2_usize).write(5_u8);
-    assert!((((CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).read()) as i32) == 4));
     assert!(
-        (((CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), 2_usize).read())
+        ((({ (CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).read()) }) as i32) == 4)
+    );
+    assert!(
+        ((({ (CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), 2_usize).read()) })
             as i32)
             == 5)
     );

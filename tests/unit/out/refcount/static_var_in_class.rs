@@ -16,7 +16,7 @@ thread_local!(
 pub struct C {}
 impl C {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return inner_const_0.with(|rc| *rc.borrow());
+        return { inner_const_0.with(|rc| *rc.borrow()) };
     }
 }
 thread_local!(
@@ -31,7 +31,7 @@ pub const anon_3_kValue: anon_3 = 3;
 pub struct S {}
 impl S {
     pub fn f() -> i32 {
-        return counter_2.with(|rc| *rc.borrow());
+        return { counter_2.with(|rc| *rc.borrow()) };
     }
 }
 thread_local!(
@@ -44,18 +44,18 @@ pub fn main() {
 fn main_0() -> i32 {
     let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
     assert!((({ C::get(c.as_pointer(),) }) == 1));
-    assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
+    assert!(({ inner_const_1.with(|rc| *rc.borrow()) } == 2));
     let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
     let mut p: Ptr<S> = (s.as_pointer());
-    assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
-    assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
+    assert!(({ inner_const_1.with(|rc| *rc.borrow()) } == 2));
+    assert!(({ inner_const_1.with(|rc| *rc.borrow()) } == 2));
     assert!(((anon_3_kValue as i32) == 3));
     assert!(((anon_3_kValue as i32) == 3));
     (*counter_2.with(Value::clone).borrow_mut()) = 20;
-    assert!((counter_2.with(|rc| *rc.borrow()) == 20));
+    assert!(({ counter_2.with(|rc| *rc.borrow()) } == 20));
     (*counter_2.with(Value::clone).borrow_mut()) += 5;
-    assert!((counter_2.with(|rc| *rc.borrow()) == 25));
-    assert!((counter_2.with(|rc| *rc.borrow()) == 25));
+    assert!(({ counter_2.with(|rc| *rc.borrow()) } == 25));
+    assert!(({ counter_2.with(|rc| *rc.borrow()) } == 25));
     assert!((({ S::f() }) == 25));
     assert!((({ S::f() }) == 25));
     return 0;

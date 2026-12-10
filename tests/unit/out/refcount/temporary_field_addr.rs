@@ -54,36 +54,27 @@ pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
         __v.prefix_inc();
     });
     {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Constructor::constructor(
+            (field_ptr!(__return.clone(), values)),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                3,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
+        );
         {
             Constructor::constructor(
-                (field_ptr!(__return.clone(), values)),
-                ((temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
-                        3
-                    )))
-                ))
+                (field_ptr!(field_ptr!(__return.clone(), inner), values)),
+                (((Rc::new(RefCell::new(CxxInitializerList::new(
+                    (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay(),
+                    3,
+                ))))
+                .as_pointer())
                 .bind_parameter_object(),),
             );
-            {
-                Constructor::constructor(
-                    (field_ptr!(field_ptr!(__return.clone(), inner), values)),
-                    ((temporary!(
-                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5, 6,]))))
-                                .decay(),
-                            3
-                        )))
-                    ))
-                    .bind_parameter_object(),),
-                );
-            };
-            (field_ptr!(__return.clone(), name)).write(i8::array_from_literal(b"abc\0\0\0\0\0"));
-        }
+        };
+        (field_ptr!(__return.clone(), name)).write(i8::array_from_literal(b"abc\0\0\0\0\0"));
     };
     return;
 }
@@ -94,14 +85,15 @@ pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
             CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
             CxxVector::end_const(((values).clone()).bind_lvalue_const()),
         ) {
-            let mut value: i32 =
+            let mut value: i32 = {
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                     .as_pointer()
-                    .read());
-            total += value;
+                    .read())
+            };
+            total += { value };
         }
     }
-    return total;
+    return { total };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -110,105 +102,99 @@ pub fn main() {
 fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut member: i32 = {
-        temporary!(__tmp_5: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             sum_1(
                 (match temporary!(
-                    __tmp_5,
-                    ({ make_0(__tmp_5.as_pointer(), calls.as_pointer(),) })
+                    __tmp_1,
+                    ({ make_0(__tmp_1.as_pointer(), calls.as_pointer(),) })
                 ) {
-                    __tmp_4 => field_ptr!(__tmp_4, values),
+                    __tmp_0 => field_ptr!(__tmp_0, values),
                 }),
             )
         })
     };
     let mut nested: i32 = {
-        temporary!(__tmp_7: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             sum_1(
                 (match temporary!(
-                    __tmp_7,
-                    ({ make_0(__tmp_7.as_pointer(), calls.as_pointer(),) })
+                    __tmp_3,
+                    ({ make_0(__tmp_3.as_pointer(), calls.as_pointer(),) })
                 ) {
-                    __tmp_6 => field_ptr!(field_ptr!(__tmp_6, inner), values),
+                    __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
                 }),
             )
         })
     };
     let mut element: i32 = {
-        temporary!(__tmp_9: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (CxxVector::at(
-            (match temporary!(
-                __tmp_9,
-                ({ make_0(__tmp_9.as_pointer(), calls.as_pointer(),) })
-            ) {
-                __tmp_8 => field_ptr!(__tmp_8, values),
-            })
-            .bind_lvalue(),
-            ({ (((*calls.borrow()) - 2) as usize) }),
-        )
-        .read())
+        temporary!(__tmp_5: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            (CxxVector::at(
+                (match temporary!(
+                    __tmp_5,
+                    ({ make_0(__tmp_5.as_pointer(), calls.as_pointer(),) })
+                ) {
+                    __tmp_4 => field_ptr!(__tmp_4, values),
+                })
+                .bind_lvalue(),
+                ({ (({ (*calls.borrow()) } - 2) as usize) }),
+            )
+            .read())
+        }
     };
     let mut length: usize = {
-        temporary!(__tmp_11: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match temporary!(
-            __tmp_11,
-            ({ make_0(__tmp_11.as_pointer(), calls.as_pointer(),) })
+            __tmp_7,
+            ({ make_0(__tmp_7.as_pointer(), calls.as_pointer(),) })
         ) {
-            __tmp_10 => array_field_ptr!(__tmp_10, name),
+            __tmp_6 => array_field_ptr!(__tmp_6, name),
         })
         .to_c_string_iterator()
         .count()
     };
     let mut aggregate: i32 = {
-        temporary!(__tmp_15: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_14: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_17: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_16: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_13: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             sum_1(
-                (match temporary!(__tmp_13, {
+                (match temporary!(__tmp_9, {
                     Constructor::constructor(
-                        (field_ptr!(__tmp_13.as_pointer(), values)),
-                        ((temporary!(
-                            __tmp_14 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                temporary!(__tmp_15 = Rc::new(RefCell::new(Box::new([7,]))))
-                                    .decay(),
-                                1
-                            )))
-                        ))
+                        (field_ptr!(__tmp_9.as_pointer(), values)),
+                        (((Rc::new(RefCell::new(CxxInitializerList::new(
+                            (Rc::new(RefCell::new(Box::<[_]>::from([7])))).decay(),
+                            1,
+                        ))))
+                        .as_pointer())
                         .bind_parameter_object(),),
                     );
                     {
                         Constructor::constructor(
-                            (field_ptr!(field_ptr!(__tmp_13.as_pointer(), inner), values)),
-                            ((temporary!(
-                                __tmp_16 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                    temporary!(__tmp_17 = Rc::new(RefCell::new(Box::new([8, 9,]))))
-                                        .decay(),
-                                    2
-                                )))
-                            ))
+                            (field_ptr!(field_ptr!(__tmp_9.as_pointer(), inner), values)),
+                            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                                (Rc::new(RefCell::new(Box::<[_]>::from([8, 9])))).decay(),
+                                2,
+                            ))))
+                            .as_pointer())
                             .bind_parameter_object(),),
                         );
                     };
-                    (field_ptr!(__tmp_13.as_pointer(), name))
+                    (field_ptr!(__tmp_9.as_pointer(), name))
                         .write(i8::array_from_literal(b"x\0\0\0\0\0\0\0"));
                 }) {
-                    __tmp_12 => field_ptr!(field_ptr!(__tmp_12, inner), values),
+                    __tmp_8 => field_ptr!(field_ptr!(__tmp_8, inner), values),
                 }),
             )
         })
     };
     printf!(
         b"%d %d %d %zu %d %d\n",
-        member,
-        nested,
-        element,
-        length,
-        aggregate,
-        (*calls.borrow())
+        { member },
+        { nested },
+        { element },
+        { length },
+        { aggregate },
+        { (*calls.borrow()) }
     );
     return 0;
 }

@@ -7,16 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn get_0(v: Ptr<V>) -> i32 {
-    return v.with(|__s| __s.x);
+    return { v.with(|__s| __s.x) };
 }
 pub fn operator_eq_1(a: Ptr<V>, b: Ptr<V>) -> bool {
-    return ({ a.with(|__s| __s.x) } == { b.with(|__s| __s.x) });
+    return ({ { a.with(|__s| __s.x) } } == { { b.with(|__s| __s.x) } });
 }
 pub fn scaled_2(v: Ptr<V>, mut k: i32) -> i32 {
-    return ({ v.with(|__s| __s.x) } * { k });
+    return ({ { v.with(|__s| __s.x) } } * { { k } });
 }
 pub fn scaled_3(v: Ptr<V>, mut k: f64) -> f64 {
-    return ({ (v.with(|__s| __s.x) as f64) } * { k });
+    return ({ ({ v.with(|__s| __s.x) } as f64) } * { { k } });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -31,7 +31,7 @@ operators!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn get_4(w: Ptr<W_int_>) -> i32 {
-    return w.with(|__s| __s.x);
+    return { w.with(|__s| __s.x) };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -42,7 +42,7 @@ pub struct W_int_ {
     pub x: i32,
 }
 pub fn get_5(w: Ptr<W_long_>) -> i64 {
-    return w.with(|__s| __s.x);
+    return { w.with(|__s| __s.x) };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -61,7 +61,7 @@ pub struct D {
     pub x: i32,
 }
 pub fn declared_then_defined_6(d: Ptr<D>) -> i32 {
-    return (d.with(|__s| __s.x) + 1);
+    return ({ d.with(|__s| __s.x) } + 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();

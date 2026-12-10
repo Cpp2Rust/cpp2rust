@@ -34,13 +34,7 @@ pub static mut entries_1: std::cell::LazyCell<[Entry; 2]> = std::cell::LazyCell:
     ]
 });
 pub static mut arr_of_pointers_2: std::cell::LazyCell<[*mut libc::c_char; 3]> =
-    std::cell::LazyCell::new(|| unsafe {
-        [
-            std::ptr::null_mut(),
-            std::ptr::null_mut(),
-            std::ptr::null_mut(),
-        ]
-    });
+    std::cell::LazyCell::new(|| unsafe { [std::ptr::null_mut(); 3] });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -48,19 +42,25 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut single_entry_0)).p).is_null());
+    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut single_entry_0)).p }).is_null());
     {
         let mut i: i32 = 0;
-        'loop_: while ((i) < (2)) {
+        'loop_: while (({ i }) < (2)) {
             'for_body: {
                 assert!(
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut entries_1))[(i) as usize].p)
-                        .is_null()
+                    ({
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_1))
+                            [({ i }) as usize]
+                            .p
+                    })
+                    .is_null()
                 );
                 assert!(
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut arr_of_pointers_2))
-                        [(i) as usize])
-                        .is_null()
+                    ({
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_of_pointers_2))
+                            [({ i }) as usize]
+                    })
+                    .is_null()
                 );
             }
             i.prefix_inc();

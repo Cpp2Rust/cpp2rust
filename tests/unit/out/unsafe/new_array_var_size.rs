@@ -16,9 +16,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut N: i32 = 5;
     let mut A: *mut i32 =
-        Box::leak((0..(N as usize)).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
+        Box::leak((0..({ N } as usize)).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     {
-        let __p = A;
+        let __p = { A };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -28,10 +28,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     let N2: *mut i32 = &mut N;
-    let mut A2: *mut i32 =
-        Box::leak((0..((*N2) as usize)).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
+    let mut A2: *mut i32 = Box::leak(
+        (0..({ (*N2) } as usize))
+            .map(|_| 0_i32)
+            .collect::<Box<[i32]>>(),
+    )
+    .as_mut_ptr();
     {
-        let __p = A2;
+        let __p = { A2 };
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

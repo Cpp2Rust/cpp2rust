@@ -32,7 +32,7 @@ fn main_0() -> i32 {
     let rset: Value<CFdSet> = Rc::new(RefCell::new(Default::default()));
     (rset.as_pointer()).with_mut(|__s| __s.zero());
     {
-        let mut __tmp_1 = { (*fds.borrow())[(0) as usize] };
+        let mut __tmp_1 = { { (*fds.borrow())[(0) as usize] } };
         (rset.as_pointer()).with_mut(|__s| __s.set(__tmp_1));
     };
     let tv: Value<libcc2rs::Timeval> = Rc::new(RefCell::new(Default::default()));
@@ -45,7 +45,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                let mut __tmp_3 = { ((*fds.borrow())[(0) as usize] + 1) };
+                let mut __tmp_3 = { ({ (*fds.borrow())[(0) as usize] } + 1) };
                 let mut __tmp_4 = { (rset.as_pointer()) };
                 let mut __tmp_5 = { (tv.as_pointer()) };
                 let __r_fds: Vec<i32> = match __tmp_4.is_null() {
@@ -158,7 +158,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             !({
-                let mut __tmp_6 = { (*fds.borrow())[(0) as usize] };
+                let mut __tmp_6 = { { (*fds.borrow())[(0) as usize] } };
                 if (rset.as_pointer()).with(|__s| __s.isset(__tmp_6)) {
                     1
                 } else {
@@ -168,7 +168,7 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        (match FdRegistry::with_fd(({ (*fds.borrow())[(1) as usize] }), |__fd| {
+        (match FdRegistry::with_fd(({ { (*fds.borrow())[(1) as usize] } }), |__fd| {
             (Ptr::<i8>::from_string_literal(b"x"))
                 .to_any()
                 .reinterpret_cast::<u8>()
@@ -183,14 +183,14 @@ fn main_0() -> i32 {
     );
     (rset.as_pointer()).with_mut(|__s| __s.zero());
     {
-        let mut __tmp_7 = { (*fds.borrow())[(0) as usize] };
+        let mut __tmp_7 = { { (*fds.borrow())[(0) as usize] } };
         (rset.as_pointer()).with_mut(|__s| __s.set(__tmp_7));
     };
     (*tv.borrow_mut()).tv_sec = (1 as ::libc::time_t);
     assert!(
         ({
             ({
-                let mut __tmp_8 = { ((*fds.borrow())[(0) as usize] + 1) };
+                let mut __tmp_8 = { ({ (*fds.borrow())[(0) as usize] } + 1) };
                 let mut __tmp_9 = { (rset.as_pointer()) };
                 let mut __tmp_10 = { (tv.as_pointer()) };
                 let __r_fds: Vec<i32> = match __tmp_9.is_null() {
@@ -303,7 +303,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                let mut __tmp_11 = { (*fds.borrow())[(0) as usize] };
+                let mut __tmp_11 = { { (*fds.borrow())[(0) as usize] } };
                 if (rset.as_pointer()).with(|__s| __s.isset(__tmp_11)) {
                     1
                 } else {
@@ -312,8 +312,8 @@ fn main_0() -> i32 {
             } != 0)
         })
     );
-    assert!((FdRegistry::close(({ (*fds.borrow())[(0) as usize] })) == 0));
-    assert!((FdRegistry::close(({ (*fds.borrow())[(1) as usize] })) == 0));
+    assert!((FdRegistry::close(({ { (*fds.borrow())[(0) as usize] } })) == 0));
+    assert!((FdRegistry::close(({ { (*fds.borrow())[(1) as usize] } })) == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

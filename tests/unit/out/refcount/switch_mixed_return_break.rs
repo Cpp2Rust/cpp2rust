@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn mixed_return_break_0(mut x: i32) -> i32 {
     let mut r: i32 = -1_i32;
     'switch: {
-        match { x } {
+        match { { x } } {
             __v if __v == 0 => {
                 return 100;
             }
@@ -26,7 +26,7 @@ pub fn mixed_return_break_0(mut x: i32) -> i32 {
             }
         }
     };
-    return r;
+    return { r };
 }
 pub fn main() {
     __cpp2rust_init_globals();

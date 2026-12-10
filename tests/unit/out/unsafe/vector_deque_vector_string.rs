@@ -283,7 +283,7 @@ unsafe fn main_0() -> i32 {
         let __n = d.len() - 1;
         &raw mut d[__n]
     };
-    assert!(((d[0]) == (5)) && ((*c) == (2)));
+    assert!((({ (d[0]) }) == (5)) && (({ (*c) }) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

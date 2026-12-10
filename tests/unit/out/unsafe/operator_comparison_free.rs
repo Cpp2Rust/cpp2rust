@@ -18,38 +18,38 @@ operators!(
     S,
     is_equal = |__lhs, __rhs| {
         ({
-            let _a: *const S = __lhs;
-            operator_eq_0(_a, __rhs)
+            let _a: *const S = { __lhs };
+            operator_eq_0(_a, { __rhs })
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
-            let _a: *const S = __lhs;
-            operator_ne_1(_a, __rhs)
+            let _a: *const S = { __lhs };
+            operator_ne_1(_a, { __rhs })
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _a: *const S = __lhs;
-            operator_lt_2(_a, __rhs)
+            let _a: *const S = { __lhs };
+            operator_lt_2(_a, { __rhs })
         })
     },
     is_greater = |__lhs, __rhs| {
         ({
-            let _a: *const S = __lhs;
-            operator_gt_3(_a, __rhs)
+            let _a: *const S = { __lhs };
+            operator_gt_3(_a, { __rhs })
         })
     },
     is_less_equal = |__lhs, __rhs| {
         ({
-            let _a: *const S = __lhs;
-            operator_le_4(_a, __rhs)
+            let _a: *const S = { __lhs };
+            operator_le_4(_a, { __rhs })
         })
     },
     is_greater_equal = |__lhs, __rhs| {
         ({
-            let _a: *const S = __lhs;
-            operator_ge_5(_a, __rhs)
+            let _a: *const S = { __lhs };
+            operator_ge_5(_a, { __rhs })
         })
     },
 );
@@ -58,8 +58,8 @@ operators!(
     i32,
     is_less = |__lhs, __rhs| {
         ({
-            let _a: *const S = __lhs;
-            operator_lt_6(_a, (*__rhs))
+            let _a: *const S = { __lhs };
+            operator_lt_6(_a, { (*__rhs) })
         })
     },
 );
@@ -68,34 +68,34 @@ operators!(
     S,
     is_less = |__lhs, __rhs| {
         ({
-            let _a: i32 = (*__lhs);
-            operator_lt_7(_a, __rhs)
+            let _a: i32 = { (*__lhs) };
+            operator_lt_7(_a, { __rhs })
         })
     },
 );
 pub unsafe fn operator_eq_0(a: *const S, b: *const S) -> bool {
-    return (((*a).v) == ((*b).v));
+    return (({ (*a).v }) == ({ (*b).v }));
 }
 pub unsafe fn operator_ne_1(a: *const S, b: *const S) -> bool {
-    return (((*a).v) != ((*b).v));
+    return (({ (*a).v }) != ({ (*b).v }));
 }
 pub unsafe fn operator_lt_2(a: *const S, b: *const S) -> bool {
-    return (((*a).v) < ((*b).v));
+    return (({ (*a).v }) < ({ (*b).v }));
 }
 pub unsafe fn operator_gt_3(a: *const S, b: *const S) -> bool {
-    return (((*a).v) > ((*b).v));
+    return (({ (*a).v }) > ({ (*b).v }));
 }
 pub unsafe fn operator_le_4(a: *const S, b: *const S) -> bool {
-    return (((*a).v) <= ((*b).v));
+    return (({ (*a).v }) <= ({ (*b).v }));
 }
 pub unsafe fn operator_ge_5(a: *const S, b: *const S) -> bool {
-    return (((*a).v) >= ((*b).v));
+    return (({ (*a).v }) >= ({ (*b).v }));
 }
 pub unsafe fn operator_lt_6(a: *const S, mut b: i32) -> bool {
-    return (((*a).v) < (b));
+    return (({ (*a).v }) < ({ b }));
 }
 pub unsafe fn operator_lt_7(mut a: i32, b: *const S) -> bool {
-    return ((a) < ((*b).v));
+    return (({ a }) < ({ (*b).v }));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -132,16 +132,16 @@ operators!(
     },
 );
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
-    return ((a.v) == (b.v));
+    return (({ a.v }) == ({ b.v }));
 }
 pub unsafe fn operator_ne_9(mut a: V, mut b: V) -> bool {
-    return ((a.v) != (b.v));
+    return (({ a.v }) != ({ b.v }));
 }
 pub unsafe fn operator_lt_10(mut a: V, mut b: V) -> bool {
-    return ((a.v) < (b.v));
+    return (({ a.v }) < ({ b.v }));
 }
 pub unsafe fn operator_gt_11(mut a: V, mut b: V) -> bool {
-    return ((a.v) > (b.v));
+    return (({ a.v }) > ({ b.v }));
 }
 pub fn main() {
     unsafe {

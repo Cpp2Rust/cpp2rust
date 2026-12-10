@@ -10,16 +10,16 @@ pub fn test_0() {
     let mut total: i32 = 4;
     let bump: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let total: Value<i32> = Rc::new(RefCell::new((total + 1)));
+            let total: Value<i32> = Rc::new(RefCell::new(({ total } + 1)));
         },
         || -> i32 {
-            return (*(*total.borrow_mut()).prefix_inc());
+            return { (*(*total.borrow_mut()).prefix_inc()) };
         }
     )));
-    assert!((total == 4));
+    assert!(({ total } == 4));
     assert!(({ (({ (*bump.borrow()).call() }) == 6) }));
     assert!(({ (({ (*bump.borrow()).call() }) == 7) }));
-    assert!((total == 4));
+    assert!(({ total } == 4));
 }
 pub fn main() {
     __cpp2rust_init_globals();

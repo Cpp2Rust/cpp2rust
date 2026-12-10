@@ -18,21 +18,21 @@ operators!(
     S,
     comma = |__lhs, __rhs| -> S {
         ({
-            let _a: *const S = __lhs;
-            operator_comma_0(_a, __rhs)
+            let _a: *const S = { __lhs };
+            operator_comma_0(_a, { __rhs })
         })
     },
 );
 pub unsafe fn operator_comma_0(a: *const S, b: *const S) -> S {
     return S {
-        v: ((((*a).v) * (10)) + ((*b).v)),
+        v: ((({ (*a).v }) * (10)) + ({ (*b).v })),
     };
 }
 pub unsafe fn operator_literal__k_1(mut v: u64) -> i64 {
-    return (((v).wrapping_mul(1000_u64)) as i64);
+    return ((({ v }).wrapping_mul(1000_u64)) as i64);
 }
 pub unsafe fn operator_literal__half_2(mut v: f64) -> f64 {
-    return ((v) / (2_f64));
+    return (({ v }) / (2_f64));
 }
 pub fn main() {
     unsafe {
@@ -44,26 +44,30 @@ unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 3 };
     let mut t: S = S { v: 4 };
     assert!(
-        ((({
-            let _a: *const S = &s;
-            operator_comma_0(_a, &t)
-        })
-        .v) == (34))
+        (({
+            ({
+                let _a: *const S = &s;
+                operator_comma_0(_a, &t)
+            })
+            .v
+        }) == (34))
     );
     {
         temporary!(__tmp_0: S = ZeroInitialization::zero_init());
         assert!(
-            ((({
-                temporary!(
-                    __tmp_0 = ({
-                        let _a: *const S = &s;
-                        operator_comma_0(_a, &t)
-                    })
-                );
-                let _b: *const S = &s;
-                operator_comma_0(&mut __tmp_0, _b)
-            })
-            .v) == (343))
+            (({
+                ({
+                    temporary!(
+                        __tmp_0 = ({
+                            let _a: *const S = &s;
+                            operator_comma_0(_a, &t)
+                        })
+                    );
+                    let _b: *const S = &s;
+                    operator_comma_0(&mut __tmp_0, _b)
+                })
+                .v
+            }) == (343))
         )
     };
     assert!(((operator_literal__k_1(2_u64,)) == (2000_i64)));

@@ -18,8 +18,8 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut a: i32, mut b: i32) {
-        (&raw mut (*this).a).write(a);
-        (&raw mut (*this).b).write(b);
+        (&raw mut (*this).a).write({ a });
+        (&raw mut (*this).b).write({ b });
     }
 }
 pub fn main() {
@@ -31,8 +31,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s1, S::constructor_1(1, 2));
     let s2: *mut S = &mut s1;
-    assert!((((*s2).a) == (1)));
-    assert!((((*s2).b) == (2)));
+    assert!((({ (*s2).a }) == (1)));
+    assert!((({ (*s2).b }) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}
