@@ -11,8 +11,8 @@ fn f1<T1: 'static>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> usize {
     CxxInitializerList::size(a0)
 }
 
-fn f2<T1, const T2: usize>(a0: [T1; T2]) -> CxxInitializerList<T1> {
-    CxxInitializerList::new(a0)
+fn f2<T1: 'static, const T2: usize>(a0: Ptr<T1>) -> CxxInitializerList<T1> {
+    CxxInitializerList::new(a0, T2)
 }
 
 fn f3<T1: 'static>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> Ptr<T1> {
