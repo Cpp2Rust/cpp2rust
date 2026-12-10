@@ -66,7 +66,15 @@ fn main_0() -> i32 {
     let mut j: Option<Value<i32>> = Ptr::alloc(11).to_owned_opt();
     let mut k: Ptr<i32> = j.as_pointer();
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
-    let mut l: Option<Value<i32>> = Some(Rc::new(RefCell::new(11)));
+    let mut l: Option<Value<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_0 = 11;
+                &mut __tmp_0
+            }),
+        )))
+    };
     let mut m: Ptr<i32> = l.as_pointer();
     write!(libcc2rs::cout(), "{:}\n", (m.read()),);
     assert!(({ ((*c.borrow()) == 2) }));

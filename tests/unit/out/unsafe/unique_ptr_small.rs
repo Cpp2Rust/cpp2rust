@@ -8,7 +8,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(n: *mut Option<Box<i32>>) {
-    let mut m: Option<Box<i32>> = Some(Box::new(20));
+    let mut m: Option<Box<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Box::new(
+            (*{
+                __tmp_0 = 20;
+                &mut __tmp_0
+            }),
+        ))
+    };
     {
         (*n) = m.take();
     };
@@ -20,7 +28,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut n: Option<Box<i32>> = Some(Box::new(10));
+    let mut n: Option<Box<i32>> = {
+        let mut __tmp_1: i32;
+        Some(Box::new(
+            (*{
+                __tmp_1 = 10;
+                &mut __tmp_1
+            }),
+        ))
+    };
     change_0(&mut n);
     assert!(
         ((*n.as_deref()

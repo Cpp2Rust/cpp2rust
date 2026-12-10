@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_0: i32;
         CxxVector::push_back_rvalue(
-            (&mut s.v).bind_lvalue(),
+            (&mut (*&mut s).v).bind_lvalue(),
             ({
                 __tmp_0 = 1;
                 &mut __tmp_0
@@ -44,8 +44,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((&mut s.v).bind_lvalue()),
-        CxxVector::end((&mut s.v).bind_lvalue()),
+        CxxVector::begin((&mut (*&mut s).v).bind_lvalue()),
+        CxxVector::end((&mut (*&mut s).v).bind_lvalue()),
     ) {
         let mut e: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         s.a.postfix_inc();

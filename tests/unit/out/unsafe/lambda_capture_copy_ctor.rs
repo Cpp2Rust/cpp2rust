@@ -97,20 +97,24 @@ unsafe fn main_0() -> i32 {
     assert!(((h.call()) == (11)));
     let mut returned: i32 = {
         let mut __tmp_0: Counted = ZeroInitialization::zero_init();
+        let mut __tmp_1: FnPtr<fn(*mut Counted)>;
         (*{
-            lambda!(
-                {
-                    let c: Counted = {
-                        let mut __v: Counted = ZeroInitialization::zero_init();
-                        Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
-                        __v
-                    };
-                },
-                |__return: *mut Counted| {
-                    Counted::constructor_2(__return, LvalueRef::bind(&c));
-                    return;
-                }
-            )
+            (*{
+                __tmp_1 = lambda!(
+                    {
+                        let c: Counted = {
+                            let mut __v: Counted = ZeroInitialization::zero_init();
+                            Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
+                            __v
+                        };
+                    },
+                    |__return: *mut Counted| {
+                        Counted::constructor_2(__return, LvalueRef::bind(&c));
+                        return;
+                    }
+                );
+                &mut __tmp_1
+            })
             .call(&raw mut __tmp_0);
             &mut __tmp_0
         })
@@ -122,10 +126,10 @@ unsafe fn main_0() -> i32 {
         {
             let arr: [Counted; 2] = {
                 let mut __v: [Counted; 2] = ZeroInitialization::zero_init();
-                for __tmp_1 in 0..2 {
+                for __tmp_2 in 0..2 {
                     Counted::constructor_2(
-                        &raw mut (*&raw mut __v)[__tmp_1],
-                        LvalueRef::bind(&arr[(__tmp_1)]),
+                        &raw mut (*&raw mut __v)[__tmp_2],
+                        LvalueRef::bind(&arr[(__tmp_2)]),
                     );
                 }
                 __v

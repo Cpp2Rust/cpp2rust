@@ -43,23 +43,33 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 3 };
     let mut t: S = S { v: 4 };
-    assert!(
-        ((({
-            let _a: *const S = &s;
-            operator_comma_0(_a, &t)
-        })
-        .v) == (34))
-    );
     {
         let mut __tmp_0: S;
         assert!(
-            ((({
+            (((*{
                 __tmp_0 = ({
                     let _a: *const S = &s;
                     operator_comma_0(_a, &t)
                 });
-                let _b: *const S = &s;
-                operator_comma_0(&mut __tmp_0, _b)
+                &mut __tmp_0
+            })
+            .v) == (34))
+        )
+    };
+    {
+        let mut __tmp_2: S;
+        let mut __tmp_1: S;
+        assert!(
+            (((*{
+                __tmp_1 = ({
+                    __tmp_2 = ({
+                        let _a: *const S = &s;
+                        operator_comma_0(_a, &t)
+                    });
+                    let _b: *const S = &s;
+                    operator_comma_0(&mut __tmp_2, _b)
+                });
+                &mut __tmp_1
             })
             .v) == (343))
         )

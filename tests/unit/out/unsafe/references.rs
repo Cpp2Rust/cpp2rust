@@ -60,22 +60,33 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     .arr[(1) as usize];
     let mut __tmp_3: i32;
     let chosen: *const i32 = {
-        __tmp_3 = if c { make_pair_1().x } else { v };
-        &mut __tmp_3
+        let mut __tmp_4: Pair;
+        {
+            __tmp_3 = if c {
+                (*{
+                    __tmp_4 = make_pair_1();
+                    &mut __tmp_4
+                })
+                .x
+            } else {
+                v
+            };
+            &mut __tmp_3
+        }
     };
-    let mut __tmp_4: Pair;
+    let mut __tmp_5: Pair;
     let comma: *const i32 = &(*({
         note_3(10);
         &mut (*{
-            __tmp_4 = make_pair_1();
-            &mut __tmp_4
+            __tmp_5 = make_pair_1();
+            &mut __tmp_5
         })
         .x
     }));
-    let mut __tmp_5: Pair;
+    let mut __tmp_6: Pair;
     let rvalue: *const i32 = &(*{
-        __tmp_5 = make_pair_1();
-        &mut __tmp_5
+        __tmp_6 = make_pair_1();
+        &mut __tmp_6
     })
     .y;
     assert!(((*field) == (2)));
@@ -87,16 +98,16 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut once_5))) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (18)));
 }
-static mut __tmp_6: std::cell::LazyCell<Pair> =
+static mut __tmp_7: std::cell::LazyCell<Pair> =
     std::cell::LazyCell::new(|| unsafe { make_pair_1() });
 static mut once_5: std::cell::LazyCell<*const i32> = std::cell::LazyCell::new(|| unsafe {
-    &(*std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_6)).arr[(0) as usize]
+    &(*std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7)).arr[(0) as usize]
 });
-static mut __tmp_7: std::cell::LazyCell<Pair> =
+static mut __tmp_8: std::cell::LazyCell<Pair> =
     std::cell::LazyCell::new(|| unsafe { make_pair_1() });
 pub static mut global_field_6: std::cell::LazyCell<*const i32> =
     std::cell::LazyCell::new(|| unsafe {
-        &(*std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7)).x
+        &(*std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_8)).x
     });
 pub fn main() {
     unsafe {

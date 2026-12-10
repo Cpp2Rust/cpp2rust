@@ -22,7 +22,16 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    assert!(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read());
+    {
+        let mut __tmp_1: Ptr<bool>;
+        assert!(
+            (*{
+                __tmp_1 = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
+                &mut __tmp_1
+            })
+            .read()
+        )
+    };
     let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
     let mut copy: Ptr<bool> = (r).clone();
     assert!(copy.read());

@@ -248,13 +248,33 @@ unsafe fn main_0() -> i32 {
     assert!((((*CxxVector::element((&mut ev).bind_lvalue(), 0_usize)).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
-    assert!(((Outer_int__Inner_int_::sum(&Outer_int_::with(&raw const oi, 4,),)) == (7)));
+    {
+        let mut __tmp_1: Outer_int__Inner_int_;
+        assert!(
+            ((Outer_int__Inner_int_::sum(
+                &(*{
+                    __tmp_1 = Outer_int_::with(&raw const oi, 4);
+                    &mut __tmp_1
+                }),
+            )) == (7))
+        )
+    };
     let mut ol: Outer_long_ = Outer_long_ { v: 5_i64 };
     let mut ic: Outer_long__Inner_char_ = Outer_long__Inner_char_ {
         t: 6_i64,
         u: ('a' as libc::c_char),
     };
-    assert!(((Outer_long__Inner_int_::sum(&Outer_long_::with(&raw const ol, 2,),)) == (7)));
+    {
+        let mut __tmp_2: Outer_long__Inner_int_;
+        assert!(
+            ((Outer_long__Inner_int_::sum(
+                &(*{
+                    __tmp_2 = Outer_long_::with(&raw const ol, 2);
+                    &mut __tmp_2
+                }),
+            )) == (7))
+        )
+    };
     assert!(
         ((Outer_long__Inner_char_::sum(&raw const ic,)) == ((6) + (('a' as libc::c_char) as i32)))
     );
@@ -267,10 +287,10 @@ unsafe fn main_0() -> i32 {
     object!(imc, MyContainer_int_::constructor_1());
     assert!(MyContainer_int_::empty(&raw const imc,));
     {
-        let mut __tmp_1: i32;
+        let mut __tmp_3: i32;
         ({
-            __tmp_1 = 1;
-            MyContainer_int_::push_back(&raw mut imc, &mut __tmp_1)
+            __tmp_3 = 1;
+            MyContainer_int_::push_back(&raw mut imc, &mut __tmp_3)
         })
     };
     assert!(
@@ -282,10 +302,10 @@ unsafe fn main_0() -> i32 {
     object!(cmc, MyContainer_char_::constructor_1());
     assert!(MyContainer_char_::empty(&raw const cmc,));
     {
-        let mut __tmp_2: libc::c_char;
+        let mut __tmp_4: libc::c_char;
         ({
-            __tmp_2 = ('a' as libc::c_char);
-            MyContainer_char_::push_back(&raw mut cmc, &mut __tmp_2)
+            __tmp_4 = ('a' as libc::c_char);
+            MyContainer_char_::push_back(&raw mut cmc, &mut __tmp_4)
         })
     };
     assert!(
@@ -298,10 +318,10 @@ unsafe fn main_0() -> i32 {
     object!(fmc, MyContainer_float_::constructor_1());
     assert!(MyContainer_float_::empty(&raw const fmc,));
     {
-        let mut __tmp_3: f32;
+        let mut __tmp_5: f32;
         ({
-            __tmp_3 = (1_f64 as f32);
-            MyContainer_float_::push_back(&raw mut fmc, &mut __tmp_3)
+            __tmp_5 = (1_f64 as f32);
+            MyContainer_float_::push_back(&raw mut fmc, &mut __tmp_5)
         })
     };
     assert!(

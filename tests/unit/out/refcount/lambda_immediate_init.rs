@@ -30,14 +30,20 @@ impl Default for S {
         {
             S {
                 j: 10,
-                k: (({
-                    FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        {
-                            return 3;
-                        }
-                    })
-                    .call()
-                }) + 1),
+                k: {
+                    let mut __tmp_0: FnPtr<fn() -> i32>;
+                    (({
+                        (*{
+                            __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                {
+                                    return 3;
+                                }
+                            });
+                            &mut __tmp_0
+                        })
+                        .call()
+                    }) + 1)
+                },
             }
         }
     }
@@ -45,23 +51,30 @@ impl Default for S {
 thread_local!(
     pub static g_1: Value<i32> = Rc::new(RefCell::new(
         ({
-            FnPtr::<fn() -> i32>::new(|| -> i32 {
-                {
-                    let mut s: i32 = 0;
-                    {
-                        let mut i: i32 = 1;
-                        'loop_: while (i <= 4) {
-                            'for_body: {
-                                s += i;
+            let mut __tmp_1: FnPtr<fn() -> i32>;
+            ({
+                (*{
+                    __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                        {
+                            let mut s: i32 = 0;
+                            {
+                                let mut i: i32 = 1;
+                                'loop_: while (i <= 4) {
+                                    'for_body: {
+                                        s += i;
+                                    }
+                                    i.postfix_inc();
+                                }
                             }
-                            i.postfix_inc();
+                            return s;
                         }
-                    }
-                    return s;
-                }
+                    });
+                    &mut __tmp_1
+                })
+                .call()
             })
-            .call()
-        }),
+        })
+        .clone(),
     ));
 );
 pub fn main() {
@@ -69,37 +82,51 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(
-        (({
-            pick_0(
-                ({
-                    FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        {
-                            return 237;
-                        }
+    {
+        let mut __tmp_2: FnPtr<fn() -> i32>;
+        assert!(
+            (({
+                pick_0(
+                    ({
+                        (*{
+                            __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                {
+                                    return 237;
+                                }
+                            });
+                            &mut __tmp_2
+                        })
+                        .call()
                     })
-                    .call()
-                }),
-            )
-        }) == 237)
-    );
+                    .clone(),
+                )
+            }) == 237)
+        )
+    };
     assert!((({ pick_0(1,) }) == 1));
     let mut s: S = <S>::default();
     assert!((s.k == 4));
     assert!((g_1.with(|rc| *rc.borrow()) == 10));
     let a: Value<i32> = Rc::new(RefCell::new(2));
     let mut c: i32 = ({
-        lambda!(
-            {
-                let a: Ptr<i32> = a.as_pointer();
-            },
-            || -> i32 {
-                a.with_mut(|__v| __v.postfix_inc());
-                return ((a.read()) * 10);
-            }
-        )
-        .call()
-    });
+        let mut __tmp_3: FnPtr<fn() -> i32>;
+        ({
+            (*{
+                __tmp_3 = lambda!(
+                    {
+                        let a: Ptr<i32> = a.as_pointer();
+                    },
+                    || -> i32 {
+                        a.with_mut(|__v| __v.postfix_inc());
+                        return ((a.read()) * 10);
+                    }
+                );
+                &mut __tmp_3
+            })
+            .call()
+        })
+    })
+    .clone();
     assert!((c == 30));
     assert!(({ ((*a.borrow()) == 3) }));
     return 0;

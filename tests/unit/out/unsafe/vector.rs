@@ -599,7 +599,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_27: i32;
         CxxVector::push_back_rvalue(
-            (&mut foo.a).bind_lvalue(),
+            (&mut (*&mut foo).a).bind_lvalue(),
             ({
                 __tmp_27 = 5;
                 &mut __tmp_27
@@ -610,7 +610,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_28: i32;
         CxxVector::push_back_rvalue(
-            (&mut foo.b).bind_lvalue(),
+            (&mut (*&mut foo).b).bind_lvalue(),
             ({
                 __tmp_28 = 6;
                 &mut __tmp_28
@@ -621,7 +621,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_29: i32;
         CxxVector::push_back_rvalue(
-            (&mut foo.b).bind_lvalue(),
+            (&mut (*&mut foo).b).bind_lvalue(),
             ({
                 __tmp_29 = 7;
                 &mut __tmp_29
@@ -629,16 +629,19 @@ unsafe fn main_0() -> i32 {
             .bind_rvalue(),
         )
     };
-    Swappable::swap((&mut foo.a).bind_lvalue(), (&mut foo.b).bind_lvalue());
+    Swappable::swap(
+        (&mut (*&mut foo).a).bind_lvalue(),
+        (&mut (*&mut foo).b).bind_lvalue(),
+    );
     assert!(
-        (((CxxVector::size((&mut foo.a).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut foo.a).bind_lvalue(), 1_usize)) == (7)))
-            && ((*CxxVector::element((&mut foo.b).bind_lvalue(), 0_usize)) == (5))
+        (((CxxVector::size((&mut (*&mut foo).a).bind_lvalue_const())) == (2_usize))
+            && ((*CxxVector::element((&mut (*&mut foo).a).bind_lvalue(), 1_usize)) == (7)))
+            && ((*CxxVector::element((&mut (*&mut foo).b).bind_lvalue(), 0_usize)) == (5))
     );
     exchange_1(&mut foo.a, &mut v10);
     assert!(
-        (((CxxVector::size((&mut foo.a).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut foo.a).bind_lvalue(), 0_usize)) == (4)))
+        (((CxxVector::size((&mut (*&mut foo).a).bind_lvalue_const())) == (1_usize))
+            && ((*CxxVector::element((&mut (*&mut foo).a).bind_lvalue(), 0_usize)) == (4)))
             && ((*CxxVector::element((&mut v10).bind_lvalue(), 1_usize)) == (7))
     );
     object!(v12, CxxVector<i32>, |v12| {

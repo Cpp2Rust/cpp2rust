@@ -78,13 +78,35 @@ fn main_0() -> i32 {
     let p: Value<Box_Point_> = Rc::new(RefCell::new(Box_Point_ {
         val: Point { x: 4 },
     }));
-    assert!(({ ({ Box_Point_::get(p.as_pointer(),) }).x } == 4));
+    {
+        let mut __tmp_0: Point;
+        assert!(
+            ({
+                (*{
+                    __tmp_0 = ({ Box_Point_::get(p.as_pointer()) });
+                    &mut __tmp_0
+                })
+                .x
+            } == 4)
+        )
+    };
     let d: Value<Deduced_int_> = Rc::new(RefCell::new(Deduced_int_ { val: 5 }));
     assert!((({ Deduced_int_::twice(d.as_pointer(),) }) == 10));
     let dp: Value<Deduced_Point_> = Rc::new(RefCell::new(Deduced_Point_ {
         val: Point { x: 6 },
     }));
-    assert!(({ ({ Deduced_Point_::get(dp.as_pointer(),) }).x } == 6));
+    {
+        let mut __tmp_1: Point;
+        assert!(
+            ({
+                (*{
+                    __tmp_1 = ({ Deduced_Point_::get(dp.as_pointer()) });
+                    &mut __tmp_1
+                })
+                .x
+            } == 6)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

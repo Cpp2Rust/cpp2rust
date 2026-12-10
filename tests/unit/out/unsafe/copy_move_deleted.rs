@@ -144,7 +144,7 @@ unsafe fn main_0() -> i32 {
     object!(h2, VecHolder, |h2| {
         <VecHolder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&mut h))
     });
-    assert!(((CxxVector::size((&mut h2.items).bind_lvalue_const())) == (0_usize)));
+    assert!(((CxxVector::size((&mut (*&mut h2).items).bind_lvalue_const())) == (0_usize)));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

@@ -78,7 +78,18 @@ fn main_0() -> i32 {
     assert!((({ S::operator_call_1(s.as_pointer(),) }) == 3));
     assert!((({ S::operator_call_2(s.as_pointer(), 1,) }) == 4));
     assert!((({ S::operator_call_3(s.as_pointer(), 1, 2,) }) == 6));
-    assert!(({ ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }).v } == 34));
+    {
+        let mut __tmp_0: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_0 = ({ S::operator_comma(s.as_pointer(), t.as_pointer()) });
+                    &mut __tmp_0
+                })
+                .v
+            } == 34)
+        )
+    };
     let mut i: i32 = ({ S::to_i32(s.as_pointer()) });
     assert!((i == 3));
     assert!(((({ S::to_i32(s.as_pointer(),) }) + 1) == 4));
@@ -93,8 +104,32 @@ fn main_0() -> i32 {
     assert!(({ S::to_bool(s.as_pointer(),) }) && (!({ S::to_bool(z.as_pointer(),) })));
     let st: Value<Static> = Rc::new(RefCell::new(<Static>::default()));
     assert!((({ Static::operator_call(6, 7,) }) == 42));
-    assert!((({ S::operator_call_1(Rc::new(RefCell::new(S { v: 5 })).as_pointer(),) }) == 5));
-    assert!((({ S::operator_call_3(Rc::new(RefCell::new(S { v: 5 })).as_pointer(), 1, 1,) }) == 7));
+    {
+        let mut __tmp_1: Value<S>;
+        assert!(
+            (({
+                S::operator_call_1({
+                    __tmp_1 = Rc::new(RefCell::new(S { v: 5 }));
+                    __tmp_1.as_pointer()
+                })
+            }) == 5)
+        )
+    };
+    {
+        let mut __tmp_2: Value<S>;
+        assert!(
+            (({
+                S::operator_call_3(
+                    {
+                        __tmp_2 = Rc::new(RefCell::new(S { v: 5 }));
+                        __tmp_2.as_pointer()
+                    },
+                    1,
+                    1,
+                )
+            }) == 7)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

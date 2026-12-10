@@ -271,18 +271,21 @@ operators!(
         );
     },
     is_equal = |__lhs, __rhs| {
-        ({
-            MyBool::to_bool(
-                Rc::new(RefCell::new(
-                    ({
-                        operator_eq_6({ (*__lhs.upgrade().deref()) }, {
-                            (*__rhs.upgrade().deref())
-                        })
-                    }),
-                ))
-                .as_pointer(),
-            )
-        })
+        {
+            let mut __tmp_0: Value<MyBool>;
+            ({
+                MyBool::to_bool({
+                    __tmp_0 = Rc::new(RefCell::new(
+                        ({
+                            operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                                (*__rhs.upgrade().deref())
+                            })
+                        }),
+                    ));
+                    __tmp_0.as_pointer()
+                })
+            })
+        }
     },
     less = |__return, __lhs, __rhs| -> MyBool {
         __return.write(
@@ -294,18 +297,21 @@ operators!(
         );
     },
     is_less = |__lhs, __rhs| {
-        ({
-            MyBool::to_bool(
-                Rc::new(RefCell::new(
-                    ({
-                        operator_lt_7({ (*__lhs.upgrade().deref()) }, {
-                            (*__rhs.upgrade().deref())
-                        })
-                    }),
-                ))
-                .as_pointer(),
-            )
-        })
+        {
+            let mut __tmp_1: Value<MyBool>;
+            ({
+                MyBool::to_bool({
+                    __tmp_1 = Rc::new(RefCell::new(
+                        ({
+                            operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                                (*__rhs.upgrade().deref())
+                            })
+                        }),
+                    ));
+                    __tmp_1.as_pointer()
+                })
+            })
+        }
     },
 );
 pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
@@ -458,7 +464,18 @@ fn main_0() -> i32 {
     let m: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     let n: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     assert!((({ Mixed::operator_eq(m.as_pointer(), n.as_pointer(),) }) == 9));
-    assert!(({ ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) }).r } == 0));
+    {
+        let mut __tmp_2: Result;
+        assert!(
+            ({
+                (*{
+                    __tmp_2 = ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer()) });
+                    &mut __tmp_2
+                })
+                .r
+            } == 0)
+        )
+    };
     let ms: Value<Box<[Mixed]>> = Rc::new(RefCell::new(Box::new([
         Mixed { v: 6 },
         Mixed { v: 4 },
@@ -493,15 +510,27 @@ fn main_0() -> i32 {
     assert!((({ Mixed::operator_lt(ms.decay().offset(0), ms.decay().offset(1),) }) == 8));
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
+    {
+        let mut __tmp_3: Value<MyBool>;
+        assert!(
+            ({
+                MyBool::to_bool({
+                    __tmp_3 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 }) })));
+                    __tmp_3.as_pointer()
+                })
+            })
+        )
+    };
     assert!(
-        ({
-            MyBool::to_bool(
-                Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 }) }))).as_pointer(),
-            )
+        !({
+            let mut __tmp_4: Value<MyBool>;
+            ({
+                MyBool::to_bool({
+                    __tmp_4 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1) })));
+                    __tmp_4.as_pointer()
+                })
+            })
         })
-    );
-    assert!(
-        !({ MyBool::to_bool(Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) }))).as_pointer(),) })
     );
     let mut lt: MyBool = ({ operator_lt_7(b1, b2) });
     assert!(lt.value);

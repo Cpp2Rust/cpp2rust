@@ -243,9 +243,9 @@ unsafe fn main_0() -> i32 {
             let __range = 1_usize
                 ..::std::cmp::min(
                     1_usize + 2_usize,
-                    (*(text.value as *const Vec<libc::c_char>)).len() - 1,
+                    (*((*&mut text).value as *const Vec<libc::c_char>)).len() - 1,
                 );
-            let mut __tmp1 = (&*(text.value as *const Vec<libc::c_char>))[__range].to_vec();
+            let mut __tmp1 = (&*((*&mut text).value as *const Vec<libc::c_char>))[__range].to_vec();
             __tmp1.push(0);
             __tmp1
         };

@@ -49,10 +49,16 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p.cast_mut()))
         }
     };
-    D::operator_call(
-        &<D>::default(),
-        (Box::leak(Box::new(<A>::default())) as *mut A).cast_const(),
-    );
+    {
+        let mut __tmp_0: D;
+        D::operator_call(
+            &(*{
+                __tmp_0 = <D>::default();
+                &mut __tmp_0
+            }),
+            (Box::leak(Box::new(<A>::default())) as *mut A).cast_const(),
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -544,7 +544,7 @@ pub fn test_7() {
                         16,
                     );
                 };
-                second_of_6(__tmp_3.decay())
+                second_of_6(__tmp_3.as_pointer())
             }) == 16)
         )
     };

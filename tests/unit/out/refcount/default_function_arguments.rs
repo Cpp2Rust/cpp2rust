@@ -147,7 +147,7 @@ fn main_0() -> i32 {
         assert!(
             (({
                 __tmp_5 = Rc::new(RefCell::new(Box::new([4, 5, 6])));
-                first_9(__tmp_5.decay())
+                first_9(__tmp_5.as_pointer())
             }) == 4)
         )
     };

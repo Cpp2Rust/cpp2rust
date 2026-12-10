@@ -51,8 +51,24 @@ impl Pair {
     }
 }
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
-    let mut x1: Option<Value<i32>> = Some(Rc::new(RefCell::new(0)));
-    let mut x2: Option<Value<i32>> = Some(Rc::new(RefCell::new(0)));
+    let mut x1: Option<Value<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_0 = 0;
+                &mut __tmp_0
+            }),
+        )))
+    };
+    let mut x2: Option<Value<i32>> = {
+        let mut __tmp_1: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_1 = 0;
+                &mut __tmp_1
+            }),
+        )))
+    };
     x2.as_pointer().write(1);
     {
         x1 = x2.take();
@@ -66,14 +82,30 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         ptr
     ),)
     {
-        (__tmp_0,) => __tmp_0.with_mut(|__b0| {
+        (__tmp_2,) => __tmp_2.with_mut(|__b0| {
             (*__b0) = x1.take();
         }),
     };
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
-    let mut x3: Option<Value<i32>> = Some(Rc::new(RefCell::new(10)));
-    let mut x4: Option<Value<i32>> = Some(Rc::new(RefCell::new(20)));
+    let mut x3: Option<Value<i32>> = {
+        let mut __tmp_3: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_3 = 10;
+                &mut __tmp_3
+            }),
+        )))
+    };
+    let mut x4: Option<Value<i32>> = {
+        let mut __tmp_4: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_4 = 20;
+                &mut __tmp_4
+            }),
+        )))
+    };
     x3.as_pointer()
         .write(((x3.as_pointer().read()) + (x4.as_pointer().read())));
     {
@@ -226,18 +258,26 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut x: Option<Value<i32>> = Some(Rc::new(RefCell::new(0)));
+    let mut x: Option<Value<i32>> = {
+        let mut __tmp_5: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_5 = 0;
+                &mut __tmp_5
+            }),
+        )))
+    };
     let safe_ptr: Value<Option<Value<SafePointer>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(SafePointer {
             ptr: x.take(),
         })))));
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
     {
-        let mut __tmp_1: Value<Option<Value<SafePointer>>>;
+        let mut __tmp_6: Value<Option<Value<SafePointer>>>;
         assert!(
             (({
-                __tmp_1 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take()));
-                Consume_1(ParameterObject::bind(__tmp_1.as_pointer()))
+                __tmp_6 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take()));
+                Consume_1(ParameterObject::bind(__tmp_6.as_pointer()))
             }) == 60)
         )
     };

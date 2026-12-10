@@ -140,21 +140,142 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-    assert!(({ ({ operator_add_9(a.as_pointer(), b.as_pointer(),) }).v } == 9));
-    assert!(({ ({ operator_sub_10(a.as_pointer(), b.as_pointer(),) }).v } == 5));
-    assert!(({ ({ operator_mul_6(a.as_pointer(), b.as_pointer(),) }).v } == 14));
-    assert!(({ ({ operator_div_7(a.as_pointer(), b.as_pointer(),) }).v } == 3));
-    assert!(({ ({ operator_rem_8(a.as_pointer(), b.as_pointer(),) }).v } == 1));
-    assert!(({ ({ operator_pos_0(a.as_pointer(),) }).v } == 7));
-    assert!(({ ({ operator_neg_1(a.as_pointer(),) }).v } == -7_i32));
+    {
+        let mut __tmp_0: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_0 = ({ operator_add_9(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_0
+                })
+                .v
+            } == 9)
+        )
+    };
+    {
+        let mut __tmp_1: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_1 = ({ operator_sub_10(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_1
+                })
+                .v
+            } == 5)
+        )
+    };
+    {
+        let mut __tmp_2: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_2 = ({ operator_mul_6(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_2
+                })
+                .v
+            } == 14)
+        )
+    };
+    {
+        let mut __tmp_3: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_3 = ({ operator_div_7(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_3
+                })
+                .v
+            } == 3)
+        )
+    };
+    {
+        let mut __tmp_4: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_4 = ({ operator_rem_8(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_4
+                })
+                .v
+            } == 1)
+        )
+    };
+    {
+        let mut __tmp_5: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_5 = ({ operator_pos_0(a.as_pointer()) });
+                    &mut __tmp_5
+                })
+                .v
+            } == 7)
+        )
+    };
+    {
+        let mut __tmp_6: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_6 = ({ operator_neg_1(a.as_pointer()) });
+                    &mut __tmp_6
+                })
+                .v
+            } == -7_i32)
+        )
+    };
     assert!((({ operator_inc_2(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    assert!(({ ({ operator_post_inc_3(a.as_pointer(), 0,) }).v } == 8));
+    {
+        let mut __tmp_7: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_7 = ({ operator_post_inc_3(a.as_pointer(), 0) });
+                    &mut __tmp_7
+                })
+                .v
+            } == 8)
+        )
+    };
     assert!(({ (*a.borrow()).v } == 9));
     assert!((({ operator_dec_4(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    assert!(({ ({ operator_post_dec_5(a.as_pointer(), 0,) }).v } == 8));
+    {
+        let mut __tmp_8: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_8 = ({ operator_post_dec_5(a.as_pointer(), 0) });
+                    &mut __tmp_8
+                })
+                .v
+            } == 8)
+        )
+    };
     assert!(({ (*a.borrow()).v } == 7));
-    assert!(({ ({ operator_add_11(a.as_pointer(), 1,) }).v } == 8));
-    assert!(({ ({ operator_add_12(1, a.as_pointer(),) }).v } == 8));
+    {
+        let mut __tmp_9: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_9 = ({ operator_add_11(a.as_pointer(), 1) });
+                    &mut __tmp_9
+                })
+                .v
+            } == 8)
+        )
+    };
+    {
+        let mut __tmp_10: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_10 = ({ operator_add_12(1, a.as_pointer()) });
+                    &mut __tmp_10
+                })
+                .v
+            } == 8)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

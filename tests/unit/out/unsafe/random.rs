@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
             y1.a[(3) as usize],
             y1.a[(4) as usize],
         ],
-        r: y1.r,
+        r: (*&mut y1).r,
         p: y1.p,
         pair: y1.pair,
         ap: [y1.ap[(0) as usize], y1.ap[(1) as usize]],

@@ -107,17 +107,24 @@ pub fn implicit_8(t_0: i32, t_1: i32) -> i32 {
     let t_0: Value<i32> = Rc::new(RefCell::new(t_0));
     let t_1: Value<i32> = Rc::new(RefCell::new(t_1));
     return ({
-        lambda!(
-            {
-                let t_0: Value<i32> = Rc::new(RefCell::new((*t_0.borrow())));
-                let t_1: Value<i32> = Rc::new(RefCell::new((*t_1.borrow())));
-            },
-            || -> i32 {
-                return ({ sum_2({ (*t_0.borrow()) }, { (*t_1.borrow()) }) });
-            }
-        )
-        .call()
-    });
+        let mut __tmp_0: FnPtr<fn() -> i32>;
+        ({
+            (*{
+                __tmp_0 = lambda!(
+                    {
+                        let t_0: Value<i32> = Rc::new(RefCell::new((*t_0.borrow())));
+                        let t_1: Value<i32> = Rc::new(RefCell::new((*t_1.borrow())));
+                    },
+                    || -> i32 {
+                        return ({ sum_2({ (*t_0.borrow()) }, { (*t_1.borrow()) }) });
+                    }
+                );
+                &mut __tmp_0
+            })
+            .call()
+        })
+    })
+    .clone();
 }
 pub fn main() {
     __cpp2rust_init_globals();

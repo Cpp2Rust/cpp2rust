@@ -14,26 +14,44 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p1: (f64, i32) = ((1 as f64), 2);
+    let mut p1: (f64, i32) = {
+        let mut __tmp_0: i32;
+        (
+            ((*{
+                __tmp_0 = 1;
+                &mut __tmp_0
+            }) as f64),
+            2,
+        )
+    };
     assert!(((p1.0) == (1_f64)));
     assert!(((p1.1) == (2)));
-    let mut p2: (f64, i32) = ((3 as f64), 4);
+    let mut p2: (f64, i32) = {
+        let mut __tmp_1: i32;
+        (
+            ((*{
+                __tmp_1 = 3;
+                &mut __tmp_1
+            }) as f64),
+            4,
+        )
+    };
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
     object!(p3, (f64, i32), |p3| {
-        let mut __tmp_1: (i32, i32);
+        let mut __tmp_3: (i32, i32);
         match (({
-            __tmp_1 = (5, 6);
-            &mut __tmp_1
+            __tmp_3 = (5, 6);
+            &mut __tmp_3
         } as *mut (i32, i32)),)
         {
-            (__tmp_0,) => {
+            (__tmp_2,) => {
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw mut (*__tmp_0).0,));
+                    let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw mut (*__tmp_2).0,));
                     __return.write(((*__arg0) as f64));
                 };
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(p3)).1, (&raw mut (*__tmp_0).1,));
+                    let (__return, (__arg0,)) = (&raw mut (*(p3)).1, (&raw mut (*__tmp_2).1,));
                     __return.write((*__arg0));
                 };
             }
@@ -49,22 +67,22 @@ unsafe fn main_0() -> i32 {
         |const_ptr_pairs| Constructor::constructor((const_ptr_pairs), (1_usize,))
     );
     {
-        let mut __tmp_4: (*const i32, u32);
+        let mut __tmp_6: (*const i32, u32);
         match (
             (&mut *CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
                 as *mut (*const i32, u64)),
             ({
-                __tmp_4 = (arr.as_ptr().offset((1) as isize), n);
-                &mut __tmp_4
+                __tmp_6 = (arr.as_ptr().offset((1) as isize), n);
+                &mut __tmp_6
             } as *mut (*const i32, u32)),
         ) {
-            (__tmp_2, __tmp_3) => {
+            (__tmp_4, __tmp_5) => {
                 {
-                    let (__lhs, __arg0) = (&raw mut (*__tmp_2).0, &raw mut (*__tmp_3).0);
+                    let (__lhs, __arg0) = (&raw mut (*__tmp_4).0, &raw mut (*__tmp_5).0);
                     (*__lhs) = (*__arg0);
                 };
                 {
-                    let (__lhs, __arg0) = (&raw mut (*__tmp_2).1, &raw mut (*__tmp_3).1);
+                    let (__lhs, __arg0) = (&raw mut (*__tmp_4).1, &raw mut (*__tmp_5).1);
                     (*__lhs) = ((*__arg0) as u64);
                 };
             }
@@ -110,7 +128,20 @@ unsafe fn main_0() -> i32 {
     (*ps) = 5;
     assert!(((d.0) == (3)));
     assert!(((s.0) == (5)));
-    let mut w: (i64, i64) = ((1 as i64), (2 as i64));
+    let mut w: (i64, i64) = {
+        let mut __tmp_7: i32;
+        let mut __tmp_8: i32;
+        (
+            ((*{
+                __tmp_7 = 1;
+                &mut __tmp_7
+            }) as i64),
+            ((*{
+                __tmp_8 = 2;
+                &mut __tmp_8
+            }) as i64),
+        )
+    };
     let mut narrow: (i32, i32) = (3, 4);
     let mut pw: *mut i64 = (&mut w.0 as *mut i64);
     {

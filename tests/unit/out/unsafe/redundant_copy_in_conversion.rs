@@ -49,20 +49,28 @@ unsafe fn main_0() -> i32 {
         )) = 1
     };
     let mut end: BidirectionalIterator<(i32, i32)> = m.end();
-    let mut it0: BidirectionalIterator<(i32, i32)> = m.find(&0);
+    let mut it0: BidirectionalIterator<(i32, i32)> = {
+        let mut __tmp_2: i32;
+        m.find(
+            &(*{
+                __tmp_2 = 0;
+                &mut __tmp_2
+            }),
+        )
+    };
     object!(const_it, BidirectionalIterator<(i32, i32)>, |const_it| {
         CopyConstructible::copy_constructor((const_it), (&mut it0).bind_lvalue_const())
     });
     let mut r: i32 = if {
-        let mut __tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init();
+        let mut __tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init();
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             ({
                 CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_2),
+                    (&raw mut __tmp_3),
                     (&mut end).bind_lvalue_const(),
                 );
-                &mut __tmp_2
+                &mut __tmp_3
             })
             .bind_lvalue_const(),
         )
@@ -86,23 +94,23 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((r) == (2)));
     object!(values, CxxVector<u32>, |values| {
-        let mut __tmp_3: CxxInitializerList<u32>;
+        let mut __tmp_4: CxxInitializerList<u32>;
         Constructor::constructor(
             (values),
             (({
-                __tmp_3 = CxxInitializerList::new([7_u32, 8_u32, 9_u32]);
-                &mut __tmp_3
+                __tmp_4 = CxxInitializerList::new([7_u32, 8_u32, 9_u32]);
+                &mut __tmp_4
             })
             .bind_parameter_object(),),
         )
     });
     object!(middle, RandomAccessIterator<u32>, |middle| {
-        let mut __tmp_4: RandomAccessIterator<u32>;
+        let mut __tmp_5: RandomAccessIterator<u32>;
         Addition::addition(
             (middle),
             ({
-                __tmp_4 = CxxVector::begin((&mut values).bind_lvalue());
-                &mut __tmp_4
+                __tmp_5 = CxxVector::begin((&mut values).bind_lvalue());
+                &mut __tmp_5
             })
             .bind_lvalue_const(),
             (&1_isize).bind_lvalue_const(),

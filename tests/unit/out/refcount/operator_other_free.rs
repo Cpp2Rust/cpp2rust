@@ -36,16 +36,31 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-    assert!(({ ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }).v } == 34));
     {
-        let mut __tmp_0: Value<S>;
+        let mut __tmp_0: S;
         assert!(
             ({
-                ({
-                    __tmp_0 = Rc::new(RefCell::new(
-                        ({ operator_comma_0(s.as_pointer(), t.as_pointer()) }),
-                    ));
-                    operator_comma_0(__tmp_0.as_pointer(), s.as_pointer())
+                (*{
+                    __tmp_0 = ({ operator_comma_0(s.as_pointer(), t.as_pointer()) });
+                    &mut __tmp_0
+                })
+                .v
+            } == 34)
+        )
+    };
+    {
+        let mut __tmp_2: Value<S>;
+        let mut __tmp_1: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_1 = ({
+                        __tmp_2 = Rc::new(RefCell::new(
+                            ({ operator_comma_0(s.as_pointer(), t.as_pointer()) }),
+                        ));
+                        operator_comma_0(__tmp_2.as_pointer(), s.as_pointer())
+                    });
+                    &mut __tmp_1
                 })
                 .v
             } == 343)

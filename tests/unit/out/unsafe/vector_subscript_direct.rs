@@ -117,12 +117,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) == (9)));
     assert!(((sum_ref_1(&v,)) == (((((3) + (0)) + (9)) + (42)) + (5))));
     object!(h, Holder::constructor_1());
-    CxxVector::resize((&mut h.values).bind_lvalue(), 2_usize);
-    (*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) = 6;
+    CxxVector::resize((&mut (*&mut h).values).bind_lvalue(), 2_usize);
+    (*CxxVector::element((&mut (*&mut h).values).bind_lvalue(), 1_usize)) = 6;
     {
         let mut __tmp_2: Point;
         CxxVector::push_back_rvalue(
-            (&mut h.points).bind_lvalue(),
+            (&mut (*&mut h).points).bind_lvalue(),
             ({
                 __tmp_2 = Point { x: 1, y: 2 };
                 &mut __tmp_2
@@ -130,11 +130,12 @@ unsafe fn main_0() -> i32 {
             .bind_rvalue(),
         )
     };
-    (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).y = 5;
-    assert!(((*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) == (6)));
+    (*CxxVector::element((&mut (*&mut h).points).bind_lvalue(), 0_usize)).y = 5;
+    assert!(((*CxxVector::element((&mut (*&mut h).values).bind_lvalue(), 1_usize)) == (6)));
     assert!(
-        ((Point::sum(&raw const (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)),))
-            == (6))
+        ((Point::sum(
+            &raw const (*CxxVector::element((&mut (*&mut h).points).bind_lvalue(), 0_usize)),
+        )) == (6))
     );
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     (*CxxVector::element((&mut (*hp).values).bind_lvalue(), 0_usize)) =
@@ -142,12 +143,12 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::element((&mut (*hp).points).bind_lvalue(), 0_usize)).x =
         (*CxxVector::element((&mut (*hp).values).bind_lvalue(), 0_usize));
     assert!(
-        ((*CxxVector::element((&mut h.values).bind_lvalue(), 0_usize)) == (7))
-            && (((*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7))
+        ((*CxxVector::element((&mut (*&mut h).values).bind_lvalue(), 0_usize)) == (7))
+            && (((*CxxVector::element((&mut (*&mut h).points).bind_lvalue(), 0_usize)).x) == (7))
     );
-    let mut q: Point = (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize));
+    let mut q: Point = (*CxxVector::element((&mut (*&mut h).points).bind_lvalue(), 0_usize));
     q.x = 0;
-    assert!((((*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7)));
+    assert!((((*CxxVector::element((&mut (*&mut h).points).bind_lvalue(), 0_usize)).x) == (7)));
     object!(grid, CxxVector<CxxVector<i32>>, |grid| {
         DefaultConstructible::default_constructor((grid))
     });

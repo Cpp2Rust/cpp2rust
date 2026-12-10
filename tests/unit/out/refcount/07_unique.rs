@@ -17,29 +17,50 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut f: Option<Value<i32>> = Some(Rc::new(RefCell::new(8)));
+    let mut f: Option<Value<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_0 = 8;
+                &mut __tmp_0
+            }),
+        )))
+    };
     f.as_pointer().write(9);
     let mut f_ptr1: Ptr<i32> = f.as_pointer();
     f_ptr1.write(10);
     let mut f_ptr2: Ptr<i32> = (f.as_pointer());
     f_ptr2.write(11);
     {
-        f = Some(Rc::new(RefCell::new(9))).take();
+        let mut __tmp_2: i32;
+        let mut __tmp_1: Option<Value<i32>>;
+        {
+            f = (*{
+                __tmp_1 = Some(Rc::new(RefCell::new(
+                    (*{
+                        __tmp_2 = 9;
+                        &mut __tmp_2
+                    }),
+                )));
+                &mut __tmp_1
+            })
+            .take();
+        }
     };
     {
-        let __tmp_0: Value<Option<Value<i32>>> =
+        let __tmp_3: Value<Option<Value<i32>>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_1: Value<Option<Value<i32>>>;
+        let mut __tmp_4: Value<Option<Value<i32>>>;
         {
             f = ({
                 ({
-                    __tmp_1 = Rc::new(RefCell::new(f.take()));
+                    __tmp_4 = Rc::new(RefCell::new(f.take()));
                     fn_0(
-                        __tmp_0.as_pointer(),
-                        ParameterObject::bind(__tmp_1.as_pointer()),
+                        __tmp_3.as_pointer(),
+                        ParameterObject::bind(__tmp_4.as_pointer()),
                     )
                 });
-                __tmp_0.as_pointer()
+                __tmp_3.as_pointer()
             })
             .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }

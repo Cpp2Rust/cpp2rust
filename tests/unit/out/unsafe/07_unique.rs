@@ -22,7 +22,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut f: Option<Box<i32>> = Some(Box::new(8));
+    let mut f: Option<Box<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Box::new(
+            (*{
+                __tmp_0 = 8;
+                &mut __tmp_0
+            }),
+        ))
+    };
     (*f.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 9;
     let mut f_ptr1: *mut i32 = f
@@ -35,18 +43,31 @@ unsafe fn main_0() -> i32 {
         as *mut i32);
     (*f_ptr2) = 11;
     {
-        f = Some(Box::new(9)).take();
+        let mut __tmp_2: i32;
+        let mut __tmp_1: Option<Box<i32>>;
+        {
+            f = (*{
+                __tmp_1 = Some(Box::new(
+                    (*{
+                        __tmp_2 = 9;
+                        &mut __tmp_2
+                    }),
+                ));
+                &mut __tmp_1
+            })
+            .take();
+        }
     };
     {
-        let mut __tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init();
-        let mut __tmp_1: Option<Box<i32>>;
+        let mut __tmp_3: Option<Box<i32>> = ZeroInitialization::zero_init();
+        let mut __tmp_4: Option<Box<i32>>;
         {
             f = (*({
                 ({
-                    __tmp_1 = f.take();
-                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
+                    __tmp_4 = f.take();
+                    fn_0(&raw mut __tmp_3, ParameterObject::bind(&mut __tmp_4))
                 });
-                &mut __tmp_0
+                &mut __tmp_3
             }))
             .take();
         }

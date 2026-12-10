@@ -23,12 +23,30 @@ fn main_0() -> i32 {
         )
     });
     let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
-    assert!((CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()) && (r1.read()));
+    assert!(
+        ({
+            let mut __tmp_1: Ptr<bool>;
+            (*{
+                __tmp_1 = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
+                &mut __tmp_1
+            })
+            .read()
+        }) && (r1.read())
+    );
     {
         r1.write(false);
         (r1).clone()
     };
-    assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
+    assert!(
+        !({
+            let mut __tmp_2: Ptr<bool>;
+            (*{
+                __tmp_2 = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
+                &mut __tmp_2
+            })
+            .read()
+        })
+    );
     let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
         (v1.as_pointer()).bind_lvalue(),
     )));
@@ -38,56 +56,74 @@ fn main_0() -> i32 {
         r2.write(true);
         (r2).clone()
     };
-    assert!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read());
     {
-        let mut __tmp_2: Value<Ptr<bool>>;
+        let mut __tmp_3: Ptr<bool>;
+        assert!(
+            (*{
+                __tmp_3 = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
+                &mut __tmp_3
+            })
+            .read()
+        )
+    };
+    {
+        let mut __tmp_5: Value<Ptr<bool>>;
         match ({
-            __tmp_2 = Rc::new(RefCell::new(CxxVector::element(
+            __tmp_5 = Rc::new(RefCell::new(CxxVector::element(
                 (v1.as_pointer()).bind_lvalue(),
                 0_usize,
             )));
-            __tmp_2.as_pointer()
+            __tmp_5.as_pointer()
         },)
         {
-            (__tmp_1,) => {
+            (__tmp_4,) => {
                 ({
                     {
-                        (*__tmp_1.upgrade().deref()).write(false);
-                        ({ (*__tmp_1.upgrade().deref()).clone() })
+                        (*__tmp_4.upgrade().deref()).write(false);
+                        ({ (*__tmp_4.upgrade().deref()).clone() })
                     }
                 })
             }
         }
     };
-    assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
+    assert!(
+        !({
+            let mut __tmp_6: Ptr<bool>;
+            (*{
+                __tmp_6 = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
+                &mut __tmp_6
+            })
+            .read()
+        })
+    );
     {
         object!(v, CxxVector<bool>, |v| {
-            let mut __tmp_3: Value<CxxInitializerList<bool>>;
+            let mut __tmp_7: Value<CxxInitializerList<bool>>;
             Constructor::constructor(
                 (v.clone()),
                 (({
-                    __tmp_3 = Rc::new(RefCell::new(CxxInitializerList::new([false, false, false])));
-                    __tmp_3.as_pointer()
+                    __tmp_7 = Rc::new(RefCell::new(CxxInitializerList::new([false, false, false])));
+                    __tmp_7.as_pointer()
                 })
                 .bind_parameter_object(),),
             )
         });
         let mut i: i32 = 0;
         let mut b: bool = {
-            let mut __tmp_5: Value<Ptr<bool>>;
+            let mut __tmp_9: Value<Ptr<bool>>;
             match ({
-                __tmp_5 = Rc::new(RefCell::new(CxxVector::element(
+                __tmp_9 = Rc::new(RefCell::new(CxxVector::element(
                     (v.as_pointer()).bind_lvalue(),
                     (i.postfix_inc() as usize),
                 )));
-                __tmp_5.as_pointer()
+                __tmp_9.as_pointer()
             },)
             {
-                (__tmp_4,) => {
+                (__tmp_8,) => {
                     ({
                         {
-                            (*__tmp_4.upgrade().deref()).write(true);
-                            ({ (*__tmp_4.upgrade().deref()).clone() })
+                            (*__tmp_8.upgrade().deref()).write(true);
+                            ({ (*__tmp_8.upgrade().deref()).clone() })
                         }
                     })
                 }

@@ -76,12 +76,78 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 12_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 10_u32 }));
-    assert!(({ ({ operator_bitnot_0(a.as_pointer(),) }).v } == !12_u32));
-    assert!(({ ({ operator_bitand_1(a.as_pointer(), b.as_pointer(),) }).v } == 8_u32));
-    assert!(({ ({ operator_bitor_3(a.as_pointer(), b.as_pointer(),) }).v } == 14_u32));
-    assert!(({ ({ operator_bitxor_2(a.as_pointer(), b.as_pointer(),) }).v } == 6_u32));
-    assert!(({ ({ operator_shl_4(a.as_pointer(), 2,) }).v } == 48_u32));
-    assert!(({ ({ operator_shr_5(a.as_pointer(), 2,) }).v } == 3_u32));
+    {
+        let mut __tmp_0: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_0 = ({ operator_bitnot_0(a.as_pointer()) });
+                    &mut __tmp_0
+                })
+                .v
+            } == !12_u32)
+        )
+    };
+    {
+        let mut __tmp_1: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_1 = ({ operator_bitand_1(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_1
+                })
+                .v
+            } == 8_u32)
+        )
+    };
+    {
+        let mut __tmp_2: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_2 = ({ operator_bitor_3(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_2
+                })
+                .v
+            } == 14_u32)
+        )
+    };
+    {
+        let mut __tmp_3: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_3 = ({ operator_bitxor_2(a.as_pointer(), b.as_pointer()) });
+                    &mut __tmp_3
+                })
+                .v
+            } == 6_u32)
+        )
+    };
+    {
+        let mut __tmp_4: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_4 = ({ operator_shl_4(a.as_pointer(), 2) });
+                    &mut __tmp_4
+                })
+                .v
+            } == 48_u32)
+        )
+    };
+    {
+        let mut __tmp_5: S;
+        assert!(
+            ({
+                (*{
+                    __tmp_5 = ({ operator_shr_5(a.as_pointer(), 2) });
+                    &mut __tmp_5
+                })
+                .v
+            } == 3_u32)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

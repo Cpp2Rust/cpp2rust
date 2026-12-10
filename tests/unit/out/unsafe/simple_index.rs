@@ -25,7 +25,15 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    assert!(*CxxVector::element((&mut v).bind_lvalue(), 0_usize));
+    {
+        let mut __tmp_1: *mut bool;
+        assert!(
+            *(*{
+                __tmp_1 = CxxVector::element((&mut v).bind_lvalue(), 0_usize);
+                &mut __tmp_1
+            })
+        )
+    };
     let mut r: *mut bool = CxxVector::element((&mut v).bind_lvalue(), 0_usize);
     let mut copy: *mut bool = r;
     assert!(*copy);

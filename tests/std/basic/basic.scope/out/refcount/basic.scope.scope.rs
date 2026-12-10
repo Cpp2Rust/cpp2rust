@@ -308,11 +308,16 @@ pub fn test_15() {
     );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 0));
-    assert!(
-        (({
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )).as_pointer() , 2 , )
-        }) == 112)
-    );
+    {
+        let mut __tmp_0: Value<
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
+        >;
+        assert!(
+            (({
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( { __tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )); __tmp_0.as_pointer() } , 2 , )
+            }) == 112)
+        )
+    };
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 1));
 }
@@ -350,16 +355,20 @@ pub fn test_18() {
     );
     assert!((lvalue_calls_16.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_17.with(|rc| *rc.borrow()) == 0));
-    assert!(
-        (({
-            p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(
-                Rc::new(RefCell::new(
-                    <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default(),
-                ))
-                .as_pointer(),
-            )
-        }) == 4)
-    );
+    {
+        let mut __tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>;
+        assert!(
+            (({
+                p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2({
+                    __tmp_1 = Rc::new(RefCell::new(
+                        <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default(
+                        ),
+                    ));
+                    __tmp_1.as_pointer()
+                })
+            }) == 4)
+        )
+    };
     assert!((lvalue_calls_16.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_17.with(|rc| *rc.borrow()) == 1));
     assert!(
@@ -469,11 +478,16 @@ pub fn test_22() {
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 0));
-    assert!(
-        (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )).as_pointer() , 10 , )
-        }) == 14)
-    );
+    {
+        let mut __tmp_2: Value<
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads,
+        >;
+        assert!(
+            (({
+                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( { __tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )); __tmp_2.as_pointer() } , 10 , )
+            }) == 14)
+        )
+    };
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 1));
     assert!(

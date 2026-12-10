@@ -109,8 +109,16 @@ fn main_0() -> i32 {
     object!(nt, NonTrivial::constructor_1());
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
-    let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {
-        value: Some(Rc::new(RefCell::new(9))),
+    let g: Value<NonCopyable> = Rc::new(RefCell::new({
+        let mut __tmp_0: i32;
+        NonCopyable {
+            value: Some(Rc::new(RefCell::new(
+                (*{
+                    __tmp_0 = 9;
+                    &mut __tmp_0
+                }),
+            ))),
+        }
     }));
     ();
     ({ unused_noncopyable_param_5(g.as_pointer()) });

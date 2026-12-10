@@ -60,8 +60,24 @@ unsafe fn main_0() -> i32 {
     .as_deref()
     .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .y));
-    let mut a: Option<Box<i32>> = Some(Box::new(100));
-    let mut b: Option<Box<i32>> = Some(Box::new(0));
+    let mut a: Option<Box<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Box::new(
+            (*{
+                __tmp_0 = 100;
+                &mut __tmp_0
+            }),
+        ))
+    };
+    let mut b: Option<Box<i32>> = {
+        let mut __tmp_1: i32;
+        Some(Box::new(
+            (*{
+                __tmp_1 = 0;
+                &mut __tmp_1
+            }),
+        ))
+    };
     (*b.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*a
         .as_deref()

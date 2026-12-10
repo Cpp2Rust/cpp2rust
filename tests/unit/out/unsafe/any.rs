@@ -29,11 +29,25 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
-        let mut __v: Point = ZeroInitialization::zero_init();
-        Point::constructor_1(&raw mut __v, 3, 4);
-        __v
-    }));
+    let mut a: Option<Box<dyn std::any::Any>> = {
+        let mut __tmp_0: i32;
+        let mut __tmp_1: i32;
+        Some(Box::new({
+            let mut __v: Point = ZeroInitialization::zero_init();
+            Point::constructor_1(
+                &raw mut __v,
+                (*{
+                    __tmp_0 = 3;
+                    &mut __tmp_0
+                }),
+                (*{
+                    __tmp_1 = 4;
+                    &mut __tmp_1
+                }),
+            );
+            __v
+        }))
+    };
     assert!(a.is_some());
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
         .as_mut()
@@ -58,12 +72,26 @@ unsafe fn main_0() -> i32 {
         .is_null()
     );
     let q: *mut Point = {
-        a = Some(Box::new({
-            let mut __v: Point = ZeroInitialization::zero_init();
-            Point::constructor_1(&raw mut __v, 5, 6);
-            __v
-        }));
-        a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
+        let mut __tmp_2: i32;
+        let mut __tmp_3: i32;
+        {
+            a = Some(Box::new({
+                let mut __v: Point = ZeroInitialization::zero_init();
+                Point::constructor_1(
+                    &raw mut __v,
+                    (*{
+                        __tmp_2 = 5;
+                        &mut __tmp_2
+                    }),
+                    (*{
+                        __tmp_3 = 6;
+                        &mut __tmp_3
+                    }),
+                );
+                __v
+            }));
+            a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
+        }
     };
     assert!((((*q).x) == (5)));
     assert!(
@@ -77,7 +105,15 @@ unsafe fn main_0() -> i32 {
         })
         .y) == (6))
     );
-    let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new(7));
+    let mut b: Option<Box<dyn std::any::Any>> = {
+        let mut __tmp_4: i32;
+        Some(Box::new(
+            (*{
+                __tmp_4 = 7;
+                &mut __tmp_4
+            }),
+        ))
+    };
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()

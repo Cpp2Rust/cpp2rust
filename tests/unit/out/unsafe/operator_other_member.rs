@@ -74,7 +74,16 @@ unsafe fn main_0() -> i32 {
     assert!(((S::operator_call_1(&raw const s,)) == (3)));
     assert!(((S::operator_call_2(&raw const s, 1,)) == (4)));
     assert!(((S::operator_call_3(&raw const s, 1, 2,)) == (6)));
-    assert!((((S::operator_comma(&raw const s, &t,)).v) == (34)));
+    {
+        let mut __tmp_0: S;
+        assert!(
+            (((*{
+                __tmp_0 = (S::operator_comma(&raw const s, &t));
+                &mut __tmp_0
+            })
+            .v) == (34))
+        )
+    };
     let mut i: i32 = S::to_i32(&raw const s);
     assert!(((i) == (3)));
     assert!((((S::to_i32(&raw const s,)) + (1)) == (4)));
@@ -89,8 +98,30 @@ unsafe fn main_0() -> i32 {
     assert!((S::to_bool(&raw const s,)) && (!(S::to_bool(&raw const z,))));
     let mut st: Static = <Static>::default();
     assert!(((Static::operator_call(6, 7,)) == (42)));
-    assert!(((S::operator_call_1(&S { v: 5 },)) == (5)));
-    assert!(((S::operator_call_3(&S { v: 5 }, 1, 1,)) == (7)));
+    {
+        let mut __tmp_1: S;
+        assert!(
+            ((S::operator_call_1(
+                &(*{
+                    __tmp_1 = S { v: 5 };
+                    &mut __tmp_1
+                }),
+            )) == (5))
+        )
+    };
+    {
+        let mut __tmp_2: S;
+        assert!(
+            ((S::operator_call_3(
+                &(*{
+                    __tmp_2 = S { v: 5 };
+                    &mut __tmp_2
+                }),
+                1,
+                1,
+            )) == (7))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

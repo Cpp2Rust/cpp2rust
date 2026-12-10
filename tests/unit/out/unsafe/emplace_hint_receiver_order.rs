@@ -110,8 +110,18 @@ unsafe fn main_0() -> i32 {
                         }
                     };
                 }
-                let inserted: *const CxxVector<i32> =
-                    &raw const (*m.get(&1).expect("out of range!")).1;
+                let inserted: *const CxxVector<i32> = {
+                    let mut __tmp_6: i32;
+                    &raw const (*m
+                        .get(
+                            &(*{
+                                __tmp_6 = 1;
+                                &mut __tmp_6
+                            }),
+                        )
+                        .expect("out of range!"))
+                    .1
+                };
                 libc::printf(
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
                     (a),

@@ -106,48 +106,84 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 12_u32 };
     let mut b: S = S { v: 10_u32 };
-    assert!(
-        ((({
-            let _a: *const S = &a;
-            operator_bitnot_0(_a)
-        })
-        .v) == (!12_u32))
-    );
-    assert!(
-        ((({
-            let _a: *const S = &a;
-            operator_bitand_1(_a, &b)
-        })
-        .v) == (8_u32))
-    );
-    assert!(
-        ((({
-            let _a: *const S = &a;
-            operator_bitor_3(_a, &b)
-        })
-        .v) == (14_u32))
-    );
-    assert!(
-        ((({
-            let _a: *const S = &a;
-            operator_bitxor_2(_a, &b)
-        })
-        .v) == (6_u32))
-    );
-    assert!(
-        ((({
-            let _a: *const S = &a;
-            operator_shl_4(_a, 2)
-        })
-        .v) == (48_u32))
-    );
-    assert!(
-        ((({
-            let _a: *const S = &a;
-            operator_shr_5(_a, 2)
-        })
-        .v) == (3_u32))
-    );
+    {
+        let mut __tmp_0: S;
+        assert!(
+            (((*{
+                __tmp_0 = ({
+                    let _a: *const S = &a;
+                    operator_bitnot_0(_a)
+                });
+                &mut __tmp_0
+            })
+            .v) == (!12_u32))
+        )
+    };
+    {
+        let mut __tmp_1: S;
+        assert!(
+            (((*{
+                __tmp_1 = ({
+                    let _a: *const S = &a;
+                    operator_bitand_1(_a, &b)
+                });
+                &mut __tmp_1
+            })
+            .v) == (8_u32))
+        )
+    };
+    {
+        let mut __tmp_2: S;
+        assert!(
+            (((*{
+                __tmp_2 = ({
+                    let _a: *const S = &a;
+                    operator_bitor_3(_a, &b)
+                });
+                &mut __tmp_2
+            })
+            .v) == (14_u32))
+        )
+    };
+    {
+        let mut __tmp_3: S;
+        assert!(
+            (((*{
+                __tmp_3 = ({
+                    let _a: *const S = &a;
+                    operator_bitxor_2(_a, &b)
+                });
+                &mut __tmp_3
+            })
+            .v) == (6_u32))
+        )
+    };
+    {
+        let mut __tmp_4: S;
+        assert!(
+            (((*{
+                __tmp_4 = ({
+                    let _a: *const S = &a;
+                    operator_shl_4(_a, 2)
+                });
+                &mut __tmp_4
+            })
+            .v) == (48_u32))
+        )
+    };
+    {
+        let mut __tmp_5: S;
+        assert!(
+            (((*{
+                __tmp_5 = ({
+                    let _a: *const S = &a;
+                    operator_shr_5(_a, 2)
+                });
+                &mut __tmp_5
+            })
+            .v) == (3_u32))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

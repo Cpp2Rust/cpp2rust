@@ -19,7 +19,21 @@ static mut static_b_3: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| u
 static mut kX1_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 static mut kX2_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
 pub unsafe fn from_local_class_6() -> i32 {
-    return ((S_8::get(&<S_8>::default())) + (S_8::get(&<S_8>::default())));
+    return {
+        let mut __tmp_0: S_8;
+        let mut __tmp_1: S_8;
+        ((S_8::get(
+            &(*{
+                __tmp_0 = <S_8>::default();
+                &mut __tmp_0
+            }),
+        )) + (S_8::get(
+            &(*{
+                __tmp_1 = <S_8>::default();
+                &mut __tmp_1
+            }),
+        )))
+    };
 }
 static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]

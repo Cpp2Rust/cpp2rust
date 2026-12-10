@@ -108,7 +108,7 @@ fn main_0() -> i32 {
         assert!(
             (({
                 __tmp_0 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-                sum_2(__tmp_0.decay())
+                sum_2(__tmp_0.as_pointer())
             }) == 6)
         )
     };

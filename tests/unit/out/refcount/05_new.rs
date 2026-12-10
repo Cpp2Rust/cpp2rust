@@ -31,10 +31,16 @@ fn main_0() -> i32 {
     d.delete();
     let mut c: Ptr<i32> = Ptr::alloc(3);
     c.delete();
-    D::operator_call(
-        Rc::new(RefCell::new(<D>::default())).as_pointer(),
-        Ptr::alloc(<A>::default()),
-    );
+    {
+        let mut __tmp_0: Value<D>;
+        D::operator_call(
+            {
+                __tmp_0 = Rc::new(RefCell::new(<D>::default()));
+                __tmp_0.as_pointer()
+            },
+            Ptr::alloc(<A>::default()),
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

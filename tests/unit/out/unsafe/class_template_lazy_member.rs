@@ -74,13 +74,31 @@ unsafe fn main_0() -> i32 {
     let mut p: Box_Point_ = Box_Point_ {
         val: Point { x: 4 },
     };
-    assert!(((Box_Point_::get(&raw mut p,).x) == (4)));
+    {
+        let mut __tmp_0: Point;
+        assert!(
+            (((*{
+                __tmp_0 = Box_Point_::get(&raw mut p);
+                &mut __tmp_0
+            })
+            .x) == (4))
+        )
+    };
     let mut d: Deduced_int_ = Deduced_int_ { val: 5 };
     assert!(((Deduced_int_::twice(&raw mut d,)) == (10)));
     let mut dp: Deduced_Point_ = Deduced_Point_ {
         val: Point { x: 6 },
     };
-    assert!(((Deduced_Point_::get(&raw mut dp,).x) == (6)));
+    {
+        let mut __tmp_1: Point;
+        assert!(
+            (((*{
+                __tmp_1 = Deduced_Point_::get(&raw mut dp);
+                &mut __tmp_1
+            })
+            .x) == (6))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

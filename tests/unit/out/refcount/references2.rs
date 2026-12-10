@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn change_0(p: Ptr<Option<Value<i32>>>) {
-    let mut q: Option<Value<i32>> = Some(Rc::new(RefCell::new(7)));
+    let mut q: Option<Value<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_0 = 7;
+                &mut __tmp_0
+            }),
+        )))
+    };
     p.with_mut(|__b0| {
         (*__b0) = q.take();
     });
@@ -17,7 +25,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(5)))));
+    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+        let mut __tmp_1: i32;
+        Some(Rc::new(RefCell::new(
+            (*{
+                __tmp_1 = 5;
+                &mut __tmp_1
+            }),
+        )))
+    }));
     ({ change_0(a.as_pointer()) });
     assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
     return 0;

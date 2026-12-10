@@ -327,11 +327,11 @@ pub unsafe fn nested_5() {
     assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
     assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
     object!(b, Bag::constructor_1());
-    CxxVector::reserve((&mut b.items).bind_lvalue(), 4_usize);
+    CxxVector::reserve((&mut (*&mut b).items).bind_lvalue(), 4_usize);
     {
         let mut __tmp_4: i32;
         CxxVector::push_back_rvalue(
-            (&mut b.items).bind_lvalue(),
+            (&mut (*&mut b).items).bind_lvalue(),
             ({
                 __tmp_4 = 1;
                 &mut __tmp_4
@@ -342,7 +342,7 @@ pub unsafe fn nested_5() {
     {
         let mut __tmp_5: i32;
         CxxVector::push_back_rvalue(
-            (&mut b.items).bind_lvalue(),
+            (&mut (*&mut b).items).bind_lvalue(),
             ({
                 __tmp_5 = 2;
                 &mut __tmp_5
@@ -350,17 +350,17 @@ pub unsafe fn nested_5() {
             .bind_rvalue(),
         )
     };
-    let mut ib: usize = ((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 0_usize))
+    let mut ib: usize = ((&mut (*CxxVector::element((&mut (*&mut b).items).bind_lvalue(), 0_usize))
         as *mut i32) as *mut i32 as usize);
     assert!(
-        (((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 1_usize)) as *mut i32)
+        (((&mut (*CxxVector::element((&mut (*&mut b).items).bind_lvalue(), 1_usize)) as *mut i32)
             as *mut i32 as usize)
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     {
         let mut __tmp_6: i32;
         CxxVector::push_back_rvalue(
-            (&mut b.items).bind_lvalue(),
+            (&mut (*&mut b).items).bind_lvalue(),
             ({
                 __tmp_6 = 3;
                 &mut __tmp_6
@@ -369,17 +369,18 @@ pub unsafe fn nested_5() {
         )
     };
     assert!(
-        (((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 2_usize)) as *mut i32)
+        (((&mut (*CxxVector::element((&mut (*&mut b).items).bind_lvalue(), 2_usize)) as *mut i32)
             as *mut i32 as usize)
             == ((ib as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     (*(((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 20;
-    assert!(((*CxxVector::element((&mut b.items).bind_lvalue(), 1_usize)) == (20)));
+    assert!(((*CxxVector::element((&mut (*&mut b).items).bind_lvalue(), 1_usize)) == (20)));
     assert!(
         ((ib as *mut i32)
-            == (&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 0_usize)) as *mut i32))
+            == (&mut (*CxxVector::element((&mut (*&mut b).items).bind_lvalue(), 0_usize))
+                as *mut i32))
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {

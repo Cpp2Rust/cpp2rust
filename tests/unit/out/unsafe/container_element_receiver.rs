@@ -88,15 +88,15 @@ unsafe fn main_0() -> i32 {
             );
         }
     });
-    assert!(((*CxxVector::data((h.ref_).bind_lvalue())) == (1)));
-    (*CxxVector::front((h.ref_).bind_lvalue())) = 9;
+    assert!(((*CxxVector::data(((*&mut h).ref_).bind_lvalue())) == (1)));
+    (*CxxVector::front(((*&mut h).ref_).bind_lvalue())) = 9;
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)));
-    (*CxxVector::front((h.ref_).bind_lvalue())) = 1;
-    assert!(((*CxxVector::back((&mut h.vec_).bind_lvalue())) == (5)));
+    (*CxxVector::front(((*&mut h).ref_).bind_lvalue())) = 1;
+    assert!(((*CxxVector::back((&mut (*&mut h).vec_).bind_lvalue())) == (5)));
     let mut p: *mut CxxVector<i32> = (&mut h.vec_ as *mut CxxVector<i32>);
     assert!(((*CxxVector::data((p).bind_lvalue())) == (4)));
     (*CxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
-    assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize)) == (7)));
+    assert!(((*CxxVector::element((&mut (*&mut h).vec_).bind_lvalue(), 0_usize)) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
     {
         let mut __tmp_3: i32;

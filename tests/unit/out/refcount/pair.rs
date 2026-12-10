@@ -11,40 +11,56 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p1: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1 as f64))),
-        Rc::new(RefCell::new(2)),
-    )));
+    let p1: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
+        let mut __tmp_0: i32;
+        (
+            Rc::new(RefCell::new(
+                ((*{
+                    __tmp_0 = 1;
+                    &mut __tmp_0
+                }) as f64),
+            )),
+            Rc::new(RefCell::new(2)),
+        )
+    }));
     assert!(({ ((*(*p1.borrow()).0.borrow()) == 1_f64) }));
     assert!(({ ((*(*p1.borrow()).1.borrow()) == 2) }));
-    let p2: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((3 as f64))),
-        Rc::new(RefCell::new(4)),
-    )));
+    let p2: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
+        let mut __tmp_1: i32;
+        (
+            Rc::new(RefCell::new(
+                ((*{
+                    __tmp_1 = 3;
+                    &mut __tmp_1
+                }) as f64),
+            )),
+            Rc::new(RefCell::new(4)),
+        )
+    }));
     assert!(({ ((*(*p2.borrow()).0.borrow()) == 3_f64) }));
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
     object!(p3, (Value<f64>, Value<i32>), |p3| {
-        let mut __tmp_1: Value<(Value<i32>, Value<i32>)>;
+        let mut __tmp_3: Value<(Value<i32>, Value<i32>)>;
         match ({
-            __tmp_1 = Rc::new(RefCell::new((
+            __tmp_3 = Rc::new(RefCell::new((
                 Rc::new(RefCell::new(5)),
                 Rc::new(RefCell::new(6)),
             )));
-            __tmp_1.as_pointer()
+            __tmp_3.as_pointer()
         },)
         {
-            (__tmp_0,) => {
+            (__tmp_2,) => {
                 {
                     let (__return, (__arg0,)) = (
                         (p3.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).0.as_pointer(),),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
                     );
                     __return.write(((__arg0.read()) as f64));
                 };
                 {
                     let (__return, (__arg0,)) = (
                         (p3.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).1.as_pointer(),),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
                     );
                     __return.write((__arg0.read()));
                 };
@@ -61,29 +77,29 @@ fn main_0() -> i32 {
         |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), (1_usize,))
     );
     {
-        let mut __tmp_4: Value<(Value<Ptr<i32>>, Value<u32>)>;
+        let mut __tmp_6: Value<(Value<Ptr<i32>>, Value<u32>)>;
         match (
             CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
             {
-                __tmp_4 = Rc::new(RefCell::new((
+                __tmp_6 = Rc::new(RefCell::new((
                     Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
                     Rc::new(RefCell::new(n)),
                 )));
-                __tmp_4.as_pointer()
+                __tmp_6.as_pointer()
             },
         ) {
-            (__tmp_2, __tmp_3) => {
+            (__tmp_4, __tmp_5) => {
                 {
                     let (__lhs, __arg0) = (
-                        (*__tmp_2.upgrade().deref()).0.as_pointer(),
-                        (*__tmp_3.upgrade().deref()).0.as_pointer(),
+                        (*__tmp_4.upgrade().deref()).0.as_pointer(),
+                        (*__tmp_5.upgrade().deref()).0.as_pointer(),
                     );
                     __lhs.write((__arg0.read()));
                 };
                 {
                     let (__lhs, __arg0) = (
-                        (*__tmp_2.upgrade().deref()).1.as_pointer(),
-                        (*__tmp_3.upgrade().deref()).1.as_pointer(),
+                        (*__tmp_4.upgrade().deref()).1.as_pointer(),
+                        (*__tmp_5.upgrade().deref()).1.as_pointer(),
                     );
                     __lhs.write(((__arg0.read()) as u64));
                 };
@@ -163,10 +179,24 @@ fn main_0() -> i32 {
     ps.write(5);
     assert!(({ ((*(*d.borrow()).0.borrow()) == 3) }));
     assert!(({ ((*(*s.borrow()).0.borrow()) == 5) }));
-    let w: Value<(Value<i64>, Value<i64>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1 as i64))),
-        Rc::new(RefCell::new((2 as i64))),
-    )));
+    let w: Value<(Value<i64>, Value<i64>)> = Rc::new(RefCell::new({
+        let mut __tmp_7: i32;
+        let mut __tmp_8: i32;
+        (
+            Rc::new(RefCell::new(
+                ((*{
+                    __tmp_7 = 1;
+                    &mut __tmp_7
+                }) as i64),
+            )),
+            Rc::new(RefCell::new(
+                ((*{
+                    __tmp_8 = 2;
+                    &mut __tmp_8
+                }) as i64),
+            )),
+        )
+    }));
     let narrow: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(3)),
         Rc::new(RefCell::new(4)),

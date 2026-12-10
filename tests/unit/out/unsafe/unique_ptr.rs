@@ -44,8 +44,24 @@ impl Pair {
     }
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
-    let mut x1: Option<Box<i32>> = Some(Box::new(0));
-    let mut x2: Option<Box<i32>> = Some(Box::new(0));
+    let mut x1: Option<Box<i32>> = {
+        let mut __tmp_0: i32;
+        Some(Box::new(
+            (*{
+                __tmp_0 = 0;
+                &mut __tmp_0
+            }),
+        ))
+    };
+    let mut x2: Option<Box<i32>> = {
+        let mut __tmp_1: i32;
+        Some(Box::new(
+            (*{
+                __tmp_1 = 0;
+                &mut __tmp_1
+            }),
+        ))
+    };
     (*x2.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 1;
     {
@@ -57,13 +73,13 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         as *mut i32);
     (*raw_ptr1).prefix_inc();
     match (
-        (&mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        (&mut (*((*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const SafePointer as *mut SafePointer
-        }))
+        })))
         .ptr as *mut Option<Box<i32>>),
     ) {
-        (__tmp_0,) => {
-            (*__tmp_0) = x1.take();
+        (__tmp_2,) => {
+            (*__tmp_2) = x1.take();
         }
     };
     SafePointer::inc(
@@ -76,8 +92,24 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
             v as *const SafePointer as *mut SafePointer
         })),
     );
-    let mut x3: Option<Box<i32>> = Some(Box::new(10));
-    let mut x4: Option<Box<i32>> = Some(Box::new(20));
+    let mut x3: Option<Box<i32>> = {
+        let mut __tmp_3: i32;
+        Some(Box::new(
+            (*{
+                __tmp_3 = 10;
+                &mut __tmp_3
+            }),
+        ))
+    };
+    let mut x4: Option<Box<i32>> = {
+        let mut __tmp_4: i32;
+        Some(Box::new(
+            (*{
+                __tmp_4 = 20;
+                &mut __tmp_4
+            }),
+        ))
+    };
     (*x3.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = ((*x3
         .as_deref()
@@ -295,25 +327,33 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut x: Option<Box<i32>> = Some(Box::new(0));
+    let mut x: Option<Box<i32>> = {
+        let mut __tmp_5: i32;
+        Some(Box::new(
+            (*{
+                __tmp_5 = 0;
+                &mut __tmp_5
+            }),
+        ))
+    };
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
     DoStuffWithSafePointer_0(&mut safe_ptr);
     {
-        let mut __tmp_1: Option<Box<SafePointer>>;
+        let mut __tmp_6: Option<Box<SafePointer>>;
         assert!(
             (({
-                __tmp_1 = safe_ptr.take();
-                Consume_1(ParameterObject::bind(&mut __tmp_1))
+                __tmp_6 = safe_ptr.take();
+                Consume_1(ParameterObject::bind(&mut __tmp_6))
             }) == (60))
         )
     };
     let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
     {
-        let mut __tmp_2 = { (Box::leak(Box::new(2)) as *mut i32) };
-        p = if __tmp_2.is_null() {
+        let mut __tmp_7 = { (Box::leak(Box::new(2)) as *mut i32) };
+        p = if __tmp_7.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_2))
+            Some(Box::from_raw(__tmp_7))
         }
     };
     assert!(
