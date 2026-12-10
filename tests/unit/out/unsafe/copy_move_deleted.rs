@@ -136,16 +136,16 @@ unsafe fn main_0() -> i32 {
     bump_ref_1(&mut im);
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
     assert!((((*pim).v) == (5)));
-    object!(c, Container, |c| {
+    object!(c, (Container), |c| {
         NoCopy::constructor_1(&raw mut (*c).inner, 6);
         (&raw mut (*c).tag).write(7);
     });
-    object!(d, Container, |d| {
+    object!(d, (Container), |d| {
         <Container as MoveConstructible>::move_constructor(d, RvalueRef::bind(&mut c))
     });
     assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
     object!(h, VecHolder::constructor_1());
-    object!(h2, VecHolder, |h2| {
+    object!(h2, (VecHolder), |h2| {
         <VecHolder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&mut h))
     });
     assert!(((CxxVector::size((&mut h2.items).bind_lvalue_const())) == (0_usize)));

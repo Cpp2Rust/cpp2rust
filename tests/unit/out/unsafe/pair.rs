@@ -20,7 +20,7 @@ unsafe fn main_0() -> i32 {
     let mut p2: (f64, i32) = ((3 as f64), 4);
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
-    object!(p3, (f64, i32), |p3| {
+    object!(p3, ((f64, i32)), |p3| {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = (5, 6)) as *mut (i32, i32)),) {
             (__tmp_0,) => {
@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
     let mut n: u32 = 2_u32;
     object!(
         const_ptr_pairs,
-        CxxVector<(*const i32, u64)>,
+        (CxxVector<(*const i32, u64)>),
         |const_ptr_pairs| Constructor::constructor((const_ptr_pairs), (1_usize,))
     );
     {
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*f) == (3)));
     let mut a: (i32, i32) = (1, 2);
     let mut pa: *mut i32 = (&mut a.0 as *mut i32);
-    object!(b, (i32, i32), |b| {
+    object!(b, ((i32, i32)), |b| {
         MoveConstructible::move_constructor(&raw mut (*(b)).0, (&raw mut a.0).bind_rvalue());
         MoveConstructible::move_constructor(&raw mut (*(b)).1, (&raw mut a.1).bind_rvalue());
     });

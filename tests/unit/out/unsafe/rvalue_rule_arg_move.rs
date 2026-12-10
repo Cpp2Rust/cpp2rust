@@ -43,58 +43,36 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<Elem>, |v| {
+    object!(v, (CxxVector<Elem>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    {
-        temporary!(__tmp_1: RandomAccessIterator<Elem> = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: RandomAccessIterator<Elem> = ZeroInitialization::zero_init());
+    CxxVector::insert_rvalue(
+        (&mut v).bind_lvalue(),
         {
             let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxVector::insert_rvalue(
-                (&mut v).bind_lvalue(),
-                (temporary!(
-                    __tmp_0,
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_0),
-                        (temporary!(
-                            __tmp_1,
-                            (&raw mut __tmp_1).write(CxxVector::end((&mut v).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const()
-                    )
-                ))
-                .bind_parameter_object(),
-                (&mut a).bind_rvalue(),
-            ));
-        }
-    };
-    {
-        temporary!(__tmp_3: RandomAccessIterator<Elem> = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: RandomAccessIterator<Elem> = ZeroInitialization::zero_init());
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),
+            );
+            __v
+        },
+        (&mut a).bind_rvalue(),
+    );
+    CxxVector::insert(
+        (&mut v).bind_lvalue(),
         {
             let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxVector::insert(
-                (&mut v).bind_lvalue(),
-                (temporary!(
-                    __tmp_2,
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_2),
-                        (temporary!(
-                            __tmp_3,
-                            (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const()
-                    )
-                ))
-                .bind_parameter_object(),
-                (&mut b).bind_lvalue_const(),
-            ));
-        }
-    };
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),
+            );
+            __v
+        },
+        (&mut b).bind_lvalue_const(),
+    );
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
         && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))

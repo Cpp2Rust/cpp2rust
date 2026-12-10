@@ -247,7 +247,7 @@ pub fn test_20() {
         (FnPtr::<fn(i32, i32) -> i32>::new(p9_not_part_of_the_type_Scale::times));
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([3, -1_i32, 4, 1, 5,])))).decay(),

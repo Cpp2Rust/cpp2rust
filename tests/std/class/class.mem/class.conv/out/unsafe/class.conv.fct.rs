@@ -86,7 +86,7 @@ pub unsafe fn test_1() {
             denominator: 3,
         }),
     );
-    object!(converted, (i32, i64), |converted| {
+    object!(converted, ((i32, i64)), |converted| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw const source.0,));
             __return.write(p2_implicit_conversion_function_Ratio::to_i32(
@@ -178,7 +178,7 @@ pub unsafe fn test_3() {
         p2_conversion_function_to_class_Kelvin { degrees: 300 };
     object!(
         celsius,
-        p2_conversion_function_to_class_Celsius,
+        (p2_conversion_function_to_class_Celsius),
         |celsius| {
             p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
                 &raw const kelvin,

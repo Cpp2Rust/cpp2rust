@@ -6,33 +6,32 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn foo_0(a0: ParameterObject<RandomAccessIterator<i32>>) {
-    let a0 = a0.as_pointer();
+pub fn foo_0(a0: RandomAccessIterator<i32>) {
+    let a0: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(a0));
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_.clone()),
         (4_usize,)
     ));
-    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
-        .write(CxxVector::begin((vec_.as_pointer()).bind_lvalue())));
-    {
-        temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            temporary!(
-                __tmp_0,
-                CopyConstructible::copy_constructor(
-                    (__tmp_0.as_pointer()),
-                    (it.as_pointer()).bind_lvalue_const()
-                )
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (vec_.as_pointer()).bind_lvalue(),
+    )));
+    ({
+        foo_0({
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (it.as_pointer()).bind_lvalue_const(),
             );
-            foo_0(ParameterObject::bind(__tmp_0.as_pointer()))
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
-    };
+    });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

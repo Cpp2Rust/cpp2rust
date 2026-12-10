@@ -58,7 +58,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(h, H, |h| {
+    object!(h, (H), |h| {
         temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         H::constructor_1(
             h.clone(),

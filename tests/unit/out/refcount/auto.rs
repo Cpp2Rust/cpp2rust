@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     CxxVector::push_back_rvalue(
@@ -28,18 +28,8 @@ fn main_0() -> i32 {
     let mut sum: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
             let mut elem: i32 =
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())

@@ -84,10 +84,9 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & (((*(*Indirection::indirection(
                     (temporary!(
-                        __tmp_3,
-                        (__tmp_3.as_pointer()).write(m.as_pointer().with(
+                        __tmp_3 = Rc::new(RefCell::new(m.as_pointer().with(
                             |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer())
-                        ))
+                        )))
                     ))
                     .bind_lvalue_const(),
                 )
@@ -163,11 +162,10 @@ fn main_0() -> i32 {
         {
             match ((*Indirection::indirection(
                 (temporary!(
-                    __tmp_11,
-                    (__tmp_11.as_pointer()).write(
+                    __tmp_11 = Rc::new(RefCell::new(
                         m.as_pointer()
                             .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                    )
+                    ))
                 ))
                 .bind_lvalue_const(),
             )
@@ -196,11 +194,10 @@ fn main_0() -> i32 {
         temporary!(__tmp_13: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ((*Indirection::indirection(
             (temporary!(
-                __tmp_13,
-                (__tmp_13.as_pointer()).write(
+                __tmp_13 = Rc::new(RefCell::new(
                     m.as_pointer()
                         .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                )
+                ))
             ))
             .bind_lvalue_const(),
         )
@@ -229,12 +226,11 @@ fn main_0() -> i32 {
                 & (({
                     ((*Indirection::indirection(
                         (temporary!(
-                            __tmp_16,
-                            (__tmp_16.as_pointer()).write(m.as_pointer().with(
+                            __tmp_16 = Rc::new(RefCell::new(m.as_pointer().with(
                                 |__m: &Map<Key, (Value<Key>, Value<i32>)>| {
                                     __m.find(&a.as_pointer())
                                 }
-                            ))
+                            )))
                         ))
                         .bind_lvalue_const(),
                     )
@@ -247,7 +243,9 @@ fn main_0() -> i32 {
                 != 0
         }
     };
-    object!(n, Map<Key, (Value<Key>, Value<i32>)> , |n| CopyConstructible::copy_constructor((n.clone()), m .as_pointer() .bind_lvalue_const()) );
+    object!(n, (Map<Key, (Value<Key>, Value<i32>)>), |n| {
+        CopyConstructible::copy_constructor((n.clone()), m.as_pointer().bind_lvalue_const())
+    });
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == (2 + 5)) as i32)) != 0 };
     ok = {
         ((ok as i32)
@@ -259,24 +257,11 @@ fn main_0() -> i32 {
                     == 12)) as i32))
             != 0
     };
-    {
-        temporary!(__tmp_18: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<BidirectionalIterator<(Value<Key>, Value<i32>)>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(
-                (temporary!(
-                    __tmp_18,
-                    (__tmp_18.as_pointer()).write(m.as_pointer().with(
-                        |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer())
-                    ))
-                ))
-                .bind_parameter_object()
-                .as_pointer()
-                .with(|__it| Map::erase(m.as_pointer(), __it)),
-            );
-        }
-    };
+    Map::erase(
+        m.as_pointer(),
+        &m.as_pointer()
+            .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer())),
+    );
     ok = {
         ((ok as i32) & ((Map::erase_key(m.as_pointer(), &b.as_pointer()) == 1_usize) as i32)) != 0
     };
@@ -284,18 +269,17 @@ fn main_0() -> i32 {
         ((ok as i32) & ((Map::erase_key(m.as_pointer(), &b.as_pointer()) == 0_usize) as i32)) != 0
     };
     {
-        temporary!(__tmp_19: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((Map::erase_key(
                     m.as_pointer(),
                     &(*Indirection::indirection(
                         (temporary!(
-                            __tmp_19,
-                            (__tmp_19.as_pointer()).write(
+                            __tmp_18 = Rc::new(RefCell::new(
                                 m.as_pointer()
                                     .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                            )
+                            ))
                         ))
                         .bind_lvalue_const(),
                     )
@@ -322,24 +306,10 @@ fn main_0() -> i32 {
     let mut sum: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<BidirectionalIterator<(Value<Key>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    m.as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<BidirectionalIterator<(Value<Key>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    m.as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+            m.as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()),
+            m.as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
         ) {
             let entry: Ptr<(Value<Key>, Value<i32>)> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();

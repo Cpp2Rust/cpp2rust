@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v1, CxxVector<bool>, |v1| Constructor::constructor(
+    object!(v1, (CxxVector<bool>), |v1| Constructor::constructor(
         (v1.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay(),
@@ -27,8 +27,9 @@ fn main_0() -> i32 {
         (r1).clone()
     };
     assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
-    object!(it, RandomAccessIterator<bool>, |it| (it.clone())
-        .write(CxxVector::begin((v1.as_pointer()).bind_lvalue())));
+    let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v1.as_pointer()).bind_lvalue(),
+    )));
     let mut r2: Ptr<bool> =
         Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer();
     {
@@ -57,7 +58,7 @@ fn main_0() -> i32 {
     };
     assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
     {
-        object!(v, CxxVector<bool>, |v| Constructor::constructor(
+        object!(v, (CxxVector<bool>), |v| Constructor::constructor(
             (v.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (Rc::new(RefCell::new(Box::<[_]>::from([false, false, false,])))).decay(),

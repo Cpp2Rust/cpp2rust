@@ -125,10 +125,10 @@ pub fn fft_3(
             i.postfix_inc();
         }
     }
-    object!(y0, Option<Value<Box<[Complex]>>>, |y0| ({
+    object!(y0, (Option<Value<Box<[Complex]>>>), |y0| ({
         fft_3(y0.clone(), A0.as_pointer(), (N / 2))
     }));
-    object!(y1, Option<Value<Box<[Complex]>>>, |y1| ({
+    object!(y1, (Option<Value<Box<[Complex]>>>), |y1| ({
         fft_3(y1.clone(), A1.as_pointer(), (N / 2))
     }));
     {
@@ -226,7 +226,7 @@ fn main_0() -> i32 {
             i.postfix_inc();
         }
     }
-    object!(b, Option<Value<Box<[Complex]>>>, |b| ({
+    object!(b, (Option<Value<Box<[Complex]>>>), |b| ({
         fft_3(b.clone(), a.as_pointer(), N)
     }));
     let reals: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(

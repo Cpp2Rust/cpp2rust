@@ -231,7 +231,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(ev, CxxVector<Elem>, |ev| {
+    object!(ev, (CxxVector<Elem>), |ev| {
         DefaultConstructible::default_constructor((ev))
     });
     CxxVector::push_back_rvalue(

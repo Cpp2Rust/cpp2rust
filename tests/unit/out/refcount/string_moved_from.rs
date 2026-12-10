@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     let empty: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_empty =
         std::mem::DropGuard::new(empty.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    object!(from_empty, Vec<i8>, |from_empty| (from_empty.clone())
+    object!(from_empty, (Vec<i8>), |from_empty| (from_empty.clone())
         .write(
             empty
                 .as_pointer()
@@ -90,7 +90,7 @@ fn main_0() -> i32 {
     }));
     let _dtor_word =
         std::mem::DropGuard::new(word.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    object!(from_word, Vec<i8>, |from_word| (from_word.clone()).write(
+    object!(from_word, (Vec<i8>), |from_word| (from_word.clone()).write(
         word.as_pointer()
             .with_mut(|__v| std::mem::replace(__v, vec![0]))
     ));
@@ -162,8 +162,10 @@ fn main_0() -> i32 {
         ((*word.borrow()).len() - 1),
         word.decay()
     );
-    object!(local, Vec<i8>, |local| ({ return_local_1(local.clone(),) }));
-    object!(parameter, Vec<i8>, |parameter| {
+    object!(local, (Vec<i8>), |local| ({
+        return_local_1(local.clone())
+    }));
+    object!(parameter, (Vec<i8>), |parameter| {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
@@ -189,7 +191,7 @@ fn main_0() -> i32 {
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
     });
-    object!(reference, Vec<i8>, |reference| ({
+    object!(reference, (Vec<i8>), |reference| ({
         return_reference_3(reference.clone(), source.as_pointer())
     }));
     ({
@@ -205,7 +207,7 @@ fn main_0() -> i32 {
             .with_slice(16_usize, |__s| (*__b0).extend_from_slice(__s));
         (*__b0).push(0);
     });
-    object!(rvalue_reference, Vec<i8>, |rvalue_reference| ({
+    object!(rvalue_reference, (Vec<i8>), |rvalue_reference| ({
         return_rvalue_reference_4(rvalue_reference.clone(), source.as_pointer())
     }));
     ({

@@ -92,25 +92,23 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
+    object!(v1, (CxxVector<i32>), |v1| Constructor::constructor(
         (v1),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
-    object!(
-        v2,
-        CxxVector<i32>,
-        |v2| CopyConstructible::copy_constructor(
+    object!(v2, (CxxVector<i32>), |v2| {
+        CopyConstructible::copy_constructor(
             (v2),
             ({
                 a = 5;
                 &mut v1
             })
-            .bind_lvalue_const()
+            .bind_lvalue_const(),
         )
-    );
+    });
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(((a) == (5)));
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
@@ -144,7 +142,7 @@ unsafe fn main_0() -> i32 {
         )) == (3))
     );
     assert!(((a) == (7)));
-    object!(c, Counted, |c| {
+    object!(c, (Counted), |c| {
         a = 8;
         Counted::constructor_1(c, 4)
     });

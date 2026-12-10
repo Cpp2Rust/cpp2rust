@@ -31,7 +31,7 @@ operators!(
 pub fn test_0() {
     object!(
         tickets,
-        CxxVector<table28_equal_operator_Ticket>,
+        (CxxVector<table28_equal_operator_Ticket>),
         |tickets| Constructor::constructor(
             (tickets.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -162,7 +162,7 @@ pub fn test_0() {
     };
     object!(
         last,
-        RandomAccessIterator<table28_equal_operator_Ticket>,
+        (RandomAccessIterator<table28_equal_operator_Ticket>),
         |last| {
             temporary!(__tmp_10: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_11: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -418,7 +418,7 @@ operators!(
 pub fn test_1() {
     object!(
         tickets,
-        CxxVector<table28_result_convertible_to_bool_Ticket>,
+        (CxxVector<table28_result_convertible_to_bool_Ticket>),
         |tickets| Constructor::constructor(
             (tickets.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -551,7 +551,7 @@ pub fn test_1() {
     };
     object!(
         badges,
-        CxxVector<table28_result_convertible_to_bool_Badge>,
+        (CxxVector<table28_result_convertible_to_bool_Badge>),
         |badges| Constructor::constructor(
             (badges.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -736,7 +736,7 @@ pub fn test_3() {
     assert!((less_calls_2.with(|rc| *rc.borrow()) == 2));
     object!(
         versions,
-        CxxVector<table29_member_operator_Version>,
+        (CxxVector<table29_member_operator_Version>),
         |versions| Constructor::constructor(
             (versions.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -1345,7 +1345,7 @@ pub fn test_6() {
     );
     object!(
         priorities,
-        CxxVector<table29_result_convertible_to_bool_Priority>,
+        (CxxVector<table29_result_convertible_to_bool_Priority>),
         |priorities| Constructor::constructor(
             (priorities.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(

@@ -27,7 +27,7 @@ impl Default for Foo {
     }
 }
 pub unsafe fn test_0() {
-    object!(v, CxxVector<Foo>, |v| Constructor::constructor(
+    object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
         (v),
         (1_usize,)
     ));
@@ -52,7 +52,7 @@ pub struct p18_copy_insertable_only_Fixed {
     pub v: i32,
 }
 pub unsafe fn test_1() {
-    object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
+    object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
         Constructor::constructor(
             (v),
             ((&mut (CxxInitializerList::new(

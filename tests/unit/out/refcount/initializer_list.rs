@@ -42,7 +42,7 @@ fn main_0() -> i32 {
             }) == 3_usize)
         )
     };
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6,])))).decay(),

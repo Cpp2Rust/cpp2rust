@@ -11,10 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(outer, CxxVector<CxxVector<i32>>, |outer| {
+    object!(outer, (CxxVector<CxxVector<i32>>), |outer| {
         DefaultConstructible::default_constructor((outer.clone()))
     });
-    object!(inner, CxxVector<i32>, |inner| {
+    object!(inner, (CxxVector<i32>), |inner| {
         DefaultConstructible::default_constructor((inner.clone()))
     });
     CxxVector::push_back(

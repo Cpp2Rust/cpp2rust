@@ -113,7 +113,7 @@ pub fn test_1() {
     assert!((value == 2));
     object!(
         converted,
-        (Value<p1_convertible_to_Meters>, Value<i32>),
+        ((Value<p1_convertible_to_Meters>, Value<i32>)),
         |converted| {
             temporary!(__tmp_1: Value<(Value<i32>, Value<p1_convertible_to_Ratio>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
@@ -159,7 +159,7 @@ pub fn test_2() {
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new((2 as i16))),
     )));
-    object!(converted, (Value<i64>, Value<i32>), |converted| {
+    object!(converted, ((Value<i64>, Value<i32>)), |converted| {
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
@@ -181,7 +181,7 @@ pub fn test_2() {
                 && ((*(*converted.borrow()).1.borrow()) == 2)
         })
     );
-    object!(flags, (Value<bool>, Value<f64>), |flags| {
+    object!(flags, ((Value<bool>, Value<f64>)), |flags| {
         temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_3 = Rc::new(RefCell::new((

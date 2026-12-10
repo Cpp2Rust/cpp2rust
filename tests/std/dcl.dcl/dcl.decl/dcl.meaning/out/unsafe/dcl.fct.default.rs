@@ -223,7 +223,7 @@ pub unsafe fn test_20() {
     let mut s: Option<unsafe fn(i32, i32) -> i32> = (Some(p9_not_part_of_the_type_Scale::times));
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
         (
             (&mut (CxxInitializerList::new((&mut ([3, -1_i32, 4, 1, 5,]) as *const i32), 5)))

@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
     let mut empty: Vec<libc::c_char> = vec![0];
     let _dtor_empty =
         std::mem::DropGuard::new(&raw mut empty, |__p| unsafe { Destructible::destroy(__p) });
-    object!(from_empty, Vec<libc::c_char>, |from_empty| (from_empty)
+    object!(from_empty, (Vec<libc::c_char>), |from_empty| (from_empty)
         .write(std::mem::replace(&mut empty, vec![0])));
     print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
     let mut word: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_word =
         std::mem::DropGuard::new(&raw mut word, |__p| unsafe { Destructible::destroy(__p) });
-    object!(from_word, Vec<libc::c_char>, |from_word| (from_word)
+    object!(from_word, (Vec<libc::c_char>), |from_word| (from_word)
         .write(std::mem::replace(&mut word, vec![0])));
     print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
     let mut long_word: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -145,8 +145,8 @@ unsafe fn main_0() -> i32 {
         (word.len() - 1),
         (word.as_ptr()),
     );
-    object!(local, Vec<libc::c_char>, |local| return_local_1(local,));
-    object!(parameter, Vec<libc::c_char>, |parameter| {
+    object!(local, (Vec<libc::c_char>), |local| return_local_1(local,));
+    object!(parameter, (Vec<libc::c_char>), |parameter| {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         ({
             temporary!(
@@ -177,11 +177,9 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_source =
         std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
-    object!(
-        reference,
-        Vec<libc::c_char>,
-        |reference| return_reference_3(reference, &mut source,)
-    );
+    object!(reference, (Vec<libc::c_char>), |reference| {
+        return_reference_3(reference, &mut source)
+    });
     print_moved_from_0(c"return reference".as_ptr(), &source, &reference);
     {
         source.splice(source.len().saturating_sub(1)..source.len(), {
@@ -191,7 +189,7 @@ unsafe fn main_0() -> i32 {
             v
         });
     };
-    object!(rvalue_reference, Vec<libc::c_char>, |rvalue_reference| {
+    object!(rvalue_reference, (Vec<libc::c_char>), |rvalue_reference| {
         return_rvalue_reference_4(rvalue_reference, &mut source)
     });
     print_moved_from_0(

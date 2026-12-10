@@ -76,7 +76,7 @@ fn main_0() -> i32 {
     );
     assert!(({ (*a.borrow()).v } == 5));
     object!(b, Tracked::constructor_1(6));
-    object!(moved, Tracked, |moved| {
+    object!(moved, (Tracked), |moved| {
         temporary!(__tmp_0: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
@@ -91,7 +91,7 @@ fn main_0() -> i32 {
     assert!(({ (*moved.borrow()).moves } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     object!(c, Tracked::constructor_1(7));
-    object!(copied, Tracked, |copied| {
+    object!(copied, (Tracked), |copied| {
         temporary!(__tmp_1: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(

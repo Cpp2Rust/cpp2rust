@@ -20,18 +20,8 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(x.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay().to_last()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+            RandomAccessIterator::Vec(x.decay()),
+            RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
             let c: Ptr<i8> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
@@ -42,18 +32,8 @@ fn main_0() -> i32 {
     }
     {
         'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay().to_last()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+            RandomAccessIterator::Vec(x.decay()),
+            RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
             let c: Ptr<i8> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
@@ -62,18 +42,8 @@ fn main_0() -> i32 {
     }
     {
         'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay().to_last()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+            RandomAccessIterator::Vec(x.decay()),
+            RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
             let mut c: i8 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                 .as_pointer()
@@ -81,7 +51,7 @@ fn main_0() -> i32 {
             printf!(b"%c\n", (c as i32));
         }
     }
-    object!(v, CxxVector<Ptr<i32>>, |v| {
+    object!(v, (CxxVector<Ptr<i32>>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     CxxVector::push_back_rvalue(
@@ -94,18 +64,8 @@ fn main_0() -> i32 {
     );
     {
         'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<Ptr<i32>>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<Ptr<i32>>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
             let mut p: Ptr<i32> =
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())

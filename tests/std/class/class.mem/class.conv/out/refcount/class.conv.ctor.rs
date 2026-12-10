@@ -70,8 +70,10 @@ pub fn test_1() {
     object!(
         copied,
         (
-            Value<p1_implicit_conversion_by_constructor_Meters>,
-            Value<i64>
+            (
+                Value<p1_implicit_conversion_by_constructor_Meters>,
+                Value<i64>
+            )
         ),
         |copied| {
             {
@@ -102,8 +104,10 @@ pub fn test_1() {
     object!(
         moved,
         (
-            Value<p1_implicit_conversion_by_constructor_Meters>,
-            Value<i64>
+            (
+                Value<p1_implicit_conversion_by_constructor_Meters>,
+                Value<i64>
+            )
         ),
         |moved| {
             temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -164,7 +168,7 @@ pub fn test_2() {
     assert!(({ (*cast.borrow()).degrees } == 4));
     object!(
         converted,
-        (Value<p2_explicit_constructor_Celsius>, Value<i32>),
+        ((Value<p2_explicit_constructor_Celsius>, Value<i32>)),
         |converted| {
             temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(

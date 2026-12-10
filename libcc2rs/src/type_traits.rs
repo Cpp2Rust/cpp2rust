@@ -8,6 +8,7 @@ use crate::reinterpret::ByteRepr;
 pub trait BoolConstant {
     type Negation: BoolConstant;
     type Conjunction<B: BoolConstant>: BoolConstant;
+    type Disjunction<B: BoolConstant>: BoolConstant;
     type Conditional<X, Y>;
 
     fn conditional<X, Y>(x: impl FnOnce() -> X, y: impl FnOnce() -> Y) -> Self::Conditional<X, Y>;
@@ -20,6 +21,7 @@ pub struct FalseType;
 impl BoolConstant for TrueType {
     type Negation = FalseType;
     type Conjunction<B: BoolConstant> = B;
+    type Disjunction<B: BoolConstant> = TrueType;
     type Conditional<X, Y> = X;
 
     fn conditional<X, Y>(x: impl FnOnce() -> X, _y: impl FnOnce() -> Y) -> X {
@@ -30,6 +32,7 @@ impl BoolConstant for TrueType {
 impl BoolConstant for FalseType {
     type Negation = TrueType;
     type Conjunction<B: BoolConstant> = FalseType;
+    type Disjunction<B: BoolConstant> = B;
     type Conditional<X, Y> = Y;
 
     fn conditional<X, Y>(_x: impl FnOnce() -> X, y: impl FnOnce() -> Y) -> Y {
@@ -41,6 +44,8 @@ impl BoolConstant for FalseType {
 pub type Negation<B> = <B as BoolConstant>::Negation;
 
 pub type Conjunction<A, B> = <A as BoolConstant>::Conjunction<B>;
+
+pub type Disjunction<A, B> = <A as BoolConstant>::Disjunction<B>;
 
 // [meta.trans.other]
 pub type Conditional<B, X, Y> = <B as BoolConstant>::Conditional<X, Y>;

@@ -28,7 +28,7 @@ impl Default for Foo {
     }
 }
 pub fn test_0() {
-    object!(v, CxxVector<Foo>, |v| Constructor::constructor(
+    object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
         (v.clone()),
         (2_usize,)
     ));

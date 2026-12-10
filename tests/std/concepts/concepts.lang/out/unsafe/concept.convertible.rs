@@ -99,7 +99,7 @@ pub unsafe fn test_1() {
     };
     let mut value: i32 = p1_convertible_to_Ratio::to_i32(&raw const ratio);
     assert!(((value) == (2)));
-    object!(converted, (p1_convertible_to_Meters, i32), |converted| {
+    object!(converted, ((p1_convertible_to_Meters, i32)), |converted| {
         temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) = ZeroInitialization::zero_init());
         match ((temporary!(
             __tmp_1 = (
@@ -129,7 +129,7 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
-    object!(converted, (i64, i32), |converted| {
+    object!(converted, ((i64, i32)), |converted| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
             __return.write(((*__arg0) as i64));
@@ -140,7 +140,7 @@ pub unsafe fn test_2() {
         };
     });
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
-    object!(flags, (bool, f64), |flags| {
+    object!(flags, ((bool, f64)), |flags| {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_2,) => {

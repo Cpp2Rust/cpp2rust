@@ -67,7 +67,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
@@ -174,7 +174,7 @@ fn main_0() -> i32 {
             .with(|__s| __s.x)
             == 7)
     );
-    object!(grid, CxxVector<CxxVector<i32>>, |grid| {
+    object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
         DefaultConstructible::default_constructor((grid.clone()))
     });
     {

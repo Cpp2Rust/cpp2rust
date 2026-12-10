@@ -160,7 +160,7 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, Pair, |p| {
+    object!(p, (Pair), |p| {
         temporary!(__tmp_3: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_3, Tracked::constructor_1(__tmp_3.as_pointer(), 7));

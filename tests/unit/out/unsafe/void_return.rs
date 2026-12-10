@@ -7,23 +7,34 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn f1_0(
-    first: ParameterObject<RandomAccessIterator<i32>>,
-    last: ParameterObject<RandomAccessIterator<i32>>,
-) {
-    let first = (first.as_ptr() as *mut RandomAccessIterator<i32>);
-    let last = (last.as_ptr() as *mut RandomAccessIterator<i32>);
+pub unsafe fn f1_0(mut first: RandomAccessIterator<i32>, mut last: RandomAccessIterator<i32>) {
     {
-        let __first = (first).bind_parameter_object().as_ptr();
-        let __last = (last).bind_parameter_object().as_ptr();
+        let mut __tmp_0 = {
+            {
+                let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (&mut first).bind_lvalue_const(),
+                );
+                __v
+            }
+        };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
-            __last.bind_lvalue_const(),
-            __first.bind_lvalue_const(),
+            (&{
+                let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (&mut last).bind_lvalue_const(),
+                );
+                __v
+            })
+                .bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -51,50 +62,38 @@ pub unsafe fn f1_0(
 }
 pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
     {
-        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
-        {
-            let __first = (temporary!(__tmp_0 = first))
-                .bind_parameter_object()
-                .as_ptr();
-            let __last = (temporary!(__tmp_1 = last))
-                .bind_parameter_object()
-                .as_ptr();
-            let mut __n: isize = 0;
-            Subtraction::subtraction(
-                &raw mut __n,
-                __last.bind_lvalue_const(),
-                __first.bind_lvalue_const(),
-            );
-            let __at = |__i: isize| -> *mut i32 {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
-            };
-            let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const i32;
-                let __b = __at(__y) as *const i32;
-                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                    std::cmp::Ordering::Less
-                } else if LessThanComparable::is_less(
-                    __b.bind_lvalue_const(),
-                    __a.bind_lvalue_const(),
-                ) {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
-            let __values: Vec<_> = __order
-                .iter()
-                .map(|&__i| std::ptr::read(__at(__i)))
-                .collect();
-            for (__i, __v) in (0..__n).zip(__values) {
-                std::ptr::write(__at(__i), __v);
-            }
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
+            (&last).bind_lvalue_const(),
+            (&first).bind_lvalue_const(),
+        );
+        let __at = |__i: isize| -> *mut i32 {
+            Subscripting::subscripting((&first).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
         };
-        return;
+        let mut __order: Vec<isize> = (0..__n).collect();
+        __order.sort_by(|&__x, &__y| {
+            let __a = __at(__x) as *const i32;
+            let __b = __at(__y) as *const i32;
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
+        let __values: Vec<_> = __order
+            .iter()
+            .map(|&__i| std::ptr::read(__at(__i)))
+            .collect();
+        for (__i, __v) in (0..__n).zip(__values) {
+            std::ptr::write(__at(__i), __v);
+        }
     };
+    return;
 }
 pub fn main() {
     unsafe {
@@ -103,31 +102,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 3, 0, 2, 8, 7,]) as *const i32), 6)))
                 .bind_parameter_object(),
         )
     ));
-    {
-        temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        ({
-            temporary!(
-                __tmp_2,
-                (&raw mut __tmp_2).write(CxxVector::begin((&mut v).bind_lvalue()))
-            );
-            temporary!(
-                __tmp_3,
-                (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
-            );
-            f1_0(
-                ParameterObject::bind(&mut __tmp_2),
-                ParameterObject::bind(&mut __tmp_3),
-            )
-        })
-    };
+    ({
+        let _first: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
+        let _last: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());
+        f1_0(_first, _last)
+    });
     let mut a: [i32; 3] = [1, 2, 3];
     ({
         let _first: *mut i32 = a.as_mut_ptr();

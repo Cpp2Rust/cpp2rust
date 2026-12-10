@@ -28,18 +28,8 @@ pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::begin_const(((v).clone()).bind_lvalue_const()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::end_const(((v).clone()).bind_lvalue_const()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+            CxxVector::begin_const(((v).clone()).bind_lvalue_const()),
+            CxxVector::end_const(((v).clone()).bind_lvalue_const()),
         ) {
             let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                 .as_pointer()
@@ -155,7 +145,7 @@ fn main_0() -> i32 {
     });
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
-    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_.clone()),
         (
             3_usize,
@@ -194,7 +184,7 @@ fn main_0() -> i32 {
         .read())
     };
     assert!((low == 2));
-    object!(by_ref, CxxVector<i32>, |by_ref| Constructor::constructor(
+    object!(by_ref, (CxxVector<i32>), |by_ref| Constructor::constructor(
         (by_ref.clone()),
         (
             2_usize,
@@ -202,7 +192,7 @@ fn main_0() -> i32 {
         )
     ));
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
-    object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
+    object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
         Constructor::constructor(
             (elem_ptr.clone()),
             (
@@ -218,7 +208,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize).read()) == 7));
-    object!(data, CxxVector<i32>, |data| Constructor::constructor(
+    object!(data, (CxxVector<i32>), |data| Constructor::constructor(
         (data.clone()),
         (
             2_usize,

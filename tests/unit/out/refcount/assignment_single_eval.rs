@@ -1314,7 +1314,7 @@ pub fn test_borrows_29() {
         (({ (selected).clone() } == { (second.as_pointer()) }) as i32),
         (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
         (
             1_usize,
@@ -2102,7 +2102,7 @@ thread_local!(
 pub fn test_stable_containers_58() {
     let k: Value<i32> = Rc::new(RefCell::new(1));
     let mut key: u8 = 3_u8;
-    object!(buf, CxxVector<u8>, |buf| Constructor::constructor(
+    object!(buf, (CxxVector<u8>), |buf| Constructor::constructor(
         (buf.clone()),
         (
             2_usize,
@@ -2133,7 +2133,7 @@ pub fn test_stable_containers_58() {
         std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*s.borrow_mut())[((*k.borrow()) as usize)] =
         { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
-    object!(owner, Counts_59, |owner| {
+    object!(owner, (Counts_59), |owner| {
         Constructor::constructor(
             (field_ptr!(owner.clone(), counts)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -2156,14 +2156,14 @@ pub fn test_stable_containers_58() {
             }),
         }
     };
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (
             2_usize,
             ((Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const()
         )
     ));
-    object!(vector_values, CxxVector<u32>, |vector_values| {
+    object!(vector_values, (CxxVector<u32>), |vector_values| {
         Constructor::constructor(
             (vector_values.clone()),
             (
@@ -2182,7 +2182,7 @@ pub fn test_stable_containers_58() {
             }),
         }
     };
-    object!(ps, CxxVector<Pair_60>, |ps| Constructor::constructor(
+    object!(ps, (CxxVector<Pair_60>), |ps| Constructor::constructor(
         (ps.clone()),
         (
             2_usize,
@@ -2247,7 +2247,7 @@ pub fn test_stable_containers_58() {
             }),
         }
     });
-    object!(g, CxxVector<CxxVector<i32>>, |g| {
+    object!(g, (CxxVector<CxxVector<i32>>), |g| {
         temporary!(__tmp_150: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (g.clone()),
@@ -2320,8 +2320,9 @@ pub fn test_stable_containers_58() {
         nested,
         indirect
     );
-    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
-        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v.as_pointer()).bind_lvalue(),
+    )));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
             Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
