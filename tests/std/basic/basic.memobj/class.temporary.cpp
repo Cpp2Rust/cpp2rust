@@ -2,7 +2,6 @@
 #include <algorithm>
 #include <cassert>
 #include <initializer_list>
-#include <string>
 #include <utility>
 #include <vector>
 
@@ -193,9 +192,9 @@ void test() {
 // created, so a pointer into it stays valid until then.
 namespace p4_pointer_into_argument_temporary {
 struct Text {
-  std::string chars;
-  Text(const char *chars) : chars(chars) {}
-  const char *data() const { return chars.c_str(); }
+  std::vector<char> chars;
+  Text(const char *chars) : chars(chars, chars + 6) {}
+  const char *data() const { return chars.data(); }
 };
 
 const char *data_of(const Text &text) { return text.data(); }
