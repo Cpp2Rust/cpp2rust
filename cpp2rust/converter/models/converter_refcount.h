@@ -435,6 +435,9 @@ private:
   std::string TemporaryValue(clang::Expr *init,
                              clang::QualType bound_type) override;
 
+  std::string TemporaryReferencePointer(std::string pointer,
+                                        clang::QualType type) override;
+
   std::string TemporaryPointer(std::string_view name, clang::QualType type,
                                bool is_static) override;
 

@@ -64,6 +64,14 @@ fn guard(name: &Ident, is_unsafe: bool) -> TokenStream2 {
     }
 }
 
+fn reference(name: &Ident, is_unsafe: bool) -> TokenStream2 {
+    if is_unsafe {
+        quote!(&mut #name)
+    } else {
+        quote!(::libcc2rs::AsPointer::as_pointer(&#name))
+    }
+}
+
 pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let temporary = parse_macro_input!(input as Temporary);
     match temporary {
@@ -78,17 +86,25 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         Temporary::Construct { name, construct } => {
             let dtor = format_ident!("{}_dtor", name, span = name.span());
             let guard = guard(&name, is_unsafe);
+            let reference = reference(&name, is_unsafe);
             quote! {
-                #construct;
-                #dtor = ::core::option::Option::Some(#guard);
+                {
+                    #construct;
+                    #dtor = ::core::option::Option::Some(#guard);
+                    #reference
+                }
             }
         }
         Temporary::Assign { name, value } => {
             let dtor = format_ident!("{}_dtor", name, span = name.span());
             let guard = guard(&name, is_unsafe);
+            let reference = reference(&name, is_unsafe);
             quote! {
-                #name = #value;
-                #dtor = ::core::option::Option::Some(#guard);
+                {
+                    #name = #value;
+                    #dtor = ::core::option::Option::Some(#guard);
+                    #reference
+                }
             }
         }
     }

@@ -559,6 +559,17 @@ std::string ConverterRefCount::TemporaryPointer(std::string_view name,
          (is_static ? ".with(Value::as_pointer)" : ".as_pointer()");
 }
 
+std::string ConverterRefCount::TemporaryReferencePointer(std::string pointer,
+                                                         clang::QualType type) {
+  if (type->isConstantArrayType()) {
+    if (isObject()) {
+      object_shape_ = ObjectShape::Whole;
+    }
+    return std::format("{}.decay()", pointer);
+  }
+  return pointer;
+}
+
 std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
   std::string str;
   if (auto elems = Mapper::Elems(*this, type.getUnqualifiedType())) {

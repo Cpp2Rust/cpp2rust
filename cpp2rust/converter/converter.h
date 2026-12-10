@@ -1495,14 +1495,17 @@ protected:
     std::string name;
     std::string binding;
     std::string ref;
+    std::string expression;
 
     std::string Expression() const {
+      if (!expression.empty()) {
+        return expression;
+      }
       return binding.empty() ? ref : std::format("{{ {} {} }}", binding, ref);
     }
   };
 
-  Temporary CreateTemporary(clang::Expr *init, clang::QualType bound_type,
-                            bool place = false);
+  Temporary CreateTemporary(clang::Expr *init, clang::QualType bound_type);
 
   virtual std::string TemporaryType(clang::QualType type);
 
@@ -1511,6 +1514,9 @@ protected:
 
   virtual std::string TemporaryPointer(std::string_view name,
                                        clang::QualType type, bool is_static);
+
+  virtual std::string TemporaryReferencePointer(std::string pointer,
+                                                clang::QualType type);
 
   std::string
   ConvertPointer(clang::Expr *expr,

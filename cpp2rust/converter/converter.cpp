@@ -305,8 +305,7 @@ std::string Converter::ConvertElementPtr(clang::Expr *arg) {
 }
 
 Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
-                                                clang::QualType bound_type,
-                                                bool place) {
+                                                clang::QualType bound_type) {
   bool extended = IsExtendedTemporary(init->IgnoreImpCasts());
   auto *declarations =
       extended ? materialized_temp_bindings_ : full_expression_temporaries_;
@@ -318,7 +317,6 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
   bool outer_borrows = std::exchange(borrows_, false);
   if (auto *placement = GetTemporaryPlacementInitializer(ctx_, init, type);
       placement && !is_static) {
-    assert(!place);
     Buffer buf(*this);
     ConvertIntoStorage(const_cast<clang::Expr *>(placement),
                        GetPlacementReceiver(name));
@@ -326,18 +324,16 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
         std::format("temporary!({}: {} = {});", name,
                     PlacementStorageType(type), PlacementStorageValue(type));
     temporary.binding =
-        std::format("temporary!({}, {});", name, std::move(buf).str());
+        std::format("temporary!({}, {})", name, std::move(buf).str());
   } else {
-    auto storage_type =
-        place ? Converter::TemporaryType(type) : TemporaryType(type);
-    auto value = place ? Converter::TemporaryValue(init, bound_type)
-                       : TemporaryValue(init, bound_type);
-    std::string static_mut = place || *keyword_mut_ ? "mut " : "";
+    auto storage_type = TemporaryType(type);
+    auto value = TemporaryValue(init, bound_type);
+    std::string static_mut = *keyword_mut_ ? "mut " : "";
     if (is_static) {
-      value = std::format("{{ let __static = {}; "
+      value = std::format("{{ let __static: {} = {}; "
                           "libcc2rs::register_static_destructor(|| {}); "
                           "__static }}",
-                          value, StaticDestructorCall(name));
+                          storage_type, value, StaticDestructorCall(name));
     }
     if (is_static && LazyStaticInit()) {
       *declarations += std::format(
@@ -353,11 +349,14 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
                                    storage_type, value);
     } else {
       *declarations += std::format("temporary!({}: {});", name, storage_type);
-      temporary.binding = std::format("temporary!({} = {});", name, value);
+      temporary.binding = std::format("temporary!({} = {})", name, value);
     }
   }
-  temporary.ref = place ? Converter::TemporaryPointer(name, type, is_static)
-                        : TemporaryPointer(name, type, is_static);
+  temporary.ref = TemporaryPointer(name, type, is_static);
+  if (!is_static) {
+    temporary.expression = TemporaryReferencePointer(temporary.binding, type);
+    temporary.binding += ';';
+  }
   borrows_ = outer_borrows;
   return temporary;
 }
@@ -377,6 +376,11 @@ std::string Converter::TemporaryPointer(std::string_view name, clang::QualType,
                                         bool is_static) {
   return is_static ? std::format("& mut *& raw mut {}", name)
                    : std::format("& mut {}", name);
+}
+
+std::string Converter::TemporaryReferencePointer(std::string pointer,
+                                                 clang::QualType) {
+  return pointer;
 }
 
 std::string Converter::ConvertLValue(clang::Expr *expr) {
@@ -712,7 +716,13 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
   auto start = rs_code_->size();
   bool registers_destructor = NeedsStaticDestructor(decl);
   if (registers_destructor) {
-    StrCat("{ let __static = ");
+    std::string type;
+    {
+      Buffer buf(*this);
+      Convert(decl->getType());
+      type = std::move(buf).str();
+    }
+    StrCat(std::format("{{ let __static: {} = ", type));
   }
   if (decl->hasInit()) {
     ScopedValue constant(constant_evaluated_,
@@ -1942,10 +1952,7 @@ bool Converter::VisitMaterializeTemporaryExpr(
   if (isFreshRValue() || (!extended && !full_expression_temporaries_)) {
     return true;
   }
-  bool pointer = isAddrOf();
-  if (!pointer &&
-      (GetTemporaryPlacementInitializer(ctx_, expr, expr->getType()) ||
-       TemporaryNeedsDestructor(expr->getType()))) {
+  if (!isAddrOf()) {
     if (isLValue()) {
       EmitPointee(std::format("({})", ConvertFreshPointer(expr)),
                   expr->getType(), /*fresh=*/true);
@@ -1955,18 +1962,8 @@ bool Converter::VisitMaterializeTemporaryExpr(
     SetValueFreshness(expr->getType());
     return false;
   }
-  auto temporary =
-      CreateTemporary(expr, ctx_.getLValueReferenceType(expr->getType()),
-                      /*place=*/!pointer);
-  if (pointer) {
-    EmitFresh(temporary.Expression());
-  } else {
-    // A borrowed owning value needs a place, not a moved-out value or another
-    // model allocation around the owner.
-    PushParen paren(*this);
-    StrCat("*", temporary.Expression());
-    SetValueFreshness(expr->getType());
-  }
+  EmitFresh(CreateTemporary(expr, ctx_.getLValueReferenceType(expr->getType()))
+                .Expression());
   return false;
 }
 
