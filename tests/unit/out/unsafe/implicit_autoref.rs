@@ -36,22 +36,22 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v))
     });
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_0 = 10;
+                temporary!(__tmp_0 = 10);
                 &mut __tmp_0
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_1 = 20;
+                temporary!(__tmp_1 = 20);
                 &mut __tmp_1
             })
             .bind_rvalue(),
@@ -62,22 +62,22 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::element((p).bind_lvalue(), 1_usize)) = 30;
     object!(h, Holder::constructor_1());
     {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut h).v).bind_lvalue(),
             ({
-                __tmp_2 = 40;
+                temporary!(__tmp_2 = 40);
                 &mut __tmp_2
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut h).v).bind_lvalue(),
             ({
-                __tmp_3 = 50;
+                temporary!(__tmp_3 = 50);
                 &mut __tmp_3
             })
             .bind_rvalue(),

@@ -45,9 +45,9 @@ pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let n: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         match ({
-            __tmp_1 = Rc::new(RefCell::new(1));
+            temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
             __tmp_1.as_pointer()
         },)
         {
@@ -60,10 +60,10 @@ pub fn test_1() {
         (m.as_pointer()).bind_rvalue(),
     );
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         assert!(
             ((match ({
-                __tmp_3 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
                 __tmp_3.as_pointer()
             },)
             {
@@ -85,9 +85,9 @@ pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub fn test_2() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_5: Value<i32>;
+        temporary!(__tmp_5: Value<i32 >);
         match ({
-            __tmp_5 = Rc::new(RefCell::new(1));
+            temporary!(__tmp_5 = Rc::new(RefCell::new(1)));
             __tmp_5.as_pointer()
         },)
         {
@@ -96,10 +96,10 @@ pub fn test_2() {
         .write(2)
     };
     {
-        let mut __tmp_7: Value<i32>;
+        temporary!(__tmp_7: Value<i32 >);
         assert!(
             ((match ({
-                __tmp_7 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_7 = Rc::new(RefCell::new(1)));
                 __tmp_7.as_pointer()
             },)
             {

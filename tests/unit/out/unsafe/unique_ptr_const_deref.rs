@@ -43,16 +43,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     {
-        let mut __tmp_1: i32;
-        let mut __tmp_0: Option<Box<i32>>;
+        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_0: Option<Box<i32>> );
         {
             h.val = (*{
-                __tmp_0 = Some(Box::new(
-                    (*{
-                        __tmp_1 = 10;
-                        &mut __tmp_1
-                    }),
-                ));
+                temporary!(
+                    __tmp_0 = Some(Box::new(
+                        (*{
+                            temporary!(__tmp_1 = 10);
+                            &mut __tmp_1
+                        })
+                    ))
+                );
                 &mut __tmp_0
             })
             .take();

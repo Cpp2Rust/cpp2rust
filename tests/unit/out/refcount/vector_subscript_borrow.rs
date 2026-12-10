@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static next_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static next_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(next_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn bump_1(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
     {
@@ -21,13 +27,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         Constructor::constructor(
             (v.clone()),
             (
                 4_usize,
                 ({
-                    __tmp_0 = Rc::new(RefCell::new(1));
+                    temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
                     __tmp_0.as_pointer()
                 })
                 .bind_lvalue_const(),

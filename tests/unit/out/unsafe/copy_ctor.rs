@@ -7,7 +7,15 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(
     TypeTraits,
@@ -253,10 +261,13 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
     {
-        let mut __tmp_0: Counted = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: Counted  = ZeroInitialization::zero_init());
         assert!(
             (({
-                Counted::constructor_2(&raw mut __tmp_0, LvalueRef::bind(&a));
+                temporary!(
+                    __tmp_0,
+                    Counted::constructor_2(&raw mut __tmp_0, LvalueRef::bind(&a))
+                );
                 by_value_2(ParameterObject::bind(&mut __tmp_0))
             }) == (1))
         )
@@ -353,11 +364,11 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut selfs).bind_lvalue(), 2_usize);
     {
-        let mut __tmp_1: SelfPtr = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: SelfPtr  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut selfs).bind_lvalue(),
             ({
-                SelfPtr::constructor_1(&raw mut __tmp_1);
+                temporary!(__tmp_1, SelfPtr::constructor_1(&raw mut __tmp_1));
                 &mut __tmp_1
             })
             .bind_rvalue(),
@@ -380,11 +391,11 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut temps).bind_lvalue(), 1_usize);
     {
-        let mut __tmp_2: Counted = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: Counted  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut temps).bind_lvalue(),
             ({
-                Counted::constructor_1(&raw mut __tmp_2, 30);
+                temporary!(__tmp_2, Counted::constructor_1(&raw mut __tmp_2, 30));
                 &mut __tmp_2
             })
             .bind_rvalue(),

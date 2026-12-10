@@ -18,34 +18,34 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v))
     });
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_0 = 4;
+                temporary!(__tmp_0 = 4);
                 &mut __tmp_0
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_1 = 7;
+                temporary!(__tmp_1 = 7);
                 &mut __tmp_1
             })
             .bind_rvalue(),
         )
     };
     let mut it: RandomAccessIterator<i32> = {
-        let mut __tmp_5: i32;
+        temporary!(__tmp_5: i32 );
         match (
             { CxxVector::begin((&mut v).bind_lvalue()) },
             { CxxVector::end((&mut v).bind_lvalue()) },
             ({
-                __tmp_5 = 7;
+                temporary!(__tmp_5 = 7);
                 &mut __tmp_5
             } as *const i32),
         ) {
@@ -67,11 +67,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_6: RandomAccessIterator<i32>;
+        temporary!(__tmp_6: RandomAccessIterator<i32> );
         assert!(NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
             ({
-                __tmp_6 = CxxVector::end((&mut v).bind_lvalue());
+                temporary!(__tmp_6 = CxxVector::end((&mut v).bind_lvalue()));
                 &mut __tmp_6
             })
             .bind_lvalue_const()
@@ -79,14 +79,14 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     {
-        let mut __tmp_8: RandomAccessIterator<i32>;
+        temporary!(__tmp_8: RandomAccessIterator<i32> );
         {
             let mut __tmp_7 = { CxxVector::begin((&mut v).bind_lvalue()) };
             let mut __n: isize = 0;
             Subtraction::subtraction(
                 &raw mut __n,
                 (&(*{
-                    __tmp_8 = CxxVector::end((&mut v).bind_lvalue());
+                    temporary!(__tmp_8 = CxxVector::end((&mut v).bind_lvalue()));
                     &mut __tmp_8
                 }))
                     .bind_lvalue_const(),
@@ -105,14 +105,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_10: RandomAccessIterator<i32>;
+        temporary!(__tmp_10: RandomAccessIterator<i32> );
         {
             let mut __tmp_9 = { CxxVector::begin((&mut v).bind_lvalue()) };
             let mut __n: isize = 0;
             Subtraction::subtraction(
                 &raw mut __n,
                 (&(*{
-                    __tmp_10 = CxxVector::end((&mut v).bind_lvalue());
+                    temporary!(__tmp_10 = CxxVector::end((&mut v).bind_lvalue()));
                     &mut __tmp_10
                 }))
                     .bind_lvalue_const(),

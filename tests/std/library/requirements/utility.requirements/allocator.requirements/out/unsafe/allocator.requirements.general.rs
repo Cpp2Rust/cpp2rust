@@ -55,10 +55,10 @@ pub unsafe fn test_1() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     let mut n: Map<i32, (i32, i32)> = Map::new();
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         (*m.subscript_move(
             {
-                __tmp_0 = 1;
+                temporary!(__tmp_0 = 1);
                 &mut __tmp_0
             },
             || 0_i32,
@@ -69,11 +69,11 @@ pub unsafe fn test_1() {
         &mut *(&mut n).bind_lvalue().as_ptr()
     };
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         assert!(
             ((*n.subscript_move(
                 {
-                    __tmp_1 = 1;
+                    temporary!(__tmp_1 = 1);
                     &mut __tmp_1
                 },
                 || 0_i32
@@ -90,21 +90,21 @@ pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub unsafe fn test_2() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         (*m.subscript_move(
             {
-                __tmp_2 = 1;
+                temporary!(__tmp_2 = 1);
                 &mut __tmp_2
             },
             || 0_i32,
         )) = 2
     };
     {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         assert!(
             ((*m.subscript_move(
                 {
-                    __tmp_3 = 1;
+                    temporary!(__tmp_3 = 1);
                     &mut __tmp_3
                 },
                 || 0_i32

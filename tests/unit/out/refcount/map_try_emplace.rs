@@ -7,16 +7,40 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static calls_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(calls_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static made_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static made_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(made_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static copies_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_3: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(moves_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
@@ -92,58 +116,87 @@ pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {
     return (counter).clone();
 }
 thread_local!(
-    pub static global_map_6: Value<Map<i32, (Value<i32>, Value<i32>)>> =
-        Rc::new(RefCell::new(Map::new()));
+    pub static global_map_6: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
+        let __static = Rc::new(RefCell::new(Map::new()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_map_6.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static global_key_7: Value<i32> = Rc::new(RefCell::new(0));
+    pub static global_key_7: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_key_7.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static global_counter_8: Value<i32> = Rc::new(RefCell::new(0));
+    pub static global_counter_8: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_counter_8.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static seed_9: Value<i32> = Rc::new(RefCell::new({
-        ({
-            (*global_map_6.with(Value::clone).borrow_mut())
-                .subscript(global_key_7.with(|v| v.as_pointer()), || 0_i32)
-        })
-        .write(10);
-        0
-    }));
+    pub static seed_9: Value<i32> = {
+        let __static = Rc::new(RefCell::new({
+            ({
+                (*global_map_6.with(Value::clone).borrow_mut())
+                    .subscript(global_key_7.with(|v| v.as_pointer()), || 0_i32)
+            })
+            .write(10);
+            0
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(seed_9.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
     pub static global_hit_10: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match ({
-            let __tmp_1 = global_counter_8.with(|v| v.as_pointer());
-            __tmp_1.with_mut(|__v| {
-                __v.prefix_inc();
-            });
-            __tmp_1
-        },)
-        {
-            (__tmp_0,) => {
-                let (__it, __inserted) = Map::emplace(
-                    global_map_6.with(|v| v.as_pointer()),
-                    &global_key_7.with(|v| v.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed(
-                                global_key_7.with(|v| v.as_pointer()).clone(),
-                            ))),
-                            Rc::new(RefCell::new((__tmp_0.read()))),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
-        },
-    ));
+    )> = {
+        let __static = Rc::new(RefCell::new(
+            match ({
+                let __tmp_1 = global_counter_8.with(|v| v.as_pointer());
+                __tmp_1.with_mut(|__v| {
+                    __v.prefix_inc();
+                });
+                __tmp_1
+            },)
+            {
+                (__tmp_0,) => {
+                    let (__it, __inserted) = Map::emplace(
+                        global_map_6.with(|v| v.as_pointer()),
+                        &global_key_7.with(|v| v.as_pointer()),
+                        || {
+                            (
+                                Rc::new(RefCell::new(copy_constructed(
+                                    global_key_7.with(|v| v.as_pointer()).clone(),
+                                ))),
+                                Rc::new(RefCell::new((__tmp_0.read()))),
+                            )
+                        },
+                    );
+                    (
+                        Rc::new(RefCell::new(__it)),
+                        Rc::new(RefCell::new(__inserted)),
+                    )
+                }
+            },
+        ));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_hit_10.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -216,13 +269,16 @@ fn main_0() -> i32 {
                                                         >,
                                                         Value<bool>,
                                                     )> = Rc::new(RefCell::new({
-                                                        let mut __tmp_3: Value<i32>;
+                                                        temporary!(__tmp_3: Value<i32 >);
                                                         if (post != 0) {
                                                             match ({
-                                                                __tmp_3 = Rc::new(RefCell::new(
-                                                                    (*counter.borrow_mut())
-                                                                        .postfix_inc(),
-                                                                ));
+                                                                temporary!(
+                                                                    __tmp_3 =
+                                                                        Rc::new(RefCell::new(
+                                                                            (*counter.borrow_mut())
+                                                                                .postfix_inc()
+                                                                        ))
+                                                                );
                                                                 __tmp_3.as_pointer()
                                                             },)
                                                             {
@@ -289,13 +345,8 @@ fn main_0() -> i32 {
                                                             != 0
                                                     };
                                                     let mut found: bool = {
-                                                        let mut __tmp_6: Value<
-                                                            BidirectionalIterator<(
-                                                                Value<i32>,
-                                                                Value<i32>,
-                                                            )>,
-                                                        >;
-                                                        Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const(), ({ __tmp_6 = Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )); __tmp_6.as_pointer() }).bind_lvalue_const())
+                                                        temporary!(__tmp_6: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> >);
+                                                        Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const(), ({ temporary!(__tmp_6 = Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) ))); __tmp_6.as_pointer() }).bind_lvalue_const())
                                                     };
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
@@ -369,9 +420,9 @@ fn main_0() -> i32 {
     let items: Value<Map<i32, (Value<i32>, Value<Item>)>> = Rc::new(RefCell::new(Map::new()));
     let key: Value<i32> = Rc::new(RefCell::new(0));
     {
-        let mut __tmp_8: Value<i32>;
+        temporary!(__tmp_8: Value<i32 >);
         match ({
-            __tmp_8 = Rc::new(RefCell::new(10));
+            temporary!(__tmp_8 = Rc::new(RefCell::new(10)));
             __tmp_8.as_pointer()
         },)
         {
@@ -593,9 +644,9 @@ fn main_0() -> i32 {
     (*key.borrow_mut()) = 0;
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     {
-        let mut __tmp_14: Value<i32>;
+        temporary!(__tmp_14: Value<i32 >);
         match ({
-            __tmp_14 = Rc::new(RefCell::new(5));
+            temporary!(__tmp_14 = Rc::new(RefCell::new(5)));
             __tmp_14.as_pointer()
         },)
         {
@@ -627,9 +678,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<RefItem>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let mut __tmp_17: Value<i32>;
+        temporary!(__tmp_17: Value<i32 >);
         match (({ reference_5(counter.as_pointer()) }), {
-            __tmp_17 = Rc::new(RefCell::new(2));
+            temporary!(__tmp_17 = Rc::new(RefCell::new(2)));
             __tmp_17.as_pointer()
         }) {
             (__tmp_15, __tmp_16) => {
@@ -667,9 +718,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<RefItem>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let mut __tmp_20: Value<i32>;
+        temporary!(__tmp_20: Value<i32 >);
         match (({ reference_5(counter.as_pointer()) }), {
-            __tmp_20 = Rc::new(RefCell::new(2));
+            temporary!(__tmp_20 = Rc::new(RefCell::new(2)));
             __tmp_20.as_pointer()
         }) {
             (__tmp_18, __tmp_19) => {
@@ -734,9 +785,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_22: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_22: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match ({
-            Item::constructor_2(__tmp_22.as_pointer(), 30);
+            temporary!(__tmp_22, Item::constructor_2(__tmp_22.as_pointer(), 30));
             __tmp_22.as_pointer()
         },)
         {
@@ -778,9 +829,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_24: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_24: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match ({
-            Item::constructor_2(__tmp_24.as_pointer(), 40);
+            temporary!(__tmp_24, Item::constructor_2(__tmp_24.as_pointer(), 40));
             __tmp_24.as_pointer()
         },)
         {

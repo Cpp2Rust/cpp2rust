@@ -29,11 +29,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S, |s| {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         S::constructor_1(
             s,
             LvalueRef::bind({
-                __tmp_0 = 5;
+                temporary!(__tmp_0 = 5);
                 &mut __tmp_0
             }),
         )

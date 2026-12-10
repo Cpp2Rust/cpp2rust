@@ -148,34 +148,38 @@ fn main_0() -> i32 {
     let y: Value<i32> = Rc::new(RefCell::new(1));
     assert!((({ S::take_6(s.as_pointer(), y.as_pointer(),) }) == 102));
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         assert!(
             (({
-                __tmp_0 = Rc::new(RefCell::new(5));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
                 S::take_7(s.as_pointer(), __tmp_0.as_pointer())
             }) == 107)
         )
     };
     {
-        let mut __tmp_1: Value<(Value<i32>, Value<i32>)>;
+        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) >);
         assert!(
             (({
-                __tmp_1 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(1)),
-                    Rc::new(RefCell::new(2)),
-                )));
+                temporary!(
+                    __tmp_1 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2))
+                    )))
+                );
                 S::pick_8(s.as_pointer(), ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 101)
         )
     };
     {
-        let mut __tmp_2: Value<(Value<i32>, Value<i64>)>;
+        temporary!(__tmp_2: Value<(Value<i32>, Value<i64>) >);
         assert!(
             (({
-                __tmp_2 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(1)),
-                    Rc::new(RefCell::new(2_i64)),
-                )));
+                temporary!(
+                    __tmp_2 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2_i64))
+                    )))
+                );
                 S::pick_9(s.as_pointer(), ParameterObject::bind(__tmp_2.as_pointer()))
             }) == 102)
         )
@@ -185,13 +189,15 @@ fn main_0() -> i32 {
     assert!((({ S::apply_12(s.as_pointer(), FnPtr::<fn(i32) -> i32>::new(twice_2), 3,) }) == 106));
     let c: Value<i32> = Rc::new(RefCell::new(3));
     {
-        let mut __tmp_3: Value<(Value<i32>, Value<i64>)>;
+        temporary!(__tmp_3: Value<(Value<i32>, Value<i64>) >);
         assert!(
             (({
-                __tmp_3 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(1)),
-                    Rc::new(RefCell::new(2_i64)),
-                )));
+                temporary!(
+                    __tmp_3 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2_i64))
+                    )))
+                );
                 S::combine_13(
                     s.as_pointer(),
                     __tmp_3.as_pointer(),
@@ -204,13 +210,15 @@ fn main_0() -> i32 {
     };
     let z: Value<i32> = Rc::new(RefCell::new(1));
     {
-        let mut __tmp_4: Value<(Value<i32>, Value<i32>)>;
+        temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) >);
         assert!(
             (({
-                __tmp_4 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(1)),
-                    Rc::new(RefCell::new(2)),
-                )));
+                temporary!(
+                    __tmp_4 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2))
+                    )))
+                );
                 S::combine_14(
                     s.as_pointer(),
                     __tmp_4.as_pointer(),

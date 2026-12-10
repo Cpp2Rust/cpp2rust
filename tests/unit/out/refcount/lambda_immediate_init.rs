@@ -31,14 +31,16 @@ impl Default for S {
             S {
                 j: 10,
                 k: {
-                    let mut __tmp_0: FnPtr<fn() -> i32>;
+                    temporary!(__tmp_0: FnPtr<fn() -> i32 > );
                     (({
                         (*{
-                            __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                                {
-                                    return 3;
-                                }
-                            });
+                            temporary!(
+                                __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                    {
+                                        return 3;
+                                    }
+                                })
+                            );
                             &mut __tmp_0
                         })
                         .call()
@@ -49,33 +51,41 @@ impl Default for S {
     }
 }
 thread_local!(
-    pub static g_1: Value<i32> = Rc::new(RefCell::new(
-        ({
-            let mut __tmp_1: FnPtr<fn() -> i32>;
+    pub static g_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(
             ({
-                (*{
-                    __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        {
-                            let mut s: i32 = 0;
-                            {
-                                let mut i: i32 = 1;
-                                'loop_: while (i <= 4) {
-                                    'for_body: {
-                                        s += i;
+                temporary!(__tmp_1: FnPtr<fn() -> i32 > );
+                ({
+                    (*{
+                        temporary!(
+                            __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                {
+                                    let mut s: i32 = 0;
+                                    {
+                                        let mut i: i32 = 1;
+                                        'loop_: while (i <= 4) {
+                                            'for_body: {
+                                                s += i;
+                                            }
+                                            i.postfix_inc();
+                                        }
                                     }
-                                    i.postfix_inc();
+                                    return s;
                                 }
-                            }
-                            return s;
-                        }
-                    });
-                    &mut __tmp_1
+                            })
+                        );
+                        &mut __tmp_1
+                    })
+                    .call()
                 })
-                .call()
             })
-        })
-        .clone(),
-    ));
+            .clone(),
+        ));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(g_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -83,17 +93,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let mut __tmp_2: FnPtr<fn() -> i32>;
+        temporary!(__tmp_2: FnPtr<fn() -> i32 > );
         assert!(
             (({
                 pick_0(
                     ({
                         (*{
-                            __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                                {
-                                    return 237;
-                                }
-                            });
+                            temporary!(
+                                __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                    {
+                                        return 237;
+                                    }
+                                })
+                            );
                             &mut __tmp_2
                         })
                         .call()
@@ -109,17 +121,19 @@ fn main_0() -> i32 {
     assert!((g_1.with(|rc| *rc.borrow()) == 10));
     let a: Value<i32> = Rc::new(RefCell::new(2));
     let mut c: i32 = ({
-        let mut __tmp_3: FnPtr<fn() -> i32>;
+        temporary!(__tmp_3: FnPtr<fn() -> i32 > );
         ({
             (*{
-                __tmp_3 = lambda!(
-                    {
-                        let a: Ptr<i32> = a.as_pointer();
-                    },
-                    || -> i32 {
-                        a.with_mut(|__v| __v.postfix_inc());
-                        return ((a.read()) * 10);
-                    }
+                temporary!(
+                    __tmp_3 = lambda!(
+                        {
+                            let a: Ptr<i32> = a.as_pointer();
+                        },
+                        || -> i32 {
+                            a.with_mut(|__v| __v.postfix_inc());
+                            return ((a.read()) * 10);
+                        }
+                    )
                 );
                 &mut __tmp_3
             })

@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static c_0: Value<usize> = Rc::new(RefCell::new(5_usize));
+    pub static c_0: Value<usize> = {
+        let __static = Rc::new(RefCell::new(5_usize));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(c_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15,7 +21,13 @@ thread_local!(
 #[byte_size(1)]
 pub struct S {}
 thread_local!(
-    pub static table_size_1: Value<usize> = Rc::new(RefCell::new(256_usize));
+    pub static table_size_1: Value<usize> = {
+        let __static = Rc::new(RefCell::new(256_usize));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(table_size_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

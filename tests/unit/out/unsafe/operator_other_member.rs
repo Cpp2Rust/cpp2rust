@@ -75,10 +75,10 @@ unsafe fn main_0() -> i32 {
     assert!(((S::operator_call_2(&raw const s, 1,)) == (4)));
     assert!(((S::operator_call_3(&raw const s, 1, 2,)) == (6)));
     {
-        let mut __tmp_0: S;
+        temporary!(__tmp_0: S );
         assert!(
             (((*{
-                __tmp_0 = (S::operator_comma(&raw const s, &t));
+                temporary!(__tmp_0 = (S::operator_comma(&raw const s, &t,)));
                 &mut __tmp_0
             })
             .v) == (34))
@@ -99,22 +99,22 @@ unsafe fn main_0() -> i32 {
     let mut st: Static = <Static>::default();
     assert!(((Static::operator_call(6, 7,)) == (42)));
     {
-        let mut __tmp_1: S;
+        temporary!(__tmp_1: S );
         assert!(
             ((S::operator_call_1(
                 &(*{
-                    __tmp_1 = S { v: 5 };
+                    temporary!(__tmp_1 = S { v: 5 });
                     &mut __tmp_1
                 }),
             )) == (5))
         )
     };
     {
-        let mut __tmp_2: S;
+        temporary!(__tmp_2: S );
         assert!(
             ((S::operator_call_3(
                 &(*{
-                    __tmp_2 = S { v: 5 };
+                    temporary!(__tmp_2 = S { v: 5 });
                     &mut __tmp_2
                 }),
                 1,

@@ -68,7 +68,13 @@ pub fn test_1() {
     assert!(({ (*obj.borrow()).second } == 6));
 }
 thread_local!(
-    pub static pm_2: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
+    pub static pm_2: Value<DataMemberPointer> = {
+        let __static = Rc::new(RefCell::new(DataMemberPointer::null()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(pm_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

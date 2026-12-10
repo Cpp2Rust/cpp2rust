@@ -13,9 +13,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         match ({
-            __tmp_1 = Rc::new(RefCell::new(1));
+            temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
             __tmp_1.as_pointer()
         },)
         {
@@ -25,9 +25,9 @@ fn main_0() -> i32 {
     };
     object!(b, Map<i32, (Value<i32>, Value<i32>)> , |b| CopyConstructible::copy_constructor((b.clone()), a .as_pointer() .bind_lvalue_const()) );
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         match ({
-            __tmp_3 = Rc::new(RefCell::new(1));
+            temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
             __tmp_3.as_pointer()
         },)
         {
@@ -36,10 +36,10 @@ fn main_0() -> i32 {
         .write(20)
     };
     {
-        let mut __tmp_5: Value<i32>;
+        temporary!(__tmp_5: Value<i32 >);
         assert!(
             ((match ({
-                __tmp_5 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_5 = Rc::new(RefCell::new(1)));
                 __tmp_5.as_pointer()
             },)
             {
@@ -53,9 +53,9 @@ fn main_0() -> i32 {
     };
     let x: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_7: Value<i32>;
+        temporary!(__tmp_7: Value<i32 >);
         match ({
-            __tmp_7 = Rc::new(RefCell::new(2));
+            temporary!(__tmp_7 = Rc::new(RefCell::new(2)));
             __tmp_7.as_pointer()
         },)
         {
@@ -65,9 +65,9 @@ fn main_0() -> i32 {
     };
     object!(y, Map<i32, (Value<i32>, Value<i32>)> , |y| CopyConstructible::copy_constructor((y.clone()), x .as_pointer() .bind_lvalue_const()) );
     {
-        let mut __tmp_9: Value<i32>;
+        temporary!(__tmp_9: Value<i32 >);
         match ({
-            __tmp_9 = Rc::new(RefCell::new(2));
+            temporary!(__tmp_9 = Rc::new(RefCell::new(2)));
             __tmp_9.as_pointer()
         },)
         {
@@ -76,10 +76,10 @@ fn main_0() -> i32 {
         .write(4)
     };
     {
-        let mut __tmp_11: Value<i32>;
+        temporary!(__tmp_11: Value<i32 >);
         assert!(
             ((match ({
-                __tmp_11 = Rc::new(RefCell::new(2));
+                temporary!(__tmp_11 = Rc::new(RefCell::new(2)));
                 __tmp_11.as_pointer()
             },)
             {

@@ -37,13 +37,15 @@ pub fn run_1(mut h: Ptr<S>) {
     ({ add_0((field_ptr!(h, v)), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<CxxVector<i32>> = (field_ptr!(h, v));
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             ((pv).clone()).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(
-                    ((CxxVector::size(((pv).clone()).bind_lvalue_const())) as i32),
-                ));
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(
+                        ((CxxVector::size(((pv).clone()).bind_lvalue_const())) as i32)
+                    ))
+                );
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),

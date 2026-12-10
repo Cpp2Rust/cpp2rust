@@ -52,19 +52,19 @@ impl Pair {
 }
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     let mut x1: Option<Value<i32>> = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_0 = 0;
+                temporary!(__tmp_0 = 0);
                 &mut __tmp_0
             }),
         )))
     };
     let mut x2: Option<Value<i32>> = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_1 = 0;
+                temporary!(__tmp_1 = 0);
                 &mut __tmp_1
             }),
         )))
@@ -89,19 +89,19 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     let mut x3: Option<Value<i32>> = {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_3 = 10;
+                temporary!(__tmp_3 = 10);
                 &mut __tmp_3
             }),
         )))
     };
     let mut x4: Option<Value<i32>> = {
-        let mut __tmp_4: i32;
+        temporary!(__tmp_4: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_4 = 20;
+                temporary!(__tmp_4 = 20);
                 &mut __tmp_4
             }),
         )))
@@ -259,10 +259,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut x: Option<Value<i32>> = {
-        let mut __tmp_5: i32;
+        temporary!(__tmp_5: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_5 = 0;
+                temporary!(__tmp_5 = 0);
                 &mut __tmp_5
             }),
         )))
@@ -273,10 +273,10 @@ fn main_0() -> i32 {
         })))));
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
     {
-        let mut __tmp_6: Value<Option<Value<SafePointer>>>;
+        temporary!(__tmp_6: Value<Option<Value<SafePointer>> >);
         assert!(
             (({
-                __tmp_6 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take()));
+                temporary!(__tmp_6 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
                 Consume_1(ParameterObject::bind(__tmp_6.as_pointer()))
             }) == 60)
         )

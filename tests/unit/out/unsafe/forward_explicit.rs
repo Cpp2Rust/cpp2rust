@@ -73,9 +73,12 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (5)));
     object!(b, Tracked::constructor_1(6));
     object!(moved, Tracked, |moved| {
-        let mut __tmp_0: Tracked = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: Tracked  = ZeroInitialization::zero_init());
         ({
-            Tracked::constructor_3(&raw mut __tmp_0, RvalueRef::bind(&mut b));
+            temporary!(
+                __tmp_0,
+                Tracked::constructor_3(&raw mut __tmp_0, RvalueRef::bind(&mut b))
+            );
             copy_or_move_into_param_4(moved, ParameterObject::bind(&mut __tmp_0))
         })
     });
@@ -85,9 +88,12 @@ unsafe fn main_0() -> i32 {
     assert!(((b.v) == (0)));
     object!(c, Tracked::constructor_1(7));
     object!(copied, Tracked, |copied| {
-        let mut __tmp_1: Tracked = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: Tracked  = ZeroInitialization::zero_init());
         ({
-            Tracked::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&c));
+            temporary!(
+                __tmp_1,
+                Tracked::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&c))
+            );
             copy_or_move_into_param_4(copied, ParameterObject::bind(&mut __tmp_1))
         })
     });

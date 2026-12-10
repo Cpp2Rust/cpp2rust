@@ -24,8 +24,15 @@ impl Table {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(i) as usize];
     }
 }
-pub static mut table_0: std::cell::LazyCell<[i32; 3]> =
-    std::cell::LazyCell::new(|| unsafe { [7, 8, 9] });
+pub static mut table_0: std::cell::LazyCell<[i32; 3]> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = [7, 8, 9];
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut table_0))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

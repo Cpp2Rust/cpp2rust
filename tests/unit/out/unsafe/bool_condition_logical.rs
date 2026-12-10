@@ -11,7 +11,15 @@ pub type Code = u32;
 pub const Code_CODE_OK: Code = 0;
 pub const Code_CODE_ERR: Code = 1;
 pub const Code_CODE_FATAL: Code = 2;
-pub static mut side_effect_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut side_effect_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0))
+        });
+        __static
+    }
+});
 pub unsafe fn observe_1(mut v: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0)).prefix_inc();
     return v;

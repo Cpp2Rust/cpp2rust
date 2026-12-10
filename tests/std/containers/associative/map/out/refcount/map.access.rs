@@ -30,10 +30,10 @@ pub fn test_0() {
 pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<Vec<i8>>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         assert!(
             (((*match ({
-                __tmp_1 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
                 __tmp_1.as_pointer()
             },)
             {
@@ -49,10 +49,10 @@ pub fn test_1() {
         )
     };
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         assert!(
             (((match ({
-                __tmp_3 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
                 __tmp_3.as_pointer()
             },)
             {

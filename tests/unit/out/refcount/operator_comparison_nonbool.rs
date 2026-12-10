@@ -273,16 +273,18 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            let mut __tmp_0: Value<MyBool>;
+            temporary!(__tmp_0: Value<MyBool >);
             ({
                 MyBool::to_bool({
-                    __tmp_0 = Rc::new(RefCell::new(
-                        ({
-                            operator_eq_6({ (*__lhs.upgrade().deref()) }, {
-                                (*__rhs.upgrade().deref())
+                    temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(
+                            ({
+                                operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                                    (*__rhs.upgrade().deref())
+                                })
                             })
-                        }),
-                    ));
+                        ))
+                    );
                     __tmp_0.as_pointer()
                 })
             })
@@ -299,16 +301,18 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            let mut __tmp_1: Value<MyBool>;
+            temporary!(__tmp_1: Value<MyBool >);
             ({
                 MyBool::to_bool({
-                    __tmp_1 = Rc::new(RefCell::new(
-                        ({
-                            operator_lt_7({ (*__lhs.upgrade().deref()) }, {
-                                (*__rhs.upgrade().deref())
+                    temporary!(
+                        __tmp_1 = Rc::new(RefCell::new(
+                            ({
+                                operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                                    (*__rhs.upgrade().deref())
+                                })
                             })
-                        }),
-                    ));
+                        ))
+                    );
                     __tmp_1.as_pointer()
                 })
             })
@@ -388,11 +392,17 @@ operators!(
     },
 );
 thread_local!(
-    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
-        let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        RefBool::constructor_1(__v.as_pointer(), true);
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static ref_true_8: Value<RefBool> = {
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            RefBool::constructor_1(__v.as_pointer(), true);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ref_true_8.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -468,11 +478,13 @@ fn main_0() -> i32 {
     let n: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     assert!((({ Mixed::operator_eq(m.as_pointer(), n.as_pointer(),) }) == 9));
     {
-        let mut __tmp_2: Result;
+        temporary!(__tmp_2: Result );
         assert!(
             ({
                 (*{
-                    __tmp_2 = ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer()) });
+                    temporary!(
+                        __tmp_2 = ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) })
+                    );
                     &mut __tmp_2
                 })
                 .r
@@ -514,22 +526,24 @@ fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        let mut __tmp_3: Value<MyBool>;
+        temporary!(__tmp_3: Value<MyBool >);
         assert!(
             ({
                 MyBool::to_bool({
-                    __tmp_3 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 }) })));
+                    temporary!(
+                        __tmp_3 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
+                    );
                     __tmp_3.as_pointer()
                 })
             })
         )
     };
     {
-        let mut __tmp_4: Value<MyBool>;
+        temporary!(__tmp_4: Value<MyBool >);
         assert!(
             !({
                 MyBool::to_bool({
-                    __tmp_4 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1) })));
+                    temporary!(__tmp_4 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) }))));
                     __tmp_4.as_pointer()
                 })
             })

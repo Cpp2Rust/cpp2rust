@@ -27,30 +27,59 @@ pub struct Entry {
     pub color: Color,
     pub opt: Option,
 }
-pub static mut global_color_0: std::cell::LazyCell<Color> =
-    std::cell::LazyCell::new(|| unsafe { Color_GREEN });
-pub static mut global_opt_1: std::cell::LazyCell<Option> =
-    std::cell::LazyCell::new(|| unsafe { Option_OPT_B });
-pub static mut global_tag_2: std::cell::LazyCell<Tag_enum> =
-    std::cell::LazyCell::new(|| unsafe { Tag_enum_TAG_TWO });
+pub static mut global_color_0: std::cell::LazyCell<Color> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = Color_GREEN;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut global_color_0,
+            ))
+        });
+        __static
+    }
+});
+pub static mut global_opt_1: std::cell::LazyCell<Option> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = Option_OPT_B;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_opt_1))
+        });
+        __static
+    }
+});
+pub static mut global_tag_2: std::cell::LazyCell<Tag_enum> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = Tag_enum_TAG_TWO;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_tag_2))
+        });
+        __static
+    }
+});
 pub static mut entries_3: std::cell::LazyCell<[Entry; 3]> = std::cell::LazyCell::new(|| unsafe {
-    [
-        Entry {
-            name: (c"first".as_ptr().cast_mut()).cast_const(),
-            color: Color_RED,
-            opt: Option_OPT_NONE,
-        },
-        Entry {
-            name: (c"second".as_ptr().cast_mut()).cast_const(),
-            color: Color_GREEN,
-            opt: Option_OPT_A,
-        },
-        Entry {
-            name: (c"third".as_ptr().cast_mut()).cast_const(),
-            color: Color_BLUE,
-            opt: Option_OPT_C,
-        },
-    ]
+    {
+        let __static = [
+            Entry {
+                name: (c"first".as_ptr().cast_mut()).cast_const(),
+                color: Color_RED,
+                opt: Option_OPT_NONE,
+            },
+            Entry {
+                name: (c"second".as_ptr().cast_mut()).cast_const(),
+                color: Color_GREEN,
+                opt: Option_OPT_A,
+            },
+            Entry {
+                name: (c"third".as_ptr().cast_mut()).cast_const(),
+                color: Color_BLUE,
+                opt: Option_OPT_C,
+            },
+        ];
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))
+        });
+        __static
+    }
 });
 pub unsafe fn as_int_4(mut c: Color) -> i32 {
     return (c as i32);

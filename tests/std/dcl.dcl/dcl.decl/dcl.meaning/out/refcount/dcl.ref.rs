@@ -59,10 +59,10 @@ pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
     assert!((({ take_5(x.as_pointer(),) }) == 4));
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         assert!(
             (({
-                __tmp_0 = Rc::new(RefCell::new(11));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(11)));
                 take_5(__tmp_0.as_pointer())
             }) == 11)
         )

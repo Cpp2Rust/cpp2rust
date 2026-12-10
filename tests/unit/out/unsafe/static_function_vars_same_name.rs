@@ -10,11 +10,27 @@ use std::rc::Rc;
 pub unsafe fn a_0() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut i_1));
 }
-static mut i_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
+static mut i_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 1;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut i_1))
+        });
+        __static
+    }
+});
 pub unsafe fn b_2() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut i_3));
 }
-static mut i_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
+static mut i_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 2;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut i_3))
+        });
+        __static
+    }
+});
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

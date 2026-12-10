@@ -24,7 +24,15 @@ pub struct pair_t {
     pub n: *mut node,
 }
 pub static mut global_node_0: std::cell::LazyCell<*mut node> =
-    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = std::ptr::null_mut();
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0))
+            });
+            __static
+        }
+    });
 pub unsafe fn id_1(mut n: *mut node) -> *mut node {
     return n;
 }
@@ -81,11 +89,11 @@ pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
         DefaultConstructible::default_constructor((v))
     });
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_0 = 1;
+                temporary!(__tmp_0 = 1);
                 &mut __tmp_0
             })
             .bind_rvalue(),
@@ -137,15 +145,18 @@ unsafe fn main_0() -> i32 {
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     {
-        let mut __tmp_2: CxxVector<i32> = ZeroInitialization::zero_init();
-        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: CxxVector<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxVector<i32>  = ZeroInitialization::zero_init());
         assert!(
             ((CxxVector::size(
                 ({
-                    ({
-                        ret_vec_local_13(&raw mut __tmp_2);
-                        ret_vec_12(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
-                    });
+                    temporary!(
+                        __tmp_1,
+                        ({
+                            temporary!(__tmp_2, ret_vec_local_13(&raw mut __tmp_2,));
+                            ret_vec_12(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
+                        })
+                    );
                     &mut __tmp_1
                 })
                 .bind_lvalue_const()

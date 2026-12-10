@@ -29,7 +29,13 @@ pub struct pair_t {
     pub n: Ptr<node>,
 }
 thread_local!(
-    pub static global_node_0: Value<Ptr<node>> = Rc::new(RefCell::new(Ptr::<node>::null()));
+    pub static global_node_0: Value<Ptr<node>> = {
+        let __static = Rc::new(RefCell::new(Ptr::<node>::null()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_node_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn id_1(mut n: Ptr<node>) -> Ptr<node> {
     return n;
@@ -88,11 +94,11 @@ pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),
@@ -144,18 +150,21 @@ fn main_0() -> i32 {
     let mut r: pair_t = ({ ret_struct_ref_11(q.as_pointer()) });
     assert!((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));
     {
-        let __tmp_2: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_1: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (CxxVector::size(
                 ({
-                    ({
-                        ({ ret_vec_local_13(__tmp_2.as_pointer()) });
-                        ret_vec_12(
-                            __tmp_1.as_pointer(),
-                            ParameterObject::bind(__tmp_2.as_pointer()),
-                        )
-                    });
+                    temporary!(
+                        __tmp_1,
+                        ({
+                            temporary!(__tmp_2, ({ ret_vec_local_13(__tmp_2.as_pointer(),) }));
+                            ret_vec_12(
+                                __tmp_1.as_pointer(),
+                                ParameterObject::bind(__tmp_2.as_pointer()),
+                            )
+                        })
+                    );
                     __tmp_1.as_pointer()
                 })
                 .bind_lvalue_const()

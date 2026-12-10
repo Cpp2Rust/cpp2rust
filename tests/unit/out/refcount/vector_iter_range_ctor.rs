@@ -165,9 +165,9 @@ fn main_0() -> i32 {
     );
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         match ({
-            __tmp_1 = Rc::new(RefCell::new(1));
+            temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
             __tmp_1.as_pointer()
         },)
         {
@@ -176,9 +176,9 @@ fn main_0() -> i32 {
         .write(10)
     };
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         match ({
-            __tmp_3 = Rc::new(RefCell::new(2));
+            temporary!(__tmp_3 = Rc::new(RefCell::new(2)));
             __tmp_3.as_pointer()
         },)
         {
@@ -187,9 +187,9 @@ fn main_0() -> i32 {
         .write(20)
     };
     {
-        let mut __tmp_5: Value<i32>;
+        temporary!(__tmp_5: Value<i32 >);
         match ({
-            __tmp_5 = Rc::new(RefCell::new(3));
+            temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
             __tmp_5.as_pointer()
         },)
         {
@@ -261,9 +261,8 @@ fn main_0() -> i32 {
         })
     );
     {
-        let mut __tmp_7: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>>;
-        let __tmp_6: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_7: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> >);
+        temporary!(__tmp_6: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_iterators(
             (v6.as_pointer()).bind_lvalue(),
             {
@@ -272,20 +271,22 @@ fn main_0() -> i32 {
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
                     ({
-                        {
+                        temporary!(__tmp_6, {
                             let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                             Addition::addition(
                                 (__tmp_6.as_pointer()),
                                 ({
-                                    __tmp_7 = Rc::new(RefCell::new(CxxVector::begin(
-                                        (v6.as_pointer()).bind_lvalue(),
-                                    )));
+                                    temporary!(
+                                        __tmp_7 = Rc::new(RefCell::new(CxxVector::begin(
+                                            (v6.as_pointer()).bind_lvalue()
+                                        )))
+                                    );
                                     __tmp_7.as_pointer()
                                 })
                                 .bind_lvalue_const(),
                                 __n.as_pointer().bind_lvalue_const(),
                             )
-                        };
+                        });
                         __tmp_6.as_pointer()
                     })
                     .bind_lvalue_const(),

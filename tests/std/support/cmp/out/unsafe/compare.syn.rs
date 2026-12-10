@@ -50,10 +50,12 @@ pub unsafe fn test_1() {
         (libcc2rs::WEAK_ORDERING_GREATER)
     )));
     {
-        let mut __tmp_0: libcc2rs::StrongOrdering;
+        temporary!(__tmp_0: libcc2rs::StrongOrdering );
         assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
             (*{
-                __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)));
+                temporary!(
+                    __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))
+                );
                 &mut __tmp_0
             })
         )))

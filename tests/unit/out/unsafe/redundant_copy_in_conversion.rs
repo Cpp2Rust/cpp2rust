@@ -12,13 +12,16 @@ pub unsafe fn sink_0(mut it: BidirectionalIterator<(i32, i32)>) -> i32 {
         CopyConstructible::copy_constructor((cit), (&mut it).bind_lvalue_const())
     });
     return if {
-        let mut __tmp_0: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: BidirectionalIterator<(i32, i32)>  = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut cit).bind_lvalue_const(),
             ({
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_0),
-                    (&mut it).bind_lvalue_const(),
+                temporary!(
+                    __tmp_0,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_0),
+                        (&mut it).bind_lvalue_const()
+                    )
                 );
                 &mut __tmp_0
             })
@@ -39,10 +42,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         (*m.subscript_move(
             {
-                __tmp_1 = 0;
+                temporary!(__tmp_1 = 0);
                 &mut __tmp_1
             },
             || 0_i32,
@@ -50,10 +53,10 @@ unsafe fn main_0() -> i32 {
     };
     let mut end: BidirectionalIterator<(i32, i32)> = m.end();
     let mut it0: BidirectionalIterator<(i32, i32)> = {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         m.find(
             &(*{
-                __tmp_2 = 0;
+                temporary!(__tmp_2 = 0);
                 &mut __tmp_2
             }),
         )
@@ -62,13 +65,16 @@ unsafe fn main_0() -> i32 {
         CopyConstructible::copy_constructor((const_it), (&mut it0).bind_lvalue_const())
     });
     let mut r: i32 = if {
-        let mut __tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: BidirectionalIterator<(i32, i32)>  = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             ({
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_3),
-                    (&mut end).bind_lvalue_const(),
+                temporary!(
+                    __tmp_3,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_3),
+                        (&mut end).bind_lvalue_const()
+                    )
                 );
                 &mut __tmp_3
             })
@@ -94,17 +100,19 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((r) == (2)));
     object!(values, CxxVector<u32>, |values| {
-        let mut __tmp_5: [u32; 3];
-        let mut __tmp_4: CxxInitializerList<u32>;
+        temporary!(__tmp_5: [ u32 ; 3] );
+        temporary!(__tmp_4: CxxInitializerList<u32> );
         Constructor::constructor(
             (values),
             (({
-                __tmp_4 = CxxInitializerList::new(
-                    ({
-                        __tmp_5 = [7_u32, 8_u32, 9_u32];
-                        &mut __tmp_5
-                    } as *const u32),
-                    3,
+                temporary!(
+                    __tmp_4 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_5 = [7_u32, 8_u32, 9_u32,]);
+                            &mut __tmp_5
+                        } as *const u32),
+                        3
+                    )
                 );
                 &mut __tmp_4
             })
@@ -112,11 +120,11 @@ unsafe fn main_0() -> i32 {
         )
     });
     object!(middle, RandomAccessIterator<u32>, |middle| {
-        let mut __tmp_6: RandomAccessIterator<u32>;
+        temporary!(__tmp_6: RandomAccessIterator<u32> );
         Addition::addition(
             (middle),
             ({
-                __tmp_6 = CxxVector::begin((&mut values).bind_lvalue());
+                temporary!(__tmp_6 = CxxVector::begin((&mut values).bind_lvalue()));
                 &mut __tmp_6
             })
             .bind_lvalue_const(),

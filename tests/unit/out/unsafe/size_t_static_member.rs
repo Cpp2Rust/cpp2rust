@@ -7,14 +7,29 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut c_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 5_usize });
+pub static mut c_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 5_usize;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut c_0))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {}
-pub static mut table_size_1: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { 256_usize });
+pub static mut table_size_1: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 256_usize;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut table_size_1))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

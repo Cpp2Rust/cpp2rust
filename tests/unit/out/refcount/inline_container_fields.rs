@@ -120,7 +120,7 @@ pub fn fill_1(mut s: Ptr<State>) {
                 )
                 .write((10 * i));
                 {
-                    let mut __tmp_0: Value<i16>;
+                    temporary!(__tmp_0: Value<i16 >);
                     CxxVector::resize_value(
                         (field_ptr!(
                             CxxVector::element((field_ptr!(s, elems)).bind_lvalue(), (i as usize)),
@@ -129,7 +129,7 @@ pub fn fill_1(mut s: Ptr<State>) {
                         .bind_lvalue(),
                         4_usize,
                         ({
-                            __tmp_0 = Rc::new(RefCell::new((i as i16)));
+                            temporary!(__tmp_0 = Rc::new(RefCell::new((i as i16))));
                             __tmp_0.as_pointer()
                         })
                         .bind_lvalue_const(),
@@ -140,25 +140,32 @@ pub fn fill_1(mut s: Ptr<State>) {
         }
     }
     {
-        let mut __tmp_3: Value<Box<[i32]>>;
-        let mut __tmp_2: Value<CxxInitializerList<i32>>;
-        let __tmp_1: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_2: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (field_ptr!(s, rows)).bind_lvalue(),
             ({
-                Constructor::constructor(
-                    (__tmp_1.as_pointer()),
-                    (({
-                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            {
-                                __tmp_3 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-                                __tmp_3.decay()
-                            },
-                            3,
-                        )));
-                        __tmp_2.as_pointer()
-                    })
-                    .bind_parameter_object(),),
+                temporary!(
+                    __tmp_1,
+                    Constructor::constructor(
+                        (__tmp_1.as_pointer()),
+                        (({
+                            temporary!(
+                                __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                    {
+                                        temporary!(
+                                            __tmp_3 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))
+                                        );
+                                        __tmp_3.decay()
+                                    },
+                                    3
+                                )))
+                            );
+                            __tmp_2.as_pointer()
+                        })
+                        .bind_parameter_object(),)
+                    )
                 );
                 __tmp_1.as_pointer()
             })
@@ -167,16 +174,40 @@ pub fn fill_1(mut s: Ptr<State>) {
     };
 }
 thread_local!(
-    pub static copies_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_3: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(moves_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static copy_assigns_4: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copy_assigns_4: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copy_assigns_4.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
+    pub static move_assigns_5: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(move_assigns_5.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
@@ -574,11 +605,11 @@ fn main_0() -> i32 {
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
     {
-        let mut __tmp_4: Value<i32>;
+        temporary!(__tmp_4: Value<i32 >);
         CxxVector::push_back_rvalue(
             (va.decay().offset(0_usize)).bind_lvalue(),
             ({
-                __tmp_4 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_4 = Rc::new(RefCell::new(1)));
                 __tmp_4.as_pointer()
             })
             .bind_rvalue(),

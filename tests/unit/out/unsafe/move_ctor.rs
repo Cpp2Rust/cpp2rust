@@ -141,19 +141,22 @@ unsafe fn main_0() -> i32 {
     object!(e, MoveOnly, |e| make_1(e, 5,));
     assert!(((e.v) == (5)));
     {
-        let mut __tmp_0: MoveOnly = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: MoveOnly  = ZeroInitialization::zero_init());
         assert!(
             (({
-                MoveOnly::constructor_1(&raw mut __tmp_0, 6);
+                temporary!(__tmp_0, MoveOnly::constructor_1(&raw mut __tmp_0, 6));
                 by_value_0(ParameterObject::bind(&mut __tmp_0))
             }) == (6))
         )
     };
     {
-        let mut __tmp_1: MoveOnly = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: MoveOnly  = ZeroInitialization::zero_init());
         assert!(
             (({
-                MoveOnly::constructor_3(&raw mut __tmp_1, RvalueRef::bind(&mut e));
+                temporary!(
+                    __tmp_1,
+                    MoveOnly::constructor_3(&raw mut __tmp_1, RvalueRef::bind(&mut e))
+                );
                 by_value_0(ParameterObject::bind(&mut __tmp_1))
             }) == (5))
         )
@@ -163,11 +166,11 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_))
     });
     {
-        let mut __tmp_2: MoveOnly = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: MoveOnly  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
             ({
-                MoveOnly::constructor_1(&raw mut __tmp_2, 7);
+                temporary!(__tmp_2, MoveOnly::constructor_1(&raw mut __tmp_2, 7));
                 &mut __tmp_2
             })
             .bind_rvalue(),
@@ -206,11 +209,11 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((nv))
     });
     {
-        let mut __tmp_3: NoexceptMove = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: NoexceptMove  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut nv).bind_lvalue(),
             ({
-                NoexceptMove::constructor_1(&raw mut __tmp_3, 4);
+                temporary!(__tmp_3, NoexceptMove::constructor_1(&raw mut __tmp_3, 4));
                 &mut __tmp_3
             })
             .bind_rvalue(),

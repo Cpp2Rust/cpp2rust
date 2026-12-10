@@ -609,11 +609,11 @@ unsafe fn main_0() -> i32 {
     );
     object!(o1, Owner::constructor_1());
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut o1).data).bind_lvalue(),
             ({
-                __tmp_1 = 5;
+                temporary!(__tmp_1 = 5);
                 &mut __tmp_1
             })
             .bind_rvalue(),
@@ -672,18 +672,20 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object!(c1, Copyable, |c1| {
-        let mut __tmp_4: [i32; 2];
-        let mut __tmp_3: CxxInitializerList<i32>;
+        temporary!(__tmp_4: [ i32 ; 2] );
+        temporary!(__tmp_3: CxxInitializerList<i32> );
         {
             Constructor::constructor(
                 (&raw mut (*c1).data),
                 (({
-                    __tmp_3 = CxxInitializerList::new(
-                        ({
-                            __tmp_4 = [1, 2];
-                            &mut __tmp_4
-                        } as *const i32),
-                        2,
+                    temporary!(
+                        __tmp_3 = CxxInitializerList::new(
+                            ({
+                                temporary!(__tmp_4 = [1, 2,]);
+                                &mut __tmp_4
+                            } as *const i32),
+                            2
+                        )
                     );
                     &mut __tmp_3
                 })
@@ -807,11 +809,11 @@ unsafe fn main_0() -> i32 {
         object!(a3, OutOfLineAssign::constructor_1());
         a1.v = 3;
         {
-            let mut __tmp_6: i32;
+            temporary!(__tmp_6: i32 );
             CxxVector::push_back_rvalue(
                 (&mut (*&mut a1).w).bind_lvalue(),
                 ({
-                    __tmp_6 = 4;
+                    temporary!(__tmp_6 = 4);
                     &mut __tmp_6
                 })
                 .bind_rvalue(),

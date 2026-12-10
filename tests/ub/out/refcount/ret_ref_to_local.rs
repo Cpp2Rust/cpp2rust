@@ -8,9 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn foo_0() -> Ptr<i32> {
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         return {
-            __tmp_0 = Rc::new(RefCell::new(5));
+            temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
             __tmp_0.as_pointer()
         };
     };

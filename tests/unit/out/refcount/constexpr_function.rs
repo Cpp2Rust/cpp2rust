@@ -101,6 +101,12 @@ fn main_0() -> i32 {
     return 0;
 }
 thread_local!(
-    static s_8: Value<bool> = Rc::new(RefCell::new(true));
+    static s_8: Value<bool> = {
+        let __static = Rc::new(RefCell::new(true));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(s_8.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn __cpp2rust_init_globals() {}

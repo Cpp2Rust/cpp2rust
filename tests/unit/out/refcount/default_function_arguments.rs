@@ -32,7 +32,13 @@ impl Constructor<()> for Bar {
     }
 }
 thread_local!(
-    pub static counter_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static counter_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(counter_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn next_3() -> i32 {
     return (*(*counter_2.with(Value::clone).borrow_mut()).prefix_inc());
@@ -44,11 +50,17 @@ pub fn by_ref_5(b: Ptr<Bar>) -> i32 {
     return b.with(|__s| __s.v);
 }
 thread_local!(
-    pub static global_bar_6: Value<Bar> = Rc::new(RefCell::new({
-        let __v: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Bar::constructor_1(__v.as_pointer(), 9);
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static global_bar_6: Value<Bar> = {
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Bar::constructor_1(__v.as_pointer(), 9);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_bar_6.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn by_global_ref_7(b: Ptr<Bar>) -> i32 {
     return b.with(|__s| __s.v);
@@ -86,10 +98,10 @@ fn main_0() -> i32 {
     object!(b, Bar::constructor_1(1));
     assert!(({ (*b.borrow()).v } == 1));
     {
-        let __tmp_0: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                Bar::constructor_1(__tmp_0.as_pointer(), 2);
+                temporary!(__tmp_0, Bar::constructor_1(__tmp_0.as_pointer(), 2));
                 __tmp_0.as_pointer()
             }
             .with(|__s| __s.v)
@@ -111,29 +123,29 @@ fn main_0() -> i32 {
     assert!((({ lazy_4(({ next_3() }),) }) == 1));
     assert!((counter_2.with(|rc| *rc.borrow()) == 1));
     {
-        let __tmp_2: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                Bar::constructor_1(__tmp_2.as_pointer(), 7);
+                temporary!(__tmp_2, Bar::constructor_1(__tmp_2.as_pointer(), 7));
                 by_ref_5(__tmp_2.as_pointer())
             }) == 7)
         )
     };
     {
-        let __tmp_3: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_3: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                Bar::constructor_1(__tmp_3.as_pointer(), 3);
+                temporary!(__tmp_3, Bar::constructor_1(__tmp_3.as_pointer(), 3));
                 by_ref_5(__tmp_3.as_pointer())
             }) == 3)
         )
     };
     assert!((({ by_global_ref_7(global_bar_6.with(|v| v.as_pointer()),) }) == 9));
     {
-        let __tmp_4: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_4: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                Bar::constructor_1(__tmp_4.as_pointer(), 4);
+                temporary!(__tmp_4, Bar::constructor_1(__tmp_4.as_pointer(), 4));
                 by_global_ref_7(__tmp_4.as_pointer())
             }) == 4)
         )
@@ -143,10 +155,10 @@ fn main_0() -> i32 {
     assert!((({ shifted_8(3, -1_i32,) }) == 2));
     assert!((({ shifted_8(3, 4,) }) == 7));
     {
-        let mut __tmp_5: Value<Box<[i32]>>;
+        temporary!(__tmp_5: Value<Box<[ i32 ]> > );
         assert!(
             (({
-                __tmp_5 = Rc::new(RefCell::new(Box::new([4, 5, 6])));
+                temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([4, 5, 6,]))));
                 first_9(__tmp_5.decay())
             }) == 4)
         )

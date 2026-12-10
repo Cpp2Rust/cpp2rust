@@ -40,18 +40,22 @@ fn main_0() -> i32 {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 object!(v, CxxVector<i32>, |v| {
-                    let mut __tmp_1: Value<Box<[i32]>>;
-                    let mut __tmp_0: Value<CxxInitializerList<i32>>;
+                    temporary!(__tmp_1: Value<Box<[ i32 ]> > );
+                    temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
                     Constructor::constructor(
                         (v.clone()),
                         (({
-                            __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                {
-                                    __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-                                    __tmp_1.decay()
-                                },
-                                3,
-                            )));
+                            temporary!(
+                                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                    {
+                                        temporary!(
+                                            __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))
+                                        );
+                                        __tmp_1.decay()
+                                    },
+                                    3
+                                )))
+                            );
                             __tmp_0.as_pointer()
                         })
                         .bind_parameter_object(),),
@@ -61,9 +65,7 @@ fn main_0() -> i32 {
                 let b: Value<i32> = Rc::new(RefCell::new(0));
                 if (select_receiver != 0) {
                     {
-                        let mut __tmp_4: Value<
-                            BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)>,
-                        >;
+                        temporary!(__tmp_4: Value<BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> >);
                         {
                             let mut __tmp_2 = {
                                 ({
@@ -78,15 +80,17 @@ fn main_0() -> i32 {
                                     CopyConstructible::copy_constructor(
                                         (__v.as_pointer()),
                                         ({
-                                            __tmp_4 = Rc::new(RefCell::new(
-                                                ({
-                                                    hint_1(
-                                                        (m.as_pointer()),
-                                                        (v.as_pointer()),
-                                                        (b.as_pointer()),
-                                                    )
-                                                }),
-                                            ));
+                                            temporary!(
+                                                __tmp_4 = Rc::new(RefCell::new(
+                                                    ({
+                                                        hint_1(
+                                                            (m.as_pointer()),
+                                                            (v.as_pointer()),
+                                                            (b.as_pointer()),
+                                                        )
+                                                    })
+                                                ))
+                                            );
                                             __tmp_4.as_pointer()
                                         })
                                         .bind_lvalue_const(),
@@ -106,9 +110,7 @@ fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        let mut __tmp_7: Value<
-                            BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)>,
-                        >;
+                        temporary!(__tmp_7: Value<BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> >);
                         {
                             let mut __tmp_6 = {
                                 {
@@ -118,15 +120,17 @@ fn main_0() -> i32 {
                                     CopyConstructible::copy_constructor(
                                         (__v.as_pointer()),
                                         ({
-                                            __tmp_7 = Rc::new(RefCell::new(
-                                                ({
-                                                    hint_1(
-                                                        (m.as_pointer()),
-                                                        (v.as_pointer()),
-                                                        (b.as_pointer()),
-                                                    )
-                                                }),
-                                            ));
+                                            temporary!(
+                                                __tmp_7 = Rc::new(RefCell::new(
+                                                    ({
+                                                        hint_1(
+                                                            (m.as_pointer()),
+                                                            (v.as_pointer()),
+                                                            (b.as_pointer()),
+                                                        )
+                                                    })
+                                                ))
+                                            );
                                             __tmp_7.as_pointer()
                                         })
                                         .bind_lvalue_const(),
@@ -146,10 +150,10 @@ fn main_0() -> i32 {
                     };
                 }
                 let inserted: Ptr<CxxVector<i32>> = {
-                    let mut __tmp_9: Value<i32>;
+                    temporary!(__tmp_9: Value<i32 >);
                     (*m.borrow())
                         .get(&{
-                            __tmp_9 = Rc::new(RefCell::new(1));
+                            temporary!(__tmp_9 = Rc::new(RefCell::new(1)));
                             __tmp_9.as_pointer()
                         })
                         .expect("out of range!")

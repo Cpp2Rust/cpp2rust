@@ -14,12 +14,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut __tmp_0: i32;
+    temporary!(__tmp_0: i32 );
     let mut r: *mut i32 = <*mut i32>::default();
     goto_block!({
         '__entry: {
             r = {
-                __tmp_0 = 5;
+                temporary!(__tmp_0 = 5);
                 &mut __tmp_0
             };
             goto!('body);

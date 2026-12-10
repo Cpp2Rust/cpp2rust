@@ -43,14 +43,46 @@ pub unsafe fn test_0() {
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
-pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut object_stamp_2: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut member_stamp_3: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0_i32;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1))
+        });
+        __static
+    }
+});
+pub static mut object_stamp_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0_i32;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut object_stamp_2,
+            ))
+        });
+        __static
+    }
+});
+pub static mut member_stamp_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0_i32;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut member_stamp_3,
+            ))
+        });
+        __static
+    }
+});
 pub static mut object_4: std::cell::LazyCell<p4_object_expression_sequenced_first_HasValue> =
     std::cell::LazyCell::new(|| unsafe {
-        p4_object_expression_sequenced_first_HasValue { value: 7 }
+        {
+            let __static = p4_object_expression_sequenced_first_HasValue { value: 7 };
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut object_4))
+            });
+            __static
+        }
     });
 pub unsafe fn select_object_5() -> *mut p4_object_expression_sequenced_first_HasValue {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) =
@@ -106,8 +138,24 @@ pub unsafe fn test_8() {
     assert!(((obj.second) == (5)));
     assert!(((obj.first) == (3)));
 }
-pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9))
+        });
+        __static
+    }
+});
+pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, TriviallyDefaultConstructible, Destructible, Constructors)]
 #[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]

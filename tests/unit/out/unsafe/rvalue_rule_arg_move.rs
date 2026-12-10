@@ -7,8 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))
+        });
+        __static
+    }
+});
+pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moves_1))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
@@ -48,7 +64,7 @@ unsafe fn main_0() -> i32 {
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
-        let mut __tmp_0: RandomAccessIterator<Elem>;
+        temporary!(__tmp_0: RandomAccessIterator<Elem> );
         CxxVector::insert_rvalue(
             (&mut v).bind_lvalue(),
             {
@@ -56,7 +72,7 @@ unsafe fn main_0() -> i32 {
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
                     ({
-                        __tmp_0 = CxxVector::end((&mut v).bind_lvalue());
+                        temporary!(__tmp_0 = CxxVector::end((&mut v).bind_lvalue()));
                         &mut __tmp_0
                     })
                     .bind_lvalue_const(),
@@ -67,7 +83,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_1: RandomAccessIterator<Elem>;
+        temporary!(__tmp_1: RandomAccessIterator<Elem> );
         CxxVector::insert(
             (&mut v).bind_lvalue(),
             {
@@ -75,7 +91,7 @@ unsafe fn main_0() -> i32 {
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
                     ({
-                        __tmp_1 = CxxVector::end((&mut v).bind_lvalue());
+                        temporary!(__tmp_1 = CxxVector::end((&mut v).bind_lvalue()));
                         &mut __tmp_1
                     })
                     .bind_lvalue_const(),

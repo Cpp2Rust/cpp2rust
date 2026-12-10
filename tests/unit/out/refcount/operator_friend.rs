@@ -211,14 +211,16 @@ fn main_0() -> i32 {
     assert!(({ operator_lt_4(i1.as_pointer(), i2.as_pointer(),) }));
     assert!(!({ operator_lt_4(i2.as_pointer(), i1.as_pointer(),) }));
     {
-        let mut __tmp_0: Value<Inline>;
-        let mut __tmp_1: Value<Inline>;
+        temporary!(__tmp_0: Value<Inline >);
+        temporary!(__tmp_1: Value<Inline >);
         assert!(
             ({
-                __tmp_0 = Rc::new(RefCell::new(
-                    ({ operator_add_5(i1.as_pointer(), i2.as_pointer()) }),
-                ));
-                __tmp_1 = Rc::new(RefCell::new(Inline { a: 3 }));
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(
+                        ({ operator_add_5(i1.as_pointer(), i2.as_pointer(),) })
+                    ))
+                );
+                temporary!(__tmp_1 = Rc::new(RefCell::new(Inline { a: 3 })));
                 operator_eq_3(__tmp_0.as_pointer(), __tmp_1.as_pointer())
             })
         )

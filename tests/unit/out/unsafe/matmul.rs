@@ -20,7 +20,7 @@ pub unsafe fn matalloc_0(
         'loop_: while ((i) < (n)) {
             'for_body: {
                 {
-                    let mut __tmp_2: Option<Box<[i32]>>;
+                    temporary!(__tmp_2: Option<Box<[i32]>> );
                     match (
                         (m.as_deref()
                             .map_or(::std::ptr::null_mut(), |s| {
@@ -28,7 +28,10 @@ pub unsafe fn matalloc_0(
                             })
                             .add((i as usize)) as *mut Option<Box<[i32]>>),
                         ({
-                            __tmp_2 = Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
+                            temporary!(
+                                __tmp_2 =
+                                    Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
+                            );
                             &mut __tmp_2
                         } as *mut Option<Box<[i32]>>),
                     ) {
@@ -148,13 +151,13 @@ unsafe fn main_0() -> i32 {
         m2, p, n, 2,
     ));
     object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| {
-        let mut __tmp_3: Option<Box<[Option<Box<[i32]>>]>>;
-        let mut __tmp_4: Option<Box<[Option<Box<[i32]>>]>>;
+        temporary!(__tmp_3: Option<Box<[Option<Box<[i32]>>]>> );
+        temporary!(__tmp_4: Option<Box<[Option<Box<[i32]>>]>> );
         ({
-            __tmp_3 = m1.take();
+            temporary!(__tmp_3 = m1.take());
             let _n1: i32 = n;
             let _p1: i32 = p;
-            __tmp_4 = m2.take();
+            temporary!(__tmp_4 = m2.take());
             let _n2: i32 = p;
             let _p2: i32 = n;
             matmul_1(

@@ -14,7 +14,7 @@ pub unsafe fn test_0() {
         DefaultConstructible::default_constructor((pairs))
     });
     {
-        let mut __tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)>;
+        temporary!(__tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)> );
         CxxVector::insert_rvalue(
             (&mut pairs).bind_lvalue(),
             {
@@ -23,7 +23,7 @@ pub unsafe fn test_0() {
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
                     ({
-                        __tmp_0 = CxxVector::end((&mut pairs).bind_lvalue());
+                        temporary!(__tmp_0 = CxxVector::end((&mut pairs).bind_lvalue()));
                         &mut __tmp_0
                     })
                     .bind_lvalue_const(),

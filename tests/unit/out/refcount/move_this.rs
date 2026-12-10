@@ -73,11 +73,11 @@ fn main_0() -> i32 {
     );
     assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
     object!(c, Chain, |c| {
-        let __tmp_0: Value<Chain> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             Chain::take(
                 {
-                    Chain::constructor_1(__tmp_0.as_pointer(), 10);
+                    temporary!(__tmp_0, Chain::constructor_1(__tmp_0.as_pointer(), 10));
                     __tmp_0.as_pointer()
                 },
                 c.clone(),
@@ -89,12 +89,15 @@ fn main_0() -> i32 {
     assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
     object!(g, Chain::constructor_1(20));
     {
-        let __tmp_1: Value<Chain> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                Chain::constructor_3(
-                    __tmp_1.as_pointer(),
-                    RvalueRef::bind(({ Chain::self_(g.as_pointer()) })),
+                temporary!(
+                    __tmp_1,
+                    Chain::constructor_3(
+                        __tmp_1.as_pointer(),
+                        RvalueRef::bind(({ Chain::self_(g.as_pointer(),) }))
+                    )
                 );
                 consume_0(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 21)

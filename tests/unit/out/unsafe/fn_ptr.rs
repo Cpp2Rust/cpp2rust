@@ -48,7 +48,15 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         (&raw mut (*this).h).write((*h));
     }
 }
-pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut total_7))
+        });
+        __static
+    }
+});
 pub unsafe fn add_to_total_8(mut x: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) += x;
 }
@@ -94,14 +102,16 @@ unsafe fn main_0() -> i32 {
     assert!(((m) == (42_usize)));
     assert!(((call_fn_5(Some(ret_size_4), 3,)) == (8_usize)));
     object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
-        let mut __tmp_0: Option<unsafe fn(bool) -> u64>;
+        temporary!(__tmp_0: Option<unsafe fn(bool ,) -> u64 > );
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh,
             LvalueRef::bind({
-                __tmp_0 = std::mem::transmute::<
-                    Option<unsafe fn(bool) -> usize>,
-                    Option<unsafe fn(bool) -> u64>,
-                >(Some(identity_hash_6));
+                temporary!(
+                    __tmp_0 = std::mem::transmute::<
+                        Option<unsafe fn(bool) -> usize>,
+                        Option<unsafe fn(bool) -> u64>,
+                    >(Some(identity_hash_6))
+                );
                 &mut __tmp_0
             }),
         )
@@ -113,10 +123,10 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) == (5)));
     let mut pf: Option<unsafe fn(ParameterObject<(i32, i32)>) -> i32> = Some(pair_sum_9);
     {
-        let mut __tmp_1: (i32, i32);
+        temporary!(__tmp_1: (i32, i32) );
         assert!(
             (({
-                __tmp_1 = (1, 2);
+                temporary!(__tmp_1 = (1, 2));
                 (pf).unwrap()(ParameterObject::bind(&mut __tmp_1))
             }) == (3))
         )
@@ -124,38 +134,45 @@ unsafe fn main_0() -> i32 {
     let mut sf: Option<unsafe fn(ParameterObject<Vec<libc::c_char>>) -> usize> =
         Some(string_size_10);
     {
-        let mut __tmp_2: Vec<libc::c_char>;
+        temporary!(__tmp_2: Vec<libc::c_char> );
         assert!(
             (({
-                __tmp_2 = std::slice::from_raw_parts(
-                    c"abc".as_ptr(),
-                    (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
-                )
-                .to_vec();
+                temporary!(
+                    __tmp_2 = std::slice::from_raw_parts(
+                        c"abc".as_ptr(),
+                        (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                );
                 (sf).unwrap()(ParameterObject::bind(&mut __tmp_2))
             }) == (3_usize))
         )
     };
     let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> = Some(vector_sum_11);
     {
-        let mut __tmp_5: [i32; 2];
-        let mut __tmp_4: CxxInitializerList<i32>;
-        let mut __tmp_3: CxxVector<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_5: [ i32 ; 2] );
+        temporary!(__tmp_4: CxxInitializerList<i32> );
+        temporary!(__tmp_3: CxxVector<i32>  = ZeroInitialization::zero_init());
         assert!(
             (({
-                Constructor::constructor(
-                    (&raw mut __tmp_3),
-                    (({
-                        __tmp_4 = CxxInitializerList::new(
-                            ({
-                                __tmp_5 = [1, 2];
-                                &mut __tmp_5
-                            } as *const i32),
-                            2,
-                        );
-                        &mut __tmp_4
-                    })
-                    .bind_parameter_object(),),
+                temporary!(
+                    __tmp_3,
+                    Constructor::constructor(
+                        (&raw mut __tmp_3),
+                        (({
+                            temporary!(
+                                __tmp_4 = CxxInitializerList::new(
+                                    ({
+                                        temporary!(__tmp_5 = [1, 2,]);
+                                        &mut __tmp_5
+                                    } as *const i32),
+                                    2
+                                )
+                            );
+                            &mut __tmp_4
+                        })
+                        .bind_parameter_object(),)
+                    )
                 );
                 (vf).unwrap()(ParameterObject::bind(&mut __tmp_3))
             }) == (3))

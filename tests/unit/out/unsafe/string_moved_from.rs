@@ -127,16 +127,18 @@ unsafe fn main_0() -> i32 {
     );
     object!(local, Vec<libc::c_char>, |local| return_local_1(local,));
     object!(parameter, Vec<libc::c_char>, |parameter| {
-        let mut __tmp_0: Vec<libc::c_char>;
+        temporary!(__tmp_0: Vec<libc::c_char> );
         ({
-            __tmp_0 = std::slice::from_raw_parts(
-                c"returned parameter".as_ptr(),
-                (0..)
-                    .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
-                    .count()
-                    + 1,
-            )
-            .to_vec();
+            temporary!(
+                __tmp_0 = std::slice::from_raw_parts(
+                    c"returned parameter".as_ptr(),
+                    (0..)
+                        .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
+                        .count()
+                        + 1
+                )
+                .to_vec()
+            );
             return_parameter_2(parameter, ParameterObject::bind(&mut __tmp_0))
         })
     });

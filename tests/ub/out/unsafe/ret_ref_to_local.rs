@@ -9,9 +9,9 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0() -> *const i32 {
     return {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         {
-            __tmp_0 = 5;
+            temporary!(__tmp_0 = 5);
             &mut __tmp_0
         }
     };

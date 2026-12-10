@@ -9,17 +9,19 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
     object!(src, CxxVector<i32>, |src| {
-        let mut __tmp_1: [i32; 3];
-        let mut __tmp_0: CxxInitializerList<i32>;
+        temporary!(__tmp_1: [ i32 ; 3] );
+        temporary!(__tmp_0: CxxInitializerList<i32> );
         Constructor::constructor(
             (src),
             (({
-                __tmp_0 = CxxInitializerList::new(
-                    ({
-                        __tmp_1 = [1, 2, 3];
-                        &mut __tmp_1
-                    } as *const i32),
-                    3,
+                temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_1 = [1, 2, 3,]);
+                            &mut __tmp_1
+                        } as *const i32),
+                        3
+                    )
                 );
                 &mut __tmp_0
             })
@@ -38,17 +40,19 @@ pub unsafe fn test_0() {
 }
 pub unsafe fn test_1() {
     object!(src, CxxVector<i32>, |src| {
-        let mut __tmp_3: [i32; 3];
-        let mut __tmp_2: CxxInitializerList<i32>;
+        temporary!(__tmp_3: [ i32 ; 3] );
+        temporary!(__tmp_2: CxxInitializerList<i32> );
         Constructor::constructor(
             (src),
             (({
-                __tmp_2 = CxxInitializerList::new(
-                    ({
-                        __tmp_3 = [1, 2, 3];
-                        &mut __tmp_3
-                    } as *const i32),
-                    3,
+                temporary!(
+                    __tmp_2 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_3 = [1, 2, 3,]);
+                            &mut __tmp_3
+                        } as *const i32),
+                        3
+                    )
                 );
                 &mut __tmp_2
             })
@@ -72,17 +76,19 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     object!(a, CxxVector<i32>, |a| {
-        let mut __tmp_5: [i32; 2];
-        let mut __tmp_4: CxxInitializerList<i32>;
+        temporary!(__tmp_5: [ i32 ; 2] );
+        temporary!(__tmp_4: CxxInitializerList<i32> );
         Constructor::constructor(
             (a),
             (({
-                __tmp_4 = CxxInitializerList::new(
-                    ({
-                        __tmp_5 = [1, 2];
-                        &mut __tmp_5
-                    } as *const i32),
-                    2,
+                temporary!(
+                    __tmp_4 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_5 = [1, 2,]);
+                            &mut __tmp_5
+                        } as *const i32),
+                        2
+                    )
                 );
                 &mut __tmp_4
             })
@@ -90,17 +96,19 @@ pub unsafe fn test_2() {
         )
     });
     object!(b, CxxVector<i32>, |b| {
-        let mut __tmp_7: [i32; 1];
-        let mut __tmp_6: CxxInitializerList<i32>;
+        temporary!(__tmp_7: [ i32 ; 1] );
+        temporary!(__tmp_6: CxxInitializerList<i32> );
         Constructor::constructor(
             (b),
             (({
-                __tmp_6 = CxxInitializerList::new(
-                    ({
-                        __tmp_7 = [3];
-                        &mut __tmp_7
-                    } as *const i32),
-                    1,
+                temporary!(
+                    __tmp_6 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_7 = [3,]);
+                            &mut __tmp_7
+                        } as *const i32),
+                        1
+                    )
                 );
                 &mut __tmp_6
             })

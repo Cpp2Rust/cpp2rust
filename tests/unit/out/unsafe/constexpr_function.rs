@@ -100,5 +100,13 @@ unsafe fn main_0() -> i32 {
     assert!(b);
     return 0;
 }
-static mut s_8: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
+static mut s_8: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = true;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut s_8))
+        });
+        __static
+    }
+});
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -38,7 +38,15 @@ impl Holder {
         (&raw mut (*this).n).write(0_i32);
     }
 }
-pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut trace_0))
+        });
+        __static
+    }
+});
 pub unsafe fn pick_holder_1(mut h: *mut Holder) -> *mut Holder {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) =
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) * (10)) + (1));

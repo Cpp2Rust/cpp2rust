@@ -33,32 +33,56 @@ pub struct Entry {
     pub opt: Option,
 }
 thread_local!(
-    pub static global_color_0: Value<Color> = Rc::new(RefCell::new(Color_GREEN));
+    pub static global_color_0: Value<Color> = {
+        let __static = Rc::new(RefCell::new(Color_GREEN));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_color_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static global_opt_1: Value<Option> = Rc::new(RefCell::new(Option_OPT_B));
+    pub static global_opt_1: Value<Option> = {
+        let __static = Rc::new(RefCell::new(Option_OPT_B));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_opt_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static global_tag_2: Value<Tag> = Rc::new(RefCell::new(Tag_TAG_TWO));
+    pub static global_tag_2: Value<Tag> = {
+        let __static = Rc::new(RefCell::new(Tag_TAG_TWO));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_tag_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
-        Entry {
-            name: Ptr::<i8>::from_string_literal(b"first"),
-            color: Color_RED,
-            opt: Option_OPT_NONE,
-        },
-        Entry {
-            name: Ptr::<i8>::from_string_literal(b"second"),
-            color: Color_GREEN,
-            opt: Option_OPT_A,
-        },
-        Entry {
-            name: Ptr::<i8>::from_string_literal(b"third"),
-            color: Color_BLUE,
-            opt: Option_OPT_C,
-        },
-    ])));
+    pub static entries_3: Value<Box<[Entry]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            Entry {
+                name: Ptr::<i8>::from_string_literal(b"first"),
+                color: Color_RED,
+                opt: Option_OPT_NONE,
+            },
+            Entry {
+                name: Ptr::<i8>::from_string_literal(b"second"),
+                color: Color_GREEN,
+                opt: Option_OPT_A,
+            },
+            Entry {
+                name: Ptr::<i8>::from_string_literal(b"third"),
+                color: Color_BLUE,
+                opt: Option_OPT_C,
+            },
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(entries_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn as_int_4(mut c: Color) -> i32 {
     return (c as i32);

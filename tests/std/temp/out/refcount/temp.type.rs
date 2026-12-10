@@ -17,7 +17,13 @@ pub struct p2_6_pointer_to_member_argument_HasTwoInts {
     pub second: i32,
 }
 thread_local!(
-    pub static count_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static count_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(count_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -26,7 +32,13 @@ thread_local!(
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_
 {}
 thread_local!(
-    pub static count_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static count_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(count_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -35,7 +47,13 @@ thread_local!(
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_
 {}
 thread_local!(
-    pub static count_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static count_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(count_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

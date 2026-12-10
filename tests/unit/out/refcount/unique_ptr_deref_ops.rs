@@ -12,10 +12,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut p: Option<Value<i32>> = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_0 = 10;
+                temporary!(__tmp_0 = 10);
                 &mut __tmp_0
             }),
         )))
@@ -30,10 +30,10 @@ fn main_0() -> i32 {
         p.as_pointer().with_mut(|__v| *__v = *__v * 2)
     };
     let mut q: Option<Value<i32>> = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_1 = 1;
+                temporary!(__tmp_1 = 1);
                 &mut __tmp_1
             }),
         )))

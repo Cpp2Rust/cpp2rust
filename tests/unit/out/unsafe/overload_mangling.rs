@@ -150,28 +150,28 @@ unsafe fn main_0() -> i32 {
     let mut y: i32 = 1;
     assert!(((S::take_6(&raw const s, &mut y,)) == (102)));
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         assert!(
             (({
-                __tmp_0 = 5;
+                temporary!(__tmp_0 = 5);
                 S::take_7(&raw const s, &mut __tmp_0)
             }) == (107))
         )
     };
     {
-        let mut __tmp_1: (i32, i32);
+        temporary!(__tmp_1: (i32, i32) );
         assert!(
             (({
-                __tmp_1 = (1, 2);
+                temporary!(__tmp_1 = (1, 2));
                 S::pick_8(&raw const s, ParameterObject::bind(&mut __tmp_1))
             }) == (101))
         )
     };
     {
-        let mut __tmp_2: (i32, i64);
+        temporary!(__tmp_2: (i32, i64) );
         assert!(
             (({
-                __tmp_2 = (1, 2_i64);
+                temporary!(__tmp_2 = (1, 2_i64));
                 S::pick_9(&raw const s, ParameterObject::bind(&mut __tmp_2))
             }) == (102))
         )
@@ -181,10 +181,10 @@ unsafe fn main_0() -> i32 {
     assert!(((S::apply_12(&raw const s, Some(twice_2), 3,)) == (106)));
     let c: i32 = 3;
     {
-        let mut __tmp_3: (i32, i64);
+        temporary!(__tmp_3: (i32, i64) );
         assert!(
             (({
-                __tmp_3 = (1, 2_i64);
+                temporary!(__tmp_3 = (1, 2_i64));
                 S::combine_13(
                     &raw const s,
                     &mut __tmp_3,
@@ -197,10 +197,10 @@ unsafe fn main_0() -> i32 {
     };
     let mut z: i32 = 1;
     {
-        let mut __tmp_4: (i32, i32);
+        temporary!(__tmp_4: (i32, i32) );
         assert!(
             (({
-                __tmp_4 = (1, 2);
+                temporary!(__tmp_4 = (1, 2));
                 S::combine_14(
                     &raw const s,
                     &mut __tmp_4,

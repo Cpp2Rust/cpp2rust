@@ -75,10 +75,10 @@ unsafe fn main_0() -> i32 {
         val: Point { x: 4 },
     };
     {
-        let mut __tmp_0: Point;
+        temporary!(__tmp_0: Point );
         assert!(
             (((*{
-                __tmp_0 = Box_Point_::get(&raw mut p);
+                temporary!(__tmp_0 = Box_Point_::get(&raw mut p,));
                 &mut __tmp_0
             })
             .x) == (4))
@@ -90,10 +90,10 @@ unsafe fn main_0() -> i32 {
         val: Point { x: 6 },
     };
     {
-        let mut __tmp_1: Point;
+        temporary!(__tmp_1: Point );
         assert!(
             (((*{
-                __tmp_1 = Deduced_Point_::get(&raw mut dp);
+                temporary!(__tmp_1 = Deduced_Point_::get(&raw mut dp,));
                 &mut __tmp_1
             })
             .x) == (6))

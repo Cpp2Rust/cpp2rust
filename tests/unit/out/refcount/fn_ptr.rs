@@ -44,7 +44,13 @@ impl HashHolder_unsigned_long__ptr__bool__ {
     }
 }
 thread_local!(
-    pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
+    pub static total_7: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(total_7.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn add_to_total_8(mut x: i32) {
     total_7.with(|rc| *rc.borrow_mut() += x);
@@ -91,13 +97,16 @@ fn main_0() -> i32 {
     assert!(({ ((*m.borrow()) == 42_usize) }));
     assert!((({ call_fn_5(FnPtr::<fn(i32) -> usize>::new(ret_size_4), 3,) }) == 8_usize));
     object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
-        let mut __tmp_0: Value<FnPtr<fn(bool) -> u64>>;
+        temporary!(__tmp_0: Value<FnPtr<fn(bool ,) -> u64 > >);
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh.clone(),
             LvalueRef::bind({
-                __tmp_0 = Rc::new(RefCell::new(
-                    (FnPtr::<fn(bool) -> usize>::new(identity_hash_6)).cast::<fn(bool) -> u64>(),
-                ));
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(
+                        (FnPtr::<fn(bool) -> usize>::new(identity_hash_6))
+                            .cast::<fn(bool) -> u64>()
+                    ))
+                );
                 __tmp_0.as_pointer()
             }),
         )
@@ -110,13 +119,15 @@ fn main_0() -> i32 {
     let mut pf: FnPtr<fn(ParameterObject<(Value<i32>, Value<i32>)>) -> i32> =
         FnPtr::<fn(ParameterObject<(Value<i32>, Value<i32>)>) -> i32>::new(pair_sum_9);
     {
-        let mut __tmp_1: Value<(Value<i32>, Value<i32>)>;
+        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) >);
         assert!(
             (({
-                __tmp_1 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(1)),
-                    Rc::new(RefCell::new(2)),
-                )));
+                temporary!(
+                    __tmp_1 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2))
+                    )))
+                );
                 pf.call(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 3)
         )
@@ -124,14 +135,16 @@ fn main_0() -> i32 {
     let mut sf: FnPtr<fn(ParameterObject<Vec<i8>>) -> usize> =
         FnPtr::<fn(ParameterObject<Vec<i8>>) -> usize>::new(string_size_10);
     {
-        let mut __tmp_2: Value<Vec<i8>>;
+        temporary!(__tmp_2: Value<Vec<i8> >);
         assert!(
             (({
-                __tmp_2 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                }));
+                temporary!(
+                    __tmp_2 = Rc::new(RefCell::new({
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                );
                 sf.call(ParameterObject::bind(__tmp_2.as_pointer()))
             }) == 3_usize)
         )
@@ -139,24 +152,31 @@ fn main_0() -> i32 {
     let mut vf: FnPtr<fn(ParameterObject<CxxVector<i32>>) -> i32> =
         FnPtr::<fn(ParameterObject<CxxVector<i32>>) -> i32>::new(vector_sum_11);
     {
-        let mut __tmp_5: Value<Box<[i32]>>;
-        let mut __tmp_4: Value<CxxInitializerList<i32>>;
-        let __tmp_3: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_5: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_4: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_3: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                Constructor::constructor(
-                    (__tmp_3.as_pointer()),
-                    (({
-                        __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            {
-                                __tmp_5 = Rc::new(RefCell::new(Box::new([1, 2])));
-                                __tmp_5.decay()
-                            },
-                            2,
-                        )));
-                        __tmp_4.as_pointer()
-                    })
-                    .bind_parameter_object(),),
+                temporary!(
+                    __tmp_3,
+                    Constructor::constructor(
+                        (__tmp_3.as_pointer()),
+                        (({
+                            temporary!(
+                                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                    {
+                                        temporary!(
+                                            __tmp_5 = Rc::new(RefCell::new(Box::new([1, 2,])))
+                                        );
+                                        __tmp_5.decay()
+                                    },
+                                    2
+                                )))
+                            );
+                            __tmp_4.as_pointer()
+                        })
+                        .bind_parameter_object(),)
+                    )
                 );
                 vf.call(ParameterObject::bind(__tmp_3.as_pointer()))
             }) == 3)

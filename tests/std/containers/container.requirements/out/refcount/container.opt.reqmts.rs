@@ -8,54 +8,60 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     object!(a, CxxVector<i32>, |a| {
-        let mut __tmp_1: Value<Box<[i32]>>;
-        let mut __tmp_0: Value<CxxInitializerList<i32>>;
+        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
         Constructor::constructor(
             (a.clone()),
             (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2])));
-                        __tmp_1.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,]))));
+                            __tmp_1.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_0.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<i32>, |b| {
-        let mut __tmp_3: Value<Box<[i32]>>;
-        let mut __tmp_2: Value<CxxInitializerList<i32>>;
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_2: Value<CxxInitializerList<i32> >);
         Constructor::constructor(
             (b.clone()),
             (({
-                __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_3 = Rc::new(RefCell::new(Box::new([1, 3])));
-                        __tmp_3.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([1, 3,]))));
+                            __tmp_3.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_2.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(c, CxxVector<i32>, |c| {
-        let mut __tmp_5: Value<Box<[i32]>>;
-        let mut __tmp_4: Value<CxxInitializerList<i32>>;
+        temporary!(__tmp_5: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_4: Value<CxxInitializerList<i32> >);
         Constructor::constructor(
             (c.clone()),
             (({
-                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_5 = Rc::new(RefCell::new(Box::new([1, 2, 0])));
-                        __tmp_5.decay()
-                    },
-                    3,
-                )));
+                temporary!(
+                    __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([1, 2, 0,]))));
+                            __tmp_5.decay()
+                        },
+                        3
+                    )))
+                );
                 __tmp_4.as_pointer()
             })
             .bind_parameter_object(),),
@@ -139,42 +145,50 @@ operators!(
 );
 pub fn test_1() {
     object!(a, CxxVector<p4_less_than_comparable_elements_Key>, |a| {
-        let mut __tmp_7: Value<Box<[p4_less_than_comparable_elements_Key]>>;
-        let mut __tmp_6: Value<CxxInitializerList<p4_less_than_comparable_elements_Key>>;
+        temporary!(__tmp_7: Value<Box<[ p4_less_than_comparable_elements_Key ]> > );
+        temporary!(__tmp_6: Value<CxxInitializerList<p4_less_than_comparable_elements_Key> >);
         Constructor::constructor(
             (a.clone()),
             (({
-                __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_7 = Rc::new(RefCell::new(Box::new([
-                            p4_less_than_comparable_elements_Key { v: 1 },
-                            p4_less_than_comparable_elements_Key { v: 2 },
-                        ])));
-                        __tmp_7.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(
+                                __tmp_7 = Rc::new(RefCell::new(Box::new([
+                                    p4_less_than_comparable_elements_Key { v: 1 },
+                                    p4_less_than_comparable_elements_Key { v: 2 },
+                                ])))
+                            );
+                            __tmp_7.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_6.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<p4_less_than_comparable_elements_Key>, |b| {
-        let mut __tmp_9: Value<Box<[p4_less_than_comparable_elements_Key]>>;
-        let mut __tmp_8: Value<CxxInitializerList<p4_less_than_comparable_elements_Key>>;
+        temporary!(__tmp_9: Value<Box<[ p4_less_than_comparable_elements_Key ]> > );
+        temporary!(__tmp_8: Value<CxxInitializerList<p4_less_than_comparable_elements_Key> >);
         Constructor::constructor(
             (b.clone()),
             (({
-                __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_9 = Rc::new(RefCell::new(Box::new([
-                            p4_less_than_comparable_elements_Key { v: 1 },
-                            p4_less_than_comparable_elements_Key { v: 3 },
-                        ])));
-                        __tmp_9.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(
+                                __tmp_9 = Rc::new(RefCell::new(Box::new([
+                                    p4_less_than_comparable_elements_Key { v: 1 },
+                                    p4_less_than_comparable_elements_Key { v: 3 },
+                                ])))
+                            );
+                            __tmp_9.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_8.as_pointer()
             })
             .bind_parameter_object(),),
@@ -306,42 +320,50 @@ operators!(
 );
 pub fn test_2() {
     object!(a, CxxVector<p4_user_three_way_elements_Version>, |a| {
-        let mut __tmp_11: Value<Box<[p4_user_three_way_elements_Version]>>;
-        let mut __tmp_10: Value<CxxInitializerList<p4_user_three_way_elements_Version>>;
+        temporary!(__tmp_11: Value<Box<[ p4_user_three_way_elements_Version ]> > );
+        temporary!(__tmp_10: Value<CxxInitializerList<p4_user_three_way_elements_Version> >);
         Constructor::constructor(
             (a.clone()),
             (({
-                __tmp_10 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_11 = Rc::new(RefCell::new(Box::new([
-                            p4_user_three_way_elements_Version { major: 1 },
-                            p4_user_three_way_elements_Version { major: 2 },
-                        ])));
-                        __tmp_11.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_10 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(
+                                __tmp_11 = Rc::new(RefCell::new(Box::new([
+                                    p4_user_three_way_elements_Version { major: 1 },
+                                    p4_user_three_way_elements_Version { major: 2 },
+                                ])))
+                            );
+                            __tmp_11.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_10.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<p4_user_three_way_elements_Version>, |b| {
-        let mut __tmp_13: Value<Box<[p4_user_three_way_elements_Version]>>;
-        let mut __tmp_12: Value<CxxInitializerList<p4_user_three_way_elements_Version>>;
+        temporary!(__tmp_13: Value<Box<[ p4_user_three_way_elements_Version ]> > );
+        temporary!(__tmp_12: Value<CxxInitializerList<p4_user_three_way_elements_Version> >);
         Constructor::constructor(
             (b.clone()),
             (({
-                __tmp_12 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_13 = Rc::new(RefCell::new(Box::new([
-                            p4_user_three_way_elements_Version { major: 1 },
-                            p4_user_three_way_elements_Version { major: 3 },
-                        ])));
-                        __tmp_13.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_12 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(
+                                __tmp_13 = Rc::new(RefCell::new(Box::new([
+                                    p4_user_three_way_elements_Version { major: 1 },
+                                    p4_user_three_way_elements_Version { major: 3 },
+                                ])))
+                            );
+                            __tmp_13.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_12.as_pointer()
             })
             .bind_parameter_object(),),
@@ -376,36 +398,46 @@ pub fn test_2() {
 }
 pub fn test_3() {
     object!(a, CxxVector<f64>, |a| {
-        let mut __tmp_15: Value<Box<[f64]>>;
-        let mut __tmp_14: Value<CxxInitializerList<f64>>;
+        temporary!(__tmp_15: Value<Box<[ f64 ]> > );
+        temporary!(__tmp_14: Value<CxxInitializerList<f64> >);
         Constructor::constructor(
             (a.clone()),
             (({
-                __tmp_14 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_15 = Rc::new(RefCell::new(Box::new([((f32::NAN) as f64), 1_f64])));
-                        __tmp_15.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_14 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(
+                                __tmp_15 =
+                                    Rc::new(RefCell::new(Box::new([((f32::NAN) as f64), 1_f64,])))
+                            );
+                            __tmp_15.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_14.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<f64>, |b| {
-        let mut __tmp_17: Value<Box<[f64]>>;
-        let mut __tmp_16: Value<CxxInitializerList<f64>>;
+        temporary!(__tmp_17: Value<Box<[ f64 ]> > );
+        temporary!(__tmp_16: Value<CxxInitializerList<f64> >);
         Constructor::constructor(
             (b.clone()),
             (({
-                __tmp_16 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_17 = Rc::new(RefCell::new(Box::new([((f32::NAN) as f64), 2_f64])));
-                        __tmp_17.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_16 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(
+                                __tmp_17 =
+                                    Rc::new(RefCell::new(Box::new([((f32::NAN) as f64), 2_f64,])))
+                            );
+                            __tmp_17.decay()
+                        },
+                        2
+                    )))
+                );
                 __tmp_16.as_pointer()
             })
             .bind_parameter_object(),),
@@ -445,106 +477,136 @@ pub fn test_3() {
 }
 pub fn test_4() {
     object!(a, CxxVector<CxxVector<i32>>, |a| {
-        let mut __tmp_21: Value<Box<[i32]>>;
-        let mut __tmp_20: Value<CxxInitializerList<i32>>;
-        let mut __tmp_23: Value<Box<[i32]>>;
-        let mut __tmp_22: Value<CxxInitializerList<i32>>;
-        let __tmp_19: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
-        let mut __tmp_18: Value<CxxInitializerList<CxxVector<i32>>>;
+        temporary!(__tmp_21: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_20: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_23: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_22: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_19: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_18: Value<CxxInitializerList<CxxVector<i32>> >);
         Constructor::constructor(
             (a.clone()),
             (({
-                __tmp_18 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        {
-                            Constructor::constructor(
-                                (__tmp_19.as_pointer().decay().offset(0)),
-                                (({
-                                    __tmp_20 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                        {
-                                            __tmp_21 = Rc::new(RefCell::new(Box::new([1])));
-                                            __tmp_21.decay()
-                                        },
-                                        1,
-                                    )));
-                                    __tmp_20.as_pointer()
-                                })
-                                .bind_parameter_object(),),
-                            );
-                            Constructor::constructor(
-                                (__tmp_19.as_pointer().decay().offset(1)),
-                                (({
-                                    __tmp_22 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                        {
-                                            __tmp_23 = Rc::new(RefCell::new(Box::new([2])));
-                                            __tmp_23.decay()
-                                        },
-                                        1,
-                                    )));
-                                    __tmp_22.as_pointer()
-                                })
-                                .bind_parameter_object(),),
-                            );
-                        };
-                        __tmp_19.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_18 =
+                        Rc::new(RefCell::new(CxxInitializerList::new(
+                            {
+                                temporary!(__tmp_19, {
+                                    Constructor::constructor(
+                                        (__tmp_19.as_pointer().decay().offset(0)),
+                                        (({
+                                            temporary!(
+                                                __tmp_20 =
+                                                    Rc::new(RefCell::new(CxxInitializerList::new(
+                                                        {
+                                                            temporary!(
+                                                                __tmp_21 = Rc::new(RefCell::new(
+                                                                    Box::new([1,])
+                                                                ))
+                                                            );
+                                                            __tmp_21.decay()
+                                                        },
+                                                        1
+                                                    )))
+                                            );
+                                            __tmp_20.as_pointer()
+                                        })
+                                        .bind_parameter_object(),),
+                                    );
+                                    Constructor::constructor(
+                                        (__tmp_19.as_pointer().decay().offset(1)),
+                                        (({
+                                            temporary!(
+                                                __tmp_22 =
+                                                    Rc::new(RefCell::new(CxxInitializerList::new(
+                                                        {
+                                                            temporary!(
+                                                                __tmp_23 = Rc::new(RefCell::new(
+                                                                    Box::new([2,])
+                                                                ))
+                                                            );
+                                                            __tmp_23.decay()
+                                                        },
+                                                        1
+                                                    )))
+                                            );
+                                            __tmp_22.as_pointer()
+                                        })
+                                        .bind_parameter_object(),),
+                                    );
+                                });
+                                __tmp_19.decay()
+                            },
+                            2
+                        )))
+                );
                 __tmp_18.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     object!(b, CxxVector<CxxVector<i32>>, |b| {
-        let mut __tmp_27: Value<Box<[i32]>>;
-        let mut __tmp_26: Value<CxxInitializerList<i32>>;
-        let mut __tmp_29: Value<Box<[i32]>>;
-        let mut __tmp_28: Value<CxxInitializerList<i32>>;
-        let __tmp_25: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
-        let mut __tmp_24: Value<CxxInitializerList<CxxVector<i32>>>;
+        temporary!(__tmp_27: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_26: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_29: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_28: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_25: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_24: Value<CxxInitializerList<CxxVector<i32>> >);
         Constructor::constructor(
             (b.clone()),
             (({
-                __tmp_24 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        {
-                            Constructor::constructor(
-                                (__tmp_25.as_pointer().decay().offset(0)),
-                                (({
-                                    __tmp_26 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                        {
-                                            __tmp_27 = Rc::new(RefCell::new(Box::new([1])));
-                                            __tmp_27.decay()
-                                        },
-                                        1,
-                                    )));
-                                    __tmp_26.as_pointer()
-                                })
-                                .bind_parameter_object(),),
-                            );
-                            Constructor::constructor(
-                                (__tmp_25.as_pointer().decay().offset(1)),
-                                (({
-                                    __tmp_28 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                        {
-                                            __tmp_29 = Rc::new(RefCell::new(Box::new([2, 0])));
-                                            __tmp_29.decay()
-                                        },
-                                        2,
-                                    )));
-                                    __tmp_28.as_pointer()
-                                })
-                                .bind_parameter_object(),),
-                            );
-                        };
-                        __tmp_25.decay()
-                    },
-                    2,
-                )));
+                temporary!(
+                    __tmp_24 =
+                        Rc::new(RefCell::new(CxxInitializerList::new(
+                            {
+                                temporary!(__tmp_25, {
+                                    Constructor::constructor(
+                                        (__tmp_25.as_pointer().decay().offset(0)),
+                                        (({
+                                            temporary!(
+                                                __tmp_26 =
+                                                    Rc::new(RefCell::new(CxxInitializerList::new(
+                                                        {
+                                                            temporary!(
+                                                                __tmp_27 = Rc::new(RefCell::new(
+                                                                    Box::new([1,])
+                                                                ))
+                                                            );
+                                                            __tmp_27.decay()
+                                                        },
+                                                        1
+                                                    )))
+                                            );
+                                            __tmp_26.as_pointer()
+                                        })
+                                        .bind_parameter_object(),),
+                                    );
+                                    Constructor::constructor(
+                                        (__tmp_25.as_pointer().decay().offset(1)),
+                                        (({
+                                            temporary!(
+                                                __tmp_28 =
+                                                    Rc::new(RefCell::new(CxxInitializerList::new(
+                                                        {
+                                                            temporary!(
+                                                                __tmp_29 = Rc::new(RefCell::new(
+                                                                    Box::new([2, 0,])
+                                                                ))
+                                                            );
+                                                            __tmp_29.decay()
+                                                        },
+                                                        2
+                                                    )))
+                                            );
+                                            __tmp_28.as_pointer()
+                                        })
+                                        .bind_parameter_object(),),
+                                    );
+                                });
+                                __tmp_25.decay()
+                            },
+                            2
+                        )))
+                );
                 __tmp_24.as_pointer()
             })
             .bind_parameter_object(),),

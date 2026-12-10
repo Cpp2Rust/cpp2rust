@@ -73,20 +73,20 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     __it
                 };
                 {
-                    let mut __tmp_2: RandomAccessIterator<u32>;
+                    temporary!(__tmp_2: RandomAccessIterator<u32> );
                     assert!(NotEqualComparable::is_not_equal(
                         (&mut it).bind_lvalue_const(),
                         ({
-                            __tmp_2 = CxxVector::end((&mut items).bind_lvalue());
+                            temporary!(__tmp_2 = CxxVector::end((&mut items).bind_lvalue()));
                             &mut __tmp_2
                         })
                         .bind_lvalue_const()
                     ))
                 };
                 {
-                    let mut __tmp_4: RandomAccessIterator<u32>;
+                    temporary!(__tmp_4: RandomAccessIterator<u32> );
                     (*code.offset((i) as isize)) = ((match (({
-                        __tmp_4 = CxxVector::begin((&mut items).bind_lvalue());
+                        temporary!(__tmp_4 = CxxVector::begin((&mut items).bind_lvalue()));
                         &mut __tmp_4
                     }
                         as *const RandomAccessIterator<u32>),)
@@ -120,11 +120,11 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
     {
         let mut it: RandomAccessIterator<i32> = CxxVector::begin((v).bind_lvalue());
         'loop_: while {
-            let mut __tmp_5: RandomAccessIterator<i32>;
+            temporary!(__tmp_5: RandomAccessIterator<i32> );
             NotEqualComparable::is_not_equal(
                 (&mut it).bind_lvalue_const(),
                 ({
-                    __tmp_5 = CxxVector::end((v).bind_lvalue());
+                    temporary!(__tmp_5 = CxxVector::end((v).bind_lvalue()));
                     &mut __tmp_5
                 })
                 .bind_lvalue_const(),
@@ -161,17 +161,19 @@ unsafe fn main_0() -> i32 {
             && ((code[(3) as usize]) == (0_u32))
     );
     object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_7: [i32; 3];
-        let mut __tmp_6: CxxInitializerList<i32>;
+        temporary!(__tmp_7: [ i32 ; 3] );
+        temporary!(__tmp_6: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
             (({
-                __tmp_6 = CxxInitializerList::new(
-                    ({
-                        __tmp_7 = [1, 2, 3];
-                        &mut __tmp_7
-                    } as *const i32),
-                    3,
+                temporary!(
+                    __tmp_6 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_7 = [1, 2, 3,]);
+                            &mut __tmp_7
+                        } as *const i32),
+                        3
+                    )
                 );
                 &mut __tmp_6
             })

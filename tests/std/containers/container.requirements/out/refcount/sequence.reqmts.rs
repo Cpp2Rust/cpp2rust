@@ -62,7 +62,7 @@ pub fn test_0() {
         DefaultConstructible::default_constructor((longs.clone()))
     });
     {
-        let mut __tmp_0: Value<RandomAccessIterator<i64>>;
+        temporary!(__tmp_0: Value<RandomAccessIterator<i64> >);
         CxxVector::insert_iterators(
             (longs.as_pointer()).bind_lvalue(),
             {
@@ -71,9 +71,11 @@ pub fn test_0() {
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
                     ({
-                        __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
-                            (longs.as_pointer()).bind_lvalue(),
-                        )));
+                        temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
+                                (longs.as_pointer()).bind_lvalue()
+                            )))
+                        );
                         __tmp_0.as_pointer()
                     })
                     .bind_lvalue_const(),
@@ -122,7 +124,7 @@ pub fn test_1() {
         DefaultConstructible::default_constructor((ints.clone()))
     });
     {
-        let mut __tmp_1: Value<RandomAccessIterator<i32>>;
+        temporary!(__tmp_1: Value<RandomAccessIterator<i32> >);
         CxxVector::insert_iterators(
             (ints.as_pointer()).bind_lvalue(),
             {
@@ -131,9 +133,11 @@ pub fn test_1() {
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
                     ({
-                        __tmp_1 = Rc::new(RefCell::new(CxxVector::end(
-                            (ints.as_pointer()).bind_lvalue(),
-                        )));
+                        temporary!(
+                            __tmp_1 = Rc::new(RefCell::new(CxxVector::end(
+                                (ints.as_pointer()).bind_lvalue()
+                            )))
+                        );
                         __tmp_1.as_pointer()
                     })
                     .bind_lvalue_const(),

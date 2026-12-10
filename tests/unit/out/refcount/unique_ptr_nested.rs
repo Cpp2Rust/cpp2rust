@@ -55,19 +55,19 @@ fn main_0() -> i32 {
             .as_pointer()
             .with(|__s| __s.y));
     let mut a: Option<Value<i32>> = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_0 = 100;
+                temporary!(__tmp_0 = 100);
                 &mut __tmp_0
             }),
         )))
     };
     let mut b: Option<Value<i32>> = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_1 = 0;
+                temporary!(__tmp_1 = 0);
                 &mut __tmp_1
             }),
         )))

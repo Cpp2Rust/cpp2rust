@@ -70,10 +70,10 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     {
-        let mut __tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         {
             out = match (({
-                temporary_1(&raw mut __tmp_3, &mut calls);
+                temporary!(__tmp_3, temporary_1(&raw mut __tmp_3, &mut calls,));
                 &mut __tmp_3
             } as *const Vec<libc::c_char>),)
             {
@@ -164,34 +164,40 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
     );
     {
-        let mut __tmp_8: Vec<libc::c_char>;
-        let mut __tmp_6: Vec<libc::c_char>;
+        temporary!(__tmp_8: Vec<libc::c_char> );
+        temporary!(__tmp_6: Vec<libc::c_char> );
         {
             out = match (({
-                __tmp_6 = match (({
-                    __tmp_8 = std::slice::from_raw_parts(
-                        c"hello".as_ptr(),
-                        (0..)
-                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                            .count()
-                            + 1,
-                    )
-                    .to_vec();
-                    &mut __tmp_8
-                } as *const Vec<libc::c_char>),)
-                {
-                    (__tmp_7,) => {
-                        let __range = 1_usize
-                            ..::std::cmp::min(
-                                1_usize + 3_usize,
-                                (*(__tmp_7 as *const Vec<libc::c_char>)).len() - 1,
-                            );
-                        let mut __tmp1 =
-                            (&*(__tmp_7 as *const Vec<libc::c_char>))[__range].to_vec();
-                        __tmp1.push(0);
-                        __tmp1
+                temporary!(
+                    __tmp_6 = match (({
+                        temporary!(
+                            __tmp_8 = std::slice::from_raw_parts(
+                                c"hello".as_ptr(),
+                                (0..)
+                                    .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                                    .count()
+                                    + 1
+                            )
+                            .to_vec()
+                        );
+                        &mut __tmp_8
+                    } as *const Vec<libc::c_char>),)
+                    {
+                        (__tmp_7,) => {
+                            {
+                                let __range = 1_usize
+                                    ..::std::cmp::min(
+                                        1_usize + 3_usize,
+                                        (*(__tmp_7 as *const Vec<libc::c_char>)).len() - 1,
+                                    );
+                                let mut __tmp1 =
+                                    (&*(__tmp_7 as *const Vec<libc::c_char>))[__range].to_vec();
+                                __tmp1.push(0);
+                                __tmp1
+                            }
+                        }
                     }
-                };
+                );
                 &mut __tmp_6
             } as *const Vec<libc::c_char>),)
             {
@@ -256,34 +262,38 @@ unsafe fn main_0() -> i32 {
         ((*text.value).as_ptr()),
     );
     object!(strings, CxxVector<Vec<libc::c_char>>, |strings| {
-        let mut __tmp_11: [Vec<libc::c_char>; 2];
-        let mut __tmp_10: CxxInitializerList<Vec<libc::c_char>>;
+        temporary!(__tmp_11: [ Vec<libc::c_char> ; 2] );
+        temporary!(__tmp_10: CxxInitializerList<Vec<libc::c_char>> );
         Constructor::constructor(
             (strings),
             (({
-                __tmp_10 = CxxInitializerList::new(
-                    ({
-                        __tmp_11 = [
-                            std::slice::from_raw_parts(
-                                c"hello".as_ptr(),
-                                (0..)
-                                    .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                                    .count()
-                                    + 1,
-                            )
-                            .to_vec(),
-                            std::slice::from_raw_parts(
-                                c"world".as_ptr(),
-                                (0..)
-                                    .take_while(|&i| *c"world".as_ptr().add(i) != 0)
-                                    .count()
-                                    + 1,
-                            )
-                            .to_vec(),
-                        ];
-                        &mut __tmp_11
-                    } as *const Vec<libc::c_char>),
-                    2,
+                temporary!(
+                    __tmp_10 = CxxInitializerList::new(
+                        ({
+                            temporary!(
+                                __tmp_11 = [
+                                    std::slice::from_raw_parts(
+                                        c"hello".as_ptr(),
+                                        (0..)
+                                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                                            .count()
+                                            + 1
+                                    )
+                                    .to_vec(),
+                                    std::slice::from_raw_parts(
+                                        c"world".as_ptr(),
+                                        (0..)
+                                            .take_while(|&i| *c"world".as_ptr().add(i) != 0)
+                                            .count()
+                                            + 1
+                                    )
+                                    .to_vec(),
+                                ]
+                            );
+                            &mut __tmp_11
+                        } as *const Vec<libc::c_char>),
+                        2
+                    )
                 );
                 &mut __tmp_10
             })

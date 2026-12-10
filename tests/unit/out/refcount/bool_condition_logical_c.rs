@@ -11,7 +11,13 @@ pub const Code_CODE_OK: Code = 0;
 pub const Code_CODE_ERR: Code = 1;
 pub const Code_CODE_FATAL: Code = 2;
 thread_local!(
-    pub static side_effect_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static side_effect_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(side_effect_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn observe_1(mut v: i32) -> i32 {
     (*side_effect_0.with(Value::clone).borrow_mut()).prefix_inc();

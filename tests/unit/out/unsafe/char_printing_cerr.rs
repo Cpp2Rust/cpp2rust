@@ -15,17 +15,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(vec_, CxxVector<u8>, |vec_| {
-        let mut __tmp_1: [u8; 2];
-        let mut __tmp_0: CxxInitializerList<u8>;
+        temporary!(__tmp_1: [ u8 ; 2] );
+        temporary!(__tmp_0: CxxInitializerList<u8> );
         Constructor::constructor(
             (vec_),
             (({
-                __tmp_0 = CxxInitializerList::new(
-                    ({
-                        __tmp_1 = [195_u8, 167_u8];
-                        &mut __tmp_1
-                    } as *const u8),
-                    2,
+                temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_1 = [195_u8, 167_u8,]);
+                            &mut __tmp_1
+                        } as *const u8),
+                        2
+                    )
                 );
                 &mut __tmp_0
             })

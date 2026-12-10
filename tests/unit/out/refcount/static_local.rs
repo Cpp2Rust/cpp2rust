@@ -12,39 +12,75 @@ pub fn foo_0() -> i32 {
         + static_i_1.with(|rc| *rc.borrow()));
 }
 thread_local!(
-    static static_i_1: Value<i32> = Rc::new(RefCell::new(0_i32));
+    static static_i_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(static_i_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static static_f_2: Value<f32> = Rc::new(RefCell::new(0_f32));
+    static static_f_2: Value<f32> = {
+        let __static = Rc::new(RefCell::new(0_f32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(static_f_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static static_b_3: Value<bool> = Rc::new(RefCell::new(false));
+    static static_b_3: Value<bool> = {
+        let __static = Rc::new(RefCell::new(false));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(static_b_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static kX1_4: Value<i32> = Rc::new(RefCell::new(1));
+    static kX1_4: Value<i32> = {
+        let __static = Rc::new(RefCell::new(1));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(kX1_4.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static kX2_5: Value<i32> = Rc::new(RefCell::new(2));
+    static kX2_5: Value<i32> = {
+        let __static = Rc::new(RefCell::new(2));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(kX2_5.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn from_local_class_6() -> i32 {
     return {
-        let mut __tmp_0: Value<S_8>;
-        let mut __tmp_1: Value<S_8>;
+        temporary!(__tmp_0: Value<S_8 >);
+        temporary!(__tmp_1: Value<S_8 >);
         (({
             S_8::get({
-                __tmp_0 = Rc::new(RefCell::new(<S_8>::default()));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(<S_8>::default())));
                 __tmp_0.as_pointer()
             })
         }) + ({
             S_8::get({
-                __tmp_1 = Rc::new(RefCell::new(<S_8>::default()));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(<S_8>::default())));
                 __tmp_1.as_pointer()
             })
         }))
     };
 }
 thread_local!(
-    static x_7: Value<i32> = Rc::new(RefCell::new(3));
+    static x_7: Value<i32> = {
+        let __static = Rc::new(RefCell::new(3));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(x_7.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

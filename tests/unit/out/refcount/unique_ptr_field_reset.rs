@@ -38,7 +38,13 @@ impl Holder {
     }
 }
 thread_local!(
-    pub static trace_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static trace_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(trace_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn pick_holder_1(mut h: Ptr<Holder>) -> Ptr<Holder> {
     trace_0.with(|rc| *rc.borrow_mut() = ((trace_0.with(|rc| *rc.borrow()) * 10) + 1));

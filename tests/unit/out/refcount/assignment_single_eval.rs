@@ -1091,7 +1091,13 @@ pub fn test_captured_alias_21() {
     );
 }
 thread_local!(
-    pub static global_22: Value<i32> = Rc::new(RefCell::new(10));
+    pub static global_22: Value<i32> = {
+        let __static = Rc::new(RefCell::new(10));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_22.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn observe_global_23(mut assigned: i32) -> i32 {
     return (assigned + global_22.with(|rc| *rc.borrow()));
@@ -1117,18 +1123,36 @@ pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
 }
 thread_local!(
-    pub static global_record_25: Value<GlobalRecord> = Rc::new(RefCell::new(GlobalRecord {
-        inner: GlobalRecord_Inner { value: 10 },
-    }));
+    pub static global_record_25: Value<GlobalRecord> = {
+        let __static = Rc::new(RefCell::new(GlobalRecord {
+            inner: GlobalRecord_Inner { value: 10 },
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_record_25.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn observe_record_26(mut assigned: i32) -> i32 {
     return (assigned + { global_record_25.with(|rc| *rc.borrow()).inner.value });
 }
 thread_local!(
-    pub static targets_27: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 20])));
+    pub static targets_27: Value<Box<[i32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([10, 20])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(targets_27.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static cursor_28: Value<Ptr<i32>> = Rc::new(RefCell::new(targets_27.with(|v| v.decay())));
+    pub static cursor_28: Value<Ptr<i32>> = {
+        let __static = Rc::new(RefCell::new(targets_27.with(|v| v.decay())));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(cursor_28.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_borrows_29() {
     printf!(
@@ -1315,13 +1339,13 @@ pub fn test_borrows_29() {
         (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
     object!(values, CxxVector<i32>, |values| {
-        let mut __tmp_97: Value<i32>;
+        temporary!(__tmp_97: Value<i32 >);
         Constructor::constructor(
             (values.clone()),
             (
                 1_usize,
                 ({
-                    __tmp_97 = Rc::new(RefCell::new(10));
+                    temporary!(__tmp_97 = Rc::new(RefCell::new(10)));
                     __tmp_97.as_pointer()
                 })
                 .bind_lvalue_const(),
@@ -1366,10 +1390,22 @@ pub fn test_borrows_29() {
     );
 }
 thread_local!(
-    static promoted_30: Value<i16> = Rc::new(RefCell::new(10_i16));
+    static promoted_30: Value<i16> = {
+        let __static = Rc::new(RefCell::new(10_i16));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(promoted_30.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static flag_31: Value<bool> = Rc::new(RefCell::new(false));
+    static flag_31: Value<bool> = {
+        let __static = Rc::new(RefCell::new(false));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(flag_31.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1389,8 +1425,13 @@ pub struct Link_33 {
     pub next: Ptr<Link_33>,
 }
 thread_local!(
-    pub static selected_values_34: Value<Box<[u32]>> =
-        Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+    pub static selected_values_34: Value<Box<[u32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(selected_values_34.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1431,27 +1472,39 @@ pub fn test_binding_35() {
     );
 }
 thread_local!(
-    pub static initializer_target_37: Value<u32> = Rc::new(RefCell::new(10_u32));
+    pub static initializer_target_37: Value<u32> = {
+        let __static = Rc::new(RefCell::new(10_u32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(initializer_target_37.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn mutate_initializer_38() -> u32 {
     initializer_target_37.with(|rc| *rc.borrow_mut() = 20_u32);
     return 1_u32;
 }
 thread_local!(
-    pub static initializer_result_39: Value<u32> = Rc::new(RefCell::new(
-        ({
-            let __tmp_104 = ({ mutate_initializer_38() });
-            {
-                let __rhs = {
-                    initializer_target_37
-                        .with(|rc| *rc.borrow())
-                        .wrapping_add(__tmp_104)
+    pub static initializer_result_39: Value<u32> = {
+        let __static = Rc::new(RefCell::new(
+            ({
+                let __tmp_104 = ({ mutate_initializer_38() });
+                {
+                    let __rhs = {
+                        initializer_target_37
+                            .with(|rc| *rc.borrow())
+                            .wrapping_add(__tmp_104)
+                    };
+                    initializer_target_37.with(|rc| *rc.borrow_mut() = __rhs)
                 };
-                initializer_target_37.with(|rc| *rc.borrow_mut() = __rhs)
-            };
-            initializer_target_37.with(|rc| *rc.borrow())
-        }),
-    ));
+                initializer_target_37.with(|rc| *rc.borrow())
+            }),
+        ));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(initializer_result_39.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_alias_scopes_40(parameter: i16) {
     let parameter: Value<i16> = Rc::new(RefCell::new(parameter));
@@ -1624,20 +1677,43 @@ pub fn test_boxed_array_43() {
     );
 }
 thread_local!(
-    static saved_42: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+    static saved_42: Value<Box<[u32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(saved_42.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static saved_44: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
+    static saved_44: Value<Box<[i16]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(saved_44.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static global_array_45: Value<Box<[u32]>> =
-        Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+    pub static global_array_45: Value<Box<[u32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_array_45.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static global_rows_46: Value<Box<[Box<[u32]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([0_u32, 10_u32]),
-        Box::new([20_u32, 30_u32]),
-    ])));
+    pub static global_rows_46: Value<Box<[Box<[u32]>]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            Box::new([0_u32, 10_u32]),
+            Box::new([20_u32, 30_u32]),
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_rows_46.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1652,18 +1728,24 @@ pub struct IndexedMember {
     pub promoted: i16,
 }
 thread_local!(
-    pub static global_members_47: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
-        IndexedMember {
-            key: 0,
-            value: 10_u32,
-            promoted: 10_i16,
-        },
-        IndexedMember {
-            key: 1,
-            value: 20_u32,
-            promoted: 20_i16,
-        },
-    ])));
+    pub static global_members_47: Value<Box<[IndexedMember]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            IndexedMember {
+                key: 0,
+                value: 10_u32,
+                promoted: 10_i16,
+            },
+            IndexedMember {
+                key: 1,
+                value: 20_u32,
+                promoted: 20_i16,
+            },
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_members_47.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_local_members_48() {
     let a: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
@@ -1980,27 +2062,44 @@ pub fn test_static_members_50() {
     );
 }
 thread_local!(
-    static a_51: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
-        IndexedMember {
-            key: 0,
-            value: 10_u32,
-            promoted: 10_i16,
-        },
-        IndexedMember {
-            key: 1,
-            value: 20_u32,
-            promoted: 20_i16,
-        },
-    ])));
+    static a_51: Value<Box<[IndexedMember]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            IndexedMember {
+                key: 0,
+                value: 10_u32,
+                promoted: 10_i16,
+            },
+            IndexedMember {
+                key: 1,
+                value: 20_u32,
+                promoted: 20_i16,
+            },
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(a_51.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static scoped_values_52: Value<Box<[u32]>> =
-        Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
+    pub static scoped_values_52: Value<Box<[u32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(scoped_values_52.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static scoped_pointers_53: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::new([
-        scoped_values_52.with(|v| v.decay()),
-    ])));
+    pub static scoped_pointers_53: Value<Box<[Ptr<u32>]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            scoped_values_52.with(|v| v.decay())
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(scoped_pointers_53.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2012,9 +2111,15 @@ pub struct PointerSelector {
     pub ptr: Ptr<u32>,
 }
 thread_local!(
-    pub static scoped_record_54: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
-        ptr: scoped_values_52.with(|v| v.decay()),
-    }));
+    pub static scoped_record_54: Value<PointerSelector> = {
+        let __static = Rc::new(RefCell::new(PointerSelector {
+            ptr: scoped_values_52.with(|v| v.decay()),
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(scoped_record_54.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_scoped_pointer_selectors_55() {
     let mut i: i32 = 0;
@@ -2092,26 +2197,38 @@ pub fn test_scoped_pointer_selectors_55() {
     );
 }
 thread_local!(
-    static saved_56: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::new([
-        scoped_values_52.with(|v| v.decay())
-    ])));
+    static saved_56: Value<Box<[Ptr<u32>]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            scoped_values_52.with(|v| v.decay())
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(saved_56.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static saved_record_57: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
-        ptr: scoped_values_52.with(|v| v.decay()),
-    }));
+    static saved_record_57: Value<PointerSelector> = {
+        let __static = Rc::new(RefCell::new(PointerSelector {
+            ptr: scoped_values_52.with(|v| v.decay()),
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(saved_record_57.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_stable_containers_58() {
     let k: Value<i32> = Rc::new(RefCell::new(1));
     let mut key: u8 = 3_u8;
     object!(buf, CxxVector<u8>, |buf| {
-        let mut __tmp_137: Value<u8>;
+        temporary!(__tmp_137: Value<u8 >);
         Constructor::constructor(
             (buf.clone()),
             (
                 2_usize,
                 ({
-                    __tmp_137 = Rc::new(RefCell::new(10_u8));
+                    temporary!(__tmp_137 = Rc::new(RefCell::new(10_u8)));
                     __tmp_137.as_pointer()
                 })
                 .bind_lvalue_const(),
@@ -2140,19 +2257,23 @@ pub fn test_stable_containers_58() {
     };
     s[((*k.borrow()) as usize)] = { ((s[((*k.borrow()) as usize)] as i32) + 1) as i8 };
     object!(owner, Counts_59, |owner| {
-        let mut __tmp_141: Value<Box<[u32]>>;
-        let mut __tmp_140: Value<CxxInitializerList<u32>>;
+        temporary!(__tmp_141: Value<Box<[ u32 ]> > );
+        temporary!(__tmp_140: Value<CxxInitializerList<u32> >);
         {
             Constructor::constructor(
                 (field_ptr!(owner.clone(), counts)),
                 (({
-                    __tmp_140 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            __tmp_141 = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
-                            __tmp_141.decay()
-                        },
-                        2,
-                    )));
+                    temporary!(
+                        __tmp_140 = Rc::new(RefCell::new(CxxInitializerList::new(
+                            {
+                                temporary!(
+                                    __tmp_141 = Rc::new(RefCell::new(Box::new([10_u32, 20_u32,])))
+                                );
+                                __tmp_141.decay()
+                            },
+                            2
+                        )))
+                    );
                     __tmp_140.as_pointer()
                 })
                 .bind_parameter_object(),),
@@ -2172,13 +2293,13 @@ pub fn test_stable_containers_58() {
         }
     };
     object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_144: Value<i32>;
+        temporary!(__tmp_144: Value<i32 >);
         Constructor::constructor(
             (v.clone()),
             (
                 2_usize,
                 ({
-                    __tmp_144 = Rc::new(RefCell::new(10));
+                    temporary!(__tmp_144 = Rc::new(RefCell::new(10)));
                     __tmp_144.as_pointer()
                 })
                 .bind_lvalue_const(),
@@ -2186,13 +2307,13 @@ pub fn test_stable_containers_58() {
         )
     });
     object!(vector_values, CxxVector<u32>, |vector_values| {
-        let mut __tmp_145: Value<u32>;
+        temporary!(__tmp_145: Value<u32 >);
         Constructor::constructor(
             (vector_values.clone()),
             (
                 2_usize,
                 ({
-                    __tmp_145 = Rc::new(RefCell::new(10_u32));
+                    temporary!(__tmp_145 = Rc::new(RefCell::new(10_u32)));
                     __tmp_145.as_pointer()
                 })
                 .bind_lvalue_const(),
@@ -2210,13 +2331,13 @@ pub fn test_stable_containers_58() {
         }
     };
     object!(ps, CxxVector<Pair_60>, |ps| {
-        let mut __tmp_148: Value<Pair_60>;
+        temporary!(__tmp_148: Value<Pair_60 >);
         Constructor::constructor(
             (ps.clone()),
             (
                 2_usize,
                 ({
-                    __tmp_148 = Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 }));
+                    temporary!(__tmp_148 = Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 })));
                     __tmp_148.as_pointer()
                 })
                 .bind_lvalue_const(),
@@ -2281,24 +2402,26 @@ pub fn test_stable_containers_58() {
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
-        let mut __tmp_158: Value<i32>;
-        let __tmp_157: Value<CxxVector<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_158: Value<i32 >);
+        temporary!(__tmp_157: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (g.clone()),
             (
                 2_usize,
                 ({
-                    Constructor::constructor(
-                        (__tmp_157.as_pointer()),
-                        (
-                            2_usize,
-                            ({
-                                __tmp_158 = Rc::new(RefCell::new(10));
-                                __tmp_158.as_pointer()
-                            })
-                            .bind_lvalue_const(),
-                        ),
+                    temporary!(
+                        __tmp_157,
+                        Constructor::constructor(
+                            (__tmp_157.as_pointer()),
+                            (
+                                2_usize,
+                                ({
+                                    temporary!(__tmp_158 = Rc::new(RefCell::new(10)));
+                                    __tmp_158.as_pointer()
+                                })
+                                .bind_lvalue_const()
+                            )
+                        )
                     );
                     __tmp_157.as_pointer()
                 })

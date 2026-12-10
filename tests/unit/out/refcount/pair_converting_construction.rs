@@ -219,11 +219,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let widened: Value<(Value<i64>, Value<u32>)> = Rc::new(RefCell::new({
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         (
             Rc::new(RefCell::new(
                 ((*{
-                    __tmp_0 = -1_i32;
+                    temporary!(__tmp_0 = -1_i32);
                     &mut __tmp_0
                 }) as i64),
             )),
@@ -233,15 +233,15 @@ fn main_0() -> i32 {
     assert!(({ ((*(*widened.borrow()).0.borrow()) == -1_i64) }));
     assert!(({ ((*(*widened.borrow()).1.borrow()) == 2_u32) }));
     let from_ints: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new({
-        let mut __tmp_1: i32;
-        let mut __tmp_2: i32;
+        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_2: i32 );
         (
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Celsius::constructor_1(
                     __v.as_pointer(),
                     (*{
-                        __tmp_1 = 1;
+                        temporary!(__tmp_1 = 1);
                         &mut __tmp_1
                     }),
                 );
@@ -252,7 +252,7 @@ fn main_0() -> i32 {
                 Celsius::constructor_1(
                     __v.as_pointer(),
                     (*{
-                        __tmp_2 = 2;
+                        temporary!(__tmp_2 = 2);
                         &mut __tmp_2
                     }),
                 );
@@ -273,12 +273,14 @@ fn main_0() -> i32 {
         from_moved_pair,
         (Value<i64>, Value<f64>),
         |from_moved_pair| {
-            let mut __tmp_4: Value<(Value<i32>, Value<i32>)>;
+            temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) >);
             match ({
-                __tmp_4 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(3)),
-                    Rc::new(RefCell::new(4)),
-                )));
+                temporary!(
+                    __tmp_4 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(3)),
+                        Rc::new(RefCell::new(4))
+                    )))
+                );
                 __tmp_4.as_pointer()
             },)
             {
@@ -356,15 +358,15 @@ fn main_0() -> i32 {
     assert!(({ ((*(*from_operator_pair.borrow()).0.borrow()) == 8) }));
     assert!(({ ((*(*from_operator_pair.borrow()).1.borrow()) == 9) }));
     let celsius: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new({
-        let mut __tmp_5: i32;
-        let mut __tmp_6: i32;
+        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_6: i32 );
         (
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Celsius::constructor_1(
                     __v.as_pointer(),
                     (*{
-                        __tmp_5 = 10;
+                        temporary!(__tmp_5 = 10);
                         &mut __tmp_5
                     }),
                 );
@@ -375,7 +377,7 @@ fn main_0() -> i32 {
                 Celsius::constructor_1(
                     __v.as_pointer(),
                     (*{
-                        __tmp_6 = 11;
+                        temporary!(__tmp_6 = 11);
                         &mut __tmp_6
                     }),
                 );
@@ -410,22 +412,24 @@ fn main_0() -> i32 {
         from_moved_record_pair,
         (Value<Label>, Value<Owner>),
         |from_moved_record_pair| {
-            let mut __tmp_8: Value<(Value<Celsius>, Value<Celsius>)>;
+            temporary!(__tmp_8: Value<(Value<Celsius>, Value<Celsius>) >);
             match ({
-                __tmp_8 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new({
-                        let __v: Value<Celsius> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Celsius::constructor_1(__v.as_pointer(), 12);
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    })),
-                    Rc::new(RefCell::new({
-                        let __v: Value<Celsius> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Celsius::constructor_1(__v.as_pointer(), 13);
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    })),
-                )));
+                temporary!(
+                    __tmp_8 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new({
+                            let __v: Value<Celsius> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Celsius::constructor_1(__v.as_pointer(), 12);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        })),
+                        Rc::new(RefCell::new({
+                            let __v: Value<Celsius> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Celsius::constructor_1(__v.as_pointer(), 13);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }))
+                    )))
+                );
                 __tmp_8.as_pointer()
             },)
             {
@@ -477,22 +481,24 @@ fn main_0() -> i32 {
         from_moved_by_value_pair,
         (Value<Holder>, Value<Holder>),
         |from_moved_by_value_pair| {
-            let mut __tmp_10: Value<(Value<Celsius>, Value<Celsius>)>;
+            temporary!(__tmp_10: Value<(Value<Celsius>, Value<Celsius>) >);
             match ({
-                __tmp_10 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new({
-                        let __v: Value<Celsius> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Celsius::constructor_1(__v.as_pointer(), 14);
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    })),
-                    Rc::new(RefCell::new({
-                        let __v: Value<Celsius> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Celsius::constructor_1(__v.as_pointer(), 15);
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    })),
-                )));
+                temporary!(
+                    __tmp_10 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new({
+                            let __v: Value<Celsius> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Celsius::constructor_1(__v.as_pointer(), 14);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        })),
+                        Rc::new(RefCell::new({
+                            let __v: Value<Celsius> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Celsius::constructor_1(__v.as_pointer(), 15);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }))
+                    )))
+                );
                 __tmp_10.as_pointer()
             },)
             {
@@ -586,12 +592,14 @@ fn main_0() -> i32 {
     assert!(({ (*(*assigned.borrow()).0.borrow()).value } == 10));
     assert!(({ ((*(*assigned.borrow()).1.borrow()) == 6_i64) }));
     {
-        let mut __tmp_12: Value<(Value<i32>, Value<i32>)>;
+        temporary!(__tmp_12: Value<(Value<i32>, Value<i32>) >);
         match ({
-            __tmp_12 = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(7)),
-                Rc::new(RefCell::new(8)),
-            )));
+            temporary!(
+                __tmp_12 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(7)),
+                    Rc::new(RefCell::new(8))
+                )))
+            );
             __tmp_12.as_pointer()
         },)
         {

@@ -103,10 +103,10 @@ fn main_0() -> i32 {
     );
     assert!(({ (*lvalue.borrow()).v } == 7));
     {
-        let __tmp_0: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((({
-                Tracked::constructor_1(__tmp_0.as_pointer(), 8);
+                temporary!(__tmp_0, Tracked::constructor_1(__tmp_0.as_pointer(), 8));
                 forward_once_3(__tmp_0.as_pointer())
             }) as i32)
                 == (Overload_kRvalueOverload as i32))
@@ -119,10 +119,10 @@ fn main_0() -> i32 {
     );
     assert!(({ (*relayed.borrow()).v } == 9));
     {
-        let __tmp_1: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((({
-                Tracked::constructor_1(__tmp_1.as_pointer(), 10);
+                temporary!(__tmp_1, Tracked::constructor_1(__tmp_1.as_pointer(), 10));
                 forward_twice_5(__tmp_1.as_pointer())
             }) as i32)
                 == (Overload_kRvalueOverload as i32))
@@ -137,9 +137,9 @@ fn main_0() -> i32 {
     assert!(({ (*from_lvalue.borrow()).t.moves } == 0));
     assert!(({ (*kept.borrow()).v } == 11));
     object!(from_rvalue, Holder, |from_rvalue| {
-        let __tmp_2: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            Tracked::constructor_1(__tmp_2.as_pointer(), 12);
+            temporary!(__tmp_2, Tracked::constructor_1(__tmp_2.as_pointer(), 12));
             forward_into_ctor_7(from_rvalue.clone(), __tmp_2.as_pointer())
         })
     });

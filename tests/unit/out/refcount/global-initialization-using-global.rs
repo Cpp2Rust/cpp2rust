@@ -7,10 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static first_0: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static first_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(first_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static second_1: Value<i32> = Rc::new(RefCell::new((first_0.with(|rc| *rc.borrow()) + 1)));
+    pub static second_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new((first_0.with(|rc| *rc.borrow()) + 1)));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(second_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

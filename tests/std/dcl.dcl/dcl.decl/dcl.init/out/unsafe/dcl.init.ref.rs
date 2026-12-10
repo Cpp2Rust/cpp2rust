@@ -26,27 +26,27 @@ pub unsafe fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
     return p5_3_reference_to_rvalue_Counter { count: count };
 }
 pub unsafe fn test_2() {
-    let mut __tmp_0: p5_3_reference_to_rvalue_Counter;
+    temporary!(__tmp_0: p5_3_reference_to_rvalue_Counter );
     let kept: *const p5_3_reference_to_rvalue_Counter = {
-        __tmp_0 = make_1(3);
+        temporary!(__tmp_0 = make_1(3,));
         &mut __tmp_0
     };
-    let mut __tmp_1: p5_3_reference_to_rvalue_Counter;
+    temporary!(__tmp_1: p5_3_reference_to_rvalue_Counter );
     let owned: *mut p5_3_reference_to_rvalue_Counter = {
-        __tmp_1 = make_1(4);
+        temporary!(__tmp_1 = make_1(4,));
         &mut __tmp_1
     };
     (*owned).count += 1;
     assert!((((*kept).count) == (3)));
     assert!((((*owned).count) == (5)));
-    let mut __tmp_2: i32;
+    temporary!(__tmp_2: i32 );
     let number: *const i32 = {
-        __tmp_2 = 7;
+        temporary!(__tmp_2 = 7);
         &mut __tmp_2
     };
-    let mut __tmp_3: i32;
+    temporary!(__tmp_3: i32 );
     let temporary: *mut i32 = {
-        __tmp_3 = 8;
+        temporary!(__tmp_3 = 8);
         &mut __tmp_3
     };
     (*temporary) += 1;
@@ -68,10 +68,10 @@ pub unsafe fn test_6() {
     assert!(((which_3(&mut x,)) == (1)));
     assert!(((which_4(&y,)) == (2)));
     {
-        let mut __tmp_4: i32;
+        temporary!(__tmp_4: i32 );
         assert!(
             (({
-                __tmp_4 = 5;
+                temporary!(__tmp_4 = 5);
                 which_5(&mut __tmp_4)
             }) == (3))
         )
@@ -89,10 +89,10 @@ pub unsafe fn test_9() {
     assert!(((which_7(&x,)) == (1)));
     assert!(((which_8(&mut x,)) == (2)));
     {
-        let mut __tmp_5: i32;
+        temporary!(__tmp_5: i32 );
         assert!(
             (({
-                __tmp_5 = 3;
+                temporary!(__tmp_5 = 3);
                 which_8(&mut __tmp_5)
             }) == (2))
         )

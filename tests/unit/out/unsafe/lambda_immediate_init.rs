@@ -30,13 +30,15 @@ impl Default for S {
             S {
                 j: 10,
                 k: {
-                    let mut __tmp_0: FnPtr<fn() -> i32>;
+                    temporary!(__tmp_0: FnPtr<fn() -> i32 > );
                     (((*{
-                        __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                            unsafe {
-                                return 3;
-                            }
-                        });
+                        temporary!(
+                            __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                unsafe {
+                                    return 3;
+                                }
+                            })
+                        );
                         &mut __tmp_0
                     })
                     .call())
@@ -48,26 +50,34 @@ impl Default for S {
 }
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_1: FnPtr<fn() -> i32>;
-        (*{
-            __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                unsafe {
-                    let mut s: i32 = 0;
-                    {
-                        let mut i: i32 = 1;
-                        'loop_: while ((i) <= (4)) {
-                            'for_body: {
-                                s += i;
+        let __static = {
+            temporary!(__tmp_1: FnPtr<fn() -> i32 > );
+            (*{
+                temporary!(
+                    __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                        unsafe {
+                            let mut s: i32 = 0;
+                            {
+                                let mut i: i32 = 1;
+                                'loop_: while ((i) <= (4)) {
+                                    'for_body: {
+                                        s += i;
+                                    }
+                                    i.postfix_inc();
+                                }
                             }
-                            i.postfix_inc();
+                            return s;
                         }
-                    }
-                    return s;
-                }
-            });
-            &mut __tmp_1
-        })
-        .call()
+                    })
+                );
+                &mut __tmp_1
+            })
+            .call()
+        };
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_1))
+        });
+        __static
     }
 });
 pub fn main() {
@@ -78,15 +88,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __tmp_2: FnPtr<fn() -> i32>;
+        temporary!(__tmp_2: FnPtr<fn() -> i32 > );
         assert!(
             ((pick_0(
                 (*{
-                    __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        unsafe {
-                            return 237;
-                        }
-                    });
+                    temporary!(
+                        __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                            unsafe {
+                                return 237;
+                            }
+                        })
+                    );
                     &mut __tmp_2
                 })
                 .call(),
@@ -99,16 +111,18 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
     let mut a: i32 = 2;
     let c: i32 = {
-        let mut __tmp_3: FnPtr<fn() -> i32>;
+        temporary!(__tmp_3: FnPtr<fn() -> i32 > );
         (*{
-            __tmp_3 = lambda!(
-                {
-                    let a: *mut i32 = &mut a;
-                },
-                || -> i32 {
-                    (*a).postfix_inc();
-                    return ((*a) * (10));
-                }
+            temporary!(
+                __tmp_3 = lambda!(
+                    {
+                        let a: *mut i32 = &mut a;
+                    },
+                    || -> i32 {
+                        (*a).postfix_inc();
+                        return ((*a) * (10));
+                    }
+                )
             );
             &mut __tmp_3
         })

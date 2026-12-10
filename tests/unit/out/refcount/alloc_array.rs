@@ -43,10 +43,10 @@ fn main_0() -> i32 {
     )))));
     ({ All_0(arr.as_pointer(), N, 1) });
     {
-        let mut __tmp_0: Value<Option<Value<Box<[i32]>>>>;
+        temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> >);
         assert!(
             (({
-                __tmp_0 = Rc::new(RefCell::new((*arr.borrow_mut()).take()));
+                temporary!(__tmp_0 = Rc::new(RefCell::new((*arr.borrow_mut()).take())));
                 Consume_1(ParameterObject::bind(__tmp_0.as_pointer()), N)
             }) == 10)
         )

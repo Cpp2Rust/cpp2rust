@@ -19,25 +19,41 @@ pub fn pick_1(a: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) -> Ptr<Box<[i32]>> {
     return (a).clone();
 }
 thread_local!(
-    pub static global_calls_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static global_calls_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_calls_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static global_array_3: Value<Box<[i32]>> =
-        Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
+    pub static global_array_3: Value<Box<[i32]>> = {
+        let __static = Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
             _,
             1,
             _,
         >(|_| 0_i32))));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_array_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn global_pick_4() -> Ptr<Box<[i32]>> {
     (*global_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
     return global_array_3.with(|v| v.as_pointer());
 }
 thread_local!(
-    pub static global_size_5: Value<usize> =
-        Rc::new(RefCell::new(match (({ global_pick_4() }),) {
+    pub static global_size_5: Value<usize> = {
+        let __static = Rc::new(RefCell::new(match (({ global_pick_4() }),) {
             (__tmp_0,) => 1,
         }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(global_size_5.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn make_array_6(__return: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) {
     calls.with_mut(|__v| {
@@ -85,9 +101,12 @@ fn main_0() -> i32 {
     printf!(b"order value=%ld calls=%d\n", result, (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
     {
-        let __tmp_5: Value<Box<[i32]>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_5: Value<Box<[i32]> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         n = match ({
-            ({ make_array_6(__tmp_5.as_pointer(), (calls.as_pointer())) });
+            temporary!(
+                __tmp_5,
+                ({ make_array_6(__tmp_5.as_pointer(), (calls.as_pointer()),) })
+            );
             __tmp_5.as_pointer()
         },)
         {

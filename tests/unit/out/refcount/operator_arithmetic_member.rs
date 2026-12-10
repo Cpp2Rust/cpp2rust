@@ -119,11 +119,11 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     {
-        let mut __tmp_0: S;
+        temporary!(__tmp_0: S );
         assert!(
             ({
                 (*{
-                    __tmp_0 = ({ S::operator_add_1(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_0 = ({ S::operator_add_1(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_0
                 })
                 .v
@@ -131,11 +131,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_1: S;
+        temporary!(__tmp_1: S );
         assert!(
             ({
                 (*{
-                    __tmp_1 = ({ S::operator_sub_2(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_1 = ({ S::operator_sub_2(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_1
                 })
                 .v
@@ -143,11 +143,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_2: S;
+        temporary!(__tmp_2: S );
         assert!(
             ({
                 (*{
-                    __tmp_2 = ({ S::operator_mul(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_2 = ({ S::operator_mul(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_2
                 })
                 .v
@@ -155,11 +155,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_3: S;
+        temporary!(__tmp_3: S );
         assert!(
             ({
                 (*{
-                    __tmp_3 = ({ S::operator_div(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_3 = ({ S::operator_div(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_3
                 })
                 .v
@@ -167,11 +167,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_4: S;
+        temporary!(__tmp_4: S );
         assert!(
             ({
                 (*{
-                    __tmp_4 = ({ S::operator_rem(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_4 = ({ S::operator_rem(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_4
                 })
                 .v
@@ -179,11 +179,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_5: S;
+        temporary!(__tmp_5: S );
         assert!(
             ({
                 (*{
-                    __tmp_5 = ({ S::operator_pos_6(a.as_pointer()) });
+                    temporary!(__tmp_5 = ({ S::operator_pos_6(a.as_pointer(),) }));
                     &mut __tmp_5
                 })
                 .v
@@ -191,11 +191,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_6: S;
+        temporary!(__tmp_6: S );
         assert!(
             ({
                 (*{
-                    __tmp_6 = ({ S::operator_neg_7(a.as_pointer()) });
+                    temporary!(__tmp_6 = ({ S::operator_neg_7(a.as_pointer(),) }));
                     &mut __tmp_6
                 })
                 .v
@@ -204,11 +204,11 @@ fn main_0() -> i32 {
     };
     assert!((({ S::operator_inc_8(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
     {
-        let mut __tmp_7: S;
+        temporary!(__tmp_7: S );
         assert!(
             ({
                 (*{
-                    __tmp_7 = ({ S::operator_post_inc_9(a.as_pointer(), 0) });
+                    temporary!(__tmp_7 = ({ S::operator_post_inc_9(a.as_pointer(), 0,) }));
                     &mut __tmp_7
                 })
                 .v
@@ -218,11 +218,11 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 9));
     assert!((({ S::operator_dec_10(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
     {
-        let mut __tmp_8: S;
+        temporary!(__tmp_8: S );
         assert!(
             ({
                 (*{
-                    __tmp_8 = ({ S::operator_post_dec_11(a.as_pointer(), 0) });
+                    temporary!(__tmp_8 = ({ S::operator_post_dec_11(a.as_pointer(), 0,) }));
                     &mut __tmp_8
                 })
                 .v
@@ -235,22 +235,24 @@ fn main_0() -> i32 {
             == 9)
     );
     {
-        let mut __tmp_10: Value<S>;
-        let mut __tmp_11: Value<S>;
-        let mut __tmp_9: S;
+        temporary!(__tmp_10: Value<S >);
+        temporary!(__tmp_11: Value<S >);
+        temporary!(__tmp_9: S );
         assert!(
             ({
                 (*{
-                    __tmp_9 = ({
-                        __tmp_10 = Rc::new(RefCell::new(S { v: 4 }));
-                        S::operator_add_1(
-                            {
-                                __tmp_11 = Rc::new(RefCell::new(S { v: 3 }));
-                                __tmp_11.as_pointer()
-                            },
-                            __tmp_10.as_pointer(),
-                        )
-                    });
+                    temporary!(
+                        __tmp_9 = ({
+                            temporary!(__tmp_10 = Rc::new(RefCell::new(S { v: 4 })));
+                            S::operator_add_1(
+                                {
+                                    temporary!(__tmp_11 = Rc::new(RefCell::new(S { v: 3 })));
+                                    __tmp_11.as_pointer()
+                                },
+                                __tmp_10.as_pointer(),
+                            )
+                        })
+                    );
                     &mut __tmp_9
                 })
                 .v

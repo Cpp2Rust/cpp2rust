@@ -7,8 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))
+        });
+        __static
+    }
+});
+pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moves_1))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
@@ -84,20 +100,22 @@ unsafe fn main_0() -> i32 {
     assert!(((m.x) == (0)));
     assert!(((m.y) == (0)));
     object!(h, Holder, |h| {
-        let mut __tmp_1: [i32; 3];
-        let mut __tmp_0: CxxInitializerList<i32>;
-        let mut __tmp_3: [i32; 2];
-        let mut __tmp_2: CxxInitializerList<i32>;
+        temporary!(__tmp_1: [ i32 ; 3] );
+        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_3: [ i32 ; 2] );
+        temporary!(__tmp_2: CxxInitializerList<i32> );
         {
             Constructor::constructor(
                 (&raw mut (*h).xs),
                 (({
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            __tmp_1 = [1, 2, 3];
-                            &mut __tmp_1
-                        } as *const i32),
-                        3,
+                    temporary!(
+                        __tmp_0 = CxxInitializerList::new(
+                            ({
+                                temporary!(__tmp_1 = [1, 2, 3,]);
+                                &mut __tmp_1
+                            } as *const i32),
+                            3
+                        )
                     );
                     &mut __tmp_0
                 })
@@ -106,12 +124,14 @@ unsafe fn main_0() -> i32 {
             Constructor::constructor(
                 (&raw mut (*h).ys),
                 (({
-                    __tmp_2 = CxxInitializerList::new(
-                        ({
-                            __tmp_3 = [4, 5];
-                            &mut __tmp_3
-                        } as *const i32),
-                        2,
+                    temporary!(
+                        __tmp_2 = CxxInitializerList::new(
+                            ({
+                                temporary!(__tmp_3 = [4, 5,]);
+                                &mut __tmp_3
+                            } as *const i32),
+                            2
+                        )
                     );
                     &mut __tmp_2
                 })

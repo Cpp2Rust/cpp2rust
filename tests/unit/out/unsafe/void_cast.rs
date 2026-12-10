@@ -26,7 +26,17 @@ impl NonTrivial {
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
 pub unsafe fn unused_ptr_param_2(mut p: *const NonTrivial) {}
 pub static mut side_effect_counter_3: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = 0;
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut side_effect_counter_3,
+                ))
+            });
+            __static
+        }
+    });
 pub unsafe fn bump_and_return_4() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)).prefix_inc();
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3));
@@ -107,11 +117,11 @@ unsafe fn main_0() -> i32 {
     unused_ref_param_1(&nt);
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     let mut g: NonCopyable = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         NonCopyable {
             value: Some(Box::new(
                 (*{
-                    __tmp_0 = 9;
+                    temporary!(__tmp_0 = 9);
                     &mut __tmp_0
                 }),
             )),

@@ -12,28 +12,30 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<bool>, |v| {
-        let mut __tmp_1: Value<Box<[bool]>>;
-        let mut __tmp_0: Value<CxxInitializerList<bool>>;
+        temporary!(__tmp_1: Value<Box<[ bool ]> > );
+        temporary!(__tmp_0: Value<CxxInitializerList<bool> >);
         Constructor::constructor(
             (v.clone()),
             (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_1 = Rc::new(RefCell::new(Box::new([true])));
-                        __tmp_1.decay()
-                    },
-                    1,
-                )));
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([true,]))));
+                            __tmp_1.decay()
+                        },
+                        1
+                    )))
+                );
                 __tmp_0.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     {
-        let mut __tmp_2: Ptr<bool>;
+        temporary!(__tmp_2: Ptr<bool> );
         assert!(
             (*{
-                __tmp_2 = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
+                temporary!(__tmp_2 = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize));
                 &mut __tmp_2
             })
             .read()

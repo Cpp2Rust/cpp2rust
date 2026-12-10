@@ -7,10 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(moves_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
@@ -50,7 +62,7 @@ fn main_0() -> i32 {
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
-        let mut __tmp_0: Value<RandomAccessIterator<Elem>>;
+        temporary!(__tmp_0: Value<RandomAccessIterator<Elem> >);
         CxxVector::insert_rvalue(
             (v.as_pointer()).bind_lvalue(),
             {
@@ -59,8 +71,11 @@ fn main_0() -> i32 {
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
                     ({
-                        __tmp_0 =
-                            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+                        temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
+                                (v.as_pointer()).bind_lvalue()
+                            )))
+                        );
                         __tmp_0.as_pointer()
                     })
                     .bind_lvalue_const(),
@@ -71,7 +86,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_1: Value<RandomAccessIterator<Elem>>;
+        temporary!(__tmp_1: Value<RandomAccessIterator<Elem> >);
         CxxVector::insert(
             (v.as_pointer()).bind_lvalue(),
             {
@@ -80,8 +95,11 @@ fn main_0() -> i32 {
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
                     ({
-                        __tmp_1 =
-                            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+                        temporary!(
+                            __tmp_1 = Rc::new(RefCell::new(CxxVector::end(
+                                (v.as_pointer()).bind_lvalue()
+                            )))
+                        );
                         __tmp_1.as_pointer()
                     })
                     .bind_lvalue_const(),

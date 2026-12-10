@@ -77,9 +77,9 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     {
-        let __tmp_0: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            MoveOnly::constructor_1(__tmp_0.as_pointer(), 3);
+            temporary!(__tmp_0, MoveOnly::constructor_1(__tmp_0.as_pointer(), 3));
             assign!(b = RvalueRef(__tmp_0))
         })
     };
@@ -88,17 +88,17 @@ fn main_0() -> i32 {
         (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
     {
-        let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            MoveOnly::constructor_1(__tmp_1.as_pointer(), 5);
+            temporary!(__tmp_1, MoveOnly::constructor_1(__tmp_1.as_pointer(), 5));
             assign!(a = RvalueRef(__tmp_1))
         })
     };
     assert!(({ (*a.borrow()).v } == 5));
     {
-        let __tmp_2: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            ({ make_0(__tmp_2.as_pointer(), 6) });
+            temporary!(__tmp_2, ({ make_0(__tmp_2.as_pointer(), 6,) }));
             assign!(a = RvalueRef(__tmp_2))
         })
     };
@@ -109,11 +109,11 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
-        let __tmp_3: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_3: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (vec_.as_pointer()).bind_lvalue(),
             ({
-                MoveOnly::constructor_1(__tmp_3.as_pointer(), 7);
+                temporary!(__tmp_3, MoveOnly::constructor_1(__tmp_3.as_pointer(), 7));
                 __tmp_3.as_pointer()
             })
             .bind_rvalue(),

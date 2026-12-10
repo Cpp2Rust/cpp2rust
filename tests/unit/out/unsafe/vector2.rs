@@ -10,11 +10,11 @@ use std::rc::Rc;
 pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) {
     let v3 = (v3.as_ptr() as *mut CxxVector<i32>);
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (v).bind_lvalue(),
             ({
-                __tmp_0 = 20;
+                temporary!(__tmp_0 = 20);
                 &mut __tmp_0
             })
             .bind_rvalue(),
@@ -26,33 +26,33 @@ pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) 
     });
     let mut v4: *mut CxxVector<i32> = (v3);
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_1 = 0;
+                temporary!(__tmp_1 = 0);
                 &mut __tmp_1
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_2 = 1;
+                temporary!(__tmp_2 = 1);
                 &mut __tmp_2
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_3 = 3;
+                temporary!(__tmp_3 = 3);
                 &mut __tmp_3
             })
             .bind_rvalue(),
@@ -77,11 +77,11 @@ pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) 
     assert!(((*CxxVector::element((v3).bind_lvalue(), 0_usize)) == (7)));
     assert!(((*CxxVector::element((v3).bind_lvalue(), 1_usize)) == (13)));
     {
-        let mut __tmp_4: i32;
+        temporary!(__tmp_4: i32 );
         CxxVector::push_back_rvalue(
             (v).bind_lvalue(),
             ({
-                __tmp_4 = 20;
+                temporary!(__tmp_4 = 20);
                 &mut __tmp_4
             })
             .bind_rvalue(),
@@ -102,64 +102,70 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v2))
     });
     {
-        let mut __tmp_5: i32;
+        temporary!(__tmp_5: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_5 = 4;
+                temporary!(__tmp_5 = 4);
                 &mut __tmp_5
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_6: i32;
+        temporary!(__tmp_6: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_6 = 5;
+                temporary!(__tmp_6 = 5);
                 &mut __tmp_6
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_7: i32;
+        temporary!(__tmp_7: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                __tmp_7 = 6;
+                temporary!(__tmp_7 = 6);
                 &mut __tmp_7
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_8: i32;
+        temporary!(__tmp_8: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_8 = 8;
+                temporary!(__tmp_8 = 8);
                 &mut __tmp_8
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_9: i32;
+        temporary!(__tmp_9: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_9 = 9;
+                temporary!(__tmp_9 = 9);
                 &mut __tmp_9
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_10: CxxVector<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_10: CxxVector<i32>  = ZeroInitialization::zero_init());
         ({
-            CopyConstructible::copy_constructor((&raw mut __tmp_10), (&mut v2).bind_lvalue_const());
+            temporary!(
+                __tmp_10,
+                CopyConstructible::copy_constructor(
+                    (&raw mut __tmp_10),
+                    (&mut v2).bind_lvalue_const()
+                )
+            );
             fn_0(&mut v, ParameterObject::bind(&mut __tmp_10))
         })
     };

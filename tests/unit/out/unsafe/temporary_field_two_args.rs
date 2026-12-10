@@ -41,20 +41,22 @@ impl Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
-        let mut __tmp_1: [i32; 3];
-        let mut __tmp_0: CxxInitializerList<i32>;
-        let mut __tmp_3: [i32; 3];
-        let mut __tmp_2: CxxInitializerList<i32>;
+        temporary!(__tmp_1: [ i32 ; 3] );
+        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_3: [ i32 ; 3] );
+        temporary!(__tmp_2: CxxInitializerList<i32> );
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),
                 (({
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            __tmp_1 = [1, 2, 3];
-                            &mut __tmp_1
-                        } as *const i32),
-                        3,
+                    temporary!(
+                        __tmp_0 = CxxInitializerList::new(
+                            ({
+                                temporary!(__tmp_1 = [1, 2, 3,]);
+                                &mut __tmp_1
+                            } as *const i32),
+                            3
+                        )
                     );
                     &mut __tmp_0
                 })
@@ -64,12 +66,14 @@ pub unsafe fn make_0(__return: *mut Outer) {
                 Constructor::constructor(
                     (&raw mut (*&raw mut (*__return).inner).values),
                     (({
-                        __tmp_2 = CxxInitializerList::new(
-                            ({
-                                __tmp_3 = [4, 5, 6];
-                                &mut __tmp_3
-                            } as *const i32),
-                            3,
+                        temporary!(
+                            __tmp_2 = CxxInitializerList::new(
+                                ({
+                                    temporary!(__tmp_3 = [4, 5, 6,]);
+                                    &mut __tmp_3
+                                } as *const i32),
+                                3
+                            )
                         );
                         &mut __tmp_2
                     })
@@ -92,18 +96,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __tmp_4: Outer = ZeroInitialization::zero_init();
-        let mut __tmp_5: Outer = ZeroInitialization::zero_init();
+        temporary!(__tmp_4: Outer  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: Outer  = ZeroInitialization::zero_init());
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
                 let _a: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_4);
+                    temporary!(__tmp_4, make_0(&raw mut __tmp_4,));
                     &mut __tmp_4
                 }))
                 .values;
                 let _b: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_5);
+                    temporary!(__tmp_5, make_0(&raw mut __tmp_5,));
                     &mut __tmp_5
                 }))
                 .inner

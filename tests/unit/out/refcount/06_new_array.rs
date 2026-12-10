@@ -22,11 +22,13 @@ fn main_0() -> i32 {
     elem!(e, 1).write(7);
     e.delete();
     let mut c: i8 = {
-        let mut __tmp_0: Value<Ptr<i8>>;
+        temporary!(__tmp_0: Value<Ptr< i8 > >);
         ({
-            __tmp_0 = Rc::new(RefCell::new(Ptr::alloc_array(
-                (0..4_usize).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            )));
+            temporary!(
+                __tmp_0 = Rc::new(RefCell::new(Ptr::alloc_array(
+                    (0..4_usize).map(|_| 0_i8).collect::<Box<[i8]>>()
+                )))
+            );
             take_0(__tmp_0.as_pointer())
         })
     };

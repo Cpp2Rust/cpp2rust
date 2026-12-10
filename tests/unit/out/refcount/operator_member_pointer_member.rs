@@ -25,7 +25,13 @@ impl Table {
     }
 }
 thread_local!(
-    pub static table_0: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([7, 8, 9])));
+    pub static table_0: Value<Box<[i32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([7, 8, 9])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(table_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

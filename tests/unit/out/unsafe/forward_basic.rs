@@ -99,10 +99,10 @@ unsafe fn main_0() -> i32 {
     assert!(((forward_once_2(&mut lvalue,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((lvalue.v) == (7)));
     {
-        let mut __tmp_0: Tracked = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: Tracked  = ZeroInitialization::zero_init());
         assert!(
             ((({
-                Tracked::constructor_1(&raw mut __tmp_0, 8);
+                temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 8));
                 forward_once_3(&mut __tmp_0)
             }) as i32)
                 == (Overload_kRvalueOverload as i32))
@@ -112,10 +112,10 @@ unsafe fn main_0() -> i32 {
     assert!(((forward_twice_4(&mut relayed,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((relayed.v) == (9)));
     {
-        let mut __tmp_1: Tracked = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: Tracked  = ZeroInitialization::zero_init());
         assert!(
             ((({
-                Tracked::constructor_1(&raw mut __tmp_1, 10);
+                temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 10));
                 forward_twice_5(&mut __tmp_1)
             }) as i32)
                 == (Overload_kRvalueOverload as i32))
@@ -131,9 +131,9 @@ unsafe fn main_0() -> i32 {
     assert!(((from_lvalue.t.moves) == (0)));
     assert!(((kept.v) == (11)));
     object!(from_rvalue, Holder, |from_rvalue| {
-        let mut __tmp_2: Tracked = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: Tracked  = ZeroInitialization::zero_init());
         ({
-            Tracked::constructor_1(&raw mut __tmp_2, 12);
+            temporary!(__tmp_2, Tracked::constructor_1(&raw mut __tmp_2, 12));
             forward_into_ctor_7(from_rvalue, &mut __tmp_2)
         })
     });

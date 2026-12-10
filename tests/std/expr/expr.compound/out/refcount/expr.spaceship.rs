@@ -141,10 +141,12 @@ pub fn test_2() {
 }
 pub fn as_weak_3(mut lhs: i32, mut rhs: i32) -> libcc2rs::WeakOrdering {
     return {
-        let mut __tmp_0: libcc2rs::StrongOrdering;
+        temporary!(__tmp_0: libcc2rs::StrongOrdering );
         libcc2rs::WeakOrdering::from(
             (*{
-                __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)));
+                temporary!(
+                    __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
+                );
                 &mut __tmp_0
             }),
         )
@@ -152,10 +154,12 @@ pub fn as_weak_3(mut lhs: i32, mut rhs: i32) -> libcc2rs::WeakOrdering {
 }
 pub fn as_partial_4(mut lhs: i32, mut rhs: i32) -> libcc2rs::PartialOrdering {
     return {
-        let mut __tmp_1: libcc2rs::StrongOrdering;
+        temporary!(__tmp_1: libcc2rs::StrongOrdering );
         libcc2rs::PartialOrdering::from(
             (*{
-                __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)));
+                temporary!(
+                    __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
+                );
                 &mut __tmp_1
             }),
         )

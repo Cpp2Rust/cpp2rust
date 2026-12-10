@@ -20,8 +20,13 @@ pub fn sum_bytes_0(mut buf: Ptr<i8>, mut len: u32) -> i32 {
     return sum;
 }
 thread_local!(
-    pub static g_packet_1: Value<Ptr<i8>> =
-        Rc::new(RefCell::new(Ptr::<i8>::from_string_literal(b"\x01\0")));
+    pub static g_packet_1: Value<Ptr<i8>> = {
+        let __static = Rc::new(RefCell::new(Ptr::<i8>::from_string_literal(b"\x01\0")));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(g_packet_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

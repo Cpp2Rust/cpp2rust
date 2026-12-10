@@ -7,10 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(moves_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
@@ -94,21 +106,23 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).x } == 0));
     assert!(({ (*m.borrow()).y } == 0));
     object!(h, Holder, |h| {
-        let mut __tmp_1: Value<Box<[i32]>>;
-        let mut __tmp_0: Value<CxxInitializerList<i32>>;
-        let mut __tmp_3: Value<Box<[i32]>>;
-        let mut __tmp_2: Value<CxxInitializerList<i32>>;
+        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_2: Value<CxxInitializerList<i32> >);
         {
             Constructor::constructor(
                 (field_ptr!(h.clone(), xs)),
                 (({
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-                            __tmp_1.decay()
-                        },
-                        3,
-                    )));
+                    temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                            {
+                                temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,]))));
+                                __tmp_1.decay()
+                            },
+                            3
+                        )))
+                    );
                     __tmp_0.as_pointer()
                 })
                 .bind_parameter_object(),),
@@ -116,13 +130,15 @@ fn main_0() -> i32 {
             Constructor::constructor(
                 (field_ptr!(h.clone(), ys)),
                 (({
-                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            __tmp_3 = Rc::new(RefCell::new(Box::new([4, 5])));
-                            __tmp_3.decay()
-                        },
-                        2,
-                    )));
+                    temporary!(
+                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                            {
+                                temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5,]))));
+                                __tmp_3.decay()
+                            },
+                            2
+                        )))
+                    );
                     __tmp_2.as_pointer()
                 })
                 .bind_parameter_object(),),

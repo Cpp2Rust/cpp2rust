@@ -37,11 +37,11 @@ fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
     {
-        let mut __tmp_0: S;
+        temporary!(__tmp_0: S );
         assert!(
             ({
                 (*{
-                    __tmp_0 = ({ operator_comma_0(s.as_pointer(), t.as_pointer()) });
+                    temporary!(__tmp_0 = ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }));
                     &mut __tmp_0
                 })
                 .v
@@ -49,17 +49,21 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_2: Value<S>;
-        let mut __tmp_1: S;
+        temporary!(__tmp_2: Value<S >);
+        temporary!(__tmp_1: S );
         assert!(
             ({
                 (*{
-                    __tmp_1 = ({
-                        __tmp_2 = Rc::new(RefCell::new(
-                            ({ operator_comma_0(s.as_pointer(), t.as_pointer()) }),
-                        ));
-                        operator_comma_0(__tmp_2.as_pointer(), s.as_pointer())
-                    });
+                    temporary!(
+                        __tmp_1 = ({
+                            temporary!(
+                                __tmp_2 = Rc::new(RefCell::new(
+                                    ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) })
+                                ))
+                            );
+                            operator_comma_0(__tmp_2.as_pointer(), s.as_pointer())
+                        })
+                    );
                     &mut __tmp_1
                 })
                 .v

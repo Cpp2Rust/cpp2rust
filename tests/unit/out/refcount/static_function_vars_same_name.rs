@@ -10,13 +10,25 @@ pub fn a_0() -> i32 {
     return i_1.with(|rc| *rc.borrow());
 }
 thread_local!(
-    static i_1: Value<i32> = Rc::new(RefCell::new(1));
+    static i_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(1));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(i_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn b_2() -> i32 {
     return i_3.with(|rc| *rc.borrow());
 }
 thread_local!(
-    static i_3: Value<i32> = Rc::new(RefCell::new(2));
+    static i_3: Value<i32> = {
+        let __static = Rc::new(RefCell::new(2));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(i_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

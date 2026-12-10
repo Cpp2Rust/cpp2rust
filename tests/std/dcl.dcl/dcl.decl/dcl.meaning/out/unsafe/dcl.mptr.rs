@@ -86,8 +86,15 @@ pub unsafe fn test_1() {
     assert!(((obj.first) == (5)));
     assert!(((obj.second) == (6)));
 }
-pub static mut pm_2: std::cell::LazyCell<DataMemberPointer> =
-    std::cell::LazyCell::new(|| unsafe { DataMemberPointer::null() });
+pub static mut pm_2: std::cell::LazyCell<DataMemberPointer> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = DataMemberPointer::null();
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut pm_2))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

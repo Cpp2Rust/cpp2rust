@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static assigns_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static assigns_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(assigns_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(
     TypeTraits,
@@ -116,7 +122,13 @@ pub struct Holder {
 }
 impl Holder {}
 thread_local!(
-    pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(
     TypeTraits,
@@ -188,7 +200,13 @@ impl CopyAssignable for ExplicitOperatorCall {
     }
 }
 thread_local!(
-    pub static swap_copies_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static swap_copies_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(swap_copies_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(
     TypeTraits, CppRecord, DefaultInitializable, MoveConstructible, Swappable, Constructors,
@@ -333,9 +351,12 @@ fn main_0() -> i32 {
     assign!(a = a);
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
     {
-        let __tmp_0: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Partial > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            Partial::constructor_1(__tmp_0.as_pointer(), 9, 900);
+            temporary!(
+                __tmp_0,
+                Partial::constructor_1(__tmp_0.as_pointer(), 9, 900)
+            );
             assign!(a = __tmp_0)
         })
     };
@@ -417,11 +438,11 @@ fn main_0() -> i32 {
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
             ({
-                __tmp_1 = Rc::new(RefCell::new(5));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(5)));
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
@@ -438,9 +459,12 @@ fn main_0() -> i32 {
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
     {
-        let __tmp_2: Value<Swapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<Swapped > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            Swapped::constructor_2(__tmp_2.as_pointer(), LvalueRef::bind(sw2.as_pointer()));
+            temporary!(
+                __tmp_2,
+                Swapped::constructor_2(__tmp_2.as_pointer(), LvalueRef::bind(sw2.as_pointer()))
+            );
             Swapped::copy_assign(
                 sw1.as_pointer(),
                 ParameterObject::bind(__tmp_2.as_pointer()),

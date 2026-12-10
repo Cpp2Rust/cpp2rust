@@ -376,15 +376,17 @@ unsafe fn main_0() -> i32 {
         })
     );
     {
-        let mut __tmp_0: Inline;
-        let mut __tmp_1: Inline;
+        temporary!(__tmp_0: Inline );
+        temporary!(__tmp_1: Inline );
         assert!(
             ({
-                __tmp_0 = ({
-                    let _x: *const Inline = &i1;
-                    operator_add_5(_x, &i2)
-                });
-                __tmp_1 = Inline { a: 3 };
+                temporary!(
+                    __tmp_0 = ({
+                        let _x: *const Inline = &i1;
+                        operator_add_5(_x, &i2)
+                    })
+                );
+                temporary!(__tmp_1 = Inline { a: 3 });
                 operator_eq_3(&mut __tmp_0, &mut __tmp_1)
             })
         )

@@ -100,14 +100,16 @@ pub unsafe fn test_1() {
     let mut value: i32 = p1_convertible_to_Ratio::to_i32(&raw const ratio);
     assert!(((value) == (2)));
     object!(converted, (p1_convertible_to_Meters, i32), |converted| {
-        let mut __tmp_1: (i32, p1_convertible_to_Ratio);
+        temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) );
         match (({
-            __tmp_1 = (
-                3,
-                (p1_convertible_to_Ratio {
-                    numerator: 10,
-                    denominator: 5,
-                }),
+            temporary!(
+                __tmp_1 = (
+                    3,
+                    (p1_convertible_to_Ratio {
+                        numerator: 10,
+                        denominator: 5,
+                    })
+                )
             );
             &mut __tmp_1
         } as *mut (i32, p1_convertible_to_Ratio)),)
@@ -130,11 +132,11 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         (
             1,
             ((*{
-                __tmp_2 = 2;
+                temporary!(__tmp_2 = 2);
                 &mut __tmp_2
             }) as i16),
         )
@@ -151,9 +153,9 @@ pub unsafe fn test_2() {
     });
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     object!(flags, (bool, f64), |flags| {
-        let mut __tmp_4: (i32, i32);
+        temporary!(__tmp_4: (i32, i32) );
         match (({
-            __tmp_4 = (3, 4);
+            temporary!(__tmp_4 = (3, 4));
             &mut __tmp_4
         } as *mut (i32, i32)),)
         {

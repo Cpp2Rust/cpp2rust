@@ -46,7 +46,15 @@ pub unsafe fn test_1() {
             == (4))
     );
 }
-pub static mut constructed_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut constructed_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(
     TypeTraits,
@@ -164,10 +172,10 @@ pub unsafe fn test_6() {
     );
     assert!(((converted.value) == (15)));
     {
-        let mut __tmp_0: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
         assert!(
             (((*{
-                pick_4(&raw mut __tmp_0, true);
+                temporary!(__tmp_0, pick_4(&raw mut __tmp_0, true,));
                 &mut __tmp_0
             })
             .value)
@@ -175,10 +183,10 @@ pub unsafe fn test_6() {
         )
     };
     {
-        let mut __tmp_1: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
         assert!(
             (((*{
-                pick_4(&raw mut __tmp_1, false);
+                temporary!(__tmp_1, pick_4(&raw mut __tmp_1, false,));
                 &mut __tmp_1
             })
             .value)
@@ -186,10 +194,13 @@ pub unsafe fn test_6() {
         )
     };
     {
-        let mut __tmp_2: p7_1_class_prvalue_operands_Holder = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: p7_1_class_prvalue_operands_Holder  = ZeroInitialization::zero_init());
         assert!(
             (((*{
-                p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_2, true);
+                temporary!(
+                    __tmp_2,
+                    p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_2, true)
+                );
                 &mut __tmp_2
             })
             .held
@@ -198,10 +209,13 @@ pub unsafe fn test_6() {
         )
     };
     {
-        let mut __tmp_3: p7_1_class_prvalue_operands_Holder = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: p7_1_class_prvalue_operands_Holder  = ZeroInitialization::zero_init());
         assert!(
             (((*{
-                p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_3, false);
+                temporary!(
+                    __tmp_3,
+                    p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_3, false)
+                );
                 &mut __tmp_3
             })
             .held
@@ -210,27 +224,33 @@ pub unsafe fn test_6() {
         )
     };
     {
-        let mut __tmp_4: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
+        temporary!(__tmp_4: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
         assert!(
             (({
-                if no {
-                    p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_4, 16);
-                } else {
-                    make_3(&raw mut __tmp_4, 17);
-                };
+                temporary!(
+                    __tmp_4,
+                    if no {
+                        p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_4, 16);
+                    } else {
+                        make_3(&raw mut __tmp_4, 17);
+                    }
+                );
                 read_5(&mut __tmp_4)
             }) == (17))
         )
     };
     {
-        let mut __tmp_5: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
+        temporary!(__tmp_5: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
         assert!(
             (((*{
-                if yes {
-                    make_3(&raw mut __tmp_5, 18);
-                } else {
-                    p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_5, 19);
-                };
+                temporary!(
+                    __tmp_5,
+                    if yes {
+                        make_3(&raw mut __tmp_5, 18);
+                    } else {
+                        p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_5, 19);
+                    }
+                );
                 &mut __tmp_5
             })
             .value)

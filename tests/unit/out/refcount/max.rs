@@ -7,10 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static calls_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(calls_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static xs_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
+    pub static xs_1: Value<Box<[i32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([1, 2])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(xs_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn size_of_2(mut i: i32) -> usize {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -107,15 +119,15 @@ fn main_0() -> i32 {
     }
     .read());
     let mut r5: i32 = {
-        let mut __tmp_1: Value<i32>;
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 >);
         (match (
             {
-                __tmp_1 = Rc::new(RefCell::new(30));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(30)));
                 __tmp_1.as_pointer()
             },
             {
-                __tmp_3 = Rc::new(RefCell::new(40));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(40)));
                 __tmp_3.as_pointer()
             },
         ) {
@@ -204,18 +216,18 @@ fn main_0() -> i32 {
     );
     calls_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let __tmp_9: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_11: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_13: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_15: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_9: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_11: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
                 {
-                    ({ make_5(__tmp_9.as_pointer(), 1) });
+                    temporary!(__tmp_9, ({ make_5(__tmp_9.as_pointer(), 1,) }));
                     __tmp_9.as_pointer()
                 },
                 {
-                    ({ make_5(__tmp_11.as_pointer(), 2) });
+                    temporary!(__tmp_11, ({ make_5(__tmp_11.as_pointer(), 2,) }));
                     __tmp_11.as_pointer()
                 },
             ) {
@@ -234,11 +246,11 @@ fn main_0() -> i32 {
                 == 2)
                 && (match (
                     {
-                        ({ make_5(__tmp_13.as_pointer(), 1) });
+                        temporary!(__tmp_13, ({ make_5(__tmp_13.as_pointer(), 1,) }));
                         __tmp_13.as_pointer()
                     },
                     {
-                        ({ make_5(__tmp_15.as_pointer(), 2) });
+                        temporary!(__tmp_15, ({ make_5(__tmp_15.as_pointer(), 2,) }));
                         __tmp_15.as_pointer()
                     },
                 ) {
@@ -264,12 +276,14 @@ fn main_0() -> i32 {
         'loop_: while (i < 3) {
             'for_body: {
                 {
-                    let mut __tmp_17: Value<u64>;
-                    let mut __tmp_18: Value<u64>;
+                    temporary!(__tmp_17: Value<u64 >);
+                    temporary!(__tmp_18: Value<u64 >);
                     largest = (({
-                        __tmp_18 = Rc::new(RefCell::new((largest as u64)));
+                        temporary!(__tmp_18 = Rc::new(RefCell::new((largest as u64))));
                         (match ({
-                            __tmp_17 = Rc::new(RefCell::new((({ size_of_2(i) }) as u64)));
+                            temporary!(
+                                __tmp_17 = Rc::new(RefCell::new((({ size_of_2(i,) }) as u64)))
+                            );
                             __tmp_17.as_pointer()
                         },)
                         {

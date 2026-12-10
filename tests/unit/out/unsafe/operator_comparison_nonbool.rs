@@ -240,13 +240,15 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            let mut __tmp_0: MyBool;
+            temporary!(__tmp_0: MyBool );
             MyBool::to_bool(
                 &(*{
-                    __tmp_0 = ({
-                        let _a: Boolish = (*__lhs);
-                        operator_eq_6(_a, (*__rhs))
-                    });
+                    temporary!(
+                        __tmp_0 = ({
+                            let _a: Boolish = (*__lhs);
+                            operator_eq_6(_a, (*__rhs))
+                        })
+                    );
                     &mut __tmp_0
                 }),
             )
@@ -262,13 +264,15 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            let mut __tmp_1: MyBool;
+            temporary!(__tmp_1: MyBool );
             MyBool::to_bool(
                 &(*{
-                    __tmp_1 = ({
-                        let _a: Boolish = (*__lhs);
-                        operator_lt_7(_a, (*__rhs))
-                    });
+                    temporary!(
+                        __tmp_1 = ({
+                            let _a: Boolish = (*__lhs);
+                            operator_lt_7(_a, (*__rhs))
+                        })
+                    );
                     &mut __tmp_1
                 }),
             )
@@ -342,9 +346,15 @@ operators!(
 );
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: RefBool = ZeroInitialization::zero_init();
-        RefBool::constructor_1(&raw mut __v, true);
-        __v
+        let __static = {
+            let mut __v: RefBool = ZeroInitialization::zero_init();
+            RefBool::constructor_1(&raw mut __v, true);
+            __v
+        };
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8))
+        });
+        __static
     }
 });
 #[repr(C)]
@@ -468,10 +478,10 @@ unsafe fn main_0() -> i32 {
     let mut n: Mixed = Mixed { v: 4 };
     assert!(((Mixed::operator_eq(&raw const m, &n,)) == (9)));
     {
-        let mut __tmp_3: Result;
+        temporary!(__tmp_3: Result );
         assert!(
             (((*{
-                __tmp_3 = (Mixed::operator_cmp(&raw const m, &n));
+                temporary!(__tmp_3 = (Mixed::operator_cmp(&raw const m, &n,)));
                 &mut __tmp_3
             })
             .r) == (0))
@@ -524,26 +534,30 @@ unsafe fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        let mut __tmp_5: MyBool;
+        temporary!(__tmp_5: MyBool );
         assert!(MyBool::to_bool(
             &(*{
-                __tmp_5 = ({
-                    let _a: Boolish = b1;
-                    operator_eq_6(_a, Boolish { v: 1 })
-                });
+                temporary!(
+                    __tmp_5 = ({
+                        let _a: Boolish = b1;
+                        operator_eq_6(_a, Boolish { v: 1 })
+                    })
+                );
                 &mut __tmp_5
             }),
         ))
     };
     {
-        let mut __tmp_6: MyBool;
+        temporary!(__tmp_6: MyBool );
         assert!(
             !(MyBool::to_bool(
                 &(*{
-                    __tmp_6 = ({
-                        let _a: Boolish = b2;
-                        operator_lt_7(_a, b1)
-                    });
+                    temporary!(
+                        __tmp_6 = ({
+                            let _a: Boolish = b2;
+                            operator_lt_7(_a, b1)
+                        })
+                    );
                     &mut __tmp_6
                 }),
             ))

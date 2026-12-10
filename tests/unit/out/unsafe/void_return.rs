@@ -103,17 +103,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_2: [i32; 6];
-        let mut __tmp_1: CxxInitializerList<i32>;
+        temporary!(__tmp_2: [ i32 ; 6] );
+        temporary!(__tmp_1: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
             (({
-                __tmp_1 = CxxInitializerList::new(
-                    ({
-                        __tmp_2 = [1, 3, 0, 2, 8, 7];
-                        &mut __tmp_2
-                    } as *const i32),
-                    6,
+                temporary!(
+                    __tmp_1 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_2 = [1, 3, 0, 2, 8, 7,]);
+                            &mut __tmp_2
+                        } as *const i32),
+                        6
+                    )
                 );
                 &mut __tmp_1
             })

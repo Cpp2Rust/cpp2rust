@@ -18,17 +18,19 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v1))
     });
     object!(v2, CxxVector<i32>, |v2| {
-        let mut __tmp_1: [i32; 1];
-        let mut __tmp_0: CxxInitializerList<i32>;
+        temporary!(__tmp_1: [ i32 ; 1] );
+        temporary!(__tmp_0: CxxInitializerList<i32> );
         Constructor::constructor(
             (v2),
             (({
-                __tmp_0 = CxxInitializerList::new(
-                    ({
-                        __tmp_1 = [1];
-                        &mut __tmp_1
-                    } as *const i32),
-                    1,
+                temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_1 = [1,]);
+                            &mut __tmp_1
+                        } as *const i32),
+                        1
+                    )
                 );
                 &mut __tmp_0
             })

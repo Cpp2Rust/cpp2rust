@@ -49,11 +49,14 @@ impl JPEGData {
 }
 pub fn push_param_0(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
     {
-        let __tmp_0: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             ((dest).clone()).bind_lvalue(),
             ({
-                DefaultConstructible::default_constructor((__tmp_0.as_pointer()));
+                temporary!(
+                    __tmp_0,
+                    DefaultConstructible::default_constructor((__tmp_0.as_pointer()))
+                );
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),
@@ -69,11 +72,11 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         dest = (field_ptr!(jpg, app_data));
     }
     {
-        let __tmp_1: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             ((dest).clone()).bind_lvalue(),
             ({
-                {
+                temporary!(__tmp_1, {
                     DefaultConstructible::default_constructor((__tmp_1.as_pointer()));
                     CxxVector::insert_iterators(
                         (__tmp_1.as_pointer()).bind_lvalue(),
@@ -85,7 +88,7 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                             __return.write((__arg0.read()));
                         },
                     );
-                };
+                });
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
@@ -110,7 +113,7 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         dest = (field_ptr!(jpg, app_data));
     }
     {
-        let mut __tmp_2: Ptr<u8>;
+        temporary!(__tmp_2: Ptr< u8 > );
         {
             let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
                 let __v: Value<CxxVector<u8>> =
@@ -122,7 +125,7 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                         CxxVector::end((__v.as_pointer()).bind_lvalue()),
                         head.decay(),
                         (*{
-                            __tmp_2 = head.decay().offset((3) as isize);
+                            temporary!(__tmp_2 = head.decay().offset((3) as isize));
                             &mut __tmp_2
                         })
                         .clone(),
@@ -204,14 +207,14 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
         )
     };
     {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         {
             let __init: Value<Pair> = Rc::new(RefCell::new({
                 let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Pair::constructor_2(
                     __v.as_pointer(),
                     (*{
-                        __tmp_3 = 3;
+                        temporary!(__tmp_3 = 3);
                         &mut __tmp_3
                     }),
                 );
@@ -225,19 +228,19 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
         }
     };
     {
-        let mut __tmp_4: i32;
-        let mut __tmp_5: i32;
+        temporary!(__tmp_4: i32 );
+        temporary!(__tmp_5: i32 );
         {
             let __init: Value<Pair> = Rc::new(RefCell::new({
                 let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Pair::constructor_3(
                     __v.as_pointer(),
                     (*{
-                        __tmp_4 = 4;
+                        temporary!(__tmp_4 = 4);
                         &mut __tmp_4
                     }),
                     (*{
-                        __tmp_5 = 5;
+                        temporary!(__tmp_5 = 5);
                         &mut __tmp_5
                     }),
                 );
@@ -253,8 +256,8 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
 }
 pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
     {
-        let mut __tmp_6: i32;
-        let mut __tmp_7: i32;
+        temporary!(__tmp_6: i32 );
+        temporary!(__tmp_7: i32 );
         {
             let mut __tmp_8 = {
                 {
@@ -262,11 +265,11 @@ pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
                     Pair::constructor_3(
                         __v.as_pointer(),
                         (*{
-                            __tmp_6 = 6;
+                            temporary!(__tmp_6 = 6);
                             &mut __tmp_6
                         }),
                         (*{
-                            __tmp_7 = 7;
+                            temporary!(__tmp_7 = 7);
                             &mut __tmp_7
                         }),
                     );
@@ -303,19 +306,19 @@ pub fn emplace_scalar_9(mut values: Ptr<CxxVector<i64>>, x: i32) {
 }
 pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
     let p: Ptr<Pair> = {
-        let mut __tmp_9: i32;
-        let mut __tmp_10: i32;
+        temporary!(__tmp_9: i32 );
+        temporary!(__tmp_10: i32 );
         {
             let __init: Value<Pair> = Rc::new(RefCell::new({
                 let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Pair::constructor_3(
                     __v.as_pointer(),
                     (*{
-                        __tmp_9 = 1;
+                        temporary!(__tmp_9 = 1);
                         &mut __tmp_9
                     }),
                     (*{
-                        __tmp_10 = 2;
+                        temporary!(__tmp_10 = 2);
                         &mut __tmp_10
                     }),
                 );
@@ -330,7 +333,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
     };
     field!(p, second).write(3);
     {
-        let mut __tmp_11: i32;
+        temporary!(__tmp_11: i32 );
         {
             field!(
                 {
@@ -340,7 +343,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
                         Pair::constructor_2(
                             __v.as_pointer(),
                             (*{
-                                __tmp_11 = 4;
+                                temporary!(__tmp_11 = 4);
                                 &mut __tmp_11
                             }),
                         );
@@ -360,11 +363,11 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
 }
 pub fn emplace_addr_11(values: Ptr<CxxVector<i32>>) -> Ptr<i32> {
     return {
-        let mut __tmp_12: i32;
+        temporary!(__tmp_12: i32 );
         ({
             let __init: Value<i32> = Rc::new(RefCell::new(
                 (*{
-                    __tmp_12 = 9;
+                    temporary!(__tmp_12 = 9);
                     &mut __tmp_12
                 }),
             ));
@@ -378,11 +381,11 @@ pub fn emplace_addr_11(values: Ptr<CxxVector<i32>>) -> Ptr<i32> {
 }
 pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<CxxVector<Pair>>) {
     {
-        let mut __tmp_13: usize;
+        temporary!(__tmp_13: usize );
         {
             let __init: Value<i64> = Rc::new(RefCell::new(
                 ((*{
-                    __tmp_13 = CxxVector::size(((values).clone()).bind_lvalue_const());
+                    temporary!(__tmp_13 = CxxVector::size(((values).clone()).bind_lvalue_const()));
                     &mut __tmp_13
                 }) as i64),
             ));
@@ -408,7 +411,7 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
         }
     });
     {
-        let mut __tmp_14: i32;
+        temporary!(__tmp_14: i32 );
         {
             let __init: Value<Pair> = Rc::new(RefCell::new({
                 let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -416,8 +419,10 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
                     __v.as_pointer(),
                     CxxVector::back(((pairs).clone()).bind_lvalue()).with(|__s| __s.first),
                     (*{
-                        __tmp_14 =
-                            ((CxxVector::size(((pairs).clone()).bind_lvalue_const())) as i32);
+                        temporary!(
+                            __tmp_14 =
+                                ((CxxVector::size(((pairs).clone()).bind_lvalue_const())) as i32)
+                        );
                         &mut __tmp_14
                     }),
                 );
@@ -470,7 +475,7 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
         (CxxVector::element(((v).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
     )));
     {
-        let mut __tmp_15: Ptr<u8>;
+        temporary!(__tmp_15: Ptr< u8 > );
         {
             let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
                 let __v: Value<CxxVector<u8>> =
@@ -482,7 +487,7 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
                         CxxVector::end((__v.as_pointer()).bind_lvalue()),
                         ({ (*p.borrow()).clone() }),
                         (*{
-                            __tmp_15 = (*p.borrow()).offset((3) as isize);
+                            temporary!(__tmp_15 = (*p.borrow()).offset((3) as isize));
                             &mut __tmp_15
                         })
                         .clone(),
@@ -531,8 +536,13 @@ pub fn emplace_plain_15(mut v: Ptr<CxxVector<Plain>>) {
     });
 }
 thread_local!(
-    pub static all_counted_16: Value<Ptr<CxxVector<Counted>>> =
-        Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
+    pub static all_counted_16: Value<Ptr<CxxVector<Counted>>> = {
+        let __static = Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(all_counted_16.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -553,14 +563,14 @@ impl Counted {
 impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<CxxVector<Counted>>) {
     {
-        let mut __tmp_16: i32;
+        temporary!(__tmp_16: i32 );
         {
             let __init: Value<Counted> = Rc::new(RefCell::new({
                 let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Counted::constructor_1(
                     __v.as_pointer(),
                     (*{
-                        __tmp_16 = 1;
+                        temporary!(__tmp_16 = 1);
                         &mut __tmp_16
                     }),
                 );
@@ -578,7 +588,7 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(array_field_ptr!(s, b)));
     let mut v: Ptr<CxxVector<CxxVector<u8>>> = (field_ptr!(s, v));
     {
-        let mut __tmp_17: Ptr<u8>;
+        temporary!(__tmp_17: Ptr< u8 > );
         {
             let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
                 let __v: Value<CxxVector<u8>> =
@@ -590,7 +600,7 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                         CxxVector::end((__v.as_pointer()).bind_lvalue()),
                         ({ (*p.borrow()).clone() }),
                         (*{
-                            __tmp_17 = (*p.borrow()).offset((3) as isize);
+                            temporary!(__tmp_17 = (*p.borrow()).offset((3) as isize));
                             &mut __tmp_17
                         })
                         .clone(),
@@ -619,11 +629,11 @@ pub fn push_addresses_19(mut dest: Ptr<CxxVector<Ptr<Chunk>>>, chunks: Ptr<CxxVe
             let chunk: Ptr<Chunk> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
             {
-                let mut __tmp_18: Value<Ptr<Chunk>>;
+                temporary!(__tmp_18: Value<Ptr< Chunk > >);
                 CxxVector::push_back_rvalue(
                     ((dest).clone()).bind_lvalue(),
                     ({
-                        __tmp_18 = Rc::new(RefCell::new((chunk).clone()));
+                        temporary!(__tmp_18 = Rc::new(RefCell::new((chunk).clone())));
                         __tmp_18.as_pointer()
                     })
                     .bind_rvalue(),
@@ -824,11 +834,11 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((ints.clone()))
     });
     {
-        let mut __tmp_19: i32;
+        temporary!(__tmp_19: i32 );
         {
             let __init: Value<i32> = Rc::new(RefCell::new(
                 (*{
-                    __tmp_19 = 0;
+                    temporary!(__tmp_19 = 0);
                     &mut __tmp_19
                 }),
             ));
@@ -840,11 +850,11 @@ fn main_0() -> i32 {
         }
     };
     let r: Ptr<i32> = {
-        let mut __tmp_20: i32;
+        temporary!(__tmp_20: i32 );
         {
             let __init: Value<i32> = Rc::new(RefCell::new(
                 (*{
-                    __tmp_20 = 1;
+                    temporary!(__tmp_20 = 1);
                     &mut __tmp_20
                 }),
             ));
@@ -867,12 +877,12 @@ fn main_0() -> i32 {
     );
     let ints_queue: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_21: i32;
+        temporary!(__tmp_21: i32 );
         {
             {
                 (*ints_queue.borrow_mut()).push(
                     (*{
-                        __tmp_21 = 2;
+                        temporary!(__tmp_21 = 2);
                         &mut __tmp_21
                     }),
                 );
@@ -904,18 +914,20 @@ fn main_0() -> i32 {
                 == 1)
     );
     object!(self_values, CxxVector<i64>, |self_values| {
-        let mut __tmp_23: Value<Box<[i64]>>;
-        let mut __tmp_22: Value<CxxInitializerList<i64>>;
+        temporary!(__tmp_23: Value<Box<[ i64 ]> > );
+        temporary!(__tmp_22: Value<CxxInitializerList<i64> >);
         Constructor::constructor(
             (self_values.clone()),
             (({
-                __tmp_22 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_23 = Rc::new(RefCell::new(Box::new([7_i64])));
-                        __tmp_23.decay()
-                    },
-                    1,
-                )));
+                temporary!(
+                    __tmp_22 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(__tmp_23 = Rc::new(RefCell::new(Box::new([7_i64,]))));
+                            __tmp_23.decay()
+                        },
+                        1
+                    )))
+                );
                 __tmp_22.as_pointer()
             })
             .bind_parameter_object(),),
@@ -925,19 +937,19 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((self_pairs.clone()))
     });
     {
-        let mut __tmp_24: i32;
-        let mut __tmp_25: i32;
+        temporary!(__tmp_24: i32 );
+        temporary!(__tmp_25: i32 );
         {
             let __init: Value<Pair> = Rc::new(RefCell::new({
                 let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Pair::constructor_3(
                     __v.as_pointer(),
                     (*{
-                        __tmp_24 = 1;
+                        temporary!(__tmp_24 = 1);
                         &mut __tmp_24
                     }),
                     (*{
-                        __tmp_25 = 2;
+                        temporary!(__tmp_25 = 2);
                         &mut __tmp_25
                     }),
                 );
@@ -978,38 +990,45 @@ fn main_0() -> i32 {
                 == 4)
     );
     object!(rows, CxxVector<CxxVector<u8>>, |rows| {
-        let mut __tmp_29: Value<Box<[u8]>>;
-        let mut __tmp_28: Value<CxxInitializerList<u8>>;
-        let __tmp_27: Value<Box<[CxxVector<u8>]>> = Rc::new(RefCell::new(
-            (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
-        let mut __tmp_26: Value<CxxInitializerList<CxxVector<u8>>>;
+        temporary!(__tmp_29: Value<Box<[ u8 ]> > );
+        temporary!(__tmp_28: Value<CxxInitializerList<u8> >);
+        temporary!(__tmp_27: Value<Box<[ CxxVector<u8> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_26: Value<CxxInitializerList<CxxVector<u8>> >);
         Constructor::constructor(
             (rows.clone()),
             (({
-                __tmp_26 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
+                temporary!(
+                    __tmp_26 = Rc::new(RefCell::new(CxxInitializerList::new(
                         {
-                            Constructor::constructor(
-                                (__tmp_27.as_pointer().decay().offset(0)),
-                                (({
-                                    __tmp_28 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                        {
-                                            __tmp_29 =
-                                                Rc::new(RefCell::new(Box::new([1_u8, 2_u8, 3_u8])));
-                                            __tmp_29.decay()
-                                        },
-                                        3,
-                                    )));
-                                    __tmp_28.as_pointer()
-                                })
-                                .bind_parameter_object(),),
-                            );
-                        };
-                        __tmp_27.decay()
-                    },
-                    1,
-                )));
+                            temporary!(__tmp_27, {
+                                Constructor::constructor(
+                                    (__tmp_27.as_pointer().decay().offset(0)),
+                                    (({
+                                        temporary!(
+                                            __tmp_28 =
+                                                Rc::new(RefCell::new(CxxInitializerList::new(
+                                                    {
+                                                        temporary!(
+                                                            __tmp_29 =
+                                                                Rc::new(RefCell::new(Box::new([
+                                                                    1_u8, 2_u8, 3_u8,
+                                                                ])))
+                                                        );
+                                                        __tmp_29.decay()
+                                                    },
+                                                    3
+                                                )))
+                                        );
+                                        __tmp_28.as_pointer()
+                                    })
+                                    .bind_parameter_object(),),
+                                );
+                            });
+                            __tmp_27.decay()
+                        },
+                        1
+                    )))
+                );
                 __tmp_26.as_pointer()
             })
             .bind_parameter_object(),),

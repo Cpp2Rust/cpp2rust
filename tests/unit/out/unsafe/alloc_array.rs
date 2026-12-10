@@ -48,10 +48,10 @@ unsafe fn main_0() -> i32 {
     let mut arr: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     All_0(&mut arr, N, 1);
     {
-        let mut __tmp_0: Option<Box<[i32]>>;
+        temporary!(__tmp_0: Option<Box<[i32]>> );
         assert!(
             (({
-                __tmp_0 = arr.take();
+                temporary!(__tmp_0 = arr.take());
                 Consume_1(ParameterObject::bind(&mut __tmp_0), N)
             }) == (10))
         )

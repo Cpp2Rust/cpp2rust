@@ -15,13 +15,31 @@ pub struct S {
     pub a: i32,
 }
 thread_local!(
-    pub static s_0: Value<Ptr<S>> = Rc::new(RefCell::new(Ptr::<S>::null()));
+    pub static s_0: Value<Ptr<S>> = {
+        let __static = Rc::new(RefCell::new(Ptr::<S>::null()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(s_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static file_1: Value<Ptr<CFile>> = Rc::new(RefCell::new(Ptr::null()));
+    pub static file_1: Value<Ptr<CFile>> = {
+        let __static = Rc::new(RefCell::new(Ptr::null()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(file_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static size_2: Value<usize> = Rc::new(RefCell::new(0_usize));
+    pub static size_2: Value<usize> = {
+        let __static = Rc::new(RefCell::new(0_usize));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(size_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

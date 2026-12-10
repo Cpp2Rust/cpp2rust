@@ -35,22 +35,22 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(10));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(10)));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_1 = Rc::new(RefCell::new(20));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(20)));
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
@@ -61,22 +61,22 @@ fn main_0() -> i32 {
     CxxVector::element(((p).clone()).bind_lvalue(), 1_usize).write(30);
     object!(h, Holder::constructor_1());
     {
-        let mut __tmp_2: Value<i32>;
+        temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
             ({
-                __tmp_2 = Rc::new(RefCell::new(40));
+                temporary!(__tmp_2 = Rc::new(RefCell::new(40)));
                 __tmp_2.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
             ({
-                __tmp_3 = Rc::new(RefCell::new(50));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(50)));
                 __tmp_3.as_pointer()
             })
             .bind_rvalue(),

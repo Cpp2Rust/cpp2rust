@@ -18,33 +18,33 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v1))
     });
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut v1).bind_lvalue(),
             ({
-                __tmp_0 = 1;
+                temporary!(__tmp_0 = 1);
                 &mut __tmp_0
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v1).bind_lvalue(),
             ({
-                __tmp_1 = 2;
+                temporary!(__tmp_1 = 2);
                 &mut __tmp_1
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             (&mut v1).bind_lvalue(),
             ({
-                __tmp_2 = 3;
+                temporary!(__tmp_2 = 3);
                 &mut __tmp_2
             })
             .bind_rvalue(),
@@ -93,36 +93,42 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v2))
     });
     {
-        let mut __tmp_3: *mut i32;
+        temporary!(__tmp_3: *mut i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_3 =
-                    (&mut (*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)) as *mut i32);
+                temporary!(
+                    __tmp_3 =
+                        (&mut (*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)) as *mut i32)
+                );
                 &mut __tmp_3
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_4: *mut i32;
+        temporary!(__tmp_4: *mut i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_4 =
-                    (&mut (*CxxVector::element((&mut v1).bind_lvalue(), 1_usize)) as *mut i32);
+                temporary!(
+                    __tmp_4 =
+                        (&mut (*CxxVector::element((&mut v1).bind_lvalue(), 1_usize)) as *mut i32)
+                );
                 &mut __tmp_4
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_5: *mut i32;
+        temporary!(__tmp_5: *mut i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             ({
-                __tmp_5 =
-                    (&mut (*CxxVector::element((&mut v1).bind_lvalue(), 2_usize)) as *mut i32);
+                temporary!(
+                    __tmp_5 =
+                        (&mut (*CxxVector::element((&mut v1).bind_lvalue(), 2_usize)) as *mut i32)
+                );
                 &mut __tmp_5
             })
             .bind_rvalue(),

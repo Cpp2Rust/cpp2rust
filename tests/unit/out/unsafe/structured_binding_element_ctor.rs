@@ -7,8 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))
+        });
+        __static
+    }
+});
+pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moves_1))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -87,15 +103,15 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));
     let mut p: (Elem, Elem) = {
-        let mut __tmp_0: Elem = ZeroInitialization::zero_init();
-        let mut __tmp_1: Elem = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: Elem  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Elem  = ZeroInitialization::zero_init());
         (
             {
                 let mut __v: Elem = ZeroInitialization::zero_init();
                 Elem::constructor_3(
                     &raw mut __v,
                     RvalueRef::bind({
-                        Elem::constructor_1(&raw mut __tmp_0, 7);
+                        temporary!(__tmp_0, Elem::constructor_1(&raw mut __tmp_0, 7));
                         &mut __tmp_0
                     }),
                 );
@@ -106,7 +122,7 @@ unsafe fn main_0() -> i32 {
                 Elem::constructor_3(
                     &raw mut __v,
                     RvalueRef::bind({
-                        Elem::constructor_1(&raw mut __tmp_1, 8);
+                        temporary!(__tmp_1, Elem::constructor_1(&raw mut __tmp_1, 8));
                         &mut __tmp_1
                     }),
                 );

@@ -88,10 +88,10 @@ unsafe fn main_0() -> i32 {
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
     let mut l: Option<Box<i32>> = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Some(Box::new(
             (*{
-                __tmp_0 = 11;
+                temporary!(__tmp_0 = 11);
                 &mut __tmp_0
             }),
         ))

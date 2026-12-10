@@ -104,9 +104,12 @@ fn main_0() -> i32 {
     let mut sc: FnPtr<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)> =
         FnPtr::<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)>::new(scale_move_only_3);
     object!(n, MoveOnly, |n| {
-        let __tmp_0: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            MoveOnly::constructor_2(__tmp_0.as_pointer(), RvalueRef::bind(m.as_pointer()));
+            temporary!(
+                __tmp_0,
+                MoveOnly::constructor_2(__tmp_0.as_pointer(), RvalueRef::bind(m.as_pointer()))
+            );
             sc.call(n.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
         })
     });

@@ -7,7 +7,15 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -108,10 +116,28 @@ impl Default for Arrays {
         }
     }
 }
-pub static mut copy_only_copies_1: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copy_only_copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut copy_only_copies_1,
+            ))
+        });
+        __static
+    }
+});
+pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut copy_only_dtors_2,
+            ))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(
     TypeTraits,
@@ -160,9 +186,35 @@ pub struct CopyOnlyPair {
     pub y: CopyOnly,
 }
 impl CopyOnlyPair {}
-pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut move_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moves_3))
+        });
+        __static
+    }
+});
+pub static mut move_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut move_assigns_4,
+            ))
+        });
+        __static
+    }
+});
+pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_5))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -265,14 +317,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: Map<i32, (i32, Tracked)> = Map::new();
     {
-        let mut __tmp_0: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_1: i32;
+        temporary!(__tmp_0: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 );
         ({
-            Tracked::constructor_2(&raw mut __tmp_0, 10);
+            temporary!(__tmp_0, Tracked::constructor_2(&raw mut __tmp_0, 10));
             assign!(
                 (*m1.subscript_move(
                     {
-                        __tmp_1 = 1;
+                        temporary!(__tmp_1 = 1);
                         &mut __tmp_1
                     },
                     || <Tracked>::default_constructed()
@@ -281,14 +333,14 @@ unsafe fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_2: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_3: i32;
+        temporary!(__tmp_2: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 );
         ({
-            Tracked::constructor_2(&raw mut __tmp_2, 20);
+            temporary!(__tmp_2, Tracked::constructor_2(&raw mut __tmp_2, 20));
             assign!(
                 (*m1.subscript_move(
                     {
-                        __tmp_3 = 2;
+                        temporary!(__tmp_3 = 2);
                         &mut __tmp_3
                     },
                     || <Tracked>::default_constructed()
@@ -298,14 +350,14 @@ unsafe fn main_0() -> i32 {
     };
     let mut m2: Map<i32, (i32, Tracked)> = Map::new();
     {
-        let mut __tmp_4: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_5: i32;
+        temporary!(__tmp_4: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 );
         ({
-            Tracked::constructor_2(&raw mut __tmp_4, 30);
+            temporary!(__tmp_4, Tracked::constructor_2(&raw mut __tmp_4, 30));
             assign!(
                 (*m2.subscript_move(
                     {
-                        __tmp_5 = 3;
+                        temporary!(__tmp_5 = 3);
                         &mut __tmp_5
                     },
                     || <Tracked>::default_constructed()
@@ -315,12 +367,12 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        let mut __tmp_6: i32;
-        let mut __tmp_7: i32;
+        temporary!(__tmp_6: i32 );
+        temporary!(__tmp_7: i32 );
         Swappable::swap(
             (&mut (*m1.subscript_move(
                 {
-                    __tmp_6 = 1;
+                    temporary!(__tmp_6 = 1);
                     &mut __tmp_6
                 },
                 || <Tracked>::default_constructed(),
@@ -328,7 +380,7 @@ unsafe fn main_0() -> i32 {
                 .bind_lvalue(),
             (&mut (*m1.subscript_move(
                 {
-                    __tmp_7 = 2;
+                    temporary!(__tmp_7 = 2);
                     &mut __tmp_7
                 },
                 || <Tracked>::default_constructed(),
@@ -337,12 +389,12 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_8: i32;
-        let mut __tmp_9: i32;
+        temporary!(__tmp_8: i32 );
+        temporary!(__tmp_9: i32 );
         assert!(
             (((*m1.subscript_move(
                 {
-                    __tmp_8 = 1;
+                    temporary!(__tmp_8 = 1);
                     &mut __tmp_8
                 },
                 || <Tracked>::default_constructed()
@@ -350,7 +402,7 @@ unsafe fn main_0() -> i32 {
             .v) == (20))
                 && (((*m1.subscript_move(
                     {
-                        __tmp_9 = 2;
+                        temporary!(__tmp_9 = 2);
                         &mut __tmp_9
                     },
                     || <Tracked>::default_constructed()
@@ -361,12 +413,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap((&mut m1).bind_lvalue(), (&mut m2).bind_lvalue());
     {
-        let mut __tmp_10: i32;
+        temporary!(__tmp_10: i32 );
         assert!(
             ((m1.len()) == (1_usize))
                 && (((*m1.subscript_move(
                     {
-                        __tmp_10 = 3;
+                        temporary!(__tmp_10 = 3);
                         &mut __tmp_10
                     },
                     || <Tracked>::default_constructed()
@@ -375,13 +427,13 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_11: i32;
-        let mut __tmp_12: i32;
+        temporary!(__tmp_11: i32 );
+        temporary!(__tmp_12: i32 );
         assert!(
             (((m2.len()) == (2_usize))
                 && (((*m2.subscript_move(
                     {
-                        __tmp_11 = 1;
+                        temporary!(__tmp_11 = 1);
                         &mut __tmp_11
                     },
                     || <Tracked>::default_constructed()
@@ -389,7 +441,7 @@ unsafe fn main_0() -> i32 {
                 .v) == (20)))
                 && (((*m2.subscript_move(
                     {
-                        __tmp_12 = 2;
+                        temporary!(__tmp_12 = 2);
                         &mut __tmp_12
                     },
                     || <Tracked>::default_constructed()
@@ -419,14 +471,14 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_))
     });
     {
-        let mut __tmp_13: i32;
+        temporary!(__tmp_13: i32 );
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
                 Tracked::constructor_2(
                     &raw mut __v,
                     (*{
-                        __tmp_13 = 4;
+                        temporary!(__tmp_13 = 4);
                         &mut __tmp_13
                     }),
                 );
@@ -441,14 +493,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_14: i32;
+        temporary!(__tmp_14: i32 );
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
                 Tracked::constructor_2(
                     &raw mut __v,
                     (*{
-                        __tmp_14 = 5;
+                        temporary!(__tmp_14 = 5);
                         &mut __tmp_14
                     }),
                 );
@@ -526,14 +578,14 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor((grid), (2_usize,))
     });
     {
-        let mut __tmp_15: i32;
+        temporary!(__tmp_15: i32 );
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
                 Tracked::constructor_2(
                     &raw mut __v,
                     (*{
-                        __tmp_15 = 1;
+                        temporary!(__tmp_15 = 1);
                         &mut __tmp_15
                     }),
                 );
@@ -548,14 +600,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_16: i32;
+        temporary!(__tmp_16: i32 );
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
                 Tracked::constructor_2(
                     &raw mut __v,
                     (*{
-                        __tmp_16 = 2;
+                        temporary!(__tmp_16 = 2);
                         &mut __tmp_16
                     }),
                 );
@@ -570,14 +622,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_17: i32;
+        temporary!(__tmp_17: i32 );
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
                 Tracked::constructor_2(
                     &raw mut __v,
                     (*{
-                        __tmp_17 = 3;
+                        temporary!(__tmp_17 = 3);
                         &mut __tmp_17
                     }),
                 );
@@ -632,14 +684,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [Map<i32, (i32, Tracked)>; 2] = std::array::from_fn::<_, 2, _>(|_| Map::new());
     {
-        let mut __tmp_18: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_19: i32;
+        temporary!(__tmp_18: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: i32 );
         ({
-            Tracked::constructor_2(&raw mut __tmp_18, 1);
+            temporary!(__tmp_18, Tracked::constructor_2(&raw mut __tmp_18, 1));
             assign!(
                 (*maps[(0) as usize].subscript_move(
                     {
-                        __tmp_19 = 1;
+                        temporary!(__tmp_19 = 1);
                         &mut __tmp_19
                     },
                     || <Tracked>::default_constructed()
@@ -648,14 +700,14 @@ unsafe fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_20: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_21: i32;
+        temporary!(__tmp_20: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: i32 );
         ({
-            Tracked::constructor_2(&raw mut __tmp_20, 2);
+            temporary!(__tmp_20, Tracked::constructor_2(&raw mut __tmp_20, 2));
             assign!(
                 (*maps[(1) as usize].subscript_move(
                     {
-                        __tmp_21 = 2;
+                        temporary!(__tmp_21 = 2);
                         &mut __tmp_21
                     },
                     || <Tracked>::default_constructed()
@@ -668,12 +720,12 @@ unsafe fn main_0() -> i32 {
         (&mut maps[(1) as usize]).bind_lvalue(),
     );
     {
-        let mut __tmp_22: i32;
+        temporary!(__tmp_22: i32 );
         assert!(
             ((maps[(0) as usize].len()) == (1_usize))
                 && (((*maps[(0) as usize].subscript_move(
                     {
-                        __tmp_22 = 2;
+                        temporary!(__tmp_22 = 2);
                         &mut __tmp_22
                     },
                     || <Tracked>::default_constructed()
@@ -682,12 +734,12 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_23: i32;
+        temporary!(__tmp_23: i32 );
         assert!(
             ((maps[(1) as usize].len()) == (1_usize))
                 && (((*maps[(1) as usize].subscript_move(
                     {
-                        __tmp_23 = 1;
+                        temporary!(__tmp_23 = 1);
                         &mut __tmp_23
                     },
                     || <Tracked>::default_constructed()
@@ -762,22 +814,22 @@ unsafe fn main_0() -> i32 {
     assert!(swapped_once_6());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut o1: Owner = {
-        let mut __tmp_24: i32;
+        temporary!(__tmp_24: i32 );
         Owner {
             p: Some(Box::new(
                 (*{
-                    __tmp_24 = 1;
+                    temporary!(__tmp_24 = 1);
                     &mut __tmp_24
                 }),
             )),
         }
     };
     let mut o2: Owner = {
-        let mut __tmp_25: i32;
+        temporary!(__tmp_25: i32 );
         Owner {
             p: Some(Box::new(
                 (*{
-                    __tmp_25 = 2;
+                    temporary!(__tmp_25 = 2);
                     &mut __tmp_25
                 }),
             )),

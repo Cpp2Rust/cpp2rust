@@ -31,33 +31,37 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __tmp_1: [i32; 3];
-        let mut __tmp_0: CxxInitializerList<i32>;
+        temporary!(__tmp_1: [ i32 ; 3] );
+        temporary!(__tmp_0: CxxInitializerList<i32> );
         assert!(
             (({
-                __tmp_0 = CxxInitializerList::new(
-                    ({
-                        __tmp_1 = [1, 2, 3];
-                        &mut __tmp_1
-                    } as *const i32),
-                    3,
+                temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_1 = [1, 2, 3,]);
+                            &mut __tmp_1
+                        } as *const i32),
+                        3
+                    )
                 );
                 f_0(ParameterObject::bind(&mut __tmp_0))
             }) == (3_usize))
         )
     };
     object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_3: [i32; 3];
-        let mut __tmp_2: CxxInitializerList<i32>;
+        temporary!(__tmp_3: [ i32 ; 3] );
+        temporary!(__tmp_2: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
             (({
-                __tmp_2 = CxxInitializerList::new(
-                    ({
-                        __tmp_3 = [4, 5, 6];
-                        &mut __tmp_3
-                    } as *const i32),
-                    3,
+                temporary!(
+                    __tmp_2 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_3 = [4, 5, 6,]);
+                            &mut __tmp_3
+                        } as *const i32),
+                        3
+                    )
                 );
                 &mut __tmp_2
             })
@@ -71,10 +75,10 @@ unsafe fn main_0() -> i32 {
             + (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)))
             == (15))
     );
-    let mut __tmp_4: [i32; 2];
+    temporary!(__tmp_4: [ i32 ; 2] );
     let mut l: CxxInitializerList<i32> = CxxInitializerList::new(
         ({
-            __tmp_4 = [7, 8];
+            temporary!(__tmp_4 = [7, 8,]);
             &mut __tmp_4
         } as *const i32),
         2,

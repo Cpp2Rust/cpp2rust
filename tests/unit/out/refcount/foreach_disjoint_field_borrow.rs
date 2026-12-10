@@ -33,11 +33,11 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S::constructor_1());
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),

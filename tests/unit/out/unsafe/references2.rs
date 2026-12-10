@@ -9,10 +9,10 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(p: *mut Option<Box<i32>>) {
     let mut q: Option<Box<i32>> = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Some(Box::new(
             (*{
-                __tmp_0 = 7;
+                temporary!(__tmp_0 = 7);
                 &mut __tmp_0
             }),
         ))
@@ -29,10 +29,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<i32>> = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         Some(Box::new(
             (*{
-                __tmp_1 = 5;
+                temporary!(__tmp_1 = 5);
                 &mut __tmp_1
             }),
         ))

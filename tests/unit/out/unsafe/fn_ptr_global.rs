@@ -14,7 +14,15 @@ pub unsafe fn triple_it_1(mut x: i32) -> i32 {
     return ((x) * (3));
 }
 pub static mut g_op_2: std::cell::LazyCell<Option<unsafe fn(i32) -> i32>> =
-    std::cell::LazyCell::new(|| unsafe { None });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = None;
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2))
+            });
+            __static
+        }
+    });
 pub unsafe fn set_op_3(mut fn_: Option<unsafe fn(i32) -> i32>) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2)) = fn_;
 }

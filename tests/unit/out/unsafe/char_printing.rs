@@ -7,7 +7,15 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut made_0))
+        });
+        __static
+    }
+});
 pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_char) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     __return.write({
@@ -28,17 +36,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(vec_, CxxVector<u8>, |vec_| {
-        let mut __tmp_2: [u8; 2];
-        let mut __tmp_1: CxxInitializerList<u8>;
+        temporary!(__tmp_2: [ u8 ; 2] );
+        temporary!(__tmp_1: CxxInitializerList<u8> );
         Constructor::constructor(
             (vec_),
             (({
-                __tmp_1 = CxxInitializerList::new(
-                    ({
-                        __tmp_2 = [195_u8, 167_u8];
-                        &mut __tmp_2
-                    } as *const u8),
-                    2,
+                temporary!(
+                    __tmp_1 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_2 = [195_u8, 167_u8,]);
+                            &mut __tmp_2
+                        } as *const u8),
+                        2
+                    )
                 );
                 &mut __tmp_1
             })
@@ -89,11 +99,11 @@ unsafe fn main_0() -> i32 {
         .concat()),
     );
     {
-        let mut __tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
             &([
                 (&(*{
-                    make_1(&raw mut __tmp_3, c"once".as_ptr());
+                    temporary!(__tmp_3, make_1(&raw mut __tmp_3, c"once".as_ptr(),));
                     &mut __tmp_3
                 })
                 .split_last()
@@ -108,10 +118,10 @@ unsafe fn main_0() -> i32 {
         );
     };
     {
-        let mut __tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        temporary!(__tmp_4: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
             &(*{
-                make_1(&raw mut __tmp_4, c"alone".as_ptr());
+                temporary!(__tmp_4, make_1(&raw mut __tmp_4, c"alone".as_ptr(),));
                 &mut __tmp_4
             })
             .split_last()

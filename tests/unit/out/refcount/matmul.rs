@@ -20,11 +20,13 @@ pub fn matalloc_0(
         'loop_: while (i < n) {
             'for_body: {
                 {
-                    let mut __tmp_2: Value<Option<Value<Box<[i32]>>>>;
+                    temporary!(__tmp_2: Value<Option<Value<Box<[i32]>>> >);
                     match (m.decay().offset((i as usize)), {
-                        __tmp_2 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                            (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-                        )))));
+                        temporary!(
+                            __tmp_2 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+                                (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+                            )))))
+                        );
                         __tmp_2.as_pointer()
                     }) {
                         (__tmp_0, __tmp_1) => __tmp_0.with_mut(|__b0| {
@@ -140,11 +142,11 @@ fn main_0() -> i32 {
         matalloc_0(m2.clone(), p, n, 2)
     }));
     object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| {
-        let mut __tmp_3: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>>;
-        let mut __tmp_4: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>>;
+        temporary!(__tmp_3: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> >);
+        temporary!(__tmp_4: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> >);
         ({
-            __tmp_3 = Rc::new(RefCell::new((*m1.borrow_mut()).take()));
-            __tmp_4 = Rc::new(RefCell::new((*m2.borrow_mut()).take()));
+            temporary!(__tmp_3 = Rc::new(RefCell::new((*m1.borrow_mut()).take())));
+            temporary!(__tmp_4 = Rc::new(RefCell::new((*m2.borrow_mut()).take())));
             matmul_1(
                 m3.clone(),
                 ParameterObject::bind(__tmp_3.as_pointer()),

@@ -18,18 +18,24 @@ pub unsafe fn probe_two_0() -> i32 {
     return 1;
 }
 pub static mut table_1: std::cell::LazyCell<[label; 2]> = std::cell::LazyCell::new(|| unsafe {
-    [
-        label {
-            name: ((c"first").as_ptr().cast_mut()).cast_const(),
-            probe: None,
-            mask: ((1) << (4)),
-        },
-        label {
-            name: ((c"second").as_ptr().cast_mut()).cast_const(),
-            probe: (Some(probe_two_0)),
-            mask: ((1) << (5)),
-        },
-    ]
+    {
+        let __static = [
+            label {
+                name: ((c"first").as_ptr().cast_mut()).cast_const(),
+                probe: None,
+                mask: ((1) << (4)),
+            },
+            label {
+                name: ((c"second").as_ptr().cast_mut()).cast_const(),
+                probe: (Some(probe_two_0)),
+                mask: ((1) << (5)),
+            },
+        ];
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut table_1))
+        });
+        __static
+    }
 });
 pub fn main() {
     unsafe {

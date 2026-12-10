@@ -7,7 +7,15 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
@@ -172,11 +180,10 @@ pub unsafe fn test_4() {
     assert!(((from_braced.first.value) == (7)));
     assert!(((from_braced.second.value) == (8)));
     {
-        let mut __tmp_0: p4_2_elements_from_initializer_clauses_Pair =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_0: p4_2_elements_from_initializer_clauses_Pair  = ZeroInitialization::zero_init());
         assert!(
             (((*{
-                {
+                temporary!(__tmp_0, {
                     p4_2_elements_from_initializer_clauses_S::constructor_1(
                         &raw mut (*&raw mut __tmp_0).first,
                         9,
@@ -185,7 +192,7 @@ pub unsafe fn test_4() {
                         &raw mut (*&raw mut __tmp_0).second,
                         10,
                     );
-                };
+                });
                 &mut __tmp_0
             })
             .second
@@ -194,11 +201,10 @@ pub unsafe fn test_4() {
         )
     };
     {
-        let mut __tmp_1: p4_2_elements_from_initializer_clauses_Pair =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_1: p4_2_elements_from_initializer_clauses_Pair  = ZeroInitialization::zero_init());
         assert!(
             (({
-                {
+                temporary!(__tmp_1, {
                     p4_2_elements_from_initializer_clauses_S::constructor_1(
                         &raw mut (*&raw mut __tmp_1).first,
                         11,
@@ -207,7 +213,7 @@ pub unsafe fn test_4() {
                         &raw mut (*&raw mut __tmp_1).second,
                         12,
                     );
-                };
+                });
                 sum_3(&mut __tmp_1)
             }) == (23))
         )
@@ -315,7 +321,15 @@ pub unsafe fn test_4() {
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
 }
-pub static mut copies_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_5))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
@@ -483,11 +497,10 @@ pub unsafe fn test_7() {
     assert!(((holder.items[(0) as usize].value) == (13)));
     assert!(((holder.items[(1) as usize].value) == (14)));
     {
-        let mut __tmp_3: [p4_2_array_elements_from_initializer_clauses_S; 2] =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_3: [ p4_2_array_elements_from_initializer_clauses_S ; 2]  = ZeroInitialization::zero_init());
         assert!(
             (({
-                {
+                temporary!(__tmp_3, {
                     p4_2_array_elements_from_initializer_clauses_S::constructor_1(
                         &raw mut (*&raw mut __tmp_3)[0],
                         15,
@@ -496,14 +509,22 @@ pub unsafe fn test_7() {
                         &raw mut (*&raw mut __tmp_3)[1],
                         16,
                     );
-                };
+                });
                 second_of_6(&mut __tmp_3)
             }) == (16))
         )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)) == (0)));
 }
-pub static mut copies_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_8))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,

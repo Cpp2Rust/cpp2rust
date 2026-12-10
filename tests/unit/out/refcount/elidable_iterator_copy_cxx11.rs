@@ -15,31 +15,31 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(4));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(4)));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_1 = Rc::new(RefCell::new(7));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(7)));
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     object!(it, RandomAccessIterator<i32>, |it| {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         match ({
-            __tmp_3 = Rc::new(RefCell::new(7));
+            temporary!(__tmp_3 = Rc::new(RefCell::new(7)));
             __tmp_3.as_pointer()
         },)
         {
@@ -65,11 +65,13 @@ fn main_0() -> i32 {
         }
     });
     {
-        let mut __tmp_4: Value<RandomAccessIterator<i32>>;
+        temporary!(__tmp_4: Value<RandomAccessIterator<i32> >);
         assert!(NotEqualComparable::is_not_equal(
             (it.as_pointer()).bind_lvalue_const(),
             ({
-                __tmp_4 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+                temporary!(
+                    __tmp_4 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                );
                 __tmp_4.as_pointer()
             })
             .bind_lvalue_const()

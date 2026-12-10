@@ -15,10 +15,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: Option<Box<i32>> = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Some(Box::new(
             (*{
-                __tmp_0 = 10;
+                temporary!(__tmp_0 = 10);
                 &mut __tmp_0
             }),
         ))
@@ -30,10 +30,10 @@ unsafe fn main_0() -> i32 {
     (*p.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) *= 2;
     let mut q: Option<Box<i32>> = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         Some(Box::new(
             (*{
-                __tmp_1 = 1;
+                temporary!(__tmp_1 = 1);
                 &mut __tmp_1
             }),
         ))

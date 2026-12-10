@@ -17,24 +17,36 @@ pub struct table {
     pub count: usize,
 }
 thread_local!(
-    pub static T1_0: Value<table> = Rc::new(RefCell::new(table {
-        rows: Box::new([
-            i8::array_from_literal(b"alpha\0\0\0\0\0"),
-            Box::new([0; 10]),
-            Box::new([0; 10]),
-        ]),
-        count: 1_usize,
-    }));
+    pub static T1_0: Value<table> = {
+        let __static = Rc::new(RefCell::new(table {
+            rows: Box::new([
+                i8::array_from_literal(b"alpha\0\0\0\0\0"),
+                Box::new([0; 10]),
+                Box::new([0; 10]),
+            ]),
+            count: 1_usize,
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(T1_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static T2_1: Value<table> = Rc::new(RefCell::new(table {
-        rows: Box::new([
-            i8::array_from_literal(b"alpha\0\0\0\0\0"),
-            i8::array_from_literal(b"beta\0\0\0\0\0\0"),
-            Box::new([0; 10]),
-        ]),
-        count: 2_usize,
-    }));
+    pub static T2_1: Value<table> = {
+        let __static = Rc::new(RefCell::new(table {
+            rows: Box::new([
+                i8::array_from_literal(b"alpha\0\0\0\0\0"),
+                i8::array_from_literal(b"beta\0\0\0\0\0\0"),
+                Box::new([0; 10]),
+            ]),
+            count: 2_usize,
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(T2_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

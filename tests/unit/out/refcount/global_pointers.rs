@@ -19,29 +19,47 @@ pub struct Entry {
     pub p: Ptr<i32>,
 }
 thread_local!(
-    pub static single_entry_0: Value<Entry> = Rc::new(RefCell::new(Entry {
-        name: Ptr::<i8>::from_string_literal(b"alone"),
-        p: Ptr::<i32>::null(),
-    }));
+    pub static single_entry_0: Value<Entry> = {
+        let __static = Rc::new(RefCell::new(Entry {
+            name: Ptr::<i8>::from_string_literal(b"alone"),
+            p: Ptr::<i32>::null(),
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(single_entry_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static entries_1: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
-        Entry {
-            name: Ptr::<i8>::from_string_literal(b"first"),
-            p: Ptr::<i32>::null(),
-        },
-        Entry {
-            name: Ptr::<i8>::from_string_literal(b"second"),
-            p: Ptr::<i32>::null(),
-        },
-    ])));
+    pub static entries_1: Value<Box<[Entry]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            Entry {
+                name: Ptr::<i8>::from_string_literal(b"first"),
+                p: Ptr::<i32>::null(),
+            },
+            Entry {
+                name: Ptr::<i8>::from_string_literal(b"second"),
+                p: Ptr::<i32>::null(),
+            },
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(entries_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static arr_of_pointers_2: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
-        Ptr::<i8>::null(),
-        Ptr::<i8>::null(),
-        Ptr::<i8>::null(),
-    ])));
+    pub static arr_of_pointers_2: Value<Box<[Ptr<i8>]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([
+            Ptr::<i8>::null(),
+            Ptr::<i8>::null(),
+            Ptr::<i8>::null(),
+        ])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(arr_of_pointers_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

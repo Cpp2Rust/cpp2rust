@@ -64,13 +64,13 @@ pub unsafe fn test_1() {
         }
     );
     object!(values, CxxVector<i32>, |values| {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Constructor::constructor(
             (values),
             (
                 2_usize,
                 ({
-                    __tmp_0 = 7;
+                    temporary!(__tmp_0 = 7);
                     &mut __tmp_0
                 })
                 .bind_lvalue_const(),

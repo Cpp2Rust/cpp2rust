@@ -45,19 +45,19 @@ impl Pair {
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
     let mut x1: Option<Box<i32>> = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Some(Box::new(
             (*{
-                __tmp_0 = 0;
+                temporary!(__tmp_0 = 0);
                 &mut __tmp_0
             }),
         ))
     };
     let mut x2: Option<Box<i32>> = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         Some(Box::new(
             (*{
-                __tmp_1 = 0;
+                temporary!(__tmp_1 = 0);
                 &mut __tmp_1
             }),
         ))
@@ -93,19 +93,19 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         })),
     );
     let mut x3: Option<Box<i32>> = {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         Some(Box::new(
             (*{
-                __tmp_3 = 10;
+                temporary!(__tmp_3 = 10);
                 &mut __tmp_3
             }),
         ))
     };
     let mut x4: Option<Box<i32>> = {
-        let mut __tmp_4: i32;
+        temporary!(__tmp_4: i32 );
         Some(Box::new(
             (*{
-                __tmp_4 = 20;
+                temporary!(__tmp_4 = 20);
                 &mut __tmp_4
             }),
         ))
@@ -328,10 +328,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = {
-        let mut __tmp_5: i32;
+        temporary!(__tmp_5: i32 );
         Some(Box::new(
             (*{
-                __tmp_5 = 0;
+                temporary!(__tmp_5 = 0);
                 &mut __tmp_5
             }),
         ))
@@ -339,10 +339,10 @@ unsafe fn main_0() -> i32 {
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
     DoStuffWithSafePointer_0(&mut safe_ptr);
     {
-        let mut __tmp_6: Option<Box<SafePointer>>;
+        temporary!(__tmp_6: Option<Box<SafePointer>> );
         assert!(
             (({
-                __tmp_6 = safe_ptr.take();
+                temporary!(__tmp_6 = safe_ptr.take());
                 Consume_1(ParameterObject::bind(&mut __tmp_6))
             }) == (60))
         )

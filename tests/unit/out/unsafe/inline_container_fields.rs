@@ -90,7 +90,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
                 (*CxxVector::element((&mut (*s).elems).bind_lvalue(), (i as usize))).hist
                     [(i) as usize] = ((10) * (i));
                 {
-                    let mut __tmp_0: i16;
+                    temporary!(__tmp_0: i16 );
                     CxxVector::resize_value(
                         (&mut (*&mut *CxxVector::element(
                             (&mut (*s).elems).bind_lvalue(),
@@ -100,7 +100,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
                             .bind_lvalue(),
                         4_usize,
                         ({
-                            __tmp_0 = (i as i16);
+                            temporary!(__tmp_0 = (i as i16));
                             &mut __tmp_0
                         })
                         .bind_lvalue_const(),
@@ -111,25 +111,30 @@ pub unsafe fn fill_1(mut s: *mut State) {
         }
     }
     {
-        let mut __tmp_3: [i32; 3];
-        let mut __tmp_2: CxxInitializerList<i32>;
-        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: [ i32 ; 3] );
+        temporary!(__tmp_2: CxxInitializerList<i32> );
+        temporary!(__tmp_1: CxxVector<i32>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*s).rows).bind_lvalue(),
             ({
-                Constructor::constructor(
-                    (&raw mut __tmp_1),
-                    (({
-                        __tmp_2 = CxxInitializerList::new(
-                            ({
-                                __tmp_3 = [1, 2, 3];
-                                &mut __tmp_3
-                            } as *const i32),
-                            3,
-                        );
-                        &mut __tmp_2
-                    })
-                    .bind_parameter_object(),),
+                temporary!(
+                    __tmp_1,
+                    Constructor::constructor(
+                        (&raw mut __tmp_1),
+                        (({
+                            temporary!(
+                                __tmp_2 = CxxInitializerList::new(
+                                    ({
+                                        temporary!(__tmp_3 = [1, 2, 3,]);
+                                        &mut __tmp_3
+                                    } as *const i32),
+                                    3
+                                )
+                            );
+                            &mut __tmp_2
+                        })
+                        .bind_parameter_object(),)
+                    )
                 );
                 &mut __tmp_1
             })
@@ -137,10 +142,46 @@ pub unsafe fn fill_1(mut s: *mut State) {
         )
     };
 }
-pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
+        });
+        __static
+    }
+});
+pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moves_3))
+        });
+        __static
+    }
+});
+pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut copy_assigns_4,
+            ))
+        });
+        __static
+    }
+});
+pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut move_assigns_5,
+            ))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
@@ -422,11 +463,11 @@ unsafe fn main_0() -> i32 {
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
     {
-        let mut __tmp_4: i32;
+        temporary!(__tmp_4: i32 );
         CxxVector::push_back_rvalue(
             (&mut va[(0_usize)]).bind_lvalue(),
             ({
-                __tmp_4 = 1;
+                temporary!(__tmp_4 = 1);
                 &mut __tmp_4
             })
             .bind_rvalue(),

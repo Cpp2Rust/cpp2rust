@@ -37,11 +37,11 @@ unsafe fn main_0() -> i32 {
     }
     arr[(0) as usize].tag = 7;
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut arr[(1) as usize]).data).bind_lvalue(),
             ({
-                __tmp_1 = 42;
+                temporary!(__tmp_1 = 42);
                 &mut __tmp_1
             })
             .bind_rvalue(),

@@ -7,9 +7,26 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut scaled_calls_0: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
+pub static mut scaled_calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0_i32;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut scaled_calls_0,
+            ))
+        });
+        __static
+    }
+});
+pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 1;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut rate_1))
+        });
+        __static
+    }
+});
 pub unsafe fn scaled_2(mut amount: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)).prefix_inc();
     return ((amount) * (10));
@@ -33,7 +50,17 @@ pub unsafe fn test_4() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)) == (1)));
 }
 pub static mut next_ticket_calls_5: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = 0_i32;
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut next_ticket_calls_5,
+                ))
+            });
+            __static
+        }
+    });
 pub unsafe fn next_ticket_6() -> i32 {
     return ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)).prefix_inc())
         * (100));
@@ -50,8 +77,24 @@ pub unsafe fn test_8() {
     assert!(((issue_7(next_ticket_6(),)) == (200)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)) == (2)));
 }
-pub static mut step_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
-pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
+pub static mut step_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 100;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut step_9))
+        });
+        __static
+    }
+});
+pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 4;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut step_10))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -97,7 +140,17 @@ pub unsafe fn test_11() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_9)) == (100)));
 }
 pub static mut defaults_evaluated_12: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = 0_i32;
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut defaults_evaluated_12,
+                ))
+            });
+            __static
+        }
+    });
 pub unsafe fn count_default_13() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)).prefix_inc());
 }
@@ -122,7 +175,15 @@ impl Constructor<()> for p9_evaluated_each_time_called_Widget {
         p9_evaluated_each_time_called_Widget::constructor_1(this, count_default_13());
     }
 }
-static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
+static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 10;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut base_15))
+        });
+        __static
+    }
+});
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
 #[repr(C)]
@@ -224,17 +285,19 @@ pub unsafe fn test_20() {
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
     object!(values, CxxVector<i32>, |values| {
-        let mut __tmp_1: [i32; 5];
-        let mut __tmp_0: CxxInitializerList<i32>;
+        temporary!(__tmp_1: [ i32 ; 5] );
+        temporary!(__tmp_0: CxxInitializerList<i32> );
         Constructor::constructor(
             (values),
             (({
-                __tmp_0 = CxxInitializerList::new(
-                    ({
-                        __tmp_1 = [3, -1_i32, 4, 1, 5];
-                        &mut __tmp_1
-                    } as *const i32),
-                    5,
+                temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        ({
+                            temporary!(__tmp_1 = [3, -1_i32, 4, 1, 5,]);
+                            &mut __tmp_1
+                        } as *const i32),
+                        5
+                    )
                 );
                 &mut __tmp_0
             })
@@ -279,23 +342,23 @@ pub unsafe fn test_20() {
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 3_usize)) == (1)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 4_usize)) == (-1_i32)));
     {
-        let mut __tmp_3: i32;
-        let mut __tmp_4: i32;
+        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_4: i32 );
         assert!(
             ({
-                __tmp_3 = 1;
-                __tmp_4 = 0;
+                temporary!(__tmp_3 = 1);
+                temporary!(__tmp_4 = 0);
                 descending_19(&mut __tmp_3, &mut __tmp_4)
             })
         )
     };
     {
-        let mut __tmp_5: i32;
-        let mut __tmp_6: i32;
+        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_6: i32 );
         assert!(
             !({
-                __tmp_5 = -1_i32;
-                __tmp_6 = 0;
+                temporary!(__tmp_5 = -1_i32);
+                temporary!(__tmp_6 = 0);
                 descending_19(&mut __tmp_5, &mut __tmp_6)
             })
         )

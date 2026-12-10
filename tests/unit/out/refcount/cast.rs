@@ -250,11 +250,11 @@ pub fn vector_capacity_4() {
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),
@@ -262,22 +262,22 @@ pub fn vector_capacity_4() {
     };
     let mut i0: usize = (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).to_int();
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_1 = Rc::new(RefCell::new(2));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_2: Value<i32>;
+        temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_2 = Rc::new(RefCell::new(3));
+                temporary!(__tmp_2 = Rc::new(RefCell::new(3)));
                 __tmp_2.as_pointer()
             })
             .bind_rvalue(),
@@ -365,22 +365,22 @@ pub fn nested_5() {
     object!(b, Bag::constructor_1());
     CxxVector::reserve((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 4_usize);
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
             ({
-                __tmp_3 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
                 __tmp_3.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_4: Value<i32>;
+        temporary!(__tmp_4: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
             ({
-                __tmp_4 = Rc::new(RefCell::new(2));
+                temporary!(__tmp_4 = Rc::new(RefCell::new(2)));
                 __tmp_4.as_pointer()
             })
             .bind_rvalue(),
@@ -393,11 +393,11 @@ pub fn nested_5() {
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     {
-        let mut __tmp_5: Value<i32>;
+        temporary!(__tmp_5: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
             ({
-                __tmp_5 = Rc::new(RefCell::new(3));
+                temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
                 __tmp_5.as_pointer()
             })
             .bind_rvalue(),
@@ -423,23 +423,26 @@ pub fn nested_5() {
     );
     assert!(((b.as_pointer()).to_int() != ib));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
-        let mut __tmp_7: Value<i32>;
-        let __tmp_6: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_7: Value<i32 >);
+        temporary!(__tmp_6: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vv.clone()),
             (
                 2_usize,
                 ({
-                    Constructor::constructor(
-                        (__tmp_6.as_pointer()),
-                        (
-                            3_usize,
-                            ({
-                                __tmp_7 = Rc::new(RefCell::new(5));
-                                __tmp_7.as_pointer()
-                            })
-                            .bind_lvalue_const(),
-                        ),
+                    temporary!(
+                        __tmp_6,
+                        Constructor::constructor(
+                            (__tmp_6.as_pointer()),
+                            (
+                                3_usize,
+                                ({
+                                    temporary!(__tmp_7 = Rc::new(RefCell::new(5)));
+                                    __tmp_7.as_pointer()
+                                })
+                                .bind_lvalue_const()
+                            )
+                        )
                     );
                     __tmp_6.as_pointer()
                 })

@@ -7,12 +7,40 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut greater_calls_0: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut less_equal_calls_1: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut greater_calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut greater_calls_0,
+            ))
+        });
+        __static
+    }
+});
+pub static mut less_equal_calls_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut less_equal_calls_1,
+            ))
+        });
+        __static
+    }
+});
 pub static mut greater_equal_calls_2: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = 0;
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut greater_equal_calls_2,
+                ))
+            });
+            __static
+        }
+    });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -199,8 +227,17 @@ pub unsafe fn test_4() {
         )))
     );
 }
-pub static mut greater_calls_5: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut greater_calls_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(
+                &mut *&raw mut greater_calls_5,
+            ))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -340,10 +377,10 @@ pub unsafe fn test_8() {
     let mut cold: p1_one_direction_with_other_type_Temperature =
         p1_one_direction_with_other_type_Temperature { degrees: -5_i32 };
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         assert!(
             ({
-                __tmp_0 = 0;
+                temporary!(__tmp_0 = 0);
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     &raw const cold,
                     &mut __tmp_0,
@@ -352,10 +389,10 @@ pub unsafe fn test_8() {
         )
     };
     {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         assert!(
             !({
-                __tmp_1 = -10_i32;
+                temporary!(__tmp_1 = -10_i32);
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     &raw const cold,
                     &mut __tmp_1,
@@ -364,10 +401,10 @@ pub unsafe fn test_8() {
         )
     };
     {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         assert!(
             ({
-                __tmp_2 = -5_i32;
+                temporary!(__tmp_2 = -5_i32);
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     &raw const cold,
                     &mut __tmp_2,
@@ -376,10 +413,10 @@ pub unsafe fn test_8() {
         )
     };
     {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         assert!(
             !({
-                __tmp_3 = 0;
+                temporary!(__tmp_3 = 0);
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     &raw const cold,
                     &mut __tmp_3,

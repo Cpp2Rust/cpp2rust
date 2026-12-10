@@ -146,7 +146,13 @@ pub fn test_0() {
     ));
 }
 thread_local!(
-    pub static three_way_calls_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static three_way_calls_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(three_way_calls_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

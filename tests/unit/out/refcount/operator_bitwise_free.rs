@@ -77,11 +77,11 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 12_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 10_u32 }));
     {
-        let mut __tmp_0: S;
+        temporary!(__tmp_0: S );
         assert!(
             ({
                 (*{
-                    __tmp_0 = ({ operator_bitnot_0(a.as_pointer()) });
+                    temporary!(__tmp_0 = ({ operator_bitnot_0(a.as_pointer(),) }));
                     &mut __tmp_0
                 })
                 .v
@@ -89,11 +89,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_1: S;
+        temporary!(__tmp_1: S );
         assert!(
             ({
                 (*{
-                    __tmp_1 = ({ operator_bitand_1(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_1 = ({ operator_bitand_1(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_1
                 })
                 .v
@@ -101,11 +101,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_2: S;
+        temporary!(__tmp_2: S );
         assert!(
             ({
                 (*{
-                    __tmp_2 = ({ operator_bitor_3(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_2 = ({ operator_bitor_3(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_2
                 })
                 .v
@@ -113,11 +113,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_3: S;
+        temporary!(__tmp_3: S );
         assert!(
             ({
                 (*{
-                    __tmp_3 = ({ operator_bitxor_2(a.as_pointer(), b.as_pointer()) });
+                    temporary!(__tmp_3 = ({ operator_bitxor_2(a.as_pointer(), b.as_pointer(),) }));
                     &mut __tmp_3
                 })
                 .v
@@ -125,11 +125,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_4: S;
+        temporary!(__tmp_4: S );
         assert!(
             ({
                 (*{
-                    __tmp_4 = ({ operator_shl_4(a.as_pointer(), 2) });
+                    temporary!(__tmp_4 = ({ operator_shl_4(a.as_pointer(), 2,) }));
                     &mut __tmp_4
                 })
                 .v
@@ -137,11 +137,11 @@ fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_5: S;
+        temporary!(__tmp_5: S );
         assert!(
             ({
                 (*{
-                    __tmp_5 = ({ operator_shr_5(a.as_pointer(), 2) });
+                    temporary!(__tmp_5 = ({ operator_shr_5(a.as_pointer(), 2,) }));
                     &mut __tmp_5
                 })
                 .v

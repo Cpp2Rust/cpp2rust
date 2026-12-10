@@ -50,10 +50,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_0: D;
+        temporary!(__tmp_0: D );
         D::operator_call(
             &(*{
-                __tmp_0 = <D>::default();
+                temporary!(__tmp_0 = <D>::default());
                 &mut __tmp_0
             }),
             (Box::leak(Box::new(<A>::default())) as *mut A).cast_const(),

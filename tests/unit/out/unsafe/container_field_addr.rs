@@ -35,11 +35,13 @@ pub unsafe fn run_1(mut h: *mut S) {
     });
     let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (pv).bind_lvalue(),
             ({
-                __tmp_0 = ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32);
+                temporary!(
+                    __tmp_0 = ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32)
+                );
                 &mut __tmp_0
             })
             .bind_rvalue(),

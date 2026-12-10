@@ -12,15 +12,15 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Ptr<i32> = {
-        let mut __tmp_1: Value<i32>;
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 >);
         match (
             {
-                __tmp_1 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
                 __tmp_1.as_pointer()
             },
             {
-                __tmp_3 = Rc::new(RefCell::new(2));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(2)));
                 __tmp_3.as_pointer()
             },
         ) {
@@ -37,15 +37,15 @@ fn main_0() -> i32 {
         }
     };
     let b: Ptr<i32> = {
-        let mut __tmp_5: Value<i32>;
-        let mut __tmp_7: Value<i32>;
+        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_7: Value<i32 >);
         match (
             {
-                __tmp_5 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_5 = Rc::new(RefCell::new(1)));
                 __tmp_5.as_pointer()
             },
             {
-                __tmp_7 = Rc::new(RefCell::new(2));
+                temporary!(__tmp_7 = Rc::new(RefCell::new(2)));
                 __tmp_7.as_pointer()
             },
         ) {

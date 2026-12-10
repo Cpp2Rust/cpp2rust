@@ -41,7 +41,15 @@ impl Default for Counted {
         }
     }
 }
-pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut drops_0))
+        });
+        __static
+    }
+});
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Constructors)]
 #[constructor(constructor_1)]
@@ -96,26 +104,31 @@ unsafe fn main_0() -> i32 {
     let mut h: FnPtr<fn() -> i32> = f.move_from();
     assert!(((h.call()) == (11)));
     let mut returned: i32 = {
-        let mut __tmp_1: FnPtr<fn(*mut Counted)>;
-        let mut __tmp_0: Counted = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: FnPtr<fn(*mut Counted ,)> );
+        temporary!(__tmp_0: Counted  = ZeroInitialization::zero_init());
         (*{
-            (*{
-                __tmp_1 = lambda!(
-                    {
-                        let c: Counted = {
-                            let mut __v: Counted = ZeroInitialization::zero_init();
-                            Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
-                            __v
-                        };
-                    },
-                    |__return: *mut Counted| {
-                        Counted::constructor_2(__return, LvalueRef::bind(&c));
-                        return;
-                    }
-                );
-                &mut __tmp_1
-            })
-            .call(&raw mut __tmp_0);
+            temporary!(
+                __tmp_0,
+                (*{
+                    temporary!(
+                        __tmp_1 = lambda!(
+                            {
+                                let c: Counted = {
+                                    let mut __v: Counted = ZeroInitialization::zero_init();
+                                    Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
+                                    __v
+                                };
+                            },
+                            |__return: *mut Counted| {
+                                Counted::constructor_2(__return, LvalueRef::bind(&c));
+                                return;
+                            }
+                        )
+                    );
+                    &mut __tmp_1
+                })
+                .call(&raw mut __tmp_0,)
+            );
             &mut __tmp_0
         })
         .copies

@@ -57,13 +57,13 @@ pub fn test_1() {
         })
     );
     object!(values, CxxVector<i32>, |values| {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         Constructor::constructor(
             (values.clone()),
             (
                 2_usize,
                 ({
-                    __tmp_0 = Rc::new(RefCell::new(7));
+                    temporary!(__tmp_0 = Rc::new(RefCell::new(7)));
                     __tmp_0.as_pointer()
                 })
                 .bind_lvalue_const(),

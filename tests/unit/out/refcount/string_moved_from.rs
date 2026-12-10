@@ -144,14 +144,16 @@ fn main_0() -> i32 {
     );
     object!(local, Vec<i8>, |local| ({ return_local_1(local.clone(),) }));
     object!(parameter, Vec<i8>, |parameter| {
-        let mut __tmp_0: Value<Vec<i8>>;
+        temporary!(__tmp_0: Value<Vec<i8> >);
         ({
-            __tmp_0 = Rc::new(RefCell::new({
-                let mut __bytes =
-                    Ptr::<i8>::from_string_literal(b"returned parameter").to_c_bytes();
-                __bytes.push(0);
-                __bytes
-            }));
+            temporary!(
+                __tmp_0 = Rc::new(RefCell::new({
+                    let mut __bytes =
+                        Ptr::<i8>::from_string_literal(b"returned parameter").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                }))
+            );
             return_parameter_2(
                 parameter.clone(),
                 ParameterObject::bind(__tmp_0.as_pointer()),

@@ -15,10 +15,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p1: (f64, i32) = {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         (
             ((*{
-                __tmp_0 = 1;
+                temporary!(__tmp_0 = 1);
                 &mut __tmp_0
             }) as f64),
             2,
@@ -27,10 +27,10 @@ unsafe fn main_0() -> i32 {
     assert!(((p1.0) == (1_f64)));
     assert!(((p1.1) == (2)));
     let mut p2: (f64, i32) = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         (
             ((*{
-                __tmp_1 = 3;
+                temporary!(__tmp_1 = 3);
                 &mut __tmp_1
             }) as f64),
             4,
@@ -39,9 +39,9 @@ unsafe fn main_0() -> i32 {
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
     object!(p3, (f64, i32), |p3| {
-        let mut __tmp_3: (i32, i32);
+        temporary!(__tmp_3: (i32, i32) );
         match (({
-            __tmp_3 = (5, 6);
+            temporary!(__tmp_3 = (5, 6));
             &mut __tmp_3
         } as *mut (i32, i32)),)
         {
@@ -67,12 +67,12 @@ unsafe fn main_0() -> i32 {
         |const_ptr_pairs| Constructor::constructor((const_ptr_pairs), (1_usize,))
     );
     {
-        let mut __tmp_6: (*const i32, u32);
+        temporary!(__tmp_6: (*const i32, u32) );
         match (
             (&mut *CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
                 as *mut (*const i32, u64)),
             ({
-                __tmp_6 = (arr.as_ptr().offset((1) as isize), n);
+                temporary!(__tmp_6 = (arr.as_ptr().offset((1) as isize), n));
                 &mut __tmp_6
             } as *mut (*const i32, u32)),
         ) {
@@ -129,15 +129,15 @@ unsafe fn main_0() -> i32 {
     assert!(((d.0) == (3)));
     assert!(((s.0) == (5)));
     let mut w: (i64, i64) = {
-        let mut __tmp_7: i32;
-        let mut __tmp_8: i32;
+        temporary!(__tmp_7: i32 );
+        temporary!(__tmp_8: i32 );
         (
             ((*{
-                __tmp_7 = 1;
+                temporary!(__tmp_7 = 1);
                 &mut __tmp_7
             }) as i64),
             ((*{
-                __tmp_8 = 2;
+                temporary!(__tmp_8 = 2);
                 &mut __tmp_8
             }) as i64),
         )

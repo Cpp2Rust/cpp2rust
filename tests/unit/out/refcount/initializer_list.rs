@@ -23,34 +23,38 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let mut __tmp_1: Value<Box<[i32]>>;
-        let mut __tmp_0: Value<CxxInitializerList<i32>>;
+        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
         assert!(
             (({
-                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-                        __tmp_1.decay()
-                    },
-                    3,
-                )));
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,]))));
+                            __tmp_1.decay()
+                        },
+                        3
+                    )))
+                );
                 f_0(ParameterObject::bind(__tmp_0.as_pointer()))
             }) == 3_usize)
         )
     };
     object!(v, CxxVector<i32>, |v| {
-        let mut __tmp_3: Value<Box<[i32]>>;
-        let mut __tmp_2: Value<CxxInitializerList<i32>>;
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_2: Value<CxxInitializerList<i32> >);
         Constructor::constructor(
             (v.clone()),
             (({
-                __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_3 = Rc::new(RefCell::new(Box::new([4, 5, 6])));
-                        __tmp_3.decay()
-                    },
-                    3,
-                )));
+                temporary!(
+                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5, 6,]))));
+                            __tmp_3.decay()
+                        },
+                        3
+                    )))
+                );
                 __tmp_2.as_pointer()
             })
             .bind_parameter_object(),),
@@ -63,10 +67,10 @@ fn main_0() -> i32 {
             + (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()))
             == 15)
     );
-    let mut __tmp_4: Value<Box<[i32]>>;
+    temporary!(__tmp_4: Value<Box<[ i32 ]> > );
     let l: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new(
         {
-            __tmp_4 = Rc::new(RefCell::new(Box::new([7, 8])));
+            temporary!(__tmp_4 = Rc::new(RefCell::new(Box::new([7, 8,]))));
             __tmp_4.decay()
         },
         2,

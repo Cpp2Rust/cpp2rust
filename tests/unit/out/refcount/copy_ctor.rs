@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(
     TypeTraits,
@@ -277,10 +283,13 @@ fn main_0() -> i32 {
         (({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1)) && ({ (*d.borrow()).v } == 1)
     );
     {
-        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                Counted::constructor_2(__tmp_0.as_pointer(), LvalueRef::bind(a.as_pointer()));
+                temporary!(
+                    __tmp_0,
+                    Counted::constructor_2(__tmp_0.as_pointer(), LvalueRef::bind(a.as_pointer()))
+                );
                 by_value_2(ParameterObject::bind(__tmp_0.as_pointer()))
             }) == 1)
         )
@@ -392,11 +401,11 @@ fn main_0() -> i32 {
     });
     CxxVector::reserve((selfs.as_pointer()).bind_lvalue(), 2_usize);
     {
-        let __tmp_1: Value<SelfPtr> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<SelfPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (selfs.as_pointer()).bind_lvalue(),
             ({
-                SelfPtr::constructor_1(__tmp_1.as_pointer());
+                temporary!(__tmp_1, SelfPtr::constructor_1(__tmp_1.as_pointer()));
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
@@ -422,11 +431,11 @@ fn main_0() -> i32 {
     });
     CxxVector::reserve((temps.as_pointer()).bind_lvalue(), 1_usize);
     {
-        let __tmp_2: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (temps.as_pointer()).bind_lvalue(),
             ({
-                Counted::constructor_1(__tmp_2.as_pointer(), 30);
+                temporary!(__tmp_2, Counted::constructor_1(__tmp_2.as_pointer(), 30));
                 __tmp_2.as_pointer()
             })
             .bind_rvalue(),

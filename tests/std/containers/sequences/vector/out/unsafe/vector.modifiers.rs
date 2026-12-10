@@ -49,22 +49,28 @@ pub unsafe fn test_0() {
         DefaultConstructible::default_constructor((v))
     });
     {
-        let mut __tmp_0: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: p2_push_back_nothrow_move_Element  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_0, 1);
+                temporary!(
+                    __tmp_0,
+                    p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_0, 1)
+                );
                 &mut __tmp_0
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_1: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: p2_push_back_nothrow_move_Element  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_1, 2);
+                temporary!(
+                    __tmp_1,
+                    p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_1, 2)
+                );
                 &mut __tmp_1
             })
             .bind_rvalue(),
@@ -123,24 +129,28 @@ pub unsafe fn test_1() {
         |v| DefaultConstructible::default_constructor((v))
     );
     {
-        let mut __tmp_2: p2_push_back_throwing_move_copyable_Element =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_2: p2_push_back_throwing_move_copyable_Element  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_2, 1);
+                temporary!(
+                    __tmp_2,
+                    p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_2, 1)
+                );
                 &mut __tmp_2
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_3: p2_push_back_throwing_move_copyable_Element =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_3: p2_push_back_throwing_move_copyable_Element  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_3, 2);
+                temporary!(
+                    __tmp_3,
+                    p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_3, 2)
+                );
                 &mut __tmp_3
             })
             .bind_rvalue(),
@@ -186,24 +196,34 @@ pub unsafe fn test_2() {
         |v| DefaultConstructible::default_constructor((v))
     );
     {
-        let mut __tmp_4: p2_push_back_throwing_move_not_copyable_Element =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_4: p2_push_back_throwing_move_not_copyable_Element  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                p2_push_back_throwing_move_not_copyable_Element::constructor_1(&raw mut __tmp_4, 1);
+                temporary!(
+                    __tmp_4,
+                    p2_push_back_throwing_move_not_copyable_Element::constructor_1(
+                        &raw mut __tmp_4,
+                        1
+                    )
+                );
                 &mut __tmp_4
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_5: p2_push_back_throwing_move_not_copyable_Element =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_5: p2_push_back_throwing_move_not_copyable_Element  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                p2_push_back_throwing_move_not_copyable_Element::constructor_1(&raw mut __tmp_5, 2);
+                temporary!(
+                    __tmp_5,
+                    p2_push_back_throwing_move_not_copyable_Element::constructor_1(
+                        &raw mut __tmp_5,
+                        2
+                    )
+                );
                 &mut __tmp_5
             })
             .bind_rvalue(),

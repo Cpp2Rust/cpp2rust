@@ -41,11 +41,11 @@ pub fn fn_1(
 ) {
     let v3 = v3.as_pointer();
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             ((v).clone()).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(20));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(20)));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),
@@ -55,33 +55,33 @@ pub fn fn_1(
     let mut v4: Ptr<CxxVector<i32, TestAllocator_int_>> = (v3).clone();
     object!(v2, CxxVector<i32, TestAllocator_int_> , |v2| DefaultConstructible::default_constructor((v2.clone())) );
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             ({
-                __tmp_1 = Rc::new(RefCell::new(0));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(0)));
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_2: Value<i32>;
+        temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             ({
-                __tmp_2 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
                 __tmp_2.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             ({
-                __tmp_3 = Rc::new(RefCell::new(3));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(3)));
                 __tmp_3.as_pointer()
             })
             .bind_rvalue(),
@@ -103,11 +103,11 @@ pub fn fn_1(
     assert!(((CxxVector::element(((v3).clone()).bind_lvalue(), 0_usize).read()) == 7));
     assert!(((CxxVector::element(((v3).clone()).bind_lvalue(), 1_usize).read()) == 13));
     {
-        let mut __tmp_4: Value<i32>;
+        temporary!(__tmp_4: Value<i32 >);
         CxxVector::push_back_rvalue(
             ((v).clone()).bind_lvalue(),
             ({
-                __tmp_4 = Rc::new(RefCell::new(20));
+                temporary!(__tmp_4 = Rc::new(RefCell::new(20)));
                 __tmp_4.as_pointer()
             })
             .bind_rvalue(),
@@ -123,11 +123,11 @@ fn main_0() -> i32 {
     assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 0_usize));
     assert!(CxxVector::empty((v1.as_pointer()).bind_lvalue_const()));
     {
-        let mut __tmp_5: Value<i32>;
+        temporary!(__tmp_5: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
             ({
-                __tmp_5 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_5 = Rc::new(RefCell::new(1)));
                 __tmp_5.as_pointer()
             })
             .bind_rvalue(),
@@ -147,33 +147,33 @@ fn main_0() -> i32 {
     object!(v2, CxxVector<i32, TestAllocator_int_> , |v2| DefaultConstructible::default_constructor((v2.clone())) );
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 0_usize));
     {
-        let mut __tmp_6: Value<i32>;
+        temporary!(__tmp_6: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             ({
-                __tmp_6 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_6 = Rc::new(RefCell::new(1)));
                 __tmp_6.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_7: Value<i32>;
+        temporary!(__tmp_7: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             ({
-                __tmp_7 = Rc::new(RefCell::new(2));
+                temporary!(__tmp_7 = Rc::new(RefCell::new(2)));
                 __tmp_7.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_8: Value<i32>;
+        temporary!(__tmp_8: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             ({
-                __tmp_8 = Rc::new(RefCell::new(3));
+                temporary!(__tmp_8 = Rc::new(RefCell::new(3)));
                 __tmp_8.as_pointer()
             })
             .bind_rvalue(),
@@ -181,16 +181,18 @@ fn main_0() -> i32 {
     };
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
     {
-        let mut __tmp_9: Value<RandomAccessIterator<i32>>;
+        temporary!(__tmp_9: Value<RandomAccessIterator<i32> >);
         CxxVector::erase((v2.as_pointer()).bind_lvalue(), {
             let __v: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CopyConstructible::copy_constructor(
                 (__v.as_pointer()),
                 ({
-                    __tmp_9 = Rc::new(RefCell::new(CxxVector::begin(
-                        (v2.as_pointer()).bind_lvalue(),
-                    )));
+                    temporary!(
+                        __tmp_9 = Rc::new(RefCell::new(CxxVector::begin(
+                            (v2.as_pointer()).bind_lvalue()
+                        )))
+                    );
                     __tmp_9.as_pointer()
                 })
                 .bind_lvalue_const(),
@@ -202,8 +204,8 @@ fn main_0() -> i32 {
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 1_usize).read()) == 3));
     {
-        let mut __tmp_10: Value<RandomAccessIterator<i32>>;
-        let mut __tmp_11: Value<i32>;
+        temporary!(__tmp_10: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_11: Value<i32 >);
         CxxVector::insert_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             {
@@ -212,9 +214,11 @@ fn main_0() -> i32 {
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
                     ({
-                        __tmp_10 = Rc::new(RefCell::new(CxxVector::begin(
-                            (v2.as_pointer()).bind_lvalue(),
-                        )));
+                        temporary!(
+                            __tmp_10 = Rc::new(RefCell::new(CxxVector::begin(
+                                (v2.as_pointer()).bind_lvalue()
+                            )))
+                        );
                         __tmp_10.as_pointer()
                     })
                     .bind_lvalue_const(),
@@ -222,19 +226,21 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             ({
-                __tmp_11 = Rc::new(RefCell::new(100));
+                temporary!(__tmp_11 = Rc::new(RefCell::new(100)));
                 __tmp_11.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let __tmp_12: Value<CxxVector<i32, TestAllocator_int_>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_12: Value<CxxVector<i32, TestAllocator_int_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            CopyConstructible::copy_constructor(
-                (__tmp_12.as_pointer()),
-                (v2.as_pointer()).bind_lvalue_const(),
+            temporary!(
+                __tmp_12,
+                CopyConstructible::copy_constructor(
+                    (__tmp_12.as_pointer()),
+                    (v2.as_pointer()).bind_lvalue_const()
+                )
             );
             copy_0(ParameterObject::bind(__tmp_12.as_pointer()))
         })
@@ -244,7 +250,7 @@ fn main_0() -> i32 {
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 1_usize).read()) == 2));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 2_usize).read()) == 3));
     let mut s2: usize = CxxVector::size((v2.as_pointer()).bind_lvalue_const());
-    object!(v3, CxxVector<i32, TestAllocator_int_> , |v3| { let mut __tmp_13 : Value<i32 >;Constructor::constructor((v3.clone()), (100_usize , ({ __tmp_13 = Rc::new(RefCell::new(1 )); __tmp_13.as_pointer() }).bind_lvalue_const()))  });
+    object!(v3, CxxVector<i32, TestAllocator_int_> , |v3| { temporary!(__tmp_13: Value<i32 >);Constructor::constructor((v3.clone()), (100_usize , ({ temporary!(__tmp_13 = Rc::new(RefCell::new(1 ))); __tmp_13.as_pointer() }).bind_lvalue_const()))  });
     assert!((CxxVector::size((v3.as_pointer()).bind_lvalue_const()) == 100_usize));
     {
         let mut i: i32 = 0;
@@ -258,7 +264,7 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(v6, CxxVector<f64, TestAllocator_double_> , |v6| { let mut __tmp_14 : Value<f64 >;Constructor::constructor((v6.clone()), (s2 , ({ __tmp_14 = Rc::new(RefCell::new(2_f64 )); __tmp_14.as_pointer() }).bind_lvalue_const()))  });
+    object!(v6, CxxVector<f64, TestAllocator_double_> , |v6| { temporary!(__tmp_14: Value<f64 >);Constructor::constructor((v6.clone()), (s2 , ({ temporary!(__tmp_14 = Rc::new(RefCell::new(2_f64 ))); __tmp_14.as_pointer() }).bind_lvalue_const()))  });
     assert!((CxxVector::size((v6.as_pointer()).bind_lvalue_const()) == s2));
     {
         let mut i: u32 = 0_u32;
@@ -335,67 +341,69 @@ fn main_0() -> i32 {
     object!(v7, CxxVector<i32, TestAllocator_int_> , |v7| DefaultConstructible::default_constructor((v7.clone())) );
     object!(v8, CxxVector<i32, TestAllocator_int_> , |v8| DefaultConstructible::default_constructor((v8.clone())) );
     {
-        let mut __tmp_15: Value<i32>;
+        temporary!(__tmp_15: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v7.as_pointer()).bind_lvalue(),
             ({
-                __tmp_15 = Rc::new(RefCell::new(4));
+                temporary!(__tmp_15 = Rc::new(RefCell::new(4)));
                 __tmp_15.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_16: Value<i32>;
+        temporary!(__tmp_16: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v7.as_pointer()).bind_lvalue(),
             ({
-                __tmp_16 = Rc::new(RefCell::new(5));
+                temporary!(__tmp_16 = Rc::new(RefCell::new(5)));
                 __tmp_16.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_17: Value<i32>;
+        temporary!(__tmp_17: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v7.as_pointer()).bind_lvalue(),
             ({
-                __tmp_17 = Rc::new(RefCell::new(6));
+                temporary!(__tmp_17 = Rc::new(RefCell::new(6)));
                 __tmp_17.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_18: Value<i32>;
+        temporary!(__tmp_18: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v8.as_pointer()).bind_lvalue(),
             ({
-                __tmp_18 = Rc::new(RefCell::new(8));
+                temporary!(__tmp_18 = Rc::new(RefCell::new(8)));
                 __tmp_18.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_19: Value<i32>;
+        temporary!(__tmp_19: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v8.as_pointer()).bind_lvalue(),
             ({
-                __tmp_19 = Rc::new(RefCell::new(9));
+                temporary!(__tmp_19 = Rc::new(RefCell::new(9)));
                 __tmp_19.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let __tmp_20: Value<CxxVector<i32, TestAllocator_int_>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_20: Value<CxxVector<i32, TestAllocator_int_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            CopyConstructible::copy_constructor(
-                (__tmp_20.as_pointer()),
-                (v8.as_pointer()).bind_lvalue_const(),
+            temporary!(
+                __tmp_20,
+                CopyConstructible::copy_constructor(
+                    (__tmp_20.as_pointer()),
+                    (v8.as_pointer()).bind_lvalue_const()
+                )
             );
             fn_1(
                 v7.as_pointer(),

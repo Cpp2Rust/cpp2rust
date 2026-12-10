@@ -16,7 +16,15 @@ pub struct Vtable {
     pub get: Option<unsafe fn(*mut ::libc::c_void) -> i32>,
     pub destroy: Option<unsafe fn(*mut ::libc::c_void)>,
 }
-pub static mut storage_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut storage_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0_i32;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut storage_0))
+        });
+        __static
+    }
+});
 pub unsafe fn int_create_1(mut val: i32) -> *mut ::libc::c_void {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) = val;
     return ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) as *mut i32)

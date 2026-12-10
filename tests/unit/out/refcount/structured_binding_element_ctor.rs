@@ -7,10 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(moves_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -101,15 +113,15 @@ fn main_0() -> i32 {
     assert!((moves_1.with(|rc| *rc.borrow()) == before_moves));
     assert!(({ (*__decomp_6.borrow()).a.v } == 1));
     let p: Value<(Value<Elem>, Value<Elem>)> = Rc::new(RefCell::new({
-        let __tmp_0: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_1: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
             Rc::new(RefCell::new({
                 let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Elem::constructor_3(
                     __v.as_pointer(),
                     RvalueRef::bind({
-                        Elem::constructor_1(__tmp_0.as_pointer(), 7);
+                        temporary!(__tmp_0, Elem::constructor_1(__tmp_0.as_pointer(), 7));
                         __tmp_0.as_pointer()
                     }),
                 );
@@ -120,7 +132,7 @@ fn main_0() -> i32 {
                 Elem::constructor_3(
                     __v.as_pointer(),
                     RvalueRef::bind({
-                        Elem::constructor_1(__tmp_1.as_pointer(), 8);
+                        temporary!(__tmp_1, Elem::constructor_1(__tmp_1.as_pointer(), 8));
                         __tmp_1.as_pointer()
                     }),
                 );

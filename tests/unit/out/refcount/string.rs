@@ -425,10 +425,13 @@ fn main_0() -> i32 {
     printf!(b"count: %s %zu\n", once.decay(), substr_count);
     let receiver_calls: Value<i32> = Rc::new(RefCell::new(0));
     {
-        let __tmp_3: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (*once.borrow_mut()) = {
-                ({ counted_string_0(__tmp_3.as_pointer(), receiver_calls.as_pointer()) });
+                temporary!(
+                    __tmp_3,
+                    ({ counted_string_0(__tmp_3.as_pointer(), receiver_calls.as_pointer(),) })
+                );
                 __tmp_3.as_pointer()
             }
             .with(|__s: &Vec<i8>| {
@@ -473,11 +476,11 @@ fn main_0() -> i32 {
         (*ref_calls.borrow())
     );
     {
-        let mut __tmp_6: Value<Vec<i8>>;
+        temporary!(__tmp_6: Value<Vec<i8> >);
         printf!(
             b"copy: %s\n",
             {
-                __tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone()));
+                temporary!(__tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone())));
                 __tmp_6.as_pointer()
             }
             .decay()
@@ -654,16 +657,18 @@ fn main_0() -> i32 {
     let mut t4: usize = (t3).wrapping_add(((*s4.borrow()).len() - 1));
     assert!(({ ((t4).wrapping_add(((*s5.borrow()).len() - 1)) == 139_usize) }));
     {
-        let mut __tmp_14: Value<Vec<i8>>;
+        temporary!(__tmp_14: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_14 = Rc::new(RefCell::new(
-                (-42_i32)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_14 = Rc::new(RefCell::new(
+                    (-42_i32)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_14.as_pointer()
         },)
         {
@@ -677,16 +682,18 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_16: Value<Vec<i8>>;
+        temporary!(__tmp_16: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_16 = Rc::new(RefCell::new(
-                (-9223372036854775807_i64 - 1_i64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_16 = Rc::new(RefCell::new(
+                    (-9223372036854775807_i64 - 1_i64)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_16.as_pointer()
         },)
         {
@@ -700,16 +707,18 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_18: Value<Vec<i8>>;
+        temporary!(__tmp_18: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_18 = Rc::new(RefCell::new(
-                (1_i64 << 40)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_18 = Rc::new(RefCell::new(
+                    (1_i64 << 40)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_18.as_pointer()
         },)
         {
@@ -723,16 +732,18 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_20: Value<Vec<i8>>;
+        temporary!(__tmp_20: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_20 = Rc::new(RefCell::new(
-                4294967295_u32
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_20 = Rc::new(RefCell::new(
+                    4294967295_u32
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_20.as_pointer()
         },)
         {
@@ -746,16 +757,18 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_22: Value<Vec<i8>>;
+        temporary!(__tmp_22: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_22 = Rc::new(RefCell::new(
-                18446744073709551615_u64
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_22 = Rc::new(RefCell::new(
+                    18446744073709551615_u64
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_22.as_pointer()
         },)
         {
@@ -769,16 +782,18 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_24: Value<Vec<i8>>;
+        temporary!(__tmp_24: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_24 = Rc::new(RefCell::new(
-                0_u64
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_24 = Rc::new(RefCell::new(
+                    0_u64
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_24.as_pointer()
         },)
         {
@@ -792,15 +807,17 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_26: Value<Vec<i8>>;
+        temporary!(__tmp_26: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_26 = Rc::new(RefCell::new(
-                libcc2rs::format_c(b"%f", &[VaArg::Double(1.5_f32 as f64)])
-                    .into_iter()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_26 = Rc::new(RefCell::new(
+                    libcc2rs::format_c(b"%f", &[VaArg::Double(1.5_f32 as f64)])
+                        .into_iter()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_26.as_pointer()
         },)
         {
@@ -814,15 +831,17 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_28: Value<Vec<i8>>;
+        temporary!(__tmp_28: Value<Vec<i8> >);
         assert!(match ({
-            __tmp_28 = Rc::new(RefCell::new(
-                libcc2rs::format_c(b"%f", &[VaArg::Double(-0.25_f64 as f64)])
-                    .into_iter()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>(),
-            ));
+            temporary!(
+                __tmp_28 = Rc::new(RefCell::new(
+                    libcc2rs::format_c(b"%f", &[VaArg::Double(-0.25_f64 as f64)])
+                        .into_iter()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            );
             __tmp_28.as_pointer()
         },)
         {
@@ -848,18 +867,20 @@ fn main_0() -> i32 {
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
     {
-        let mut __tmp_30: Value<Vec<i8>>;
-        let mut __tmp_32: Value<Vec<i8>>;
+        temporary!(__tmp_30: Value<Vec<i8> >);
+        temporary!(__tmp_32: Value<Vec<i8> >);
         assert!(
             (match ({
-                __tmp_30 = Rc::new(RefCell::new(
-                    (-five)
-                        .format_into(&mut std::fmt::NumBuffer::new())
-                        .bytes()
-                        .map(|__b| __b as i8)
-                        .chain([0])
-                        .collect::<Vec<_>>(),
-                ));
+                temporary!(
+                    __tmp_30 = Rc::new(RefCell::new(
+                        (-five)
+                            .format_into(&mut std::fmt::NumBuffer::new())
+                            .bytes()
+                            .map(|__b| __b as i8)
+                            .chain([0])
+                            .collect::<Vec<_>>()
+                    ))
+                );
                 __tmp_30.as_pointer()
             },)
             {
@@ -871,14 +892,16 @@ fn main_0() -> i32 {
                     })
                 }
             }) && (match ({
-                __tmp_32 = Rc::new(RefCell::new(
-                    (!bits)
-                        .format_into(&mut std::fmt::NumBuffer::new())
-                        .bytes()
-                        .map(|__b| __b as i8)
-                        .chain([0])
-                        .collect::<Vec<_>>(),
-                ));
+                temporary!(
+                    __tmp_32 = Rc::new(RefCell::new(
+                        (!bits)
+                            .format_into(&mut std::fmt::NumBuffer::new())
+                            .bytes()
+                            .map(|__b| __b as i8)
+                            .chain([0])
+                            .collect::<Vec<_>>()
+                    ))
+                );
                 __tmp_32.as_pointer()
             },)
             {

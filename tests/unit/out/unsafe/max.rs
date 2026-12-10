@@ -7,8 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut xs_1: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe { [1, 2] });
+pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 0;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))
+        });
+        __static
+    }
+});
+pub static mut xs_1: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = [1, 2];
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))
+        });
+        __static
+    }
+});
 pub unsafe fn size_of_2(mut i: i32) -> usize {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return (((i) * (3)) as usize);
@@ -110,11 +126,11 @@ unsafe fn main_0() -> i32 {
         }
     });
     let mut r5: i32 = {
-        let mut __tmp_0: i32;
-        let mut __tmp_1: i32;
+        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_1: i32 );
         {
-            __tmp_0 = 30;
-            __tmp_1 = 40;
+            temporary!(__tmp_0 = 30);
+            temporary!(__tmp_1 = 40);
             (*{
                 let __a: *const _ = &mut __tmp_0;
                 let __b: *const _ = &mut __tmp_1;
@@ -187,18 +203,18 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     {
-        let mut __tmp_5: Bag = ZeroInitialization::zero_init();
-        let mut __tmp_7: Bag = ZeroInitialization::zero_init();
-        let mut __tmp_9: Bag = ZeroInitialization::zero_init();
-        let mut __tmp_11: Bag = ZeroInitialization::zero_init();
+        temporary!(__tmp_5: Bag  = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: Bag  = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: Bag  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: Bag  = ZeroInitialization::zero_init());
         assert!(
             (((*match (
                 ({
-                    make_5(&raw mut __tmp_5, 1);
+                    temporary!(__tmp_5, make_5(&raw mut __tmp_5, 1,));
                     &mut __tmp_5
                 } as *const Bag),
                 ({
-                    make_5(&raw mut __tmp_7, 2);
+                    temporary!(__tmp_7, make_5(&raw mut __tmp_7, 2,));
                     &mut __tmp_7
                 } as *const Bag),
             ) {
@@ -220,11 +236,11 @@ unsafe fn main_0() -> i32 {
             .n) == (2))
                 && (((*match (
                     ({
-                        make_5(&raw mut __tmp_9, 1);
+                        temporary!(__tmp_9, make_5(&raw mut __tmp_9, 1,));
                         &mut __tmp_9
                     } as *const Bag),
                     ({
-                        make_5(&raw mut __tmp_11, 2);
+                        temporary!(__tmp_11, make_5(&raw mut __tmp_11, 2,));
                         &mut __tmp_11
                     } as *const Bag),
                 ) {
@@ -253,12 +269,12 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (3)) {
             'for_body: {
                 {
-                    let mut __tmp_13: u64;
-                    let mut __tmp_14: u64;
+                    temporary!(__tmp_13: u64 );
+                    temporary!(__tmp_14: u64 );
                     largest = (({
-                        __tmp_14 = (largest as u64);
+                        temporary!(__tmp_14 = (largest as u64));
                         (*match (({
-                            __tmp_13 = (size_of_2(i) as u64);
+                            temporary!(__tmp_13 = (size_of_2(i,) as u64));
                             &mut __tmp_13
                         } as *const u64),)
                         {

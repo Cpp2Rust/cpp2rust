@@ -147,13 +147,13 @@ unsafe fn main_0() -> i32 {
         }
     };
     object!(vec_, CxxVector<i32>, |vec_| {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         Constructor::constructor(
             (vec_),
             (
                 3_usize,
                 ({
-                    __tmp_0 = 1;
+                    temporary!(__tmp_0 = 1);
                     &mut __tmp_0
                 })
                 .bind_lvalue_const(),
@@ -172,9 +172,9 @@ unsafe fn main_0() -> i32 {
     );
     let mut high: i32 = 3;
     let mut low: i32 = {
-        let mut __tmp_1: i32;
+        temporary!(__tmp_1: i32 );
         {
-            __tmp_1 = 2;
+            temporary!(__tmp_1 = 2);
             (*{
                 let __a: *const _ = &mut high;
                 let __b: *const _ = &mut __tmp_1;
@@ -188,13 +188,13 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((low) == (2)));
     object!(by_ref, CxxVector<i32>, |by_ref| {
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         Constructor::constructor(
             (by_ref),
             (
                 2_usize,
                 ({
-                    __tmp_2 = 3;
+                    temporary!(__tmp_2 = 3);
                     &mut __tmp_2
                 })
                 .bind_lvalue_const(),
@@ -203,13 +203,13 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((total_2(&by_ref,)) == (6)));
     object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
-        let mut __tmp_3: i32;
+        temporary!(__tmp_3: i32 );
         Constructor::constructor(
             (elem_ptr),
             (
                 2_usize,
                 ({
-                    __tmp_3 = 0;
+                    temporary!(__tmp_3 = 0);
                     &mut __tmp_3
                 })
                 .bind_lvalue_const(),
@@ -222,13 +222,13 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*CxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
     object!(data, CxxVector<i32>, |data| {
-        let mut __tmp_4: i32;
+        temporary!(__tmp_4: i32 );
         Constructor::constructor(
             (data),
             (
                 2_usize,
                 ({
-                    __tmp_4 = 0;
+                    temporary!(__tmp_4 = 0);
                     &mut __tmp_4
                 })
                 .bind_lvalue_const(),

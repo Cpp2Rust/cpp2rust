@@ -60,10 +60,10 @@ pub unsafe fn test_6() {
     let mut x: i32 = 4;
     assert!(((take_5(&mut x,)) == (4)));
     {
-        let mut __tmp_0: i32;
+        temporary!(__tmp_0: i32 );
         assert!(
             (({
-                __tmp_0 = 11;
+                temporary!(__tmp_0 = 11);
                 take_5(&mut __tmp_0)
             }) == (11))
         )

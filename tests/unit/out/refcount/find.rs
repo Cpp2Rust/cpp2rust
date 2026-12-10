@@ -32,33 +32,33 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_0 = Rc::new(RefCell::new(1));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_1 = Rc::new(RefCell::new(2));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
                 __tmp_1.as_pointer()
             })
             .bind_rvalue(),
         )
     };
     {
-        let mut __tmp_2: Value<i32>;
+        temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             ({
-                __tmp_2 = Rc::new(RefCell::new(3));
+                temporary!(__tmp_2 = Rc::new(RefCell::new(3)));
                 __tmp_2.as_pointer()
             })
             .bind_rvalue(),
@@ -70,9 +70,9 @@ fn main_0() -> i32 {
     let v_end: Value<RandomAccessIterator<i32>> =
         Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
     object!(it, RandomAccessIterator<i32>, |it| {
-        let mut __tmp_4: Value<i32>;
+        temporary!(__tmp_4: Value<i32 >);
         match ({
-            __tmp_4 = Rc::new(RefCell::new(2));
+            temporary!(__tmp_4 = Rc::new(RefCell::new(2)));
             __tmp_4.as_pointer()
         },)
         {
@@ -111,11 +111,13 @@ fn main_0() -> i32 {
         }
     });
     let mut v_result_true: bool = {
-        let mut __tmp_5: Value<RandomAccessIterator<i32>>;
+        temporary!(__tmp_5: Value<RandomAccessIterator<i32> >);
         NotEqualComparable::is_not_equal(
             (it.as_pointer()).bind_lvalue_const(),
             ({
-                __tmp_5 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+                temporary!(
+                    __tmp_5 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                );
                 __tmp_5.as_pointer()
             })
             .bind_lvalue_const(),
@@ -123,9 +125,9 @@ fn main_0() -> i32 {
     };
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     {
-        let mut __tmp_7: Value<i32>;
+        temporary!(__tmp_7: Value<i32 >);
         match ({
-            __tmp_7 = Rc::new(RefCell::new(1));
+            temporary!(__tmp_7 = Rc::new(RefCell::new(1)));
             __tmp_7.as_pointer()
         },)
         {
@@ -134,9 +136,9 @@ fn main_0() -> i32 {
         .write(1_f64)
     };
     {
-        let mut __tmp_9: Value<i32>;
+        temporary!(__tmp_9: Value<i32 >);
         match ({
-            __tmp_9 = Rc::new(RefCell::new(2));
+            temporary!(__tmp_9 = Rc::new(RefCell::new(2)));
             __tmp_9.as_pointer()
         },)
         {
@@ -145,9 +147,9 @@ fn main_0() -> i32 {
         .write(2_f64)
     };
     {
-        let mut __tmp_11: Value<i32>;
+        temporary!(__tmp_11: Value<i32 >);
         match ({
-            __tmp_11 = Rc::new(RefCell::new(3));
+            temporary!(__tmp_11 = Rc::new(RefCell::new(3)));
             __tmp_11.as_pointer()
         },)
         {
@@ -168,25 +170,133 @@ fn main_0() -> i32 {
         (m_end.as_pointer()).bind_lvalue_const(),
     );
     {
-        let mut __tmp_14: Value<i32>;
-        let __tmp_12: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_15: Value<RandomAccessIterator<i32>>;
+        temporary!(__tmp_14: Value<i32 >);
+        temporary!(__tmp_12: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<RandomAccessIterator<i32> >);
         assert!(
             ((v_result_true) && (m_result_true))
                 && (Cpp17EqualityComparable::is_equal(
                     ({
-                        match ({
-                            __tmp_14 = Rc::new(RefCell::new(2));
-                            __tmp_14.as_pointer()
-                        },)
+                        temporary!(
+                            __tmp_12,
+                            match ({
+                                temporary!(__tmp_14 = Rc::new(RefCell::new(2)));
+                                __tmp_14.as_pointer()
+                            },)
+                            {
+                                (__tmp_13,) => {
+                                    {
+                                        let __it: Value<RandomAccessIterator<i32>> =
+                                            Rc::new(RefCell::new(CxxVector::begin(
+                                                (v.as_pointer()).bind_lvalue(),
+                                            )));
+                                        let __last: Value<RandomAccessIterator<i32>> =
+                                            Rc::new(RefCell::new(CxxVector::begin(
+                                                (v.as_pointer()).bind_lvalue(),
+                                            )));
+                                        while NotEqualComparable::is_not_equal(
+                                            __it.as_pointer().bind_lvalue_const(),
+                                            __last.as_pointer().bind_lvalue_const(),
+                                        ) && !Cpp17EqualityComparable::is_equal(
+                                            Indirection::indirection(
+                                                __it.as_pointer().bind_lvalue_const(),
+                                            )
+                                            .as_pointer()
+                                            .bind_lvalue_const(),
+                                            (__tmp_13).clone().clone().bind_lvalue_const(),
+                                        ) {
+                                            PrefixIncrement::prefix_increment(
+                                                __it.as_pointer().bind_lvalue(),
+                                            );
+                                        }
+                                        MoveConstructible::move_constructor(
+                                            (__tmp_12.as_pointer()),
+                                            __it.as_pointer().bind_rvalue(),
+                                        );
+                                    }
+                                }
+                            }
+                        );
+                        __tmp_12.as_pointer()
+                    })
+                    .bind_lvalue_const(),
+                    ({
+                        temporary!(
+                            __tmp_15 = Rc::new(RefCell::new(CxxVector::begin(
+                                (v.as_pointer()).bind_lvalue()
+                            )))
+                        );
+                        __tmp_15.as_pointer()
+                    })
+                    .bind_lvalue_const()
+                ))
+        )
+    };
+    object!(w, CxxVector<i32>, |w| {
+        temporary!(__tmp_17: Value<Box<[ i32 ]> > );
+        temporary!(__tmp_16: Value<CxxInitializerList<i32> >);
+        Constructor::constructor(
+            (w.clone()),
+            (({
+                temporary!(
+                    __tmp_16 = Rc::new(RefCell::new(CxxInitializerList::new(
                         {
-                            (__tmp_13,) => {
-                                let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
-                                    CxxVector::begin((v.as_pointer()).bind_lvalue()),
-                                ));
+                            temporary!(
+                                __tmp_17 = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 5,])))
+                            );
+                            __tmp_17.decay()
+                        },
+                        5
+                    )))
+                );
+                __tmp_16.as_pointer()
+            })
+            .bind_parameter_object(),),
+        )
+    });
+    {
+        temporary!(__tmp_20: Value<i32 >);
+        temporary!(__tmp_21: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_18: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_22: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(Cpp17EqualityComparable::is_equal(
+            ({
+                temporary!(
+                    __tmp_18,
+                    match ({
+                        temporary!(__tmp_20 = Rc::new(RefCell::new(4)));
+                        __tmp_20.as_pointer()
+                    },)
+                    {
+                        (__tmp_19,) => {
+                            {
+                                let __it: Value<RandomAccessIterator<i32>> =
+                                    Rc::new(RefCell::new({
+                                        let __v: Value<RandomAccessIterator<i32>> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        {
+                                            let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
+                                            Addition::addition(
+                                                (__v.as_pointer()),
+                                                ({
+                                                    temporary!(
+                                                        __tmp_21 = Rc::new(RefCell::new(
+                                                            CxxVector::begin(
+                                                                (w.as_pointer()).bind_lvalue()
+                                                            )
+                                                        ))
+                                                    );
+                                                    __tmp_21.as_pointer()
+                                                })
+                                                .bind_lvalue_const(),
+                                                __n.as_pointer().bind_lvalue_const(),
+                                            )
+                                        };
+                                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                    }));
                                 let __last: Value<RandomAccessIterator<i32>> = Rc::new(
-                                    RefCell::new(CxxVector::begin((v.as_pointer()).bind_lvalue())),
+                                    RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())),
                                 );
                                 while NotEqualComparable::is_not_equal(
                                     __it.as_pointer().bind_lvalue_const(),
@@ -195,357 +305,323 @@ fn main_0() -> i32 {
                                     Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                         .as_pointer()
                                         .bind_lvalue_const(),
-                                    (__tmp_13).clone().clone().bind_lvalue_const(),
+                                    (__tmp_19).clone().clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
                                         __it.as_pointer().bind_lvalue(),
                                     );
                                 }
                                 MoveConstructible::move_constructor(
-                                    (__tmp_12.as_pointer()),
+                                    (__tmp_18.as_pointer()),
                                     __it.as_pointer().bind_rvalue(),
                                 );
                             }
-                        };
-                        __tmp_12.as_pointer()
-                    })
-                    .bind_lvalue_const(),
-                    ({
-                        __tmp_15 = Rc::new(RefCell::new(CxxVector::begin(
-                            (v.as_pointer()).bind_lvalue(),
-                        )));
-                        __tmp_15.as_pointer()
-                    })
-                    .bind_lvalue_const()
-                ))
-        )
-    };
-    object!(w, CxxVector<i32>, |w| {
-        let mut __tmp_17: Value<Box<[i32]>>;
-        let mut __tmp_16: Value<CxxInitializerList<i32>>;
-        Constructor::constructor(
-            (w.clone()),
-            (({
-                __tmp_16 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_17 = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 5])));
-                        __tmp_17.decay()
-                    },
-                    5,
-                )));
-                __tmp_16.as_pointer()
-            })
-            .bind_parameter_object(),),
-        )
-    });
-    {
-        let mut __tmp_20: Value<i32>;
-        let mut __tmp_21: Value<RandomAccessIterator<i32>>;
-        let __tmp_18: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_23: Value<RandomAccessIterator<i32>>;
-        let __tmp_22: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        assert!(Cpp17EqualityComparable::is_equal(
-            ({
-                match ({
-                    __tmp_20 = Rc::new(RefCell::new(4));
-                    __tmp_20.as_pointer()
-                },)
-                {
-                    (__tmp_19,) => {
-                        let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
-                            let __v: Value<RandomAccessIterator<i32>> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            {
-                                let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
-                                Addition::addition(
-                                    (__v.as_pointer()),
-                                    ({
-                                        __tmp_21 = Rc::new(RefCell::new(CxxVector::begin(
-                                            (w.as_pointer()).bind_lvalue(),
-                                        )));
-                                        __tmp_21.as_pointer()
-                                    })
-                                    .bind_lvalue_const(),
-                                    __n.as_pointer().bind_lvalue_const(),
-                                )
-                            };
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }));
-                        let __last: Value<RandomAccessIterator<i32>> =
-                            Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())));
-                        while NotEqualComparable::is_not_equal(
-                            __it.as_pointer().bind_lvalue_const(),
-                            __last.as_pointer().bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
-                            (__tmp_19).clone().clone().bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
-                        MoveConstructible::move_constructor(
-                            (__tmp_18.as_pointer()),
-                            __it.as_pointer().bind_rvalue(),
-                        );
                     }
-                };
+                );
                 __tmp_18.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                {
+                temporary!(__tmp_22, {
                     let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
                     Addition::addition(
                         (__tmp_22.as_pointer()),
                         ({
-                            __tmp_23 = Rc::new(RefCell::new(CxxVector::begin(
-                                (w.as_pointer()).bind_lvalue(),
-                            )));
+                            temporary!(
+                                __tmp_23 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (w.as_pointer()).bind_lvalue()
+                                )))
+                            );
                             __tmp_23.as_pointer()
                         })
                         .bind_lvalue_const(),
                         __n.as_pointer().bind_lvalue_const(),
                     )
-                };
+                });
                 __tmp_22.as_pointer()
             })
             .bind_lvalue_const()
         ))
     };
     {
-        let mut __tmp_26: Value<i32>;
-        let mut __tmp_27: Value<RandomAccessIterator<i32>>;
-        let __tmp_24: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_28: Value<RandomAccessIterator<i32>>;
+        temporary!(__tmp_26: Value<i32 >);
+        temporary!(__tmp_27: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_24: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_28: Value<RandomAccessIterator<i32> >);
         assert!(Cpp17EqualityComparable::is_equal(
             ({
-                match ({
-                    __tmp_26 = Rc::new(RefCell::new(1));
-                    __tmp_26.as_pointer()
-                },)
-                {
-                    (__tmp_25,) => {
-                        let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
-                            let __v: Value<RandomAccessIterator<i32>> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                temporary!(
+                    __tmp_24,
+                    match ({
+                        temporary!(__tmp_26 = Rc::new(RefCell::new(1)));
+                        __tmp_26.as_pointer()
+                    },)
+                    {
+                        (__tmp_25,) => {
                             {
-                                let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
-                                Addition::addition(
-                                    (__v.as_pointer()),
-                                    ({
-                                        __tmp_27 = Rc::new(RefCell::new(CxxVector::begin(
-                                            (w.as_pointer()).bind_lvalue(),
-                                        )));
-                                        __tmp_27.as_pointer()
-                                    })
-                                    .bind_lvalue_const(),
-                                    __n.as_pointer().bind_lvalue_const(),
-                                )
-                            };
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }));
-                        let __last: Value<RandomAccessIterator<i32>> =
-                            Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())));
-                        while NotEqualComparable::is_not_equal(
-                            __it.as_pointer().bind_lvalue_const(),
-                            __last.as_pointer().bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
-                            (__tmp_25).clone().clone().bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                                let __it: Value<RandomAccessIterator<i32>> =
+                                    Rc::new(RefCell::new({
+                                        let __v: Value<RandomAccessIterator<i32>> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        {
+                                            let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
+                                            Addition::addition(
+                                                (__v.as_pointer()),
+                                                ({
+                                                    temporary!(
+                                                        __tmp_27 = Rc::new(RefCell::new(
+                                                            CxxVector::begin(
+                                                                (w.as_pointer()).bind_lvalue()
+                                                            )
+                                                        ))
+                                                    );
+                                                    __tmp_27.as_pointer()
+                                                })
+                                                .bind_lvalue_const(),
+                                                __n.as_pointer().bind_lvalue_const(),
+                                            )
+                                        };
+                                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                    }));
+                                let __last: Value<RandomAccessIterator<i32>> = Rc::new(
+                                    RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())),
+                                );
+                                while NotEqualComparable::is_not_equal(
+                                    __it.as_pointer().bind_lvalue_const(),
+                                    __last.as_pointer().bind_lvalue_const(),
+                                ) && !Cpp17EqualityComparable::is_equal(
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                        .as_pointer()
+                                        .bind_lvalue_const(),
+                                    (__tmp_25).clone().clone().bind_lvalue_const(),
+                                ) {
+                                    PrefixIncrement::prefix_increment(
+                                        __it.as_pointer().bind_lvalue(),
+                                    );
+                                }
+                                MoveConstructible::move_constructor(
+                                    (__tmp_24.as_pointer()),
+                                    __it.as_pointer().bind_rvalue(),
+                                );
+                            }
                         }
-                        MoveConstructible::move_constructor(
-                            (__tmp_24.as_pointer()),
-                            __it.as_pointer().bind_rvalue(),
-                        );
                     }
-                };
+                );
                 __tmp_24.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                __tmp_28 = Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())));
+                temporary!(
+                    __tmp_28 =
+                        Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())))
+                );
                 __tmp_28.as_pointer()
             })
             .bind_lvalue_const()
         ))
     };
     {
-        let mut __tmp_31: Value<i32>;
-        let mut __tmp_32: Value<RandomAccessIterator<i32>>;
-        let mut __tmp_33: Value<RandomAccessIterator<i32>>;
-        let __tmp_29: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_35: Value<RandomAccessIterator<i32>>;
-        let __tmp_34: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_31: Value<i32 >);
+        temporary!(__tmp_32: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_33: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_29: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_35: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_34: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             ({
-                match ({
-                    __tmp_31 = Rc::new(RefCell::new(5));
-                    __tmp_31.as_pointer()
-                },)
-                {
-                    (__tmp_30,) => {
-                        let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
-                            let __v: Value<RandomAccessIterator<i32>> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                temporary!(
+                    __tmp_29,
+                    match ({
+                        temporary!(__tmp_31 = Rc::new(RefCell::new(5)));
+                        __tmp_31.as_pointer()
+                    },)
+                    {
+                        (__tmp_30,) => {
                             {
-                                let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
-                                Addition::addition(
-                                    (__v.as_pointer()),
-                                    ({
-                                        __tmp_32 = Rc::new(RefCell::new(CxxVector::begin(
-                                            (w.as_pointer()).bind_lvalue(),
-                                        )));
-                                        __tmp_32.as_pointer()
-                                    })
-                                    .bind_lvalue_const(),
-                                    __n.as_pointer().bind_lvalue_const(),
-                                )
-                            };
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }));
-                        let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
-                            let __v: Value<RandomAccessIterator<i32>> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            {
-                                let __n: Value<isize> = Rc::new(RefCell::new(4_isize));
-                                Addition::addition(
-                                    (__v.as_pointer()),
-                                    ({
-                                        __tmp_33 = Rc::new(RefCell::new(CxxVector::begin(
-                                            (w.as_pointer()).bind_lvalue(),
-                                        )));
-                                        __tmp_33.as_pointer()
-                                    })
-                                    .bind_lvalue_const(),
-                                    __n.as_pointer().bind_lvalue_const(),
-                                )
-                            };
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }));
-                        while NotEqualComparable::is_not_equal(
-                            __it.as_pointer().bind_lvalue_const(),
-                            __last.as_pointer().bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
-                            (__tmp_30).clone().clone().bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                                let __it: Value<RandomAccessIterator<i32>> =
+                                    Rc::new(RefCell::new({
+                                        let __v: Value<RandomAccessIterator<i32>> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        {
+                                            let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
+                                            Addition::addition(
+                                                (__v.as_pointer()),
+                                                ({
+                                                    temporary!(
+                                                        __tmp_32 = Rc::new(RefCell::new(
+                                                            CxxVector::begin(
+                                                                (w.as_pointer()).bind_lvalue()
+                                                            )
+                                                        ))
+                                                    );
+                                                    __tmp_32.as_pointer()
+                                                })
+                                                .bind_lvalue_const(),
+                                                __n.as_pointer().bind_lvalue_const(),
+                                            )
+                                        };
+                                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                    }));
+                                let __last: Value<RandomAccessIterator<i32>> =
+                                    Rc::new(RefCell::new({
+                                        let __v: Value<RandomAccessIterator<i32>> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        {
+                                            let __n: Value<isize> = Rc::new(RefCell::new(4_isize));
+                                            Addition::addition(
+                                                (__v.as_pointer()),
+                                                ({
+                                                    temporary!(
+                                                        __tmp_33 = Rc::new(RefCell::new(
+                                                            CxxVector::begin(
+                                                                (w.as_pointer()).bind_lvalue()
+                                                            )
+                                                        ))
+                                                    );
+                                                    __tmp_33.as_pointer()
+                                                })
+                                                .bind_lvalue_const(),
+                                                __n.as_pointer().bind_lvalue_const(),
+                                            )
+                                        };
+                                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                    }));
+                                while NotEqualComparable::is_not_equal(
+                                    __it.as_pointer().bind_lvalue_const(),
+                                    __last.as_pointer().bind_lvalue_const(),
+                                ) && !Cpp17EqualityComparable::is_equal(
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                        .as_pointer()
+                                        .bind_lvalue_const(),
+                                    (__tmp_30).clone().clone().bind_lvalue_const(),
+                                ) {
+                                    PrefixIncrement::prefix_increment(
+                                        __it.as_pointer().bind_lvalue(),
+                                    );
+                                }
+                                MoveConstructible::move_constructor(
+                                    (__tmp_29.as_pointer()),
+                                    __it.as_pointer().bind_rvalue(),
+                                );
+                            }
                         }
-                        MoveConstructible::move_constructor(
-                            (__tmp_29.as_pointer()),
-                            __it.as_pointer().bind_rvalue(),
-                        );
                     }
-                };
+                );
                 __tmp_29.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                {
+                temporary!(__tmp_34, {
                     let __n: Value<isize> = Rc::new(RefCell::new(4_isize));
                     Addition::addition(
                         (__tmp_34.as_pointer()),
                         ({
-                            __tmp_35 = Rc::new(RefCell::new(CxxVector::begin(
-                                (w.as_pointer()).bind_lvalue(),
-                            )));
+                            temporary!(
+                                __tmp_35 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (w.as_pointer()).bind_lvalue()
+                                )))
+                            );
                             __tmp_35.as_pointer()
                         })
                         .bind_lvalue_const(),
                         __n.as_pointer().bind_lvalue_const(),
                     )
-                };
+                });
                 __tmp_34.as_pointer()
             })
             .bind_lvalue_const()
         ))
     };
     object!(p, CxxVector<P>, |p| {
-        let mut __tmp_37: Value<Box<[P]>>;
-        let mut __tmp_36: Value<CxxInitializerList<P>>;
+        temporary!(__tmp_37: Value<Box<[ P ]> > );
+        temporary!(__tmp_36: Value<CxxInitializerList<P> >);
         Constructor::constructor(
             (p.clone()),
             (({
-                __tmp_36 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        __tmp_37 =
-                            Rc::new(RefCell::new(Box::new([P { x: 0 }, P { x: 1 }, P { x: 2 }])));
-                        __tmp_37.decay()
-                    },
-                    3,
-                )));
+                temporary!(
+                    __tmp_36 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        {
+                            temporary!(
+                                __tmp_37 = Rc::new(RefCell::new(Box::new([
+                                    P { x: 0 },
+                                    P { x: 1 },
+                                    P { x: 2 },
+                                ])))
+                            );
+                            __tmp_37.decay()
+                        },
+                        3
+                    )))
+                );
                 __tmp_36.as_pointer()
             })
             .bind_parameter_object(),),
         )
     });
     {
-        let mut __tmp_40: Value<P>;
-        let __tmp_38: Value<RandomAccessIterator<P>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_42: Value<RandomAccessIterator<P>>;
-        let __tmp_41: Value<RandomAccessIterator<P>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_40: Value<P >);
+        temporary!(__tmp_38: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_42: Value<RandomAccessIterator<P> >);
+        temporary!(__tmp_41: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             ({
-                match ({
-                    __tmp_40 = Rc::new(RefCell::new(P { x: 1 }));
-                    __tmp_40.as_pointer()
-                },)
-                {
-                    (__tmp_39,) => {
-                        let __it: Value<RandomAccessIterator<P>> = Rc::new(RefCell::new(
-                            CxxVector::begin((p.as_pointer()).bind_lvalue()),
-                        ));
-                        let __last: Value<RandomAccessIterator<P>> =
-                            Rc::new(RefCell::new(CxxVector::end((p.as_pointer()).bind_lvalue())));
-                        while NotEqualComparable::is_not_equal(
-                            __it.as_pointer().bind_lvalue_const(),
-                            __last.as_pointer().bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
-                            (__tmp_39).clone().clone().bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                temporary!(
+                    __tmp_38,
+                    match ({
+                        temporary!(__tmp_40 = Rc::new(RefCell::new(P { x: 1 })));
+                        __tmp_40.as_pointer()
+                    },)
+                    {
+                        (__tmp_39,) => {
+                            {
+                                let __it: Value<RandomAccessIterator<P>> = Rc::new(RefCell::new(
+                                    CxxVector::begin((p.as_pointer()).bind_lvalue()),
+                                ));
+                                let __last: Value<RandomAccessIterator<P>> = Rc::new(RefCell::new(
+                                    CxxVector::end((p.as_pointer()).bind_lvalue()),
+                                ));
+                                while NotEqualComparable::is_not_equal(
+                                    __it.as_pointer().bind_lvalue_const(),
+                                    __last.as_pointer().bind_lvalue_const(),
+                                ) && !Cpp17EqualityComparable::is_equal(
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                        .as_pointer()
+                                        .bind_lvalue_const(),
+                                    (__tmp_39).clone().clone().bind_lvalue_const(),
+                                ) {
+                                    PrefixIncrement::prefix_increment(
+                                        __it.as_pointer().bind_lvalue(),
+                                    );
+                                }
+                                MoveConstructible::move_constructor(
+                                    (__tmp_38.as_pointer()),
+                                    __it.as_pointer().bind_rvalue(),
+                                );
+                            }
                         }
-                        MoveConstructible::move_constructor(
-                            (__tmp_38.as_pointer()),
-                            __it.as_pointer().bind_rvalue(),
-                        );
                     }
-                };
+                );
                 __tmp_38.as_pointer()
             })
             .bind_lvalue_const(),
             ({
-                {
+                temporary!(__tmp_41, {
                     let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                     Addition::addition(
                         (__tmp_41.as_pointer()),
                         ({
-                            __tmp_42 = Rc::new(RefCell::new(CxxVector::begin(
-                                (p.as_pointer()).bind_lvalue(),
-                            )));
+                            temporary!(
+                                __tmp_42 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (p.as_pointer()).bind_lvalue()
+                                )))
+                            );
                             __tmp_42.as_pointer()
                         })
                         .bind_lvalue_const(),
                         __n.as_pointer().bind_lvalue_const(),
                     )
-                };
+                });
                 __tmp_41.as_pointer()
             })
             .bind_lvalue_const()

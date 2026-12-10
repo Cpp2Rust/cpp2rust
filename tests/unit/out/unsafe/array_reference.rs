@@ -77,7 +77,15 @@ pub unsafe fn total_len_13(names: *mut [*const libc::c_char; 2]) -> i32 {
     return ((len5_1((*names)[(0) as usize])) + (len5_1((*names)[(1) as usize])));
 }
 pub static mut kTable_14: std::cell::LazyCell<[[i32; 3]; 2]> =
-    std::cell::LazyCell::new(|| unsafe { [[1, 2, 3], [4, 5, 6]] });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = [[1, 2, 3], [4, 5, 6]];
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut kTable_14))
+            });
+            __static
+        }
+    });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -91,10 +99,10 @@ unsafe fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     assert!(((sum_2(&arr,)) == (6)));
     {
-        let mut __tmp_0: [i32; 3];
+        temporary!(__tmp_0: [ i32 ; 3] );
         assert!(
             (({
-                __tmp_0 = [1, 2, 3];
+                temporary!(__tmp_0 = [1, 2, 3,]);
                 sum_2(&mut __tmp_0)
             }) == (6))
         )

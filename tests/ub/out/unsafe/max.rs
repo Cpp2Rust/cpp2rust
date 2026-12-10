@@ -15,11 +15,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let a: *const i32 = {
-        let mut __tmp_0: i32;
-        let mut __tmp_1: i32;
+        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_1: i32 );
         {
-            __tmp_0 = 1;
-            __tmp_1 = 2;
+            temporary!(__tmp_0 = 1);
+            temporary!(__tmp_1 = 2);
             {
                 let __a: *const _ = &mut __tmp_0;
                 let __b: *const _ = &mut __tmp_1;
@@ -32,11 +32,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     let b: *const i32 = {
-        let mut __tmp_2: i32;
-        let mut __tmp_3: i32;
+        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_3: i32 );
         {
-            __tmp_2 = 1;
-            __tmp_3 = 2;
+            temporary!(__tmp_2 = 1);
+            temporary!(__tmp_3 = 2);
             {
                 let __a: *const _ = &mut __tmp_2;
                 let __b: *const _ = &mut __tmp_3;

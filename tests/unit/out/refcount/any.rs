@@ -29,18 +29,18 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
-        let mut __tmp_0: i32;
-        let mut __tmp_1: i32;
+        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_1: i32 );
         Some(Rc::new(RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(
                 __v.as_pointer(),
                 (*{
-                    __tmp_0 = 3;
+                    temporary!(__tmp_0 = 3);
                     &mut __tmp_0
                 }),
                 (*{
-                    __tmp_1 = 4;
+                    temporary!(__tmp_1 = 4);
                     &mut __tmp_1
                 }),
             );
@@ -81,8 +81,8 @@ fn main_0() -> i32 {
         .is_null()
     );
     let q: Ptr<Point> = {
-        let mut __tmp_4: i32;
-        let mut __tmp_5: i32;
+        temporary!(__tmp_4: i32 );
+        temporary!(__tmp_5: i32 );
         {
             let mut __tmp_6 = {
                 {
@@ -90,11 +90,11 @@ fn main_0() -> i32 {
                     Point::constructor_1(
                         __v.as_pointer(),
                         (*{
-                            __tmp_4 = 5;
+                            temporary!(__tmp_4 = 5);
                             &mut __tmp_4
                         }),
                         (*{
-                            __tmp_5 = 6;
+                            temporary!(__tmp_5 = 6);
                             &mut __tmp_5
                         }),
                     );
@@ -126,10 +126,10 @@ fn main_0() -> i32 {
             == 6)
     );
     let b: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
-        let mut __tmp_8: i32;
+        temporary!(__tmp_8: i32 );
         Some(Rc::new(RefCell::new(
             (*{
-                __tmp_8 = 7;
+                temporary!(__tmp_8 = 7);
                 &mut __tmp_8
             }),
         )))

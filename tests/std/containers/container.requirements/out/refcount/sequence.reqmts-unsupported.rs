@@ -17,7 +17,7 @@ pub fn test_0() {
         |pairs| DefaultConstructible::default_constructor((pairs.clone()))
     );
     {
-        let mut __tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>>;
+        temporary!(__tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> >);
         CxxVector::insert_rvalue(
             (pairs.as_pointer()).bind_lvalue(),
             {
@@ -26,9 +26,11 @@ pub fn test_0() {
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
                     ({
-                        __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
-                            (pairs.as_pointer()).bind_lvalue(),
-                        )));
+                        temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
+                                (pairs.as_pointer()).bind_lvalue()
+                            )))
+                        );
                         __tmp_0.as_pointer()
                     })
                     .bind_lvalue_const(),

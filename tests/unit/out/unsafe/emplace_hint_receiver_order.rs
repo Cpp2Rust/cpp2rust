@@ -38,17 +38,19 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
                 object!(v, CxxVector<i32>, |v| {
-                    let mut __tmp_1: [i32; 3];
-                    let mut __tmp_0: CxxInitializerList<i32>;
+                    temporary!(__tmp_1: [ i32 ; 3] );
+                    temporary!(__tmp_0: CxxInitializerList<i32> );
                     Constructor::constructor(
                         (v),
                         (({
-                            __tmp_0 = CxxInitializerList::new(
-                                ({
-                                    __tmp_1 = [1, 2, 3];
-                                    &mut __tmp_1
-                                } as *const i32),
-                                3,
+                            temporary!(
+                                __tmp_0 = CxxInitializerList::new(
+                                    ({
+                                        temporary!(__tmp_1 = [1, 2, 3,]);
+                                        &mut __tmp_1
+                                    } as *const i32),
+                                    3
+                                )
                             );
                             &mut __tmp_0
                         })
@@ -59,7 +61,7 @@ unsafe fn main_0() -> i32 {
                 let mut b: i32 = 0;
                 if (select_receiver != 0) {
                     {
-                        let mut __tmp_4: BidirectionalIterator<(i32, CxxVector<i32>)>;
+                        temporary!(__tmp_4: BidirectionalIterator<(i32, CxxVector<i32>)> );
                         {
                             let mut __tmp_2 = {
                                 receiver_0(
@@ -75,10 +77,13 @@ unsafe fn main_0() -> i32 {
                                     CopyConstructible::copy_constructor(
                                         (&raw mut __v),
                                         ({
-                                            __tmp_4 = hint_1(
-                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                                (&mut v as *mut CxxVector<i32>),
-                                                (&mut b as *mut i32),
+                                            temporary!(
+                                                __tmp_4 = hint_1(
+                                                    (&mut m
+                                                        as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                                    (&mut v as *mut CxxVector<i32>),
+                                                    (&mut b as *mut i32),
+                                                )
                                             );
                                             &mut __tmp_4
                                         })
@@ -94,7 +99,7 @@ unsafe fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        let mut __tmp_6: BidirectionalIterator<(i32, CxxVector<i32>)>;
+                        temporary!(__tmp_6: BidirectionalIterator<(i32, CxxVector<i32>)> );
                         {
                             let _ = {
                                 let mut __v: BidirectionalIterator<(i32, CxxVector<i32>)> =
@@ -102,10 +107,12 @@ unsafe fn main_0() -> i32 {
                                 CopyConstructible::copy_constructor(
                                     (&raw mut __v),
                                     ({
-                                        __tmp_6 = hint_1(
-                                            (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                            (&mut v as *mut CxxVector<i32>),
-                                            (&mut b as *mut i32),
+                                        temporary!(
+                                            __tmp_6 = hint_1(
+                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                                (&mut v as *mut CxxVector<i32>),
+                                                (&mut b as *mut i32),
+                                            )
                                         );
                                         &mut __tmp_6
                                     })
@@ -118,11 +125,11 @@ unsafe fn main_0() -> i32 {
                     };
                 }
                 let inserted: *const CxxVector<i32> = {
-                    let mut __tmp_7: i32;
+                    temporary!(__tmp_7: i32 );
                     &raw const (*m
                         .get(
                             &(*{
-                                __tmp_7 = 1;
+                                temporary!(__tmp_7 = 1);
                                 &mut __tmp_7
                             }),
                         )

@@ -79,11 +79,11 @@ fn main_0() -> i32 {
         val: Point { x: 4 },
     }));
     {
-        let mut __tmp_0: Point;
+        temporary!(__tmp_0: Point );
         assert!(
             ({
                 (*{
-                    __tmp_0 = ({ Box_Point_::get(p.as_pointer()) });
+                    temporary!(__tmp_0 = ({ Box_Point_::get(p.as_pointer(),) }));
                     &mut __tmp_0
                 })
                 .x
@@ -96,11 +96,11 @@ fn main_0() -> i32 {
         val: Point { x: 6 },
     }));
     {
-        let mut __tmp_1: Point;
+        temporary!(__tmp_1: Point );
         assert!(
             ({
                 (*{
-                    __tmp_1 = ({ Deduced_Point_::get(dp.as_pointer()) });
+                    temporary!(__tmp_1 = ({ Deduced_Point_::get(dp.as_pointer(),) }));
                     &mut __tmp_1
                 })
                 .x
