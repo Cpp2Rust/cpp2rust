@@ -199,8 +199,8 @@ unsafe fn f12<
 unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
     a0: T1,
     a1: T1,
-    a2: &mut ::std::fs::File,
-) -> ::std::fs::File {
+    a2: *mut ::std::fs::File,
+) -> *mut ::std::fs::File {
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
@@ -209,7 +209,7 @@ unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
     }
     __out.write_all(&__bytes);
-    __out.try_clone().unwrap()
+    a2
 }
 
 unsafe fn f14<T1: Copy, T2>(a0: *mut T1, a1: *mut T1, a2: T2)

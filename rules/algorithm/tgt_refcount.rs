@@ -231,10 +231,9 @@ fn f12<
     }
 }
 
-fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::std::fs::File {
+fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: Ptr<::std::fs::File>) -> Ptr<::std::fs::File> {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
@@ -247,8 +246,11 @@ fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::
         );
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
-    __out.write_all(&__bytes);
-    __out.try_clone().unwrap()
+    a2.with(|__out| {
+        let mut __out: &::std::fs::File = __out;
+        __out.write_all(&__bytes)
+    });
+    a2
 }
 
 fn f14<T1: TriviallyCopyable + ByteRepr, T2>(a0: Ptr<T1>, a1: Ptr<T1>, a2: T2)
