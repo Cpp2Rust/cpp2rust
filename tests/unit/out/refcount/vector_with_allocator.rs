@@ -463,23 +463,17 @@ fn main_0() -> i32 {
     );
     let src1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     object!(v12, CxxVector<u32>, |v12| {
-        let __tmp_21: Value<CxxVector<u32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        {
-            {
-                DefaultConstructible::default_constructor((__tmp_21.as_pointer()));
-                CxxVector::insert_iterators(
-                    (__tmp_21.as_pointer()).bind_lvalue(),
-                    CxxVector::end((__tmp_21.as_pointer()).bind_lvalue()),
-                    src1.decay(),
-                    src1.decay().to_end(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((__arg0.read()));
-                    },
-                );
-            };
-        }
+        DefaultConstructible::default_constructor((v12.clone()));
+        CxxVector::insert_iterators(
+            (v12.clone()).bind_lvalue(),
+            CxxVector::end((v12.clone()).bind_lvalue()),
+            src1.decay(),
+            src1.decay().to_end(),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                __return.write((__arg0.read()));
+            },
+        );
     });
     assert!((CxxVector::size((v12.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(

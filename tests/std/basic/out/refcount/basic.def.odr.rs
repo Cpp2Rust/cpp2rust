@@ -432,26 +432,8 @@ pub fn test_20() {
         p,
         p6_unevaluated_binding_needs_no_capture_HasTwoMembers,
         |p| {
-            let __tmp_0: Value<LifetimeTracked> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            let mut __tmp_0_dtor = None;
-            let __tmp_1: Value<LifetimeTracked> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            let mut __tmp_1_dtor = None;
-            {
-                {
-                    LifetimeTracked::constructor_1(__tmp_0.as_pointer());
-                    __tmp_0_dtor = Some(std::mem::DropGuard::new(__tmp_0.clone(), |__p| {
-                        Destructible::destroy(__p.as_pointer())
-                    }));
-                };
-                {
-                    LifetimeTracked::constructor_1(__tmp_1.as_pointer());
-                    __tmp_1_dtor = Some(std::mem::DropGuard::new(__tmp_1.clone(), |__p| {
-                        Destructible::destroy(__p.as_pointer())
-                    }));
-                };
-            }
+            LifetimeTracked::constructor_1(field_ptr!(p.clone(), a));
+            LifetimeTracked::constructor_1(field_ptr!(p.clone(), b));
         }
     );
     let __decomp_21: Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = p.as_pointer();

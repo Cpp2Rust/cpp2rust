@@ -131,18 +131,16 @@ pub unsafe fn fft_3(
             i.postfix_inc();
         }
     }
-    object!(y0, Option<Box<[Complex]>>, |y0| {
-        let mut __tmp_0: Option<Box<[Complex]>> = ZeroInitialization::zero_init();
-        {
-            fft_3(&raw mut __tmp_0, &mut A0, ((N) / (2)));
-        }
-    });
-    object!(y1, Option<Box<[Complex]>>, |y1| {
-        let mut __tmp_1: Option<Box<[Complex]>> = ZeroInitialization::zero_init();
-        {
-            fft_3(&raw mut __tmp_1, &mut A1, ((N) / (2)));
-        }
-    });
+    object!(y0, Option<Box<[Complex]>>, |y0| fft_3(
+        y0,
+        &mut A0,
+        ((N) / (2)),
+    ));
+    object!(y1, Option<Box<[Complex]>>, |y1| fft_3(
+        y1,
+        &mut A1,
+        ((N) / (2)),
+    ));
     {
         let mut k: i32 = 0;
         'loop_: while ((k) < ((N) / (2))) {
@@ -231,12 +229,7 @@ unsafe fn main_0() -> i32 {
             i.postfix_inc();
         }
     }
-    object!(b, Option<Box<[Complex]>>, |b| {
-        let mut __tmp_2: Option<Box<[Complex]>> = ZeroInitialization::zero_init();
-        {
-            fft_3(&raw mut __tmp_2, &mut a, N);
-        }
-    });
+    object!(b, Option<Box<[Complex]>>, |b| fft_3(b, &mut a, N,));
     let mut reals: Option<Box<[i32]>> =
         Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     let mut imgs: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());

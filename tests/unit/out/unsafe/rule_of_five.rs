@@ -145,16 +145,7 @@ unsafe fn main_0() -> i32 {
         );
         assert!(((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32)));
         assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
-        object!(d, Buffer, |d| {
-            let mut __tmp_0: Buffer = ZeroInitialization::zero_init();
-            let mut __tmp_0_dtor = None;
-            {
-                make_3(&raw mut __tmp_0, 2);
-                __tmp_0_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_0, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            }
-        });
+        object!(d, Buffer, |d| make_3(d, 2,));
         assert!(
             ((d.size) == (2)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (2))
         );

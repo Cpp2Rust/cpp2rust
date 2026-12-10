@@ -279,12 +279,9 @@ pub unsafe fn Huffman_2(
     freq: *mut Option<Box<[i32]>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Box<MinHeap>>, |minHeap| {
-        let mut __tmp_0: Option<Box<MinHeap>> = ZeroInitialization::zero_init();
-        {
-            AllocMinHeap_1(&raw mut __tmp_0, size);
-        }
-    });
+    object!(minHeap, Option<Box<MinHeap>>, |minHeap| AllocMinHeap_1(
+        minHeap, size,
+    ));
     MinHeap::Build(
         &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const MinHeap as *mut MinHeap
@@ -398,12 +395,9 @@ pub unsafe fn HuffmanCodes_5(
     freq: *mut Option<Box<[i32]>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Box<MinHeap>>, |minHeap| {
-        let mut __tmp_1: Option<Box<MinHeap>> = ZeroInitialization::zero_init();
-        {
-            Huffman_2(&raw mut __tmp_1, data, freq, size);
-        }
-    });
+    object!(minHeap, Option<Box<MinHeap>>, |minHeap| Huffman_2(
+        minHeap, data, freq, size,
+    ));
     let mut root: *mut MinHeapNode = MinHeap::ExtractMin(
         &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const MinHeap as *mut MinHeap
@@ -457,12 +451,9 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(out, Option<Box<[i32]>>, |out| {
-        let mut __tmp_2: Option<Box<[i32]>> = ZeroInitialization::zero_init();
-        {
-            HuffmanCodes_5(&raw mut __tmp_2, &mut data, &mut freq, size);
-        }
-    });
+    object!(out, Option<Box<[i32]>>, |out| HuffmanCodes_5(
+        out, &mut data, &mut freq, size,
+    ));
     assert!(
         ((((((*out
             .as_deref()

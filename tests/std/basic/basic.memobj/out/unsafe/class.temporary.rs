@@ -78,16 +78,7 @@ pub struct Source {
 }
 impl Source {
     pub unsafe fn to_Tracked(this: *const Self, __return: *mut Tracked) {
-        {
-            let mut __tmp_0: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_0_dtor = None;
-            {
-                Tracked::constructor_1(&raw mut __tmp_0, (*this).id);
-                __tmp_0_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_0, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            }
-        };
+        Tracked::constructor_1(__return, (*this).id);
         return;
     }
 }
@@ -102,39 +93,39 @@ operators!(
     Source,
     is_less = |__lhs, __rhs| {
         {
+            let mut __tmp_0: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_0_dtor = None;
             let mut __tmp_1: Tracked = ZeroInitialization::zero_init();
             let mut __tmp_1_dtor = None;
-            let mut __tmp_2: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_2_dtor = None;
             ({
-                Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_1);
+                Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_0);
+                __tmp_0_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_0, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+                Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_1);
                 __tmp_1_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_1, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_2);
-                __tmp_2_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_2, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                operator_lt_5(&mut __tmp_1, &mut __tmp_2)
+                operator_lt_5(&mut __tmp_0, &mut __tmp_1)
             })
         }
     },
     addition = |__return, __lhs, __rhs| -> i32 {
         __return.write({
+            let mut __tmp_2: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_2_dtor = None;
             let mut __tmp_3: Tracked = ZeroInitialization::zero_init();
             let mut __tmp_3_dtor = None;
-            let mut __tmp_4: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_4_dtor = None;
             ({
-                Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_3);
+                Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_2);
+                __tmp_2_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_2, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+                Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_3);
                 __tmp_3_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_3, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_4);
-                __tmp_4_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_4, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                operator_add_6(&mut __tmp_3, &mut __tmp_4)
+                operator_add_6(&mut __tmp_2, &mut __tmp_3)
             })
         });
     },
@@ -183,16 +174,7 @@ pub unsafe fn operator_add_6(left: *const Tracked, right: *const Tracked) -> i32
     return (((*left).id) + ((*right).id));
 }
 pub unsafe fn make_7(__return: *mut Tracked, mut id: i32) {
-    {
-        let mut __tmp_5: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_5_dtor = None;
-        {
-            Tracked::constructor_1(&raw mut __tmp_5, id);
-            __tmp_5_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_5, |__p| unsafe {
-                Destructible::destroy(__p)
-            }));
-        }
-    };
+    Tracked::constructor_1(__return, id);
     return;
 }
 pub unsafe fn make_plain_8(__return: *mut Plain, mut id: i32) {
@@ -221,30 +203,30 @@ pub unsafe fn same_13(value: *const i32) -> *const i32 {
 pub unsafe fn test_14() {
     reset_3();
     let mut seen: i32 = {
-        let mut __tmp_6: i32;
+        let mut __tmp_4: i32;
         (*({
-            __tmp_6 = 5;
-            same_13(&mut __tmp_6)
+            __tmp_4 = 5;
+            same_13(&mut __tmp_4)
         }))
     };
     assert!(((seen) == (5)));
     {
-        let mut __tmp_7: i32;
+        let mut __tmp_5: i32;
         seen = (*({
-            __tmp_7 = (2.5_f64 as i32);
-            same_13(&mut __tmp_7)
+            __tmp_5 = (2.5_f64 as i32);
+            same_13(&mut __tmp_5)
         }))
     };
     assert!(((seen) == (2)));
     let mut alive: bool = {
-        let mut __tmp_8: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_8_dtor = None;
+        let mut __tmp_6: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_6_dtor = None;
         (({
-            Tracked::constructor_1(&raw mut __tmp_8, 1);
-            __tmp_8_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_8, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_6, 1);
+            __tmp_6_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_6, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_8)
+            id_of_11(&mut __tmp_6)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -257,14 +239,14 @@ pub unsafe fn test_14() {
     {
         object!(local, Tracked::constructor_1(7));
         {
-            let mut __tmp_9: Tracked;
-            let mut __tmp_9_dtor = None;
+            let mut __tmp_7: Tracked;
+            let mut __tmp_7_dtor = None;
             alive = (({
-                __tmp_9 = local.clone();
-                __tmp_9_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_9, |__p| unsafe {
+                __tmp_7 = local.clone();
+                __tmp_7_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_7, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_9)
+                id_of_11(&mut __tmp_7)
             }) == (7))
                 && ((count_4()) == (1))
         };
@@ -278,35 +260,28 @@ pub unsafe fn test_14() {
 pub unsafe fn test_15() {
     reset_3();
     let mut id: i32 = {
-        let mut __tmp_10: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_11: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_11_dtor = None;
-        let mut __tmp_10_dtor = None;
+        let mut __tmp_8: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_8_dtor = None;
         (*{
-            {
-                Tracked::constructor_1(&raw mut __tmp_11, 1);
-                __tmp_11_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_11, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_10_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_10, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_8, 1);
+            __tmp_8_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_8, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_10
+            &mut __tmp_8
         })
         .id
     };
     assert!(((id) == (1)) && ((count_4()) == (1)));
     let mut alive: bool = {
-        let mut __tmp_12: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_12_dtor = None;
+        let mut __tmp_9: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_9_dtor = None;
         ((Tracked::get(
             &(*({
-                make_7(&raw mut __tmp_12, 2);
-                __tmp_12_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_12, |__p| unsafe {
+                make_7(&raw mut __tmp_9, 2);
+                __tmp_9_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_9, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_12
+                &mut __tmp_9
             })),
         )) == (2))
             && ((count_4()) == (1))
@@ -318,15 +293,15 @@ pub unsafe fn test_15() {
                 == (2))
     );
     let mut bumped: i32 = {
-        let mut __tmp_13: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_13_dtor = None;
+        let mut __tmp_10: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_10_dtor = None;
         Tracked::bump(
             &mut (*({
-                make_7(&raw mut __tmp_13, 3);
-                __tmp_13_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_13, |__p| unsafe {
+                make_7(&raw mut __tmp_10, 3);
+                __tmp_10_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_10, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_13
+                &mut __tmp_10
             })),
         )
     };
@@ -336,14 +311,14 @@ pub unsafe fn test_15() {
                 == (4))
     );
     let mut plain: i32 = {
-        let mut __tmp_14: Plain;
-        let mut __tmp_14_dtor = None;
+        let mut __tmp_11: Plain;
+        let mut __tmp_11_dtor = None;
         (*{
-            __tmp_14 = Plain { id: 5 };
-            __tmp_14_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_14, |__p| unsafe {
+            __tmp_11 = Plain { id: 5 };
+            __tmp_11_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_11, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_14
+            &mut __tmp_11
         })
         .id
     };
@@ -353,14 +328,14 @@ pub unsafe fn test_15() {
                 == (5))
     );
     let mut inner: i32 = {
-        let mut __tmp_15: Nested = ZeroInitialization::zero_init();
-        let mut __tmp_15_dtor = None;
+        let mut __tmp_12: Nested = ZeroInitialization::zero_init();
+        let mut __tmp_12_dtor = None;
         (*{
-            make_nested_9(&raw mut __tmp_15, 6);
-            __tmp_15_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_15, |__p| unsafe {
+            make_nested_9(&raw mut __tmp_12, 6);
+            __tmp_12_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_12, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_15
+            &mut __tmp_12
         })
         .inner
         .id
@@ -374,40 +349,17 @@ pub unsafe fn test_15() {
 pub unsafe fn test_16() {
     reset_3();
     let mut id: i32 = {
-        let mut __tmp_16: [Tracked; 2] = ZeroInitialization::zero_init();
-        let mut __tmp_17: [Tracked; 2] = ZeroInitialization::zero_init();
-        let mut __tmp_18: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_18_dtor = None;
-        let mut __tmp_19: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_19_dtor = None;
-        let mut __tmp_17_dtor = None;
-        let mut __tmp_16_dtor = None;
+        let mut __tmp_13: [Tracked; 2] = ZeroInitialization::zero_init();
+        let mut __tmp_13_dtor = None;
         (*{
             {
-                {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_18, 1);
-                        __tmp_18_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_18, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_19, 2);
-                        __tmp_19_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_19, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                };
-                __tmp_17_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_17, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_13)[0], 1);
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_13)[1], 2);
             };
-            __tmp_16_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_16, |__p| unsafe {
+            __tmp_13_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_13, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_16
+            &mut __tmp_13
         })[(1) as usize]
             .id
     };
@@ -418,40 +370,17 @@ pub unsafe fn test_16() {
                 == (1))
     );
     let mut alive: bool = {
-        let mut __tmp_20: [Tracked; 2] = ZeroInitialization::zero_init();
-        let mut __tmp_21: [Tracked; 2] = ZeroInitialization::zero_init();
-        let mut __tmp_22: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_22_dtor = None;
-        let mut __tmp_23: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_23_dtor = None;
-        let mut __tmp_21_dtor = None;
-        let mut __tmp_20_dtor = None;
+        let mut __tmp_14: [Tracked; 2] = ZeroInitialization::zero_init();
+        let mut __tmp_14_dtor = None;
         (((*((*({
             {
-                {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_22, 3);
-                        __tmp_22_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_22, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_23, 4);
-                        __tmp_23_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_23, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                };
-                __tmp_21_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_21, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_14)[0], 3);
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_14)[1], 4);
             };
-            __tmp_20_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_20, |__p| unsafe {
+            __tmp_14_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_14, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_20
+            &mut __tmp_14
         }))
         .as_mut_ptr()
         .offset((1) as isize)))
@@ -480,33 +409,17 @@ pub unsafe fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i
 pub unsafe fn test_18() {
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_25: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_25_dtor = None;
-        let mut __tmp_26: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_26_dtor = None;
-        let mut __tmp_24: CxxInitializerList<Tracked>;
+        let mut __tmp_15: CxxInitializerList<Tracked>;
         (({
-            __tmp_24 = CxxInitializerList::new({
+            __tmp_15 = CxxInitializerList::new({
                 let mut __v: [Tracked; 2] = ZeroInitialization::zero_init();
                 {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_25, 1);
-                        __tmp_25_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_25, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_26, 2);
-                        __tmp_26_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_26, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
+                    Tracked::constructor_1(&raw mut (*&raw mut __v)[0], 1);
+                    Tracked::constructor_1(&raw mut (*&raw mut __v)[1], 2);
                 };
                 __v
             });
-            sum_of_17(ParameterObject::bind(&mut __tmp_24))
+            sum_of_17(ParameterObject::bind(&mut __tmp_15))
         }) == (3))
             && ((count_4()) == (0))
     };
@@ -522,16 +435,7 @@ pub unsafe fn test_18() {
 pub unsafe fn test_19() {
     reset_3();
     assert!(((::std::mem::size_of::<Tracked>()) == (::std::mem::size_of::<Tracked>())));
-    object!(declared, Tracked, |declared| {
-        let mut __tmp_27: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_27_dtor = None;
-        {
-            make_7(&raw mut __tmp_27, 4);
-            __tmp_27_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_27, |__p| unsafe {
-                Destructible::destroy(__p)
-            }));
-        }
-    });
+    object!(declared, Tracked, |declared| make_7(declared, 4,));
     assert!(
         (((declared.id) == (4))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1)))
@@ -541,33 +445,33 @@ pub unsafe fn test_19() {
 pub unsafe fn test_20() {
     reset_3();
     {
-        let mut __tmp_28: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_28_dtor = None;
+        let mut __tmp_16: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_16_dtor = None;
         {
-            Tracked::constructor_1(&raw mut __tmp_28, 1);
-            __tmp_28_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_28, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_16, 1);
+            __tmp_16_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_16, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
         }
     };
     assert!(((count_4()) == (1)));
     {
-        let mut __tmp_29: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_29_dtor = None;
+        let mut __tmp_17: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_17_dtor = None;
         {
-            make_7(&raw mut __tmp_29, 2);
-            __tmp_29_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_29, |__p| unsafe {
+            make_7(&raw mut __tmp_17, 2);
+            __tmp_17_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_17, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
         }
     };
     assert!(((count_4()) == (2)));
     {
-        let mut __tmp_30: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_30_dtor = None;
+        let mut __tmp_18: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_18_dtor = None;
         &({
-            make_7(&raw mut __tmp_30, 3);
-            __tmp_30_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_30, |__p| unsafe {
+            make_7(&raw mut __tmp_18, 3);
+            __tmp_18_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_18, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
         })
@@ -578,11 +482,11 @@ pub unsafe fn test_20() {
                 == (3))
     );
     {
-        let mut __tmp_31: Plain;
-        let mut __tmp_31_dtor = None;
+        let mut __tmp_19: Plain;
+        let mut __tmp_19_dtor = None;
         {
-            __tmp_31 = Plain { id: 4 };
-            __tmp_31_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_31, |__p| unsafe {
+            __tmp_19 = Plain { id: 4 };
+            __tmp_19_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_19, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
         }
@@ -593,11 +497,11 @@ pub unsafe fn test_20() {
                 == (4))
     );
     {
-        let mut __tmp_32: Plain = ZeroInitialization::zero_init();
-        let mut __tmp_32_dtor = None;
+        let mut __tmp_20: Plain = ZeroInitialization::zero_init();
+        let mut __tmp_20_dtor = None;
         {
-            make_plain_8(&raw mut __tmp_32, 5);
-            __tmp_32_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_32, |__p| unsafe {
+            make_plain_8(&raw mut __tmp_20, 5);
+            __tmp_20_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_20, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
         }
@@ -615,26 +519,8 @@ pub unsafe fn by_value_21(tracked: ParameterObject<Tracked>) -> i32 {
 pub unsafe fn test_22() {
     reset_3();
     {
-        object!(first, Tracked, |first| {
-            let mut __tmp_33: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_33_dtor = None;
-            {
-                Tracked::constructor_1(&raw mut __tmp_33, 1);
-                __tmp_33_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_33, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            }
-        });
-        object!(second, Tracked, |second| {
-            let mut __tmp_34: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_34_dtor = None;
-            {
-                make_7(&raw mut __tmp_34, 2);
-                __tmp_34_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_34, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            }
-        });
+        object!(first, Tracked::constructor_1(1));
+        object!(second, Tracked, |second| make_7(second, 2,));
         object!(converted, Tracked::constructor_1(4));
         assert!((((count_4()) == (0)) && ((first.id) == (1))) && ((second.id) == (2)));
         assert!(((converted.id) == (4)));
@@ -642,21 +528,14 @@ pub unsafe fn test_22() {
     assert!(((count_4()) == (3)));
     reset_3();
     let mut id: i32 = {
-        let mut __tmp_35: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_36: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_36_dtor = None;
-        let mut __tmp_35_dtor = None;
+        let mut __tmp_21: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_21_dtor = None;
         ({
-            {
-                Tracked::constructor_1(&raw mut __tmp_36, 3);
-                __tmp_36_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_36, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_35_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_35, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_21, 3);
+            __tmp_21_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_21, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            by_value_21(ParameterObject::bind(&mut __tmp_35))
+            by_value_21(ParameterObject::bind(&mut __tmp_21))
         })
     };
     assert!(((id) == (3)) && ((count_4()) == (1)));
@@ -694,23 +573,18 @@ pub unsafe fn data_of_23(
     return p4_pointer_into_argument_temporary_Text::data(&raw const (*text));
 }
 pub unsafe fn make_24(__return: *mut p4_pointer_into_argument_temporary_Text) {
-    {
-        let mut __tmp_37: p4_pointer_into_argument_temporary_Text = ZeroInitialization::zero_init();
-        {
-            p4_pointer_into_argument_temporary_Text::constructor_1(
-                &raw mut __tmp_37,
-                Pointer::bind(c"hello".as_ptr()),
-            );
-        }
-    };
+    p4_pointer_into_argument_temporary_Text::constructor_1(
+        __return,
+        Pointer::bind(c"hello".as_ptr()),
+    );
     return;
 }
 pub unsafe fn test_25() {
     let mut first: libc::c_char = {
-        let mut __tmp_38: p4_pointer_into_argument_temporary_Text = ZeroInitialization::zero_init();
+        let mut __tmp_22: p4_pointer_into_argument_temporary_Text = ZeroInitialization::zero_init();
         (*({
-            make_24(&raw mut __tmp_38);
-            data_of_23(&mut __tmp_38)
+            make_24(&raw mut __tmp_22);
+            data_of_23(&mut __tmp_22)
         }))
     };
     assert!(((first as i32) == (('h' as libc::c_char) as i32)));
@@ -718,21 +592,14 @@ pub unsafe fn test_25() {
 pub unsafe fn test_26() {
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_39: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_40: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_40_dtor = None;
-        let mut __tmp_39_dtor = None;
+        let mut __tmp_23: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_23_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_40, 1);
-                __tmp_40_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_40, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_39_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_39, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_23, 1);
+            __tmp_23_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_23, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_39)
+            id_of_11(&mut __tmp_23)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -743,22 +610,22 @@ pub unsafe fn test_26() {
                 == (1))
     );
     let mut sum: i32 = {
-        let mut __tmp_41: Plain;
-        let mut __tmp_41_dtor = None;
-        let mut __tmp_42: Plain = ZeroInitialization::zero_init();
-        let mut __tmp_42_dtor = None;
+        let mut __tmp_24: Plain;
+        let mut __tmp_24_dtor = None;
+        let mut __tmp_25: Plain = ZeroInitialization::zero_init();
+        let mut __tmp_25_dtor = None;
         (({
-            __tmp_41 = Plain { id: 2 };
-            __tmp_41_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_41, |__p| unsafe {
+            __tmp_24 = Plain { id: 2 };
+            __tmp_24_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_24, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            plain_id_of_10(&mut __tmp_41)
+            plain_id_of_10(&mut __tmp_24)
         }) + ({
-            make_plain_8(&raw mut __tmp_42, 3);
-            __tmp_42_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_42, |__p| unsafe {
+            make_plain_8(&raw mut __tmp_25, 3);
+            __tmp_25_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_25, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            plain_id_of_10(&mut __tmp_42)
+            plain_id_of_10(&mut __tmp_25)
         }))
     };
     assert!(((sum) == (5)) && ((count_4()) == (3)));
@@ -795,32 +662,22 @@ pub unsafe fn make_28(
     __return: *mut p4_pointer_into_conditional_temporary_Text,
     mut first: libc::c_char,
 ) {
-    {
-        let mut __tmp_43: p4_pointer_into_conditional_temporary_Text =
-            ZeroInitialization::zero_init();
-        let mut __tmp_43_dtor = None;
-        {
-            p4_pointer_into_conditional_temporary_Text::constructor_1(&raw mut __tmp_43, first);
-            __tmp_43_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_43, |__p| unsafe {
-                Destructible::destroy(__p)
-            }));
-        }
-    };
+    p4_pointer_into_conditional_temporary_Text::constructor_1(__return, first);
     return;
 }
 pub unsafe fn test_29(mut flag: bool) {
     let mut other: *const libc::c_char = c"x".as_ptr();
     let mut first: libc::c_char = {
-        let mut __tmp_44: p4_pointer_into_conditional_temporary_Text =
+        let mut __tmp_26: p4_pointer_into_conditional_temporary_Text =
             ZeroInitialization::zero_init();
-        let mut __tmp_44_dtor = None;
+        let mut __tmp_26_dtor = None;
         (*(if flag {
             ({
-                make_28(&raw mut __tmp_44, ('h' as libc::c_char));
-                __tmp_44_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_44, |__p| unsafe {
+                make_28(&raw mut __tmp_26, ('h' as libc::c_char));
+                __tmp_26_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_26, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                data_of_27(&mut __tmp_44)
+                data_of_27(&mut __tmp_26)
             })
         } else {
             other
@@ -831,23 +688,15 @@ pub unsafe fn test_29(mut flag: bool) {
 pub unsafe fn test_30(mut flag: bool) {
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_45: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_46: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_46_dtor = None;
-        let mut __tmp_45_dtor = None;
+        let mut __tmp_27: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_27_dtor = None;
         ((if flag {
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_46, 1);
-                    __tmp_46_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_46, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_45_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_45, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_27, 1);
+                __tmp_27_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_27, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_45)
+                id_of_11(&mut __tmp_27)
             })
         } else {
             0
@@ -864,62 +713,38 @@ pub unsafe fn test_30(mut flag: bool) {
 pub unsafe fn test_31(mut flag: bool) {
     reset_3();
     let mut taken: bool = {
-        let mut __tmp_47: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_48: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_48_dtor = None;
-        let mut __tmp_47_dtor = None;
+        let mut __tmp_28: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_28_dtor = None;
         (flag)
             && (({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_48, 1);
-                    __tmp_48_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_48, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_47_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_47, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_28, 1);
+                __tmp_28_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_28, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_47)
+                id_of_11(&mut __tmp_28)
             }) == (1))
     };
     assert!((!(taken)) && ((count_4()) == (0)));
     let mut seen: i32 = {
-        let mut __tmp_49: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_50: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_50_dtor = None;
-        let mut __tmp_49_dtor = None;
-        let mut __tmp_51: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_52: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_52_dtor = None;
-        let mut __tmp_51_dtor = None;
+        let mut __tmp_29: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_29_dtor = None;
+        let mut __tmp_30: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_30_dtor = None;
         if flag {
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_50, 2);
-                    __tmp_50_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_50, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_49_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_49, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_29, 2);
+                __tmp_29_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_29, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_49)
+                id_of_11(&mut __tmp_29)
             })
         } else {
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_52, 3);
-                    __tmp_52_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_52, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_51_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_51, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_30, 3);
+                __tmp_30_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_30, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_51)
+                id_of_11(&mut __tmp_30)
             })
         }
     };
@@ -929,23 +754,15 @@ pub unsafe fn test_31(mut flag: bool) {
                 == (3))
     );
     let mut skipped: bool = {
-        let mut __tmp_53: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_54: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_54_dtor = None;
-        let mut __tmp_53_dtor = None;
+        let mut __tmp_31: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_31_dtor = None;
         (!(flag))
             || (({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_54, 4);
-                    __tmp_54_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_54, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_53_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_53, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_31, 4);
+                __tmp_31_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_31, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_53)
+                id_of_11(&mut __tmp_31)
             }) == (4))
     };
     assert!(
@@ -956,23 +773,15 @@ pub unsafe fn test_31(mut flag: bool) {
 pub unsafe fn test_32() {
     reset_3();
     let mut seen: i32 = {
-        let mut __tmp_55: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_56: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_56_dtor = None;
-        let mut __tmp_55_dtor = None;
+        let mut __tmp_32: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_32_dtor = None;
         {
             &({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_56, 1);
-                    __tmp_56_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_56, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_55_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_55, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_32, 1);
+                __tmp_32_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_32, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_55)
+                id_of_11(&mut __tmp_32)
             });
             count_4()
         }
@@ -983,21 +792,14 @@ pub unsafe fn test_33() {
     reset_3();
     let mut iterations: i32 = 0;
     'loop_: while {
-        let mut __tmp_57: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_58: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_58_dtor = None;
-        let mut __tmp_57_dtor = None;
+        let mut __tmp_33: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_33_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_58, iterations);
-                __tmp_58_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_58, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_57_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_57, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_33, iterations);
+            __tmp_33_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_33, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_57)
+            id_of_11(&mut __tmp_33)
         }) < (3))
     } {
         assert!(((count_4()) == ((iterations) + (1))));
@@ -1008,21 +810,14 @@ pub unsafe fn test_33() {
 pub unsafe fn test_34() {
     reset_3();
     let mut id: i32 = {
-        let mut __tmp_59: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_60: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_60_dtor = None;
-        let mut __tmp_59_dtor = None;
+        let mut __tmp_34: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_34_dtor = None;
         ({
-            {
-                Tracked::constructor_1(&raw mut __tmp_60, 1);
-                __tmp_60_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_60, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_59_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_59, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_34, 1);
+            __tmp_34_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_34, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_59)
+            id_of_11(&mut __tmp_34)
         })
     };
     let mut seen: i32 = count_4();
@@ -1031,21 +826,14 @@ pub unsafe fn test_34() {
 pub unsafe fn test_35() {
     reset_3();
     if {
-        let mut __tmp_61: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_62: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_62_dtor = None;
-        let mut __tmp_61_dtor = None;
+        let mut __tmp_35: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_35_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_62, 1);
-                __tmp_62_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_62, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_61_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_61, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_35, 1);
+            __tmp_35_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_35, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_61)
+            id_of_11(&mut __tmp_35)
         }) == (1))
     } {
         assert!(((count_4()) == (1)));
@@ -1057,64 +845,40 @@ pub unsafe fn test_36() {
     reset_3();
     {
         let mut i: i32 = {
-            let mut __tmp_63: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_64: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_64_dtor = None;
-            let mut __tmp_63_dtor = None;
+            let mut __tmp_36: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_36_dtor = None;
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_64, 0);
-                    __tmp_64_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_64, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_63_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_63, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_36, 0);
+                __tmp_36_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_36, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_63)
+                id_of_11(&mut __tmp_36)
             })
         };
         'loop_: while {
-            let mut __tmp_65: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_66: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_66_dtor = None;
-            let mut __tmp_65_dtor = None;
+            let mut __tmp_37: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_37_dtor = None;
             ((i) < ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_66, 2);
-                    __tmp_66_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_66, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_65_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_65, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_37, 2);
+                __tmp_37_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_37, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_65)
+                id_of_11(&mut __tmp_37)
             }))
         } {
             'for_body: {
                 assert!(((count_4()) == (((2) * (i)) + (2))));
             }
             {
-                let mut __tmp_67: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_68: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_68_dtor = None;
-                let mut __tmp_67_dtor = None;
+                let mut __tmp_38: Tracked = ZeroInitialization::zero_init();
+                let mut __tmp_38_dtor = None;
                 i += ({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_68, 1);
-                        __tmp_68_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_68, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_67_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_67, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_38, 1);
+                    __tmp_38_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_38, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    id_of_11(&mut __tmp_67)
+                    id_of_11(&mut __tmp_38)
                 })
             };
         }
@@ -1123,21 +887,14 @@ pub unsafe fn test_36() {
 }
 pub unsafe fn alive_in_return_37() -> bool {
     return {
-        let mut __tmp_69: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_70: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_70_dtor = None;
-        let mut __tmp_69_dtor = None;
+        let mut __tmp_39: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_39_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_70, 1);
-                __tmp_70_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_70, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_69_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_69, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_39, 1);
+            __tmp_39_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_39, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_69)
+            id_of_11(&mut __tmp_39)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -1153,21 +910,14 @@ pub unsafe fn seen_by_39(tracked: *const Tracked) -> i32 {
 pub unsafe fn test_40() {
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_71: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_72: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_72_dtor = None;
-        let mut __tmp_71_dtor = None;
+        let mut __tmp_40: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_40_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_72, 1);
-                __tmp_72_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_72, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_71_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_71, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_40, 1);
+            __tmp_40_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_40, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            seen_by_39(&mut __tmp_71)
+            seen_by_39(&mut __tmp_40)
         }) == (0))
             && ((count_4()) == (0))
     };
@@ -1193,23 +943,15 @@ impl Default for p4_mem_initializer_Wrapper {
         unsafe {
             p4_mem_initializer_Wrapper {
                 id: {
-                    let mut __tmp_73: Tracked = ZeroInitialization::zero_init();
-                    let mut __tmp_74: Tracked = ZeroInitialization::zero_init();
-                    let mut __tmp_74_dtor = None;
-                    let mut __tmp_73_dtor = None;
+                    let mut __tmp_41: Tracked = ZeroInitialization::zero_init();
+                    let mut __tmp_41_dtor = None;
                     ({
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_74, 1);
-                            __tmp_74_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_74, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_73_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_73, |__p| unsafe {
+                        Tracked::constructor_1(&raw mut __tmp_41, 1);
+                        __tmp_41_dtor =
+                            Some(std::mem::DropGuard::new(&raw mut __tmp_41, |__p| unsafe {
                                 Destructible::destroy(__p)
                             }));
-                        id_of_11(&mut __tmp_73)
+                        id_of_11(&mut __tmp_41)
                     })
                 },
                 seen: count_4(),
@@ -1225,21 +967,14 @@ pub unsafe fn test_41() {
 pub unsafe fn test_42() {
     reset_3();
     switch!(match {
-        let mut __tmp_75: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_76: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_76_dtor = None;
-        let mut __tmp_75_dtor = None;
+        let mut __tmp_42: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_42_dtor = None;
         ({
-            {
-                Tracked::constructor_1(&raw mut __tmp_76, 1);
-                __tmp_76_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_76, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_75_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_75, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_42, 1);
+            __tmp_42_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_42, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_75)
+            id_of_11(&mut __tmp_42)
         })
     } {
         __v if __v == 1 => {
@@ -1252,22 +987,14 @@ pub unsafe fn test_42() {
     });
     {
         let mut id: i32 = {
-            let mut __tmp_77: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_78: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_78_dtor = None;
-            let mut __tmp_77_dtor = None;
+            let mut __tmp_43: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_43_dtor = None;
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_78, 2);
-                    __tmp_78_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_78, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_77_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_77, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_43, 2);
+                __tmp_43_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_43, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_77)
+                id_of_11(&mut __tmp_43)
             })
         };
         if (id != 0) {
@@ -1276,22 +1003,14 @@ pub unsafe fn test_42() {
     }
     {
         let mut id: i32 = {
-            let mut __tmp_79: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_80: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_80_dtor = None;
-            let mut __tmp_79_dtor = None;
+            let mut __tmp_44: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_44_dtor = None;
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_80, 3);
-                    __tmp_80_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_80, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_79_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_79, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_44, 3);
+                __tmp_44_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_44, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_79)
+                id_of_11(&mut __tmp_44)
             })
         };
         if ((id) == (3)) {
@@ -1302,22 +1021,14 @@ pub unsafe fn test_42() {
     let mut __do_while = true;
     'loop_: while __do_while
         || ({
-            let mut __tmp_81: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_82: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_82_dtor = None;
-            let mut __tmp_81_dtor = None;
+            let mut __tmp_45: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_45_dtor = None;
             (({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_82, iterations);
-                    __tmp_82_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_82, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_81_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_81, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_45, iterations);
+                __tmp_45_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_45, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_81)
+                id_of_11(&mut __tmp_45)
             }) < (2))
         })
     {
@@ -1335,23 +1046,15 @@ pub unsafe fn test_43() {
         }
         'again: {
             let mut alive: bool = {
-                let mut __tmp_83: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_84: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_84_dtor = None;
-                let mut __tmp_83_dtor = None;
+                let mut __tmp_46: Tracked = ZeroInitialization::zero_init();
+                let mut __tmp_46_dtor = None;
                 (({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_84, round);
-                        __tmp_84_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_84, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_83_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_83, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_46, round);
+                    __tmp_46_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_46, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    id_of_11(&mut __tmp_83)
+                    id_of_11(&mut __tmp_46)
                 }) == (round))
                     && ((count_4()) == (round))
             };
@@ -1366,23 +1069,15 @@ pub unsafe fn test_43() {
 pub unsafe fn test_44() {
     reset_3();
     let mut values: [i32; 2] = {
-        let mut __tmp_85: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_86: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_86_dtor = None;
-        let mut __tmp_85_dtor = None;
+        let mut __tmp_47: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_47_dtor = None;
         [
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_86, 1);
-                    __tmp_86_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_86, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_85_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_85, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_47, 1);
+                __tmp_47_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_47, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_85)
+                id_of_11(&mut __tmp_47)
             }),
             count_4(),
         ]
@@ -1411,23 +1106,15 @@ impl Default for p4_default_member_initializer_of_constructor_Defaults {
         unsafe {
             p4_default_member_initializer_of_constructor_Defaults {
                 id: {
-                    let mut __tmp_87: Tracked = ZeroInitialization::zero_init();
-                    let mut __tmp_88: Tracked = ZeroInitialization::zero_init();
-                    let mut __tmp_88_dtor = None;
-                    let mut __tmp_87_dtor = None;
+                    let mut __tmp_48: Tracked = ZeroInitialization::zero_init();
+                    let mut __tmp_48_dtor = None;
                     ({
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_88, 1);
-                            __tmp_88_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_88, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_87_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_87, |__p| unsafe {
+                        Tracked::constructor_1(&raw mut __tmp_48, 1);
+                        __tmp_48_dtor =
+                            Some(std::mem::DropGuard::new(&raw mut __tmp_48, |__p| unsafe {
                                 Destructible::destroy(__p)
                             }));
-                        id_of_11(&mut __tmp_87)
+                        id_of_11(&mut __tmp_48)
                     })
                 },
                 seen: count_4(),
@@ -1458,25 +1145,17 @@ impl p4_array_initializer_default_arguments_Element {
 impl Constructor<()> for p4_array_initializer_default_arguments_Element {
     unsafe fn constructor(this: *mut Self, _: ()) {
         {
-            let mut __tmp_89: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_90: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_90_dtor = None;
-            let mut __tmp_89_dtor = None;
+            let mut __tmp_49: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_49_dtor = None;
             p4_array_initializer_default_arguments_Element::constructor_1(
                 this,
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_90, 1);
-                        __tmp_90_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_90, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_89_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_89, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_49, 1);
+                    __tmp_49_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_49, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_89
+                    &mut __tmp_49
                 }),
             )
         };
@@ -1487,47 +1166,31 @@ pub unsafe fn test_46() {
     let mut elements: [p4_array_initializer_default_arguments_Element; 2] =
         ZeroInitialization::zero_init();
     {
-        let mut __tmp_91: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_92: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_92_dtor = None;
-        let mut __tmp_91_dtor = None;
-        let mut __tmp_93: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_94: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_94_dtor = None;
-        let mut __tmp_93_dtor = None;
+        let mut __tmp_50: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_50_dtor = None;
+        let mut __tmp_51: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_51_dtor = None;
         {
             p4_array_initializer_default_arguments_Element::constructor_1(
                 &raw mut (*&raw mut elements)[0],
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_92, 1);
-                        __tmp_92_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_92, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_91_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_91, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_50, 1);
+                    __tmp_50_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_50, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_91
+                    &mut __tmp_50
                 }),
             );
             p4_array_initializer_default_arguments_Element::constructor_1(
                 &raw mut (*&raw mut elements)[1],
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_94, 1);
-                        __tmp_94_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_94, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_93_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_93, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_51, 1);
+                    __tmp_51_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_51, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_93
+                    &mut __tmp_51
                 }),
             );
         }
@@ -1556,47 +1219,31 @@ impl p4_constructor_argument_Wrapper {
 pub unsafe fn test_47() {
     reset_3();
     object!(direct, p4_constructor_argument_Wrapper, |direct| {
-        let mut __tmp_95: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_96: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_96_dtor = None;
-        let mut __tmp_95_dtor = None;
+        let mut __tmp_52: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_52_dtor = None;
         p4_constructor_argument_Wrapper::constructor_1(
             direct,
             LvalueRef::bind({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_96, 1);
-                    __tmp_96_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_96, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_95_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_95, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_52, 1);
+                __tmp_52_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_52, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_95
+                &mut __tmp_52
             }),
         )
     });
     assert!((((direct.id) == (1)) && ((direct.seen) == (0))) && ((count_4()) == (1)));
     object!(copied, p4_constructor_argument_Wrapper, |copied| {
-        let mut __tmp_97: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_98: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_98_dtor = None;
-        let mut __tmp_97_dtor = None;
+        let mut __tmp_53: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_53_dtor = None;
         p4_constructor_argument_Wrapper::constructor_1(
             copied,
             LvalueRef::bind({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_98, 2);
-                    __tmp_98_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_98, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_97_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_97, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_53, 2);
+                __tmp_53_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_53, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_97
+                &mut __tmp_53
             }),
         )
     });
@@ -1607,23 +1254,15 @@ pub unsafe fn test_48() {
     let mut run: FnPtr<fn() -> bool> = FnPtr::<fn() -> bool>::new(|| -> bool {
         unsafe {
             return {
-                let mut __tmp_99: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_100: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_100_dtor = None;
-                let mut __tmp_99_dtor = None;
+                let mut __tmp_54: Tracked = ZeroInitialization::zero_init();
+                let mut __tmp_54_dtor = None;
                 (({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_100, 1);
-                        __tmp_100_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_100, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_99_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_99, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_54, 1);
+                    __tmp_54_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_54, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    id_of_11(&mut __tmp_99)
+                    id_of_11(&mut __tmp_54)
                 }) == (1))
                     && ((count_4()) == (0))
             };
@@ -1641,21 +1280,14 @@ pub unsafe fn test_49() {
             }
         });
     let mut alive: bool = {
-        let mut __tmp_101: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_102: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_102_dtor = None;
-        let mut __tmp_101_dtor = None;
+        let mut __tmp_55: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_55_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_102, 1);
-                __tmp_102_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_102, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_101_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_101, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_55, 1);
+            __tmp_55_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_55, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id.call(&mut __tmp_101)
+            id.call(&mut __tmp_55)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -1665,78 +1297,48 @@ pub unsafe fn test_49() {
 pub unsafe fn test_50() {
     reset_3();
     let mut sum: i32 = {
-        let mut __tmp_103: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_104: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_104_dtor = None;
-        let mut __tmp_103_dtor = None;
-        let mut __tmp_105: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_106: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_106_dtor = None;
-        let mut __tmp_105_dtor = None;
+        let mut __tmp_56: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_56_dtor = None;
+        let mut __tmp_57: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_57_dtor = None;
         ({
-            {
-                Tracked::constructor_1(&raw mut __tmp_104, 1);
-                __tmp_104_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_104, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_103_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_103, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_56, 1);
+            __tmp_56_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_56, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            {
-                Tracked::constructor_1(&raw mut __tmp_106, 2);
-                __tmp_106_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_106, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_105_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_105, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_57, 2);
+            __tmp_57_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_57, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            operator_add_6(&mut __tmp_103, &mut __tmp_105)
+            operator_add_6(&mut __tmp_56, &mut __tmp_57)
         })
     };
     assert!(((sum) == (3)) && ((count_4()) == (2)));
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_108: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_109: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_109_dtor = None;
-        let mut __tmp_108_dtor = None;
-        let mut __tmp_111: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_112: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_112_dtor = None;
-        let mut __tmp_111_dtor = None;
+        let mut __tmp_59: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_59_dtor = None;
+        let mut __tmp_61: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_61_dtor = None;
         (((*match (
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_109, 1);
-                    __tmp_109_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_109, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_108_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_108, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_59, 1);
+                __tmp_59_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_59, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_108
+                &mut __tmp_59
             } as *const Tracked),
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_112, 2);
-                    __tmp_112_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_112, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_111_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_111, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_61, 2);
+                __tmp_61_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_61, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_111
+                &mut __tmp_61
             } as *const Tracked),
         ) {
-            (__tmp_107, __tmp_110) => {
-                let __a: *const _ = __tmp_107;
-                let __b: *const _ = __tmp_110;
+            (__tmp_58, __tmp_60) => {
+                let __a: *const _ = __tmp_58;
+                let __b: *const _ = __tmp_60;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -1756,25 +1358,17 @@ pub unsafe fn test_50() {
         });
         CxxVector::reserve((&mut values).bind_lvalue(), 1_usize);
         {
-            let mut __tmp_113: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_114: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_114_dtor = None;
-            let mut __tmp_113_dtor = None;
+            let mut __tmp_62: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_62_dtor = None;
             CxxVector::push_back_rvalue(
                 (&mut values).bind_lvalue(),
                 ({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_114, 3);
-                        __tmp_114_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_114, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_113_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_113, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_62, 3);
+                    __tmp_62_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_62, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_113
+                    &mut __tmp_62
                 })
                 .bind_rvalue(),
             )
@@ -1787,12 +1381,12 @@ pub unsafe fn test_50() {
             DefaultConstructible::default_constructor((numbers))
         });
         {
-            let mut __tmp_115: i32;
+            let mut __tmp_63: i32;
             CxxVector::push_back_rvalue(
                 (&mut numbers).bind_lvalue(),
                 ({
-                    __tmp_115 = 5;
-                    &mut __tmp_115
+                    __tmp_63 = 5;
+                    &mut __tmp_63
                 })
                 .bind_rvalue(),
             )
@@ -1804,45 +1398,29 @@ pub unsafe fn test_50() {
 pub unsafe fn test_51(mut flag: bool) {
     reset_3();
     let mut late: bool = {
-        let mut __tmp_116: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_117: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_117_dtor = None;
-        let mut __tmp_116_dtor = None;
+        let mut __tmp_64: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_64_dtor = None;
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (0))
             && (({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_117, 1);
-                    __tmp_117_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_117, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_116_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_116, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_64, 1);
+                __tmp_64_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_64, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_116)
+                id_of_11(&mut __tmp_64)
             }) == (1)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
     };
     assert!(late);
     let mut seen: i32 = {
-        let mut __tmp_118: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_119: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_119_dtor = None;
-        let mut __tmp_118_dtor = None;
+        let mut __tmp_65: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_65_dtor = None;
         if flag {
             ({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_119, 2);
-                    __tmp_119_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_119, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_118_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_118, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_65, 2);
+                __tmp_65_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_65, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                id_of_11(&mut __tmp_118)
+                id_of_11(&mut __tmp_65)
             })
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2))
@@ -1857,34 +1435,18 @@ pub unsafe fn test_51(mut flag: bool) {
 pub unsafe fn test_52(mut flag: bool) {
     reset_3();
     let mut id: i32 = {
-        let mut __tmp_120: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_121: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_121_dtor = None;
-        let mut __tmp_122: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_122_dtor = None;
-        let mut __tmp_120_dtor = None;
+        let mut __tmp_66: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_66_dtor = None;
         (*{
             if flag {
-                {
-                    make_7(&raw mut __tmp_121, 1);
-                    __tmp_121_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_121, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
+                make_7(&raw mut __tmp_66, 1);
             } else {
-                {
-                    make_7(&raw mut __tmp_122, 2);
-                    __tmp_122_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_122, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
+                make_7(&raw mut __tmp_66, 2);
             };
-            __tmp_120_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_120, |__p| unsafe {
+            __tmp_66_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_66, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_120
+            &mut __tmp_66
         })
         .id
     };
@@ -1894,26 +1456,18 @@ pub unsafe fn test_52(mut flag: bool) {
                 == (1))
     );
     let mut plain: i32 = {
-        let mut __tmp_123: Plain = ZeroInitialization::zero_init();
-        let mut __tmp_124: Plain = ZeroInitialization::zero_init();
-        let mut __tmp_124_dtor = None;
-        let mut __tmp_123_dtor = None;
+        let mut __tmp_67: Plain = ZeroInitialization::zero_init();
+        let mut __tmp_67_dtor = None;
         (*{
             if flag {
-                {
-                    make_plain_8(&raw mut __tmp_124, 3);
-                    __tmp_124_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_124, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
+                make_plain_8(&raw mut __tmp_67, 3);
             } else {
-                (&raw mut __tmp_123).write(Plain { id: 4 });
+                (&raw mut __tmp_67).write(Plain { id: 4 });
             };
-            __tmp_123_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_123, |__p| unsafe {
+            __tmp_67_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_67, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_123
+            &mut __tmp_67
         })
         .id
     };
@@ -1938,23 +1492,16 @@ pub unsafe fn test_53() {
     let mut receiver: p4_member_function_and_pointer_arguments_Receiver =
         <p4_member_function_and_pointer_arguments_Receiver>::default();
     let mut alive: bool = {
-        let mut __tmp_125: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_126: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_126_dtor = None;
-        let mut __tmp_125_dtor = None;
+        let mut __tmp_68: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_68_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_126, 1);
-                __tmp_126_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_126, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_125_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_125, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_68, 1);
+            __tmp_68_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_68, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
             p4_member_function_and_pointer_arguments_Receiver::id_of(
                 &raw const receiver,
-                &mut __tmp_125,
+                &mut __tmp_68,
             )
         }) == (1))
             && ((count_4()) == (0))
@@ -1962,21 +1509,14 @@ pub unsafe fn test_53() {
     assert!((alive) && ((count_4()) == (1)));
     let mut pointer: Option<unsafe fn(*const Tracked) -> i32> = Some(id_of_11);
     {
-        let mut __tmp_127: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_128: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_128_dtor = None;
-        let mut __tmp_127_dtor = None;
+        let mut __tmp_69: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_69_dtor = None;
         alive = (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_128, 2);
-                __tmp_128_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_128, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_127_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_127, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_69, 2);
+            __tmp_69_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_69, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            (pointer).unwrap()(&mut __tmp_127)
+            (pointer).unwrap()(&mut __tmp_69)
         }) == (2))
             && ((count_4()) == (1))
     };
@@ -2002,25 +1542,17 @@ pub unsafe fn test_54() {
         let __p: *mut p4_new_expression_argument_Wrapper =
             Box::leak(Box::new(<p4_new_expression_argument_Wrapper>::zero_init()));
         {
-            let mut __tmp_129: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_130: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_130_dtor = None;
-            let mut __tmp_129_dtor = None;
+            let mut __tmp_70: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_70_dtor = None;
             p4_new_expression_argument_Wrapper::constructor_1(
                 __p,
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_130, 1);
-                        __tmp_130_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_130, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_129_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_129, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_70, 1);
+                    __tmp_70_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_70, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_129
+                    &mut __tmp_70
                 }),
             )
         };
@@ -2047,42 +1579,28 @@ pub unsafe fn test_57() {
 }
 static mut alive_56: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_131: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_132: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_132_dtor = None;
-        let mut __tmp_131_dtor = None;
+        let mut __tmp_71: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_71_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_132, 1);
-                __tmp_132_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_132, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_131_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_131, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_71, 1);
+            __tmp_71_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_71, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_131)
+            id_of_11(&mut __tmp_71)
         }) == (1))
             && ((count_4()) == (0))
     }
 });
 pub static mut alive_58: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_133: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_134: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_134_dtor = None;
-        let mut __tmp_133_dtor = None;
+        let mut __tmp_72: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_72_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_134, 1);
-                __tmp_134_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_134, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_133_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_133, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_72, 1);
+            __tmp_72_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_72, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_133)
+            id_of_11(&mut __tmp_72)
         }) == (1))
             && ((count_4()) == (0))
     }
@@ -2098,26 +1616,26 @@ pub unsafe fn test_60() {
 pub unsafe fn test_61() {
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_135: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_136: Source;
-        let mut __tmp_136_dtor = None;
-        let mut __tmp_135_dtor = None;
+        let mut __tmp_73: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_74: Source;
+        let mut __tmp_74_dtor = None;
+        let mut __tmp_73_dtor = None;
         (({
             Source::to_Tracked(
                 &(*({
-                    __tmp_136 = Source { id: 1 };
-                    __tmp_136_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_136, |__p| unsafe {
+                    __tmp_74 = Source { id: 1 };
+                    __tmp_74_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_74, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_136
+                    &mut __tmp_74
                 })),
-                &raw mut __tmp_135,
+                &raw mut __tmp_73,
             );
-            __tmp_135_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_135, |__p| unsafe {
+            __tmp_73_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_73, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_135)
+            id_of_11(&mut __tmp_73)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -2128,14 +1646,14 @@ pub unsafe fn test_61() {
                 == (-1_i32))
     );
     {
-        let mut __tmp_137: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_137_dtor = None;
+        let mut __tmp_75: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_75_dtor = None;
         alive = (({
-            Tracked::constructor_1(&raw mut __tmp_137, 2);
-            __tmp_137_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_137, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_75, 2);
+            __tmp_75_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_75, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_137)
+            id_of_11(&mut __tmp_75)
         }) == (2))
             && ((count_4()) == (2))
     };
@@ -2149,14 +1667,14 @@ pub unsafe fn test_62() {
     reset_3();
     object!(target, Tracked::constructor_1(0));
     {
-        let mut __tmp_138: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_138_dtor = None;
+        let mut __tmp_76: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_76_dtor = None;
         ({
-            make_7(&raw mut __tmp_138, 1);
-            __tmp_138_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_138, |__p| unsafe {
+            make_7(&raw mut __tmp_76, 1);
+            __tmp_76_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_76, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            assign!(target = __tmp_138)
+            assign!(target = __tmp_76)
         })
     };
     assert!(
@@ -2165,14 +1683,14 @@ pub unsafe fn test_62() {
                 == (1))
     );
     {
-        let mut __tmp_139: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_139_dtor = None;
+        let mut __tmp_77: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_77_dtor = None;
         ({
-            Tracked::constructor_1(&raw mut __tmp_139, 2);
-            __tmp_139_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_139, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_77, 2);
+            __tmp_77_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_77, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            assign!(target = __tmp_139)
+            assign!(target = __tmp_77)
         })
     };
     assert!(
@@ -2198,27 +1716,19 @@ impl p4_return_order_Snapshot {
 pub unsafe fn build_63() -> p4_return_order_Snapshot {
     object!(local, Tracked::constructor_1(1));
     return {
-        let mut __tmp_140: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_141: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_141_dtor = None;
-        let mut __tmp_140_dtor = None;
+        let mut __tmp_78: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_78_dtor = None;
         {
             let mut __v: p4_return_order_Snapshot = ZeroInitialization::zero_init();
             p4_return_order_Snapshot::constructor_1(
                 &raw mut __v,
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_141, 2);
-                        __tmp_141_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_141, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_140_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_140, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_78, 2);
+                    __tmp_78_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_78, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_140
+                    &mut __tmp_78
                 }),
             );
             __v
@@ -2261,33 +1771,17 @@ impl p4_contextual_conversion_Truthy {
 pub unsafe fn test_65() {
     reset_3();
     if {
-        let mut __tmp_142: p4_contextual_conversion_Truthy = ZeroInitialization::zero_init();
-        let mut __tmp_143: p4_contextual_conversion_Truthy = ZeroInitialization::zero_init();
-        let mut __tmp_144: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_144_dtor = None;
-        let mut __tmp_143_dtor = None;
-        let mut __tmp_142_dtor = None;
+        let mut __tmp_79: p4_contextual_conversion_Truthy = ZeroInitialization::zero_init();
+        let mut __tmp_79_dtor = None;
         p4_contextual_conversion_Truthy::to_bool(
             &(*({
                 {
-                    {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_144, 1);
-                            __tmp_144_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_144, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                    };
-                    __tmp_143_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_143, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
+                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_79).tracked, 1);
                 };
-                __tmp_142_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_142, |__p| unsafe {
+                __tmp_79_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_79, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_142
+                &mut __tmp_79
             })),
         )
     } {
@@ -2299,9 +1793,9 @@ pub unsafe fn test_65() {
 pub unsafe fn test_66() {
     reset_3();
     let mut id: i32 = {
-        let mut __tmp_145: FnPtr<fn() -> i32>;
+        let mut __tmp_80: FnPtr<fn() -> i32>;
         (*{
-            __tmp_145 = lambda!(
+            __tmp_80 = lambda!(
                 {
                     let tracked: Tracked = {
                         let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -2313,15 +1807,15 @@ pub unsafe fn test_66() {
                     return tracked.id;
                 }
             );
-            &mut __tmp_145
+            &mut __tmp_80
         })
         .call()
     };
     assert!(((id) == (1)) && ((count_4()) == (1)));
     let mut alive: bool = {
-        let mut __tmp_146: FnPtr<fn() -> bool>;
+        let mut __tmp_81: FnPtr<fn() -> bool>;
         ((*{
-            __tmp_146 = lambda!(
+            __tmp_81 = lambda!(
                 {
                     let tracked: Tracked = {
                         let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -2333,7 +1827,7 @@ pub unsafe fn test_66() {
                     return ((count_4()) == (1));
                 }
             );
-            &mut __tmp_146
+            &mut __tmp_81
         })
         .call())
             && ((count_4()) == (1))
@@ -2361,25 +1855,17 @@ impl p5_default_argument_of_array_element_Element {
 impl Constructor<()> for p5_default_argument_of_array_element_Element {
     unsafe fn constructor(this: *mut Self, _: ()) {
         {
-            let mut __tmp_147: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_148: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_148_dtor = None;
-            let mut __tmp_147_dtor = None;
+            let mut __tmp_82: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_82_dtor = None;
             p5_default_argument_of_array_element_Element::constructor_1(
                 this,
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_148, 1);
-                        __tmp_148_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_148, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_147_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_147, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_82, 1);
+                    __tmp_82_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_82, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_147
+                    &mut __tmp_82
                 }),
             )
         };
@@ -2390,26 +1876,18 @@ pub unsafe fn test_67() {
     let mut elements: [p5_default_argument_of_array_element_Element; 2] =
         ZeroInitialization::zero_init();
     {
-        let mut __tmp_150: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_151: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_151_dtor = None;
-        let mut __tmp_150_dtor = None;
-        for __tmp_149 in 0..2 {
+        let mut __tmp_84: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_84_dtor = None;
+        for __tmp_83 in 0..2 {
             p5_default_argument_of_array_element_Element::constructor_1(
-                &raw mut (*&raw mut elements)[__tmp_149],
+                &raw mut (*&raw mut elements)[__tmp_83],
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_151, 1);
-                        __tmp_151_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_151, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_150_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_150, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_84, 1);
+                    __tmp_84_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_84, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_150
+                    &mut __tmp_84
                 }),
             );
         }
@@ -2436,25 +1914,17 @@ impl p5_default_argument_of_new_array_Element {
 impl Constructor<()> for p5_default_argument_of_new_array_Element {
     unsafe fn constructor(this: *mut Self, _: ()) {
         {
-            let mut __tmp_152: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_153: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_153_dtor = None;
-            let mut __tmp_152_dtor = None;
+            let mut __tmp_85: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_85_dtor = None;
             p5_default_argument_of_new_array_Element::constructor_1(
                 this,
                 LvalueRef::bind({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_153, 1);
-                        __tmp_153_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_153, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_152_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_152, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_85, 1);
+                    __tmp_85_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_85, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    &mut __tmp_152
+                    &mut __tmp_85
                 }),
             )
         };
@@ -2471,25 +1941,17 @@ pub unsafe fn test_68() {
         );
         for __i in 0..__n {
             {
-                let mut __tmp_154: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_155: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_155_dtor = None;
-                let mut __tmp_154_dtor = None;
+                let mut __tmp_86: Tracked = ZeroInitialization::zero_init();
+                let mut __tmp_86_dtor = None;
                 p5_default_argument_of_new_array_Element::constructor_1(
                     &raw mut __p[__i],
                     LvalueRef::bind({
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_155, 1);
-                            __tmp_155_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_155, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_154_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_154, |__p| unsafe {
+                        Tracked::constructor_1(&raw mut __tmp_86, 1);
+                        __tmp_86_dtor =
+                            Some(std::mem::DropGuard::new(&raw mut __tmp_86, |__p| unsafe {
                                 Destructible::destroy(__p)
                             }));
-                        &mut __tmp_154
+                        &mut __tmp_86
                     }),
                 )
             };
@@ -2516,24 +1978,14 @@ pub unsafe fn test_68() {
 pub unsafe fn test_69() {
     reset_3();
     {
-        let mut __tmp_156: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_156_dtor = None;
+        let mut __tmp_87: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_87_dtor = None;
         let bound: *const Tracked = {
-            let mut __tmp_157: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_157_dtor = None;
-            {
-                {
-                    Tracked::constructor_1(&raw mut __tmp_157, 1);
-                    __tmp_157_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_157, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_156_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_156, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_156
-            }
+            Tracked::constructor_1(&raw mut __tmp_87, 1);
+            __tmp_87_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_87, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_87
         };
         assert!(((count_4()) == (0)) && (((*bound).id) == (1)));
     }
@@ -2546,82 +1998,42 @@ pub unsafe fn test_69() {
 pub unsafe fn test_70() {
     reset_3();
     {
-        let mut __tmp_158: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_158_dtor = None;
-        let constant: *const Tracked = {
-            let mut __tmp_159: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_159_dtor = None;
-            &(*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_159, 1);
-                    __tmp_159_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_159, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_158_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_158, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_158
-            }))
-        };
-        let mut __tmp_160: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_160_dtor = None;
-        let dynamic: *const Tracked = {
-            let mut __tmp_161: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_161_dtor = None;
-            &(*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_161, 2);
-                    __tmp_161_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_161, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_160_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_160, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_160
-            }))
-        };
-        let mut __tmp_162: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_162_dtor = None;
-        let reinterpreted: *const Tracked = {
-            let mut __tmp_163: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_163_dtor = None;
-            &(*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_163, 3);
-                    __tmp_163_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_163, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_162_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_162, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_162
-            }))
-        };
-        let mut __tmp_164: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_164_dtor = None;
-        let explicit_conversion: *const Tracked = {
-            let mut __tmp_165: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_165_dtor = None;
-            &(*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_165, 4);
-                    __tmp_165_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_165, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_164_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_164, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_164
-            }))
-        };
+        let mut __tmp_88: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_88_dtor = None;
+        let constant: *const Tracked = &(*({
+            Tracked::constructor_1(&raw mut __tmp_88, 1);
+            __tmp_88_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_88, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_88
+        }));
+        let mut __tmp_89: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_89_dtor = None;
+        let dynamic: *const Tracked = &(*({
+            Tracked::constructor_1(&raw mut __tmp_89, 2);
+            __tmp_89_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_89, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_89
+        }));
+        let mut __tmp_90: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_90_dtor = None;
+        let reinterpreted: *const Tracked = &(*({
+            Tracked::constructor_1(&raw mut __tmp_90, 3);
+            __tmp_90_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_90, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_90
+        }));
+        let mut __tmp_91: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_91_dtor = None;
+        let explicit_conversion: *const Tracked = &(*({
+            Tracked::constructor_1(&raw mut __tmp_91, 4);
+            __tmp_91_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_91, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_91
+        }));
         assert!(((count_4()) == (0)));
         assert!((((*constant).id) == (1)) && (((*dynamic).id) == (2)));
         assert!((((*reinterpreted).id) == (3)) && (((*explicit_conversion).id) == (4)));
@@ -2641,32 +2053,14 @@ pub unsafe fn test_70() {
 pub unsafe fn test_71() {
     reset_3();
     {
-        let mut list: CxxInitializerList<Tracked> = {
-            let mut __tmp_166: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_166_dtor = None;
-            let mut __tmp_167: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_167_dtor = None;
-            CxxInitializerList::new({
-                let mut __v: [Tracked; 2] = ZeroInitialization::zero_init();
-                {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_166, 1);
-                        __tmp_166_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_166, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_167, 2);
-                        __tmp_167_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_167, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                };
-                __v
-            })
-        };
+        let mut list: CxxInitializerList<Tracked> = CxxInitializerList::new({
+            let mut __v: [Tracked; 2] = ZeroInitialization::zero_init();
+            {
+                Tracked::constructor_1(&raw mut (*&raw mut __v)[0], 1);
+                Tracked::constructor_1(&raw mut (*&raw mut __v)[1], 2);
+            };
+            __v
+        });
         assert!(
             ((count_4()) == (0))
                 && ((CxxInitializerList::size((&mut list).bind_lvalue_const())) == (2_usize))
@@ -2686,25 +2080,15 @@ pub unsafe fn test_72() {
         let mut i: i32 = 0;
         'loop_: while ((i) < (2)) {
             'for_body: {
-                let mut __tmp_168: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_168_dtor = None;
+                let mut __tmp_92: Tracked = ZeroInitialization::zero_init();
+                let mut __tmp_92_dtor = None;
                 let bound: *const Tracked = {
-                    let mut __tmp_169: Tracked = ZeroInitialization::zero_init();
-                    let mut __tmp_169_dtor = None;
-                    {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_169, i);
-                            __tmp_169_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_169, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_168_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_168, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                        &mut __tmp_168
-                    }
+                    Tracked::constructor_1(&raw mut __tmp_92, i);
+                    __tmp_92_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_92, |__p| unsafe {
+                            Destructible::destroy(__p)
+                        }));
+                    &mut __tmp_92
                 };
                 assert!(((count_4()) == (i)) && (((*bound).id) == (i)));
             }
@@ -2714,23 +2098,14 @@ pub unsafe fn test_72() {
     assert!(((count_4()) == (2)));
 }
 pub unsafe fn leave_early_73() -> i32 {
-    let mut __tmp_170: Tracked = ZeroInitialization::zero_init();
-    let mut __tmp_170_dtor = None;
+    let mut __tmp_93: Tracked = ZeroInitialization::zero_init();
+    let mut __tmp_93_dtor = None;
     let bound: *const Tracked = {
-        let mut __tmp_171: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_171_dtor = None;
-        {
-            {
-                Tracked::constructor_1(&raw mut __tmp_171, 2);
-                __tmp_171_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_171, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_170_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_170, |__p| unsafe {
-                Destructible::destroy(__p)
-            }));
-            &mut __tmp_170
-        }
+        Tracked::constructor_1(&raw mut __tmp_93, 2);
+        __tmp_93_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_93, |__p| unsafe {
+            Destructible::destroy(__p)
+        }));
+        &mut __tmp_93
     };
     if (((*bound).id) == (2)) {
         return count_4();
@@ -2742,25 +2117,15 @@ pub unsafe fn test_74() {
         '__entry: {
             reset_3();
             'loop_: while true {
-                let mut __tmp_172: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_172_dtor = None;
+                let mut __tmp_94: Tracked = ZeroInitialization::zero_init();
+                let mut __tmp_94_dtor = None;
                 let bound: *const Tracked = {
-                    let mut __tmp_173: Tracked = ZeroInitialization::zero_init();
-                    let mut __tmp_173_dtor = None;
-                    {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_173, 1);
-                            __tmp_173_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_173, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_172_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_172, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                        &mut __tmp_172
-                    }
+                    Tracked::constructor_1(&raw mut __tmp_94, 1);
+                    __tmp_94_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_94, |__p| unsafe {
+                            Destructible::destroy(__p)
+                        }));
+                    &mut __tmp_94
                 };
                 if (((*bound).id) == (1)) {
                     break;
@@ -2769,25 +2134,15 @@ pub unsafe fn test_74() {
             assert!(((count_4()) == (1)));
             assert!(((leave_early_73()) == (1)) && ((count_4()) == (2)));
             {
-                let mut __tmp_174: Tracked = ZeroInitialization::zero_init();
-                let mut __tmp_174_dtor = None;
+                let mut __tmp_95: Tracked = ZeroInitialization::zero_init();
+                let mut __tmp_95_dtor = None;
                 let bound: *const Tracked = {
-                    let mut __tmp_175: Tracked = ZeroInitialization::zero_init();
-                    let mut __tmp_175_dtor = None;
-                    {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_175, 3);
-                            __tmp_175_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_175, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_174_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_174, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                        &mut __tmp_174
-                    }
+                    Tracked::constructor_1(&raw mut __tmp_95, 3);
+                    __tmp_95_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_95, |__p| unsafe {
+                            Destructible::destroy(__p)
+                        }));
+                    &mut __tmp_95
                 };
                 if (((*bound).id) == (3)) {
                     goto!('out);
@@ -2807,24 +2162,14 @@ pub unsafe fn test_74() {
 pub unsafe fn test_75() {
     reset_3();
     {
-        let mut __tmp_176: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_176_dtor = None;
+        let mut __tmp_96: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_96_dtor = None;
         let bound: *const Tracked = {
-            let mut __tmp_177: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_177_dtor = None;
-            {
-                {
-                    Tracked::constructor_1(&raw mut __tmp_177, 1);
-                    __tmp_177_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_177, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_176_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_176, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_176
-            }
+            Tracked::constructor_1(&raw mut __tmp_96, 1);
+            __tmp_96_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_96, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_96
         };
         if (((*bound).id) == (1)) {
             assert!(((count_4()) == (0)));
@@ -2842,27 +2187,27 @@ pub struct p6_1_converted_initializer_Bits {
 pub unsafe fn test_76() {
     reset_3();
     {
-        let mut __tmp_178: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_178_dtor = None;
+        let mut __tmp_97: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_97_dtor = None;
         let converted: *const Tracked = {
-            let mut __tmp_179: Source;
-            let mut __tmp_179_dtor = None;
+            let mut __tmp_98: Source;
+            let mut __tmp_98_dtor = None;
             {
                 Source::to_Tracked(
                     &(*({
-                        __tmp_179 = Source { id: 1 };
-                        __tmp_179_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_179, |__p| unsafe {
+                        __tmp_98 = Source { id: 1 };
+                        __tmp_98_dtor =
+                            Some(std::mem::DropGuard::new(&raw mut __tmp_98, |__p| unsafe {
                                 Destructible::destroy(__p)
                             }));
-                        &mut __tmp_179
+                        &mut __tmp_98
                     })),
-                    &raw mut __tmp_178,
+                    &raw mut __tmp_97,
                 );
-                __tmp_178_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_178, |__p| unsafe {
+                __tmp_97_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_97, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_178
+                &mut __tmp_97
             }
         };
         assert!(
@@ -2871,42 +2216,42 @@ pub unsafe fn test_76() {
                     == (-1_i32)))
                 && (((*converted).id) == (1))
         );
-        let mut __tmp_180: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_180_dtor = None;
+        let mut __tmp_99: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_99_dtor = None;
         let constructed: *const Tracked = {
-            Tracked::constructor_1(&raw mut __tmp_180, 2);
-            __tmp_180_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_180, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_99, 2);
+            __tmp_99_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_99, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_180
+            &mut __tmp_99
         };
-        let mut __tmp_181: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_181_dtor = None;
+        let mut __tmp_100: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_100_dtor = None;
         let listed: *const Tracked = {
-            Tracked::constructor_1(&raw mut __tmp_181, 3);
-            __tmp_181_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_181, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_100, 3);
+            __tmp_100_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_100, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_181
+            &mut __tmp_100
         };
-        let mut __tmp_182: f64;
+        let mut __tmp_101: f64;
         let widened: *const f64 = {
-            __tmp_182 = 4_f64;
-            &mut __tmp_182
+            __tmp_101 = 4_f64;
+            &mut __tmp_101
         };
         let mut narrow: i32 = 5;
-        let mut __tmp_183: i64;
+        let mut __tmp_102: i64;
         let copied: *const i64 = {
-            __tmp_183 = (narrow as i64);
-            &mut __tmp_183
+            __tmp_102 = (narrow as i64);
+            &mut __tmp_102
         };
         narrow = 6;
         let mut bits: p6_1_converted_initializer_Bits =
             p6_1_converted_initializer_Bits { field: 7 };
-        let mut __tmp_184: i32;
+        let mut __tmp_103: i32;
         let field: *const i32 = {
-            __tmp_184 = bits.field;
-            &mut __tmp_184
+            __tmp_103 = bits.field;
+            &mut __tmp_103
         };
         bits.field = 1;
         assert!((((count_4()) == (1)) && (((*constructed).id) == (2))) && (((*listed).id) == (3)));
@@ -2924,25 +2269,16 @@ pub unsafe fn test_76() {
 pub unsafe fn test_77() {
     reset_3();
     {
-        let mut __tmp_185: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_185_dtor = None;
+        let mut __tmp_104: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_104_dtor = None;
         let __decomp_78: *const Tracked = {
-            make_7(&raw mut __tmp_185, 1);
-            __tmp_185_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_185, |__p| unsafe {
+            make_7(&raw mut __tmp_104, 1);
+            __tmp_104_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_104, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            &mut __tmp_185
+            &mut __tmp_104
         };
-        object!(__decomp_79, Tracked, |__decomp_79| {
-            let mut __tmp_186: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_186_dtor = None;
-            {
-                make_7(&raw mut __tmp_186, 2);
-                __tmp_186_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_186, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            }
-        });
+        object!(__decomp_79, Tracked, |__decomp_79| make_7(__decomp_79, 2,));
         assert!(
             (((count_4()) == (0)) && (((*__decomp_78).id) == (1))) && ((__decomp_79.id) == (2))
         );
@@ -2958,26 +2294,16 @@ pub unsafe fn test_77() {
 pub unsafe fn test_80() {
     reset_3();
     {
-        let mut __tmp_187: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_187_dtor = None;
-        let id: *const i32 = {
-            let mut __tmp_188: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_188_dtor = None;
-            &(*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_188, 1);
-                    __tmp_188_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_188, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_187_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_187, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_187
-            }))
-            .id
-        };
+        let mut __tmp_105: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_105_dtor = None;
+        let id: *const i32 = &(*({
+            Tracked::constructor_1(&raw mut __tmp_105, 1);
+            __tmp_105_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_105, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_105
+        }))
+        .id;
         assert!(((count_4()) == (0)) && ((*id) == (1)));
     }
     assert!(
@@ -2989,170 +2315,83 @@ pub unsafe fn test_80() {
 pub unsafe fn test_81(mut flag: bool) {
     reset_3();
     {
-        let mut __tmp_189: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_189_dtor = None;
+        let mut __tmp_106: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_106_dtor = None;
         let parenthesized: *const Tracked = {
-            let mut __tmp_190: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_190_dtor = None;
+            Tracked::constructor_1(&raw mut __tmp_106, 1);
+            __tmp_106_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_106, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_106
+        };
+        let mut __tmp_107: [Tracked; 2] = ZeroInitialization::zero_init();
+        let mut __tmp_107_dtor = None;
+        let element: *const Tracked = &(*({
             {
-                {
-                    Tracked::constructor_1(&raw mut __tmp_190, 1);
-                    __tmp_190_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_190, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_189_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_189, |__p| unsafe {
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_107)[0], 2);
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_107)[1], 3);
+            };
+            __tmp_107_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_107, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_107
+        }))[(0) as usize];
+        let mut __tmp_108: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_108_dtor = None;
+        let member: *const i32 = &(*(&mut (*({
+            Tracked::constructor_1(&raw mut __tmp_108, 4);
+            __tmp_108_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_108, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_108
+        })) as *mut Tracked)
+            .wrapping_byte_offset(
+                (DataMemberPointer::from_offset(::std::mem::offset_of!(Tracked, id) as isize))
+                    .offset(),
+            )
+            .cast::<i32>());
+        let mut __tmp_109: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_109_dtor = None;
+        let cast: *const Tracked = &(*({
+            Tracked::constructor_1(&raw mut __tmp_109, 5);
+            __tmp_109_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_109, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_109
+        }));
+        let mut __tmp_110: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_110_dtor = None;
+        let mut __tmp_111: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_111_dtor = None;
+        let chosen: *mut Tracked = &mut (*if flag {
+            ({
+                Tracked::constructor_1(&raw mut __tmp_110, 6);
+                __tmp_110_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_110, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_189
+                &mut __tmp_110
+            } as *mut Tracked)
+        } else {
+            ({
+                Tracked::constructor_1(&raw mut __tmp_111, 7);
+                __tmp_111_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_111, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+                &mut __tmp_111
+            } as *mut Tracked)
+        });
+        let mut __tmp_112: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_112_dtor = None;
+        let last: *mut Tracked = &mut (*({
+            0;
+            {
+                Tracked::constructor_1(&raw mut __tmp_112, 8);
+                __tmp_112_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_112, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+                &mut __tmp_112
             }
-        };
-        let mut __tmp_191: [Tracked; 2] = ZeroInitialization::zero_init();
-        let mut __tmp_191_dtor = None;
-        let element: *const Tracked = {
-            let mut __tmp_192: [Tracked; 2] = ZeroInitialization::zero_init();
-            let mut __tmp_193: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_193_dtor = None;
-            let mut __tmp_194: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_194_dtor = None;
-            let mut __tmp_192_dtor = None;
-            &(*({
-                {
-                    {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_193, 2);
-                            __tmp_193_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_193, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_194, 3);
-                            __tmp_194_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_194, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                    };
-                    __tmp_192_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_192, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_191_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_191, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_191
-            }))[(0) as usize]
-        };
-        let mut __tmp_195: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_195_dtor = None;
-        let member: *const i32 = {
-            let mut __tmp_196: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_196_dtor = None;
-            &(*(&mut (*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_196, 4);
-                    __tmp_196_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_196, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_195_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_195, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_195
-            })) as *mut Tracked)
-                .wrapping_byte_offset(
-                    (DataMemberPointer::from_offset(::std::mem::offset_of!(Tracked, id) as isize))
-                        .offset(),
-                )
-                .cast::<i32>())
-        };
-        let mut __tmp_197: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_197_dtor = None;
-        let cast: *const Tracked = {
-            let mut __tmp_198: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_198_dtor = None;
-            &(*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_198, 5);
-                    __tmp_198_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_198, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_197_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_197, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_197
-            }))
-        };
-        let mut __tmp_199: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_199_dtor = None;
-        let mut __tmp_201: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_201_dtor = None;
-        let chosen: *mut Tracked = {
-            let mut __tmp_200: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_200_dtor = None;
-            let mut __tmp_202: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_202_dtor = None;
-            &mut (*if flag {
-                ({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_200, 6);
-                        __tmp_200_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_200, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_199_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_199, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                    &mut __tmp_199
-                } as *mut Tracked)
-            } else {
-                ({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_202, 7);
-                        __tmp_202_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_202, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_201_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_201, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                    &mut __tmp_201
-                } as *mut Tracked)
-            })
-        };
-        let mut __tmp_203: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_203_dtor = None;
-        let last: *mut Tracked = {
-            let mut __tmp_204: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_204_dtor = None;
-            &mut (*({
-                0;
-                {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_204, 8);
-                        __tmp_204_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_204, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_203_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_203, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                    &mut __tmp_203
-                }
-            }))
-        };
+        }));
         assert!(((count_4()) == (0)));
         assert!(((((*parenthesized).id) == (1)) && (((*element).id) == (2))) && ((*member) == (4)));
         assert!(((((*cast).id) == (5)) && (((*chosen).id) == (6))) && (((*last).id) == (8)));
@@ -3184,31 +2423,21 @@ pub struct p6_recursive_extension_Holder {
 pub unsafe fn test_82() {
     reset_3();
     {
-        let mut __tmp_206: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_206_dtor = None;
-        let mut __tmp_205: p6_recursive_extension_Holder;
+        let mut __tmp_114: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_114_dtor = None;
+        let mut __tmp_113: p6_recursive_extension_Holder;
         let holder: *const p6_recursive_extension_Holder = {
-            let mut __tmp_207: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_207_dtor = None;
-            {
-                __tmp_205 = p6_recursive_extension_Holder {
-                    tracked: {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_207, 1);
-                            __tmp_207_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_207, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_206_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_206, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                        &mut __tmp_206
-                    },
-                };
-                &mut __tmp_205
-            }
+            __tmp_113 = p6_recursive_extension_Holder {
+                tracked: {
+                    Tracked::constructor_1(&raw mut __tmp_114, 1);
+                    __tmp_114_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_114, |__p| unsafe {
+                            Destructible::destroy(__p)
+                        }));
+                    &mut __tmp_114
+                },
+            };
+            &mut __tmp_113
         };
         assert!(((count_4()) == (0)) && (((*(*holder).tracked).id) == (1)));
     }
@@ -3217,21 +2446,14 @@ pub unsafe fn test_82() {
 pub unsafe fn test_83() {
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_208: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_209: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_209_dtor = None;
-        let mut __tmp_208_dtor = None;
+        let mut __tmp_115: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_115_dtor = None;
         (((*({
-            {
-                Tracked::constructor_1(&raw mut __tmp_209, 1);
-                __tmp_209_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_209, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_208_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_208, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_115, 1);
+            __tmp_115_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_115, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            identity_12(&mut __tmp_208)
+            identity_12(&mut __tmp_115)
         }))
         .id) == (1))
             && ((count_4()) == (0))
@@ -3249,43 +2471,28 @@ pub unsafe fn take_84(tracked: *mut Tracked) -> i32 {
 pub unsafe fn test_85() {
     reset_3();
     let mut alive: bool = {
-        let mut __tmp_210: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_211: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_211_dtor = None;
-        let mut __tmp_210_dtor = None;
+        let mut __tmp_116: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_116_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_211, 1);
-                __tmp_211_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_211, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_210_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_210, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_116, 1);
+            __tmp_116_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_116, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            take_84(&mut __tmp_210)
+            take_84(&mut __tmp_116)
         }) == (1))
             && ((count_4()) == (0))
     };
     assert!((alive) && ((count_4()) == (1)));
     {
-        let mut __tmp_212: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_213: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_213_dtor = None;
-        let mut __tmp_212_dtor = None;
+        let mut __tmp_117: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_117_dtor = None;
         alive = ((take_84(
             &mut (*({
-                {
-                    Tracked::constructor_1(&raw mut __tmp_213, 2);
-                    __tmp_213_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_213, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_212_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_212, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_117, 2);
+                __tmp_117_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_117, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_212
+                &mut __tmp_117
             })),
         )) == (2))
             && ((count_4()) == (1))
@@ -3302,30 +2509,22 @@ pub struct p6_10_parenthesized_aggregate_Holder {
 pub unsafe fn test_86() {
     reset_3();
     {
-        let mut __tmp_214: p6_10_parenthesized_aggregate_Holder;
+        let mut __tmp_118: p6_10_parenthesized_aggregate_Holder;
         let holder: *const p6_10_parenthesized_aggregate_Holder = {
-            let mut __tmp_215: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_216: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_216_dtor = None;
-            let mut __tmp_215_dtor = None;
+            let mut __tmp_119: Tracked = ZeroInitialization::zero_init();
+            let mut __tmp_119_dtor = None;
             {
-                __tmp_214 = p6_10_parenthesized_aggregate_Holder {
+                __tmp_118 = p6_10_parenthesized_aggregate_Holder {
                     tracked: {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_216, 1);
-                            __tmp_216_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_216, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_215_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_215, |__p| unsafe {
+                        Tracked::constructor_1(&raw mut __tmp_119, 1);
+                        __tmp_119_dtor =
+                            Some(std::mem::DropGuard::new(&raw mut __tmp_119, |__p| unsafe {
                                 Destructible::destroy(__p)
                             }));
-                        &mut __tmp_215
+                        &mut __tmp_119
                     },
                 };
-                &mut __tmp_214
+                &mut __tmp_118
             }
         };
         assert!(((count_4()) == (1)));
@@ -3343,24 +2542,16 @@ pub struct p6_12_new_initializer_Holder {
 pub unsafe fn test_87() {
     reset_3();
     let mut holder: *mut p6_12_new_initializer_Holder = {
-        let mut __tmp_217: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_218: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_218_dtor = None;
-        let mut __tmp_217_dtor = None;
+        let mut __tmp_120: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_120_dtor = None;
         (Box::leak(Box::new(p6_12_new_initializer_Holder {
             id: 1,
             tracked: {
-                {
-                    Tracked::constructor_1(&raw mut __tmp_218, 2);
-                    __tmp_218_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_218, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_217_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_217, |__p| unsafe {
+                Tracked::constructor_1(&raw mut __tmp_120, 2);
+                __tmp_120_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_120, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
-                &mut __tmp_217
+                &mut __tmp_120
             },
         })) as *mut p6_12_new_initializer_Holder)
     };
@@ -3399,39 +2590,21 @@ impl p7_range_initializer_Holder {
 pub unsafe fn test_88() {
     reset_3();
     let mut sum: i32 = 0;
-    let mut __tmp_219: p7_range_initializer_Holder = ZeroInitialization::zero_init();
-    let mut __tmp_219_dtor = None;
-    let __range1: *const [i32; 2] = {
-        let mut __tmp_220: p7_range_initializer_Holder = ZeroInitialization::zero_init();
-        let mut __tmp_221: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_221_dtor = None;
-        let mut __tmp_220_dtor = None;
-        &(*p7_range_initializer_Holder::self_(
-            &(*({
-                {
-                    {
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_221, 1);
-                            __tmp_221_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_221, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        (&raw mut (*&raw mut __tmp_220).values).write([2, 3]);
-                    };
-                    __tmp_220_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_220, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_219_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_219, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_219
-            })),
-        ))
-        .values
-    };
+    let mut __tmp_121: p7_range_initializer_Holder = ZeroInitialization::zero_init();
+    let mut __tmp_121_dtor = None;
+    let __range1: *const [i32; 2] = &(*p7_range_initializer_Holder::self_(
+        &(*({
+            {
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_121).tracked, 1);
+                (&raw mut (*&raw mut __tmp_121).values).write([2, 3]);
+            };
+            __tmp_121_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_121, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_121
+        })),
+    ))
+    .values;
     'loop_: for __begin1 in Iterator::new(
         (*__range1).as_ptr(),
         (*__range1).as_ptr().offset((2_i64) as isize),
@@ -3474,32 +2647,17 @@ pub unsafe fn test_90() {
     reset_3();
     let mut sum: i32 = 0;
     let __range1: *const [i32; 2] = {
-        let mut __tmp_222: p7_reference_argument_extended_Holder = ZeroInitialization::zero_init();
-        let mut __tmp_223: p7_reference_argument_extended_Holder = ZeroInitialization::zero_init();
-        let mut __tmp_224: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_224_dtor = None;
-        let mut __tmp_223_dtor = None;
-        let mut __tmp_222_dtor = None;
+        let mut __tmp_122: p7_reference_argument_extended_Holder = ZeroInitialization::zero_init();
+        let mut __tmp_122_dtor = None;
         ({
             {
-                {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_224, 1);
-                        __tmp_224_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_224, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    (&raw mut (*&raw mut __tmp_223).values).write([2, 3]);
-                };
-                __tmp_223_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_223, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_122).tracked, 1);
+                (&raw mut (*&raw mut __tmp_122).values).write([2, 3]);
             };
-            __tmp_222_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_222, |__p| unsafe {
+            __tmp_122_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_122, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            values_in_89(&mut __tmp_222)
+            values_in_89(&mut __tmp_122)
         })
     };
     'loop_: for __begin1 in Iterator::new(
@@ -3515,35 +2673,17 @@ pub unsafe fn test_90() {
 pub unsafe fn test_91() {
     reset_3();
     let mut sum: i32 = 0;
-    let mut __tmp_225: CxxInitializerList<Tracked>;
+    let mut __tmp_123: CxxInitializerList<Tracked>;
     let __range1: *mut CxxInitializerList<Tracked> = {
-        let mut __tmp_226: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_226_dtor = None;
-        let mut __tmp_227: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_227_dtor = None;
-        {
-            __tmp_225 = CxxInitializerList::new({
-                let mut __v: [Tracked; 2] = ZeroInitialization::zero_init();
-                {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_226, 1);
-                        __tmp_226_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_226, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_227, 2);
-                        __tmp_227_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_227, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                };
-                __v
-            });
-            &mut __tmp_225
-        }
+        __tmp_123 = CxxInitializerList::new({
+            let mut __v: [Tracked; 2] = ZeroInitialization::zero_init();
+            {
+                Tracked::constructor_1(&raw mut (*&raw mut __v)[0], 1);
+                Tracked::constructor_1(&raw mut (*&raw mut __v)[1], 2);
+            };
+            __v
+        });
+        &mut __tmp_123
     };
     'loop_: for __begin1 in Iterator::new(
         CxxInitializerList::begin((__range1).bind_lvalue_const()),
@@ -3583,33 +2723,17 @@ pub unsafe fn test_94() {
     reset_3();
     let mut sum: i32 = 0;
     let __range1: *const [i32; 2] = {
-        let mut __tmp_228: p7_parameter_object_not_extended_Holder =
+        let mut __tmp_124: p7_parameter_object_not_extended_Holder =
             ZeroInitialization::zero_init();
-        let mut __tmp_229: p7_parameter_object_not_extended_Holder =
-            ZeroInitialization::zero_init();
-        let mut __tmp_230: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_230_dtor = None;
-        let mut __tmp_229_dtor = None;
-        let mut __tmp_228_dtor = None;
+        let mut __tmp_124_dtor = None;
         ({
             {
-                {
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_230, 1);
-                        __tmp_230_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_230, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                };
-                __tmp_229_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_229, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_124).tracked, 1);
             };
-            __tmp_228_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_228, |__p| unsafe {
+            __tmp_124_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_124, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            values_of_92(ParameterObject::bind(&mut __tmp_228))
+            values_of_92(ParameterObject::bind(&mut __tmp_124))
         })
     };
     'loop_: for __begin1 in Iterator::new(
@@ -3627,41 +2751,26 @@ static mut values_93: std::cell::LazyCell<[i32; 2]> =
 pub unsafe fn test_95() {
     reset_3();
     let mut seen: i32 = {
-        let mut __tmp_231: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_232: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_233: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_234: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_234_dtor = None;
-        let mut __tmp_233_dtor = None;
-        let mut __tmp_232_dtor = None;
-        let mut __tmp_231_dtor = None;
+        let mut __tmp_125: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_126: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_126_dtor = None;
+        let mut __tmp_125_dtor = None;
         ({
-            {
-                Tracked::constructor_1(
-                    &raw mut __tmp_232,
-                    (({
-                        {
-                            Tracked::constructor_1(&raw mut __tmp_234, 1);
-                            __tmp_234_dtor =
-                                Some(std::mem::DropGuard::new(&raw mut __tmp_234, |__p| unsafe {
-                                    Destructible::destroy(__p)
-                                }));
-                        };
-                        __tmp_233_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_233, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                        id_of_11(&mut __tmp_233)
-                    }) + (1)),
-                );
-                __tmp_232_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_232, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_231_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_231, |__p| unsafe {
+            Tracked::constructor_1(
+                &raw mut __tmp_125,
+                (({
+                    Tracked::constructor_1(&raw mut __tmp_126, 1);
+                    __tmp_126_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_126, |__p| unsafe {
+                            Destructible::destroy(__p)
+                        }));
+                    id_of_11(&mut __tmp_126)
+                }) + (1)),
+            );
+            __tmp_125_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_125, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_231)
+            id_of_11(&mut __tmp_125)
         })
     };
     assert!(((seen) == (2)) && ((count_4()) == (2)));
@@ -3674,40 +2783,25 @@ pub unsafe fn test_95() {
 pub unsafe fn test_96(mut flag: bool) {
     reset_3();
     let mut both: bool = {
-        let mut __tmp_235: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_236: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_236_dtor = None;
-        let mut __tmp_235_dtor = None;
-        let mut __tmp_237: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_238: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_238_dtor = None;
-        let mut __tmp_237_dtor = None;
+        let mut __tmp_127: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_127_dtor = None;
+        let mut __tmp_128: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_128_dtor = None;
         (({
-            {
-                Tracked::constructor_1(&raw mut __tmp_236, 1);
-                __tmp_236_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_236, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-            };
-            __tmp_235_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_235, |__p| unsafe {
+            Tracked::constructor_1(&raw mut __tmp_127, 1);
+            __tmp_127_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_127, |__p| unsafe {
                 Destructible::destroy(__p)
             }));
-            id_of_11(&mut __tmp_235)
+            id_of_11(&mut __tmp_127)
         }) == (1))
             && ((if flag {
                 ({
-                    {
-                        Tracked::constructor_1(&raw mut __tmp_238, 2);
-                        __tmp_238_dtor =
-                            Some(std::mem::DropGuard::new(&raw mut __tmp_238, |__p| unsafe {
-                                Destructible::destroy(__p)
-                            }));
-                    };
-                    __tmp_237_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_237, |__p| unsafe {
+                    Tracked::constructor_1(&raw mut __tmp_128, 2);
+                    __tmp_128_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_128, |__p| unsafe {
                             Destructible::destroy(__p)
                         }));
-                    id_of_11(&mut __tmp_237)
+                    id_of_11(&mut __tmp_128)
                 })
             } else {
                 0
@@ -3724,24 +2818,14 @@ pub unsafe fn test_97() {
     reset_3();
     {
         object!(first, Tracked::constructor_1(1));
-        let mut __tmp_239: Tracked = ZeroInitialization::zero_init();
-        let mut __tmp_239_dtor = None;
+        let mut __tmp_129: Tracked = ZeroInitialization::zero_init();
+        let mut __tmp_129_dtor = None;
         let bound: *const Tracked = {
-            let mut __tmp_240: Tracked = ZeroInitialization::zero_init();
-            let mut __tmp_240_dtor = None;
-            {
-                {
-                    Tracked::constructor_1(&raw mut __tmp_240, 2);
-                    __tmp_240_dtor =
-                        Some(std::mem::DropGuard::new(&raw mut __tmp_240, |__p| unsafe {
-                            Destructible::destroy(__p)
-                        }));
-                };
-                __tmp_239_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_239, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_239
-            }
+            Tracked::constructor_1(&raw mut __tmp_129, 2);
+            __tmp_129_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_129, |__p| unsafe {
+                Destructible::destroy(__p)
+            }));
+            &mut __tmp_129
         };
         object!(last, Tracked::constructor_1(3));
         assert!((((*bound).id) == (2)));
@@ -3808,7 +2892,7 @@ pub static mut first_100: std::cell::LazyCell<p8_extended_order_with_statics_Sta
             __static
         }
     });
-static mut __tmp_241: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+static mut __tmp_130: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static = {
@@ -3818,14 +2902,14 @@ static mut __tmp_241: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_241))
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_130))
             });
             __static
         }
     });
 pub static mut bound_101: std::cell::LazyCell<*const p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
-        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_241)
+        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_130)
     });
 pub static mut last_102: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
@@ -3854,7 +2938,7 @@ pub unsafe fn test_105() {
     );
     bind_local_103();
 }
-static mut __tmp_242: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+static mut __tmp_131: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static = {
@@ -3864,14 +2948,14 @@ static mut __tmp_242: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_242))
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_131))
             });
             __static
         }
     });
 static mut local_104: std::cell::LazyCell<*const p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
-        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_242)
+        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_131)
     });
 pub fn main() {
     unsafe {

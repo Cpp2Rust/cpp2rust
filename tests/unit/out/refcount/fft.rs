@@ -115,20 +115,12 @@ pub fn fft_3(
             i.postfix_inc();
         }
     }
-    object!(y0, Option<Value<Box<[Complex]>>>, |y0| {
-        let __tmp_0: Value<Option<Value<Box<[Complex]>>>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        {
-            ({ fft_3(__tmp_0.as_pointer(), A0.as_pointer(), (N / 2)) });
-        }
-    });
-    object!(y1, Option<Value<Box<[Complex]>>>, |y1| {
-        let __tmp_1: Value<Option<Value<Box<[Complex]>>>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        {
-            ({ fft_3(__tmp_1.as_pointer(), A1.as_pointer(), (N / 2)) });
-        }
-    });
+    object!(y0, Option<Value<Box<[Complex]>>>, |y0| ({
+        fft_3(y0.clone(), A0.as_pointer(), (N / 2))
+    }));
+    object!(y1, Option<Value<Box<[Complex]>>>, |y1| ({
+        fft_3(y1.clone(), A1.as_pointer(), (N / 2))
+    }));
     {
         let mut k: i32 = 0;
         'loop_: while (k < (N / 2)) {
@@ -211,13 +203,9 @@ fn main_0() -> i32 {
             i.postfix_inc();
         }
     }
-    object!(b, Option<Value<Box<[Complex]>>>, |b| {
-        let __tmp_2: Value<Option<Value<Box<[Complex]>>>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        {
-            ({ fft_3(__tmp_2.as_pointer(), a.as_pointer(), N) });
-        }
-    });
+    object!(b, Option<Value<Box<[Complex]>>>, |b| ({
+        fft_3(b.clone(), a.as_pointer(), N)
+    }));
     let mut reals: Option<Value<Box<[i32]>>> = Some(Rc::new(RefCell::new(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )));

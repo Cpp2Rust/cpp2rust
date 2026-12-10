@@ -105,12 +105,9 @@ unsafe fn main_0() -> i32 {
             );
         }
     });
-    object!(__decomp_3, Holder, |__decomp_3| {
-        let mut __tmp_2: Holder = ZeroInitialization::zero_init();
-        {
-            Holder::extract(&raw mut h, &raw mut __tmp_2);
-        }
-    });
+    object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
+        &raw mut h, __decomp_3,
+    ));
     assert!(((CxxVector::size((&mut (*&mut __decomp_3).xs).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxVector::size((&mut (*&mut __decomp_3).ys).bind_lvalue_const())) == (2_usize)));
     assert!(((*CxxVector::element((&mut (*&mut __decomp_3).xs).bind_lvalue(), 2_usize)) == (3)));

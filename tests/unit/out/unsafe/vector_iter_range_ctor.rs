@@ -120,22 +120,17 @@ unsafe fn main_0() -> i32 {
     );
     let src1: [u32; 3] = [1_u32, 2_u32, 3_u32];
     object!(v4, CxxVector<u32>, |v4| {
-        let mut __tmp_0: CxxVector<u32> = ZeroInitialization::zero_init();
-        {
-            {
-                Constructor::constructor((&raw mut __tmp_0), ());
-                CxxVector::<u32, CxxStdAllocator<u32>>::insert_iterators(
-                    (&raw mut __tmp_0).bind_lvalue(),
-                    CxxVector::<u32, CxxStdAllocator<u32>>::end((&raw mut __tmp_0).bind_lvalue()),
-                    src1.as_ptr(),
-                    src1.as_ptr().add(src1.len()),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((*__arg0));
-                    },
-                );
-            };
-        }
+        Constructor::constructor((v4), ());
+        CxxVector::<u32, CxxStdAllocator<u32>>::insert_iterators(
+            (v4).bind_lvalue(),
+            CxxVector::<u32, CxxStdAllocator<u32>>::end((v4).bind_lvalue()),
+            src1.as_ptr(),
+            src1.as_ptr().add(src1.len()),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                __return.write((*__arg0));
+            },
+        );
     });
     assert!(((CxxVector::size((&mut v4).bind_lvalue_const())) == (3_usize)));
     assert!(
@@ -145,7 +140,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut lit_end: *const libc::c_char =
         match ((c"abc".as_ptr().cast::<[libc::c_char; 4]>() as *const [libc::c_char; 4]),) {
-            (__tmp_1,) => (*__tmp_1).as_ptr().add((*__tmp_1).len()),
+            (__tmp_0,) => (*__tmp_0).as_ptr().add((*__tmp_0).len()),
         };
     assert!((((*(lit_end.offset(-((1) as isize)))) as i32) == (('\0' as libc::c_char) as i32)));
     assert!((((*(lit_end.offset(-((4) as isize)))) as i32) == (('a' as libc::c_char) as i32)));
@@ -172,31 +167,31 @@ unsafe fn main_0() -> i32 {
     );
     let mut m: Map<i32, (i32, i32)> = Map::new();
     {
-        let mut __tmp_2: i32;
+        let mut __tmp_1: i32;
         (*m.subscript_move(
             {
-                __tmp_2 = 1;
-                &mut __tmp_2
+                __tmp_1 = 1;
+                &mut __tmp_1
             },
             || 0_i32,
         )) = 10
     };
     {
-        let mut __tmp_3: i32;
+        let mut __tmp_2: i32;
         (*m.subscript_move(
             {
-                __tmp_3 = 2;
-                &mut __tmp_3
+                __tmp_2 = 2;
+                &mut __tmp_2
             },
             || 0_i32,
         )) = 20
     };
     {
-        let mut __tmp_4: i32;
+        let mut __tmp_3: i32;
         (*m.subscript_move(
             {
-                __tmp_4 = 3;
-                &mut __tmp_4
+                __tmp_3 = 3;
+                &mut __tmp_3
             },
             || 0_i32,
         )) = 30
@@ -235,8 +230,8 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v6).bind_lvalue(), 2_usize)).1) == (30))
     );
     {
-        let mut __tmp_5: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
-        let mut __tmp_6: RandomAccessIterator<(i32, i32)>;
+        let mut __tmp_4: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
+        let mut __tmp_5: RandomAccessIterator<(i32, i32)>;
         CxxVector::insert_iterators(
             (&mut v6).bind_lvalue(),
             {
@@ -245,15 +240,15 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __v),
                     ({
                         Addition::addition(
-                            (&raw mut __tmp_5),
+                            (&raw mut __tmp_4),
                             ({
-                                __tmp_6 = CxxVector::begin((&mut v6).bind_lvalue());
-                                &mut __tmp_6
+                                __tmp_5 = CxxVector::begin((&mut v6).bind_lvalue());
+                                &mut __tmp_5
                             })
                             .bind_lvalue_const(),
                             (&1_isize).bind_lvalue_const(),
                         );
-                        &mut __tmp_5
+                        &mut __tmp_4
                     })
                     .bind_lvalue_const(),
                 );

@@ -373,24 +373,8 @@ pub unsafe fn test_20() {
         p,
         p6_unevaluated_binding_needs_no_capture_HasTwoMembers,
         |p| {
-            let mut __tmp_0: LifetimeTracked = ZeroInitialization::zero_init();
-            let mut __tmp_0_dtor = None;
-            let mut __tmp_1: LifetimeTracked = ZeroInitialization::zero_init();
-            let mut __tmp_1_dtor = None;
-            {
-                {
-                    LifetimeTracked::constructor_1(&raw mut __tmp_0);
-                    __tmp_0_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_0, |__p| unsafe {
-                        Destructible::destroy(__p)
-                    }));
-                };
-                {
-                    LifetimeTracked::constructor_1(&raw mut __tmp_1);
-                    __tmp_1_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_1, |__p| unsafe {
-                        Destructible::destroy(__p)
-                    }));
-                };
-            }
+            LifetimeTracked::constructor_1(&raw mut (*p).a);
+            LifetimeTracked::constructor_1(&raw mut (*p).b);
         }
     );
     let __decomp_21: *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers = &mut p;

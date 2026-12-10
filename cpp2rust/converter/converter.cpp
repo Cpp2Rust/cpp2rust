@@ -3050,6 +3050,9 @@ bool Converter::IsCastRedundantInRust(clang::Expr *expr,
 }
 
 bool Converter::VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr) {
+  if (ForwardsStorage(expr, expr->getSubExpr())) {
+    return true;
+  }
   if (isVoid() && full_expression_temporaries_) {
     auto temporary = CreateTemporary(
         expr->getSubExpr(), ctx_.getLValueReferenceType(expr->getType()),
@@ -3059,7 +3062,6 @@ bool Converter::VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr) {
     MarkFresh();
     return false;
   }
-  ForwardsStorage(expr, expr->getSubExpr());
   return true;
 }
 
