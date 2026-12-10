@@ -349,6 +349,9 @@ public:
   virtual bool VisitGotoStmt(clang::GotoStmt *stmt);
 
   void ConvertCondition(clang::Expr *cond);
+
+  void ConvertBoolOperand(clang::Expr *operand);
+
   // Converts cond, the condition of an if, which ends its borrows.
   void ConvertIfCondition(clang::Expr *cond);
 

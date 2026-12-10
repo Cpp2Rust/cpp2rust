@@ -1651,8 +1651,12 @@ bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
 }
 
 void Converter::ConvertCondition(clang::Expr *cond) {
+  ConvertFullExpression([&] { ConvertBoolOperand(cond); });
+}
+
+void Converter::ConvertBoolOperand(clang::Expr *operand) {
   PushExprKind push(*this, ExprKind::RValue);
-  ConvertFullExpression([&] { Convert(NormalizeToBool(cond, ctx_)); });
+  Convert(NormalizeToBool(operand, ctx_));
 }
 
 void Converter::ConvertIfCondition(clang::Expr *cond) {
@@ -3614,12 +3618,12 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
   } else if (expr->isLogicalOp()) {
     {
       PushParen paren(*this);
-      ConvertCondition(lhs);
+      ConvertBoolOperand(lhs);
     }
     StrCat(opcode_as_string);
     {
       PushParen paren(*this);
-      ConvertCondition(rhs);
+      ConvertBoolOperand(rhs);
     }
     MarkFresh();
   } else {
@@ -3797,7 +3801,7 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
     StrCat(token::kNot);
     {
       PushParen paren_operand(*this);
-      ConvertCondition(sub_expr);
+      ConvertBoolOperand(sub_expr);
     }
     if (needs_int_cast) {
       ConvertCast(expr->getType());
