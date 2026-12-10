@@ -18,3 +18,11 @@ template <typename T1, std::size_t T2>
 std::initializer_list<T1> f2(const T1 (&a0)[T2]) {
   return std::initializer_list<T1>{a0};
 }
+
+template <typename T1> const T1 *f3(const std::initializer_list<T1> &o) {
+  return o.begin();
+}
+
+template <typename T1> const T1 *f4(const std::initializer_list<T1> &o) {
+  return o.end();
+}

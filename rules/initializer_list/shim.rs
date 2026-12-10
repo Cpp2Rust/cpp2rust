@@ -38,6 +38,14 @@ impl<T> CxxInitializerList<T> {
         this.as_pointer().with(|l| l.elems.decay())
     }
 
+    pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<T>
+    where
+        T: 'static,
+    {
+        this.as_pointer()
+            .with(|l| l.elems.decay().offset(l.elems.borrow().len()))
+    }
+
     fn shared(this: LvalueRef<Const<Self>>) -> Value<Box<[T]>>
     where
         T: 'static,
@@ -128,6 +136,13 @@ impl<T> CxxInitializerListUnsafe<T> {
     pub unsafe fn begin(this: LvalueRefUnsafe<Const<Self>>) -> *const T {
         let elems = unsafe { &(*this.as_const_ptr()).elems };
         elems.as_ptr()
+    }
+
+    /// # Safety
+    /// `this` points to a live list.
+    pub unsafe fn end(this: LvalueRefUnsafe<Const<Self>>) -> *const T {
+        let elems = unsafe { &(*this.as_const_ptr()).elems };
+        elems.as_ptr_range().end
     }
 }
 
