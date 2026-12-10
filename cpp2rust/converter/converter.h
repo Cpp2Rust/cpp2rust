@@ -1268,6 +1268,7 @@ protected:
   }
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
+  std::string *argument_temporary_bindings_ = nullptr;
   // Whether the placeholders of the rule being converted put the temporaries
   // of their arguments in place.
   bool rule_temporaries_in_place_ = false;
@@ -1286,8 +1287,6 @@ protected:
   // Converts a full expression with convert, in a block that declares the
   // temporaries that live through it, if there are any.
   void ConvertFullExpression(llvm::function_ref<void()> convert);
-
-  bool KeepsTemporaryOwner(const clang::Expr *temporary) const;
 
   void ConstructInPlace(clang::Expr *init, std::string receiver);
 
@@ -1319,7 +1318,6 @@ protected:
   bool ConstructsVarInPlace(clang::VarDecl *decl);
 
   void EmitLocalObject(clang::VarDecl *decl);
-  bool retain_bound_temporaries_ = false;
   class HoistMaterializedTempBindings {
     Converter &c;
     std::string *prev;

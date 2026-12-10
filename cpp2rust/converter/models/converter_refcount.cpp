@@ -430,7 +430,7 @@ std::string ConverterRefCount::ConvertPointerReceiver(
                            TemporaryLifetime::kFullExpression)
         .Expression();
   }
-  if (retain_bound_temporaries_ && arg->getType()->isArrayType()) {
+  if (arg->getType()->isArrayType()) {
     auto ptr = ConvertElementPtr(arg);
     object_shape_ = ObjectShape::Whole;
     return ptr;
@@ -553,7 +553,7 @@ std::string ConverterRefCount::TemporaryPointer(std::string_view name,
                                                 bool is_static) {
   // A reference to an array is a pointer to its first element.
   if (type->isConstantArrayType()) {
-    if (retain_bound_temporaries_ && isObject()) {
+    if (isObject()) {
       object_shape_ = ObjectShape::Whole;
     }
     return std::string(name) +
@@ -581,7 +581,9 @@ bool ConverterRefCount::IsPointerSubscript(
   if (base->IgnoreCasts()->getType()->isPointerType() ||
       IsUnionArrayMember(base) ||
       (IsArrayFieldPtr(ctx_, base) && !IsUnboxedPlace(base)) ||
-      (IsReferenceType(base) &&
+      ((IsReferenceType(base) ||
+        (full_expression_temporaries_ &&
+         clang::isa<clang::MaterializeTemporaryExpr>(base->IgnoreCasts()))) &&
        base->IgnoreCasts()->getType()->isArrayType())) {
     return true;
   }
@@ -2769,12 +2771,10 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
       StrCat(std::format("{}.offset({})", ConvertStringLiteralPtr(base),
                          ConvertSubscriptIndex(idx)));
     } else {
-      StrCat(std::format("{}.offset({})",
-                         ConvertObject(retain_bound_temporaries_
-                                           ? base->IgnoreImpCasts()
-                                           : base->IgnoreImplicit(),
-                                       ObjectShape::Element),
-                         ConvertSubscriptIndex(idx)));
+      StrCat(std::format(
+          "{}.offset({})",
+          ConvertObject(base->IgnoreImpCasts(), ObjectShape::Element),
+          ConvertSubscriptIndex(idx)));
     }
     MarkFresh();
   } else if (auto *global = GetGlobalArrayRValue(SubscriptedArray(base))) {
@@ -2798,8 +2798,7 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
                           ConvertDeclRef(global, global->getDecl()), path,
                           TypeIsCopyable(type) ? "" : ".clone()"));
   } else {
-    Convert(retain_bound_temporaries_ ? base->IgnoreImpCasts()
-                                      : base->IgnoreImplicit());
+    Convert(base->IgnoreImpCasts());
     // An array reached through a pointer is indexed in place.
     if (!pending_deref_.empty()) {
       auto place = pending_deref_.take();
@@ -3551,7 +3550,7 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
   }
   if (IsTemporaryObject(ctx_, base) && base->getType()->isRecordType() &&
       !IsReferenceType(base->IgnoreImplicit())) {
-    if (KeepsTemporaryOwner(base)) {
+    if (full_expression_temporaries_) {
       ufcs_receiver_ =
           CreateTemporary(base, ctx_.getLValueReferenceType(base->getType()),
                           TemporaryLifetime::kFullExpression)

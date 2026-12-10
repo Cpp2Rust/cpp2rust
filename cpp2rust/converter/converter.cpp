@@ -345,6 +345,9 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       temporary.binding = std::format("{} = {};", name, value);
     }
   }
+  if (argument_temporary_bindings_) {
+    *argument_temporary_bindings_ += std::exchange(temporary.binding, {});
+  }
   temporary.ref = place ? Converter::TemporaryPointer(name, type, is_static)
                         : TemporaryPointer(name, type, is_static);
   borrows_ = outer_borrows;
@@ -359,9 +362,7 @@ std::string Converter::TemporaryValue(clang::Expr *init,
                                       clang::QualType bound_type) {
   auto type = bound_type.getNonReferenceType();
   ScopedPush init_type(curr_init_type_, type);
-  return retain_bound_temporaries_ || !bound_type->isReferenceType()
-             ? ConvertFreshRValue(init, type)
-             : ConvertRValue(init, type);
+  return ConvertFreshRValue(init, type);
 }
 
 std::string Converter::TemporaryPointer(std::string_view name, clang::QualType,
@@ -1904,6 +1905,7 @@ bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
 void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   std::string declarations;
   ScopedValue scope(full_expression_temporaries_, &declarations);
+  ScopedValue argument_bindings(argument_temporary_bindings_, nullptr);
   auto start = rs_code_->size();
   convert();
   if (!declarations.empty()) {
@@ -1912,19 +1914,12 @@ void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   }
 }
 
-bool Converter::KeepsTemporaryOwner(const clang::Expr *temporary) const {
-  return full_expression_temporaries_ &&
-         (retain_bound_temporaries_ ||
-          GetTemporaryPlacementInitializer(ctx_, temporary,
-                                           temporary->getType()));
-}
-
 bool Converter::VisitMaterializeTemporaryExpr(
     clang::MaterializeTemporaryExpr *expr) {
   // A temporary bound to a reference variable lives as long as the variable.
   bool extended = IsExtendedTemporary(expr);
   // A consuming conversion moves the temporary into its result instead.
-  if (isFreshRValue() || (!extended && !KeepsTemporaryOwner(expr))) {
+  if (isFreshRValue() || (!extended && !full_expression_temporaries_)) {
     return true;
   }
   bool pointer = isAddrOf();
@@ -3860,8 +3855,7 @@ bool Converter::VisitStmtExpr(clang::StmtExpr *expr) {
 }
 
 bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
-  if (retain_bound_temporaries_ && expr->isXValue() && isRValue() &&
-      !isFreshRValue()) {
+  if (expr->isXValue() && (isRValue() || isLValue()) && !isFreshRValue()) {
     EmitDeref(ConvertPointer(expr), expr->getType());
     return true;
   }
@@ -3869,7 +3863,7 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
     return false;
   }
   // `&(c ? a : b)` -> `c ? &a : &b`
-  if (isAddrOf() && retain_bound_temporaries_) {
+  if (isAddrOf() && expr->isXValue()) {
     auto type = ToString(ctx_.getPointerType(expr->getType()));
     auto branch = [&](clang::Expr *arg) {
       PushBrace brace(*this);
@@ -4116,8 +4110,7 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
       StrCat(token::kSemiColon, IsMutatingCall(expr) ? "&mut" : "&");
 
       ScopedValue autoref(autoref_mut_, IsMutatingCall(expr));
-      Convert(retain_bound_temporaries_ ? base->IgnoreImpCasts()
-                                        : base->IgnoreImplicit());
+      Convert(base->IgnoreImpCasts());
       StrCat("[__idx]");
       SetValueFreshness(expr->getType());
       break;
@@ -4318,7 +4311,7 @@ void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
   auto *base = expr->getBase();
   bool base_is_this = clang::isa<clang::CXXThisExpr>(base->IgnoreCasts()) &&
                       !ThisIsRustPtr() && !AsLambdaOperatorCall(curr_function_);
-  bool bound_object = retain_bound_temporaries_ && isAddrOf();
+  bool bound_object = isAddrOf();
   PushExprKind push(*this, isLValue() ? ExprKind::LValue : ExprKind::RValue);
   if (base_is_this) {
     StrCat(keyword::kSelfValue);
@@ -5801,12 +5794,11 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
     }
   }
   std::optional<PushExprKind> place;
-  if (retain_bound_temporaries_ && isAddrOf()) {
+  if (isAddrOf()) {
     StrCat(token::kRef, type.isConstQualified() ? "" : keyword_mut_);
     place.emplace(*this, ExprKind::LValue);
   }
-  Convert(retain_bound_temporaries_ ? base->IgnoreImpCasts()
-                                    : base->IgnoreImplicit());
+  Convert(base->IgnoreImpCasts());
   ScopedValue no_autoref(autoref_mut_, std::nullopt);
   PushBracket bracket(*this);
   {
@@ -6638,6 +6630,12 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
     return ConvertElementPtr(arg);
   }
 
+  ScopedValue argument_bindings(
+      argument_temporary_bindings_,
+      ph_ctx.conditional && ph_ctx.materialize_ctx
+          ? &ph_ctx.materialize_ctx->temporary_bindings
+          : argument_temporary_bindings_);
+
   if (auto *init =
           RuleRegistry::BuildParamConversion(ctx_, expr, ph_ctx.arg_idx, arg)) {
     Buffer buf(*this);
@@ -7040,8 +7038,6 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
       std::string ptr;
       {
         PushExprKind push(*this, ExprKind::Object);
-        ScopedValue retain(retain_bound_temporaries_,
-                           retain_bound_temporaries_ || tgt_ir->usesInit());
         // The match owns the pointer, so a pointer variable is copied.
         ptr = MakeFresh(ConvertPointerReceiver(
             arg, ToString(ctx_.getPointerType(type)), convert_to));
