@@ -177,10 +177,21 @@ unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>
     }
 }
 
-unsafe fn f12<T1: CppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
+unsafe fn f12<
+    T1: CppInputIterator<T3>,
+    T2: ZeroInitialization,
+    T3: AssignableFrom<LvalueRef<Const<T2>>>,
+>(
+    a0: T1,
+    a1: T1,
+    a2: T2,
+) {
     let mut __it = a0;
     while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
-        *Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() = Clone::clone(&a2);
+        T3::assign_from(
+            Indirection::indirection((&__it).bind_lvalue_const()).as_ptr(),
+            &a2 as *const T2,
+        );
         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
     }
 }

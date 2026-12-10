@@ -208,16 +208,25 @@ fn f10<
     }
 }
 
-fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2) {
+fn f12<
+    T1: CppInputIterator<T3>,
+    T2: ByteRepr,
+    T3: AssignableFrom<LvalueRef<Const<T2>>> + ByteRepr,
+>(
+    a0: T1,
+    a1: T1,
+    a2: Ptr<T2>,
+) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-            .as_pointer()
-            .write(Clone::clone(&a2));
+        T3::assign_from(
+            Indirection::indirection(__it.as_pointer().bind_lvalue_const()).as_pointer(),
+            a2.clone(),
+        );
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
 }
