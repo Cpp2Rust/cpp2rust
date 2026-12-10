@@ -633,16 +633,17 @@ unsafe fn f144<
     T4: ZeroInitialization,
 >(
     ret: *mut CxxVector<T1, T2>,
-    a0: T3,
-    a1: T3,
+    a0: ParameterObject<T3>,
+    a1: ParameterObject<T3>,
     a2: LvalueRef<Const<T2>>,
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
     Constructor::constructor(ret, (a2,));
+    let mut __pos = CxxVector::<T1, T2>::end(ret.bind_lvalue());
     CxxVector::<T1, T2>::insert_iterators(
         ret.bind_lvalue(),
-        CxxVector::<T1, T2>::end(ret.bind_lvalue()),
+        ParameterObject::bind(&raw mut __pos),
         a0,
         a1,
         |__dst, __src| T1::construct(__dst, (__src,)),

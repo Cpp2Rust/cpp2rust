@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
     let a: *mut Mapped =
         &mut (*distinct.subscript(&distinct_a, || <Mapped>::default_constructed()));
     (*a).value = 11;
-    object!(a_it, BidirectionalIterator<(Key, Mapped)>, |a_it| (a_it)
+    object!(a_it, (BidirectionalIterator<(Key, Mapped)>), |a_it| (a_it)
         .write(distinct.find(&distinct_a)));
     let mut a_value: *mut Mapped =
         (&mut (*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()).1
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
     let b: *mut Mapped =
         &mut (*distinct.subscript(&distinct_b, || <Mapped>::default_constructed()));
     (*b).value = 22;
-    object!(b_it, BidirectionalIterator<(Key, Mapped)>, |b_it| (b_it)
+    object!(b_it, (BidirectionalIterator<(Key, Mapped)>), |b_it| (b_it)
         .write(distinct.find(&distinct_b)));
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)) == (2))
@@ -206,9 +206,11 @@ unsafe fn main_0() -> i32 {
     let first: *mut Mapped =
         &mut (*equivalent.subscript(&equivalent_a, || <Mapped>::default_constructed()));
     (*first).value = 31;
-    object!(first_it, BidirectionalIterator<(Key, Mapped)>, |first_it| {
-        (first_it).write(equivalent.find(&equivalent_a))
-    });
+    object!(
+        first_it,
+        (BidirectionalIterator<(Key, Mapped)>),
+        |first_it| (first_it).write(equivalent.find(&equivalent_a))
+    );
     let mut first_value: *mut Mapped =
         (&mut (*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1
             as *mut Mapped);
@@ -365,7 +367,7 @@ unsafe fn main_0() -> i32 {
     (*matched).value = 51;
     object!(
         matched_it,
-        BidirectionalIterator<(Key, Mapped)>,
+        (BidirectionalIterator<(Key, Mapped)>),
         |matched_it| (matched_it).write(matching.find(&matching_a))
     );
     let mut matched_value: *mut Mapped =

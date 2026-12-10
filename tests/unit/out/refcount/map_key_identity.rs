@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     field!(a, value).write(11);
     object!(
         a_it,
-        BidirectionalIterator<(Value<Key>, Value<Mapped>)>,
+        (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
         |a_it| (a_it.clone()).write(distinct.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_a.as_pointer())
         ))
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
     field!(b, value).write(22);
     object!(
         b_it,
-        BidirectionalIterator<(Value<Key>, Value<Mapped>)>,
+        (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
         |b_it| (b_it.clone()).write(distinct.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_b.as_pointer())
         ))
@@ -262,7 +262,7 @@ fn main_0() -> i32 {
     field!(first, value).write(31);
     object!(
         first_it,
-        BidirectionalIterator<(Value<Key>, Value<Mapped>)>,
+        (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
         |first_it| (first_it.clone()).write(equivalent.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&equivalent_a.as_pointer())
         ))
@@ -491,7 +491,7 @@ fn main_0() -> i32 {
     field!(matched, value).write(51);
     object!(
         matched_it,
-        BidirectionalIterator<(Value<Key>, Value<Mapped>)>,
+        (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
         |matched_it| (matched_it.clone()).write(matching.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_a.as_pointer())
         ))

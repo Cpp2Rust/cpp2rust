@@ -29,9 +29,9 @@ fn main_0() -> i32 {
             foo_0(
                 Indirection::indirection(
                     (temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(CxxVector::begin(
-                            (v.as_pointer()).bind_lvalue()
-                        )))
+                        __tmp_0,
+                        (__tmp_0.as_pointer())
+                            .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
                 )

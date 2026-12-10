@@ -47,13 +47,13 @@ pub unsafe fn test_2() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) = 0;
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
         {
             Constructor::constructor((v), ());
-            let mut __pos = CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue());
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+            let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
+            CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_0 = src.as_mut_ptr())).bind_parameter_object(),
@@ -89,13 +89,13 @@ pub unsafe fn test_3() {
     }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) = 0;
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         {
             Constructor::constructor((v), ());
-            let mut __pos = CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue());
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+            let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
+            CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_2, (&raw mut __tmp_2).write(src.begin())))
@@ -172,13 +172,13 @@ impl IteratorTraits for p10_input_iterators_Input {
 pub unsafe fn test_4() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_4: p10_input_iterators_Input = ZeroInitialization::zero_init());
         temporary!(__tmp_5: p10_input_iterators_Input = ZeroInitialization::zero_init());
         {
             Constructor::constructor((v), ());
-            let mut __pos = CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue());
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+            let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
+            CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(

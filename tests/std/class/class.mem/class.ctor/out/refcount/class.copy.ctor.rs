@@ -73,7 +73,7 @@ pub fn test_3() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
+    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
         .write(CxxVector::begin((values.as_pointer()).bind_lvalue())));
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

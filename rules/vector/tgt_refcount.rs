@@ -622,16 +622,18 @@ fn f144<
     T4: ByteRepr,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
-    a0: T3,
-    a1: T3,
+    a0: ParameterObject<T3>,
+    a1: ParameterObject<T3>,
     a2: LvalueRef<Const<T2>>,
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
     Constructor::constructor(ret.clone(), (a2,));
+    let __pos: Value<RandomAccessIterator<T1>> =
+        Rc::new(RefCell::new(CxxVector::end(ret.clone().bind_lvalue())));
     CxxVector::insert_iterators(
         ret.clone().bind_lvalue(),
-        CxxVector::end(ret.clone().bind_lvalue()),
+        ParameterObject::bind(__pos.as_pointer()),
         a0,
         a1,
         |__dst, __src| T1::construct(__dst, (__src,)),

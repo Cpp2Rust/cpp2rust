@@ -25,8 +25,16 @@ unsafe fn main_0() -> i32 {
     let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
     {
         'loop_: for __begin1 in Iterator::new(
-            RandomAccessIterator::Vec(x.as_mut_ptr()),
-            RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
+            {
+                let mut __v: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(RandomAccessIterator::Vec(x.as_mut_ptr()));
+                __v
+            },
+            {
+                let mut __v: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)));
+                __v
+            },
         ) {
             let c: *mut libc::c_char =
                 &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
@@ -35,8 +43,16 @@ unsafe fn main_0() -> i32 {
     }
     {
         'loop_: for __begin1 in Iterator::new(
-            RandomAccessIterator::Vec(x.as_mut_ptr()),
-            RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
+            {
+                let mut __v: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(RandomAccessIterator::Vec(x.as_mut_ptr()));
+                __v
+            },
+            {
+                let mut __v: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)));
+                __v
+            },
         ) {
             let c: *mut libc::c_char =
                 &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
@@ -45,8 +61,16 @@ unsafe fn main_0() -> i32 {
     }
     {
         'loop_: for __begin1 in Iterator::new(
-            RandomAccessIterator::Vec(x.as_mut_ptr()),
-            RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
+            {
+                let mut __v: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(RandomAccessIterator::Vec(x.as_mut_ptr()));
+                __v
+            },
+            {
+                let mut __v: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)));
+                __v
+            },
         ) {
             let mut c: libc::c_char =
                 (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
@@ -66,8 +90,16 @@ unsafe fn main_0() -> i32 {
     );
     {
         'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((&mut v).bind_lvalue()),
-            CxxVector::end((&mut v).bind_lvalue()),
+            {
+                let mut __v: RandomAccessIterator<*mut i32> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(CxxVector::begin((&mut v).bind_lvalue()));
+                __v
+            },
+            {
+                let mut __v: RandomAccessIterator<*mut i32> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(CxxVector::end((&mut v).bind_lvalue()));
+                __v
+            },
         ) {
             let mut p: *mut i32 =
                 (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());

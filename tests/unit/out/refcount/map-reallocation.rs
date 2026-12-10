@@ -18,12 +18,14 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let __rhs = (*sentinel.borrow());
     ({ (*m.borrow_mut()).subscript(sentinel.as_pointer(), || 0_i32) }).write(__rhs);
-    object!(it, BidirectionalIterator<(Value<i32>, Value<i32>)>, |it| {
-        (it.clone()).write(
+    object!(
+        it,
+        (BidirectionalIterator<(Value<i32>, Value<i32>)>),
+        |it| (it.clone()).write(
             m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&sentinel.as_pointer())),
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&sentinel.as_pointer()))
         )
-    });
+    );
     let mut p: Ptr<i32> = ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
         .as_pointer()
         .upgrade()

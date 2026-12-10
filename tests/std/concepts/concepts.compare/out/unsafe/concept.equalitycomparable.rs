@@ -157,7 +157,7 @@ pub unsafe fn test_3() {
     });
     object!(
         found,
-        RandomAccessIterator<p1_different_types_Meters>,
+        (RandomAccessIterator<p1_different_types_Meters>),
         |found| {
             temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_6: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());

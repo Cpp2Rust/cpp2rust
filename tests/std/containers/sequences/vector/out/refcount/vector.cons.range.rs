@@ -50,7 +50,7 @@ pub fn test_2() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     moves_1.with(|rc| *rc.borrow_mut() = 0);
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_0: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -95,7 +95,7 @@ pub fn test_3() {
     }
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     moves_1.with(|rc| *rc.borrow_mut() = 0);
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_2: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -199,7 +199,7 @@ impl IteratorTraits for p10_input_iterators_Input {
 pub fn test_4() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_4: Value<p10_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<p10_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {

@@ -160,7 +160,7 @@ pub unsafe fn test_0() {
     };
     object!(
         last,
-        RandomAccessIterator<table28_equal_operator_Ticket>,
+        (RandomAccessIterator<table28_equal_operator_Ticket>),
         |last| {
             temporary!(__tmp_10: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
             temporary!(__tmp_11: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());

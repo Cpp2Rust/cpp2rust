@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
+    object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
@@ -16,9 +16,9 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
+    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
         .write(CxxVector::begin((src.as_pointer()).bind_lvalue())));
-    object!(dst, CxxVector<i32>, |dst| {
+    object!(dst, (CxxVector<i32>), |dst| {
         MoveConstructible::move_constructor((dst.clone()), (src.as_pointer()).bind_rvalue())
     });
     assert!(
@@ -33,7 +33,7 @@ pub fn test_0() {
     );
 }
 pub fn test_1() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
+    object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
@@ -42,10 +42,10 @@ pub fn test_1() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(dst, CxxVector<i32>, |dst| {
+    object!(dst, (CxxVector<i32>), |dst| {
         DefaultConstructible::default_constructor((dst.clone()))
     });
-    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
+    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
         .write(CxxVector::begin((src.as_pointer()).bind_lvalue())));
     MoveAssignable::move_assign(
         (dst.as_pointer()).bind_lvalue().as_pointer(),
@@ -64,7 +64,7 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(a, CxxVector<i32>, |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
@@ -73,7 +73,7 @@ pub fn test_2() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, CxxVector<i32>, |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([3,])))).decay(),
@@ -82,9 +82,9 @@ pub fn test_2() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(it_a, RandomAccessIterator<i32>, |it_a| (it_a.clone())
+    object!(it_a, (RandomAccessIterator<i32>), |it_a| (it_a.clone())
         .write(CxxVector::begin((a.as_pointer()).bind_lvalue())));
-    object!(it_b, RandomAccessIterator<i32>, |it_b| (it_b.clone())
+    object!(it_b, (RandomAccessIterator<i32>), |it_b| (it_b.clone())
         .write(CxxVector::begin((b.as_pointer()).bind_lvalue())));
     Swappable::swap(
         (a.as_pointer()).bind_lvalue(),

@@ -129,7 +129,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((((((r1) + (r2)) + (r3)) + (r4)) + (r5)) == (56)));
     let mut values: [i32; 4] = [1, 7, 7, 3];
-    object!(max, *mut i32, |max| {
+    object!(max, (*mut i32), |max| {
         temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
         {
