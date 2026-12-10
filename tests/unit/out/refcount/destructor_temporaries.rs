@@ -18,6 +18,8 @@ thread_local!(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -48,6 +50,8 @@ impl Destructible for S {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]

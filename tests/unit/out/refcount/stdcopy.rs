@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Degrees {
@@ -38,15 +39,17 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
+                object!(__value, i32, |__this| ConvertibleTo::convert(
+                    LvalueRef::<i32>::bind(
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
-                    );
-                    __lhs.write((__arg0.read()));
-                };
+                            .as_pointer()
+                    ),
+                    __this
+                ));
+                MoveAssignable::move_assign(
+                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
+                    __value.as_pointer().bind_rvalue(),
+                );
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
             }
@@ -78,15 +81,17 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
+                object!(__value, i64, |__this| ConvertibleTo::convert(
+                    LvalueRef::<i32>::bind(
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
-                    );
-                    __lhs.write(((__arg0.read()) as i64));
-                };
+                            .as_pointer()
+                    ),
+                    __this
+                ));
+                MoveAssignable::move_assign(
+                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
+                    __value.as_pointer().bind_rvalue(),
+                );
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
             }
@@ -128,21 +133,17 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
+                object!(__value, Degrees, |__this| ConvertibleTo::convert(
+                    LvalueRef::<i32>::bind(
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
-                    );
-                    let __rhs = {
-                        let __v: Value<Degrees> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Degrees::constructor_1(__v.as_pointer(), (__arg0.read()));
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    };
-                    __lhs.write(__rhs);
-                };
+                            .as_pointer()
+                    ),
+                    __this
+                ));
+                MoveAssignable::move_assign(
+                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
+                    __value.as_pointer().bind_rvalue(),
+                );
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
             }
@@ -183,15 +184,17 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
+                object!(__value, f64, |__this| ConvertibleTo::convert(
+                    LvalueRef::<i64>::bind(
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
-                    );
-                    __lhs.write(((__arg0.read()) as f64));
-                };
+                            .as_pointer()
+                    ),
+                    __this
+                ));
+                MoveAssignable::move_assign(
+                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
+                    __value.as_pointer().bind_rvalue(),
+                );
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
             }

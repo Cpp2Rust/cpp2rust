@@ -13,7 +13,8 @@ thread_local!(
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct S {
@@ -45,7 +46,8 @@ impl Destructible for S {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3)]

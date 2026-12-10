@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Pointers {
     pub x1: *mut i32,
     pub x2: *const i32,
@@ -21,7 +22,8 @@ pub struct Pointers {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct SmallArrays {
     pub a: [i32; 32],
     pub f: Option<unsafe fn(i32) -> i32>,
@@ -31,7 +33,8 @@ pub struct SmallArrays {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct BigArray {
     pub a: [i32; 33],
 }

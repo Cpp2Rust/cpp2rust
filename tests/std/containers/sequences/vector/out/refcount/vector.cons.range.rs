@@ -16,8 +16,10 @@ thread_local!(
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<(Value<i32>, Value<i32>) >>)]
 #[constructor(constructor_3, LvalueRef<Const<Foo >>)]
 #[constructor(constructor_4, RvalueRef<Foo >)]
 #[byte_size(4)]
@@ -57,10 +59,6 @@ pub fn test_2() {
             CxxVector::end((v.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((5) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return.clone(), (__arg0.read()));
-            },
         );
     });
     assert!(
@@ -95,10 +93,6 @@ pub fn test_3() {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
             src.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(
@@ -113,7 +107,8 @@ pub fn test_3() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p10_input_iterators_Input {
     #[offset(0)]
@@ -181,10 +176,6 @@ pub fn test_4() {
             (p10_input_iterators_Input {
                 p: src.decay().offset((5) as isize),
             }),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return.clone(), (__arg0.read()));
-            },
         );
     });
     assert!(

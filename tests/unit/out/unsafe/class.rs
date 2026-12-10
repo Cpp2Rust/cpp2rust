@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -47,7 +48,8 @@ impl Pair {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Route {
     pub path: Pair,
     pub cost: f64,
@@ -62,7 +64,8 @@ impl Route {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Counter {
     pub v: i32,
     pub calls: i32,
@@ -84,7 +87,8 @@ operators!(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Tally {
     pub calls: i32,
 }

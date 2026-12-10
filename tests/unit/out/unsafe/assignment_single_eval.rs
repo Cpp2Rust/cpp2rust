@@ -737,21 +737,24 @@ pub unsafe fn test_reference_members_9() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Slot_6 {
     pub value: *mut u32,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Slot_8 {
     pub value: *mut i16,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Slot_10 {
     pub value: *mut i32,
 }
@@ -796,7 +799,8 @@ pub unsafe fn test_pointer_elements_11() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Holder_12 {
     pub p: *mut i32,
 }
@@ -822,7 +826,8 @@ pub unsafe fn test_reference_pointer_13() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Node_14 {
     pub link: *mut *mut Node_14,
 }
@@ -889,28 +894,32 @@ pub unsafe fn test_reference_subfields_18() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Index_16 {
     pub value: u32,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Slot_17 {
     pub ref_: *mut Index_16,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Index_19 {
     pub value: i16,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Slot_20 {
     pub ref_: *mut Index_19,
 }
@@ -950,14 +959,16 @@ pub unsafe fn observe_24(mut assigned: i32, mut stored: *const i32) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct GlobalRecord_Inner {
     pub value: i32,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
 }
@@ -1198,14 +1209,16 @@ static mut flag_31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsa
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Record_32 {
     pub value: i32,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Link_33 {
     pub next: *mut Link_33,
 }
@@ -1214,7 +1227,8 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
     pub unsafe fn get_1_0(this: *mut Self) -> *mut u32 {
@@ -1415,7 +1429,8 @@ pub static mut global_rows_46: std::cell::LazyCell<[[u32; 2]; 2]> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct IndexedMember {
     pub key: i32,
     pub value: u32,
@@ -1652,7 +1667,8 @@ pub static mut scoped_pointers_53: std::cell::LazyCell<[*mut u32; 1]> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct PointerSelector {
     pub ptr: *mut u32,
 }
@@ -1890,7 +1906,8 @@ pub unsafe fn test_stable_containers_58() {
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Counts_59 {
     pub counts: CxxVector<u32>,
@@ -1903,7 +1920,8 @@ impl Counts_59 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Pair_60 {
     pub u: u32,
     pub f: i32,
@@ -2181,14 +2199,16 @@ unsafe fn main_0() -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Index_62 {
     pub value: i32,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Owner_63 {
     pub values: [i32; 2],
     pub index: i32,

@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct S {
     pub a: i32,
@@ -29,7 +30,8 @@ impl Default for S {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 pub struct Declared {
     pub v: i32,
 }
@@ -37,7 +39,8 @@ impl Declared {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
     pub items: [S; 2],
@@ -60,7 +63,8 @@ pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct FromStatic {
     pub v: i32,

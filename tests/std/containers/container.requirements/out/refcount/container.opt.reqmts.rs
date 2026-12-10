@@ -87,7 +87,8 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p4_less_than_comparable_elements_Key {
     #[offset(0)]
@@ -188,7 +189,8 @@ pub fn test_1() {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p4_user_three_way_elements_Version {
     #[offset(0)]

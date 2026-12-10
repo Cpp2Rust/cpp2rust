@@ -1,13 +1,17 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::any::TypeId;
 use std::cell::RefCell;
+use std::ffi::c_void;
 use std::marker::PhantomData;
 use std::mem::MaybeUninit;
 use std::rc::Rc;
 
+use crate::overload::Table;
 use crate::{
-    ArgRepr, AsPointer, BindTo, BindToUnsafe, ByteRepr, Const, Constructor, ConstructorUnsafe,
+    AnyPtr, ArgRepr, AsPointer, BindTo, BindToUnsafe, ByteRepr, Const, ConstructibleFrom,
+    ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, Conversions, ConversionsUnsafe,
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
     Cpp17Allocator, Cpp17AllocatorUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
@@ -269,15 +273,12 @@ impl<
         Self::insert_one(this, pos, value)
     }
 
-    // Inserts the elements of [first, last), each constructed by construct
-    // from the element that the iterator points to.
     // TODO: construct the elements through A::construct.
     pub fn insert_iterators<I: CppInputIterator<U> + IteratorTraits, U: ByteRepr>(
         this: LvalueRef<Self>,
         pos: RandomAccessIterator<T>,
         first: I,
         last: I,
-        construct: impl FnMut(Ptr<T>, Ptr<U>),
     ) -> RandomAccessIterator<T>
     where
         I::IteratorCategory: RangeInsertion<T, A, I, U>,
@@ -289,7 +290,6 @@ impl<
             p,
             first,
             last,
-            construct,
         );
         RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
     }
@@ -871,6 +871,40 @@ impl<T: 'static, A: 'static> FnPtrArg for CxxVector<T, A> {
     }
 }
 
+impl<T: 'static, A: 'static> Conversions for CxxVector<T, A>
+where
+    Self: CopyAssignable + Destructible + ZeroInitialization,
+{
+    fn table() -> Table<AnyPtr> {
+        Table {
+            id: TypeId::of::<Self>(),
+            name: "CxxVector",
+            arithmetic: None,
+            storage: || Ptr::alloc(Self::zero_init()).to_any(),
+            release: |ptr| {
+                let object = ptr.downcast::<Self>();
+                Self::destroy(object.clone());
+                object.delete()
+            },
+            copy: |dst, src| {
+                Self::copy_assign(
+                    dst.downcast::<Self>(),
+                    LvalueRef::bind(src.downcast::<Self>()),
+                );
+            },
+            move_from: |dst, src| {
+                Self::move_assign(
+                    dst.downcast::<Self>(),
+                    RvalueRef::bind(src.downcast::<Self>()),
+                );
+            },
+            constructors: Vec::new(),
+            conversion_functions: Vec::new(),
+            qualification_of: None,
+        }
+    }
+}
+
 impl<T: 'static, A: 'static> CxxVector<T, A> {
     fn allocator(this: LvalueRef<Self>) -> Ptr<A> {
         let this = this.as_pointer();
@@ -1441,7 +1475,6 @@ impl<
         pos: RandomAccessIteratorUnsafe<T>,
         first: I,
         last: I,
-        construct: impl FnMut(*mut T, *const U),
     ) -> RandomAccessIteratorUnsafe<T>
     where
         I::IteratorCategory: RangeInsertionUnsafe<T, A, I, U>,
@@ -1454,7 +1487,6 @@ impl<
                 p,
                 first,
                 last,
-                construct,
             );
             RandomAccessIteratorUnsafe::Vec((*this).start.add(p))
         }
@@ -2197,6 +2229,40 @@ impl<T: 'static, A: 'static> FnPtrArg for CxxVectorUnsafe<T, A> {
     }
 }
 
+impl<T: 'static, A: 'static> ConversionsUnsafe for CxxVectorUnsafe<T, A>
+where
+    Self: CopyAssignableUnsafe + DestructibleUnsafe + ZeroInitializationUnsafe,
+{
+    fn table() -> Table<*mut c_void> {
+        Table {
+            id: TypeId::of::<Self>(),
+            name: "CxxVectorUnsafe",
+            arithmetic: None,
+            storage: || Box::into_raw(Box::new(unsafe { Self::zero_init() })).cast(),
+            release: |ptr| unsafe {
+                let object = ptr.cast::<Self>();
+                Self::destroy(object);
+                drop(Box::from_raw(object));
+            },
+            copy: |dst, src| unsafe {
+                Self::copy_assign(
+                    dst.cast::<Self>(),
+                    LvalueRefUnsafe::bind(src.cast::<Self>()),
+                );
+            },
+            move_from: |dst, src| unsafe {
+                Self::move_assign(
+                    dst.cast::<Self>(),
+                    RvalueRefUnsafe::bind(src.cast::<Self>()),
+                );
+            },
+            constructors: Vec::new(),
+            conversion_functions: Vec::new(),
+            qualification_of: None,
+        }
+    }
+}
+
 impl<T, A> CxxVectorUnsafe<T, A> {
     unsafe fn set(this: LvalueRefUnsafe<Self>, start: *mut T, len: usize, cap: usize) {
         let this = this.as_ptr();
@@ -2480,29 +2546,22 @@ fn checked_element<T>(start: &Ptr<T>, len: usize, n: usize) -> Ptr<T> {
 // with no reallocations, and from a range of input iterators one element at a
 // time.
 pub trait RangeInsertion<T: 'static, A: 'static, I, U> {
-    fn insert(
-        this: LvalueRef<CxxVector<T, A>>,
-        pos: usize,
-        first: I,
-        last: I,
-        construct: impl FnMut(Ptr<T>, Ptr<U>),
-    );
+    fn insert(this: LvalueRef<CxxVector<T, A>>, pos: usize, first: I, last: I);
 }
 
 impl<
-    T: Cpp17MoveInsertable<A> + MoveAssignable + Destructible + ZeroInitialization + ByteRepr,
+    T: ConstructibleFrom<(LvalueRef<Const<U>>,)>
+        + Cpp17MoveInsertable<A>
+        + MoveAssignable
+        + Destructible
+        + ZeroInitialization
+        + ByteRepr,
     A: Cpp17Allocator<ValueType = T, SizeType = usize>,
     I: CppInputIterator<U>,
     U: ByteRepr,
 > RangeInsertion<T, A, I, U> for InputIteratorTag
 {
-    fn insert(
-        this: LvalueRef<CxxVector<T, A>>,
-        pos: usize,
-        first: I,
-        last: I,
-        mut construct: impl FnMut(Ptr<T>, Ptr<U>),
-    ) {
+    fn insert(this: LvalueRef<CxxVector<T, A>>, pos: usize, first: I, last: I) {
         let this = this.as_pointer();
         let it: Value<I> = Rc::new(RefCell::new(first));
         let last: Value<I> = Rc::new(RefCell::new(last));
@@ -2514,7 +2573,7 @@ impl<
             let from =
                 Indirection::indirection(LvalueRef::<Const<I>>::bind(it.as_pointer())).as_pointer();
             CxxVector::<T, A>::insert_with(LvalueRef::bind(this.clone()), pos + k, 1, |dst| {
-                construct(dst, from.clone())
+                T::construct(dst, (LvalueRef::bind(from.clone()),))
             });
             PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
             k += 1;
@@ -2524,19 +2583,18 @@ impl<
 
 impl<
     C: ForwardIteratorCategory,
-    T: Cpp17MoveInsertable<A> + MoveAssignable + Destructible + ZeroInitialization + ByteRepr,
+    T: ConstructibleFrom<(LvalueRef<Const<U>>,)>
+        + Cpp17MoveInsertable<A>
+        + MoveAssignable
+        + Destructible
+        + ZeroInitialization
+        + ByteRepr,
     A: Cpp17Allocator<ValueType = T, SizeType = usize>,
     I: CppInputIterator<U>,
     U: ByteRepr,
 > RangeInsertion<T, A, I, U> for C
 {
-    fn insert(
-        this: LvalueRef<CxxVector<T, A>>,
-        pos: usize,
-        first: I,
-        last: I,
-        mut construct: impl FnMut(Ptr<T>, Ptr<U>),
-    ) {
+    fn insert(this: LvalueRef<CxxVector<T, A>>, pos: usize, first: I, last: I) {
         let it: Value<I> = Rc::new(RefCell::new(first));
         let last: Value<I> = Rc::new(RefCell::new(last));
         let mut from = Vec::new();
@@ -2551,7 +2609,7 @@ impl<
         }
         let mut from = from.into_iter();
         CxxVector::<T, A>::insert_with(this, pos, from.len(), |dst| {
-            construct(dst, from.next().unwrap())
+            T::construct(dst, (LvalueRef::bind(from.next().unwrap()),))
         });
     }
 }
@@ -2560,17 +2618,12 @@ pub trait RangeInsertionUnsafe<T, A, I, U> {
     /// # Safety
     /// `this` points to a live vector, `pos` is at most its length, and
     /// `[first, last)` is a range of live objects outside of it.
-    unsafe fn insert(
-        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
-        pos: usize,
-        first: I,
-        last: I,
-        construct: impl FnMut(*mut T, *const U),
-    );
+    unsafe fn insert(this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>, pos: usize, first: I, last: I);
 }
 
 impl<
-    T: Cpp17MoveInsertableUnsafe<A>
+    T: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<U>>,)>
+        + Cpp17MoveInsertableUnsafe<A>
         + MoveAssignableUnsafe
         + DestructibleUnsafe
         + ZeroInitializationUnsafe,
@@ -2579,13 +2632,7 @@ impl<
     U,
 > RangeInsertionUnsafe<T, A, I, U> for InputIteratorTag
 {
-    unsafe fn insert(
-        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
-        pos: usize,
-        first: I,
-        last: I,
-        mut construct: impl FnMut(*mut T, *const U),
-    ) {
+    unsafe fn insert(this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>, pos: usize, first: I, last: I) {
         let this = this.as_ptr();
         unsafe {
             let mut it = first;
@@ -2602,7 +2649,7 @@ impl<
                     LvalueRefUnsafe::bind(this),
                     pos + k,
                     1,
-                    |dst| construct(dst, from),
+                    |dst| T::construct(dst, (LvalueRefUnsafe::bind(from),)),
                 );
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
                 k += 1;
@@ -2613,7 +2660,8 @@ impl<
 
 impl<
     C: ForwardIteratorCategory,
-    T: Cpp17MoveInsertableUnsafe<A>
+    T: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<U>>,)>
+        + Cpp17MoveInsertableUnsafe<A>
         + MoveAssignableUnsafe
         + DestructibleUnsafe
         + ZeroInitializationUnsafe,
@@ -2622,13 +2670,7 @@ impl<
     U,
 > RangeInsertionUnsafe<T, A, I, U> for C
 {
-    unsafe fn insert(
-        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
-        pos: usize,
-        first: I,
-        last: I,
-        mut construct: impl FnMut(*mut T, *const U),
-    ) {
+    unsafe fn insert(this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>, pos: usize, first: I, last: I) {
         unsafe {
             let mut it = first;
             let mut from = Vec::new();
@@ -2647,7 +2689,7 @@ impl<
             }
             let mut from = from.into_iter();
             CxxVectorUnsafe::<T, A>::insert_with(this, pos, from.len(), |dst| {
-                construct(dst, from.next().unwrap())
+                T::construct(dst, (LvalueRefUnsafe::bind(from.next().unwrap()),))
             });
         }
     }

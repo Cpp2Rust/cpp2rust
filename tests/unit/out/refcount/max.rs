@@ -30,7 +30,8 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Bag >>)]
 #[byte_size(4)]

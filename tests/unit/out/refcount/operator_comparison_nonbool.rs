@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct X {
     #[offset(0)]
@@ -133,7 +134,8 @@ pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Result {
     #[offset(0)]
@@ -141,7 +143,8 @@ pub struct Result {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Custom {
     #[offset(0)]
@@ -156,7 +159,8 @@ impl Custom {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Mixed {
     #[offset(0)]
@@ -198,8 +202,10 @@ operators!(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRef<Const<MyBool >>, bool )]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
@@ -254,7 +260,8 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Boolish {
     #[offset(0)]
@@ -327,8 +334,9 @@ pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[is_three_way_comparable]
 #[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(Conversions)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRef<Const<RefBool >>, bool )]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
@@ -390,7 +398,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct RefInt {
     #[offset(0)]

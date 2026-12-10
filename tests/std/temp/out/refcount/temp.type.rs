@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p2_6_pointer_to_member_argument_HasTwoInts {
     #[offset(0)]
@@ -21,7 +22,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_
 {}
@@ -30,7 +32,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_
 {}
@@ -39,7 +42,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {}
 pub fn test_3() {

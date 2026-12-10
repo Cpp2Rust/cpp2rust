@@ -11,7 +11,8 @@ pub fn f_0(list: ParameterObject<CxxInitializerList<i32>>) {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -21,7 +22,8 @@ pub struct Pair {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Holder {
@@ -43,7 +45,8 @@ pub fn sum_1(p: Ptr<Pair>) -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Seven {

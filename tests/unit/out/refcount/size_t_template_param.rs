@@ -12,7 +12,8 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, Pointer<Const<u64 >>)]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
@@ -27,7 +28,8 @@ impl PtrCtor_unsigned_long_ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, LvalueRef<Const<u64 >>)]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {

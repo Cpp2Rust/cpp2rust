@@ -14,8 +14,10 @@ pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>, bool , explicit)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
@@ -65,8 +67,10 @@ pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>, bool , explicit)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }

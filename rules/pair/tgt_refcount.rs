@@ -117,8 +117,14 @@ fn f23<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer(),));
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_rvalue(),),
+    );
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_rvalue(),),
+    );
 }
 
 fn f24<
@@ -130,36 +136,66 @@ fn f24<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer(),));
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue_const(),),
+    );
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue_const(),),
+    );
 }
 
 fn f25<
-    T1: AssignableFrom<LvalueRef<Const<T3>>>,
-    T2: AssignableFrom<LvalueRef<Const<T4>>>,
+    T1: ZeroInitialization + MoveAssignable,
+    T2: ZeroInitialization + MoveAssignable,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
     a0: &mut (Value<T1>, Value<T2>),
     a1: (Value<T3>, Value<T4>),
-) -> &mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer());
+) -> &mut (Value<T1>, Value<T2>)
+where
+    LvalueRef<Const<T3>>: ConvertibleTo<T1>,
+    LvalueRef<Const<T4>>: ConvertibleTo<T2>,
+{
+    object!(__first, T1, |__this| ConvertibleTo::convert(
+        LvalueRef::<Const<T3>>::bind(a1.0.as_pointer()),
+        __this
+    ));
+    object!(__second, T2, |__this| ConvertibleTo::convert(
+        LvalueRef::<Const<T4>>::bind(a1.1.as_pointer()),
+        __this
+    ));
+    MoveAssignable::move_assign(a0.0.as_pointer(), __first.as_pointer().bind_rvalue());
+    MoveAssignable::move_assign(a0.1.as_pointer(), __second.as_pointer().bind_rvalue());
     a0
 }
 
 fn f26<
     'a,
-    T1: AssignableFrom<RvalueRef<T3>>,
-    T2: AssignableFrom<RvalueRef<T4>>,
+    T1: ZeroInitialization + MoveAssignable,
+    T2: ZeroInitialization + MoveAssignable,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T3>, Value<T4>),
-) -> &'a mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer());
+) -> &'a mut (Value<T1>, Value<T2>)
+where
+    RvalueRef<T3>: ConvertibleTo<T1>,
+    RvalueRef<T4>: ConvertibleTo<T2>,
+{
+    object!(__first, T1, |__this| ConvertibleTo::convert(
+        RvalueRef::<T3>::bind(a1.0.as_pointer()),
+        __this
+    ));
+    object!(__second, T2, |__this| ConvertibleTo::convert(
+        RvalueRef::<T4>::bind(a1.1.as_pointer()),
+        __this
+    ));
+    MoveAssignable::move_assign(a0.0.as_pointer(), __first.as_pointer().bind_rvalue());
+    MoveAssignable::move_assign(a0.1.as_pointer(), __second.as_pointer().bind_rvalue());
     a0
 }
 
@@ -194,8 +230,14 @@ fn f34<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer(),));
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue(),),
+    );
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue(),),
+    );
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(

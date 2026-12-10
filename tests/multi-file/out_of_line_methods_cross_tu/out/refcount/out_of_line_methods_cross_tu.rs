@@ -10,6 +10,8 @@ use std::rc::{Rc, Weak};
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -20,7 +22,8 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -31,6 +34,8 @@ impl M {}
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(16)]
 pub struct D {
     #[offset(0)]
@@ -45,7 +50,8 @@ pub trait Base {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
@@ -54,7 +60,8 @@ pub struct Derived {
 impl Derived {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]

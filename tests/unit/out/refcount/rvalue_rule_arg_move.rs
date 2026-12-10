@@ -14,7 +14,8 @@ thread_local!(
 );
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Elem >>)]
 #[constructor(constructor_3, RvalueRef<Elem >)]

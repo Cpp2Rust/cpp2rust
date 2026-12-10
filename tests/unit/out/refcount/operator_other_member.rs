@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Static {}
 impl Static {
@@ -18,7 +19,10 @@ impl Static {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
+#[conversion_function(to_i32, LvalueRef<Const<S >>, i32 )]
+#[conversion_function(to_bool, LvalueRef<Const<S >>, bool , explicit)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]

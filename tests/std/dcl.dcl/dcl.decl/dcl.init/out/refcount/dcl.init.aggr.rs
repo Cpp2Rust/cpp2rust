@@ -13,7 +13,8 @@ thread_local!(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p4_2_elements_from_initializer_clauses_S >>)]
 #[byte_size(4)]
@@ -41,7 +42,8 @@ impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Pair {
@@ -60,7 +62,8 @@ impl p4_2_elements_from_initializer_clauses_Pair {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Mixed {
@@ -78,7 +81,8 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(12)]
 pub struct p4_2_elements_from_initializer_clauses_Outer {
@@ -97,7 +101,8 @@ impl p4_2_elements_from_initializer_clauses_Outer {
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Holder {
@@ -351,7 +356,8 @@ thread_local!(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S >>)]
 #[byte_size(4)]
@@ -379,7 +385,8 @@ impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_array_elements_from_initializer_clauses_Pair {
@@ -398,7 +405,8 @@ impl p4_2_array_elements_from_initializer_clauses_Pair {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
@@ -553,7 +561,8 @@ thread_local!(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S >>)]
 #[byte_size(4)]
@@ -581,7 +590,8 @@ impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p5_2_remaining_elements_from_empty_list_Pair {

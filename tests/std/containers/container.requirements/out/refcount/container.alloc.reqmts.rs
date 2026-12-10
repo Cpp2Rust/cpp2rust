@@ -21,7 +21,8 @@ thread_local!(
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Cpp17Allocator)]
 #[value_type(i32)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[byte_size(4)]
@@ -312,7 +313,8 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Cpp17Allocator)]
 #[value_type(i32)]
 #[is_always_equal]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
@@ -389,6 +391,8 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
 #[value_type(i32)]
 #[is_always_equal]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {

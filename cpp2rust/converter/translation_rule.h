@@ -95,8 +95,7 @@ struct GenericCallFragment {
 
 struct Bound {
   std::string trait_name;
-  std::vector<unsigned> args;     // the generics that are its arguments
-  std::vector<std::string> types; // its arguments, as written
+  std::vector<unsigned> args;
 };
 
 // Whether pred holds for a fragment of body, or for one nested in them.

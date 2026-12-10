@@ -42,7 +42,8 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct ordering_Key {
     pub v: i32,
 }

@@ -6,6 +6,7 @@
 
 use std::cmp::Ordering;
 
+use crate::overload::{ConvertibleTo, ConvertibleToUnsafe};
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RemoveCvref};
 use crate::reinterpret::ByteRepr;
@@ -15,13 +16,21 @@ use crate::{
     WEAK_ORDERING_LESS, WeakOrdering, ZeroInitializationUnsafe,
 };
 
+pub trait BooleanTestable: ConvertibleTo<bool> {}
+
+impl<T: ConvertibleTo<bool>> BooleanTestable for T {}
+
+pub trait BooleanTestableUnsafe: ConvertibleToUnsafe<bool> {}
+
+impl<T: ConvertibleToUnsafe<bool>> BooleanTestableUnsafe for T {}
+
 pub trait LessThanComparable<
     U: ByteRepr = Self,
     L: RemoveCvref<Type = Self> = LvalueRef<Const<Self>>,
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type Result;
+    type Result: BooleanTestable;
 
     fn less(__return: Ptr<Self::Result>, a: L, b: R);
     fn is_less(a: L, b: R) -> bool;
@@ -33,7 +42,7 @@ pub trait LessThanComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ZeroInitializationUnsafe + Sized
 {
-    type Result;
+    type Result: BooleanTestableUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -50,7 +59,7 @@ pub trait Cpp17EqualityComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type EqualResult;
+    type EqualResult: BooleanTestable;
 
     fn equal(__return: Ptr<Self::EqualResult>, a: L, b: R);
     fn is_equal(a: L, b: R) -> bool;
@@ -62,7 +71,7 @@ pub trait Cpp17EqualityComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ZeroInitializationUnsafe + Sized
 {
-    type EqualResult;
+    type EqualResult: BooleanTestableUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -79,7 +88,7 @@ pub trait NotEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type NotEqualResult;
+    type NotEqualResult: BooleanTestable;
 
     fn not_equal(__return: Ptr<Self::NotEqualResult>, a: L, b: R);
     fn is_not_equal(a: L, b: R) -> bool;
@@ -91,7 +100,7 @@ pub trait NotEqualComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ZeroInitializationUnsafe + Sized
 {
-    type NotEqualResult;
+    type NotEqualResult: BooleanTestableUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -808,7 +817,7 @@ pub trait GreaterThanComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterResult;
+    type GreaterResult: BooleanTestable;
 
     fn greater(__return: Ptr<Self::GreaterResult>, a: L, b: R);
     fn is_greater(a: L, b: R) -> bool;
@@ -820,7 +829,7 @@ pub trait GreaterThanComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ZeroInitializationUnsafe + Sized
 {
-    type GreaterResult;
+    type GreaterResult: BooleanTestableUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -837,7 +846,7 @@ pub trait LessEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type LessEqualResult;
+    type LessEqualResult: BooleanTestable;
 
     fn less_equal(__return: Ptr<Self::LessEqualResult>, a: L, b: R);
     fn is_less_equal(a: L, b: R) -> bool;
@@ -849,7 +858,7 @@ pub trait LessEqualComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ZeroInitializationUnsafe + Sized
 {
-    type LessEqualResult;
+    type LessEqualResult: BooleanTestableUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -866,7 +875,7 @@ pub trait GreaterEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterEqualResult;
+    type GreaterEqualResult: BooleanTestable;
 
     fn greater_equal(__return: Ptr<Self::GreaterEqualResult>, a: L, b: R);
     fn is_greater_equal(a: L, b: R) -> bool;
@@ -878,7 +887,7 @@ pub trait GreaterEqualComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ZeroInitializationUnsafe + Sized
 {
-    type GreaterEqualResult;
+    type GreaterEqualResult: BooleanTestableUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to

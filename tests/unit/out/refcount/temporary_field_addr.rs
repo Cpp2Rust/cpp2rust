@@ -10,7 +10,8 @@ use std::rc::{Rc, Weak};
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Inner {
@@ -27,7 +28,8 @@ impl Inner {
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(56)]
 pub struct Outer {

@@ -13,6 +13,8 @@ use std::rc::Rc;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
 #[value_type(i32)]
 #[is_always_equal]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
@@ -37,6 +39,8 @@ impl TestAllocator_int_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
 #[value_type(f64)]
 #[is_always_equal]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut f64 {
@@ -251,10 +255,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u32, CxxAllocator<u32>>::end((v9).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v9).bind_lvalue_const())) == (3_usize)));
@@ -270,10 +270,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u64, CxxAllocator<u64>>::end((v10).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as u64));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v10).bind_lvalue_const())) == (3_usize)));
@@ -289,10 +285,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<i32, CxxAllocator<i32>>::end((v11).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as i32));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v11).bind_lvalue_const())) == (3_usize)));
@@ -309,10 +301,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u32, CxxAllocator<u32>>::end((v12).bind_lvalue()),
             src1.as_ptr(),
             src1.as_ptr().add(src1.len()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v12).bind_lvalue_const())) == (3_usize)));
@@ -331,10 +319,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u8, CxxAllocator<u8>>::end((v13).bind_lvalue()),
             start,
             start.offset((len) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v13).bind_lvalue_const())) == (5_usize)));

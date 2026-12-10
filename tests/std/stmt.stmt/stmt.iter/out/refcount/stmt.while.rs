@@ -16,8 +16,10 @@ thread_local!(
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>, bool , explicit)]
 #[byte_size(4)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
@@ -72,8 +74,10 @@ thread_local!(
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>, bool , explicit)]
 #[byte_size(4)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]

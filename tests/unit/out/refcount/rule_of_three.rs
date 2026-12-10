@@ -19,8 +19,9 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Constructors,
+    Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
 #[byte_size(20)]

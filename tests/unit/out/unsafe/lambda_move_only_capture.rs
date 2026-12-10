@@ -8,7 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultConstructible, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultConstructible, Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<Owner >)]
 pub struct Owner {

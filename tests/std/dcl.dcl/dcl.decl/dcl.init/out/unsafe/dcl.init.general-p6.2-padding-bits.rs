@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct p6_2_zero_initialized_padding_Padded {
     pub letter: libc::c_char,
     pub number: i32,
@@ -18,7 +19,8 @@ pub struct p6_2_zero_initialized_padding_Padded {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct p6_2_zero_initialized_padding_TailPadded {
     pub number: i32,
     pub letter: libc::c_char,
@@ -26,7 +28,8 @@ pub struct p6_2_zero_initialized_padding_TailPadded {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct p6_2_zero_initialized_padding_HoldsPadded {
     pub letter: libc::c_char,
     pub inner: p6_2_zero_initialized_padding_Padded,

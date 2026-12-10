@@ -8,8 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
 pub struct p1_constructible_from_Meters {
     #[offset(0)]
@@ -22,7 +23,9 @@ impl p1_constructible_from_Meters {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
+#[conversion_function(to_i32, LvalueRef<Const<p1_constructible_from_Ratio >>, i32 , explicit)]
 #[byte_size(8)]
 pub struct p1_constructible_from_Ratio {
     #[offset(0)]
@@ -52,20 +55,14 @@ pub fn test_0() {
         converted,
         ((Value<p1_constructible_from_Meters>, Value<i32>)),
         |converted| {
-            {
-                let (__return, (__arg0,)) = (
-                    (converted.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*source.borrow()).0.as_pointer(),),
-                );
-                p1_constructible_from_Meters::constructor_1(__return.clone(), (__arg0.read()));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (converted.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*source.borrow()).1.as_pointer(),),
-                );
-                __return.write(({ p1_constructible_from_Ratio::to_i32((__arg0).clone()) }));
-            };
+            ConstructibleFrom::construct(
+                (converted.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_lvalue(),),
+            );
+            ConstructibleFrom::construct(
+                (converted.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_lvalue(),),
+            );
         }
     );
     assert!(
@@ -77,7 +74,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<p1_copy_constructible_NonConstCopy >)]
 #[byte_size(4)]

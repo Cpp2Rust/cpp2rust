@@ -11,6 +11,8 @@ use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
 #[value_type(i32)]
 #[is_always_equal]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
@@ -26,6 +28,8 @@ impl TestAllocator_int_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
 #[value_type(f64)]
 #[is_always_equal]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
@@ -366,10 +370,6 @@ fn main_0() -> i32 {
             CxxVector::end((v9.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((__arg0.read()));
-            },
         );
     });
     assert!((CxxVector::size((v9.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -385,10 +385,6 @@ fn main_0() -> i32 {
             CxxVector::end((v10.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((__arg0.read()) as u64));
-            },
         );
     });
     assert!((CxxVector::size((v10.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -404,10 +400,6 @@ fn main_0() -> i32 {
             CxxVector::end((v11.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((__arg0.read()) as i32));
-            },
         );
     });
     assert!((CxxVector::size((v11.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -424,10 +416,6 @@ fn main_0() -> i32 {
             CxxVector::end((v12.clone()).bind_lvalue()),
             src1.decay(),
             src1.decay().to_end(),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((__arg0.read()));
-            },
         );
     });
     assert!((CxxVector::size((v12.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -447,10 +435,6 @@ fn main_0() -> i32 {
             CxxVector::end((v13.clone()).bind_lvalue()),
             (start).clone(),
             start.offset((len) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((__arg0.read()));
-            },
         );
     });
     assert!((CxxVector::size((v13.as_pointer()).bind_lvalue_const()) == 5_usize));

@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct S {
     pub x: i32,
 }
@@ -22,7 +23,8 @@ pub unsafe fn copy_0(copy_vector: ParameterObject<CxxVector<i32>>) {
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Foo {
     pub a: CxxVector<i32>,
@@ -37,7 +39,8 @@ impl Foo {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Wrapped {
     pub v: i32,
@@ -212,10 +215,6 @@ unsafe fn main_0() -> i32 {
         },
         CxxVector::begin((&mut src).bind_lvalue()),
         CxxVector::end((&mut src).bind_lvalue()),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write((*__arg0));
-        },
     );
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (11_usize)));
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) == (21)));
@@ -578,10 +577,6 @@ unsafe fn main_0() -> i32 {
                 },
                 ints.as_mut_ptr(),
                 ints.as_mut_ptr().offset((3) as isize),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    __return.write(((*__arg0) as i64));
-                },
             )
         };
         assert!(
@@ -607,10 +602,6 @@ unsafe fn main_0() -> i32 {
             },
             CxxVector::begin((&mut more).bind_lvalue()),
             CxxVector::end((&mut more).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as i64));
-            },
         );
         assert!(
             ((CxxVector::size((&mut longs).bind_lvalue_const())) == (7_usize))
@@ -631,10 +622,6 @@ unsafe fn main_0() -> i32 {
             },
             ints.as_mut_ptr(),
             ints.as_mut_ptr().offset((2) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as f64));
-            },
         );
         assert!(
             ((CxxVector::size((&mut doubles).bind_lvalue_const())) == (2_usize))
@@ -655,10 +642,6 @@ unsafe fn main_0() -> i32 {
             },
             ints.as_mut_ptr(),
             ints.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Wrapped::constructor_1(__return, (*__arg0));
-            },
         );
         assert!(
             ((CxxVector::size((&mut wrapped).bind_lvalue_const())) == (3_usize))
@@ -680,10 +663,6 @@ unsafe fn main_0() -> i32 {
             },
             CxxVector::begin((&mut more).bind_lvalue()),
             CxxVector::end((&mut more).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
         assert!(
             (((CxxVector::size((&mut same).bind_lvalue_const())) == (3_usize))

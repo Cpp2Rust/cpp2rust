@@ -12,7 +12,8 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct S {
     pub v: CxxVector<i32>,
@@ -32,7 +33,8 @@ impl S {
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct T {
     pub v: CxxVector<i32>,

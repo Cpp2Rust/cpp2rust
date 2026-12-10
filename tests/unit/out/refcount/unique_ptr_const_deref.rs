@@ -10,7 +10,8 @@ use std::rc::{Rc, Weak};
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Holder {

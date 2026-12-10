@@ -1502,7 +1502,7 @@ bool IsReferenceToObject(clang::QualType type) {
          !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
 }
 
-bool ImplementsConstructor(clang::QualType type) {
+bool HasConversionsTable(clang::QualType type) {
   if (IsVaListType(type.getNonReferenceType())) {
     return false;
   }
@@ -1511,18 +1511,27 @@ bool ImplementsConstructor(clang::QualType type) {
     return true;
   }
   if (type->isPointerType()) {
-    return ImplementsConstructor(type->getPointeeType());
+    return HasConversionsTable(type->getPointeeType());
   }
   auto *record = type->getAsCXXRecordDecl();
-  return record && record->isCompleteDefinition() &&
-         IsUserDefinedDecl(record) && !record->isLambda() &&
+  return record && record->isCompleteDefinition() && !record->isLambda() &&
          !record->isAbstract() && !record->isUnion() &&
          !record->isDependentContext();
 }
 
 bool UsesPointerMarker(clang::QualType type) {
-  return type->isPointerType() && ImplementsConstructor(type) &&
+  return type->isPointerType() && HasConversionsTable(type) &&
          !type->getPointeeType().isVolatileQualified();
+}
+
+bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion) {
+  auto *record = conversion->getParent();
+  auto type = conversion->getConversionType();
+  return IsUserDefinedDecl(record) && !record->isLambda() &&
+         !record->isDependentContext() && !IsAbstractUserClass(record) &&
+         !conversion->isDeleted() && !conversion->isVirtual() &&
+         !type->isReferenceType() && HasConversionsTable(type) &&
+         !conversion->getMethodQualifiers().hasVolatile();
 }
 
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {
@@ -2491,7 +2500,7 @@ static clang::ExprResult BuildOperatorExpr(clang::Sema &sema,
   llvm_unreachable("unknown operator form");
 }
 
-clang::Expr *BuildInTranslationUnit(
+static clang::Expr *BuildInTranslationUnit(
     clang::Sema &sema,
     llvm::function_ref<clang::ExprResult(clang::Scope *)> build) {
   TranslationUnitScope tu_scope(sema);
@@ -3859,6 +3868,23 @@ const char *GetConstCastSuffix(clang::QualType to, clang::QualType from) {
     return nullptr;
   }
   return to.isConstQualified() ? ".cast_const()" : ".cast_mut()";
+}
+
+bool HasConstructor(const clang::CXXRecordDecl *decl, bool is_move) {
+  if (is_move ? decl->needsImplicitMoveConstructor()
+              : decl->needsImplicitCopyConstructor()) {
+    return is_move ? !decl->defaultedMoveConstructorIsDeleted()
+                   : !decl->defaultedCopyConstructorIsDeleted();
+  }
+  return llvm::any_of(decl->ctors(), [&](auto *ctor) {
+    if (ctor->isDeleted()) {
+      return false;
+    }
+    unsigned quals = 0;
+    return is_move ? ctor->isMoveConstructor()
+                   : ctor->isCopyConstructor(quals) &&
+                         (quals & clang::Qualifiers::Const);
+  });
 }
 
 } // namespace cpp2rust

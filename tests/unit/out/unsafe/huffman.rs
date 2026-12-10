@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct MinHeapNode {
     pub data: libc::c_char,
     pub freq: i32,
@@ -47,7 +48,8 @@ pub unsafe fn Swap_0(a: *mut MinHeapNode, b: *mut MinHeapNode) {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 pub struct MinHeap {
     pub size: i32,

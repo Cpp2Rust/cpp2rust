@@ -71,7 +71,8 @@ static mut calls_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct P_4 {
     pub x: i32,
     pub y: i32,

@@ -14,7 +14,8 @@ pub fn test_0() {
     lvalue.write(2);
     assert!(({ ((*value.borrow()) == 2) }));
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p6_forward_like_Movable >>)]
 #[constructor(constructor_3, RvalueRef<p6_forward_like_Movable >)]
@@ -39,7 +40,8 @@ impl p6_forward_like_Movable {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p6_forward_like_Holder {
@@ -77,7 +79,8 @@ pub fn test_3() {
     }));
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p9_move_Movable >)]
 #[byte_size(4)]
@@ -140,7 +143,8 @@ pub fn test_4() {
         })
     );
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p10_forward_in_template_A >>)]
 #[constructor(constructor_3, RvalueRef<p10_forward_in_template_A >)]
@@ -202,7 +206,8 @@ pub fn test_7() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_NoexceptMove >>)]
 #[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_NoexceptMove >)]
@@ -228,7 +233,8 @@ impl p11_move_if_noexcept_NoexceptMove {
         field!(other, value).write(0);
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_ThrowingMove >>)]
 #[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_ThrowingMove >)]

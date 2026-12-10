@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -58,7 +59,8 @@ pub static mut constructed_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p7_1_class_prvalue_operands_S >>)]
 pub struct p7_1_class_prvalue_operands_S {
@@ -96,7 +98,8 @@ pub unsafe fn read_5(s: *const p7_1_class_prvalue_operands_S) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, bool)]
 pub struct p7_1_class_prvalue_operands_Holder {
     pub held: p7_1_class_prvalue_operands_S,

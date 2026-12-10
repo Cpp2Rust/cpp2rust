@@ -60,7 +60,8 @@ pub unsafe fn bump_18() -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Record_19 {
     pub id: i32,
@@ -101,7 +102,8 @@ pub unsafe fn test_29() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Tally_31 {}
 impl Tally_31 {
     pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
@@ -119,7 +121,8 @@ pub unsafe fn test_33() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub unsafe fn test_36() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50)));
@@ -183,7 +186,8 @@ pub unsafe fn test_55() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Entry_52 {
     pub key: i32,
@@ -201,7 +205,8 @@ impl Default for Entry_52 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Entry_54 {
     pub key: i32,
@@ -291,7 +296,8 @@ pub unsafe fn bump_64() -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Record_65 {
     pub id: i64,
@@ -336,7 +342,8 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Tally_67 {}
 impl Tally_67 {
     pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
@@ -376,7 +383,8 @@ pub unsafe fn key_in_b_56() -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Entry_71 {
     pub key: i64,

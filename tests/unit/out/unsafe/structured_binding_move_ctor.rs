@@ -10,7 +10,8 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
 #[constructor(constructor_3, RvalueRef<Movable >)]
@@ -43,7 +44,8 @@ impl Movable {
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
     pub xs: CxxVector<i32>,

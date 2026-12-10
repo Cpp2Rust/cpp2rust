@@ -10,8 +10,9 @@ use std::rc::{Rc, Weak};
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
@@ -44,6 +45,8 @@ impl Destructible for Tracker {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct HoldsTracker {
     #[offset(0)]
@@ -53,7 +56,8 @@ pub struct HoldsTracker {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
     #[offset(0)]
@@ -144,7 +148,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 thread_local!(

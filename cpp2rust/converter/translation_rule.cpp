@@ -600,7 +600,6 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
         if (auto *args = bound->getArray("args")) {
           for (auto &arg : *args) {
             llvm::StringRef name = arg.getAsString().value_or("");
-            parsed.types.push_back(name.str());
             unsigned n = 0;
             if (name.consume_front("T") && !name.empty() &&
                 !name.getAsInteger(10, n)) {

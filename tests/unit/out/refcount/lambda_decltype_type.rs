@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
@@ -52,7 +53,8 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {

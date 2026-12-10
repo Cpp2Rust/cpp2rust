@@ -16,7 +16,8 @@ pub fn inc_1(r: Ptr<i32>) {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -63,7 +64,8 @@ pub trait Shape {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Square {

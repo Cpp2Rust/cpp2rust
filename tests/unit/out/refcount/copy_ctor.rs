@@ -19,7 +19,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[byte_size(4)]
@@ -41,7 +42,8 @@ impl Counted {
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<NonConst >)]
 #[constructor(constructor_3, LvalueRef<Const<NonConst >>)]
@@ -78,7 +80,8 @@ impl Default for NonConst {
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Ignored >>)]
 #[byte_size(4)]
@@ -98,6 +101,8 @@ impl Ignored {
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Holder {
     #[offset(0)]
@@ -113,7 +118,8 @@ impl Holder {}
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Box_int_ >>)]
 #[byte_size(4)]
@@ -134,6 +140,8 @@ impl Box_int_ {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Owner {
     #[offset(0)]
@@ -151,7 +159,8 @@ impl Owner {}
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<OutOfLine >>)]
 #[byte_size(4)]
@@ -171,8 +180,9 @@ impl OutOfLine {
 }
 impl OutOfLine {}
 #[derive(
-    TypeTraits, CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    TypeTraits, CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[byte_size(4)]
@@ -220,7 +230,8 @@ pub fn make_3(__return: Ptr<Counted>, mut v: i32) {
     Counted::constructor_2(__return.clone(), LvalueRef::bind(c.as_pointer()));
     return;
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<SelfPtr >>)]
 #[constructor(constructor_3, RvalueRef<SelfPtr >)]
@@ -245,12 +256,14 @@ impl SelfPtr {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct EmptyBase {}
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Derived {
@@ -375,10 +388,6 @@ fn main_0() -> i32 {
             CxxVector::end((range.clone()).bind_lvalue()),
             CxxVector::begin((vec_.as_pointer()).bind_lvalue()),
             CxxVector::end((vec_.as_pointer()).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Counted::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(

@@ -12,7 +12,8 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 pub struct Holder {
     pub val: Option<Box<i32>>,

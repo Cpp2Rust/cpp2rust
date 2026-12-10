@@ -12,8 +12,9 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, explicit, i32)]
 pub struct Tracker {
     pub tag: i32,
 }

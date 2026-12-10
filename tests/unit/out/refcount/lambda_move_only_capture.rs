@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, DefaultConstructible, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultConstructible, Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<Owner >)]
 #[byte_size(8)]

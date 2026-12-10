@@ -12,7 +12,8 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
@@ -32,7 +33,8 @@ impl SafePointer {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,

@@ -11,7 +11,6 @@
 #include <clang/AST/StmtCXX.h>
 #include <clang/AST/Type.h>
 #include <clang/Basic/TypeTraits.h>
-#include <clang/Sema/Ownership.h>
 #include <llvm/ADT/APSInt.h>
 #include <llvm/ADT/STLFunctionalExtras.h>
 
@@ -28,7 +27,6 @@
 #include "logging.h"
 
 namespace clang {
-class Scope;
 class Sema;
 } // namespace clang
 
@@ -341,12 +339,6 @@ const RecordOperators &GetRecordOperators(clang::Sema &sema,
 bool ModelsThreeWayComparable(clang::ASTContext &ctx,
                               const Operators &operators);
 
-// The expression that build builds, as at the end of the translation unit,
-// with the templates that it uses instantiated; null if it is ill-formed.
-clang::Expr *BuildInTranslationUnit(
-    clang::Sema &sema,
-    llvm::function_ref<clang::ExprResult(clang::Scope *)> build);
-
 // Whether method is a C++ defaulted copy or move member that is translated as
 // a memberwise derive of its trait, rather than from its body.
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method);
@@ -488,13 +480,13 @@ unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor);
 
 bool IsReferenceToObject(clang::QualType type);
 
-// Whether the constructors of type implement Constructor, as do those with
-// parameters of type, or of references or pointers to it.
-bool ImplementsConstructor(clang::QualType type);
+bool HasConversionsTable(clang::QualType type);
 
 bool UsesPointerMarker(clang::QualType type);
 
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl);
+
+bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion);
 
 bool IsEmittedConstructor(clang::CXXConstructorDecl *ctor);
 
@@ -790,5 +782,7 @@ void ReplaceAll(std::string &str, std::string_view from, std::string_view to);
 // The method that casts a pointer to from into a pointer to to when only
 // their constness differs, or nullptr if it doesn't.
 const char *GetConstCastSuffix(clang::QualType to, clang::QualType from);
+
+bool HasConstructor(const clang::CXXRecordDecl *decl, bool is_move);
 
 } // namespace cpp2rust

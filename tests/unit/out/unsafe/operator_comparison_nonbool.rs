@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct X {
     pub v: i32,
 }
@@ -122,14 +123,16 @@ pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Result {
     pub r: i32,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Custom {
     pub v: i32,
 }
@@ -143,7 +146,8 @@ impl Custom {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Mixed {
     pub v: i32,
 }
@@ -175,8 +179,10 @@ operators!(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRef<Const<MyBool >>, bool )]
 pub struct MyBool {
     pub value: bool,
 }
@@ -224,7 +230,8 @@ operators!(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Boolish {
     pub v: i32,
 }
@@ -282,8 +289,9 @@ pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[is_three_way_comparable]
 #[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(Conversions)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRef<Const<RefBool >>, bool )]
 pub struct RefBool {
     pub value: bool,
 }
@@ -338,7 +346,8 @@ pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::n
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct RefInt {
     pub v: i32,
 }

@@ -1,14 +1,17 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::any::TypeId;
 use std::cell::RefCell;
+use std::ffi::c_void;
 use std::rc::Rc;
 
+use crate::overload::Table;
 use crate::{
-    ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, Decay,
-    Destructible, DestructibleUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
-    MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Value, ZeroInitialization,
-    ZeroInitializationUnsafe,
+    AnyPtr, ByteRepr, Const, Constructor, ConstructorUnsafe, Conversions, ConversionsUnsafe,
+    CopyAssignable, CopyAssignableUnsafe, Decay, Destructible, DestructibleUnsafe, LvalueRef,
+    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Value,
+    ZeroInitialization, ZeroInitializationUnsafe,
 };
 
 // std::initializer_list<T> in the refcount model: a view of an array of
@@ -104,6 +107,29 @@ impl<T: 'static> MoveAssignable for CxxInitializerList<T> {
     }
 }
 
+impl<T: 'static> Conversions for CxxInitializerList<T> {
+    fn table() -> Table<AnyPtr> {
+        Table {
+            id: TypeId::of::<Self>(),
+            name: "CxxInitializerList",
+            arithmetic: None,
+            storage: || Ptr::alloc(Self::zero_init()).to_any(),
+            release: |ptr| ptr.downcast::<Self>().delete(),
+            copy: |dst, src| {
+                let elems = Self::shared(LvalueRef::bind(src.downcast::<Self>()));
+                dst.downcast::<Self>().write(Self { elems });
+            },
+            move_from: |dst, src| {
+                let elems = Self::shared(LvalueRef::bind(src.downcast::<Self>()));
+                dst.downcast::<Self>().write(Self { elems });
+            },
+            constructors: Vec::new(),
+            conversion_functions: Vec::new(),
+            qualification_of: None,
+        }
+    }
+}
+
 // std::initializer_list<T> in the unsafe model.
 pub struct CxxInitializerListUnsafe<T> {
     elems: Rc<[T]>,
@@ -182,5 +208,26 @@ impl<T> MoveAssignableUnsafe for CxxInitializerListUnsafe<T> {
     unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
         unsafe { (*this).elems = (*src.as_ptr()).elems.clone() };
         this
+    }
+}
+
+impl<T: 'static> ConversionsUnsafe for CxxInitializerListUnsafe<T> {
+    fn table() -> Table<*mut c_void> {
+        Table {
+            id: TypeId::of::<Self>(),
+            name: "CxxInitializerListUnsafe",
+            arithmetic: None,
+            storage: || Box::into_raw(Box::new(Self::new([]))).cast(),
+            release: |ptr| drop(unsafe { Box::from_raw(ptr.cast::<Self>()) }),
+            copy: |dst, src| unsafe {
+                (*dst.cast::<Self>()).elems = (*src.cast::<Self>()).elems.clone();
+            },
+            move_from: |dst, src| unsafe {
+                (*dst.cast::<Self>()).elems = (*src.cast::<Self>()).elems.clone();
+            },
+            constructors: Vec::new(),
+            conversion_functions: Vec::new(),
+            qualification_of: None,
+        }
     }
 }

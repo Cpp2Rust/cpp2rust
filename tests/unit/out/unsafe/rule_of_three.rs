@@ -17,8 +17,9 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Constructors,
+    Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
 pub struct Buffer {

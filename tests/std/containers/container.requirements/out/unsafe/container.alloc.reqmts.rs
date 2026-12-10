@@ -17,7 +17,8 @@ pub static mut next_id_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Cpp17Allocator)]
 #[value_type(i32)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 pub struct Alloc_int_ {
@@ -238,7 +239,8 @@ pub static mut always_equal_allocations_9: std::cell::LazyCell<i32> =
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Cpp17Allocator)]
 #[value_type(i32)]
 #[is_always_equal]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     pub id: i32,
@@ -320,6 +322,8 @@ pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
 #[value_type(i32)]
 #[is_always_equal]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {

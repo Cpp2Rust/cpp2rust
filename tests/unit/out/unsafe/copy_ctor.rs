@@ -19,7 +19,8 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 pub struct Counted {
@@ -40,7 +41,8 @@ impl Counted {
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<NonConst >)]
 #[constructor(constructor_3, LvalueRef<Const<NonConst >>)]
@@ -76,7 +78,8 @@ impl Default for NonConst {
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Ignored >>)]
 pub struct Ignored {
@@ -95,6 +98,8 @@ impl Ignored {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct Holder {
     pub c: Counted,
     pub arr: [Counted; 2],
@@ -105,7 +110,8 @@ impl Holder {}
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Box_int_ >>)]
 pub struct Box_int_ {
@@ -125,6 +131,8 @@ impl Box_int_ {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct Owner {
     pub box_: Box_int_,
 }
@@ -140,7 +148,8 @@ impl Owner {}
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<OutOfLine >>)]
 pub struct OutOfLine {
@@ -159,8 +168,9 @@ impl OutOfLine {
 impl OutOfLine {}
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    TypeTraits, CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 pub struct Tracked {
@@ -201,7 +211,8 @@ pub unsafe fn make_3(__return: *mut Counted, mut v: i32) {
     return;
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<SelfPtr >>)]
 #[constructor(constructor_3, RvalueRef<SelfPtr >)]
@@ -224,12 +235,14 @@ impl SelfPtr {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct EmptyBase {}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Derived {
     pub c: Counted,
@@ -336,10 +349,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<Counted, CxxAllocator<Counted>>::end((range).bind_lvalue()),
             CxxVector::begin((&mut vec_).bind_lvalue()),
             CxxVector::end((&mut vec_).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Counted::constructor_2(__return, LvalueRef::bind(__arg0));
-            },
         );
     });
     assert!(

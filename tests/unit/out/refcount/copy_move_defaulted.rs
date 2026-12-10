@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Inner {
     #[offset(0)]
@@ -27,7 +28,8 @@ pub struct Inner {
     Swappable,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[byte_size(16)]
 pub struct Explicit {
@@ -53,7 +55,8 @@ impl Destructible for Explicit {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Implicit {
     #[offset(0)]
@@ -78,7 +81,8 @@ pub struct Implicit {
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<DefaultCopyUserMove >)]
 #[byte_size(4)]
@@ -108,7 +112,8 @@ impl MoveAssignable for DefaultCopyUserMove {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<UserCopyDefaultMove >>)]
 #[byte_size(4)]
@@ -139,7 +144,8 @@ impl CopyAssignable for UserCopyDefaultMove {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[byte_size(64)]
 pub struct Buffer {
@@ -179,7 +185,8 @@ impl Buffer {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct Owner {
@@ -208,7 +215,8 @@ impl Owner {
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Copyable {
@@ -225,7 +233,8 @@ impl Copyable {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[byte_size(32)]
 pub struct Holder {
@@ -253,7 +262,7 @@ pub fn same_0(a: Ptr<Explicit>, b: Ptr<Explicit>) -> bool {
         && ({ (array_elem!(a, arr, 0).read()) } == { (array_elem!(b, arr, 0).read()) }))
         && ({ (array_elem!(a, arr, 1).read()) } == { (array_elem!(b, arr, 1).read()) });
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct SeesThis {
@@ -291,7 +300,7 @@ impl Default for SeesThis {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct HasSeesThis {
@@ -308,7 +317,8 @@ impl HasSeesThis {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<Counted_int_ >)]
 #[byte_size(8)]
@@ -343,7 +353,8 @@ impl Default for Counted_int_ {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct HasCounted {
@@ -360,7 +371,8 @@ impl HasCounted {
         DefaultConstructible::default_constructor((field_ptr!(this, w)));
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<CtorSeesThis >>)]
@@ -407,7 +419,8 @@ impl MoveAssignable for CtorSeesThis {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(40)]
 pub struct HasCtorSeesThis {
@@ -426,7 +439,8 @@ impl HasCtorSeesThis {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct InitsCtorSeesThis {
@@ -447,7 +461,8 @@ impl InitsCtorSeesThis {
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_2, LvalueRef<Const<OutOfLineDefaulted >>)]
 #[byte_size(24)]
 pub struct OutOfLineDefaulted {
@@ -475,7 +490,7 @@ impl Constructor<()> for OutOfLineDefaulted {
 }
 impl OutOfLineDefaulted {}
 impl OutOfLineDefaulted {}
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(40)]
 pub struct OutOfLineAssign {

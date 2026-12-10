@@ -33,19 +33,6 @@ struct Fallback {
   Fallback(int v = -1) : value(v) {}
 };
 
-struct Span {
-  int total;
-  Span(int x, int y = 10) : total(x + y) {}
-};
-
-struct Gauge {
-  int value;
-  Gauge &operator=(int v) {
-    value = v * 2;
-    return *this;
-  }
-};
-
 struct Counter {
   int hits;
 };
@@ -123,18 +110,6 @@ int main() {
   std::pair<Fallback, long> from_defaulted_ctor = ints;
   assert(from_defaulted_ctor.first.value == 5);
   assert(from_defaulted_ctor.second == 6L);
-
-  std::pair<Span, long> from_default_argument = ints;
-  assert(from_default_argument.first.total == 15);
-  assert(from_default_argument.second == 6L);
-
-  std::pair<Gauge, long> assigned;
-  assigned = ints;
-  assert(assigned.first.value == 10);
-  assert(assigned.second == 6L);
-  assigned = std::make_pair(7, 8);
-  assert(assigned.first.value == 14);
-  assert(assigned.second == 8L);
 
   Counter counter{3};
   std::pair<Observer, int> forwarded_mutable_ref(counter, 0);

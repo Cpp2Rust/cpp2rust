@@ -18,7 +18,8 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct S {
     data_: i32,

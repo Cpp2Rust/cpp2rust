@@ -55,7 +55,8 @@ pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
@@ -107,7 +108,8 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
@@ -128,7 +130,8 @@ pub const anon_16_kBonus: anon_16 = 5;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p9_evaluated_each_time_called_Account {
     pub balance: i32,
@@ -203,7 +206,8 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {
     pub unsafe fn times(mut a: i32, mut b: i32) -> i32 {

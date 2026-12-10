@@ -19,7 +19,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<HasConstexprCtor >>)]
 #[byte_size(4)]
@@ -54,7 +55,8 @@ thread_local!(
 );
 #[derive(TypeTraits, CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<LifetimeTracked >>)]
 #[byte_size(4)]
@@ -226,7 +228,8 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
@@ -354,7 +357,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember >>)]
 #[byte_size(8)]
@@ -407,7 +411,8 @@ pub fn test_19() {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
@@ -450,7 +455,8 @@ pub fn test_20() {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
@@ -498,7 +504,8 @@ pub fn test_22() {
 }
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
@@ -559,7 +566,8 @@ thread_local!(
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
@@ -585,7 +593,8 @@ thread_local!(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
@@ -614,7 +623,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
@@ -625,7 +635,8 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
@@ -772,7 +783,9 @@ fn main_0() -> i32 {
     ({ test_51() });
     return 0;
 }
-#[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible)]
+#[derive(
+    Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible, Conversions,
+)]
 #[byte_size(1)]
 pub struct p13_pointer_to_incomplete_class_X;
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {

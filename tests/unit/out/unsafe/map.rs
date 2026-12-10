@@ -19,7 +19,8 @@ pub unsafe fn inc_2(x: *mut i32) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]
 pub struct Point {
@@ -462,16 +463,14 @@ unsafe fn main_0() -> i32 {
         let mut __v: (i32, i32) = ZeroInitialization::zero_init();
         match ((&mut { (4, 5) } as *mut (i32, i32)),) {
             (__tmp_39,) => {
-                {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(&raw mut __v)).0, (&raw mut (*__tmp_39).0,));
-                    __return.write((*__arg0));
-                };
-                {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(&raw mut __v)).1, (&raw mut (*__tmp_39).1,));
-                    __return.write((*__arg0));
-                };
+                ConstructibleFrom::construct(
+                    &raw mut (*(&raw mut __v)).0,
+                    ((&raw mut (*__tmp_39).0).bind_rvalue(),),
+                );
+                ConstructibleFrom::construct(
+                    &raw mut (*(&raw mut __v)).1,
+                    ((&raw mut (*__tmp_39).1).bind_rvalue(),),
+                );
             }
         };
         __v

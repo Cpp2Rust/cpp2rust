@@ -15,7 +15,8 @@ thread_local!(
 thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Key >>)]
 #[constructor(constructor_3, RvalueRef<Key >)]

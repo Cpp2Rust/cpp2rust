@@ -83,9 +83,11 @@ mod reference;
 pub use reference::*;
 
 mod conversion;
-pub use conversion::{
-    Argument, ArgumentUnsafe, Arguments, ArgumentsUnsafe, AssignableFrom, AssignableFromUnsafe,
-    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe,
+pub mod overload;
+pub use conversion::{Constructor, ConstructorUnsafe};
+pub use overload::{
+    ConstructibleFrom, ConstructibleFromUnsafe, Conversions, ConversionsUnsafe, ConvertibleTo,
+    ConvertibleToUnsafe,
 };
 
 mod initialization;
@@ -156,7 +158,7 @@ mod format;
 pub use format::*;
 
 pub use libcc2rs_macros::{
-    ByteRepr, Constructors, ConstructorsUnsafe, CopyAssignable, CopyAssignableUnsafe,
+    ByteRepr, Conversions, ConversionsUnsafe, CopyAssignable, CopyAssignableUnsafe,
     CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, Cpp17Allocator,
     Cpp17AllocatorUnsafe, CppRecord, CppRecordUnsafe, DefaultConstructible,
     DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Destructible,
@@ -177,9 +179,6 @@ pub mod unsafe_model {
     pub use crate::AdditionUnsafe as Addition;
     pub use crate::AddressOfUnsafe as AddressOf;
     pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
-    pub use crate::ArgumentUnsafe as Argument;
-    pub use crate::ArgumentsUnsafe as Arguments;
-    pub use crate::AssignableFromUnsafe as AssignableFrom;
     pub use crate::BidirectionalIteratorUnsafe as BidirectionalIterator;
     pub use crate::BindToUnsafe as BindTo;
     pub use crate::BindUnsafe as Bind;
@@ -190,6 +189,7 @@ pub mod unsafe_model {
     pub use crate::BitwiseOrUnsafe as BitwiseOr;
     pub use crate::BitwiseXorAssignmentUnsafe as BitwiseXorAssignment;
     pub use crate::BitwiseXorUnsafe as BitwiseXor;
+    pub use crate::BooleanTestableUnsafe as BooleanTestable;
     pub use crate::BrotliDecoderCreateInstance_unsafe as BrotliDecoderCreateInstance;
     pub use crate::BrotliDecoderDecompress_unsafe as BrotliDecoderDecompress;
     pub use crate::BrotliDecoderDecompressStream_unsafe as BrotliDecoderDecompressStream;
@@ -201,7 +201,8 @@ pub mod unsafe_model {
     pub use crate::CommaUnsafe as Comma;
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
     pub use crate::ConstructorUnsafe as Constructor;
-    pub use crate::ConstructorsUnsafe as Constructors;
+    pub use crate::ConversionsUnsafe as Conversions;
+    pub use crate::ConvertibleToUnsafe as ConvertibleTo;
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;

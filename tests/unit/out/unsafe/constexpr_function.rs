@@ -25,7 +25,9 @@ pub unsafe fn half_3(mut x: f64) -> f64 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
+#[conversion_function(to_bool, LvalueRef<Const<Flag >>, bool , explicit)]
 pub struct Flag {
     pub v: i32,
 }
@@ -53,7 +55,8 @@ pub unsafe fn imm_7(mut b: bool) -> bool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct P {
     pub v: i32,
 }

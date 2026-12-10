@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C, align(16))]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct S {
     pub c: libc::c_char,
     pub x: i64,

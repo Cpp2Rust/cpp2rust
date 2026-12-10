@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Swappable, Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<NoCopy >)]
 #[byte_size(4)]
@@ -32,7 +33,8 @@ impl MoveAssignable for NoCopy {
         return (this).clone();
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_2)]
 #[constructor(constructor_3, RvalueRef<PrivateCopy >)]
 #[byte_size(4)]
@@ -63,7 +65,7 @@ impl Default for PrivateCopy {
         { PrivateCopy { v: 0 } }
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Immovable {
@@ -82,6 +84,8 @@ impl Default for Immovable {
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[byte_size(8)]
 pub struct Container {
     #[offset(0)]
@@ -95,7 +99,8 @@ impl Container {}
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct VecHolder {

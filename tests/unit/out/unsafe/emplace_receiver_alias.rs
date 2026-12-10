@@ -61,10 +61,6 @@ unsafe fn main_0() -> i32 {
                         (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize)).bind_lvalue(),
                     )
                     .offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((*__arg0));
-                    },
                 );
             };
             __v

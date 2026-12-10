@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Inner {
     pub x: i32,
 }
@@ -28,7 +29,8 @@ pub struct Inner {
     Swappable,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Explicit {
     pub v: i32,
@@ -48,7 +50,8 @@ impl Destructible for Explicit {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Implicit {
     pub v: i32,
     pub inner: Inner,
@@ -67,7 +70,8 @@ pub struct Implicit {
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<DefaultCopyUserMove >)]
 pub struct DefaultCopyUserMove {
@@ -99,7 +103,8 @@ impl MoveAssignable for DefaultCopyUserMove {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<UserCopyDefaultMove >>)]
 pub struct UserCopyDefaultMove {
@@ -129,7 +134,8 @@ impl CopyAssignable for UserCopyDefaultMove {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct Buffer {
     pub data: CxxVector<i32>,
@@ -157,7 +163,8 @@ impl Buffer {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 pub struct Owner {
     pub data: CxxVector<i32>,
@@ -178,7 +185,8 @@ impl Owner {
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Copyable {
     pub data: CxxVector<i32>,
@@ -193,7 +201,8 @@ impl Copyable {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct Holder {
     pub inner: Inner,
@@ -214,7 +223,7 @@ pub unsafe fn same_0(a: *const Explicit, b: *const Explicit) -> bool {
         && (((*a).arr[(1) as usize]) == ((*b).arr[(1) as usize]));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
 #[constructor(constructor_1)]
 pub struct SeesThis {
     pub self_: *mut SeesThis,
@@ -250,7 +259,7 @@ impl Default for SeesThis {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
 #[constructor(constructor_1)]
 pub struct HasSeesThis {
     pub s: SeesThis,
@@ -263,7 +272,8 @@ impl HasSeesThis {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<Counted_int_ >)]
 pub struct Counted_int_ {
@@ -296,7 +306,8 @@ impl Default for Counted_int_ {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 pub struct HasCounted {
     pub c: Counted_int_,
@@ -309,7 +320,8 @@ impl HasCounted {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<CtorSeesThis >>)]
@@ -356,7 +368,8 @@ impl MoveAssignable for CtorSeesThis {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct HasCtorSeesThis {
     pub x: CtorSeesThis,
@@ -371,7 +384,8 @@ impl HasCtorSeesThis {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct InitsCtorSeesThis {
     pub x: CtorSeesThis,
@@ -388,7 +402,8 @@ impl InitsCtorSeesThis {
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_2, LvalueRef<Const<OutOfLineDefaulted >>)]
 pub struct OutOfLineDefaulted {
     pub x: CtorSeesThis,
@@ -413,7 +428,7 @@ impl Constructor<()> for OutOfLineDefaulted {
 impl OutOfLineDefaulted {}
 impl OutOfLineDefaulted {}
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
 #[constructor(constructor_1)]
 pub struct OutOfLineAssign {
     pub s: SeesThis,

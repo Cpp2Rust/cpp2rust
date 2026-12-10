@@ -22,6 +22,8 @@ use std::rc::Rc;
     Swappable,
 )]
 #[memberwise(move_constructor)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct Holder {
     pub ref_: *mut CxxVector<i32>,
     pub vec_: CxxVector<i32>,

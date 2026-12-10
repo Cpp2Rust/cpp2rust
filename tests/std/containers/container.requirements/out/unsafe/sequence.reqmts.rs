@@ -10,7 +10,9 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
+#[conversion_function(to_i32, LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio >>, i32 )]
 pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
@@ -66,13 +68,6 @@ pub unsafe fn test_0() {
         },
         ratios.as_mut_ptr(),
         ratios.as_mut_ptr().offset((2) as isize),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write(
-                (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__arg0))
-                    as i64),
-            );
-        },
     );
     assert!(
         ((*CxxVector::element((&mut longs).bind_lvalue(), 0_usize)) == (1_i64))
@@ -82,7 +77,10 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
+#[conversion_function(to_i16, LvalueRef<Const<p38_insert_range_best_conversion_function_Level >>, i16 )]
+#[conversion_function(to_i64, LvalueRef<Const<p38_insert_range_best_conversion_function_Level >>, i64 )]
 pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
@@ -114,13 +112,6 @@ pub unsafe fn test_1() {
         },
         levels.as_mut_ptr(),
         levels.as_mut_ptr().offset((2) as isize),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write(
-                (p38_insert_range_best_conversion_function_Level::to_i16(&raw const (*__arg0))
-                    as i32),
-            );
-        },
     );
     assert!(
         ((*CxxVector::element((&mut ints).bind_lvalue(), 0_usize)) == (3))

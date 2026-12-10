@@ -15,8 +15,10 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<(i32, i32) >>)]
 #[constructor(constructor_3, LvalueRef<Const<Foo >>)]
 #[constructor(constructor_4, RvalueRef<Foo >)]
 pub struct Foo {
@@ -54,10 +56,6 @@ pub unsafe fn test_2() {
             CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((5) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return, (*__arg0));
-            },
         );
     });
     assert!(
@@ -88,10 +86,6 @@ pub unsafe fn test_3() {
             CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue()),
             src.begin(),
             src.end(),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_2(__return, LvalueRef::bind(__arg0));
-            },
         );
     });
     assert!(
@@ -105,7 +99,8 @@ pub unsafe fn test_3() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct p10_input_iterators_Input {
     pub p: *mut i32,
 }
@@ -169,10 +164,6 @@ pub unsafe fn test_4() {
             (p10_input_iterators_Input {
                 p: src.as_mut_ptr().offset((5) as isize),
             }),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return, (*__arg0));
-            },
         );
     });
     assert!(

@@ -16,7 +16,8 @@ pub unsafe fn inc_1(r: *mut i32) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -59,7 +60,8 @@ pub unsafe trait Shape {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Square {
     pub side: i32,

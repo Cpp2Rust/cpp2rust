@@ -17,7 +17,8 @@ pub fn inc_2(x: Ptr<i32>) {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]
 #[byte_size(8)]
@@ -796,20 +797,14 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_61,) => {
-                        {
-                            let (__return, (__arg0,)) = (
-                                (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
-                                ((*__tmp_61.upgrade().deref()).0.as_pointer(),),
-                            );
-                            __return.write((__arg0.read()));
-                        };
-                        {
-                            let (__return, (__arg0,)) = (
-                                (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
-                                ((*__tmp_61.upgrade().deref()).1.as_pointer(),),
-                            );
-                            __return.write((__arg0.read()));
-                        };
+                        ConstructibleFrom::construct(
+                            (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
+                            ((*__tmp_61.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                        );
+                        ConstructibleFrom::construct(
+                            (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
+                            ((*__tmp_61.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                        );
                     }
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

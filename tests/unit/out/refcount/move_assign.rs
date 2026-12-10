@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Swappable, Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 #[byte_size(4)]
@@ -35,7 +36,7 @@ impl MoveAssignable for MoveOnly {
         return (this).clone();
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {

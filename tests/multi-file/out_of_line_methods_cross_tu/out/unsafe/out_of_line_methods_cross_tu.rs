@@ -12,6 +12,8 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 pub struct S {
     pub v: i32,
 }
@@ -21,7 +23,8 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
 pub struct M {
     pub v: i32,
 }
@@ -31,6 +34,8 @@ impl M {}
 #[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 pub struct D {
     pub n: i32,
     pub p: *mut i32,
@@ -42,7 +47,8 @@ pub unsafe trait Base {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultInitializable, Copyable)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultInitializable, Copyable, Conversions)]
+#[conversions(copy, move)]
 pub struct Derived {
     pub factor: i32,
 }
@@ -50,7 +56,8 @@ impl Derived {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,

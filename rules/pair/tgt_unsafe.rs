@@ -93,56 +93,80 @@ where
 unsafe fn f23<
     T1: ConstructibleFrom<(RvalueRef<T3>,)>,
     T2: ConstructibleFrom<(RvalueRef<T4>,)>,
-    T3: ZeroInitialization,
-    T4: ZeroInitialization,
+    T3,
+    T4,
 >(
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, (&raw mut a0.0,));
-    T2::construct(&raw mut (*ret).1, (&raw mut a0.1,));
+    ConstructibleFrom::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
+    ConstructibleFrom::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
 }
 
 unsafe fn f24<
     T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)>,
     T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)>,
-    T3: ZeroInitialization,
-    T4: ZeroInitialization,
+    T3,
+    T4,
 >(
     ret: *mut (T1, T2),
     a0: &(T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, (&raw const a0.0,));
-    T2::construct(&raw mut (*ret).1, (&raw const a0.1,));
+    ConstructibleFrom::construct(&raw mut (*ret).0, ((&raw const a0.0).bind_lvalue_const(),));
+    ConstructibleFrom::construct(&raw mut (*ret).1, ((&raw const a0.1).bind_lvalue_const(),));
 }
 
 unsafe fn f25<
     'a,
-    T1: AssignableFrom<LvalueRef<Const<T3>>>,
-    T2: AssignableFrom<LvalueRef<Const<T4>>>,
-    T3: ZeroInitialization,
-    T4: ZeroInitialization,
+    T1: ZeroInitialization + MoveAssignable,
+    T2: ZeroInitialization + MoveAssignable,
+    T3,
+    T4,
 >(
     a0: &'a mut (T1, T2),
     a1: &(T3, T4),
-) -> &'a mut (T1, T2) {
-    T1::assign_from(&raw mut a0.0, &raw const a1.0);
-    T2::assign_from(&raw mut a0.1, &raw const a1.1);
+) -> &'a mut (T1, T2)
+where
+    LvalueRef<Const<T3>>: ConvertibleTo<T1>,
+    LvalueRef<Const<T4>>: ConvertibleTo<T2>,
+{
+    object!(__first, T1, |__this| ConvertibleTo::convert(
+        LvalueRef::<Const<T3>>::bind(&raw const a1.0),
+        __this
+    ));
+    object!(__second, T2, |__this| ConvertibleTo::convert(
+        LvalueRef::<Const<T4>>::bind(&raw const a1.1),
+        __this
+    ));
+    MoveAssignable::move_assign(&raw mut a0.0, (&raw mut __first).bind_rvalue());
+    MoveAssignable::move_assign(&raw mut a0.1, (&raw mut __second).bind_rvalue());
     a0
 }
 
 unsafe fn f26<
     'a,
-    T1: AssignableFrom<RvalueRef<T3>>,
-    T2: AssignableFrom<RvalueRef<T4>>,
-    T3: ZeroInitialization,
-    T4: ZeroInitialization,
+    T1: ZeroInitialization + MoveAssignable,
+    T2: ZeroInitialization + MoveAssignable,
+    T3,
+    T4,
 >(
     a0: &'a mut (T1, T2),
     a1: &mut (T3, T4),
-) -> &'a mut (T1, T2) {
-    T1::assign_from(&raw mut a0.0, &raw mut a1.0);
-    T2::assign_from(&raw mut a0.1, &raw mut a1.1);
+) -> &'a mut (T1, T2)
+where
+    RvalueRef<T3>: ConvertibleTo<T1>,
+    RvalueRef<T4>: ConvertibleTo<T2>,
+{
+    object!(__first, T1, |__this| ConvertibleTo::convert(
+        RvalueRef::<T3>::bind(&raw mut a1.0),
+        __this
+    ));
+    object!(__second, T2, |__this| ConvertibleTo::convert(
+        RvalueRef::<T4>::bind(&raw mut a1.1),
+        __this
+    ));
+    MoveAssignable::move_assign(&raw mut a0.0, (&raw mut __first).bind_rvalue());
+    MoveAssignable::move_assign(&raw mut a0.1, (&raw mut __second).bind_rvalue());
     a0
 }
 
@@ -206,12 +230,12 @@ unsafe fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 unsafe fn f34<
     T1: ConstructibleFrom<(LvalueRef<T3>,)>,
     T2: ConstructibleFrom<(LvalueRef<T4>,)>,
-    T3: ZeroInitialization,
-    T4: ZeroInitialization,
+    T3,
+    T4,
 >(
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, (&raw mut a0.0,));
-    T2::construct(&raw mut (*ret).1, (&raw mut a0.1,));
+    ConstructibleFrom::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_lvalue(),));
+    ConstructibleFrom::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_lvalue(),));
 }

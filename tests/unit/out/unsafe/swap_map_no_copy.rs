@@ -11,7 +11,8 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, Swappable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -61,7 +62,8 @@ impl Default for Tracked {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Pair {
     pub x: Tracked,
@@ -87,7 +89,8 @@ impl Default for Pair {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Arrays {
     pub a: [Tracked; 2],
@@ -120,8 +123,9 @@ pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Constructors,
+    Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<CopyOnly >>)]
 pub struct CopyOnly {
@@ -153,6 +157,8 @@ impl CopyAssignable for CopyOnly {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct CopyOnlyPair {
     #[destroy]
     pub x: CopyOnly,
@@ -166,7 +172,8 @@ pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultConstructible, Swappable, Constructors)]
+#[derive(CppRecord, DefaultConstructible, Swappable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Moved >>)]
 #[constructor(constructor_3, RvalueRef<Moved >)]
@@ -216,6 +223,8 @@ impl Destructible for Moved {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct MovedPair {
     #[destroy]
     pub x: Moved,
@@ -241,7 +250,8 @@ pub unsafe fn swapped_once_6() -> bool {
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[constructor(constructor_1)]
 pub struct Owner {
     pub p: Option<Box<i32>>,

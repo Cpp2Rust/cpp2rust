@@ -61,7 +61,8 @@ pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

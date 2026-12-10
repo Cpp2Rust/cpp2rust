@@ -40,21 +40,30 @@ unsafe fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
     T3: ZeroInitialization,
-    T4: AssignableFrom<LvalueRef<T3>>,
+    T4: ZeroInitialization + MoveAssignable,
 >(
     a0: T1,
     a1: T1,
     a2: T2,
-) -> T2 {
+) -> T2
+where
+    LvalueRef<T3>: ConvertibleTo<T4>,
+{
     let mut __first = a0;
     let mut __out = a2;
     while NotEqualComparable::is_not_equal(
         (&__first).bind_lvalue_const(),
         (&a1).bind_lvalue_const(),
     ) {
-        T4::assign_from(
+        object!(__value, T4, |__this| ConvertibleTo::convert(
+            LvalueRef::<T3>::bind(
+                Indirection::indirection((&__first).bind_lvalue_const()).as_ptr()
+            ),
+            __this
+        ));
+        MoveAssignable::move_assign(
             Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-            Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
+            (&raw mut __value).bind_rvalue(),
         );
         PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
         PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());

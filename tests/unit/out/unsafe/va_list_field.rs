@@ -26,7 +26,8 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable, Conversions)]
+#[conversions(copy)]
 pub struct Guard_1 {
     pub ap: *mut *const VaArg,
     pub active: bool,
@@ -63,7 +64,8 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Cursor_3 {
     pub ap: *mut *const VaArg,
 }

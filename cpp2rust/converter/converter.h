@@ -116,7 +116,9 @@ public:
 
   std::string GetParameterObjectType(clang::QualType type);
 
-  void EmitConstructorAttrs(const clang::CXXRecordDecl *decl);
+  void EmitConversionsAttrs(const clang::CXXRecordDecl *decl);
+
+  const char *GetConversionsTrait() const;
 
   std::string GetConstructorArgType(const clang::ParmVarDecl *param);
 

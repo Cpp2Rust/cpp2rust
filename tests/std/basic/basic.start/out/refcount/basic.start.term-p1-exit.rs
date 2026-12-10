@@ -10,8 +10,9 @@ use std::rc::{Rc, Weak};
 #[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]

@@ -26,7 +26,9 @@ fn main_0() -> i32 {
     };
     return (c.x - 42);
 }
-#[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible)]
+#[derive(
+    Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible, Conversions,
+)]
 #[byte_size(1)]
 pub struct opaque;
 pub fn __cpp2rust_init_globals() {}

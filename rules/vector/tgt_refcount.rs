@@ -229,7 +229,6 @@ fn f92<
         CxxVector::end(ret.clone().bind_lvalue()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -283,9 +282,7 @@ fn f101<
 where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    CxxVector::insert_iterators(a0, a1, a2, a3, |__dst, __src| {
-        T1::construct(__dst, (__src,))
-    })
+    CxxVector::insert_iterators(a0, a1, a2, a3)
 }
 
 fn f102<
@@ -614,6 +611,5 @@ fn f144<
         CxxVector::end(ret.clone().bind_lvalue()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }

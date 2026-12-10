@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Degrees {
     pub value: i32,
@@ -37,13 +38,16 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_0).bind_lvalue_const(),
         ) {
-            {
-                let (__lhs, __arg0) = (
-                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
-                );
-                (*__lhs) = (*__arg0);
-            };
+            object!(__value, i32, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr()
+                ),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
@@ -60,13 +64,16 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_1).bind_lvalue_const(),
         ) {
-            {
-                let (__lhs, __arg0) = (
-                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
-                );
-                (*__lhs) = ((*__arg0) as i64);
-            };
+            object!(__value, i64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr()
+                ),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
@@ -98,17 +105,16 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_3).bind_lvalue_const(),
         ) {
-            {
-                let (__lhs, __arg0) = (
-                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
-                );
-                (*__lhs) = {
-                    let mut __v: Degrees = ZeroInitialization::zero_init();
-                    Degrees::constructor_1(&raw mut __v, (*__arg0));
-                    __v
-                };
-            };
+            object!(__value, Degrees, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr()
+                ),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
@@ -130,13 +136,16 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_4).bind_lvalue_const(),
         ) {
-            {
-                let (__lhs, __arg0) = (
-                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
-                );
-                (*__lhs) = ((*__arg0) as f64);
-            };
+            object!(__value, f64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i64>::bind(
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr()
+                ),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }

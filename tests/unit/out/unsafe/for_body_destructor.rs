@@ -14,6 +14,9 @@ use std::rc::Rc;
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[conversion_function(to_bool, LvalueRef<Const<Guard >>, bool , explicit)]
 pub struct Guard {
     pub digit: i32,
 }

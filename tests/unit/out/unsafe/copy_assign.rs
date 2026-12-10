@@ -16,8 +16,9 @@ pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Constructors,
+    Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Partial >>)]
 pub struct Partial {
@@ -49,7 +50,8 @@ impl CopyAssignable for Partial {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct NonConstAssign {
     pub mark: i32,
@@ -81,7 +83,8 @@ impl Default for NonConstAssign {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct RefQualified {
     pub mark: i32,
@@ -106,6 +109,8 @@ impl Default for RefQualified {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct Holder {
     pub p: Partial,
     pub arr: [Partial; 2],
@@ -123,7 +128,8 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<CopyCounted >>)]
 pub struct CopyCounted {
@@ -142,6 +148,8 @@ impl CopyCounted {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct HasCopyCounted {
     pub c: CopyCounted,
     pub arr: [CopyCounted; 2],
@@ -149,8 +157,9 @@ pub struct HasCopyCounted {
 impl HasCopyCounted {}
 #[repr(C)]
 #[derive(
-    TypeTraits, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Constructors,
+    TypeTraits, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct ExplicitOperatorCall {
     pub w: CxxVector<i32>,
@@ -179,8 +188,9 @@ impl CopyAssignable for ExplicitOperatorCall {
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, DefaultInitializable, MoveConstructible, Swappable, Constructors,
+    TypeTraits, CppRecord, DefaultInitializable, MoveConstructible, Swappable, Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Swapped >>)]
 pub struct Swapped {
@@ -228,6 +238,8 @@ impl MoveAssignable for Swapped {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 pub struct HoldsSwapped {
     pub s: Swapped,
 }
@@ -244,8 +256,9 @@ impl HoldsSwapped {}
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    Constructors,
+    Conversions,
 )]
+#[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct VoidAssign {
     pub x: i32,
@@ -280,7 +293,8 @@ impl Default for VoidAssign {
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct HoldsVoidAssign {
     pub v: VoidAssign,

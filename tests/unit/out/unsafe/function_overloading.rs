@@ -25,7 +25,8 @@ pub unsafe fn bar_4(x: *mut i32) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
 pub struct Foo {}
 impl Foo {
     pub unsafe fn foo_1(this: *const Self) {}

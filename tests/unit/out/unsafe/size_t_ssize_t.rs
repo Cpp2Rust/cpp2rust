@@ -39,13 +39,16 @@ pub unsafe fn size_t_in_rules_3() {
             (&__first).bind_lvalue_const(),
             (&__tmp_0).bind_lvalue_const(),
         ) {
-            {
-                let (__lhs, __arg0) = (
-                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
-                );
-                (*__lhs) = ((*__arg0) as u64);
-            };
+            object!(__value, u64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr()
+                ),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
@@ -107,49 +110,47 @@ pub unsafe fn size_t_in_rules_3() {
         |p2| match ((&mut { (3, 4) } as *mut (i32, i32)),) {
             (__tmp_4,) => {
                 {
-                    {
-                        let (__return, (__arg0,)) = (&raw mut (*(p2)).0, (&raw mut (*__tmp_4).0,));
-                        __return.write(((*__arg0) as u64));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (&raw mut (*(p2)).1, (&raw mut (*__tmp_4).1,));
-                        __return.write(((*__arg0) as u64));
-                    };
+                    ConstructibleFrom::construct(
+                        &raw mut (*(p2)).0,
+                        ((&raw mut (*__tmp_4).0).bind_rvalue(),),
+                    );
+                    ConstructibleFrom::construct(
+                        &raw mut (*(p2)).1,
+                        ((&raw mut (*__tmp_4).1).bind_rvalue(),),
+                    );
                 }
             }
         }
     );
     let mut pi: (i32, i32) = (5, 6);
     object!(p3, ((u64, u64)), |p3| {
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw const pi.0,));
-            __return.write(((*__arg0) as u64));
-        };
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(p3)).1, (&raw const pi.1,));
-            __return.write(((*__arg0) as u64));
-        };
+        ConstructibleFrom::construct(&raw mut (*(p3)).0, ((&raw const pi.0).bind_lvalue_const(),));
+        ConstructibleFrom::construct(&raw mut (*(p3)).1, ((&raw const pi.1).bind_lvalue_const(),));
     });
     {
-        {
-            let (__lhs, __arg0) = (&raw mut p.0, &raw const pi.0);
-            (*__lhs) = ((*__arg0) as u64);
-        };
-        {
-            let (__lhs, __arg0) = (&raw mut p.1, &raw const pi.1);
-            (*__lhs) = ((*__arg0) as u64);
-        };
+        object!(__first, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind(&raw const pi.0),
+            __this
+        ));
+        object!(__second, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind(&raw const pi.1),
+            __this
+        ));
+        MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind_rvalue());
     };
     match ((&mut { (7, 8) } as *mut (i32, i32)),) {
         (__tmp_5,) => {
-            {
-                let (__lhs, __arg0) = (&raw mut p.0, &raw mut (*__tmp_5).0);
-                (*__lhs) = ((*__arg0) as u64);
-            };
-            {
-                let (__lhs, __arg0) = (&raw mut p.1, &raw mut (*__tmp_5).1);
-                (*__lhs) = ((*__arg0) as u64);
-            };
+            object!(__first, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind(&raw mut (*__tmp_5).0),
+                __this
+            ));
+            object!(__second, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind(&raw mut (*__tmp_5).1),
+                __this
+            ));
+            MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind_rvalue());
+            MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind_rvalue());
         }
     };
     assert!((((p.0) == (7_u64)) && ((p2.1) == (4_u64))) && ((p3.0) == (5_u64)));
@@ -204,10 +205,6 @@ pub unsafe fn size_t_in_rules_3() {
             CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as u64));
-            },
         );
     });
     assert!(

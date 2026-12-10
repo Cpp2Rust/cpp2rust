@@ -1,9 +1,14 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::any::TypeId;
+use std::ffi::c_void;
+
+use crate::overload::Table;
 use crate::{
-    ByteRepr, Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
-    MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
+    AnyPtr, ByteRepr, Constructor, ConstructorUnsafe, Conversions, ConversionsUnsafe, LvalueRef,
+    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
+    Swappable, SwappableUnsafe, Value,
 };
 
 pub trait CppArray<T> {}
@@ -91,5 +96,49 @@ where
 impl<T: ?Sized> SwappableUnsafe for Option<Box<T>> {
     unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
         unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
+    }
+}
+
+impl<T: 'static> Conversions for Option<Value<T>>
+where
+    Option<Value<T>>: ByteRepr,
+{
+    fn table() -> Table<AnyPtr> {
+        type Owner<T> = Option<Value<T>>;
+        Table {
+            id: TypeId::of::<Owner<T>>(),
+            name: "unique_ptr",
+            arithmetic: None,
+            storage: || Ptr::alloc(Owner::<T>::None).to_any(),
+            release: |ptr| ptr.downcast::<Owner<T>>().delete(),
+            copy: |_, _| panic!("unique_ptr is not copy constructible"),
+            move_from: |dst, src| {
+                let value = src.downcast::<Owner<T>>().with_mut(Option::take);
+                dst.downcast::<Owner<T>>().with_mut(|owner| *owner = value);
+            },
+            constructors: Vec::new(),
+            conversion_functions: Vec::new(),
+            qualification_of: None,
+        }
+    }
+}
+
+impl<T: 'static> ConversionsUnsafe for Option<Box<T>> {
+    fn table() -> Table<*mut c_void> {
+        Table {
+            id: TypeId::of::<Option<Box<T>>>(),
+            name: "unique_ptr",
+            arithmetic: None,
+            storage: || Box::into_raw(Box::new(Option::<Box<T>>::None)).cast(),
+            release: |ptr| drop(unsafe { Box::from_raw(ptr.cast::<Option<Box<T>>>()) }),
+            copy: |_, _| panic!("unique_ptr is not copy constructible"),
+            move_from: |dst, src| unsafe {
+                dst.cast::<Option<Box<T>>>()
+                    .write((*src.cast::<Option<Box<T>>>()).take())
+            },
+            constructors: Vec::new(),
+            conversion_functions: Vec::new(),
+            qualification_of: None,
+        }
     }
 }

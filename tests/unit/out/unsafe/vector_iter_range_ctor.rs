@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
+#[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Degrees {
     pub value: i32,
@@ -23,7 +24,9 @@ impl Degrees {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
+#[conversion_function(to_i64, LvalueRef<Const<Reading >>, i64 )]
 pub struct Reading {
     pub raw_: i32,
 }
@@ -68,10 +71,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u32, CxxAllocator<u32>>::end((v1).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (3_usize)));
@@ -87,10 +86,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as u64));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
@@ -106,10 +101,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<i32, CxxAllocator<i32>>::end((v3).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as i32));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v3).bind_lvalue_const())) == (3_usize)));
@@ -126,10 +117,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u32, CxxAllocator<u32>>::end((v4).bind_lvalue()),
             src1.as_ptr(),
             src1.as_ptr().add(src1.len()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v4).bind_lvalue_const())) == (3_usize)));
@@ -154,10 +141,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<u8, CxxAllocator<u8>>::end((v5).bind_lvalue()),
             start,
             start.offset((len) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
     });
     assert!(((CxxVector::size((&mut v5).bind_lvalue_const())) == (5_usize)));
@@ -194,21 +177,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<(i32, i32), CxxAllocator<(i32, i32)>>::end((v6).bind_lvalue()),
             m.begin(),
             m.end(),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                {
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
-                        __return.write((*__arg0));
-                    };
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
-                        __return.write((*__arg0));
-                    };
-                };
-            },
         );
     });
     assert!(((CxxVector::size((&mut v6).bind_lvalue_const())) == (3_usize)));
@@ -243,21 +211,6 @@ unsafe fn main_0() -> i32 {
             },
             m.begin(),
             m.end(),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                {
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
-                        __return.write((*__arg0));
-                    };
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
-                        __return.write((*__arg0));
-                    };
-                };
-            },
         )
     };
     assert!(((CxxVector::size((&mut v6).bind_lvalue_const())) == (6_usize)));
@@ -274,10 +227,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<Degrees, CxxAllocator<Degrees>>::end((v7).bind_lvalue()),
             ints.as_mut_ptr(),
             ints.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Degrees::constructor_1(__return, (*__arg0));
-            },
         );
     });
     assert!((((*CxxVector::element((&mut v7).bind_lvalue(), 1_usize)).value) == (5)));
@@ -289,10 +238,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<i64, CxxAllocator<i64>>::end((v8).bind_lvalue()),
             readings.as_mut_ptr(),
             readings.as_mut_ptr().offset((2) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(Reading::to_i64(&raw const (*__arg0)));
-            },
         );
     });
     assert!(
