@@ -110,7 +110,14 @@ thread_local!(
 thread_local!(
     pub static moveCount_10: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, TriviallyDefaultConstructible, Destructible, Constructors)]
+#[derive(
+    TypeTraits,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
+    Constructors,
+)]
 #[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
 #[constructor(constructor_3, RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
 #[byte_size(1)]
@@ -131,7 +138,14 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits, CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
+#[derive(
+    TypeTraits,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+)]
 #[memberwise(copy_constructor, move_constructor)]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {

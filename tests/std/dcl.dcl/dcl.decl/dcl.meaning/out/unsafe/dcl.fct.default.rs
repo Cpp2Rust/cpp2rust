@@ -225,7 +225,10 @@ pub unsafe fn test_20() {
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
     object!(values, CxxVector<i32>, |values| Constructor::constructor(
         (values),
-        ((&mut { CxxInitializerList::new([3, -1_i32, 4, 1, 5,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([3, -1_i32, 4, 1, 5,]) as *const i32), 5)))
+                .bind_parameter_object(),
+        )
     ));
     {
         let mut __tmp_0 = { CxxVector::begin((&mut values).bind_lvalue()) };
@@ -264,8 +267,28 @@ pub unsafe fn test_20() {
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 2_usize)) == (3)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 3_usize)) == (1)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 4_usize)) == (-1_i32)));
-    assert!(descending_19(&mut 1, &mut 0,));
-    assert!(!(descending_19(&mut { -1_i32 }, &mut 0,)));
+    {
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        assert!(
+            ({
+                temporary!(__tmp_1 = 1);
+                temporary!(__tmp_2 = 0);
+                descending_19(&mut __tmp_1, &mut __tmp_2)
+            })
+        )
+    };
+    {
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+        assert!(
+            !({
+                temporary!(__tmp_3 = -1_i32);
+                temporary!(__tmp_4 = 0);
+                descending_19(&mut __tmp_3, &mut __tmp_4)
+            })
+        )
+    };
 }
 pub fn main() {
     unsafe {

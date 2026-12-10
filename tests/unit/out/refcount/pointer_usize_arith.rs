@@ -11,7 +11,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 11, 12, 13, 14, 15, 16, 17])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        10, 11, 12, 13, 14, 15, 16, 17,
+    ])));
     let mut p: Ptr<i32> = arr.decay();
     let mut q: Ptr<i32> = p.offset((1) as isize);
     assert!(((q.read()) == 11));
@@ -60,7 +62,7 @@ fn main_0() -> i32 {
         }
     }
     assert!((sum == (((((((10 + 11) + 12) + 13) + 14) + 99) + 16) + 17)));
-    let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8,
     ])));
     let mut bp: Ptr<u8> = bytes.decay();
@@ -78,10 +80,10 @@ fn main_0() -> i32 {
     assert!(((q5.read()) == 13));
     let mut q6: Ptr<i32> = (arr.decay().offset(n));
     assert!(({ (q6).clone() } == { (q5).clone() }));
-    let matrix: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([0, 1, 2, 3]),
-        Box::new([4, 5, 6, 7]),
-        Box::new([8, 9, 10, 11]),
+    let matrix: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Box::<[_]>::from([0, 1, 2, 3]),
+        Box::<[_]>::from([4, 5, 6, 7]),
+        Box::<[_]>::from([8, 9, 10, 11]),
     ])));
     let mut row1: Ptr<i32> = (matrix.decay().offset(1).decay().offset(0));
     assert!(((elem!(row1, 2).read()) == 6));

@@ -270,6 +270,9 @@ pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: 
                 .collect::<Box<[_]>>(),
         ),
     }));
+    let _dtor_minHeap = std::mem::DropGuard::new(&raw mut minHeap, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     __return.write(minHeap.take());
     return;
 }
@@ -404,7 +407,11 @@ pub unsafe fn HuffmanCodes_5(
         })),
     );
     let mut arr: Option<Box<[i32]>> = Some((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>());
+    let _dtor_arr =
+        std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
     let mut out: Option<Box<[i32]>> = Some((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>());
+    let _dtor_out =
+        std::mem::DropGuard::new(&raw mut out, |__p| unsafe { Destructible::destroy(__p) });
     let mut top: i32 = 0;
     let mut next: i32 = 0;
     CollectCodes_4(root, &mut arr, top, &mut out, &mut next);
@@ -433,8 +440,12 @@ unsafe fn main_0() -> i32 {
             .map(|_| (0 as libc::c_char))
             .collect::<Box<[_]>>(),
     );
+    let _dtor_data =
+        std::mem::DropGuard::new(&raw mut data, |__p| unsafe { Destructible::destroy(__p) });
     let mut freq: Option<Box<[i32]>> =
         Some((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
+    let _dtor_freq =
+        std::mem::DropGuard::new(&raw mut freq, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (size)) {

@@ -16,7 +16,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<bool>, |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([true,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([true,]) as *const bool), 1)))
+                .bind_parameter_object(),
+        )
     ));
     assert!(*CxxVector::element((&mut v).bind_lvalue(), 0_usize));
     let mut r: *mut bool = CxxVector::element((&mut v).bind_lvalue(), 0_usize);

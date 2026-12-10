@@ -74,22 +74,26 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                 };
                 assert!(NotEqualComparable::is_not_equal(
                     (&mut it).bind_lvalue_const(),
-                    (&mut { CxxVector::end((&mut items).bind_lvalue()) }).bind_lvalue_const()
+                    (&mut (CxxVector::end((&mut items).bind_lvalue()))).bind_lvalue_const()
                 ));
-                (*code.offset((i) as isize)) =
-                    ((match ((&mut { CxxVector::begin((&mut items).bind_lvalue()) }
+                {
+                    temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                    (*code.offset((i) as isize)) = ((match ((temporary!(
+                        __tmp_3 = CxxVector::begin((&mut items).bind_lvalue())
+                    )
                         as *const RandomAccessIterator<u32>),)
                     {
-                        (__tmp_3,) => {
+                        (__tmp_2,) => {
                             let mut __r: isize = 0;
                             Subtraction::subtraction(
                                 &raw mut __r,
                                 (&mut it).bind_lvalue_const(),
-                                (__tmp_3).bind_lvalue_const(),
+                                (__tmp_2).bind_lvalue_const(),
                             );
                             __r
                         }
-                    }) as u32);
+                    }) as u32)
+                };
                 CxxVector::erase((&mut items).bind_lvalue(), {
                     let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
                     CopyConstructible::copy_constructor(
@@ -109,7 +113,7 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
         let mut it: RandomAccessIterator<i32> = CxxVector::begin((v).bind_lvalue());
         'loop_: while NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut { CxxVector::end((v).bind_lvalue()) }).bind_lvalue_const(),
+            (&mut (CxxVector::end((v).bind_lvalue()))).bind_lvalue_const(),
         ) {
             'for_body: {
                 s += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
@@ -143,7 +147,10 @@ unsafe fn main_0() -> i32 {
     );
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
+        )
     ));
     assert!(((sum_4(&mut v,)) == (6)));
     return 0;

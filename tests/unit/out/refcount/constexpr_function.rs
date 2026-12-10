@@ -71,7 +71,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut runtime_context: bool = ({ in_constant_context_6() });
     assert!(!(runtime_context));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([7, 8])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([7, 8])));
     assert!((({ first_1(arr.decay(),) }) == 7));
     assert!((({ first_1(arr.decay().offset((1) as isize),) }) == 8));
     assert!((({ scaled_2(3,) }) == 3));

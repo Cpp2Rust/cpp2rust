@@ -25,7 +25,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let input: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let input: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let output: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
         (widened.clone()),
         (
             3_usize,
-            (Rc::new(RefCell::new(0_i64)).as_pointer()).bind_lvalue_const()
+            ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const()
         )
     ));
     {
@@ -100,16 +100,13 @@ fn main_0() -> i32 {
                 == 3_i64)
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
-        let __tmp_0: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (constructed.clone()),
             (
                 3_usize,
-                ({
-                    Degrees::constructor_1(__tmp_0.as_pointer(), 0);
-                    __tmp_0.as_pointer()
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_0, Degrees::constructor_1(__tmp_0.as_pointer(), 0)))
+                    .bind_lvalue_const(),
             ),
         )
     });
@@ -158,13 +155,13 @@ fn main_0() -> i32 {
                 .with(|__s| __s.value)
                 == 3)
     );
-    let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
+    let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(floating, CxxVector<f64>, |floating| {
         Constructor::constructor(
             (floating.clone()),
             (
                 2_usize,
-                (Rc::new(RefCell::new(0_f64)).as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(0_f64))).as_pointer()).bind_lvalue_const(),
             ),
         )
     });

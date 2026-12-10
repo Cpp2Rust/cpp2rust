@@ -12,7 +12,7 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
 #[constructor(constructor_3, RvalueRef<Movable >)]
@@ -96,17 +96,21 @@ fn main_0() -> i32 {
     object!(h, Holder, |h| {
         Constructor::constructor(
             (field_ptr!(h.clone(), xs)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                3,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
         );
         Constructor::constructor(
             (field_ptr!(h.clone(), ys)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
+                2,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
         );
     });
     object!(__decomp_3, Holder, |__decomp_3| ({

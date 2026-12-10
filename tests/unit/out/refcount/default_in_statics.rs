@@ -89,7 +89,7 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static static_foo_array_4: Value<Box<[Foo]>> = Rc::new(RefCell::new(Box::new([
+    pub static static_foo_array_4: Value<Box<[Foo]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Foo {
             s1: Ptr::<i8>::from_string_literal(b"first"),
             s2: Ptr::<i8>::null(),

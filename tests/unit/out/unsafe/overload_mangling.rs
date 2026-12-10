@@ -149,42 +149,68 @@ unsafe fn main_0() -> i32 {
     assert!(((S::plain_5(&raw const s, 1_i64,)) == (102)));
     let mut y: i32 = 1;
     assert!(((S::take_6(&raw const s, &mut y,)) == (102)));
-    assert!(((S::take_7(&raw const s, &mut 5,)) == (107)));
-    assert!(
-        (({
-            let mut _p: (i32, i32) = (1, 2);
-            S::pick_8(&raw const s, ParameterObject::bind(&mut _p))
-        }) == (101))
-    );
-    assert!(
-        (({
-            let mut _p: (i32, i64) = (1, 2_i64);
-            S::pick_9(&raw const s, ParameterObject::bind(&mut _p))
-        }) == (102))
-    );
+    {
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_0 = 5);
+                S::take_7(&raw const s, &mut __tmp_0)
+            }) == (107))
+        )
+    };
+    {
+        temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_1 = (1, 2));
+                S::pick_8(&raw const s, ParameterObject::bind(&mut __tmp_1))
+            }) == (101))
+        )
+    };
+    {
+        temporary!(__tmp_2: (i32, i64) = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_2 = (1, 2_i64));
+                S::pick_9(&raw const s, ParameterObject::bind(&mut __tmp_2))
+            }) == (102))
+        )
+    };
     assert!(((S::apply_10(&raw const s, Some(inc_0), 1,)) == (102)));
     assert!(((S::apply_11(&raw const s, Some(add_1), 1,)) == (111)));
     assert!(((S::apply_12(&raw const s, Some(twice_2), 3,)) == (106)));
     let c: i32 = 3;
-    assert!(
-        ((S::combine_13(
-            &raw const s,
-            &mut { (1, 2_i64) },
-            Some(twice_2),
-            (&c as *const i32),
-            4_u64,
-        )) == (112))
-    );
+    {
+        temporary!(__tmp_3: (i32, i64) = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_3 = (1, 2_i64));
+                S::combine_13(
+                    &raw const s,
+                    &mut __tmp_3,
+                    Some(twice_2),
+                    (&c as *const i32),
+                    4_u64,
+                )
+            }) == (112))
+        )
+    };
     let mut z: i32 = 1;
-    assert!(
-        ((S::combine_14(
-            &raw const s,
-            &mut { (1, 2) },
-            Some(add_1),
-            (&mut z as *mut i32),
-            5_u64,
-        )) == (107))
-    );
+    {
+        temporary!(__tmp_4: (i32, i32) = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_4 = (1, 2));
+                S::combine_14(
+                    &raw const s,
+                    &mut __tmp_4,
+                    Some(add_1),
+                    (&mut z as *mut i32),
+                    5_u64,
+                )
+            }) == (107))
+        )
+    };
     assert!(((z) == (6)));
     let mut a: Access_S_ = <Access_S_>::default();
     let mut cs: *const S = (&mut s as *mut S).cast_const();

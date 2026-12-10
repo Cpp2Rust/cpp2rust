@@ -17,29 +17,26 @@ fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
-        )
-    });
-    ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
+    );
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        CxxVector::end((v.as_pointer()).bind_lvalue()),
-    ) {
-        let mut elem: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-            .as_pointer()
-            .read());
-        sum += elem;
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
+            let mut elem: i32 =
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                    .as_pointer()
+                    .read());
+            sum += elem;
+        }
     }
     assert!((sum == 3));
     return 0;

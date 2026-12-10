@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut p: Ptr<i32> = Ptr::alloc_array(Box::new([1, 2]));
+    let mut p: Ptr<i32> = Ptr::alloc_array(Box::<[_]>::from([1, 2]));
     let mut i: usize = p.to_int();
     p.delete();
     return (elem!((<Ptr<i32>>::from_int(i)), 1).read());

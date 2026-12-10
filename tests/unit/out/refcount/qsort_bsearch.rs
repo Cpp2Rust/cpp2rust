@@ -16,7 +16,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([5, 2, 9, 1, 7, 3, 8, 4])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 2, 9, 1, 7, 3, 8, 4])));
     {
         let __base = (arr.decay()).to_any().reinterpret_cast::<u8>();
         for __i in 0..8_usize {

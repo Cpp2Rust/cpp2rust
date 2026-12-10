@@ -125,7 +125,7 @@ pub fn test_1() {
     });
 }
 pub fn test_2() {
-    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 20, 30])));
+    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10, 20, 30])));
     let mut first: Ptr<i32> = (values.decay().offset(0));
     let mut last: Ptr<i32> = (values.decay().offset(2));
     let order: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(

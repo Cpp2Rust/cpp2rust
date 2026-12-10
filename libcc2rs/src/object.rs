@@ -28,9 +28,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use crate::capture::{
-    Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
-};
+use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
 
@@ -59,11 +57,15 @@ pub fn storage<T: ZeroInitialization>() -> Value<T> {
     Rc::new(RefCell::new(T::zero_init()))
 }
 
-// The destructor call at the end of the scope of a local object, if its type
-// has a destructor that does something, picked by autoref specialization.
-pub struct Local<'a, T>(pub &'a Value<T>);
-
+// The destructor call at the end of the scope of a local object.
 pub struct DestroyGuard<'a, T: Destructible>(&'a Value<T>);
+
+impl<'a, T: Destructible> DestroyGuard<'a, T> {
+    #[inline(always)]
+    pub fn new(object: &'a Value<T>) -> Self {
+        Self(object)
+    }
+}
 
 impl<T: Destructible> Drop for DestroyGuard<'_, T> {
     #[inline(always)]
@@ -72,34 +74,14 @@ impl<T: Destructible> Drop for DestroyGuard<'_, T> {
     }
 }
 
-pub trait GuardTrivial {
+pub struct DestroyGuardUnsafe<T: DestructibleUnsafe>(*mut T);
+
+impl<T: DestructibleUnsafe> DestroyGuardUnsafe<T> {
     #[inline(always)]
-    fn guard(&self) {}
-}
-
-impl<T: TriviallyDestructible> GuardTrivial for &&Local<'_, T> {}
-
-pub trait GuardDestroy<'a, T: Destructible> {
-    fn guard(&self) -> DestroyGuard<'a, T>;
-}
-
-impl<'a, T: Destructible> GuardDestroy<'a, T> for &Local<'a, T> {
-    #[inline(always)]
-    fn guard(&self) -> DestroyGuard<'a, T> {
-        DestroyGuard(self.0)
+    pub fn new(object: *mut T) -> Self {
+        Self(object)
     }
 }
-
-pub trait GuardNone {
-    #[inline(always)]
-    fn guard(&self) {}
-}
-
-impl<T> GuardNone for Local<'_, T> {}
-
-pub struct LocalUnsafe<T>(pub *mut T);
-
-pub struct DestroyGuardUnsafe<T: DestructibleUnsafe>(*mut T);
 
 impl<T: DestructibleUnsafe> Drop for DestroyGuardUnsafe<T> {
     #[inline(always)]
@@ -107,31 +89,6 @@ impl<T: DestructibleUnsafe> Drop for DestroyGuardUnsafe<T> {
         unsafe { DestructibleUnsafe::destroy(self.0) }
     }
 }
-
-pub trait GuardTrivialUnsafe {
-    #[inline(always)]
-    fn guard(&self) {}
-}
-
-impl<T: TriviallyDestructibleUnsafe> GuardTrivialUnsafe for &&LocalUnsafe<T> {}
-
-pub trait GuardDestroyUnsafe<T: DestructibleUnsafe> {
-    fn guard(&self) -> DestroyGuardUnsafe<T>;
-}
-
-impl<T: DestructibleUnsafe> GuardDestroyUnsafe<T> for &LocalUnsafe<T> {
-    #[inline(always)]
-    fn guard(&self) -> DestroyGuardUnsafe<T> {
-        DestroyGuardUnsafe(self.0)
-    }
-}
-
-pub trait GuardNoneUnsafe {
-    #[inline(always)]
-    fn guard(&self) {}
-}
-
-impl<T> GuardNoneUnsafe for LocalUnsafe<T> {}
 
 #[macro_export]
 macro_rules! object {
@@ -175,9 +132,7 @@ macro_rules! object {
         $crate::object!(@guard $name);
     };
     (@guard $name:ident) => {
-        #[allow(unused_imports)]
-        use $crate::__object::{GuardDestroy as _, GuardNone as _, GuardTrivial as _};
-        let _dtor = (&&&$crate::__object::Local(&$name)).guard();
+        let _dtor = $crate::__object::DestroyGuard::new(&$name);
     };
 }
 
@@ -233,47 +188,6 @@ macro_rules! object_unsafe {
         $crate::object_unsafe!(@guard $name);
     };
     (@guard $name:ident) => {
-        #[allow(unused_imports)]
-        use $crate::__object::{
-            GuardDestroyUnsafe as _, GuardNoneUnsafe as _, GuardTrivialUnsafe as _,
-        };
-        let _dtor = (&&&$crate::__object::LocalUnsafe(&raw mut $name)).guard();
-    };
-}
-
-// A C++ temporary object, constructed in place and destroyed at the end of the
-// full-expression, which is the end of the Rust statement that it is in:
-//
-//     f(temporary!(Buffer::constructor_1(4)));  // f(Buffer(4));
-//     f(temporary!(Buffer, |b| make(b)));       // f(make());
-//
-// It is a pointer to the object. The storage is a temporary of the scrutinee,
-// and the destructor guard one of the result, which is created after the
-// storage and so is dropped before it. A temporary must not be in a block, a
-// match arm or a closure whose end comes before that of the full-expression.
-#[macro_export]
-macro_rules! temporary_unsafe {
-    ($ty:ident :: $ctor:ident ($($arg:expr),* $(,)?)) => {
-        $crate::temporary_unsafe!($ty, |__this| <$ty>::$ctor(__this, $($arg),*))
-    };
-    ($ty:ident ($($arg:expr),* $(,)?)) => {
-        $crate::temporary_unsafe!($ty::construct($($arg),*))
-    };
-    ($ty:ty, |$this:ident| $init:expr) => {
-        (match &mut <$ty as $crate::ZeroInitializationUnsafe>::zero_init() {
-            __storage => {
-                let $this: *mut $ty = __storage;
-                #[allow(unused_unsafe)]
-                unsafe {
-                    $init
-                };
-                #[allow(unused_imports)]
-                use $crate::__object::{
-                    GuardDestroyUnsafe as _, GuardNoneUnsafe as _, GuardTrivialUnsafe as _,
-                };
-                ($this, (&&&$crate::__object::LocalUnsafe($this)).guard())
-            }
-        })
-        .0
+        let _dtor = $crate::__object::DestroyGuardUnsafe::new(&raw mut $name);
     };
 }

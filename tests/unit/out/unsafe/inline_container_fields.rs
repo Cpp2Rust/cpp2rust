@@ -94,27 +94,36 @@ pub unsafe fn fill_1(mut s: *mut State) {
                         .coeffs)
                         .bind_lvalue(),
                     4_usize,
-                    (&mut { (i as i16) }).bind_lvalue_const(),
+                    (&mut (i as i16)).bind_lvalue_const(),
                 );
             }
             i.prefix_inc();
         }
     }
-    CxxVector::push_back_rvalue(
-        (&mut (*s).rows).bind_lvalue(),
-        (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
-            (__this),
-            ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
-        )))
-        .bind_rvalue(),
-    );
+    {
+        temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut (*s).rows).bind_lvalue(),
+            (temporary!(
+                __tmp_0,
+                Constructor::constructor(
+                    (&raw mut __tmp_0),
+                    (
+                        (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                            .bind_parameter_object(),
+                    )
+                )
+            ))
+            .bind_rvalue(),
+        )
+    };
 }
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]
@@ -231,6 +240,7 @@ unsafe fn main_0() -> i32 {
         )) == (9))
     );
     let mut t: State = s.clone();
+    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
     (*CxxVector::element((&mut t.elems).bind_lvalue(), 2_usize)).hist[(0) as usize] = 100;
     t.grid[(0) as usize][(0) as usize] = 100;
     (*CxxVector::element(
@@ -381,7 +391,9 @@ unsafe fn main_0() -> i32 {
     );
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
-    CxxVector::push_back_rvalue((&mut va[(0_usize)]).bind_lvalue(), (&mut 1).bind_rvalue());
+    let _dtor_va =
+        std::mem::DropGuard::new(&raw mut va, |__p| unsafe { Destructible::destroy(__p) });
+    CxxVector::push_back_rvalue((&mut va[(0_usize)]).bind_lvalue(), (&mut (1)).bind_rvalue());
     object!(vb, [CxxVector<i32>; 2], |vb| for __i in 0..2 {
         MoveConstructible::move_constructor(
             &raw mut (*(vb))[__i],
@@ -394,6 +406,8 @@ unsafe fn main_0() -> i32 {
     );
     let mut vc: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
+    let _dtor_vc =
+        std::mem::DropGuard::new(&raw mut vc, |__p| unsafe { Destructible::destroy(__p) });
     {
         for __i in 0..2 {
             assign!(vc[__i] = RvalueRef(vb[__i]));

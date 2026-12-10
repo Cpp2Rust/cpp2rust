@@ -13,10 +13,12 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(v1, CxxVector<bool>, |v1| Constructor::constructor(
         (v1.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([true,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay(),
+            1
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
     assert!((CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()) && (r1.read()));
@@ -35,43 +37,48 @@ fn main_0() -> i32 {
         (r2).clone()
     };
     assert!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read());
-    match (Rc::new(RefCell::new(CxxVector::element(
-        (v1.as_pointer()).bind_lvalue(),
-        0_usize,
-    )))
-    .as_pointer(),)
     {
-        (__tmp_0,) => {
-            ({
-                {
-                    (*__tmp_0.upgrade().deref()).write(false);
-                    ({ (*__tmp_0.upgrade().deref()).clone() })
-                }
-            })
+        temporary!(__tmp_1: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(
+            __tmp_1 = Rc::new(RefCell::new(CxxVector::element(
+                (v1.as_pointer()).bind_lvalue(),
+                0_usize
+            )))
+        ),)
+        {
+            (__tmp_0,) => {
+                ({
+                    {
+                        (*__tmp_0.upgrade().deref()).write(false);
+                        ({ (*__tmp_0.upgrade().deref()).clone() })
+                    }
+                })
+            }
         }
     };
     assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
     {
         object!(v, CxxVector<bool>, |v| Constructor::constructor(
             (v.clone()),
-            ((Rc::new(RefCell::new(CxxInitializerList::new(
-                [false, false, false,]
-            )))
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([false, false, false,])))).decay(),
+                3
+            ))))
             .as_pointer())
             .bind_parameter_object(),)
         ));
         let mut i: i32 = 0;
-        let mut b: bool = match (Rc::new(RefCell::new(CxxVector::element(
+        let mut b: bool = match ((Rc::new(RefCell::new(CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
             (i.postfix_inc() as usize),
-        )))
+        ))))
         .as_pointer(),)
         {
-            (__tmp_1,) => {
+            (__tmp_2,) => {
                 ({
                     {
-                        (*__tmp_1.upgrade().deref()).write(true);
-                        ({ (*__tmp_1.upgrade().deref()).clone() })
+                        (*__tmp_2.upgrade().deref()).write(true);
+                        ({ (*__tmp_2.upgrade().deref()).clone() })
                     }
                 })
             }

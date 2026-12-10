@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Chain >>)]
 #[constructor(constructor_3, RvalueRef<Chain >)]
@@ -73,13 +73,10 @@ fn main_0() -> i32 {
     );
     assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
     object!(c, Chain, |c| {
-        let __tmp_0: Value<Chain> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             Chain::take(
-                {
-                    Chain::constructor_1(__tmp_0.as_pointer(), 10);
-                    __tmp_0.as_pointer()
-                },
+                temporary!(__tmp_0, Chain::constructor_1(__tmp_0.as_pointer(), 10)),
                 c.clone(),
             )
         })
@@ -88,16 +85,21 @@ fn main_0() -> i32 {
     object!(d, Chain, |d| ({ Chain::copy(c.as_pointer(), d.clone(),) }));
     assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
     object!(g, Chain::constructor_1(20));
-    assert!(
-        (({
-            let _c: Value<Chain> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Chain::constructor_3(
-                _c.as_pointer(),
-                RvalueRef::bind(({ Chain::self_(g.as_pointer()) })),
-            );
-            consume_0(ParameterObject::bind(_c.as_pointer()))
-        }) == 21)
-    );
+    {
+        temporary!(__tmp_1: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(
+                    __tmp_1,
+                    Chain::constructor_3(
+                        __tmp_1.as_pointer(),
+                        RvalueRef::bind(({ Chain::self_(g.as_pointer(),) }))
+                    )
+                );
+                consume_0(ParameterObject::bind(__tmp_1.as_pointer()))
+            }) == 21)
+        )
+    };
     object!(e, Chain::constructor_1(30));
     object!(f, Chain, |f| ({ Chain::take(e.as_pointer(), f.clone(),) }));
     assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));

@@ -17,30 +17,40 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut f: Option<Value<i32>> = Some(Rc::new(RefCell::new(8)));
-    f.as_pointer().write(9);
-    let mut f_ptr1: Ptr<i32> = f.as_pointer();
+    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(8)))));
+    let _dtor_f =
+        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    ({ (*f.borrow()).as_pointer() }).write(9);
+    let mut f_ptr1: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr1.write(10);
-    let mut f_ptr2: Ptr<i32> = (f.as_pointer());
+    let mut f_ptr2: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr2.write(11);
     {
-        f = Some(Rc::new(RefCell::new(9))).take();
+        temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            (*f.borrow_mut()) =
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(9)))))))
+                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+        }
     };
     {
-        let __tmp_0: Value<Option<Value<i32>>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_2: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            f = ({
+            (*f.borrow_mut()) = (temporary!(
+                __tmp_1,
                 ({
-                    let _u: Value<Option<Value<i32>>> = Rc::new(RefCell::new(f.take()));
-                    fn_0(__tmp_0.as_pointer(), ParameterObject::bind(_u.as_pointer()))
-                });
-                __tmp_0.as_pointer()
-            })
+                    temporary!(__tmp_2 = Rc::new(RefCell::new((*f.borrow_mut()).take())));
+                    fn_0(
+                        __tmp_1.as_pointer(),
+                        ParameterObject::bind(__tmp_2.as_pointer()),
+                    )
+                })
+            ))
             .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
-    assert!(((f.as_pointer().read()) == 10));
+    assert!(((({ (*f.borrow()).as_pointer() }).read()) == 10));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

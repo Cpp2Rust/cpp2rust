@@ -16,7 +16,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(v1, CxxVector<bool>, |v1| Constructor::constructor(
         (v1),
-        ((&mut { CxxInitializerList::new([true,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([true,]) as *const bool), 1)))
+                .bind_parameter_object(),
+        )
     ));
     let mut r1: *mut bool = CxxVector::element((&mut v1).bind_lvalue(), 0_usize);
     assert!((*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)) && (*r1));
@@ -32,29 +35,38 @@ unsafe fn main_0() -> i32 {
         r2
     };
     assert!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize));
-    match ((&mut { CxxVector::element((&mut v1).bind_lvalue(), 0_usize) } as *mut *mut bool),) {
-        (__tmp_0,) => {
-            *(*__tmp_0) = false;
-            (*__tmp_0)
+    {
+        temporary!(__tmp_1: *mut bool = ZeroInitialization::zero_init());
+        match (
+            (temporary!(__tmp_1 = CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
+                as *mut *mut bool),
+        ) {
+            (__tmp_0,) => {
+                *(*__tmp_0) = false;
+                (*__tmp_0)
+            }
         }
     };
     assert!(!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     {
         object!(v, CxxVector<bool>, |v| Constructor::constructor(
             (v),
-            ((&mut { CxxInitializerList::new([false, false, false,]) }).bind_parameter_object(),)
+            (
+                (&mut (CxxInitializerList::new((&mut ([false, false, false,]) as *const bool), 3)))
+                    .bind_parameter_object(),
+            )
         ));
         let mut i: i32 = 0;
-        let mut b: bool =
-            *match (
-                (&mut { CxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize)) }
-                    as *mut *mut bool),
-            ) {
-                (__tmp_1,) => {
-                    *(*__tmp_1) = true;
-                    (*__tmp_1)
-                }
-            };
+        let mut b: bool = *match ((&mut (CxxVector::element(
+            (&mut v).bind_lvalue(),
+            (i.postfix_inc() as usize),
+        )) as *mut *mut bool),)
+        {
+            (__tmp_2,) => {
+                *(*__tmp_2) = true;
+                (*__tmp_2)
+            }
+        };
         assert!((b) && ((i) == (1)));
     }
     return 0;

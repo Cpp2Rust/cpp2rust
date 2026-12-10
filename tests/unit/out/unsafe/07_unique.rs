@@ -23,6 +23,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut f: Option<Box<i32>> = Some(Box::new(8));
+    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });
     (*f.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 9;
     let mut f_ptr1: *mut i32 = f
@@ -35,18 +36,22 @@ unsafe fn main_0() -> i32 {
         as *mut i32);
     (*f_ptr2) = 11;
     {
-        f = Some(Box::new(9)).take();
+        temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
+        {
+            f = (*(temporary!(__tmp_0 = Some(Box::new(9))))).take();
+        }
     };
     {
-        let mut __tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: Option<Box<i32>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            f = (*({
+            f = (*(temporary!(
+                __tmp_1,
                 ({
-                    let mut _u: Option<Box<i32>> = f.take();
-                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut _u))
-                });
-                &mut __tmp_0
-            }))
+                    temporary!(__tmp_2 = f.take());
+                    fn_0(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
+                })
+            )))
             .take();
         }
     };

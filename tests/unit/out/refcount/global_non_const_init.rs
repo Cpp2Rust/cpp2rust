@@ -16,7 +16,7 @@ pub fn marker_2(mut tag: u8) -> u8 {
     return ((((tag as i32) << 3) | 2) as u8);
 }
 thread_local!(
-    pub static signature_3: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static signature_3: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ({ marker_2(1_u8) }),
         4_u8,
         (('B' as i8) as u8),
@@ -66,11 +66,17 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static str_9: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
-        __bytes.push(0);
-        __bytes
-    }));
+    pub static str_9: Value<Vec<i8>> = {
+        let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
+            let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(str_9.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
     pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({

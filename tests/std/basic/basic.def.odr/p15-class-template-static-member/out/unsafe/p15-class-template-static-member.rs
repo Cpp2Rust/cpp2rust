@@ -55,7 +55,7 @@ impl Destructible for LifetimeTracked {
 pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: LifetimeTracked = {
                 let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
                 LifetimeTracked::constructor_1(&raw mut __v);
                 __v
@@ -74,7 +74,7 @@ pub struct HasStaticMember_int_ {}
 pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: LifetimeTracked = {
                 let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
                 LifetimeTracked::constructor_1(&raw mut __v);
                 __v

@@ -166,27 +166,10 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v5).bind_lvalue(), 4_usize)) as i32) == (50))
     );
     let mut m: Map<i32, (i32, i32)> = Map::new();
-    {
-        let mut __tmp_1: i32;
-        (*{
-            __tmp_1 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_1, || 0_i32))
-        }) = 10
-    };
-    {
-        let mut __tmp_2: i32;
-        (*{
-            __tmp_2 = 2;
-            &raw mut (*m.subscript_move(&mut __tmp_2, || 0_i32))
-        }) = 20
-    };
-    {
-        let mut __tmp_3: i32;
-        (*{
-            __tmp_3 = 3;
-            &raw mut (*m.subscript_move(&mut __tmp_3, || 0_i32))
-        }) = 30
-    };
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    (*m.subscript_move(&mut (1), || 0_i32)) = 10;
+    (*m.subscript_move(&mut (2), || 0_i32)) = 20;
+    (*m.subscript_move(&mut (3), || 0_i32)) = 30;
     object!(v6, CxxVector<(i32, i32)>, |v6| {
         Constructor::constructor((v6), ());
         CxxVector::<(i32, i32), CxxStdAllocator<(i32, i32)>>::insert_iterators(
@@ -221,22 +204,21 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v6).bind_lvalue(), 2_usize)).1) == (30))
     );
     {
-        let mut __tmp_4: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());
         CxxVector::insert_iterators(
             (&mut v6).bind_lvalue(),
             {
                 let mut __v: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
+                    (temporary!(
+                        __tmp_1,
                         Addition::addition(
-                            (&raw mut __tmp_4),
-                            (&mut { CxxVector::begin((&mut v6).bind_lvalue()) })
-                                .bind_lvalue_const(),
-                            (&1_isize).bind_lvalue_const(),
-                        );
-                        &mut __tmp_4
-                    })
+                            (&raw mut __tmp_1),
+                            (&mut (CxxVector::begin((&mut v6).bind_lvalue()))).bind_lvalue_const(),
+                            (&1_isize).bind_lvalue_const()
+                        )
+                    ))
                     .bind_lvalue_const(),
                 );
                 __v

@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Swappable, Constructors)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Swappable, Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 #[byte_size(4)]
@@ -35,7 +37,7 @@ impl MoveAssignable for MoveOnly {
         return (this).clone();
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
@@ -76,26 +78,32 @@ fn main_0() -> i32 {
     assign!(a = RvalueRef(b));
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
-    ({
-        let _o: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MoveOnly::constructor_1(_o.as_pointer(), 3);
-        assign!(b = RvalueRef(_o))
-    });
+    {
+        temporary!(__tmp_0: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(__tmp_0, MoveOnly::constructor_1(__tmp_0.as_pointer(), 3));
+            assign!(b = RvalueRef(__tmp_0))
+        })
+    };
     assign!(c = RvalueRef(*assign!(a = RvalueRef(b))));
     assert!(
         (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
-    ({
-        let _o: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MoveOnly::constructor_1(_o.as_pointer(), 5);
-        assign!(a = RvalueRef(_o))
-    });
+    {
+        temporary!(__tmp_1: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(__tmp_1, MoveOnly::constructor_1(__tmp_1.as_pointer(), 5));
+            assign!(a = RvalueRef(__tmp_1))
+        })
+    };
     assert!(({ (*a.borrow()).v } == 5));
-    ({
-        let _o: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        ({ make_0(_o.as_pointer(), 6) });
-        assign!(a = RvalueRef(_o))
-    });
+    {
+        temporary!(__tmp_2: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(__tmp_2, ({ make_0(__tmp_2.as_pointer(), 6,) }));
+            assign!(a = RvalueRef(__tmp_2))
+        })
+    };
     assert!(({ (*a.borrow()).v } == 6));
     assign!(a = RvalueRef(a));
     assert!(({ (*a.borrow()).v } == 6));
@@ -103,17 +111,11 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
-        let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            MoveOnly::constructor_1(__tmp_1.as_pointer(), 7);
-            __tmp_1.as_pointer()
-        },)
-        {
-            (__tmp_0,) => CxxVector::push_back_rvalue(
-                (vec_.as_pointer()).bind_lvalue(),
-                ((__tmp_0).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_3: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (vec_.as_pointer()).bind_lvalue(),
+            (temporary!(__tmp_3, MoveOnly::constructor_1(__tmp_3.as_pointer(), 7))).bind_rvalue(),
+        )
     };
     object!(d, MoveOnly::constructor_1(8));
     assign!(*CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize) = RvalueRef(d));

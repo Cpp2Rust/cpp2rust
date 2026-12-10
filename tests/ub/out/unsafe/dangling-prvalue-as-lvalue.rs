@@ -19,14 +19,21 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
-    ));
-    let b: *const i32 = foo_0(
-        &(*Indirection::indirection(
-            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-        .as_ptr()),
-    );
+    ));
+    let b: *const i32 = {
+        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        foo_0(
+            &(*Indirection::indirection(
+                (temporary!(__tmp_0 = CxxVector::begin((&mut v).bind_lvalue())))
+                    .bind_lvalue_const(),
+            )
+            .as_ptr()),
+        )
+    };
     CxxVector::clear((&mut v).bind_lvalue());
     return (*b);
 }

@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
 #[constructor(constructor_3, RvalueRef<Movable >)]
@@ -86,11 +86,17 @@ unsafe fn main_0() -> i32 {
     object!(h, Holder, |h| {
         Constructor::constructor(
             (&raw mut (*h).xs),
-            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                    .bind_parameter_object(),
+            ),
         );
         Constructor::constructor(
             (&raw mut (*h).ys),
-            ((&mut { CxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2)))
+                    .bind_parameter_object(),
+            ),
         );
     });
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(

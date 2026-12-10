@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::new([
+    let arr: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1125912791875585_u64,
         2251829878849541_u64,
     ])));

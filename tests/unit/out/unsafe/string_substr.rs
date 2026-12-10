@@ -47,6 +47,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
     let mut calls: i32 = 0;
     let mut out: Vec<libc::c_char> = match (
         (receiver_0(&mut s, &mut calls) as *const Vec<libc::c_char>),
@@ -63,6 +64,8 @@ unsafe fn main_0() -> i32 {
             __tmp1
         }
     };
+    let _dtor_out =
+        std::mem::DropGuard::new(&raw mut out, |__p| unsafe { Destructible::destroy(__p) });
     libc::printf(
         c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
         (out.as_ptr()),
@@ -70,13 +73,12 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     {
-        let mut __tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            out = match (({
-                temporary_1(&raw mut __tmp_3, &mut calls);
-                &mut __tmp_3
-            } as *const Vec<libc::c_char>),)
-            {
+            out = match (
+                (temporary!(__tmp_3, temporary_1(&raw mut __tmp_3, &mut calls,))
+                    as *const Vec<libc::c_char>),
+            ) {
                 (__tmp_2,) => {
                     let __range = 1_usize
                         ..::std::cmp::min(
@@ -164,42 +166,49 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
     );
     {
-        out = match ((&mut {
-            match ((&mut {
-                std::slice::from_raw_parts(
-                    c"hello".as_ptr(),
-                    (0..)
-                        .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                        .count()
-                        + 1,
-                )
-                .to_vec()
-            } as *const Vec<libc::c_char>),)
+        temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            out = match ((temporary!(
+                __tmp_6 = match ((temporary!(
+                    __tmp_8 = std::slice::from_raw_parts(
+                        c"hello".as_ptr(),
+                        (0..)
+                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                            .count()
+                            + 1
+                    )
+                    .to_vec()
+                ) as *const Vec<libc::c_char>),)
+                {
+                    (__tmp_7,) => {
+                        {
+                            let __range = 1_usize
+                                ..::std::cmp::min(
+                                    1_usize + 3_usize,
+                                    (*(__tmp_7 as *const Vec<libc::c_char>)).len() - 1,
+                                );
+                            let mut __tmp1 =
+                                (&*(__tmp_7 as *const Vec<libc::c_char>))[__range].to_vec();
+                            __tmp1.push(0);
+                            __tmp1
+                        }
+                    }
+                }
+            ) as *const Vec<libc::c_char>),)
             {
-                (__tmp_6,) => {
+                (__tmp_5,) => {
                     let __range = 1_usize
                         ..::std::cmp::min(
-                            1_usize + 3_usize,
-                            (*(__tmp_6 as *const Vec<libc::c_char>)).len() - 1,
+                            1_usize + 1_usize,
+                            (*(__tmp_5 as *const Vec<libc::c_char>)).len() - 1,
                         );
-                    let mut __tmp1 = (&*(__tmp_6 as *const Vec<libc::c_char>))[__range].to_vec();
+                    let mut __tmp1 = (&*(__tmp_5 as *const Vec<libc::c_char>))[__range].to_vec();
                     __tmp1.push(0);
                     __tmp1
                 }
-            }
-        } as *const Vec<libc::c_char>),)
-        {
-            (__tmp_5,) => {
-                let __range = 1_usize
-                    ..::std::cmp::min(
-                        1_usize + 1_usize,
-                        (*(__tmp_5 as *const Vec<libc::c_char>)).len() - 1,
-                    );
-                let mut __tmp1 = (&*(__tmp_5 as *const Vec<libc::c_char>))[__range].to_vec();
-                __tmp1.push(0);
-                __tmp1
-            }
-        };
+            };
+        }
     };
     libc::printf(
         c"nested: %s\n".as_ptr() as *const libc::c_char,
@@ -207,10 +216,10 @@ unsafe fn main_0() -> i32 {
     );
     {
         out = {
-            let mut __tmp_7 = { (s.len() - 1) };
-            let __range = __tmp_7
+            let mut __tmp_9 = { (s.len() - 1) };
+            let __range = __tmp_9
                 ..::std::cmp::min(
-                    __tmp_7 + 0_usize,
+                    __tmp_9 + 0_usize,
                     (*(&mut s as *const Vec<libc::c_char>)).len() - 1,
                 );
             let mut __tmp1 = (&*(&mut s as *const Vec<libc::c_char>))[__range].to_vec();
@@ -230,6 +239,8 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_field =
+        std::mem::DropGuard::new(&raw mut field, |__p| unsafe { Destructible::destroy(__p) });
     let mut text: Text = Text { value: &mut field };
     {
         out = {
@@ -249,28 +260,32 @@ unsafe fn main_0() -> i32 {
         ((*text.value).as_ptr()),
     );
     object!(strings, CxxVector<Vec<libc::c_char>>, |strings| {
+        temporary!(__tmp_10: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
         Constructor::constructor(
             (strings),
-            ((&mut {
-                CxxInitializerList::new([
-                    std::slice::from_raw_parts(
-                        c"hello".as_ptr(),
-                        (0..)
-                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                            .count()
-                            + 1,
-                    )
-                    .to_vec(),
-                    std::slice::from_raw_parts(
-                        c"world".as_ptr(),
-                        (0..)
-                            .take_while(|&i| *c"world".as_ptr().add(i) != 0)
-                            .count()
-                            + 1,
-                    )
-                    .to_vec(),
-                ])
-            })
+            ((&mut (CxxInitializerList::new(
+                (temporary!(
+                    __tmp_10 = [
+                        std::slice::from_raw_parts(
+                            c"hello".as_ptr(),
+                            (0..)
+                                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                                .count()
+                                + 1
+                        )
+                        .to_vec(),
+                        std::slice::from_raw_parts(
+                            c"world".as_ptr(),
+                            (0..)
+                                .take_while(|&i| *c"world".as_ptr().add(i) != 0)
+                                .count()
+                                + 1
+                        )
+                        .to_vec(),
+                    ]
+                ) as *const Vec<libc::c_char>),
+                2,
+            )))
                 .bind_parameter_object(),),
         )
     });
@@ -280,13 +295,13 @@ unsafe fn main_0() -> i32 {
             (&mut *CxxVector::element((&mut strings).bind_lvalue(), index.postfix_inc())
                 as *const Vec<libc::c_char>),
         ) {
-            (__tmp_8,) => {
+            (__tmp_11,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(
                         1_usize + 2_usize,
-                        (*(__tmp_8 as *const Vec<libc::c_char>)).len() - 1,
+                        (*(__tmp_11 as *const Vec<libc::c_char>)).len() - 1,
                     );
-                let mut __tmp1 = (&*(__tmp_8 as *const Vec<libc::c_char>))[__range].to_vec();
+                let mut __tmp1 = (&*(__tmp_11 as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
                 __tmp1
             }

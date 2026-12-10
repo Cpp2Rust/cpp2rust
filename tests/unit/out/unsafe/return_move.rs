@@ -80,7 +80,7 @@ pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
     MoveConstructible::move_constructor((__return), (&mut v).bind_rvalue());
     return;
 }
@@ -127,17 +127,17 @@ unsafe fn main_0() -> i32 {
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     {
-        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
             ((CxxVector::size(
-                ({
+                (temporary!(
+                    __tmp_0,
                     ({
-                        let mut _v: CxxVector<i32> = ZeroInitialization::zero_init();
-                        ret_vec_local_13(&raw mut _v);
-                        ret_vec_12(&raw mut __tmp_1, ParameterObject::bind(&mut _v))
-                    });
-                    &mut __tmp_1
-                })
+                        temporary!(__tmp_1, ret_vec_local_13(&raw mut __tmp_1,));
+                        ret_vec_12(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
+                    })
+                ))
                 .bind_lvalue_const()
             )) == (1_usize))
         )

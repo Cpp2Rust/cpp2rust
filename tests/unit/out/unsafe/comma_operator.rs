@@ -20,6 +20,7 @@ pub struct Pair {
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -93,7 +94,10 @@ unsafe fn main_0() -> i32 {
     }
     object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
         (v1),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
+        )
     ));
     object!(
         v2,
@@ -107,7 +111,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const()
         )
     );
-    CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 3).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(((a) == (5)));
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
@@ -122,7 +126,15 @@ unsafe fn main_0() -> i32 {
     p2.first = 10;
     assert!(((p1.first) == (1)));
     assert!(((p2.first) == (10)));
-    assert!(((twice_0(&mut { (a as i64) },)) == (10_i64)));
+    {
+        temporary!(__tmp_0: i64 = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_0 = (a as i64));
+                twice_0(&mut __tmp_0)
+            }) == (10_i64))
+        )
+    };
     assert!(
         ((sum_1(
             &(*({

@@ -239,12 +239,17 @@ operators!(
         );
     },
     is_equal = |__lhs, __rhs| {
-        MyBool::to_bool(
-            &({
-                let _a: Boolish = (*__lhs);
-                operator_eq_6(_a, (*__rhs))
-            }),
-        )
+        {
+            temporary!(__tmp_0: MyBool = ZeroInitialization::zero_init());
+            MyBool::to_bool(
+                &(*(temporary!(
+                    __tmp_0 = ({
+                        let _a: Boolish = (*__lhs);
+                        operator_eq_6(_a, (*__rhs))
+                    })
+                ))),
+            )
+        }
     },
     less = |__return, __lhs, __rhs| -> MyBool {
         __return.write(
@@ -255,12 +260,17 @@ operators!(
         );
     },
     is_less = |__lhs, __rhs| {
-        MyBool::to_bool(
-            &({
-                let _a: Boolish = (*__lhs);
-                operator_lt_7(_a, (*__rhs))
-            }),
-        )
+        {
+            temporary!(__tmp_1: MyBool = ZeroInitialization::zero_init());
+            MyBool::to_bool(
+                &(*(temporary!(
+                    __tmp_1 = ({
+                        let _a: Boolish = (*__lhs);
+                        operator_lt_7(_a, (*__rhs))
+                    })
+                ))),
+            )
+        }
     },
 );
 pub unsafe fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
@@ -280,7 +290,7 @@ pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, bool)]
@@ -412,15 +422,15 @@ unsafe fn main_0() -> i32 {
     );
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
     {
-        let mut __tmp_0 = { xs.as_mut_ptr() };
+        let mut __tmp_2 = { xs.as_mut_ptr() };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
             (&xs.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const(),
+            (&__tmp_2).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut X {
-            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -458,15 +468,15 @@ unsafe fn main_0() -> i32 {
     assert!((((Mixed::operator_cmp(&raw const m, &n,)).r) == (0)));
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
-        let mut __tmp_1 = { ms.as_mut_ptr() };
+        let mut __tmp_3 = { ms.as_mut_ptr() };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
             (&ms.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
-            (&__tmp_1).bind_lvalue_const(),
+            (&__tmp_3).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Mixed {
-            Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_3).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -502,20 +512,30 @@ unsafe fn main_0() -> i32 {
     );
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
-    assert!(MyBool::to_bool(
-        &({
-            let _a: Boolish = b1;
-            operator_eq_6(_a, Boolish { v: 1 })
-        }),
-    ));
-    assert!(
-        !(MyBool::to_bool(
-            &({
-                let _a: Boolish = b2;
-                operator_lt_7(_a, b1)
-            }),
+    {
+        temporary!(__tmp_4: MyBool = ZeroInitialization::zero_init());
+        assert!(MyBool::to_bool(
+            &(*(temporary!(
+                __tmp_4 = ({
+                    let _a: Boolish = b1;
+                    operator_eq_6(_a, Boolish { v: 1 })
+                })
+            ))),
         ))
-    );
+    };
+    {
+        temporary!(__tmp_5: MyBool = ZeroInitialization::zero_init());
+        assert!(
+            !(MyBool::to_bool(
+                &(*(temporary!(
+                    __tmp_5 = ({
+                        let _a: Boolish = b2;
+                        operator_lt_7(_a, b1)
+                    })
+                ))),
+            ))
+        )
+    };
     let mut lt: MyBool = ({
         let _a: Boolish = b1;
         operator_lt_7(_a, b2)
@@ -523,15 +543,15 @@ unsafe fn main_0() -> i32 {
     assert!(lt.value);
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
     {
-        let mut __tmp_2 = { bs.as_mut_ptr() };
+        let mut __tmp_6 = { bs.as_mut_ptr() };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
             (&bs.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
-            (&__tmp_2).bind_lvalue_const(),
+            (&__tmp_6).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Boolish {
-            Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&__tmp_6).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -567,11 +587,11 @@ unsafe fn main_0() -> i32 {
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     assert!(
         (({
-            let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
+            let mut __tmp_7 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
             while NotEqualComparable::is_not_equal(
                 (&__it).bind_lvalue_const(),
-                (&__tmp_3).bind_lvalue_const(),
+                (&__tmp_7).bind_lvalue_const(),
             ) && !Cpp17EqualityComparable::is_equal(
                 Indirection::indirection((&__it).bind_lvalue_const())
                     .as_ptr()

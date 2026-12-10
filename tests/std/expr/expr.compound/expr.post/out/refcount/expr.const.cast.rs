@@ -31,19 +31,18 @@ pub fn test_1() {
     assert!(({ (*pair.borrow()).x } == 2));
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay(),
+            1
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let cvec: Ptr<CxxVector<i32>> = vec_.as_pointer();
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back_rvalue(
-            ((cvec).clone()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        ((cvec).clone()).bind_lvalue(),
+        ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
+    );
     assert!((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 2_usize));
 }
 pub fn main() {

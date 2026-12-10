@@ -64,13 +64,10 @@ impl Outer {
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
     }
     pub fn push(this: Ptr<Self>, mut k: i32) {
-        ({
-            let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + this.with(|__s| __s.x))));
-            CxxVector::push_back_rvalue(
-                (field_ptr!(this, v)).bind_lvalue(),
-                (__tmp_0.as_pointer()).bind_rvalue(),
-            )
-        });
+        CxxVector::push_back_rvalue(
+            (field_ptr!(this, v)).bind_lvalue(),
+            ((Rc::new(RefCell::new((k + this.with(|__s| __s.x))))).as_pointer()).bind_rvalue(),
+        );
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0_i32);
@@ -96,14 +93,14 @@ fn main_0() -> i32 {
     object!(o, Outer, |o| {
         (field_ptr!(o.clone(), x)).write(0_i32);
         (field_ptr!(o.clone(), inner)).write(<Inner>::default());
-        (field_ptr!(o.clone(), items)).write(Box::new([
+        (field_ptr!(o.clone(), items)).write(Box::<[_]>::from([
             <Inner>::default(),
             <Inner>::default(),
             <Inner>::default(),
         ]));
         DefaultConstructible::default_constructor((field_ptr!(o.clone(), v)));
         (field_ptr!(o.clone(), cursor)).write(Ptr::<i32>::null());
-        (field_ptr!(o.clone(), buf)).write(Box::new([0; 4]));
+        (field_ptr!(o.clone(), buf)).write(Box::<[_]>::from([0; 4]));
     });
     (*o.borrow_mut()).x = 1;
     let mut px: Ptr<i32> = (field_ptr!(o.as_pointer(), x));
@@ -174,14 +171,14 @@ fn main_0() -> i32 {
     assert!((({ Outer::sum(o.as_pointer(),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));
     {
-        let mut __tmp_1 = {
+        let mut __tmp_0 = {
             (field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((2) as isize),
                 a
             ))
             .to_any()
         };
-        __tmp_1.memcpy(
+        __tmp_0.memcpy(
             &(field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((1) as isize),
                 a
@@ -189,11 +186,11 @@ fn main_0() -> i32 {
             .to_any(),
             ::std::mem::size_of::<i32>(),
         );
-        (__tmp_1).clone()
+        (__tmp_0).clone()
     };
     {
-        let mut __tmp_2 = { (y.as_pointer()).to_any() };
-        __tmp_2.memcpy(
+        let mut __tmp_1 = { (y.as_pointer()).to_any() };
+        __tmp_1.memcpy(
             &(field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((2) as isize),
                 a
@@ -201,10 +198,10 @@ fn main_0() -> i32 {
             .to_any(),
             ::std::mem::size_of::<i32>(),
         );
-        (__tmp_2).clone()
+        (__tmp_1).clone()
     };
     assert!(({ ((*y.borrow()) == 4) }));
-    let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([0_u8; 8])));
+    let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 8])));
     let mut view: Ptr<Header> = bytes.decay().reinterpret_cast::<Header>();
     field!(view, tag).write(16909060);
     assert!(

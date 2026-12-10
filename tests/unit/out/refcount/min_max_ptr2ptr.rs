@@ -36,7 +36,7 @@ fn main_0() -> i32 {
     }
     .read());
     assert!(((r1 + r2) == 30));
-    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 1])));
+    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 1])));
     let low: Value<Ptr<i32>> = Rc::new(RefCell::new((values.decay().offset(0))));
     let high: Value<Ptr<i32>> = Rc::new(RefCell::new((values.decay().offset(1))));
     assert!(

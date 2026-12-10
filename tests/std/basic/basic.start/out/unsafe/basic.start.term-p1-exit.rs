@@ -33,7 +33,7 @@ impl Destructible for Tracker {
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: Tracker = {
             let mut __v: Tracker = ZeroInitialization::zero_init();
             Tracker::constructor_1(&raw mut __v, 1);
             __v
@@ -54,7 +54,7 @@ pub unsafe fn exit_from_nested_call_1() {
 }
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: Tracker = {
             let mut __v: Tracker = ZeroInitialization::zero_init();
             Tracker::constructor_1(&raw mut __v, 2);
             __v

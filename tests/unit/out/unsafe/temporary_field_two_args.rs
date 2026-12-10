@@ -43,12 +43,18 @@ pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::constructor(
             (&raw mut (*__return).values),
-            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                    .bind_parameter_object(),
+            ),
         );
         {
             Constructor::constructor(
                 (&raw mut (*&raw mut (*__return).inner).values),
-                ((&mut { CxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
+                (
+                    (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))
+                        .bind_parameter_object(),
+                ),
             );
         };
     };
@@ -66,22 +72,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __tmp_0: Outer = ZeroInitialization::zero_init();
-        let mut __tmp_1: Outer = ZeroInitialization::zero_init();
+        temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Outer = ZeroInitialization::zero_init());
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
-                let _a: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_0);
-                    &mut __tmp_0
-                }))
-                .values;
-                let _b: *const CxxVector<i32> = &(*({
-                    make_0(&raw mut __tmp_1);
-                    &mut __tmp_1
-                }))
-                .inner
-                .values;
+                let _a: *const CxxVector<i32> =
+                    &(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values;
+                let _b: *const CxxVector<i32> =
+                    &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1,))))
+                        .inner
+                        .values;
                 two_1(_a, _b)
             }),
         )

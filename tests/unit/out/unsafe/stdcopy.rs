@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
     };
     object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
         (widened),
-        (3_usize, (&mut 0_i64).bind_lvalue_const())
+        (3_usize, (&mut (0_i64)).bind_lvalue_const())
     ));
     {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
@@ -78,16 +78,13 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut widened).bind_lvalue(), 2_usize)) == (3_i64))
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
-        let mut __tmp_2: Degrees = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: Degrees = ZeroInitialization::zero_init());
         Constructor::constructor(
             (constructed),
             (
                 3_usize,
-                ({
-                    Degrees::constructor_1(&raw mut __tmp_2, 0);
-                    &mut __tmp_2
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_2, Degrees::constructor_1(&raw mut __tmp_2, 0)))
+                    .bind_lvalue_const(),
             ),
         )
     });
@@ -121,7 +118,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, CxxVector<f64>, |floating| {
-        Constructor::constructor((floating), (2_usize, (&mut 0_f64).bind_lvalue_const()))
+        Constructor::constructor((floating), (2_usize, (&mut (0_f64)).bind_lvalue_const()))
     });
     {
         let mut __tmp_4 = { wide.as_mut_ptr().offset((2) as isize) };

@@ -22,23 +22,21 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+        temporary!(__tmp_0: [ CxxVector<i32> ; 1] = ZeroInitialization::zero_init());
         Constructor::constructor(
             (rows),
-            ((&mut {
-                CxxInitializerList::new({
-                    let mut __v: [CxxVector<i32>; 1] = ZeroInitialization::zero_init();
-                    {
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut __v)[0]),
-                            (
-                                (&mut { CxxInitializerList::new([1, 2, 3]) })
-                                    .bind_parameter_object(),
-                            ),
-                        );
-                    };
-                    __v
-                })
-            })
+            ((&mut (CxxInitializerList::new(
+                (temporary!(__tmp_0, {
+                    Constructor::constructor(
+                        (&raw mut (*&raw mut __tmp_0)[0]),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                                .bind_parameter_object(),
+                        ),
+                    );
+                }) as *const CxxVector<i32>),
+                1,
+            )))
                 .bind_parameter_object(),),
         )
     });
@@ -46,7 +44,7 @@ unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
     let mut alias: *mut CxxVector<CxxVector<i32>> = (&mut rows as *mut CxxVector<CxxVector<i32>>);
     {
-        let mut __tmp_0 = { select_rows_0(alias, (&mut calls as *mut i32)) };
+        let mut __tmp_1 = { select_rows_0(alias, (&mut calls as *mut i32)) };
         let mut __init: CxxVector<i32> = {
             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
             {
@@ -70,7 +68,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         CxxVector::push_back_rvalue(
-            (__tmp_0).bind_lvalue(),
+            (__tmp_1).bind_lvalue(),
             RvalueRef::<CxxVector<i32>>::bind(&raw mut __init),
         );
         Destructible::destroy(&raw mut __init);

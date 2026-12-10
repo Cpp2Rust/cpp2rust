@@ -176,6 +176,8 @@ inline constexpr RecordTrait kDestructible{
     {"unsafe fn destroy(this: *mut Self)", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr, "TriviallyDefaultConstructible"};
+inline constexpr RecordTrait kTriviallyDestructible{nullptr,
+                                                    "TriviallyDestructible"};
 inline constexpr RecordTrait kDefaultInitializable{nullptr,
                                                    "DefaultInitializable"};
 inline constexpr RecordTrait kMovable{nullptr, "Movable"};
@@ -594,10 +596,6 @@ GetUserDefinedDestructor(const clang::CXXRecordDecl *decl);
 
 bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
 
-// Whether field is destroyed by the Destructible derive of its record, which is
-// the C++ implicit destructor.
-bool IsDestroyedByDerive(const clang::FieldDecl *field);
-
 // A copy assignment operator that the user wrote but that isn't a
 // CopyAssignable method, as it takes its argument by value or doesn't return a
 // reference. CopyAssignable, and MoveAssignable if WrapsMoveAssignment, call
@@ -682,6 +680,11 @@ bool HasReceiver(clang::Expr *expr);
 
 std::optional<clang::QualType> GetParamType(clang::Expr *expr,
                                             unsigned arg_idx);
+
+bool IsUserCall(clang::ASTContext &ctx, const clang::Expr *expr);
+
+bool CallCanReturnArg(clang::ASTContext &ctx, clang::Expr *expr,
+                      unsigned arg_idx);
 
 std::optional<clang::QualType> GetParamImplicitConvertTarget(clang::Expr *expr,
                                                              unsigned arg_idx);

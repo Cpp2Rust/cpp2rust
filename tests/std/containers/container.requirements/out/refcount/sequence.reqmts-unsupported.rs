@@ -11,6 +11,9 @@ pub fn test_0() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
+    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     object!(
         pairs,
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
@@ -23,9 +26,9 @@ pub fn test_0() {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CopyConstructible::copy_constructor(
                 (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end(
+                ((Rc::new(RefCell::new(CxxVector::end(
                     (pairs.as_pointer()).bind_lvalue(),
-                )))
+                ))))
                 .as_pointer())
                 .bind_lvalue_const(),
             );
@@ -53,6 +56,9 @@ pub fn test_1() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
+    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     object!(
         pairs,
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,

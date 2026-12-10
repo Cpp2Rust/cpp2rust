@@ -23,12 +23,14 @@ pub struct Pair {
 }
 pub unsafe fn total_2(v: *const CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin_const((v).bind_lvalue_const()),
-        CxxVector::end_const((v).bind_lvalue_const()),
-    ) {
-        let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        s += x;
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin_const((v).bind_lvalue_const()),
+            CxxVector::end_const((v).bind_lvalue_const()),
+        ) {
+            let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            s += x;
+        }
     }
     return s;
 }
@@ -146,7 +148,7 @@ unsafe fn main_0() -> i32 {
     };
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
-        (3_usize, (&mut 1).bind_lvalue_const())
+        (3_usize, (&mut (1)).bind_lvalue_const())
     ));
     let mut four: i32 = 4;
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut four).bind_lvalue_const());
@@ -160,25 +162,28 @@ unsafe fn main_0() -> i32 {
     );
     let mut high: i32 = 3;
     let mut low: i32 = {
-        let mut __tmp_0: i32 = 2;
-        (*{
-            let __a: *const _ = &mut high;
-            let __b: *const _ = &mut __tmp_0;
-            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_0 = 2);
+            (*{
+                let __a: *const _ = &mut high;
+                let __b: *const _ = &mut __tmp_0;
+                if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }
     };
     assert!(((low) == (2)));
     object!(by_ref, CxxVector<i32>, |by_ref| Constructor::constructor(
         (by_ref),
-        (2_usize, (&mut 3).bind_lvalue_const())
+        (2_usize, (&mut (3)).bind_lvalue_const())
     ));
     assert!(((total_2(&by_ref,)) == (6)));
     object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
-        Constructor::constructor((elem_ptr), (2_usize, (&mut 0).bind_lvalue_const()))
+        Constructor::constructor((elem_ptr), (2_usize, (&mut (0)).bind_lvalue_const()))
     });
     set_0(
         (&mut (*CxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) as *mut i32),
@@ -187,7 +192,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
     object!(data, CxxVector<i32>, |data| Constructor::constructor(
         (data),
-        (2_usize, (&mut 0).bind_lvalue_const())
+        (2_usize, (&mut (0)).bind_lvalue_const())
     ));
     set_0(CxxVector::data((&mut data).bind_lvalue()), 8);
     assert!(((*CxxVector::element((&mut data).bind_lvalue(), 0_usize)) == (8)));

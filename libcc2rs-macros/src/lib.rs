@@ -16,6 +16,7 @@ mod operators;
 mod record;
 mod state_machine;
 mod switch;
+mod temporary;
 mod type_traits;
 mod va_arg;
 
@@ -141,6 +142,28 @@ pub fn operators(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn operators_unsafe(input: TokenStream) -> TokenStream {
     operators::expand(input, true)
+}
+
+//     temporary!(t: T = init);        // let mut t: T = init;
+//     temporary!(t, construct);       // { construct; t.as_pointer() }
+//     temporary!(t = value);          // { t = value; t.as_pointer() }
+//
+//     temporary_unsafe!(t, construct);  // { construct; &mut t }
+//     temporary_unsafe!(t = value);     // { t = value; &mut t }
+//
+// A C++ temporary object t. Its storage is declared at the start of the
+// full-expression, with a guard that destroys t at the end of the
+// full-expression if t was constructed. t is constructed, in
+// its storage or by assignment, where C++ evaluates it, which arms the guard.
+
+#[proc_macro]
+pub fn temporary(input: TokenStream) -> TokenStream {
+    temporary::expand(input, false)
+}
+
+#[proc_macro]
+pub fn temporary_unsafe(input: TokenStream) -> TokenStream {
+    temporary::expand(input, true)
 }
 
 #[proc_macro]
@@ -363,13 +386,12 @@ pub fn derive_memberwise_unsafe(input: TokenStream) -> TokenStream {
 
 //     #[derive(Destructible)]
 //     pub struct S {
-//         #[destroy]
 //         pub x: X,
 //         ...
 //     }
 //
-// Implements the C++ implicit destructor of S, which destroys the fields with a
-// destroy attribute, in reverse declaration order.
+// Implements the C++ implicit destructor of S, which destroys the fields in
+// reverse declaration order.
 
 #[proc_macro_derive(TriviallyDefaultConstructible)]
 pub fn derive_trivially_default_constructible(input: TokenStream) -> TokenStream {
@@ -397,14 +419,14 @@ pub fn derive_trivial_unsafe(input: TokenStream) -> TokenStream {
     impls
 }
 
-#[proc_macro_derive(DefaultInitializable, attributes(destroy))]
+#[proc_macro_derive(DefaultInitializable)]
 pub fn derive_default_initializable(input: TokenStream) -> TokenStream {
     let mut impls = constructor::expand_default_constructible(input.clone(), false);
     impls.extend(destructor::expand(input, false));
     impls
 }
 
-#[proc_macro_derive(DefaultInitializableUnsafe, attributes(destroy))]
+#[proc_macro_derive(DefaultInitializableUnsafe)]
 pub fn derive_default_initializable_unsafe(input: TokenStream) -> TokenStream {
     let mut impls = constructor::expand_default_constructible(input.clone(), true);
     impls.extend(destructor::expand(input, true));
@@ -421,14 +443,24 @@ pub fn derive_constructors_unsafe(input: TokenStream) -> TokenStream {
     constructors::expand(input, true)
 }
 
-#[proc_macro_derive(Destructible, attributes(destroy))]
+#[proc_macro_derive(Destructible)]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)
 }
 
-#[proc_macro_derive(DestructibleUnsafe, attributes(destroy))]
+#[proc_macro_derive(DestructibleUnsafe)]
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
+}
+
+#[proc_macro_derive(TriviallyDestructible)]
+pub fn derive_trivially_destructible(input: TokenStream) -> TokenStream {
+    destructor::expand_trivially_destructible(input, false)
+}
+
+#[proc_macro_derive(TriviallyDestructibleUnsafe)]
+pub fn derive_trivially_destructible_unsafe(input: TokenStream) -> TokenStream {
+    destructor::expand_trivially_destructible(input, true)
 }
 
 #[proc_macro_derive(

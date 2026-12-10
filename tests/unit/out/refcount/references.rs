@@ -37,7 +37,7 @@ pub fn make_pair_1() -> Pair {
     return Pair {
         x: 1,
         y: 2,
-        arr: Box::new([3, 4]),
+        arr: Box::<[_]>::from([3, 4]),
     };
 }
 pub fn make_nested_2() -> Nested {
@@ -49,53 +49,39 @@ pub fn note_3(mut v: i32) {
     calls_0.with(|rc| *rc.borrow_mut() += v);
 }
 pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
-    let __tmp_0: Value<Pair>;
+    temporary!(__tmp_0: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let field: Ptr<i32> = field_ptr!(
-        {
-            __tmp_0 = Rc::new(RefCell::new(({ make_pair_1() })));
-            __tmp_0.as_pointer()
-        },
+        temporary!(__tmp_0 = Rc::new(RefCell::new(({ make_pair_1() })))),
         y
     );
-    let __tmp_1: Value<Nested>;
+    temporary!(__tmp_1: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let nested: Ptr<i32> = field_ptr!(
         field_ptr!(
-            {
-                __tmp_1 = Rc::new(RefCell::new(({ make_nested_2() })));
-                __tmp_1.as_pointer()
-            },
+            temporary!(__tmp_1 = Rc::new(RefCell::new(({ make_nested_2() })))),
             p
         ),
         x
     );
-    let __tmp_2: Value<Pair>;
+    temporary!(__tmp_2: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let element: Ptr<i32> = array_field_ptr!(
-        {
-            __tmp_2 = Rc::new(RefCell::new(({ make_pair_1() })));
-            __tmp_2.as_pointer()
-        },
+        temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_pair_1() })))),
         arr
     )
     .offset((1) as isize);
-    let __tmp_3: Value<i32> = Rc::new(RefCell::new(if c { { ({ make_pair_1() }).x } } else { v }));
-    let chosen: Ptr<i32> = __tmp_3.as_pointer();
-    let __tmp_4: Value<Pair>;
+    temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    let chosen: Ptr<i32> =
+        temporary!(__tmp_3 = Rc::new(RefCell::new(if c { { ({ make_pair_1() }).x } } else { v })));
+    temporary!(__tmp_4: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let comma: Ptr<i32> = {
         ({ note_3(10) });
         field_ptr!(
-            {
-                __tmp_4 = Rc::new(RefCell::new(({ make_pair_1() })));
-                __tmp_4.as_pointer()
-            },
+            temporary!(__tmp_4 = Rc::new(RefCell::new(({ make_pair_1() })))),
             x
         )
     };
-    let __tmp_5: Value<Pair>;
+    temporary!(__tmp_5: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let rvalue: Ptr<i32> = field_ptr!(
-        {
-            __tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })));
-            __tmp_5.as_pointer()
-        },
+        temporary!(__tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })))),
         y
     );
     assert!(((field.read()) == 2));

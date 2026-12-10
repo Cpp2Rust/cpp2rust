@@ -57,7 +57,7 @@ pub fn test_fputs_1() {
             _ => -1,
         }
     };
-    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (('b' as i32) as i8),
         (('u' as i32) as i8),
         (('f' as i32) as i8),
