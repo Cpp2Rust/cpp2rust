@@ -33,7 +33,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S::constructor_1());
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_rvalue(),

@@ -120,7 +120,7 @@ pub fn fill_1(mut s: Ptr<State>) {
                 )
                 .write((10 * i));
                 {
-                    temporary!(__tmp_0: Value<i16 >);
+                    temporary!(__tmp_0: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     CxxVector::resize_value(
                         (field_ptr!(
                             CxxVector::element((field_ptr!(s, elems)).bind_lvalue(), (i as usize)),
@@ -137,8 +137,8 @@ pub fn fill_1(mut s: Ptr<State>) {
         }
     }
     {
-        temporary!(__tmp_3: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_2: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_3: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (field_ptr!(s, rows)).bind_lvalue(),
@@ -596,7 +596,7 @@ fn main_0() -> i32 {
     let _dtor_va =
         std::mem::DropGuard::new(va.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (va.decay().offset(0_usize)).bind_lvalue(),
             (temporary!(__tmp_4 = Rc::new(RefCell::new(1)))).bind_rvalue(),

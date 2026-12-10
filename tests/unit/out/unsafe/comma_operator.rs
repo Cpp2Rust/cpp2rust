@@ -93,8 +93,8 @@ unsafe fn main_0() -> i32 {
         assert!(((b) == (2)));
     }
     object!(v1, CxxVector<i32>, |v1| {
-        temporary!(__tmp_1: [ i32 ; 2] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v1),
             ((temporary!(
@@ -116,7 +116,7 @@ unsafe fn main_0() -> i32 {
         )
     );
     {
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             (temporary!(__tmp_2 = 3)).bind_rvalue(),
@@ -137,7 +137,7 @@ unsafe fn main_0() -> i32 {
     assert!(((p1.first) == (1)));
     assert!(((p2.first) == (10)));
     {
-        temporary!(__tmp_3: i64 );
+        temporary!(__tmp_3: i64  = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_3 = (a as i64));

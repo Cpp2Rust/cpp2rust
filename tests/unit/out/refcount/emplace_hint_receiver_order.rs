@@ -43,8 +43,8 @@ fn main_0() -> i32 {
                     Destructible::destroy(__p.as_pointer())
                 });
                 object!(v, CxxVector<i32>, |v| {
-                    temporary!(__tmp_1: Value<Box<[ i32 ]> > );
-                    temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+                    temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+                    temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     Constructor::constructor(
                         (v.clone()),
                         ((temporary!(
@@ -61,7 +61,7 @@ fn main_0() -> i32 {
                 let b: Value<i32> = Rc::new(RefCell::new(0));
                 if (select_receiver != 0) {
                     {
-                        temporary!(__tmp_4: Value<BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> >);
+                        temporary!(__tmp_4: Value<BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         {
                             let mut __tmp_2 = {
                                 ({
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        temporary!(__tmp_7: Value<BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> >);
+                        temporary!(__tmp_7: Value<BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         {
                             let mut __tmp_6 = {
                                 {
@@ -140,7 +140,7 @@ fn main_0() -> i32 {
                     };
                 }
                 let inserted: Ptr<CxxVector<i32>> = {
-                    temporary!(__tmp_9: Value<i32 >);
+                    temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     (*m.borrow())
                         .get(&temporary!(__tmp_9 = Rc::new(RefCell::new(1))))
                         .expect("out of range!")

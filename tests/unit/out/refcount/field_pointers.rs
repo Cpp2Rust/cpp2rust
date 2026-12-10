@@ -65,7 +65,7 @@ impl Outer {
     }
     pub fn push(this: Ptr<Self>, mut k: i32) {
         {
-            temporary!(__tmp_0: Value<i32 >);
+            temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             CxxVector::push_back_rvalue(
                 (field_ptr!(this, v)).bind_lvalue(),
                 (temporary!(__tmp_0 = Rc::new(RefCell::new((k + this.with(|__s| __s.x))))))

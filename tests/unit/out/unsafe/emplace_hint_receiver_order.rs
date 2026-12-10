@@ -41,8 +41,8 @@ unsafe fn main_0() -> i32 {
                     Destructible::destroy(__p)
                 });
                 object!(v, CxxVector<i32>, |v| {
-                    temporary!(__tmp_1: [ i32 ; 3] );
-                    temporary!(__tmp_0: CxxInitializerList<i32> );
+                    temporary!(__tmp_1: [ i32 ; 3]  = ZeroInitialization::zero_init());
+                    temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
                     Constructor::constructor(
                         (v),
                         ((temporary!(
@@ -58,7 +58,7 @@ unsafe fn main_0() -> i32 {
                 let mut b: i32 = 0;
                 if (select_receiver != 0) {
                     {
-                        temporary!(__tmp_4: BidirectionalIterator<(i32, CxxVector<i32>)> );
+                        temporary!(__tmp_4: BidirectionalIterator<(i32, CxxVector<i32>)>  = ZeroInitialization::zero_init());
                         {
                             let mut __tmp_2 = {
                                 receiver_0(
@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        temporary!(__tmp_6: BidirectionalIterator<(i32, CxxVector<i32>)> );
+                        temporary!(__tmp_6: BidirectionalIterator<(i32, CxxVector<i32>)>  = ZeroInitialization::zero_init());
                         {
                             let _ = {
                                 let mut __v: BidirectionalIterator<(i32, CxxVector<i32>)> =
@@ -115,7 +115,7 @@ unsafe fn main_0() -> i32 {
                     };
                 }
                 let inserted: *const CxxVector<i32> = {
-                    temporary!(__tmp_7: i32 );
+                    temporary!(__tmp_7: i32  = ZeroInitialization::zero_init());
                     &raw const (*m.get(&(*temporary!(__tmp_7 = 1))).expect("out of range!")).1
                 };
                 libc::printf(

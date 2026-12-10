@@ -290,8 +290,8 @@ pub fn test_20() {
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (values.clone()),
             ((temporary!(
@@ -346,8 +346,8 @@ pub fn test_20() {
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).read()) == 1));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).read()) == -1_i32));
     {
-        temporary!(__tmp_2: Value<i32 >);
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
@@ -357,8 +357,8 @@ pub fn test_20() {
         )
     };
     {
-        temporary!(__tmp_4: Value<i32 >);
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 temporary!(__tmp_4 = Rc::new(RefCell::new(-1_i32)));

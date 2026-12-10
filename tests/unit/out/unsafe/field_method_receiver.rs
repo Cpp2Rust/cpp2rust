@@ -80,7 +80,7 @@ pub unsafe fn run_0(mut o: *mut S) {
     S::bump(&raw mut (*o));
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
     {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*o).v).bind_lvalue(),
             (temporary!(__tmp_0 = Counter::get(&raw const (*o).c,))).bind_rvalue(),

@@ -117,7 +117,7 @@ unsafe fn main_0() -> i32 {
     unused_ref_param_1(&nt);
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     let mut g: NonCopyable = {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         NonCopyable {
             value: Some(Box::new((*temporary!(__tmp_0 = 9)))),
         }

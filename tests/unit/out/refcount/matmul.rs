@@ -23,7 +23,7 @@ pub fn matalloc_0(
         'loop_: while (i < n) {
             'for_body: {
                 {
-                    temporary!(__tmp_2: Value<Option<Value<Box<[i32]>>> >);
+                    temporary!(__tmp_2: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (
                         ({ (*m.borrow()).decay().offset((i as usize)) }),
                         temporary!(
@@ -147,8 +147,8 @@ fn main_0() -> i32 {
         matalloc_0(m2.clone(), p, n, 2)
     }));
     object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| {
-        temporary!(__tmp_3: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> >);
-        temporary!(__tmp_4: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> >);
+        temporary!(__tmp_3: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_3 = Rc::new(RefCell::new((*m1.borrow_mut()).take())));
             temporary!(__tmp_4 = Rc::new(RefCell::new((*m2.borrow_mut()).take())));

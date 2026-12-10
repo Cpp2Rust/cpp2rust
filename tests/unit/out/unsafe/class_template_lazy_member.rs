@@ -75,7 +75,7 @@ unsafe fn main_0() -> i32 {
         val: Point { x: 4 },
     };
     {
-        temporary!(__tmp_0: Point );
+        temporary!(__tmp_0: Point  = ZeroInitialization::zero_init());
         assert!((((*temporary!(__tmp_0 = Box_Point_::get(&raw mut p,))).x) == (4)))
     };
     let mut d: Deduced_int_ = Deduced_int_ { val: 5 };
@@ -84,7 +84,7 @@ unsafe fn main_0() -> i32 {
         val: Point { x: 6 },
     };
     {
-        temporary!(__tmp_1: Point );
+        temporary!(__tmp_1: Point  = ZeroInitialization::zero_init());
         assert!((((*temporary!(__tmp_1 = Deduced_Point_::get(&raw mut dp,))).x) == (6)))
     };
     return 0;

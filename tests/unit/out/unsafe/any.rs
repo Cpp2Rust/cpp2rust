@@ -30,8 +30,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = {
-        temporary!(__tmp_0: i32 );
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         Some(Box::new({
             let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(
@@ -67,8 +67,8 @@ unsafe fn main_0() -> i32 {
         .is_null()
     );
     let q: *mut Point = {
-        temporary!(__tmp_2: i32 );
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         {
             a = Some(Box::new({
                 let mut __v: Point = ZeroInitialization::zero_init();
@@ -95,7 +95,7 @@ unsafe fn main_0() -> i32 {
         .y) == (6))
     );
     let mut b: Option<Box<dyn std::any::Any>> = {
-        temporary!(__tmp_4: i32 );
+        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
         Some(Box::new((*temporary!(__tmp_4 = 7))))
     };
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { Destructible::destroy(__p) });

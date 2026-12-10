@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let p1: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
             Rc::new(RefCell::new(
                 ((temporary!(__tmp_0 = Rc::new(RefCell::new(1))).read()) as f64),
@@ -23,7 +23,7 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p1.borrow()).0.borrow()) == 1_f64) }));
     assert!(({ ((*(*p1.borrow()).1.borrow()) == 2) }));
     let p2: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
             Rc::new(RefCell::new(
                 ((temporary!(__tmp_1 = Rc::new(RefCell::new(3))).read()) as f64),
@@ -34,7 +34,7 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p2.borrow()).0.borrow()) == 3_f64) }));
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
     object!(p3, (Value<f64>, Value<i32>), |p3| {
-        temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) >);
+        temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_3 = Rc::new(RefCell::new((
                 Rc::new(RefCell::new(5)),
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
         |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), (1_usize,))
     );
     {
-        temporary!(__tmp_6: Value<(Value<Ptr< i32 >>, Value<u32>) >);
+        temporary!(__tmp_6: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
             temporary!(
@@ -172,8 +172,8 @@ fn main_0() -> i32 {
     assert!(({ ((*(*d.borrow()).0.borrow()) == 3) }));
     assert!(({ ((*(*s.borrow()).0.borrow()) == 5) }));
     let w: Value<(Value<i64>, Value<i64>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_7: Value<i32 >);
-        temporary!(__tmp_8: Value<i32 >);
+        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
             Rc::new(RefCell::new(
                 ((temporary!(__tmp_7 = Rc::new(RefCell::new(1))).read()) as i64),

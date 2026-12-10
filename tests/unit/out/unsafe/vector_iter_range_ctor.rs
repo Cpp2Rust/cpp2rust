@@ -168,15 +168,15 @@ unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_1 = 1), || 0_i32)) = 10
     };
     {
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_2 = 2), || 0_i32)) = 20
     };
     {
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_3 = 3), || 0_i32)) = 30
     };
     object!(v6, CxxVector<(i32, i32)>, |v6| {
@@ -213,7 +213,7 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v6).bind_lvalue(), 2_usize)).1) == (30))
     );
     {
-        temporary!(__tmp_5: RandomAccessIterator<(i32, i32)> );
+        temporary!(__tmp_5: RandomAccessIterator<(i32, i32)>  = ZeroInitialization::zero_init());
         temporary!(__tmp_4: RandomAccessIterator<(i32, i32)>  = ZeroInitialization::zero_init());
         CxxVector::insert_iterators(
             (&mut v6).bind_lvalue(),

@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn change_0(p: Ptr<Option<Value<i32>>>) {
     let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(7))).read()),
         )))
@@ -25,7 +25,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_1 = Rc::new(RefCell::new(5))).read()),
         )))

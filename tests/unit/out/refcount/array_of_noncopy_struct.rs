@@ -41,7 +41,7 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
             (temporary!(__tmp_1 = Rc::new(RefCell::new(42)))).bind_rvalue(),

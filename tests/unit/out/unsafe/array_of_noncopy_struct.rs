@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
     arr[(0) as usize].tag = 7;
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut arr[(1) as usize]).data).bind_lvalue(),
             (temporary!(__tmp_1 = 42)).bind_rvalue(),

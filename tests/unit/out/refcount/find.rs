@@ -32,21 +32,21 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_1 = Rc::new(RefCell::new(2)))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_2 = Rc::new(RefCell::new(3)))).bind_rvalue(),
@@ -58,7 +58,7 @@ fn main_0() -> i32 {
     let v_end: Value<RandomAccessIterator<i32>> =
         Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
     object!(it, RandomAccessIterator<i32>, |it| {
-        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_4 = Rc::new(RefCell::new(2))),) {
             (__tmp_3,) => {
                 let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
@@ -95,7 +95,7 @@ fn main_0() -> i32 {
         }
     });
     let mut v_result_true: bool = {
-        temporary!(__tmp_5: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         NotEqualComparable::is_not_equal(
             (it.as_pointer()).bind_lvalue_const(),
             (temporary!(
@@ -108,21 +108,21 @@ fn main_0() -> i32 {
     let _dtor_m =
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_7: Value<i32 >);
+        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_7 = Rc::new(RefCell::new(1))),) {
             (__tmp_6,) => ({ (*m.borrow_mut()).subscript_move(__tmp_6, || 0_f64) }),
         }
         .write(1_f64)
     };
     {
-        temporary!(__tmp_9: Value<i32 >);
+        temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_9 = Rc::new(RefCell::new(2))),) {
             (__tmp_8,) => ({ (*m.borrow_mut()).subscript_move(__tmp_8, || 0_f64) }),
         }
         .write(2_f64)
     };
     {
-        temporary!(__tmp_11: Value<i32 >);
+        temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_11 = Rc::new(RefCell::new(3))),) {
             (__tmp_10,) => ({ (*m.borrow_mut()).subscript_move(__tmp_10, || 0_f64) }),
         }
@@ -141,9 +141,9 @@ fn main_0() -> i32 {
         (m_end.as_pointer()).bind_lvalue_const(),
     );
     {
-        temporary!(__tmp_14: Value<i32 >);
+        temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_12: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_15: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_15: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((v_result_true) && (m_result_true))
                 && (Cpp17EqualityComparable::is_equal(
@@ -194,8 +194,8 @@ fn main_0() -> i32 {
         )
     };
     object!(w, CxxVector<i32>, |w| {
-        temporary!(__tmp_17: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_16: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_17: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_16: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (w.clone()),
             ((temporary!(
@@ -209,10 +209,10 @@ fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_20: Value<i32 >);
-        temporary!(__tmp_21: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_20: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_21: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_18: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_23: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_23: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_22: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
@@ -278,10 +278,10 @@ fn main_0() -> i32 {
         ))
     };
     {
-        temporary!(__tmp_26: Value<i32 >);
-        temporary!(__tmp_27: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_26: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_27: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_24: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_28: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_28: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_24,
@@ -336,11 +336,11 @@ fn main_0() -> i32 {
         ))
     };
     {
-        temporary!(__tmp_31: Value<i32 >);
-        temporary!(__tmp_32: Value<RandomAccessIterator<i32> >);
-        temporary!(__tmp_33: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_31: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_32: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_33: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_29: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_35: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_35: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_34: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
@@ -421,8 +421,8 @@ fn main_0() -> i32 {
         ))
     };
     object!(p, CxxVector<P>, |p| {
-        temporary!(__tmp_37: Value<Box<[ P ]> > );
-        temporary!(__tmp_36: Value<CxxInitializerList<P> >);
+        temporary!(__tmp_37: Value<Box<[ P ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_36: Value<CxxInitializerList<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (p.clone()),
             ((temporary!(
@@ -441,9 +441,9 @@ fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_40: Value<P >);
+        temporary!(__tmp_40: Value<P > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_38: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_42: Value<RandomAccessIterator<P> >);
+        temporary!(__tmp_42: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_41: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(

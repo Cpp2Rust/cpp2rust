@@ -12,8 +12,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v1, CxxVector<bool>, |v1| {
-        temporary!(__tmp_1: Value<Box<[ bool ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<bool> >);
+        temporary!(__tmp_1: Value<Box<[ bool ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v1.clone()),
             ((temporary!(
@@ -27,7 +27,7 @@ fn main_0() -> i32 {
     });
     let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
     {
-        temporary!(__tmp_2: Value<Ptr<bool> >);
+        temporary!(__tmp_2: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*temporary!(
                 __tmp_2 = Rc::new(RefCell::new(CxxVector::element(
@@ -46,7 +46,7 @@ fn main_0() -> i32 {
         (r1).clone()
     };
     {
-        temporary!(__tmp_3: Value<Ptr<bool> >);
+        temporary!(__tmp_3: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !((*temporary!(
                 __tmp_3 = Rc::new(RefCell::new(CxxVector::element(
@@ -69,7 +69,7 @@ fn main_0() -> i32 {
         (r2).clone()
     };
     {
-        temporary!(__tmp_4: Value<Ptr<bool> >);
+        temporary!(__tmp_4: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (*temporary!(
                 __tmp_4 = Rc::new(RefCell::new(CxxVector::element(
@@ -83,7 +83,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_6: Value<Ptr<bool> >);
+        temporary!(__tmp_6: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_6 = Rc::new(RefCell::new(CxxVector::element(
                 (v1.as_pointer()).bind_lvalue(),
@@ -102,7 +102,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_7: Value<Ptr<bool> >);
+        temporary!(__tmp_7: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !((*temporary!(
                 __tmp_7 = Rc::new(RefCell::new(CxxVector::element(
@@ -117,8 +117,8 @@ fn main_0() -> i32 {
     };
     {
         object!(v, CxxVector<bool>, |v| {
-            temporary!(__tmp_9: Value<Box<[ bool ]> > );
-            temporary!(__tmp_8: Value<CxxInitializerList<bool> >);
+            temporary!(__tmp_9: Value<Box<[ bool ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_8: Value<CxxInitializerList<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (v.clone()),
                 ((temporary!(
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
         });
         let mut i: i32 = 0;
         let mut b: bool = {
-            temporary!(__tmp_11: Value<Ptr<bool> >);
+            temporary!(__tmp_11: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_11 = Rc::new(RefCell::new(CxxVector::element(
                     (v.as_pointer()).bind_lvalue(),

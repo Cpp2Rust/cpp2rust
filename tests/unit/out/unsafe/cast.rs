@@ -228,7 +228,7 @@ pub unsafe fn vector_capacity_4() {
     });
     CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_1 = 1)).bind_rvalue(),
@@ -237,14 +237,14 @@ pub unsafe fn vector_capacity_4() {
     let mut i0: usize = ((&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) as *mut i32)
         as *mut i32 as usize);
     {
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_2 = 2)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_3 = 3)).bind_rvalue(),
@@ -317,14 +317,14 @@ pub unsafe fn nested_5() {
     object!(b, Bag::constructor_1());
     CxxVector::reserve((&mut (*&mut b).items).bind_lvalue(), 4_usize);
     {
-        temporary!(__tmp_4: i32 );
+        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut b).items).bind_lvalue(),
             (temporary!(__tmp_4 = 1)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut b).items).bind_lvalue(),
             (temporary!(__tmp_5 = 2)).bind_rvalue(),
@@ -338,7 +338,7 @@ pub unsafe fn nested_5() {
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     {
-        temporary!(__tmp_6: i32 );
+        temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut b).items).bind_lvalue(),
             (temporary!(__tmp_6 = 3)).bind_rvalue(),
@@ -360,7 +360,7 @@ pub unsafe fn nested_5() {
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
-        temporary!(__tmp_8: i32 );
+        temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
         temporary!(__tmp_7: CxxVector<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (vv),

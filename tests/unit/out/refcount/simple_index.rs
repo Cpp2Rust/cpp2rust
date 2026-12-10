@@ -12,8 +12,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<bool>, |v| {
-        temporary!(__tmp_1: Value<Box<[ bool ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<bool> >);
+        temporary!(__tmp_1: Value<Box<[ bool ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
             ((temporary!(
@@ -26,7 +26,7 @@ fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_2: Value<Ptr<bool> >);
+        temporary!(__tmp_2: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (*temporary!(
                 __tmp_2 = Rc::new(RefCell::new(CxxVector::element(

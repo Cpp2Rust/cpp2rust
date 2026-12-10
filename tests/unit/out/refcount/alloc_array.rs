@@ -47,7 +47,7 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ All_0(arr.as_pointer(), N, 1) });
     {
-        temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> >);
+        temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_0 = Rc::new(RefCell::new((*arr.borrow_mut()).take())));

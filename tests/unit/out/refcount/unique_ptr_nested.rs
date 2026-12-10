@@ -62,7 +62,7 @@ fn main_0() -> i32 {
             .as_pointer()
             .with(|__s| __s.y));
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(100))).read()),
         )))
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     let _dtor_a =
         std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_1 = Rc::new(RefCell::new(0))).read()),
         )))

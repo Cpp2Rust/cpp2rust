@@ -79,7 +79,7 @@ fn main_0() -> i32 {
         val: Point { x: 4 },
     }));
     {
-        temporary!(__tmp_0: Value<Point >);
+        temporary!(__tmp_0: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(({ Box_Point_::get(p.as_pointer(),) }))))
                 .with(|__s| __s.x)
@@ -92,7 +92,7 @@ fn main_0() -> i32 {
         val: Point { x: 6 },
     }));
     {
-        temporary!(__tmp_1: Value<Point >);
+        temporary!(__tmp_1: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_1 = Rc::new(RefCell::new(({ Deduced_Point_::get(dp.as_pointer(),) })))

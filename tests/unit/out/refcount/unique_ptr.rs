@@ -52,7 +52,7 @@ impl Pair {
 }
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(0))).read()),
         )))
@@ -60,7 +60,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     let _dtor_x1 =
         std::mem::DropGuard::new(x1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_1 = Rc::new(RefCell::new(0))).read()),
         )))
@@ -87,7 +87,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_3 = Rc::new(RefCell::new(10))).read()),
         )))
@@ -95,7 +95,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     let _dtor_x3 =
         std::mem::DropGuard::new(x3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_4 = Rc::new(RefCell::new(20))).read()),
         )))
@@ -290,7 +290,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_5 = Rc::new(RefCell::new(0))).read()),
         )))
@@ -306,7 +306,7 @@ fn main_0() -> i32 {
     });
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
     {
-        temporary!(__tmp_6: Value<Option<Value<SafePointer>> >);
+        temporary!(__tmp_6: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_6 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));

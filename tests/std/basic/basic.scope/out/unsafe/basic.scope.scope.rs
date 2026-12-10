@@ -302,7 +302,7 @@ pub unsafe fn test_15() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)) == (0)));
     {
-        temporary!(__tmp_0: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload );
+        temporary!(__tmp_0: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload  = ZeroInitialization::zero_init());
         assert!(( ( p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut ( * (temporary!(__tmp_0 = <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() ) ) ) , 2 , ) ) == ( 112 ) ) )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)) == (1)));
@@ -356,7 +356,7 @@ pub unsafe fn test_18() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_16)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_17)) == (0)));
     {
-        temporary!(__tmp_1: p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads );
+        temporary!(__tmp_1: p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads  = ZeroInitialization::zero_init());
         assert!(
             ((p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(
                 &mut (*(temporary!(
@@ -474,7 +474,7 @@ pub unsafe fn test_22() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_20)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_21)) == (0)));
     {
-        temporary!(__tmp_2: p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads );
+        temporary!(__tmp_2: p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads  = ZeroInitialization::zero_init());
         assert!(( ( p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( &mut ( * (temporary!(__tmp_2 = <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ) ) ) , 10 , ) ) == ( 14 ) ) )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_20)) == (1)));

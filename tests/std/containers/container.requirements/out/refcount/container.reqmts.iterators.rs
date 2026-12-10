@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     object!(src, CxxVector<i32>, |src| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (src.clone()),
             ((temporary!(
@@ -40,8 +40,8 @@ pub fn test_0() {
 }
 pub fn test_1() {
     object!(src, CxxVector<i32>, |src| {
-        temporary!(__tmp_3: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_2: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_3: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (src.clone()),
             ((temporary!(
@@ -77,8 +77,8 @@ pub fn test_1() {
 }
 pub fn test_2() {
     object!(a, CxxVector<i32>, |a| {
-        temporary!(__tmp_5: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_4: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_5: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_4: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (a.clone()),
             ((temporary!(
@@ -91,8 +91,8 @@ pub fn test_2() {
         )
     });
     object!(b, CxxVector<i32>, |b| {
-        temporary!(__tmp_7: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_6: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_7: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_6: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (b.clone()),
             ((temporary!(

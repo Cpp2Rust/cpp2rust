@@ -18,21 +18,21 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_0 = 4)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_1 = 7)).bind_rvalue(),
         )
     };
     let mut it: RandomAccessIterator<i32> = {
-        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
         match (
             { CxxVector::begin((&mut v).bind_lvalue()) },
             { CxxVector::end((&mut v).bind_lvalue()) },
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_6: RandomAccessIterator<i32> );
+        temporary!(__tmp_6: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
         assert!(NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
             (temporary!(__tmp_6 = CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
@@ -64,7 +64,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     {
-        temporary!(__tmp_8: RandomAccessIterator<i32> );
+        temporary!(__tmp_8: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
         {
             let mut __tmp_7 = { CxxVector::begin((&mut v).bind_lvalue()) };
             let mut __n: isize = 0;
@@ -87,7 +87,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_10: RandomAccessIterator<i32> );
+        temporary!(__tmp_10: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
         {
             let mut __tmp_9 = { CxxVector::begin((&mut v).bind_lvalue()) };
             let mut __n: isize = 0;

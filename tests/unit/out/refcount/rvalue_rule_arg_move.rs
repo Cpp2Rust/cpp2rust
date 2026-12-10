@@ -64,7 +64,7 @@ fn main_0() -> i32 {
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
-        temporary!(__tmp_0: Value<RandomAccessIterator<Elem> >);
+        temporary!(__tmp_0: Value<RandomAccessIterator<Elem> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_rvalue(
             (v.as_pointer()).bind_lvalue(),
             {
@@ -84,7 +84,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_1: Value<RandomAccessIterator<Elem> >);
+        temporary!(__tmp_1: Value<RandomAccessIterator<Elem> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert(
             (v.as_pointer()).bind_lvalue(),
             {

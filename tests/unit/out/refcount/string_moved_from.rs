@@ -164,7 +164,7 @@ fn main_0() -> i32 {
     );
     object!(local, Vec<i8>, |local| ({ return_local_1(local.clone(),) }));
     object!(parameter, Vec<i8>, |parameter| {
-        temporary!(__tmp_0: Value<Vec<i8> >);
+        temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
                 __tmp_0 = Rc::new(RefCell::new({

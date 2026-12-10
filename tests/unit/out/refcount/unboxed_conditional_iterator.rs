@@ -81,7 +81,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     );
                 });
                 {
-                    temporary!(__tmp_0: Value<RandomAccessIterator<u32> >);
+                    temporary!(__tmp_0: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     assert!(NotEqualComparable::is_not_equal(
                         (it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
@@ -93,7 +93,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     ))
                 };
                 {
-                    temporary!(__tmp_2: Value<RandomAccessIterator<u32> >);
+                    temporary!(__tmp_2: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     let __rhs = ((match (temporary!(
                         __tmp_2 = Rc::new(RefCell::new(CxxVector::begin(
                             (items.as_pointer()).bind_lvalue()
@@ -132,7 +132,7 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
         let it: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new(CxxVector::begin(((v).clone()).bind_lvalue())));
         'loop_: while {
-            temporary!(__tmp_3: Value<RandomAccessIterator<i32> >);
+            temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             NotEqualComparable::is_not_equal(
                 (it.as_pointer()).bind_lvalue_const(),
                 (temporary!(
@@ -176,8 +176,8 @@ fn main_0() -> i32 {
         })
     );
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_5: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_4: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_5: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_4: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
             ((temporary!(

@@ -12,8 +12,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(vec_, CxxVector<u8>, |vec_| {
-        temporary!(__tmp_1: Value<Box<[ u8 ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<u8> >);
+        temporary!(__tmp_1: Value<Box<[ u8 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vec_.clone()),
             ((temporary!(

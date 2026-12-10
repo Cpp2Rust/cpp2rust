@@ -25,8 +25,8 @@ impl Outer {
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             Constructor::constructor(
                 (field_ptr!(__return.clone(), values)),

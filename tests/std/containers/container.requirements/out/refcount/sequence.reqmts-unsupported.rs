@@ -20,7 +20,7 @@ pub fn test_0() {
         |pairs| DefaultConstructible::default_constructor((pairs.clone()))
     );
     {
-        temporary!(__tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> >);
+        temporary!(__tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_rvalue(
             (pairs.as_pointer()).bind_lvalue(),
             {

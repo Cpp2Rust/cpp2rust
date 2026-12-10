@@ -34,7 +34,7 @@ pub fn test_1() {
     let _dtor_m =
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (((*match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))),) {
                 (__tmp_0,) => {
@@ -49,7 +49,7 @@ pub fn test_1() {
         )
     };
     {
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))),) {
                 (__tmp_2,) => {

@@ -201,7 +201,7 @@ pub fn same_13(value: Ptr<i32>) -> Ptr<i32> {
 pub fn test_14() {
     ({ reset_3() });
     let mut seen: i32 = {
-        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
             temporary!(__tmp_4 = Rc::new(RefCell::new(5)));
             same_13(__tmp_4.as_pointer())
@@ -210,7 +210,7 @@ pub fn test_14() {
     };
     assert!((seen == 5));
     {
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         seen = (({
             temporary!(__tmp_5 = Rc::new(RefCell::new((2.5_f64 as i32))));
             same_13(__tmp_5.as_pointer())
@@ -237,7 +237,7 @@ pub fn test_14() {
     {
         object!(local, Tracked::constructor_1(7));
         {
-            temporary!(__tmp_7: Value<Tracked >);
+            temporary!(__tmp_7: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             alive = (({
                 temporary!(__tmp_7 = Rc::new(RefCell::new((*local.borrow()).clone())));
                 id_of_11(__tmp_7.as_pointer())
@@ -290,7 +290,7 @@ pub fn test_15() {
             }) == 4)
     );
     let mut plain: i32 = {
-        temporary!(__tmp_11: Value<Plain >);
+        temporary!(__tmp_11: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_11 = Rc::new(RefCell::new(Plain { id: 5 }))).with(|__s| __s.id)
     };
     assert!(
@@ -380,7 +380,7 @@ pub fn test_18() {
     ({ reset_3() });
     let mut alive: bool = {
         temporary!(__tmp_16: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_15: Value<CxxInitializerList<Tracked> >);
+        temporary!(__tmp_15: Value<CxxInitializerList<Tracked> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
             temporary!(
                 __tmp_15 = Rc::new(RefCell::new(CxxInitializerList::new(
@@ -450,7 +450,7 @@ pub fn test_20() {
             }) == 3)
     );
     {
-        temporary!(__tmp_20: Value<Plain >);
+        temporary!(__tmp_20: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_20 = Rc::new(RefCell::new(Plain { id: 4 })));
         }
@@ -570,7 +570,7 @@ pub fn test_26() {
             }) == 1)
     );
     let mut sum: i32 = {
-        temporary!(__tmp_25: Value<Plain >);
+        temporary!(__tmp_25: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_26: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
             temporary!(__tmp_25 = Rc::new(RefCell::new(Plain { id: 2 })));
@@ -1205,7 +1205,7 @@ pub fn test_50() {
             DefaultConstructible::default_constructor((numbers.clone()))
         });
         {
-            temporary!(__tmp_64: Value<i32 >);
+            temporary!(__tmp_64: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             CxxVector::push_back_rvalue(
                 (numbers.as_pointer()).bind_lvalue(),
                 (temporary!(__tmp_64 = Rc::new(RefCell::new(5)))).bind_rvalue(),
@@ -1414,7 +1414,7 @@ pub fn test_60() {
 pub fn test_61() {
     ({ reset_3() });
     let mut alive: bool = {
-        temporary!(__tmp_75: Value<Source >);
+        temporary!(__tmp_75: Value<Source > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_74: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
             temporary!(
@@ -1578,33 +1578,13 @@ pub fn test_65() {
 }
 pub fn test_66() {
     ({ reset_3() });
-    let mut id: i32 = ({
-        temporary!(__tmp_81: Value<FnPtr<fn() -> i32 > >);
-        ({
-            (*temporary!(
-                __tmp_81 = Rc::new(RefCell::new(lambda!(
-                    {
-                        let tracked: Value<Tracked> = Rc::new(RefCell::new({
-                            let __v: Value<Tracked> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Tracked::constructor_1(__v.as_pointer(), 1);
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }));
-                    },
-                    || -> i32 {
-                        return { (*tracked.borrow()).id };
-                    }
-                )))
-            )
-            .upgrade()
-            .deref())
-            .call()
-        })
-    })
-    .clone();
+    let mut id : i32 = ({ temporary!(__tmp_81: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_81 = Rc::new(RefCell::new(lambda! ( { let tracked : Value<Tracked > = Rc::new(RefCell::new({ let __v: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Tracked::constructor_1(__v.as_pointer(), 1 ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ;
+} , | | -> i32 { return { (*tracked.borrow()) . id  } ;
+} ) ))) .upgrade().deref()) .call ( ) } ) } ).clone() ;
     assert!((id == 1) && (({ count_4() }) == 1));
     let mut alive: bool = {
-        temporary!(__tmp_82: Value<FnPtr<fn() -> bool > >);
+        temporary!(__tmp_82: Value<FnPtr<fn() -> bool > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             (*temporary!(
                 __tmp_82 = Rc::new(RefCell::new(lambda!(
@@ -1919,7 +1899,7 @@ pub fn test_76() {
     {
         temporary!(__tmp_99: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let converted: Ptr<Tracked> = {
-            temporary!(__tmp_100: Value<Source >);
+            temporary!(__tmp_100: Value<Source > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(
                 __tmp_99,
                 ({
@@ -1944,15 +1924,15 @@ pub fn test_76() {
         temporary!(__tmp_102: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let listed: Ptr<Tracked> =
             temporary!(__tmp_102, Tracked::constructor_1(__tmp_102.as_pointer(), 3));
-        temporary!(__tmp_103: Value<f64 >);
+        temporary!(__tmp_103: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let widened: Ptr<f64> = temporary!(__tmp_103 = Rc::new(RefCell::new(4_f64)));
         let mut narrow: i32 = 5;
-        temporary!(__tmp_104: Value<i64 >);
+        temporary!(__tmp_104: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let copied: Ptr<i64> = temporary!(__tmp_104 = Rc::new(RefCell::new((narrow as i64))));
         narrow = 6;
         let mut bits: p6_1_converted_initializer_Bits =
             p6_1_converted_initializer_Bits { field: 7 };
-        temporary!(__tmp_105: Value<i32 >);
+        temporary!(__tmp_105: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let field: Ptr<i32> = temporary!(__tmp_105 = Rc::new(RefCell::new(bits.field)));
         bits.field = 1;
         assert!(
@@ -2116,7 +2096,7 @@ pub fn test_82() {
     ({ reset_3() });
     {
         temporary!(__tmp_116: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_115: Value<p6_recursive_extension_Holder >);
+        temporary!(__tmp_115: Value<p6_recursive_extension_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let holder: Ptr<p6_recursive_extension_Holder> = temporary!(
             __tmp_115 = Rc::new(RefCell::new(p6_recursive_extension_Holder {
                 tracked: temporary!(__tmp_116, Tracked::constructor_1(__tmp_116.as_pointer(), 1)),
@@ -2188,7 +2168,7 @@ pub struct p6_10_parenthesized_aggregate_Holder {
 pub fn test_86() {
     ({ reset_3() });
     {
-        temporary!(__tmp_120: Value<p6_10_parenthesized_aggregate_Holder >);
+        temporary!(__tmp_120: Value<p6_10_parenthesized_aggregate_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let holder: Ptr<p6_10_parenthesized_aggregate_Holder> = {
             temporary!(__tmp_121: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(
@@ -2336,7 +2316,7 @@ pub fn test_91() {
     let mut sum: i32 = 0;
     {
         temporary!(__tmp_126: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_125: Value<CxxInitializerList<Tracked> >);
+        temporary!(__tmp_125: Value<CxxInitializerList<Tracked> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<Tracked>> = temporary!(
             __tmp_125 = Rc::new(RefCell::new(CxxInitializerList::new(
                 temporary!(__tmp_126, {

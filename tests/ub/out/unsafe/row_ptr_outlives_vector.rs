@@ -9,12 +9,12 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-        temporary!(__tmp_3: [ i32 ; 3] );
-        temporary!(__tmp_2: CxxInitializerList<i32> );
-        temporary!(__tmp_5: [ i32 ; 3] );
-        temporary!(__tmp_4: CxxInitializerList<i32> );
+        temporary!(__tmp_3: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         temporary!(__tmp_1: [ CxxVector<i32> ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>> );
+        temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (rows),
             ((temporary!(

@@ -53,8 +53,8 @@ pub struct p18_copy_insertable_only_Fixed {
 }
 pub unsafe fn test_1() {
     object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
-        temporary!(__tmp_1: [ p18_copy_insertable_only_Fixed ; 1] );
-        temporary!(__tmp_0: CxxInitializerList<p18_copy_insertable_only_Fixed> );
+        temporary!(__tmp_1: [ p18_copy_insertable_only_Fixed ; 1]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<p18_copy_insertable_only_Fixed>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(
@@ -84,7 +84,7 @@ pub unsafe fn test_1() {
         }
     }
     {
-        temporary!(__tmp_2: p18_copy_insertable_only_Fixed );
+        temporary!(__tmp_2: p18_copy_insertable_only_Fixed  = ZeroInitialization::zero_init());
         CxxVector::resize_value(
             (&mut v).bind_lvalue(),
             2_usize,

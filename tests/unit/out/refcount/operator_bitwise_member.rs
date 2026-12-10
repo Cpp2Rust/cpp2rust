@@ -79,7 +79,7 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 12_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 10_u32 }));
     {
-        temporary!(__tmp_0: Value<S >);
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_0 = Rc::new(RefCell::new(({ S::operator_bitnot(a.as_pointer(),) })))
@@ -89,7 +89,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_1: Value<S >);
+        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_1 = Rc::new(RefCell::new(
@@ -101,7 +101,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_2: Value<S >);
+        temporary!(__tmp_2: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_2 = Rc::new(RefCell::new(
@@ -113,7 +113,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_3: Value<S >);
+        temporary!(__tmp_3: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_3 = Rc::new(RefCell::new(
@@ -125,7 +125,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_4: Value<S >);
+        temporary!(__tmp_4: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_4 = Rc::new(RefCell::new(({ S::operator_shl(a.as_pointer(), 2,) })))
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_5: Value<S >);
+        temporary!(__tmp_5: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_5 = Rc::new(RefCell::new(({ S::operator_shr(a.as_pointer(), 2,) })))

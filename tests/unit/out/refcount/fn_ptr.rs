@@ -97,7 +97,7 @@ fn main_0() -> i32 {
     assert!(({ ((*m.borrow()) == 42_usize) }));
     assert!((({ call_fn_5(FnPtr::<fn(i32) -> usize>::new(ret_size_4), 3,) }) == 8_usize));
     object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
-        temporary!(__tmp_0: Value<FnPtr<fn(bool ,) -> u64 > >);
+        temporary!(__tmp_0: Value<FnPtr<fn(bool ,) -> u64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh.clone(),
             LvalueRef::bind(temporary!(
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
     let mut pf: FnPtr<fn(ParameterObject<(Value<i32>, Value<i32>)>) -> i32> =
         FnPtr::<fn(ParameterObject<(Value<i32>, Value<i32>)>) -> i32>::new(pair_sum_9);
     {
-        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) >);
+        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
@@ -131,7 +131,7 @@ fn main_0() -> i32 {
     let mut sf: FnPtr<fn(ParameterObject<Vec<i8>>) -> usize> =
         FnPtr::<fn(ParameterObject<Vec<i8>>) -> usize>::new(string_size_10);
     {
-        temporary!(__tmp_2: Value<Vec<i8> >);
+        temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
@@ -148,8 +148,8 @@ fn main_0() -> i32 {
     let mut vf: FnPtr<fn(ParameterObject<CxxVector<i32>>) -> i32> =
         FnPtr::<fn(ParameterObject<CxxVector<i32>>) -> i32>::new(vector_sum_11);
     {
-        temporary!(__tmp_5: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_4: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_5: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_4: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({

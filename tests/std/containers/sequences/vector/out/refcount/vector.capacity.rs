@@ -63,8 +63,8 @@ pub struct p18_copy_insertable_only_Fixed {
 }
 pub fn test_1() {
     object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
-        temporary!(__tmp_1: Value<Box<[ p18_copy_insertable_only_Fixed ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<p18_copy_insertable_only_Fixed> >);
+        temporary!(__tmp_1: Value<Box<[ p18_copy_insertable_only_Fixed ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<p18_copy_insertable_only_Fixed> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
             ((temporary!(
@@ -99,7 +99,7 @@ pub fn test_1() {
         }
     }
     {
-        temporary!(__tmp_2: Value<p18_copy_insertable_only_Fixed >);
+        temporary!(__tmp_2: Value<p18_copy_insertable_only_Fixed > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::resize_value(
             (v.as_pointer()).bind_lvalue(),
             2_usize,

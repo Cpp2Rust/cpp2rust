@@ -273,7 +273,7 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            temporary!(__tmp_0: Value<MyBool >);
+            temporary!(__tmp_0: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 MyBool::to_bool(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(
@@ -298,7 +298,7 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            temporary!(__tmp_1: Value<MyBool >);
+            temporary!(__tmp_1: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 MyBool::to_bool(temporary!(
                     __tmp_1 = Rc::new(RefCell::new(
@@ -472,7 +472,7 @@ fn main_0() -> i32 {
     let n: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     assert!((({ Mixed::operator_eq(m.as_pointer(), n.as_pointer(),) }) == 9));
     {
-        temporary!(__tmp_2: Value<Result >);
+        temporary!(__tmp_2: Value<Result > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_2 = Rc::new(RefCell::new(
@@ -518,7 +518,7 @@ fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        temporary!(__tmp_3: Value<MyBool >);
+        temporary!(__tmp_3: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 MyBool::to_bool(temporary!(
@@ -528,7 +528,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_4: Value<MyBool >);
+        temporary!(__tmp_4: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 MyBool::to_bool(temporary!(

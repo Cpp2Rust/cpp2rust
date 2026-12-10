@@ -143,7 +143,7 @@ fn main_0() -> i32 {
     let i: Value<i32> = Rc::new(RefCell::new(3));
     {
         temporary!(__tmp_1: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_1, Tracked::constructor_1(__tmp_1.as_pointer(), 4));

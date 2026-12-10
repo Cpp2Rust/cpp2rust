@@ -57,7 +57,7 @@ pub unsafe fn test_1() {
     let mut n: Map<i32, (i32, i32)> = Map::new();
     let _dtor_n = std::mem::DropGuard::new(&raw mut n, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_0 = 1), || 0_i32)) = 2
     };
     {
@@ -65,7 +65,7 @@ pub unsafe fn test_1() {
         &mut *(&mut n).bind_lvalue().as_ptr()
     };
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         assert!(((*n.subscript_move(temporary!(__tmp_1 = 1), || 0_i32)) == (2)))
     };
     assert!(((n.len()) == (1_usize)));
@@ -79,11 +79,11 @@ pub unsafe fn test_2() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_2 = 1), || 0_i32)) = 2
     };
     {
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         assert!(((*m.subscript_move(temporary!(__tmp_3 = 1), || 0_i32)) == (2)))
     };
     assert!(((m.len()) == (1_usize)));

@@ -62,7 +62,7 @@ pub fn test_0() {
         DefaultConstructible::default_constructor((longs.clone()))
     });
     {
-        temporary!(__tmp_0: Value<RandomAccessIterator<i64> >);
+        temporary!(__tmp_0: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_iterators(
             (longs.as_pointer()).bind_lvalue(),
             {
@@ -121,7 +121,7 @@ pub fn test_1() {
         DefaultConstructible::default_constructor((ints.clone()))
     });
     {
-        temporary!(__tmp_1: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_iterators(
             (ints.as_pointer()).bind_lvalue(),
             {

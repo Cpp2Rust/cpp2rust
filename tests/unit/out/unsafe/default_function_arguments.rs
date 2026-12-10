@@ -157,7 +157,7 @@ unsafe fn main_0() -> i32 {
     assert!(((shifted_8(3, -1_i32,)) == (2)));
     assert!(((shifted_8(3, 4,)) == (7)));
     {
-        temporary!(__tmp_5: [ i32 ; 3] );
+        temporary!(__tmp_5: [ i32 ; 3]  = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_5 = [4, 5, 6,]);

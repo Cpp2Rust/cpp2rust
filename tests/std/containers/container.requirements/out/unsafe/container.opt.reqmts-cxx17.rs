@@ -9,8 +9,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
     object!(a, CxxVector<i32>, |a| {
-        temporary!(__tmp_1: [ i32 ; 2] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (a),
             ((temporary!(
@@ -20,8 +20,8 @@ pub unsafe fn test_0() {
         )
     });
     object!(b, CxxVector<i32>, |b| {
-        temporary!(__tmp_3: [ i32 ; 2] );
-        temporary!(__tmp_2: CxxInitializerList<i32> );
+        temporary!(__tmp_3: [ i32 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (b),
             ((temporary!(
@@ -31,8 +31,8 @@ pub unsafe fn test_0() {
         )
     });
     object!(c, CxxVector<i32>, |c| {
-        temporary!(__tmp_5: [ i32 ; 3] );
-        temporary!(__tmp_4: CxxInitializerList<i32> );
+        temporary!(__tmp_5: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (c),
             ((temporary!(
@@ -79,8 +79,8 @@ operators!(
 );
 pub unsafe fn test_1() {
     object!(a, CxxVector<ordering_Key>, |a| {
-        temporary!(__tmp_7: [ ordering_Key ; 2] );
-        temporary!(__tmp_6: CxxInitializerList<ordering_Key> );
+        temporary!(__tmp_7: [ ordering_Key ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: CxxInitializerList<ordering_Key>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (a),
             ((temporary!(
@@ -94,8 +94,8 @@ pub unsafe fn test_1() {
         )
     });
     object!(b, CxxVector<ordering_Key>, |b| {
-        temporary!(__tmp_9: [ ordering_Key ; 2] );
-        temporary!(__tmp_8: CxxInitializerList<ordering_Key> );
+        temporary!(__tmp_9: [ ordering_Key ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: CxxInitializerList<ordering_Key>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (b),
             ((temporary!(
@@ -109,8 +109,8 @@ pub unsafe fn test_1() {
         )
     });
     object!(c, CxxVector<ordering_Key>, |c| {
-        temporary!(__tmp_11: [ ordering_Key ; 3] );
-        temporary!(__tmp_10: CxxInitializerList<ordering_Key> );
+        temporary!(__tmp_11: [ ordering_Key ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: CxxInitializerList<ordering_Key>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (c),
             ((temporary!(
@@ -175,8 +175,8 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     object!(a, CxxVector<f64>, |a| {
-        temporary!(__tmp_13: [ f64 ; 2] );
-        temporary!(__tmp_12: CxxInitializerList<f64> );
+        temporary!(__tmp_13: [ f64 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: CxxInitializerList<f64>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (a),
             ((temporary!(
@@ -189,8 +189,8 @@ pub unsafe fn test_2() {
         )
     });
     object!(b, CxxVector<f64>, |b| {
-        temporary!(__tmp_15: [ f64 ; 2] );
-        temporary!(__tmp_14: CxxInitializerList<f64> );
+        temporary!(__tmp_15: [ f64 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: CxxInitializerList<f64>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (b),
             ((temporary!(

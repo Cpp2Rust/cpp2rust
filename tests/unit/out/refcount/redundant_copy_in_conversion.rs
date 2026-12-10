@@ -49,7 +49,7 @@ fn main_0() -> i32 {
     let _dtor_m =
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
             (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move(__tmp_1, || 0_i32) }),
         }
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
             .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
     ));
     let it0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new({
-        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_4 = Rc::new(RefCell::new(0))),) {
             (__tmp_3,) => m
                 .as_pointer()
@@ -114,8 +114,8 @@ fn main_0() -> i32 {
     };
     assert!((r == 2));
     object!(values, CxxVector<u32>, |values| {
-        temporary!(__tmp_7: Value<Box<[ u32 ]> > );
-        temporary!(__tmp_6: Value<CxxInitializerList<u32> >);
+        temporary!(__tmp_7: Value<Box<[ u32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_6: Value<CxxInitializerList<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (values.clone()),
             ((temporary!(
@@ -129,7 +129,7 @@ fn main_0() -> i32 {
         )
     });
     object!(middle, RandomAccessIterator<u32>, |middle| {
-        temporary!(__tmp_8: Value<RandomAccessIterator<u32> >);
+        temporary!(__tmp_8: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
             Addition::addition(

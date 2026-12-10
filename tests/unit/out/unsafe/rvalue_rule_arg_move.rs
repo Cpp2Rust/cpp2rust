@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
-        temporary!(__tmp_0: RandomAccessIterator<Elem> );
+        temporary!(__tmp_0: RandomAccessIterator<Elem>  = ZeroInitialization::zero_init());
         CxxVector::insert_rvalue(
             (&mut v).bind_lvalue(),
             {
@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_1: RandomAccessIterator<Elem> );
+        temporary!(__tmp_1: RandomAccessIterator<Elem>  = ZeroInitialization::zero_init());
         CxxVector::insert(
             (&mut v).bind_lvalue(),
             {

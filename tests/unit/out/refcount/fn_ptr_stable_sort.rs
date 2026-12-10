@@ -31,21 +31,21 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        temporary!(__tmp_0: Value<Item >);
+        temporary!(__tmp_0: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(Item { key: 3, value: 30 })))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: Value<Item >);
+        temporary!(__tmp_1: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_1 = Rc::new(RefCell::new(Item { key: 1, value: 10 })))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_2: Value<Item >);
+        temporary!(__tmp_2: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_2 = Rc::new(RefCell::new(Item { key: 2, value: 20 })))).bind_rvalue(),

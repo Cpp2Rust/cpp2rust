@@ -63,7 +63,7 @@ pub fn test_1() {
         ({ (*libcc2rs::weak_ordering_greater().upgrade().deref()) })
     )));
     {
-        temporary!(__tmp_0: Value<libcc2rs::StrongOrdering >);
+        temporary!(__tmp_0: Value<libcc2rs::StrongOrdering > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
             (*temporary!(
                 __tmp_0 = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(

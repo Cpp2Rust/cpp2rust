@@ -267,7 +267,7 @@ thread_local!(
             Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
             Value<bool>,
         )> = Rc::new(RefCell::new({
-            temporary!(__tmp_2: Value<Temporary >);
+            temporary!(__tmp_2: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (
                 (match temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() })))) {
                     __tmp_1 => field_ptr!(__tmp_1, n),
@@ -361,7 +361,7 @@ thread_local!(
             Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
             Value<bool>,
         )> = Rc::new(RefCell::new({
-            temporary!(__tmp_7: Value<Option<Value<Temporary>> >);
+            temporary!(__tmp_7: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (field_ptr!(
                 (*temporary!(
                     __tmp_7 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
@@ -477,7 +477,7 @@ fn main_0() -> i32 {
     let key: Value<i32> = Rc::new(RefCell::new(0));
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     {
-        temporary!(__tmp_9: Value<i32 >);
+        temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_9 = Rc::new(RefCell::new(3))),) {
             (__tmp_8,) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -507,7 +507,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_14: Value<i32 >);
+        temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             ({ receiver_2(m.as_pointer()) }),
             {
@@ -555,7 +555,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_18: Value<i32 >);
+        temporary!(__tmp_18: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             {
                 let __tmp_16 = counter.as_pointer();
@@ -599,7 +599,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_23: Value<i32 >);
+        temporary!(__tmp_23: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             match ({ 9 }, counter.as_pointer()) {
                 (__tmp_21, __tmp_20) => {
@@ -643,7 +643,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_28: Value<i32 >);
+        temporary!(__tmp_28: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             match ({ 4 }, counter.as_pointer()) {
                 (__tmp_26, __tmp_25) => {
@@ -702,7 +702,7 @@ fn main_0() -> i32 {
     let mut index: i32 = 0;
     (*key.borrow_mut()).prefix_inc();
     {
-        temporary!(__tmp_32: Value<i32 >);
+        temporary!(__tmp_32: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             {
                 let __tmp_30 = array.decay().offset(index.postfix_inc());
@@ -744,7 +744,7 @@ fn main_0() -> i32 {
     );
     (*key.borrow_mut()).prefix_inc();
     {
-        temporary!(__tmp_37: Value<i32 >);
+        temporary!(__tmp_37: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             match ({ 5 }, array.decay().offset(index.postfix_inc())) {
                 (__tmp_35, __tmp_34) => {
@@ -784,7 +784,7 @@ fn main_0() -> i32 {
         })
     );
     {
-        temporary!(__tmp_42: Value<i32 >);
+        temporary!(__tmp_42: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             match ({ ((*counter.borrow()) + 1) }, counter.as_pointer()) {
                 (__tmp_40, __tmp_39) => {
@@ -822,7 +822,7 @@ fn main_0() -> i32 {
     let b: Value<i32> = Rc::new(RefCell::new(0));
     let mut choose: bool = false;
     {
-        temporary!(__tmp_47: Value<i32 >);
+        temporary!(__tmp_47: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             if choose {
                 ({
@@ -873,7 +873,7 @@ fn main_0() -> i32 {
     );
     choose = true;
     {
-        temporary!(__tmp_52: Value<i32 >);
+        temporary!(__tmp_52: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             if choose {
                 ({
@@ -923,7 +923,7 @@ fn main_0() -> i32 {
         })
     );
     {
-        temporary!(__tmp_55: Value<i32 >);
+        temporary!(__tmp_55: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             {
                 (*counter.borrow_mut()).postfix_inc();
@@ -1472,7 +1472,7 @@ fn main_0() -> i32 {
                                 Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
                                 Value<bool>,
                             )> = Rc::new(RefCell::new({
-                                temporary!(__tmp_87: Value<i32 >);
+                                temporary!(__tmp_87: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 match (
                                     if (choose != 0) {
                                         ({
@@ -1531,7 +1531,7 @@ fn main_0() -> i32 {
                                 Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
                                 Value<bool>,
                             )> = Rc::new(RefCell::new({
-                                temporary!(__tmp_94: Value<i32 >);
+                                temporary!(__tmp_94: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 match (
                                     if (choose != 0) {
                                         (match ({ 5 }, c.as_pointer()) {
@@ -1588,7 +1588,7 @@ fn main_0() -> i32 {
                                 Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
                                 Value<bool>,
                             )> = Rc::new(RefCell::new({
-                                temporary!(__tmp_101: Value<i32 >);
+                                temporary!(__tmp_101: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 match (
                                     if (choose != 0) {
                                         (match ({ 1 }, e.as_pointer()) {
@@ -1766,7 +1766,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_104: Value<Temporary >);
+                    temporary!(__tmp_104: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match ((match temporary!(
                         __tmp_104 = Rc::new(RefCell::new(({ make_temporary_5() })))
                     ) {
@@ -1794,7 +1794,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_107: Value<Nested >);
+                    temporary!(__tmp_107: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match ((match temporary!(
                         __tmp_107 = Rc::new(RefCell::new(({ make_nested_6() })))
                     ) {
@@ -1822,7 +1822,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_110: Value<Temporary >);
+                    temporary!(__tmp_110: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match ((match temporary!(
                         __tmp_110 = Rc::new(RefCell::new(({ make_temporary_5() })))
                     ) {
@@ -1932,8 +1932,8 @@ fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_113: Value<Nested >);
-                                temporary!(__tmp_115: Value<Temporary >);
+                                temporary!(__tmp_113: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_115: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (if (choose != 0) {
                                         (match temporary!(
@@ -2019,7 +2019,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(Box::new([9, 10])));
                             if (hit != 0) {
                                 {
-                                    temporary!(__tmp_117: Value<i32 >);
+                                    temporary!(__tmp_117: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                     match (temporary!(__tmp_117 = Rc::new(RefCell::new(0))),) {
                                         (__tmp_116,) => {
                                             let (__it, __inserted) = Map::emplace(
@@ -2058,9 +2058,9 @@ fn main_0() -> i32 {
                             }
                             before = temporary_calls_4.with(|rc| *rc.borrow());
                             {
-                                temporary!(__tmp_120: Value<Nested >);
-                                temporary!(__tmp_122: Value<Temporary >);
-                                temporary!(__tmp_124: Value<i32 >);
+                                temporary!(__tmp_120: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_122: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_124: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (
                                         if (choose != 0) {
@@ -2168,7 +2168,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_126: Value<Option<Value<Temporary>> >);
+                    temporary!(__tmp_126: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (field_ptr!(
                         (*temporary!(
                             __tmp_126 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
@@ -2205,7 +2205,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_128: Value<Option<Value<Nested>> >);
+                    temporary!(__tmp_128: Value<Option<Value<Nested>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (field_ptr!(
                         field_ptr!(
                             (*temporary!(
@@ -2245,7 +2245,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_130: Value<Option<Value<Temporary>> >);
+                    temporary!(__tmp_130: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (array_field_ptr!(
                         (*temporary!(
                             __tmp_130 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
@@ -2283,7 +2283,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_132: Value<Option<Value<Temporary>> >);
+                    temporary!(__tmp_132: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (field_ptr!(
                         (*temporary!(
                             __tmp_132 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
@@ -2320,7 +2320,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_134: Value<Option<Value<Temporary>> >);
+                    temporary!(__tmp_134: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (field_ptr!(
                         ((*temporary!(
                             __tmp_134 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
@@ -2357,7 +2357,7 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_136: Value<Option<Value<Option<Value<Temporary>>>> >);
+                    temporary!(__tmp_136: Value<Option<Value<Option<Value<Temporary>>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (field_ptr!(
                         ((*(*temporary!(
                             __tmp_136 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Some(
@@ -2470,8 +2470,8 @@ fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_138: Value<Option<Value<Temporary>> >);
-                                temporary!(__tmp_139: Value<Option<Value<Temporary>> >);
+                                temporary!(__tmp_138: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_139: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (if (choose != 0) {
                                         (field_ptr!(
@@ -2664,8 +2664,8 @@ fn main_0() -> i32 {
         >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_143: Value<Option<Value<Noncopy>> >);
-        temporary!(__tmp_145: Value<i32 >);
+        temporary!(__tmp_143: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_145: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             temporary!(
                 __tmp_143 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
@@ -2704,8 +2704,8 @@ fn main_0() -> i32 {
         >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_147: Value<Option<Value<Noncopy>> >);
-        temporary!(__tmp_149: Value<i32 >);
+        temporary!(__tmp_147: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_149: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             temporary!(
                 __tmp_147 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(

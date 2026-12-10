@@ -33,8 +33,8 @@ pub fn test_0() {
         tickets,
         CxxVector<table28_equal_operator_Ticket>,
         |tickets| {
-            temporary!(__tmp_1: Value<Box<[ table28_equal_operator_Ticket ]> > );
-            temporary!(__tmp_0: Value<CxxInitializerList<table28_equal_operator_Ticket> >);
+            temporary!(__tmp_1: Value<Box<[ table28_equal_operator_Ticket ]> >  = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_0: Value<CxxInitializerList<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (tickets.clone()),
                 ((temporary!(
@@ -57,7 +57,7 @@ pub fn test_0() {
         }
     );
     {
-        temporary!(__tmp_4: Value<table28_equal_operator_Ticket >);
+        temporary!(__tmp_4: Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Indirection::indirection(
@@ -109,9 +109,9 @@ pub fn test_0() {
         )
     };
     {
-        temporary!(__tmp_7: Value<table28_equal_operator_Ticket >);
+        temporary!(__tmp_7: Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_8: Value<RandomAccessIterator<table28_equal_operator_Ticket> >);
+        temporary!(__tmp_8: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_5,
@@ -229,7 +229,7 @@ pub fn test_0() {
     );
     PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
     {
-        temporary!(__tmp_9: Value<RandomAccessIterator<table28_equal_operator_Ticket> >);
+        temporary!(__tmp_9: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(NotEqualComparable::is_not_equal(
             (last.as_pointer()).bind_lvalue_const(),
             (temporary!(
@@ -242,7 +242,7 @@ pub fn test_0() {
     };
     PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
     {
-        temporary!(__tmp_10: Value<RandomAccessIterator<table28_equal_operator_Ticket> >);
+        temporary!(__tmp_10: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (last.as_pointer()).bind_lvalue_const(),
             (temporary!(
@@ -339,7 +339,7 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            temporary!(__tmp_11: Value<table28_result_convertible_to_bool_Truth >);
+            temporary!(__tmp_11: Value<table28_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 table28_result_convertible_to_bool_Truth::to_bool(temporary!(
                     __tmp_11 = Rc::new(RefCell::new(
@@ -388,7 +388,7 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            temporary!(__tmp_12: Value<table28_result_convertible_to_bool_Truth >);
+            temporary!(__tmp_12: Value<table28_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 table28_result_convertible_to_bool_Truth::to_bool(temporary!(
                     __tmp_12 = Rc::new(RefCell::new(
@@ -409,8 +409,8 @@ pub fn test_1() {
         tickets,
         CxxVector<table28_result_convertible_to_bool_Ticket>,
         |tickets| {
-            temporary!(__tmp_14: Value<Box<[ table28_result_convertible_to_bool_Ticket ]> > );
-            temporary!(__tmp_13: Value<CxxInitializerList<table28_result_convertible_to_bool_Ticket> >);
+            temporary!(__tmp_14: Value<Box<[ table28_result_convertible_to_bool_Ticket ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_13: Value<CxxInitializerList<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (tickets.clone()),
                 ((temporary!(
@@ -431,7 +431,7 @@ pub fn test_1() {
         }
     );
     {
-        temporary!(__tmp_17: Value<table28_result_convertible_to_bool_Ticket >);
+        temporary!(__tmp_17: Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_15: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Indirection::indirection(
@@ -485,9 +485,9 @@ pub fn test_1() {
         )
     };
     {
-        temporary!(__tmp_20: Value<table28_result_convertible_to_bool_Ticket >);
+        temporary!(__tmp_20: Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_18: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_21: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> >);
+        temporary!(__tmp_21: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_18,
@@ -541,8 +541,8 @@ pub fn test_1() {
         badges,
         CxxVector<table28_result_convertible_to_bool_Badge>,
         |badges| {
-            temporary!(__tmp_23: Value<Box<[ table28_result_convertible_to_bool_Badge ]> > );
-            temporary!(__tmp_22: Value<CxxInitializerList<table28_result_convertible_to_bool_Badge> >);
+            temporary!(__tmp_23: Value<Box<[ table28_result_convertible_to_bool_Badge ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_22: Value<CxxInitializerList<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (badges.clone()),
                 ((temporary!(
@@ -563,7 +563,7 @@ pub fn test_1() {
         }
     );
     {
-        temporary!(__tmp_26: Value<i32 >);
+        temporary!(__tmp_26: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_24: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Indirection::indirection(
@@ -611,9 +611,9 @@ pub fn test_1() {
         )
     };
     {
-        temporary!(__tmp_29: Value<i32 >);
+        temporary!(__tmp_29: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_27: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_30: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge> >);
+        temporary!(__tmp_30: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_27,
@@ -732,8 +732,8 @@ pub fn test_3() {
         versions,
         CxxVector<table29_member_operator_Version>,
         |versions| {
-            temporary!(__tmp_32: Value<Box<[ table29_member_operator_Version ]> > );
-            temporary!(__tmp_31: Value<CxxInitializerList<table29_member_operator_Version> >);
+            temporary!(__tmp_32: Value<Box<[ table29_member_operator_Version ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_31: Value<CxxInitializerList<table29_member_operator_Version> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (versions.clone()),
                 ((temporary!(
@@ -880,7 +880,7 @@ pub fn test_3() {
     };
     assert!(({ ((*downloads.borrow()).len() == 2_usize) }));
     {
-        temporary!(__tmp_37: Value<BidirectionalIterator<(Value<table29_member_operator_Version>, Value<i32>)> >);
+        temporary!(__tmp_37: Value<BidirectionalIterator<(Value<table29_member_operator_Version>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*(*Indirection::indirection(
                 (temporary!(
@@ -1075,8 +1075,8 @@ operators!(
 );
 pub fn test_5() {
     {
-        temporary!(__tmp_40: Value<table29_other_operator_shapes_Weight >);
-        temporary!(__tmp_42: Value<table29_other_operator_shapes_Weight >);
+        temporary!(__tmp_40: Value<table29_other_operator_shapes_Weight > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_42: Value<table29_other_operator_shapes_Weight > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
                 temporary!(
@@ -1106,8 +1106,8 @@ pub fn test_5() {
         )
     };
     {
-        temporary!(__tmp_44: Value<table29_other_operator_shapes_Height >);
-        temporary!(__tmp_46: Value<table29_other_operator_shapes_Height >);
+        temporary!(__tmp_44: Value<table29_other_operator_shapes_Height > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_46: Value<table29_other_operator_shapes_Height > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
                 temporary!(
@@ -1137,8 +1137,8 @@ pub fn test_5() {
         )
     };
     {
-        temporary!(__tmp_48: Value<table29_other_operator_shapes_Depth >);
-        temporary!(__tmp_50: Value<table29_other_operator_shapes_Depth >);
+        temporary!(__tmp_48: Value<table29_other_operator_shapes_Depth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_50: Value<table29_other_operator_shapes_Depth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
                 temporary!(
@@ -1168,8 +1168,8 @@ pub fn test_5() {
         )
     };
     {
-        temporary!(__tmp_52: Value<table29_other_operator_shapes_Length >);
-        temporary!(__tmp_54: Value<table29_other_operator_shapes_Length >);
+        temporary!(__tmp_52: Value<table29_other_operator_shapes_Length > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_54: Value<table29_other_operator_shapes_Length > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
                 temporary!(
@@ -1284,7 +1284,7 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            temporary!(__tmp_55: Value<table29_result_convertible_to_bool_Truth >);
+            temporary!(__tmp_55: Value<table29_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 table29_result_convertible_to_bool_Truth::to_bool(temporary!(
                     __tmp_55 = Rc::new(RefCell::new(
@@ -1302,8 +1302,8 @@ operators!(
 );
 pub fn test_6() {
     {
-        temporary!(__tmp_57: Value<table29_result_convertible_to_bool_Priority >);
-        temporary!(__tmp_59: Value<table29_result_convertible_to_bool_Priority >);
+        temporary!(__tmp_57: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_59: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
                 temporary!(
@@ -1333,8 +1333,8 @@ pub fn test_6() {
         )
     };
     {
-        temporary!(__tmp_61: Value<table29_result_convertible_to_bool_Priority >);
-        temporary!(__tmp_63: Value<table29_result_convertible_to_bool_Priority >);
+        temporary!(__tmp_61: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_63: Value<table29_result_convertible_to_bool_Priority > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
                 temporary!(
@@ -1367,8 +1367,8 @@ pub fn test_6() {
         priorities,
         CxxVector<table29_result_convertible_to_bool_Priority>,
         |priorities| {
-            temporary!(__tmp_65: Value<Box<[ table29_result_convertible_to_bool_Priority ]> > );
-            temporary!(__tmp_64: Value<CxxInitializerList<table29_result_convertible_to_bool_Priority> >);
+            temporary!(__tmp_65: Value<Box<[ table29_result_convertible_to_bool_Priority ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_64: Value<CxxInitializerList<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (priorities.clone()),
                 ((temporary!(

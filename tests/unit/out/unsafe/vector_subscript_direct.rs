@@ -39,7 +39,7 @@ impl Holder {
 }
 pub unsafe fn push_and_index_0(v: *mut CxxVector<i32>) -> i32 {
     {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_0 = 42)).bind_rvalue())
     };
     return (((CxxVector::size((v).bind_lvalue_const())) as i32) - (1));
@@ -65,8 +65,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_2: [ i32 ; 3] );
-        temporary!(__tmp_1: CxxInitializerList<i32> );
+        temporary!(__tmp_2: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(
@@ -114,7 +114,7 @@ unsafe fn main_0() -> i32 {
     CxxVector::resize((&mut (*&mut h).values).bind_lvalue(), 2_usize);
     (*CxxVector::element((&mut (*&mut h).values).bind_lvalue(), 1_usize)) = 6;
     {
-        temporary!(__tmp_3: Point );
+        temporary!(__tmp_3: Point  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut h).points).bind_lvalue(),
             (temporary!(__tmp_3 = Point { x: 1, y: 2 })).bind_rvalue(),
@@ -143,7 +143,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((grid))
     });
     {
-        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
         temporary!(__tmp_4: CxxVector<i32>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut grid).bind_lvalue(),
@@ -158,7 +158,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_7: i32 );
+        temporary!(__tmp_7: i32  = ZeroInitialization::zero_init());
         temporary!(__tmp_6: CxxVector<i32>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut grid).bind_lvalue(),

@@ -110,7 +110,7 @@ fn main_0() -> i32 {
     assert!((({ S::operator_add_3(vs.as_pointer(), 1,) }) == 13));
     assert!((({ S::operator_sub_4(s.as_pointer(), 1,) }) == 9));
     {
-        temporary!(__tmp_0: Value<S >);
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({ S::operator_sub_5(temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 10 }))), 1,) })
                 == 8)
@@ -119,7 +119,7 @@ fn main_0() -> i32 {
     assert!((({ S::operator_mul_6(s.as_pointer(), 3,) }) == 30));
     assert!((({ S::operator_mul_6(cs.as_pointer(), 3,) }) == 30));
     {
-        temporary!(__tmp_1: Value<S >);
+        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({ S::operator_mul_7(temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 10 }))), 3,) })
                 == 60)

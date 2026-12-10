@@ -44,7 +44,7 @@ impl Holder {
 }
 pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             ((v).clone()).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(42)))).bind_rvalue(),
@@ -71,8 +71,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_2: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_1: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_2: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_1: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
             ((temporary!(
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
     CxxVector::resize((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 2_usize);
     CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 1_usize).write(6);
     {
-        temporary!(__tmp_3: Value<Point >);
+        temporary!(__tmp_3: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (field_ptr!(h.as_pointer(), points)).bind_lvalue(),
             (temporary!(__tmp_3 = Rc::new(RefCell::new(Point { x: 1, y: 2 })))).bind_rvalue(),
@@ -189,7 +189,7 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((grid.clone()))
     });
     {
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_4: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (grid.as_pointer()).bind_lvalue(),
@@ -207,7 +207,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_7: Value<i32 >);
+        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (grid.as_pointer()).bind_lvalue(),

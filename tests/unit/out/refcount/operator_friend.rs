@@ -211,8 +211,8 @@ fn main_0() -> i32 {
     assert!(({ operator_lt_4(i1.as_pointer(), i2.as_pointer(),) }));
     assert!(!({ operator_lt_4(i2.as_pointer(), i1.as_pointer(),) }));
     {
-        temporary!(__tmp_0: Value<Inline >);
-        temporary!(__tmp_1: Value<Inline >);
+        temporary!(__tmp_0: Value<Inline > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Inline > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(

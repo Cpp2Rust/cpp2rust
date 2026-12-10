@@ -32,21 +32,21 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_0: Item );
+        temporary!(__tmp_0: Item  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_0 = Item { key: 3, value: 30 })).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: Item );
+        temporary!(__tmp_1: Item  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_1 = Item { key: 1, value: 10 })).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_2: Item );
+        temporary!(__tmp_2: Item  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_2 = Item { key: 2, value: 20 })).bind_rvalue(),

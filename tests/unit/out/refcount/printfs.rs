@@ -76,7 +76,7 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     printf!(b"%s\n", s.decay());
     {
-        temporary!(__tmp_2: Value<Vec<i8> >);
+        temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%s\n",

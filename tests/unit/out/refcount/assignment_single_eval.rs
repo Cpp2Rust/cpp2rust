@@ -1339,7 +1339,7 @@ pub fn test_borrows_29() {
         (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_97: Value<i32 >);
+        temporary!(__tmp_97: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (values.clone()),
             (
@@ -2218,7 +2218,7 @@ pub fn test_stable_containers_58() {
     let k: Value<i32> = Rc::new(RefCell::new(1));
     let mut key: u8 = 3_u8;
     object!(buf, CxxVector<u8>, |buf| {
-        temporary!(__tmp_137: Value<u8 >);
+        temporary!(__tmp_137: Value<u8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (buf.clone()),
             (
@@ -2252,8 +2252,8 @@ pub fn test_stable_containers_58() {
     (*s.borrow_mut())[((*k.borrow()) as usize)] =
         { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
     object!(owner, Counts_59, |owner| {
-        temporary!(__tmp_141: Value<Box<[ u32 ]> > );
-        temporary!(__tmp_140: Value<CxxInitializerList<u32> >);
+        temporary!(__tmp_141: Value<Box<[ u32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_140: Value<CxxInitializerList<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             Constructor::constructor(
                 (field_ptr!(owner.clone(), counts)),
@@ -2281,7 +2281,7 @@ pub fn test_stable_containers_58() {
         }
     };
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_144: Value<i32 >);
+        temporary!(__tmp_144: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
             (
@@ -2291,7 +2291,7 @@ pub fn test_stable_containers_58() {
         )
     });
     object!(vector_values, CxxVector<u32>, |vector_values| {
-        temporary!(__tmp_145: Value<u32 >);
+        temporary!(__tmp_145: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vector_values.clone()),
             (
@@ -2311,7 +2311,7 @@ pub fn test_stable_containers_58() {
         }
     };
     object!(ps, CxxVector<Pair_60>, |ps| {
-        temporary!(__tmp_148: Value<Pair_60 >);
+        temporary!(__tmp_148: Value<Pair_60 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (ps.clone()),
             (
@@ -2379,7 +2379,7 @@ pub fn test_stable_containers_58() {
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
-        temporary!(__tmp_158: Value<i32 >);
+        temporary!(__tmp_158: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_157: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (g.clone()),

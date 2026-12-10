@@ -58,7 +58,7 @@ thread_local!(
             FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                 {
                     return {
-                        temporary!(__tmp_0: Value<i32 >);
+                        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         ({
                             temporary!(__tmp_0 = Rc::new(RefCell::new((x + 1))));
                             by_ref_4(__tmp_0.as_pointer())

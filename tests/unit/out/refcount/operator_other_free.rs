@@ -37,7 +37,7 @@ fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
     {
-        temporary!(__tmp_0: Value<S >);
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_0 = Rc::new(RefCell::new(
@@ -49,8 +49,8 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_2: Value<S >);
-        temporary!(__tmp_1: Value<S >);
+        temporary!(__tmp_2: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_1 = Rc::new(RefCell::new(

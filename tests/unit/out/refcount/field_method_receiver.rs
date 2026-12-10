@@ -93,7 +93,7 @@ pub fn run_0(mut o: Ptr<S>) {
     ({ S::bump((o).clone()) });
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 1));
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (field_ptr!(o, v)).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c),) })))))

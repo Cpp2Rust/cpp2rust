@@ -240,7 +240,7 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            temporary!(__tmp_0: MyBool );
+            temporary!(__tmp_0: MyBool  = ZeroInitialization::zero_init());
             MyBool::to_bool(
                 &(*(temporary!(
                     __tmp_0 = ({
@@ -261,7 +261,7 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            temporary!(__tmp_1: MyBool );
+            temporary!(__tmp_1: MyBool  = ZeroInitialization::zero_init());
             MyBool::to_bool(
                 &(*(temporary!(
                     __tmp_1 = ({
@@ -472,7 +472,7 @@ unsafe fn main_0() -> i32 {
     let mut n: Mixed = Mixed { v: 4 };
     assert!(((Mixed::operator_eq(&raw const m, &n,)) == (9)));
     {
-        temporary!(__tmp_3: Result );
+        temporary!(__tmp_3: Result  = ZeroInitialization::zero_init());
         assert!((((*temporary!(__tmp_3 = (Mixed::operator_cmp(&raw const m, &n,)))).r) == (0)))
     };
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
@@ -522,7 +522,7 @@ unsafe fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        temporary!(__tmp_5: MyBool );
+        temporary!(__tmp_5: MyBool  = ZeroInitialization::zero_init());
         assert!(MyBool::to_bool(
             &(*(temporary!(
                 __tmp_5 = ({
@@ -533,7 +533,7 @@ unsafe fn main_0() -> i32 {
         ))
     };
     {
-        temporary!(__tmp_6: MyBool );
+        temporary!(__tmp_6: MyBool  = ZeroInitialization::zero_init());
         assert!(
             !(MyBool::to_bool(
                 &(*(temporary!(

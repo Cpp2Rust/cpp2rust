@@ -13,8 +13,8 @@ pub unsafe fn read_0(value: *const i32) -> i32 {
 pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: i32 = {
-            temporary!(__tmp_0: i32 );
-            temporary!(__tmp_1: i32 );
+            temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
             read_0({
                 temporary!(__tmp_0 = 0);
                 temporary!(__tmp_1 = 0);
@@ -57,8 +57,8 @@ pub static mut y_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
 pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: i32 = {
-            temporary!(__tmp_2: i32 );
-            temporary!(__tmp_3: i32 );
+            temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
             ({
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = {
                     temporary!(__tmp_2 = 5);
@@ -88,8 +88,8 @@ pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: i32 = {
-            temporary!(__tmp_4: i32 );
-            temporary!(__tmp_5: i32 );
+            temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
             ({
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut y_3)) += {
                     temporary!(__tmp_4 = 1);
@@ -119,7 +119,7 @@ pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: i32 = {
-            temporary!(__tmp_6: i32 );
+            temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
             ({
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = ({
                     temporary!(__tmp_6 = 5);
@@ -153,12 +153,12 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: i32 = {
-                temporary!(__tmp_8: i32 );
-                temporary!(__tmp_9: i32 );
-                temporary!(__tmp_7: [ i32 ; 1] );
-                temporary!(__tmp_11: i32 );
-                temporary!(__tmp_12: i32 );
-                temporary!(__tmp_10: Item );
+                temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
+                temporary!(__tmp_9: i32  = ZeroInitialization::zero_init());
+                temporary!(__tmp_7: [ i32 ; 1]  = ZeroInitialization::zero_init());
+                temporary!(__tmp_11: i32  = ZeroInitialization::zero_init());
+                temporary!(__tmp_12: i32  = ZeroInitialization::zero_init());
+                temporary!(__tmp_10: Item  = ZeroInitialization::zero_init());
                 (({
                     temporary!(
                         __tmp_7 = [{
@@ -232,12 +232,11 @@ pub static mut right_11: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|
 pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            temporary!(__tmp_13: u64 );
+            temporary!(__tmp_13: usize  = ZeroInitialization::zero_init());
             {
                 let __static: usize = (({
                     temporary!(
-                        __tmp_13 =
-                            ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64)
+                        __tmp_13 = (*std::cell::LazyCell::force_mut(&mut *&raw mut right_11))
                     );
                     (*{
                         let __a: *const _ =
@@ -267,12 +266,10 @@ pub unsafe fn get_13() -> usize {
 }
 static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     {
-        temporary!(__tmp_14: u64 );
+        temporary!(__tmp_14: usize  = ZeroInitialization::zero_init());
         {
             let __static: usize = (({
-                temporary!(
-                    __tmp_14 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64)
-                );
+                temporary!(__tmp_14 = (*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)));
                 (*{
                     let __a: *const _ =
                         &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
@@ -312,12 +309,12 @@ unsafe fn main_0() -> i32 {
 static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: i32 = {
-            temporary!(__tmp_16: i32 );
-            temporary!(__tmp_17: i32 );
-            temporary!(__tmp_15: [ i32 ; 1] );
-            temporary!(__tmp_19: i32 );
-            temporary!(__tmp_20: i32 );
-            temporary!(__tmp_18: Item );
+            temporary!(__tmp_16: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_17: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_15: [ i32 ; 1]  = ZeroInitialization::zero_init());
+            temporary!(__tmp_19: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_20: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_18: Item  = ZeroInitialization::zero_init());
             (({
                 temporary!(
                     __tmp_15 = [{

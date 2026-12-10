@@ -15,8 +15,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
             ((temporary!(
@@ -29,7 +29,7 @@ fn main_0() -> i32 {
         )
     });
     let b: Ptr<i32> = {
-        temporary!(__tmp_2: Value<RandomAccessIterator<i32> >);
+        temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             foo_0(
                 Indirection::indirection(

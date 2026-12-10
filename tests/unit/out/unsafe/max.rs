@@ -127,8 +127,8 @@ unsafe fn main_0() -> i32 {
         }
     });
     let mut r5: i32 = {
-        temporary!(__tmp_0: i32 );
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_0 = 30);
             temporary!(__tmp_1 = 40);
@@ -258,11 +258,11 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (3)) {
             'for_body: {
                 {
-                    temporary!(__tmp_13: u64 );
-                    temporary!(__tmp_14: u64 );
+                    temporary!(__tmp_13: usize  = ZeroInitialization::zero_init());
+                    temporary!(__tmp_14: usize  = ZeroInitialization::zero_init());
                     largest = (({
-                        temporary!(__tmp_14 = (largest as u64));
-                        (*match ((temporary!(__tmp_13 = (size_of_2(i,) as u64)) as *const u64),) {
+                        temporary!(__tmp_14 = largest);
+                        (*match ((temporary!(__tmp_13 = size_of_2(i,)) as *const u64),) {
                             (__tmp_12,) => {
                                 let __a: *const _ = &mut __tmp_14;
                                 let __b: *const _ = __tmp_12;

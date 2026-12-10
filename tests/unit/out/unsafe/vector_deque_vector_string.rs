@@ -43,7 +43,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((row))
     });
     {
-        temporary!(__tmp_0: Vec<libc::c_char> );
+        temporary!(__tmp_0: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut row).bind_lvalue(),
             (temporary!(
@@ -57,7 +57,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_1: Vec<libc::c_char> );
+        temporary!(__tmp_1: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut row).bind_lvalue(),
             (temporary!(
@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     };
     (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).push((row).clone());
     {
-        temporary!(__tmp_2: Vec<libc::c_char> );
+        temporary!(__tmp_2: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut row).bind_lvalue(),
             (temporary!(
@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
         __v
     });
     {
-        temporary!(__tmp_4: Vec<libc::c_char> );
+        temporary!(__tmp_4: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (match ((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)
                 as *mut Vec<CxxVector<Vec<libc::c_char>>>),)
@@ -172,7 +172,7 @@ unsafe fn main_0() -> i32 {
         CopyConstructible::copy_constructor((copy), (&mut v).bind_lvalue_const())
     });
     {
-        temporary!(__tmp_8: Vec<libc::c_char> );
+        temporary!(__tmp_8: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         match (
             (&mut *CxxVector::element(
                 (&raw mut (&mut (*CxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])

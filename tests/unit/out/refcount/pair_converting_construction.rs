@@ -219,7 +219,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let widened: Value<(Value<i64>, Value<u32>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
             Rc::new(RefCell::new(
                 ((temporary!(__tmp_0 = Rc::new(RefCell::new(-1_i32))).read()) as i64),
@@ -230,8 +230,8 @@ fn main_0() -> i32 {
     assert!(({ ((*(*widened.borrow()).0.borrow()) == -1_i64) }));
     assert!(({ ((*(*widened.borrow()).1.borrow()) == 2_u32) }));
     let from_ints: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<i32 >);
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -264,7 +264,7 @@ fn main_0() -> i32 {
         from_moved_pair,
         (Value<i64>, Value<f64>),
         |from_moved_pair| {
-            temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) >);
+            temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_4 = Rc::new(RefCell::new((
                     Rc::new(RefCell::new(3)),
@@ -346,8 +346,8 @@ fn main_0() -> i32 {
     assert!(({ ((*(*from_operator_pair.borrow()).0.borrow()) == 8) }));
     assert!(({ ((*(*from_operator_pair.borrow()).1.borrow()) == 9) }));
     let celsius: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_5: Value<i32 >);
-        temporary!(__tmp_6: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -394,7 +394,7 @@ fn main_0() -> i32 {
         from_moved_record_pair,
         (Value<Label>, Value<Owner>),
         |from_moved_record_pair| {
-            temporary!(__tmp_8: Value<(Value<Celsius>, Value<Celsius>) >);
+            temporary!(__tmp_8: Value<(Value<Celsius>, Value<Celsius>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_8 = Rc::new(RefCell::new((
                     Rc::new(RefCell::new({
@@ -460,7 +460,7 @@ fn main_0() -> i32 {
         from_moved_by_value_pair,
         (Value<Holder>, Value<Holder>),
         |from_moved_by_value_pair| {
-            temporary!(__tmp_10: Value<(Value<Celsius>, Value<Celsius>) >);
+            temporary!(__tmp_10: Value<(Value<Celsius>, Value<Celsius>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_10 = Rc::new(RefCell::new((
                     Rc::new(RefCell::new({
@@ -568,7 +568,7 @@ fn main_0() -> i32 {
     assert!(({ (*(*assigned.borrow()).0.borrow()).value } == 10));
     assert!(({ ((*(*assigned.borrow()).1.borrow()) == 6_i64) }));
     {
-        temporary!(__tmp_12: Value<(Value<i32>, Value<i32>) >);
+        temporary!(__tmp_12: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_12 = Rc::new(RefCell::new((
                 Rc::new(RefCell::new(7)),

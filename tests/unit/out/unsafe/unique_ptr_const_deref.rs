@@ -43,8 +43,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     {
-        temporary!(__tmp_1: i32 );
-        temporary!(__tmp_0: Option<Box<i32>> );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Option<Box<i32>>  = ZeroInitialization::zero_init());
         {
             h.val = (*(temporary!(__tmp_0 = Some(Box::new((*temporary!(__tmp_1 = 10))))))).take();
         }

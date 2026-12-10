@@ -376,8 +376,8 @@ unsafe fn main_0() -> i32 {
         })
     );
     {
-        temporary!(__tmp_0: Inline );
-        temporary!(__tmp_1: Inline );
+        temporary!(__tmp_0: Inline  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Inline  = ZeroInitialization::zero_init());
         assert!(
             ({
                 temporary!(

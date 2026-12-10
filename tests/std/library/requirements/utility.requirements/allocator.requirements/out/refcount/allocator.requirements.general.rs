@@ -49,7 +49,7 @@ pub fn test_1() {
     let _dtor_n =
         std::mem::DropGuard::new(n.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))),) {
             (__tmp_0,) => ({ (*m.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
         }
@@ -60,7 +60,7 @@ pub fn test_1() {
         (m.as_pointer()).bind_rvalue(),
     );
     {
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))),) {
                 (__tmp_2,) => {
@@ -83,14 +83,14 @@ pub fn test_2() {
     let _dtor_m =
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))),) {
             (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
         }
         .write(2)
     };
     {
-        temporary!(__tmp_7: Value<i32 >);
+        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((match (temporary!(__tmp_7 = Rc::new(RefCell::new(1))),) {
                 (__tmp_6,) => {

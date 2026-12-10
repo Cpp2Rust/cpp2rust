@@ -129,8 +129,8 @@ fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!((w.v == 2));
     object!(lts, CxxVector<Lt>, |lts| {
-        temporary!(__tmp_1: Value<Box<[ Lt ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<Lt> >);
+        temporary!(__tmp_1: Value<Box<[ Lt ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<Lt> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (lts.clone()),
             ((temporary!(
@@ -183,8 +183,8 @@ fn main_0() -> i32 {
                 == 3)
     );
     object!(eqs, CxxVector<Eq>, |eqs| {
-        temporary!(__tmp_3: Value<Box<[ Eq ]> > );
-        temporary!(__tmp_2: Value<CxxInitializerList<Eq> >);
+        temporary!(__tmp_3: Value<Box<[ Eq ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_2: Value<CxxInitializerList<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (eqs.clone()),
             ((temporary!(
@@ -241,7 +241,7 @@ fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_5: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_6: Value<RandomAccessIterator<Eq> >);
+        temporary!(__tmp_6: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(__tmp_5, {
                 let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(
@@ -276,8 +276,8 @@ fn main_0() -> i32 {
         ))
     };
     object!(cmps, CxxVector<Cmp>, |cmps| {
-        temporary!(__tmp_8: Value<Box<[ Cmp ]> > );
-        temporary!(__tmp_7: Value<CxxInitializerList<Cmp> >);
+        temporary!(__tmp_8: Value<Box<[ Cmp ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_7: Value<CxxInitializerList<Cmp> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (cmps.clone()),
             ((temporary!(
@@ -363,8 +363,8 @@ fn main_0() -> i32 {
         )
     };
     object!(frees, CxxVector<Free>, |frees| {
-        temporary!(__tmp_11: Value<Box<[ Free ]> > );
-        temporary!(__tmp_10: Value<CxxInitializerList<Free> >);
+        temporary!(__tmp_11: Value<Box<[ Free ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_10: Value<CxxInitializerList<Free> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (frees.clone()),
             ((temporary!(
@@ -447,21 +447,21 @@ fn main_0() -> i32 {
     let _dtor_m =
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_14: Value<Lt >);
+        temporary!(__tmp_14: Value<Lt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_14 = Rc::new(RefCell::new(Lt { v: 2 }))),) {
             (__tmp_13,) => ({ (*m.borrow_mut()).subscript_move(__tmp_13, || 0_i32) }),
         }
         .write(20)
     };
     {
-        temporary!(__tmp_16: Value<Lt >);
+        temporary!(__tmp_16: Value<Lt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_16 = Rc::new(RefCell::new(Lt { v: 1 }))),) {
             (__tmp_15,) => ({ (*m.borrow_mut()).subscript_move(__tmp_15, || 0_i32) }),
         }
         .write(10)
     };
     {
-        temporary!(__tmp_17: Value<BidirectionalIterator<(Value<Lt>, Value<i32>)> >);
+        temporary!(__tmp_17: Value<BidirectionalIterator<(Value<Lt>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*(*Indirection::indirection(
                 (temporary!(
@@ -481,7 +481,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_19: Value<Lt >);
+        temporary!(__tmp_19: Value<Lt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((match (temporary!(__tmp_19 = Rc::new(RefCell::new(Lt { v: 2 }))),) {
                 (__tmp_18,) => {

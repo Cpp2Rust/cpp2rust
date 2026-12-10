@@ -345,7 +345,7 @@ pub fn test_15() {
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 0));
     {
-        temporary!(__tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >);
+        temporary!(__tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() ))) , 2 , )
@@ -402,7 +402,7 @@ pub fn test_18() {
     assert!((lvalue_calls_16.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_17.with(|rc| *rc.borrow()) == 0));
     {
-        temporary!(__tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >);
+        temporary!(__tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(temporary!(
@@ -536,7 +536,7 @@ pub fn test_22() {
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 0));
     {
-        temporary!(__tmp_2: Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >);
+        temporary!(__tmp_2: Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ))) , 10 , )

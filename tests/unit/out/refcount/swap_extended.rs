@@ -69,7 +69,7 @@ fn main_0() -> i32 {
     let mut k: Ptr<i32> = ({ (*j.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
     let l: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(11))).read()),
         )))

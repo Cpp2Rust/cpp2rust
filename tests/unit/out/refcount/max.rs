@@ -120,8 +120,8 @@ fn main_0() -> i32 {
     }
     .read());
     let mut r5: i32 = {
-        temporary!(__tmp_1: Value<i32 >);
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (
             temporary!(__tmp_1 = Rc::new(RefCell::new(30))),
             temporary!(__tmp_3 = Rc::new(RefCell::new(40))),
@@ -259,12 +259,12 @@ fn main_0() -> i32 {
         'loop_: while (i < 3) {
             'for_body: {
                 {
-                    temporary!(__tmp_17: Value<u64 >);
-                    temporary!(__tmp_18: Value<u64 >);
+                    temporary!(__tmp_17: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_18: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     largest = (({
-                        temporary!(__tmp_18 = Rc::new(RefCell::new((largest as u64))));
+                        temporary!(__tmp_18 = Rc::new(RefCell::new(largest)));
                         (match (temporary!(
-                            __tmp_17 = Rc::new(RefCell::new((({ size_of_2(i,) }) as u64)))
+                            __tmp_17 = Rc::new(RefCell::new(({ size_of_2(i,) })))
                         ),)
                         {
                             (__tmp_16,) => {

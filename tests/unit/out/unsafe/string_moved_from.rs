@@ -147,7 +147,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(local, Vec<libc::c_char>, |local| return_local_1(local,));
     object!(parameter, Vec<libc::c_char>, |parameter| {
-        temporary!(__tmp_0: Vec<libc::c_char> );
+        temporary!(__tmp_0: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         ({
             temporary!(
                 __tmp_0 = std::slice::from_raw_parts(

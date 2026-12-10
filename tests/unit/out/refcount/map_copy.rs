@@ -15,7 +15,7 @@ fn main_0() -> i32 {
     let _dtor_a =
         std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))),) {
             (__tmp_0,) => ({ (*a.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
         }
@@ -23,14 +23,14 @@ fn main_0() -> i32 {
     };
     object!(b, Map<i32, (Value<i32>, Value<i32>)> , |b| CopyConstructible::copy_constructor((b.clone()), a .as_pointer() .bind_lvalue_const()) );
     {
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))),) {
             (__tmp_2,) => ({ (*b.borrow_mut()).subscript_move(__tmp_2, || 0_i32) }),
         }
         .write(20)
     };
     {
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))),) {
                 (__tmp_4,) => {
@@ -45,7 +45,7 @@ fn main_0() -> i32 {
     let _dtor_x =
         std::mem::DropGuard::new(x.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        temporary!(__tmp_7: Value<i32 >);
+        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_7 = Rc::new(RefCell::new(2))),) {
             (__tmp_6,) => ({ (*x.borrow_mut()).subscript_move(__tmp_6, || 0_i32) }),
         }
@@ -53,14 +53,14 @@ fn main_0() -> i32 {
     };
     object!(y, Map<i32, (Value<i32>, Value<i32>)> , |y| CopyConstructible::copy_constructor((y.clone()), x .as_pointer() .bind_lvalue_const()) );
     {
-        temporary!(__tmp_9: Value<i32 >);
+        temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_9 = Rc::new(RefCell::new(2))),) {
             (__tmp_8,) => ({ (*y.borrow_mut()).subscript_move(__tmp_8, || 0_i32) }),
         }
         .write(4)
     };
     {
-        temporary!(__tmp_11: Value<i32 >);
+        temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((match (temporary!(__tmp_11 = Rc::new(RefCell::new(2))),) {
                 (__tmp_10,) => {

@@ -377,7 +377,7 @@ pub unsafe fn test_8() {
     let mut cold: p1_one_direction_with_other_type_Temperature =
         p1_one_direction_with_other_type_Temperature { degrees: -5_i32 };
     {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         assert!(
             ({
                 temporary!(__tmp_0 = 0);
@@ -389,7 +389,7 @@ pub unsafe fn test_8() {
         )
     };
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         assert!(
             !({
                 temporary!(__tmp_1 = -10_i32);
@@ -401,7 +401,7 @@ pub unsafe fn test_8() {
         )
     };
     {
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         assert!(
             ({
                 temporary!(__tmp_2 = -5_i32);
@@ -413,7 +413,7 @@ pub unsafe fn test_8() {
         )
     };
     {
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         assert!(
             !({
                 temporary!(__tmp_3 = 0);

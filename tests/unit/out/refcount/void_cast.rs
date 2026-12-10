@@ -116,7 +116,7 @@ fn main_0() -> i32 {
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         NonCopyable {
             value: Some(Rc::new(RefCell::new(
                 (temporary!(__tmp_0 = Rc::new(RefCell::new(9))).read()),

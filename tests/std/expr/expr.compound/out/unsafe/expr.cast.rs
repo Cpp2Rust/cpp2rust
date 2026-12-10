@@ -21,8 +21,8 @@ pub unsafe fn test_2() {
     take_1((cr).cast_mut());
     assert!(((v) == (8)));
     object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_1: [ i32 ; 1] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 1]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (vec_),
             ((temporary!(
@@ -33,7 +33,7 @@ pub unsafe fn test_2() {
     });
     let cvec: *const CxxVector<i32> = &vec_;
     {
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             ((cvec).cast_mut()).bind_lvalue(),
             (temporary!(__tmp_2 = 2)).bind_rvalue(),

@@ -45,13 +45,13 @@ impl Pair {
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
     let mut x1: Option<Box<i32>> = {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         Some(Box::new((*temporary!(__tmp_0 = 0))))
     };
     let _dtor_x1 =
         std::mem::DropGuard::new(&raw mut x1, |__p| unsafe { Destructible::destroy(__p) });
     let mut x2: Option<Box<i32>> = {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         Some(Box::new((*temporary!(__tmp_1 = 0))))
     };
     let _dtor_x2 =
@@ -87,13 +87,13 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         })),
     );
     let mut x3: Option<Box<i32>> = {
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         Some(Box::new((*temporary!(__tmp_3 = 10))))
     };
     let _dtor_x3 =
         std::mem::DropGuard::new(&raw mut x3, |__p| unsafe { Destructible::destroy(__p) });
     let mut x4: Option<Box<i32>> = {
-        temporary!(__tmp_4: i32 );
+        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
         Some(Box::new((*temporary!(__tmp_4 = 20))))
     };
     let _dtor_x4 =
@@ -327,7 +327,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = {
-        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
         Some(Box::new((*temporary!(__tmp_5 = 0))))
     };
     let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
@@ -337,7 +337,7 @@ unsafe fn main_0() -> i32 {
     });
     DoStuffWithSafePointer_0(&mut safe_ptr);
     {
-        temporary!(__tmp_6: Option<Box<SafePointer>> );
+        temporary!(__tmp_6: Option<Box<SafePointer>>  = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_6 = safe_ptr.take());

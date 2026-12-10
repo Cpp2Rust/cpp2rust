@@ -238,7 +238,7 @@ unsafe fn main_0() -> i32 {
                                                         BidirectionalIterator<(i32, i32)>,
                                                         bool,
                                                     ) = {
-                                                        temporary!(__tmp_3: i32 );
+                                                        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
                                                         if (post != 0) {
                                                             match ((temporary!(
                                                                 __tmp_3 = counter.postfix_inc()
@@ -276,7 +276,7 @@ unsafe fn main_0() -> i32 {
                                                             as i32))
                                                         != 0;
                                                     let mut found: bool = {
-                                                        temporary!(__tmp_6: BidirectionalIterator<(i32, i32)> );
+                                                        temporary!(__tmp_6: BidirectionalIterator<(i32, i32)>  = ZeroInitialization::zero_init());
                                                         Cpp17EqualityComparable::is_equal(
                                                             (&mut result.0).bind_lvalue_const(),
                                                             (temporary!(__tmp_6 = m.find(&key)))
@@ -332,7 +332,7 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut items, |__p| unsafe { Destructible::destroy(__p) });
     let mut key: i32 = 0;
     {
-        temporary!(__tmp_8: i32 );
+        temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_8 = 10) as *mut i32),) {
             (__tmp_7,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -440,7 +440,7 @@ unsafe fn main_0() -> i32 {
     key = 0;
     let mut counter: i32 = 0;
     {
-        temporary!(__tmp_14: i32 );
+        temporary!(__tmp_14: i32  = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_14 = 5) as *mut i32),) {
             (__tmp_13,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = ZeroInitialization::zero_init();
@@ -451,7 +451,7 @@ unsafe fn main_0() -> i32 {
     };
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
     let mut ref_hit: (BidirectionalIterator<(i32, RefItem)>, bool) = {
-        temporary!(__tmp_17: i32 );
+        temporary!(__tmp_17: i32  = ZeroInitialization::zero_init());
         match (
             (reference_5(&mut counter) as *mut i32),
             (temporary!(__tmp_17 = 2) as *mut i32),
@@ -471,7 +471,7 @@ unsafe fn main_0() -> i32 {
         != 0;
     key.prefix_inc();
     let mut ref_new: (BidirectionalIterator<(i32, RefItem)>, bool) = {
-        temporary!(__tmp_20: i32 );
+        temporary!(__tmp_20: i32  = ZeroInitialization::zero_init());
         match (
             (reference_5(&mut counter) as *mut i32),
             (temporary!(__tmp_20 = 2) as *mut i32),

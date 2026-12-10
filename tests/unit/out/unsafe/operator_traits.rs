@@ -148,8 +148,8 @@ unsafe fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!(((w.v) == (2)));
     object!(lts, CxxVector<Lt>, |lts| {
-        temporary!(__tmp_1: [ Lt ; 3] );
-        temporary!(__tmp_0: CxxInitializerList<Lt> );
+        temporary!(__tmp_1: [ Lt ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<Lt>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (lts),
             ((temporary!(
@@ -200,8 +200,8 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut lts).bind_lvalue(), 2_usize)).v) == (3))
     );
     object!(eqs, CxxVector<Eq>, |eqs| {
-        temporary!(__tmp_4: [ Eq ; 3] );
-        temporary!(__tmp_3: CxxInitializerList<Eq> );
+        temporary!(__tmp_4: [ Eq ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: CxxInitializerList<Eq>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (eqs),
             ((temporary!(
@@ -216,7 +216,7 @@ unsafe fn main_0() -> i32 {
     let mut two: Eq = Eq { v: 2 };
     let mut nine: Eq = Eq { v: 9 };
     {
-        temporary!(__tmp_5: RandomAccessIterator<Eq> );
+        temporary!(__tmp_5: RandomAccessIterator<Eq>  = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
@@ -245,8 +245,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_8: RandomAccessIterator<Eq> );
-        temporary!(__tmp_11: RandomAccessIterator<Eq> );
+        temporary!(__tmp_8: RandomAccessIterator<Eq>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: RandomAccessIterator<Eq>  = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_8 = {
@@ -272,8 +272,8 @@ unsafe fn main_0() -> i32 {
         ))
     };
     object!(cmps, CxxVector<Cmp>, |cmps| {
-        temporary!(__tmp_13: [ Cmp ; 3] );
-        temporary!(__tmp_12: CxxInitializerList<Cmp> );
+        temporary!(__tmp_13: [ Cmp ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: CxxInitializerList<Cmp>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (cmps),
             ((temporary!(
@@ -325,7 +325,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut three: Cmp = Cmp { v: 3 };
     {
-        temporary!(__tmp_15: RandomAccessIterator<Cmp> );
+        temporary!(__tmp_15: RandomAccessIterator<Cmp>  = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
@@ -354,8 +354,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     object!(frees, CxxVector<Free>, |frees| {
-        temporary!(__tmp_19: [ Free ; 2] );
-        temporary!(__tmp_18: CxxInitializerList<Free> );
+        temporary!(__tmp_19: [ Free ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: CxxInitializerList<Free>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (frees),
             ((temporary!(
@@ -403,7 +403,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*CxxVector::element((&mut frees).bind_lvalue(), 0_usize)).v) == (1)));
     let mut ftwo: Free = Free { v: 2 };
     {
-        temporary!(__tmp_21: RandomAccessIterator<Free> );
+        temporary!(__tmp_21: RandomAccessIterator<Free>  = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
@@ -434,15 +434,15 @@ unsafe fn main_0() -> i32 {
     let mut m: Map<Lt, (Lt, i32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_24: Lt );
+        temporary!(__tmp_24: Lt  = ZeroInitialization::zero_init());
         (*m.subscript_move((temporary!(__tmp_24 = Lt { v: 2 })), || 0_i32)) = 20
     };
     {
-        temporary!(__tmp_25: Lt );
+        temporary!(__tmp_25: Lt  = ZeroInitialization::zero_init());
         (*m.subscript_move((temporary!(__tmp_25 = Lt { v: 1 })), || 0_i32)) = 10
     };
     {
-        temporary!(__tmp_26: BidirectionalIterator<(Lt, i32)> );
+        temporary!(__tmp_26: BidirectionalIterator<(Lt, i32)>  = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection((temporary!(__tmp_26 = m.begin())).bind_lvalue_const())
                 .as_ptr())
@@ -450,7 +450,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_27: Lt );
+        temporary!(__tmp_27: Lt  = ZeroInitialization::zero_init());
         assert!(((*m.subscript_move((temporary!(__tmp_27 = Lt { v: 2 })), || 0_i32)) == (20)))
     };
     return 0;

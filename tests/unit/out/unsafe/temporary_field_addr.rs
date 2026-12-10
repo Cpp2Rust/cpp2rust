@@ -44,10 +44,10 @@ impl Outer {
 pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     (*calls).prefix_inc();
     {
-        temporary!(__tmp_1: [ i32 ; 3] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
-        temporary!(__tmp_3: [ i32 ; 3] );
-        temporary!(__tmp_2: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),
@@ -128,10 +128,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut aggregate: i32 = {
-        temporary!(__tmp_10: [ i32 ; 1] );
-        temporary!(__tmp_9: CxxInitializerList<i32> );
-        temporary!(__tmp_12: [ i32 ; 2] );
-        temporary!(__tmp_11: CxxInitializerList<i32> );
+        temporary!(__tmp_10: [ i32 ; 1]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: [ i32 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         temporary!(__tmp_8: Outer  = ZeroInitialization::zero_init());
         sum_1(
             &(*(temporary!(__tmp_8, {

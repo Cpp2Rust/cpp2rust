@@ -137,7 +137,7 @@ unsafe fn main_0() -> i32 {
     let mut i: i32 = 3;
     {
         temporary!(__tmp_1: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 4));

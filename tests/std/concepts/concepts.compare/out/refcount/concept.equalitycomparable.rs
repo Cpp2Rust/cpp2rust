@@ -92,7 +92,7 @@ pub fn test_2() {
     let three: Value<p1_2_reversed_operands_Meters> =
         Rc::new(RefCell::new(p1_2_reversed_operands_Meters { value: 3 }));
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
@@ -101,7 +101,7 @@ pub fn test_2() {
         )
     };
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(__tmp_1 = Rc::new(RefCell::new(3)));
@@ -110,7 +110,7 @@ pub fn test_2() {
         )
     };
     {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 temporary!(__tmp_2 = Rc::new(RefCell::new(4)));
@@ -119,7 +119,7 @@ pub fn test_2() {
         )
     };
     {
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 temporary!(__tmp_3 = Rc::new(RefCell::new(4)));
@@ -163,8 +163,8 @@ operators!(
 );
 pub fn test_3() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
-        temporary!(__tmp_5: Value<Box<[ p1_different_types_Meters ]> > );
-        temporary!(__tmp_4: Value<CxxInitializerList<p1_different_types_Meters> >);
+        temporary!(__tmp_5: Value<Box<[ p1_different_types_Meters ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_4: Value<CxxInitializerList<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (lengths.clone()),
             ((temporary!(
@@ -187,7 +187,7 @@ pub fn test_3() {
         found,
         RandomAccessIterator<p1_different_types_Meters>,
         |found| {
-            temporary!(__tmp_7: Value<i32 >);
+            temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(__tmp_7 = Rc::new(RefCell::new(2))),) {
                 (__tmp_6,) => {
                     let __it: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(
@@ -216,7 +216,7 @@ pub fn test_3() {
         }
     );
     {
-        temporary!(__tmp_8: Value<RandomAccessIterator<p1_different_types_Meters> >);
+        temporary!(__tmp_8: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(NotEqualComparable::is_not_equal(
             (found.as_pointer()).bind_lvalue_const(),
             (temporary!(
@@ -234,9 +234,9 @@ pub fn test_3() {
             == 2)
     );
     {
-        temporary!(__tmp_11: Value<i32 >);
+        temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_9: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_12: Value<RandomAccessIterator<p1_different_types_Meters> >);
+        temporary!(__tmp_12: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_9,

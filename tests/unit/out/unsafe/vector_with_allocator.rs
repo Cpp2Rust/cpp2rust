@@ -60,28 +60,28 @@ pub unsafe fn fn_1(
 ) {
     let v3 = (v3.as_ptr() as *mut CxxVector<i32, TestAllocator_int_>);
     {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_0 = 20)).bind_rvalue())
     };
     let mut x: i32 = 0_i32;
     let mut v4: *mut CxxVector<i32, TestAllocator_int_> = (v3);
     object!(v2, CxxVector<i32, TestAllocator_int_> , |v2| DefaultConstructible::default_constructor((v2)) );
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             (temporary!(__tmp_1 = 0)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             (temporary!(__tmp_2 = 1)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             (temporary!(__tmp_3 = 3)).bind_rvalue(),
@@ -99,7 +99,7 @@ pub unsafe fn fn_1(
     assert!(((*CxxVector::element((v3).bind_lvalue(), 0_usize)) == (7)));
     assert!(((*CxxVector::element((v3).bind_lvalue(), 1_usize)) == (13)));
     {
-        temporary!(__tmp_4: i32 );
+        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_4 = 20)).bind_rvalue())
     };
 }
@@ -114,7 +114,7 @@ unsafe fn main_0() -> i32 {
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (0_usize)));
     assert!(CxxVector::empty((&mut v1).bind_lvalue_const()));
     {
-        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v1).bind_lvalue(),
             (temporary!(__tmp_5 = 1)).bind_rvalue(),
@@ -134,21 +134,21 @@ unsafe fn main_0() -> i32 {
     object!(v2, CxxVector<i32, TestAllocator_int_> , |v2| DefaultConstructible::default_constructor((v2)) );
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (0_usize)));
     {
-        temporary!(__tmp_6: i32 );
+        temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             (temporary!(__tmp_6 = 1)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_7: i32 );
+        temporary!(__tmp_7: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             (temporary!(__tmp_7 = 2)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_8: i32 );
+        temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
             (temporary!(__tmp_8 = 3)).bind_rvalue(),
@@ -156,7 +156,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
     {
-        temporary!(__tmp_9: RandomAccessIterator<i32> );
+        temporary!(__tmp_9: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
         CxxVector::erase((&mut v2).bind_lvalue(), {
             let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
@@ -171,8 +171,8 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) == (2)));
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (3)));
     {
-        temporary!(__tmp_10: RandomAccessIterator<i32> );
-        temporary!(__tmp_11: i32 );
+        temporary!(__tmp_10: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: i32  = ZeroInitialization::zero_init());
         CxxVector::insert_rvalue(
             (&mut v2).bind_lvalue(),
             {
@@ -205,7 +205,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (2)));
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 2_usize)) == (3)));
     let mut s2: usize = CxxVector::size((&mut v2).bind_lvalue_const());
-    object!(v3, CxxVector<i32, TestAllocator_int_> , |v3| { temporary!(__tmp_13: i32 );Constructor::constructor((v3), (100_usize , (temporary!(__tmp_13 = 1 )).bind_lvalue_const()))  });
+    object!(v3, CxxVector<i32, TestAllocator_int_> , |v3| { temporary!(__tmp_13: i32  = ZeroInitialization::zero_init());Constructor::constructor((v3), (100_usize , (temporary!(__tmp_13 = 1 )).bind_lvalue_const()))  });
     assert!(((CxxVector::size((&mut v3).bind_lvalue_const())) == (100_usize)));
     {
         let mut i: i32 = 0;
@@ -216,7 +216,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(v6, CxxVector<f64, TestAllocator_double_> , |v6| { temporary!(__tmp_14: f64 );Constructor::constructor((v6), (s2 , (temporary!(__tmp_14 = 2_f64 )).bind_lvalue_const()))  });
+    object!(v6, CxxVector<f64, TestAllocator_double_> , |v6| { temporary!(__tmp_14: f64  = ZeroInitialization::zero_init());Constructor::constructor((v6), (s2 , (temporary!(__tmp_14 = 2_f64 )).bind_lvalue_const()))  });
     assert!(((CxxVector::size((&mut v6).bind_lvalue_const())) == (s2)));
     {
         let mut i: u32 = 0_u32;
@@ -278,35 +278,35 @@ unsafe fn main_0() -> i32 {
     object!(v7, CxxVector<i32, TestAllocator_int_> , |v7| DefaultConstructible::default_constructor((v7)) );
     object!(v8, CxxVector<i32, TestAllocator_int_> , |v8| DefaultConstructible::default_constructor((v8)) );
     {
-        temporary!(__tmp_15: i32 );
+        temporary!(__tmp_15: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v7).bind_lvalue(),
             (temporary!(__tmp_15 = 4)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_16: i32 );
+        temporary!(__tmp_16: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v7).bind_lvalue(),
             (temporary!(__tmp_16 = 5)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_17: i32 );
+        temporary!(__tmp_17: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v7).bind_lvalue(),
             (temporary!(__tmp_17 = 6)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_18: i32 );
+        temporary!(__tmp_18: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v8).bind_lvalue(),
             (temporary!(__tmp_18 = 8)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_19: i32 );
+        temporary!(__tmp_19: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v8).bind_lvalue(),
             (temporary!(__tmp_19 = 9)).bind_rvalue(),

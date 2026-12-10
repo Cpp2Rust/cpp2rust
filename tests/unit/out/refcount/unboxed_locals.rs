@@ -146,7 +146,7 @@ fn main_0() -> i32 {
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
     object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vec_.clone()),
             (
@@ -171,7 +171,7 @@ fn main_0() -> i32 {
     );
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_2 = Rc::new(RefCell::new(2))),) {
             (__tmp_1,) => {
                 if LessThanComparable::is_less(
@@ -188,7 +188,7 @@ fn main_0() -> i32 {
     };
     assert!((low == 2));
     object!(by_ref, CxxVector<i32>, |by_ref| {
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (by_ref.clone()),
             (
@@ -199,7 +199,7 @@ fn main_0() -> i32 {
     });
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
     object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
-        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (elem_ptr.clone()),
             (
@@ -216,7 +216,7 @@ fn main_0() -> i32 {
     });
     assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize).read()) == 7));
     object!(data, CxxVector<i32>, |data| {
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (data.clone()),
             (

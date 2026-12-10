@@ -26,10 +26,10 @@ pub fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
     return p5_3_reference_to_rvalue_Counter { count: count };
 }
 pub fn test_2() {
-    temporary!(__tmp_0: Value<p5_3_reference_to_rvalue_Counter >);
+    temporary!(__tmp_0: Value<p5_3_reference_to_rvalue_Counter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let kept: Ptr<p5_3_reference_to_rvalue_Counter> =
         temporary!(__tmp_0 = Rc::new(RefCell::new(({ make_1(3,) }))));
-    temporary!(__tmp_1: Value<p5_3_reference_to_rvalue_Counter >);
+    temporary!(__tmp_1: Value<p5_3_reference_to_rvalue_Counter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let owned: Ptr<p5_3_reference_to_rvalue_Counter> =
         temporary!(__tmp_1 = Rc::new(RefCell::new(({ make_1(4,) }))));
     {
@@ -37,9 +37,9 @@ pub fn test_2() {
     };
     assert!((kept.with(|__s| __s.count) == 3));
     assert!((owned.with(|__s| __s.count) == 5));
-    temporary!(__tmp_2: Value<i32 >);
+    temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let number: Ptr<i32> = temporary!(__tmp_2 = Rc::new(RefCell::new(7)));
-    temporary!(__tmp_3: Value<i32 >);
+    temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let temporary: Ptr<i32> = temporary!(__tmp_3 = Rc::new(RefCell::new(8)));
     {
         temporary.with_mut(|__v| *__v = *__v + 1)
@@ -62,7 +62,7 @@ pub fn test_6() {
     assert!((({ which_3(x.as_pointer(),) }) == 1));
     assert!((({ which_4(y.as_pointer(),) }) == 2));
     {
-        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_4 = Rc::new(RefCell::new(5)));
@@ -83,7 +83,7 @@ pub fn test_9() {
     assert!((({ which_7(x.as_pointer(),) }) == 1));
     assert!((({ which_8(x.as_pointer(),) }) == 2));
     {
-        temporary!(__tmp_5: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_5 = Rc::new(RefCell::new(3)));

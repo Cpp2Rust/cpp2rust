@@ -459,7 +459,7 @@ unsafe fn main_0() -> i32 {
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut e1).w).bind_lvalue(),
             (temporary!(__tmp_1 = 5)).bind_rvalue(),

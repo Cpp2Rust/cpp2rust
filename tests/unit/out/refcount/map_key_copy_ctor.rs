@@ -97,7 +97,7 @@ fn main_0() -> i32 {
     .write(11);
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     {
-        temporary!(__tmp_3: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> >);
+        temporary!(__tmp_3: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & (((*(*Indirection::indirection(
@@ -176,7 +176,7 @@ fn main_0() -> i32 {
     };
     ok = { ((ok as i32) & (((*m.borrow()).len() == 4_usize) as i32)) != 0 };
     {
-        temporary!(__tmp_11: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> >);
+        temporary!(__tmp_11: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match ((*Indirection::indirection(
                 (temporary!(
@@ -209,7 +209,7 @@ fn main_0() -> i32 {
             != 0
     };
     let mut first: Ptr<Key> = {
-        temporary!(__tmp_13: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> >);
+        temporary!(__tmp_13: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ((*Indirection::indirection(
             (temporary!(
                 __tmp_13 = Rc::new(RefCell::new(
@@ -238,7 +238,7 @@ fn main_0() -> i32 {
     };
     ok = { ((ok as i32) & ((moves_1.with(|rc| *rc.borrow()) == 3) as i32)) != 0 };
     {
-        temporary!(__tmp_16: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> >);
+        temporary!(__tmp_16: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & (({
@@ -285,7 +285,7 @@ fn main_0() -> i32 {
         ((ok as i32) & ((Map::erase_key(m.as_pointer(), &b.as_pointer()) == 0_usize) as i32)) != 0
     };
     {
-        temporary!(__tmp_18: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> >);
+        temporary!(__tmp_18: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((Map::erase_key(

@@ -111,13 +111,13 @@ unsafe fn main_0() -> i32 {
     assert!(((S::operator_add_3(&raw mut vs, 1,)) == (13)));
     assert!(((S::operator_sub_4(&raw mut s, 1,)) == (9)));
     {
-        temporary!(__tmp_0: S );
+        temporary!(__tmp_0: S  = ZeroInitialization::zero_init());
         assert!(((S::operator_sub_5(&mut (*(temporary!(__tmp_0 = S { v: 10 }))), 1,)) == (8)))
     };
     assert!(((S::operator_mul_6(&raw const s, 3,)) == (30)));
     assert!(((S::operator_mul_6(&raw const cs, 3,)) == (30)));
     {
-        temporary!(__tmp_1: S );
+        temporary!(__tmp_1: S  = ZeroInitialization::zero_init());
         assert!(((S::operator_mul_7(&(*(temporary!(__tmp_1 = S { v: 10 }))), 3,)) == (60)))
     };
     assert!(((S::operator_index_8(&raw mut s, 2,)) == (12)));

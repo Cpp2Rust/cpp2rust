@@ -30,10 +30,10 @@ fn main_0() -> i32 {
         'loop_: while (bound < 2) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-                    temporary!(__tmp_3: Value<Box<[ i32 ]> > );
-                    temporary!(__tmp_2: Value<CxxInitializerList<i32> >);
+                    temporary!(__tmp_3: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+                    temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_1: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-                    temporary!(__tmp_0: Value<CxxInitializerList<CxxVector<i32>> >);
+                    temporary!(__tmp_0: Value<CxxInitializerList<CxxVector<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     Constructor::constructor(
                         (rows.clone()),
                         ((temporary!(
@@ -70,8 +70,8 @@ fn main_0() -> i32 {
                     let mut receiver: Ptr<CxxVector<CxxVector<i32>>> =
                         ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) });
                     {
-                        temporary!(__tmp_4: Value<Ptr< i32 > >);
-                        temporary!(__tmp_5: Value<Ptr< i32 > >);
+                        temporary!(__tmp_4: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_5: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         {
                             let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
                                 let __v: Value<CxxVector<i32>> =
@@ -123,8 +123,8 @@ fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        temporary!(__tmp_7: Value<Ptr< i32 > >);
-                        temporary!(__tmp_8: Value<Ptr< i32 > >);
+                        temporary!(__tmp_7: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_8: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         {
                             let mut __tmp_6 =
                                 { ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) }) };

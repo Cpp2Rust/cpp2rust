@@ -93,8 +93,8 @@ fn main_0() -> i32 {
         assert!((b == 2));
     }
     object!(v1, CxxVector<i32>, |v1| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v1.clone()),
             ((temporary!(
@@ -119,7 +119,7 @@ fn main_0() -> i32 {
         )
     );
     {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_2 = Rc::new(RefCell::new(3)))).bind_rvalue(),
@@ -140,7 +140,7 @@ fn main_0() -> i32 {
     assert!(({ (*p1.borrow()).first } == 1));
     assert!((p2.first == 10));
     {
-        temporary!(__tmp_3: Value<i64 >);
+        temporary!(__tmp_3: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_3 = Rc::new(RefCell::new((a as i64))));

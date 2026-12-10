@@ -24,8 +24,8 @@ impl Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
-        temporary!(__tmp_1: [ i32 ; 4] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 4]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),

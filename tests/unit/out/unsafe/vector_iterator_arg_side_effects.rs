@@ -15,8 +15,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_1: [ i32 ; 4] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 4]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(
@@ -51,8 +51,8 @@ unsafe fn main_0() -> i32 {
     let mut it2: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     {
         temporary!(__tmp_4: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: i32 );
-        temporary!(__tmp_3: RandomAccessIterator<i32> );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
         &mut *MoveAssignable::move_assign(
             (&mut r).bind_lvalue().as_ptr(),
             (temporary!(
@@ -91,8 +91,8 @@ unsafe fn main_0() -> i32 {
             && ((i) == (2))
     );
     object!(w, CxxVector<i32>, |w| {
-        temporary!(__tmp_7: [ i32 ; 4] );
-        temporary!(__tmp_6: CxxInitializerList<i32> );
+        temporary!(__tmp_7: [ i32 ; 4]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (w),
             ((temporary!(

@@ -38,7 +38,7 @@ pub unsafe fn sum_1(v: *const CxxVector<i32>) -> i32 {
     {
         let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((v).bind_lvalue_const());
         'loop_: while {
-            temporary!(__tmp_0: RandomAccessIterator<i32> );
+            temporary!(__tmp_0: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
             NotEqualComparable::is_not_equal(
                 (&mut it).bind_lvalue_const(),
                 (temporary!(__tmp_0 = CxxVector::end_const((v).bind_lvalue_const())))
@@ -61,8 +61,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_2: [ i32 ; 3] );
-        temporary!(__tmp_1: CxxInitializerList<i32> );
+        temporary!(__tmp_2: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(
@@ -73,8 +73,8 @@ unsafe fn main_0() -> i32 {
         )
     });
     object!(h, Holder, |h| {
-        temporary!(__tmp_4: [ i32 ; 2] );
-        temporary!(__tmp_3: CxxInitializerList<i32> );
+        temporary!(__tmp_4: [ i32 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         {
             (&raw mut (*h).ref_).write(&mut v);
             Constructor::constructor(
@@ -99,8 +99,8 @@ unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_5: i32 );
-        temporary!(__tmp_6: i32 );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*m.subscript_move(temporary!(__tmp_5 = 1), || ZeroInitialization::zero_init())))
                 .bind_lvalue(),
@@ -108,8 +108,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_8: i32 );
-        temporary!(__tmp_7: RandomAccessIterator<i32> );
+        temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
         assert!(
             ((*Indirection::indirection(
                 (temporary!(

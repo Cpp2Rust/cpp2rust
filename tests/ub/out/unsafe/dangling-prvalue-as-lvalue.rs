@@ -18,8 +18,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_1: [ i32 ; 2] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(
@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
         )
     });
     let b: *const i32 = {
-        temporary!(__tmp_2: RandomAccessIterator<i32> );
+        temporary!(__tmp_2: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
         foo_0(
             &(*Indirection::indirection(
                 (temporary!(__tmp_2 = CxxVector::begin((&mut v).bind_lvalue())))

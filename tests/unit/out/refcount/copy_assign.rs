@@ -475,7 +475,7 @@ fn main_0() -> i32 {
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
             (temporary!(__tmp_1 = Rc::new(RefCell::new(5)))).bind_rvalue(),

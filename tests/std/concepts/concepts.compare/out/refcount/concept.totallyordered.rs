@@ -415,7 +415,7 @@ pub fn test_8() {
             degrees: -5_i32,
         }));
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(0)));
@@ -427,7 +427,7 @@ pub fn test_8() {
         )
     };
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 temporary!(__tmp_1 = Rc::new(RefCell::new(-10_i32)));
@@ -439,7 +439,7 @@ pub fn test_8() {
         )
     };
     {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(__tmp_2 = Rc::new(RefCell::new(-5_i32)));
@@ -451,7 +451,7 @@ pub fn test_8() {
         )
     };
     {
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 temporary!(__tmp_3 = Rc::new(RefCell::new(0)));

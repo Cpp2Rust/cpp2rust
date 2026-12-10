@@ -148,7 +148,7 @@ fn main_0() -> i32 {
     let y: Value<i32> = Rc::new(RefCell::new(1));
     assert!((({ S::take_6(s.as_pointer(), y.as_pointer(),) }) == 102));
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
@@ -157,7 +157,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) >);
+        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
@@ -171,7 +171,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_2: Value<(Value<i32>, Value<i64>) >);
+        temporary!(__tmp_2: Value<(Value<i32>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
@@ -189,7 +189,7 @@ fn main_0() -> i32 {
     assert!((({ S::apply_12(s.as_pointer(), FnPtr::<fn(i32) -> i32>::new(twice_2), 3,) }) == 106));
     let c: Value<i32> = Rc::new(RefCell::new(3));
     {
-        temporary!(__tmp_3: Value<(Value<i32>, Value<i64>) >);
+        temporary!(__tmp_3: Value<(Value<i32>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
@@ -210,7 +210,7 @@ fn main_0() -> i32 {
     };
     let z: Value<i32> = Rc::new(RefCell::new(1));
     {
-        temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) >);
+        temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(

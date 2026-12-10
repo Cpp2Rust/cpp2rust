@@ -363,7 +363,7 @@ unsafe fn main_0() -> i32 {
         );
     });
     {
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut pair4.0).bind_lvalue(),
             (temporary!(__tmp_1 = 1)).bind_rvalue(),

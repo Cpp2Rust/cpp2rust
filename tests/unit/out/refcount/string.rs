@@ -526,7 +526,7 @@ fn main_0() -> i32 {
         (*ref_calls.borrow())
     );
     {
-        temporary!(__tmp_6: Value<Vec<i8> >);
+        temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"copy: %s\n",
             temporary!(__tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone()))).decay()
@@ -713,7 +713,7 @@ fn main_0() -> i32 {
     let mut t4: usize = (t3).wrapping_add(((*s4.borrow()).len() - 1));
     assert!(({ ((t4).wrapping_add(((*s5.borrow()).len() - 1)) == 139_usize) }));
     {
-        temporary!(__tmp_14: Value<Vec<i8> >);
+        temporary!(__tmp_14: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_14 = Rc::new(RefCell::new(
                 (-42_i32)
@@ -735,7 +735,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_16: Value<Vec<i8> >);
+        temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_16 = Rc::new(RefCell::new(
                 (-9223372036854775807_i64 - 1_i64)
@@ -757,7 +757,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_18: Value<Vec<i8> >);
+        temporary!(__tmp_18: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_18 = Rc::new(RefCell::new(
                 (1_i64 << 40)
@@ -779,7 +779,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_20: Value<Vec<i8> >);
+        temporary!(__tmp_20: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_20 = Rc::new(RefCell::new(
                 4294967295_u32
@@ -801,7 +801,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_22: Value<Vec<i8> >);
+        temporary!(__tmp_22: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_22 = Rc::new(RefCell::new(
                 18446744073709551615_u64
@@ -823,7 +823,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_24: Value<Vec<i8> >);
+        temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_24 = Rc::new(RefCell::new(
                 0_u64
@@ -845,7 +845,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_26: Value<Vec<i8> >);
+        temporary!(__tmp_26: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_26 = Rc::new(RefCell::new(
                 libcc2rs::format_c(b"%f", &[VaArg::Double(1.5_f32 as f64)])
@@ -866,7 +866,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_28: Value<Vec<i8> >);
+        temporary!(__tmp_28: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_28 = Rc::new(RefCell::new(
                 libcc2rs::format_c(b"%f", &[VaArg::Double(-0.25_f64 as f64)])
@@ -906,8 +906,8 @@ fn main_0() -> i32 {
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
     {
-        temporary!(__tmp_30: Value<Vec<i8> >);
-        temporary!(__tmp_32: Value<Vec<i8> >);
+        temporary!(__tmp_30: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_32: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
                 __tmp_30 = Rc::new(RefCell::new(

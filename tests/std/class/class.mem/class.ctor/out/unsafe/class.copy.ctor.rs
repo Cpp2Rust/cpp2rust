@@ -48,15 +48,15 @@ pub unsafe fn read_by_value_2(mut it: RandomAccessIterator<i32>) -> i32 {
     return (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
 }
 pub unsafe fn test_3() {
-    temporary!(__tmp_0: [ i32 ; 3] );
+    temporary!(__tmp_0: [ i32 ; 3]  = ZeroInitialization::zero_init());
     let mut source: CxxInitializerList<i32> =
         CxxInitializerList::new((temporary!(__tmp_0 = [1, 2, 3,]) as *const i32), 3);
     let mut moved: CxxInitializerList<i32> = source.clone();
     assert!(((CxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_2: [ i32 ; 2] );
-        temporary!(__tmp_1: CxxInitializerList<i32> );
+        temporary!(__tmp_2: [ i32 ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (values),
             ((temporary!(

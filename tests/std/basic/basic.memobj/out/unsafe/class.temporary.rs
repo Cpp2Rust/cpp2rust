@@ -223,7 +223,7 @@ pub unsafe fn same_13(value: *const i32) -> *const i32 {
 pub unsafe fn test_14() {
     reset_3();
     let mut seen: i32 = {
-        temporary!(__tmp_4: i32 );
+        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
         (*({
             temporary!(__tmp_4 = 5);
             same_13(&mut __tmp_4)
@@ -231,7 +231,7 @@ pub unsafe fn test_14() {
     };
     assert!(((seen) == (5)));
     {
-        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
         seen = (*({
             temporary!(__tmp_5 = (2.5_f64 as i32));
             same_13(&mut __tmp_5)
@@ -255,7 +255,7 @@ pub unsafe fn test_14() {
     {
         object!(local, Tracked::constructor_1(7));
         {
-            temporary!(__tmp_7: Tracked );
+            temporary!(__tmp_7: Tracked  = ZeroInitialization::zero_init());
             alive = (({
                 temporary!(__tmp_7 = local.clone());
                 id_of_11(&mut __tmp_7)
@@ -297,7 +297,7 @@ pub unsafe fn test_15() {
                 == (4))
     );
     let mut plain: i32 = {
-        temporary!(__tmp_11: Plain );
+        temporary!(__tmp_11: Plain  = ZeroInitialization::zero_init());
         (*temporary!(__tmp_11 = Plain { id: 5 })).id
     };
     assert!(
@@ -369,7 +369,7 @@ pub unsafe fn test_18() {
     reset_3();
     let mut alive: bool = {
         temporary!(__tmp_16: [ Tracked ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_15: CxxInitializerList<Tracked> );
+        temporary!(__tmp_15: CxxInitializerList<Tracked>  = ZeroInitialization::zero_init());
         (({
             temporary!(
                 __tmp_15 = CxxInitializerList::new(
@@ -431,7 +431,7 @@ pub unsafe fn test_20() {
                 == (3))
     );
     {
-        temporary!(__tmp_20: Plain );
+        temporary!(__tmp_20: Plain  = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_20 = Plain { id: 4 });
         }
@@ -543,7 +543,7 @@ pub unsafe fn test_26() {
                 == (1))
     );
     let mut sum: i32 = {
-        temporary!(__tmp_25: Plain );
+        temporary!(__tmp_25: Plain  = ZeroInitialization::zero_init());
         temporary!(__tmp_26: Plain  = ZeroInitialization::zero_init());
         (({
             temporary!(__tmp_25 = Plain { id: 2 });
@@ -1152,7 +1152,7 @@ pub unsafe fn test_50() {
             DefaultConstructible::default_constructor((numbers))
         });
         {
-            temporary!(__tmp_64: i32 );
+            temporary!(__tmp_64: i32  = ZeroInitialization::zero_init());
             CxxVector::push_back_rvalue(
                 (&mut numbers).bind_lvalue(),
                 (temporary!(__tmp_64 = 5)).bind_rvalue(),
@@ -1365,7 +1365,7 @@ pub unsafe fn test_60() {
 pub unsafe fn test_61() {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_75: Source );
+        temporary!(__tmp_75: Source  = ZeroInitialization::zero_init());
         temporary!(__tmp_74: Tracked  = ZeroInitialization::zero_init());
         (({
             temporary!(
@@ -1508,7 +1508,7 @@ pub unsafe fn test_65() {
 pub unsafe fn test_66() {
     reset_3();
     let mut id: i32 = {
-        temporary!(__tmp_81: FnPtr<fn() -> i32 > );
+        temporary!(__tmp_81: FnPtr<fn() -> i32 >  = ZeroInitialization::zero_init());
         (*temporary!(
             __tmp_81 = lambda!(
                 {
@@ -1527,7 +1527,7 @@ pub unsafe fn test_66() {
     };
     assert!(((id) == (1)) && ((count_4()) == (1)));
     let mut alive: bool = {
-        temporary!(__tmp_82: FnPtr<fn() -> bool > );
+        temporary!(__tmp_82: FnPtr<fn() -> bool >  = ZeroInitialization::zero_init());
         ((*temporary!(
             __tmp_82 = lambda!(
                 {
@@ -1818,7 +1818,7 @@ pub unsafe fn test_76() {
     {
         temporary!(__tmp_99: Tracked  = ZeroInitialization::zero_init());
         let converted: *const Tracked = {
-            temporary!(__tmp_100: Source );
+            temporary!(__tmp_100: Source  = ZeroInitialization::zero_init());
             temporary!(
                 __tmp_99,
                 Source::to_Tracked(
@@ -1839,15 +1839,15 @@ pub unsafe fn test_76() {
         temporary!(__tmp_102: Tracked  = ZeroInitialization::zero_init());
         let listed: *const Tracked =
             temporary!(__tmp_102, Tracked::constructor_1(&raw mut __tmp_102, 3));
-        temporary!(__tmp_103: f64 );
+        temporary!(__tmp_103: f64  = ZeroInitialization::zero_init());
         let widened: *const f64 = temporary!(__tmp_103 = 4_f64);
         let mut narrow: i32 = 5;
-        temporary!(__tmp_104: i64 );
+        temporary!(__tmp_104: i64  = ZeroInitialization::zero_init());
         let copied: *const i64 = temporary!(__tmp_104 = (narrow as i64));
         narrow = 6;
         let mut bits: p6_1_converted_initializer_Bits =
             p6_1_converted_initializer_Bits { field: 7 };
-        temporary!(__tmp_105: i32 );
+        temporary!(__tmp_105: i32  = ZeroInitialization::zero_init());
         let field: *const i32 = temporary!(__tmp_105 = bits.field);
         bits.field = 1;
         assert!((((count_4()) == (1)) && (((*constructed).id) == (2))) && (((*listed).id) == (3)));
@@ -1961,7 +1961,7 @@ pub unsafe fn test_82() {
     reset_3();
     {
         temporary!(__tmp_116: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_115: p6_recursive_extension_Holder );
+        temporary!(__tmp_115: p6_recursive_extension_Holder  = ZeroInitialization::zero_init());
         let holder: *const p6_recursive_extension_Holder = temporary!(
             __tmp_115 = p6_recursive_extension_Holder {
                 tracked: temporary!(__tmp_116, Tracked::constructor_1(&raw mut __tmp_116, 1)),
@@ -2022,7 +2022,7 @@ pub struct p6_10_parenthesized_aggregate_Holder {
 pub unsafe fn test_86() {
     reset_3();
     {
-        temporary!(__tmp_120: p6_10_parenthesized_aggregate_Holder );
+        temporary!(__tmp_120: p6_10_parenthesized_aggregate_Holder  = ZeroInitialization::zero_init());
         let holder: *const p6_10_parenthesized_aggregate_Holder = {
             temporary!(__tmp_121: Tracked  = ZeroInitialization::zero_init());
             temporary!(
@@ -2161,7 +2161,7 @@ pub unsafe fn test_91() {
     let mut sum: i32 = 0;
     {
         temporary!(__tmp_126: [ Tracked ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_125: CxxInitializerList<Tracked> );
+        temporary!(__tmp_125: CxxInitializerList<Tracked>  = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<Tracked> = temporary!(
             __tmp_125 = CxxInitializerList::new(
                 (temporary!(__tmp_126, {

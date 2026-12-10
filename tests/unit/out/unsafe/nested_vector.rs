@@ -18,8 +18,8 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v1))
     });
     object!(v2, CxxVector<i32>, |v2| {
-        temporary!(__tmp_1: [ i32 ; 1] );
-        temporary!(__tmp_0: CxxInitializerList<i32> );
+        temporary!(__tmp_1: [ i32 ; 1]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v2),
             ((temporary!(

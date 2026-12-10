@@ -57,7 +57,7 @@ fn main_0() -> i32 {
         };
     };
     object!(widened, CxxVector<i64>, |widened| {
-        temporary!(__tmp_0: Value<i64 >);
+        temporary!(__tmp_0: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (widened.clone()),
             (
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
     object!(floating, CxxVector<f64>, |floating| {
-        temporary!(__tmp_2: Value<f64 >);
+        temporary!(__tmp_2: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (floating.clone()),
             (

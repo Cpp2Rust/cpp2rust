@@ -16,7 +16,7 @@ pub unsafe fn test_0() {
         DefaultConstructible::default_constructor((pairs))
     });
     {
-        temporary!(__tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)> );
+        temporary!(__tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)>  = ZeroInitialization::zero_init());
         CxxVector::insert_rvalue(
             (&mut pairs).bind_lvalue(),
             {

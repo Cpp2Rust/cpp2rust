@@ -103,8 +103,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_2: [ i32 ; 6] );
-        temporary!(__tmp_1: CxxInitializerList<i32> );
+        temporary!(__tmp_2: [ i32 ; 6]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(

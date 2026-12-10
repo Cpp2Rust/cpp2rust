@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut c: libc::c_char = {
-        temporary!(__tmp_0: *mut libc::c_char );
+        temporary!(__tmp_0: *mut libc::c_char  = ZeroInitialization::zero_init());
         ({
             temporary!(
                 __tmp_0 = Box::leak(

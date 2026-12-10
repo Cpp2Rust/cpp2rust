@@ -15,14 +15,14 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
-        temporary!(__tmp_0: Value<u32 >);
+        temporary!(__tmp_0: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (vec_.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(67305985_u32)))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: Value<u32 >);
+        temporary!(__tmp_1: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (vec_.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_1 = Rc::new(RefCell::new(134678021_u32)))).bind_rvalue(),

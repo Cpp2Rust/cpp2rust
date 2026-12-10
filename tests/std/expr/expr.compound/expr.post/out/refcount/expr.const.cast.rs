@@ -30,8 +30,8 @@ pub fn test_1() {
     field!(cpair, x).write(2);
     assert!(({ (*pair.borrow()).x } == 2));
     object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> > );
-        temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
+        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vec_.clone()),
             ((temporary!(
@@ -45,7 +45,7 @@ pub fn test_1() {
     });
     let cvec: Ptr<CxxVector<i32>> = vec_.as_pointer();
     {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             ((cvec).clone()).bind_lvalue(),
             (temporary!(__tmp_2 = Rc::new(RefCell::new(2)))).bind_rvalue(),

@@ -12,8 +12,8 @@ pub fn read_0(value: Ptr<i32>) -> i32 {
 thread_local!(
     pub static selected_1: Value<i32> = {
         let __static: Value<i32> = Rc::new(RefCell::new({
-            temporary!(__tmp_0: Value<i32 >);
-            temporary!(__tmp_1: Value<i32 >);
+            temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 read_0(
                     ({
@@ -58,8 +58,8 @@ thread_local!(
 thread_local!(
     pub static assigned_4: Value<i32> = {
         let __static: Value<i32> = Rc::new(RefCell::new({
-            temporary!(__tmp_2: Value<i32 >);
-            temporary!(__tmp_3: Value<i32 >);
+            temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 {
                     let __rhs = {
@@ -89,8 +89,8 @@ thread_local!(
 thread_local!(
     pub static accumulated_5: Value<i32> = {
         let __static: Value<i32> = Rc::new(RefCell::new({
-            temporary!(__tmp_4: Value<i32 >);
-            temporary!(__tmp_5: Value<i32 >);
+            temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 {
                     let __rhs = {
@@ -120,7 +120,7 @@ thread_local!(
 thread_local!(
     pub static call_assigned_6: Value<i32> = {
         let __static: Value<i32> = Rc::new(RefCell::new({
-            temporary!(__tmp_6: Value<i32 >);
+            temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 let __rhs = ({
                     temporary!(__tmp_6 = Rc::new(RefCell::new(5)));
@@ -156,12 +156,12 @@ pub fn read_record_8(value: Ptr<Item>) -> i32 {
 thread_local!(
     pub static aggregate_selected_9: Value<i32> = {
         let __static: Value<i32> = Rc::new(RefCell::new({
-            temporary!(__tmp_8: Value<i32 >);
-            temporary!(__tmp_9: Value<i32 >);
-            temporary!(__tmp_7: Value<Box<[ i32 ]> > );
-            temporary!(__tmp_11: Value<i32 >);
-            temporary!(__tmp_12: Value<i32 >);
-            temporary!(__tmp_10: Value<Item >);
+            temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_7: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_10: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (({
                 temporary!(
                     __tmp_7 = Rc::new(RefCell::new(Box::new([{
@@ -226,13 +226,11 @@ thread_local!(
 );
 thread_local!(
     pub static mapped_selected_12: Value<usize> = {
-        temporary!(__tmp_13: Value<u64 >);
+        temporary!(__tmp_13: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __static: Value<usize> = Rc::new(RefCell::new(
                 (({
-                    temporary!(
-                        __tmp_13 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
-                    );
+                    temporary!(__tmp_13 = Rc::new(RefCell::new(right_11.with(|rc| *rc.borrow()))));
                     (if LessThanComparable::is_less(
                         __tmp_13.as_pointer().clone().bind_lvalue_const(),
                         left_10.with(|v| v.as_pointer()).clone().bind_lvalue_const(),
@@ -256,13 +254,11 @@ pub fn get_13() -> usize {
 }
 thread_local!(
     static value_14: Value<usize> = {
-        temporary!(__tmp_14: Value<u64 >);
+        temporary!(__tmp_14: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __static: Value<usize> = Rc::new(RefCell::new(
                 (({
-                    temporary!(
-                        __tmp_14 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
-                    );
+                    temporary!(__tmp_14 = Rc::new(RefCell::new(right_11.with(|rc| *rc.borrow()))));
                     (if LessThanComparable::is_less(
                         left_10.with(|v| v.as_pointer()).clone().bind_lvalue_const(),
                         __tmp_14.as_pointer().clone().bind_lvalue_const(),
@@ -299,12 +295,12 @@ fn main_0() -> i32 {
 thread_local!(
     static aggregate_static_15: Value<i32> = {
         let __static: Value<i32> = Rc::new(RefCell::new({
-            temporary!(__tmp_17: Value<i32 >);
-            temporary!(__tmp_19: Value<i32 >);
-            temporary!(__tmp_15: Value<Box<[ i32 ]> > );
-            temporary!(__tmp_22: Value<i32 >);
-            temporary!(__tmp_24: Value<i32 >);
-            temporary!(__tmp_20: Value<Item >);
+            temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_19: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_15: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_22: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_20: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (({
                 temporary!(
                     __tmp_15 = Rc::new(RefCell::new(Box::new([(match (

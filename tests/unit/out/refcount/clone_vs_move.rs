@@ -425,7 +425,7 @@ fn main_0() -> i32 {
         );
     });
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             ({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue(),
             (temporary!(__tmp_1 = Rc::new(RefCell::new(1)))).bind_rvalue(),

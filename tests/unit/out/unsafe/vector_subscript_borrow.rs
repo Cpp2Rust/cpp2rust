@@ -28,7 +28,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             (4_usize, (temporary!(__tmp_0 = 1)).bind_lvalue_const()),

@@ -69,7 +69,7 @@ pub fn test_1() {
         })
     );
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (values.clone()),
             (

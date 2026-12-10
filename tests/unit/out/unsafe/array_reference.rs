@@ -99,7 +99,7 @@ unsafe fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     assert!(((sum_2(&arr,)) == (6)));
     {
-        temporary!(__tmp_0: [ i32 ; 3] );
+        temporary!(__tmp_0: [ i32 ; 3]  = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0 = [1, 2, 3,]);

@@ -256,7 +256,7 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((ev.clone()))
     });
     {
-        temporary!(__tmp_0: Value<Elem >);
+        temporary!(__tmp_0: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (ev.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(Elem { i: 2 })))).bind_rvalue(),
@@ -266,7 +266,7 @@ fn main_0() -> i32 {
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     {
-        temporary!(__tmp_1: Value<Outer_int__Inner_int_ >);
+        temporary!(__tmp_1: Value<Outer_int__Inner_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 Outer_int__Inner_int_::sum(temporary!(
@@ -281,7 +281,7 @@ fn main_0() -> i32 {
         u: ('a' as i8),
     }));
     {
-        temporary!(__tmp_2: Value<Outer_long__Inner_int_ >);
+        temporary!(__tmp_2: Value<Outer_long__Inner_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 Outer_long__Inner_int_::sum(temporary!(
@@ -300,7 +300,7 @@ fn main_0() -> i32 {
     object!(imc, MyContainer_int_::constructor_1());
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
     {
-        temporary!(__tmp_3: Value<i32 >);
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
             MyContainer_int_::push_back(imc.as_pointer(), __tmp_3.as_pointer())
@@ -315,7 +315,7 @@ fn main_0() -> i32 {
     object!(cmc, MyContainer_char_::constructor_1());
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
     {
-        temporary!(__tmp_4: Value<i8 >);
+        temporary!(__tmp_4: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_4 = Rc::new(RefCell::new(('a' as i8))));
             MyContainer_char_::push_back(cmc.as_pointer(), __tmp_4.as_pointer())
@@ -331,7 +331,7 @@ fn main_0() -> i32 {
     object!(fmc, MyContainer_float_::constructor_1());
     assert!(({ MyContainer_float_::empty(fmc.as_pointer(),) }));
     {
-        temporary!(__tmp_5: Value<f32 >);
+        temporary!(__tmp_5: Value<f32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_5 = Rc::new(RefCell::new((1_f64 as f32))));
             MyContainer_float_::push_back(fmc.as_pointer(), __tmp_5.as_pointer())

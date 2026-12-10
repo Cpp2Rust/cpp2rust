@@ -15,8 +15,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let a: *const i32 = {
-        temporary!(__tmp_0: i32 );
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_0 = 1);
             temporary!(__tmp_1 = 2);
@@ -32,8 +32,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     let b: *const i32 = {
-        temporary!(__tmp_2: i32 );
-        temporary!(__tmp_3: i32 );
+        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_2 = 1);
             temporary!(__tmp_3 = 2);

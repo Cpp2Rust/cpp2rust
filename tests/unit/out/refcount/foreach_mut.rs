@@ -15,21 +15,21 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v1.clone()))
     });
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_1 = Rc::new(RefCell::new(2)))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_2 = Rc::new(RefCell::new(3)))).bind_rvalue(),
@@ -84,7 +84,7 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v2.clone()))
     });
     {
-        temporary!(__tmp_3: Value<Ptr< i32 > >);
+        temporary!(__tmp_3: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             (temporary!(
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_4: Value<Ptr< i32 > >);
+        temporary!(__tmp_4: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             (temporary!(
@@ -108,7 +108,7 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_5: Value<Ptr< i32 > >);
+        temporary!(__tmp_5: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
             (temporary!(

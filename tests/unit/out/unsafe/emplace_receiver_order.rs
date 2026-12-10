@@ -30,10 +30,10 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((bound) < (2)) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-                    temporary!(__tmp_3: [ i32 ; 3] );
-                    temporary!(__tmp_2: CxxInitializerList<i32> );
+                    temporary!(__tmp_3: [ i32 ; 3]  = ZeroInitialization::zero_init());
+                    temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
                     temporary!(__tmp_1: [ CxxVector<i32> ; 1]  = ZeroInitialization::zero_init());
-                    temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>> );
+                    temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>>  = ZeroInitialization::zero_init());
                     Constructor::constructor(
                         (rows),
                         ((temporary!(
@@ -64,8 +64,8 @@ unsafe fn main_0() -> i32 {
                         (&mut calls as *mut i32),
                     );
                     {
-                        temporary!(__tmp_4: *mut i32 );
-                        temporary!(__tmp_5: *mut i32 );
+                        temporary!(__tmp_4: *mut i32  = ZeroInitialization::zero_init());
+                        temporary!(__tmp_5: *mut i32  = ZeroInitialization::zero_init());
                         {
                             let mut __init: CxxVector<i32> = {
                                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
@@ -112,8 +112,8 @@ unsafe fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        temporary!(__tmp_7: *mut i32 );
-                        temporary!(__tmp_8: *mut i32 );
+                        temporary!(__tmp_7: *mut i32  = ZeroInitialization::zero_init());
+                        temporary!(__tmp_8: *mut i32  = ZeroInitialization::zero_init());
                         {
                             let mut __tmp_6 = {
                                 select_rows_0(

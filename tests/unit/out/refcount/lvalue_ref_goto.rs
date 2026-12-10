@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    temporary!(__tmp_0: Value<i32 >);
+    temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let mut r: Ptr<i32> = <Ptr<i32>>::default();
     goto_block!({
         '__entry: {

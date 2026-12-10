@@ -18,7 +18,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(8))).read()),
         )))
@@ -31,8 +31,8 @@ fn main_0() -> i32 {
     let mut f_ptr2: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr2.write(11);
     {
-        temporary!(__tmp_2: Value<i32 >);
-        temporary!(__tmp_1: Value<Option<Value<i32>> >);
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (*f.borrow_mut()) = (temporary!(
                 __tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
@@ -43,7 +43,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_4: Value<Option<Value<i32>> >);
+        temporary!(__tmp_4: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (*f.borrow_mut()) = (temporary!(

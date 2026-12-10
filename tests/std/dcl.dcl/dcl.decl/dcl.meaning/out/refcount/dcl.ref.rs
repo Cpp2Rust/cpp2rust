@@ -59,7 +59,7 @@ pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
     assert!((({ take_5(x.as_pointer(),) }) == 4));
     {
-        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(11)));

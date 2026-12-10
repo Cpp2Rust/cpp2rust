@@ -47,7 +47,7 @@ impl Outer {
     }
     pub unsafe fn push(this: *mut Self, mut k: i32) {
         {
-            temporary!(__tmp_0: i32 );
+            temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
             CxxVector::push_back_rvalue(
                 (&mut (*this).v).bind_lvalue(),
                 (temporary!(__tmp_0 = ((k) + ((*this).x)))).bind_rvalue(),

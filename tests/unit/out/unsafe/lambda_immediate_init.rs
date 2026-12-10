@@ -30,7 +30,7 @@ impl Default for S {
             S {
                 j: 10,
                 k: {
-                    temporary!(__tmp_0: FnPtr<fn() -> i32 > );
+                    temporary!(__tmp_0: FnPtr<fn() -> i32 >  = ZeroInitialization::zero_init());
                     (((*temporary!(
                         __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
                             unsafe {
@@ -48,7 +48,7 @@ impl Default for S {
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: i32 = {
-            temporary!(__tmp_1: FnPtr<fn() -> i32 > );
+            temporary!(__tmp_1: FnPtr<fn() -> i32 >  = ZeroInitialization::zero_init());
             (*temporary!(
                 __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
                     unsafe {
@@ -82,7 +82,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        temporary!(__tmp_2: FnPtr<fn() -> i32 > );
+        temporary!(__tmp_2: FnPtr<fn() -> i32 >  = ZeroInitialization::zero_init());
         assert!(
             ((pick_0(
                 (*temporary!(
@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
     let mut a: i32 = 2;
     let c: i32 = {
-        temporary!(__tmp_3: FnPtr<fn() -> i32 > );
+        temporary!(__tmp_3: FnPtr<fn() -> i32 >  = ZeroInitialization::zero_init());
         (*temporary!(
             __tmp_3 = lambda!(
                 {

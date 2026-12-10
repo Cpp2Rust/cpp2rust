@@ -108,7 +108,7 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        temporary!(__tmp_0: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+        temporary!(__tmp_0: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
@@ -126,7 +126,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_1: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+        temporary!(__tmp_1: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
@@ -144,7 +144,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_2: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+        temporary!(__tmp_2: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((NotEqualComparable::is_not_equal(
@@ -270,7 +270,7 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (((*equivalent.borrow()).len() == 1_usize) as i32)) != 0 };
     if reused {
         {
-            temporary!(__tmp_3: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+            temporary!(__tmp_3: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ok = {
                 ((ok as i32)
                     & ((NotEqualComparable::is_not_equal(
@@ -288,7 +288,7 @@ fn main_0() -> i32 {
         };
         ok = { ((ok as i32) & (({ (first).clone() } == { (second).clone() }) as i32)) != 0 };
         {
-            temporary!(__tmp_4: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+            temporary!(__tmp_4: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ok = {
                 ((ok as i32)
                     & ((Cpp17EqualityComparable::is_equal(
@@ -306,7 +306,7 @@ fn main_0() -> i32 {
             }
         };
         {
-            temporary!(__tmp_5: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+            temporary!(__tmp_5: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ok = {
                 ((ok as i32)
                     & ((Cpp17EqualityComparable::is_equal(
@@ -390,7 +390,7 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (((*equivalent.borrow()).len() == 2_usize) as i32)) != 0 };
     if reused {
         {
-            temporary!(__tmp_6: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+            temporary!(__tmp_6: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ok = {
                 ((ok as i32)
                     & ((Cpp17EqualityComparable::is_equal(
@@ -478,7 +478,7 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (((*matching.borrow()).len() == 1_usize) as i32)) != 0 };
     ok = { ((ok as i32) & (({ (matched).clone() } == { (matched_again).clone() }) as i32)) != 0 };
     {
-        temporary!(__tmp_7: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+        temporary!(__tmp_7: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
@@ -527,7 +527,7 @@ fn main_0() -> i32 {
     };
     ok = { ((ok as i32) & (((*matching.borrow()).len() == 2_usize) as i32)) != 0 };
     {
-        temporary!(__tmp_8: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> >);
+        temporary!(__tmp_8: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
