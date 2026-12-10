@@ -1268,7 +1268,6 @@ protected:
   }
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
-  std::string *argument_temporary_bindings_ = nullptr;
   // Whether the placeholders of the rule being converted put the temporaries
   // of their arguments in place.
   bool rule_temporaries_in_place_ = false;

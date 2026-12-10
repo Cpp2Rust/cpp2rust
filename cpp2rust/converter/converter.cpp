@@ -345,9 +345,6 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       temporary.binding = std::format("{} = {};", name, value);
     }
   }
-  if (argument_temporary_bindings_) {
-    *argument_temporary_bindings_ += std::exchange(temporary.binding, {});
-  }
   temporary.ref = place ? Converter::TemporaryPointer(name, type, is_static)
                         : TemporaryPointer(name, type, is_static);
   borrows_ = outer_borrows;
@@ -1905,7 +1902,6 @@ bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
 void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   std::string declarations;
   ScopedValue scope(full_expression_temporaries_, &declarations);
-  ScopedValue argument_bindings(argument_temporary_bindings_, nullptr);
   auto start = rs_code_->size();
   convert();
   if (!declarations.empty()) {
@@ -6629,12 +6625,6 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   if (ph_ctx.declared_in_rule_as_rust_ptr && arg->getType()->isArrayType()) {
     return ConvertElementPtr(arg);
   }
-
-  ScopedValue argument_bindings(
-      argument_temporary_bindings_,
-      ph_ctx.conditional && ph_ctx.materialize_ctx
-          ? &ph_ctx.materialize_ctx->temporary_bindings
-          : argument_temporary_bindings_);
 
   if (auto *init =
           RuleRegistry::BuildParamConversion(ctx_, expr, ph_ctx.arg_idx, arg)) {
