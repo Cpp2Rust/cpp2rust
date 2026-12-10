@@ -155,22 +155,25 @@ fn main_0() -> i32 {
             }
         }
     }
-    let mut unboxed: Vec<i8> = {
+    let unboxed: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
+    }));
     let _dtor_unboxed = std::mem::DropGuard::new(unboxed.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
     });
-    {
-        unboxed.pop();
-        unboxed.resize(unboxed.len() + 2_usize, ('b' as i8));
-        unboxed.push(0);
-    };
+    unboxed.with_mut(|__b0| {
+        (*__b0).pop();
+        (*__b0).resize((*__b0).len() + 2_usize, ('b' as i8));
+        (*__b0).push(0);
+    });
     assert!(
-        Ptr::<i8>::from_string_literal(b"abb")
-            .with_c_str(|__s| unboxed[..unboxed.len().saturating_sub(1)] == *__s)
+        ({
+            Ptr::<i8>::from_string_literal(b"abb").with_c_str(|__s| {
+                (*unboxed.borrow())[..(*unboxed.borrow()).len().saturating_sub(1)] == *__s
+            })
+        })
     );
     let indirect: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"c").to_c_bytes();

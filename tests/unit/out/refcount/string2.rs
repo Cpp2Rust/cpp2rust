@@ -29,16 +29,19 @@ fn main_0() -> i32 {
         })
     );
     let mut names: [Ptr<i8>; 1] = [arr.decay()];
-    let mut copy: Vec<i8> = {
+    let copy: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = names[(0) as usize].to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
+    }));
     let _dtor_copy =
         std::mem::DropGuard::new(copy.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
-        Ptr::<i8>::from_string_literal(b"fbo")
-            .with_c_str(|__s| copy[..copy.len().saturating_sub(1)] == *__s)
+        ({
+            Ptr::<i8>::from_string_literal(b"fbo").with_c_str(|__s| {
+                (*copy.borrow())[..(*copy.borrow()).len().saturating_sub(1)] == *__s
+            })
+        })
     );
     return 0;
 }

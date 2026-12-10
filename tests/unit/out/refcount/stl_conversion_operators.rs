@@ -23,13 +23,15 @@ fn main_0() -> i32 {
     }));
     let _dtor_p =
         std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let mut s: Vec<i8> = (*p.borrow()).clone();
+    let s: Value<Vec<i8>> = Rc::new(RefCell::new((*p.borrow()).clone()));
     let _dtor_s =
         std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    assert!(((s.len() - 1) == 12_usize));
+    assert!(({ (((*s.borrow()).len() - 1) == 12_usize) }));
     assert!(
-        Ptr::<i8>::from_string_literal(b"dir/file.txt")
-            .with_c_str(|__s| s[..s.len().saturating_sub(1)] == *__s)
+        ({
+            Ptr::<i8>::from_string_literal(b"dir/file.txt")
+                .with_c_str(|__s| (*s.borrow())[..(*s.borrow()).len().saturating_sub(1)] == *__s)
+        })
     );
     return 0;
 }

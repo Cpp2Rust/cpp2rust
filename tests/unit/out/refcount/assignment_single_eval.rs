@@ -2242,14 +2242,15 @@ pub fn test_stable_containers_58() {
     let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[u32]>::from([10_u32, 20_u32])));
     (*a.borrow_mut())[((*k.borrow()) as usize)] =
         { ({ (*a.borrow())[((*k.borrow()) as usize)] }).wrapping_add((1_u32 as u32)) };
-    let mut s: Vec<i8> = {
+    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
+    }));
     let _dtor_s =
         std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    s[((*k.borrow()) as usize)] = { ((s[((*k.borrow()) as usize)] as i32) + 1) as i8 };
+    (*s.borrow_mut())[((*k.borrow()) as usize)] =
+        { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
     object!(owner, Counts_59, |owner| {
         temporary!(__tmp_141: Value<Box<[ u32 ]> > );
         temporary!(__tmp_140: Value<CxxInitializerList<u32> >);
@@ -2433,7 +2434,7 @@ pub fn test_stable_containers_58() {
         )
         .read()) as u32),
         { (*a.borrow())[((*k.borrow()) as usize)] },
-        (s[((*k.borrow()) as usize)] as i32),
+        ({ (*s.borrow())[((*k.borrow()) as usize)] } as i32),
         (CxxVector::element(
             (field_ptr!(owner.as_pointer(), counts)).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })

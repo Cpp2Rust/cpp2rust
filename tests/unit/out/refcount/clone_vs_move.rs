@@ -440,25 +440,27 @@ fn main_0() -> i32 {
         (CxxVector::size(({ (*pair3.borrow()).0.as_pointer() }).bind_lvalue_const()) == 0_usize)
     );
     assert!(({ ((*(*pair3.borrow()).1.borrow()) == 0) }));
-    let mut s1: Vec<i8> = vec![('a' as i8); (3_usize) as usize]
-        .iter()
-        .cloned()
-        .chain(std::iter::once(0))
-        .collect();
+    let s1: Value<Vec<i8>> = Rc::new(RefCell::new(
+        vec![('a' as i8); (3_usize) as usize]
+            .iter()
+            .cloned()
+            .chain(std::iter::once(0))
+            .collect(),
+    ));
     let _dtor_s1 =
         std::mem::DropGuard::new(s1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let mut s2: Vec<i8> = (s1).clone();
+    let s2: Value<Vec<i8>> = Rc::new(RefCell::new((*s1.borrow()).clone()));
     let _dtor_s2 =
         std::mem::DropGuard::new(s2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    s2[0_usize] = ('b' as i8);
-    s2[1_usize] = ('b' as i8);
-    s2[2_usize] = ('b' as i8);
-    assert!(((s2[0_usize] as i32) == (('b' as i8) as i32)));
-    assert!(((s2[1_usize] as i32) == (('b' as i8) as i32)));
-    assert!(((s2[2_usize] as i32) == (('b' as i8) as i32)));
-    assert!(((s1[0_usize] as i32) == (('a' as i8) as i32)));
-    assert!(((s1[1_usize] as i32) == (('a' as i8) as i32)));
-    assert!(((s1[2_usize] as i32) == (('a' as i8) as i32)));
+    (*s2.borrow_mut())[0_usize] = ('b' as i8);
+    (*s2.borrow_mut())[1_usize] = ('b' as i8);
+    (*s2.borrow_mut())[2_usize] = ('b' as i8);
+    assert!((({ (*s2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*s2.borrow())[1_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*s2.borrow())[2_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*s1.borrow())[0_usize] } as i32) == (('a' as i8) as i32)));
+    assert!((({ (*s1.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
+    assert!((({ (*s1.borrow())[2_usize] } as i32) == (('a' as i8) as i32)));
     let mut b1: Bar = Bar { w: 1 };
     let mut b2: Bar = Bar { w: 2 };
     b2 = b1;
