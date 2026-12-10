@@ -29,6 +29,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Cmp {
@@ -86,6 +87,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Both {
@@ -168,6 +170,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Inner {
@@ -213,6 +216,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Outer {
@@ -270,6 +274,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Secondary {
@@ -322,6 +327,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct PtrMember {

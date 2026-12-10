@@ -6058,10 +6058,7 @@ void Converter::EmitOperatorTraits(const clang::CXXRecordDecl *decl) {
       traits.push_back(trait);
     }
   }
-  if (auto *three_way = operators.self.exprs.at(&kThreeWayComparable);
-      three_way && three_way->isPRValue() &&
-      ctx_.CompCategories.lookupInfoForType(three_way->getType()) &&
-      traits.size() == std::size(kRelationalComparisonTraits)) {
+  if (ModelsThreeWayComparable(ctx_, operators.self)) {
     traits.push_back(&kThreeWayComparable);
   }
   for (std::span<const OperatorTrait> trait_list :
@@ -6391,6 +6388,11 @@ Converter::GetTrueTypeTraits(const clang::RecordDecl *decl) {
   if (EvaluateTypeTrait(GetSema(), clang::TT_IsNothrowConstructible,
                         {type, ctx_.getRValueReferenceType(type)})) {
     attributes.push_back("is_nothrow_move_constructible");
+  }
+  if (auto *record = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+      record && ModelsThreeWayComparable(
+                    ctx_, GetRecordOperators(GetSema(), record).self)) {
+    attributes.push_back("is_three_way_comparable");
   }
   return attributes;
 }

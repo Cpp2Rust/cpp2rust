@@ -205,6 +205,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table28_result_convertible_to_bool_Truth {
     pub value: bool,
@@ -831,6 +832,7 @@ operators!(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_other_operator_shapes_Length {
     pub meters: i32,
@@ -982,6 +984,7 @@ pub unsafe fn test_5() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_result_convertible_to_bool_Truth {
     pub value: bool,
