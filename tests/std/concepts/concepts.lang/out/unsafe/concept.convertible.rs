@@ -36,6 +36,7 @@ impl p1_convertible_to_Celsius {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_convertible_to_Ratio {
     pub numerator: i32,

@@ -59,6 +59,11 @@ pub trait IsCopyConstructible {
     type Type: BoolConstant;
 }
 
+// [cmp.concept]: whether the type models three_way_comparable.
+pub trait IsThreeWayComparable {
+    type Type: BoolConstant;
+}
+
 // [basic.types.general]
 macro_rules! impl_bool_trait {
     ($trait:ident = $value:ty; $([$($param:tt)*] $ty:ty),* $(,)?) => {$(
@@ -99,6 +104,8 @@ macro_rules! scalar_types {
 scalar_types!(impl_bool_trait!(IsNothrowMoveConstructible = TrueType));
 
 scalar_types!(impl_bool_trait!(IsCopyConstructible = TrueType));
+
+scalar_types!(impl_bool_trait!(IsThreeWayComparable = TrueType));
 
 // [array.overview]
 impl<T: IsNothrowMoveConstructible, const N: usize> IsNothrowMoveConstructible for [T; N] {

@@ -111,6 +111,7 @@ pub unsafe fn test_3() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_relations_from_three_way_Level {
     pub depth: i32,

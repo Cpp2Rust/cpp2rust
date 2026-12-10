@@ -446,11 +446,110 @@ unsafe fn f125<T1>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool
     *CxxVector::element_const(a0, a1)
 }
 
-unsafe fn f126<T1, T2: CopyConstructible>(ret: *mut CxxVector<T1, T2>, a0: LvalueRef<Const<T2>>) {
+unsafe fn f126<T1: Cpp17EqualityComparable, T2: ZeroInitialization>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+unsafe fn f127<T1: Cpp17EqualityComparable, T2: ZeroInitialization>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    NotEqualComparable::is_not_equal(a0, a1)
+}
+
+unsafe fn f128<T1: LessThanComparable, T2: ZeroInitialization>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    LessThanComparable::is_less(a0, a1)
+}
+
+unsafe fn f129<T1: LessThanComparable, T2: ZeroInitialization>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    GreaterThanComparable::is_greater(a0, a1)
+}
+
+unsafe fn f130<T1: LessThanComparable, T2: ZeroInitialization>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    LessEqualComparable::is_less_equal(a0, a1)
+}
+
+unsafe fn f131<T1: LessThanComparable, T2: ZeroInitialization>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    GreaterEqualComparable::is_greater_equal(a0, a1)
+}
+
+unsafe fn f132<T1: Cpp17EqualityComparable, T2: ZeroInitialization>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    !Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+unsafe fn f133<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lt(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f134<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gt(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f135<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lteq(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f136<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gteq(CxxVector::compare_three_way(a0, a1))
+}
+
+unsafe fn f137<T1: IsThreeWayComparable, T2>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> SynthThreeWayResult<T1>
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    CxxVector::compare_three_way(a0, a1)
+}
+
+unsafe fn f138<T1, T2: CopyConstructible>(ret: *mut CxxVector<T1, T2>, a0: LvalueRef<Const<T2>>) {
     Constructor::constructor(ret, (a0,))
 }
 
-unsafe fn f127<
+unsafe fn f139<
     T1: ValueInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -461,7 +560,7 @@ unsafe fn f127<
     CxxVector::<T1, T2>::constructor_count_allocator(ret, a0, a1)
 }
 
-unsafe fn f128<
+unsafe fn f140<
     T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -473,7 +572,7 @@ unsafe fn f128<
     Constructor::constructor(ret, (a0, a1, a2))
 }
 
-unsafe fn f129<
+unsafe fn f141<
     T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -484,7 +583,7 @@ unsafe fn f129<
     Constructor::constructor(ret, (a0, a1))
 }
 
-unsafe fn f130<T1, T2: ZeroInitialization>(
+unsafe fn f142<T1, T2: ZeroInitialization>(
     ret: *mut CxxVector<T1, T2>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,
@@ -494,7 +593,7 @@ unsafe fn f130<T1, T2: ZeroInitialization>(
     Constructor::constructor(ret, (a0, a1))
 }
 
-unsafe fn f131<
+unsafe fn f143<
     T1: CopyConstructible + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -505,7 +604,7 @@ unsafe fn f131<
     Constructor::constructor(ret, (a0, a1))
 }
 
-unsafe fn f132<
+unsafe fn f144<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable

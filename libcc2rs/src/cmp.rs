@@ -6,10 +6,14 @@
 
 use std::cmp::Ordering;
 
-use crate::ZeroInitializationUnsafe;
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RemoveCvref};
 use crate::reinterpret::ByteRepr;
+use crate::type_traits::{FalseType, IsThreeWayComparable, TrueType};
+use crate::{
+    PartialOrdering, StrongOrdering, WEAK_ORDERING_EQUIVALENT, WEAK_ORDERING_GREATER,
+    WEAK_ORDERING_LESS, WeakOrdering, ZeroInitializationUnsafe,
+};
 
 pub trait LessThanComparable<
     U: ByteRepr = Self,
@@ -1275,6 +1279,114 @@ macro_rules! impl_three_way_comparable_unsafe {
             }
         }
     )*};
+}
+
+// [expos.only.entity]/2: synth-three-way compares with <=> when T models
+// three_way_comparable, and otherwise with < in both directions, giving a
+// weak_ordering. IsThreeWayComparable selects the implementation.
+pub trait SynthThreeWay<T: ByteRepr> {
+    type Result: Into<PartialOrdering> + From<StrongOrdering> + Copy;
+
+    fn synth_three_way(t: LvalueRef<Const<T>>, u: LvalueRef<Const<T>>) -> Self::Result;
+}
+
+impl<T: ThreeWayComparable> SynthThreeWay<T> for TrueType
+where
+    T::Category: From<StrongOrdering> + Copy,
+{
+    type Result = T::Category;
+
+    fn synth_three_way(t: LvalueRef<Const<T>>, u: LvalueRef<Const<T>>) -> T::Category {
+        T::three_way(t, u)
+    }
+}
+
+impl<T: LessThanComparable> SynthThreeWay<T> for FalseType {
+    type Result = WeakOrdering;
+
+    fn synth_three_way(t: LvalueRef<Const<T>>, u: LvalueRef<Const<T>>) -> WeakOrdering {
+        let (t, u) = (t.as_pointer(), u.as_pointer());
+        if T::is_less(LvalueRef::bind(t.clone()), LvalueRef::bind(u.clone())) {
+            WEAK_ORDERING_LESS
+        } else if T::is_less(LvalueRef::bind(u), LvalueRef::bind(t)) {
+            WEAK_ORDERING_GREATER
+        } else {
+            WEAK_ORDERING_EQUIVALENT
+        }
+    }
+}
+
+pub trait SynthThreeWayUnsafe<T> {
+    type Result: Into<PartialOrdering> + From<StrongOrdering> + Copy;
+
+    /// # Safety
+    /// `t` and `u` must refer to live values.
+    unsafe fn synth_three_way(
+        t: LvalueRefUnsafe<Const<T>>,
+        u: LvalueRefUnsafe<Const<T>>,
+    ) -> Self::Result;
+}
+
+impl<T: ThreeWayComparableUnsafe> SynthThreeWayUnsafe<T> for TrueType
+where
+    T::Category: From<StrongOrdering> + Copy,
+{
+    type Result = T::Category;
+
+    unsafe fn synth_three_way(
+        t: LvalueRefUnsafe<Const<T>>,
+        u: LvalueRefUnsafe<Const<T>>,
+    ) -> T::Category {
+        unsafe { T::three_way(t, u) }
+    }
+}
+
+impl<T: LessThanComparableUnsafe> SynthThreeWayUnsafe<T> for FalseType {
+    type Result = WeakOrdering;
+
+    unsafe fn synth_three_way(
+        t: LvalueRefUnsafe<Const<T>>,
+        u: LvalueRefUnsafe<Const<T>>,
+    ) -> WeakOrdering {
+        let (t, u) = (t.as_const_ptr(), u.as_const_ptr());
+        unsafe {
+            if T::is_less(LvalueRefUnsafe::bind(t), LvalueRefUnsafe::bind(u)) {
+                WEAK_ORDERING_LESS
+            } else if T::is_less(LvalueRefUnsafe::bind(u), LvalueRefUnsafe::bind(t)) {
+                WEAK_ORDERING_GREATER
+            } else {
+                WEAK_ORDERING_EQUIVALENT
+            }
+        }
+    }
+}
+
+// [expos.only.entity]/3: synth-three-way-result<T>.
+pub type SynthThreeWayResult<T> = <<T as IsThreeWayComparable>::Type as SynthThreeWay<T>>::Result;
+
+pub type SynthThreeWayResultUnsafe<T> =
+    <<T as IsThreeWayComparable>::Type as SynthThreeWayUnsafe<T>>::Result;
+
+pub fn synth_three_way<T: IsThreeWayComparable + ByteRepr>(
+    t: LvalueRef<Const<T>>,
+    u: LvalueRef<Const<T>>,
+) -> SynthThreeWayResult<T>
+where
+    T::Type: SynthThreeWay<T>,
+{
+    <T::Type as SynthThreeWay<T>>::synth_three_way(t, u)
+}
+
+/// # Safety
+/// `t` and `u` must refer to live values.
+pub unsafe fn synth_three_way_unsafe<T: IsThreeWayComparable>(
+    t: LvalueRefUnsafe<Const<T>>,
+    u: LvalueRefUnsafe<Const<T>>,
+) -> SynthThreeWayResultUnsafe<T>
+where
+    T::Type: SynthThreeWayUnsafe<T>,
+{
+    unsafe { <T::Type as SynthThreeWayUnsafe<T>>::synth_three_way(t, u) }
 }
 
 impl_three_way_comparable!(

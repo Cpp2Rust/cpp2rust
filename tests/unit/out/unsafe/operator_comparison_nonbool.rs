@@ -174,6 +174,7 @@ operators!(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, bool)]
 pub struct MyBool {
@@ -277,7 +278,9 @@ pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     };
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(TypeTraits)]
+#[is_three_way_comparable]
+#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, bool)]

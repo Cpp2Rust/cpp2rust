@@ -427,11 +427,110 @@ fn f125<T1: 'static>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bo
     CxxVector::element_const(a0, a1).read()
 }
 
-fn f126<T1: 'static, T2: CopyConstructible>(ret: Ptr<CxxVector<T1, T2>>, a0: LvalueRef<Const<T2>>) {
+fn f126<T1: Cpp17EqualityComparable + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+fn f127<T1: Cpp17EqualityComparable + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    NotEqualComparable::is_not_equal(a0, a1)
+}
+
+fn f128<T1: LessThanComparable + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    LessThanComparable::is_less(a0, a1)
+}
+
+fn f129<T1: LessThanComparable + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    GreaterThanComparable::is_greater(a0, a1)
+}
+
+fn f130<T1: LessThanComparable + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    LessEqualComparable::is_less_equal(a0, a1)
+}
+
+fn f131<T1: LessThanComparable + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    GreaterEqualComparable::is_greater_equal(a0, a1)
+}
+
+fn f132<T1: Cpp17EqualityComparable + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool {
+    !Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+fn f133<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lt(CxxVector::compare_three_way(a0, a1))
+}
+
+fn f134<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gt(CxxVector::compare_three_way(a0, a1))
+}
+
+fn f135<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lteq(CxxVector::compare_three_way(a0, a1))
+}
+
+fn f136<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gteq(CxxVector::compare_three_way(a0, a1))
+}
+
+fn f137<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> SynthThreeWayResult<T1>
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    CxxVector::compare_three_way(a0, a1)
+}
+
+fn f138<T1: 'static, T2: CopyConstructible>(ret: Ptr<CxxVector<T1, T2>>, a0: LvalueRef<Const<T2>>) {
     Constructor::constructor(ret, (a0,))
 }
 
-fn f127<
+fn f139<
     T1: ValueInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -442,7 +541,7 @@ fn f127<
     CxxVector::constructor_count_allocator(ret, a0, a1)
 }
 
-fn f128<
+fn f140<
     T1: Cpp17CopyInsertable<T2>,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -454,7 +553,7 @@ fn f128<
     Constructor::constructor(ret, (a0, a1, a2))
 }
 
-fn f129<
+fn f141<
     T1: Cpp17CopyInsertable<T2>,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -465,7 +564,7 @@ fn f129<
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f130<T1: 'static, T2: ByteRepr>(
+fn f142<T1: 'static, T2: ByteRepr>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,
@@ -475,7 +574,7 @@ fn f130<T1: 'static, T2: ByteRepr>(
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f131<
+fn f143<
     T1: CopyConstructible,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
@@ -486,7 +585,7 @@ fn f131<
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f132<
+fn f144<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
