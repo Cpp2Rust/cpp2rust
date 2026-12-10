@@ -224,21 +224,13 @@ impl p2_common_comparison_category_Reading {
         _a0: Ptr<p2_common_comparison_category_Reading>,
     ) -> libcc2rs::PartialOrdering {
         {
-            let cmp: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new({
-                temporary!(__tmp_0: Value<libcc2rs::StrongOrdering > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                libcc2rs::PartialOrdering::from(
-                    (*temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                            std::cmp::Ord::cmp(
-                                &(this.with(|__s| __s.sensor)),
-                                &(_a0.with(|__s| __s.sensor))
-                            )
-                        )))
-                    )
-                    .upgrade()
-                    .deref()),
-                )
-            }));
+            let cmp: Value<libcc2rs::PartialOrdering> =
+                Rc::new(RefCell::new(libcc2rs::PartialOrdering::from(
+                    libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                        &(this.with(|__s| __s.sensor)),
+                        &(_a0.with(|__s| __s.sensor)),
+                    )),
+                )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
             }
@@ -368,25 +360,10 @@ impl weak_ordering_from_user_operator_Fraction {
         this: Ptr<Self>,
         other: Ptr<weak_ordering_from_user_operator_Fraction>,
     ) -> libcc2rs::WeakOrdering {
-        return {
-            temporary!(__tmp_1: Value<libcc2rs::StrongOrdering > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            libcc2rs::WeakOrdering::from(
-                (*temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                        std::cmp::Ord::cmp(
-                            &({ this.with(|__s| __s.numerator) } * {
-                                other.with(|__s| __s.denominator)
-                            }),
-                            &({ other.with(|__s| __s.numerator) } * {
-                                this.with(|__s| __s.denominator)
-                            })
-                        )
-                    )))
-                )
-                .upgrade()
-                .deref()),
-            )
-        };
+        return libcc2rs::WeakOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &({ this.with(|__s| __s.numerator) } * { other.with(|__s| __s.denominator) }),
+            &({ other.with(|__s| __s.numerator) } * { this.with(|__s| __s.denominator) }),
+        )));
     }
 }
 operators!(

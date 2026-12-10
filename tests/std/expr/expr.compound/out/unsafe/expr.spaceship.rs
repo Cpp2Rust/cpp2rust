@@ -124,24 +124,16 @@ pub unsafe fn test_2() {
     ));
 }
 pub unsafe fn as_weak_3(mut lhs: i32, mut rhs: i32) -> libcc2rs::WeakOrdering {
-    return {
-        temporary!(__tmp_0: libcc2rs::StrongOrdering = ZeroInitialization::zero_init());
-        libcc2rs::WeakOrdering::from(
-            (*temporary!(
-                __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
-            )),
-        )
-    };
+    return libcc2rs::WeakOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+        &(lhs),
+        &(rhs),
+    )));
 }
 pub unsafe fn as_partial_4(mut lhs: i32, mut rhs: i32) -> libcc2rs::PartialOrdering {
-    return {
-        temporary!(__tmp_1: libcc2rs::StrongOrdering = ZeroInitialization::zero_init());
-        libcc2rs::PartialOrdering::from(
-            (*temporary!(
-                __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
-            )),
-        )
-    };
+    return libcc2rs::PartialOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+        &(lhs),
+        &(rhs),
+    )));
 }
 pub unsafe fn test_5() {
     assert!(libcc2rs::is_lt(as_weak_3(1, 2,)));

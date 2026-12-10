@@ -44,21 +44,18 @@ unsafe fn main_0() -> i32 {
         (*m.subscript_move(temporary!(__tmp_1 = 0), || 0_i32)) = 1
     };
     let mut end: BidirectionalIterator<(i32, i32)> = m.end();
-    let mut it0: BidirectionalIterator<(i32, i32)> = {
-        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        m.find(&(*temporary!(__tmp_2 = 0)))
-    };
+    let mut it0: BidirectionalIterator<(i32, i32)> = m.find(&0);
     object!(const_it, BidirectionalIterator<(i32, i32)>, |const_it| {
         CopyConstructible::copy_constructor((const_it), (&mut it0).bind_lvalue_const())
     });
     let mut r: i32 = if {
-        temporary!(__tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
-                __tmp_3,
+                __tmp_2,
                 CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_3),
+                    (&raw mut __tmp_2),
                     (&mut end).bind_lvalue_const()
                 )
             ))
@@ -84,13 +81,13 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((r) == (2)));
     object!(values, CxxVector<u32>, |values| {
-        temporary!(__tmp_5: [ u32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: CxxInitializerList<u32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: [ u32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: CxxInitializerList<u32> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (values),
             ((temporary!(
-                __tmp_4 = CxxInitializerList::new(
-                    (temporary!(__tmp_5 = [7_u32, 8_u32, 9_u32,]) as *const u32),
+                __tmp_3 = CxxInitializerList::new(
+                    (temporary!(__tmp_4 = [7_u32, 8_u32, 9_u32,]) as *const u32),
                     3
                 )
             ))
@@ -98,10 +95,10 @@ unsafe fn main_0() -> i32 {
         )
     });
     object!(middle, RandomAccessIterator<u32>, |middle| {
-        temporary!(__tmp_6: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
         Addition::addition(
             (middle),
-            (temporary!(__tmp_6 = CxxVector::begin((&mut values).bind_lvalue())))
+            (temporary!(__tmp_5 = CxxVector::begin((&mut values).bind_lvalue())))
                 .bind_lvalue_const(),
             (&1_isize).bind_lvalue_const(),
         )

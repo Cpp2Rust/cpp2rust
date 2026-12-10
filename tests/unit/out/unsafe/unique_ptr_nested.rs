@@ -61,15 +61,9 @@ unsafe fn main_0() -> i32 {
     .as_deref()
     .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .y));
-    let mut a: Option<Box<i32>> = {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_0 = 100))))
-    };
+    let mut a: Option<Box<i32>> = Some(Box::new(100));
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { Destructible::destroy(__p) });
-    let mut b: Option<Box<i32>> = {
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_1 = 0))))
-    };
+    let mut b: Option<Box<i32>> = Some(Box::new(0));
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { Destructible::destroy(__p) });
     (*b.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*a

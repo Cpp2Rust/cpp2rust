@@ -118,132 +118,37 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-    {
-        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_0 = Rc::new(RefCell::new(
-                    ({ S::operator_add_1(a.as_pointer(), b.as_pointer(),) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 9)
-        )
-    };
-    {
-        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_1 = Rc::new(RefCell::new(
-                    ({ S::operator_sub_2(a.as_pointer(), b.as_pointer(),) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 5)
-        )
-    };
-    {
-        temporary!(__tmp_2: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_2 = Rc::new(RefCell::new(
-                    ({ S::operator_mul(a.as_pointer(), b.as_pointer(),) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 14)
-        )
-    };
-    {
-        temporary!(__tmp_3: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_3 = Rc::new(RefCell::new(
-                    ({ S::operator_div(a.as_pointer(), b.as_pointer(),) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 3)
-        )
-    };
-    {
-        temporary!(__tmp_4: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_4 = Rc::new(RefCell::new(
-                    ({ S::operator_rem(a.as_pointer(), b.as_pointer(),) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 1)
-        )
-    };
-    {
-        temporary!(__tmp_5: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(__tmp_5 = Rc::new(RefCell::new(({ S::operator_pos_6(a.as_pointer(),) }))))
-                .with(|__s| __s.v)
-                == 7)
-        )
-    };
-    {
-        temporary!(__tmp_6: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(__tmp_6 = Rc::new(RefCell::new(({ S::operator_neg_7(a.as_pointer(),) }))))
-                .with(|__s| __s.v)
-                == -7_i32)
-        )
-    };
+    assert!(({ ({ S::operator_add_1(a.as_pointer(), b.as_pointer(),) }).v } == 9));
+    assert!(({ ({ S::operator_sub_2(a.as_pointer(), b.as_pointer(),) }).v } == 5));
+    assert!(({ ({ S::operator_mul(a.as_pointer(), b.as_pointer(),) }).v } == 14));
+    assert!(({ ({ S::operator_div(a.as_pointer(), b.as_pointer(),) }).v } == 3));
+    assert!(({ ({ S::operator_rem(a.as_pointer(), b.as_pointer(),) }).v } == 1));
+    assert!(({ ({ S::operator_pos_6(a.as_pointer(),) }).v } == 7));
+    assert!(({ ({ S::operator_neg_7(a.as_pointer(),) }).v } == -7_i32));
     assert!((({ S::operator_inc_8(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    {
-        temporary!(__tmp_7: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_7 = Rc::new(RefCell::new(
-                    ({ S::operator_post_inc_9(a.as_pointer(), 0,) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 8)
-        )
-    };
+    assert!(({ ({ S::operator_post_inc_9(a.as_pointer(), 0,) }).v } == 8));
     assert!(({ (*a.borrow()).v } == 9));
     assert!((({ S::operator_dec_10(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    {
-        temporary!(__tmp_8: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_8 = Rc::new(RefCell::new(
-                    ({ S::operator_post_dec_11(a.as_pointer(), 0,) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 8)
-        )
-    };
+    assert!(({ ({ S::operator_post_dec_11(a.as_pointer(), 0,) }).v } == 8));
     assert!(({ (*a.borrow()).v } == 7));
     assert!(
         (({ S::operator_inc_8(({ S::operator_inc_8(a.as_pointer(),) }),) }).with(|__s| (__s).v)
             == 9)
     );
     {
-        temporary!(__tmp_10: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_11: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_9: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(
-                __tmp_9 = Rc::new(RefCell::new(
-                    ({
-                        temporary!(__tmp_10 = Rc::new(RefCell::new(S { v: 4 })));
-                        S::operator_add_1(
-                            temporary!(__tmp_11 = Rc::new(RefCell::new(S { v: 3 }))),
-                            __tmp_10.as_pointer(),
-                        )
-                    })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 7)
+            ({
+                ({
+                    temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 4 })));
+                    S::operator_add_1(
+                        temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 3 }))),
+                        __tmp_0.as_pointer(),
+                    )
+                })
+                .v
+            } == 7)
         )
     };
     return 0;

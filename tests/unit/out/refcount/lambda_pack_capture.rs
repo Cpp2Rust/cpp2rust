@@ -106,10 +106,18 @@ pub fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
 pub fn implicit_8(t_0: i32, t_1: i32) -> i32 {
     let t_0: Value<i32> = Rc::new(RefCell::new(t_0));
     let t_1: Value<i32> = Rc::new(RefCell::new(t_1));
-    return ({ temporary!(__tmp_0: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_0 = Rc::new(RefCell::new(lambda! ( { let t_0 : Value<i32 > = Rc::new(RefCell::new((*t_0.borrow()) )) ;
-let t_1 : Value<i32 > = Rc::new(RefCell::new((*t_1.borrow()) )) ;
-} , | | -> i32 { return ( { sum_2 ( { (*t_0.borrow())  } , { (*t_1.borrow())  } , ) } ) ;
-} ) ))) .upgrade().deref()) .call ( ) } ) } ).clone() ;
+    return ({
+        lambda!(
+            {
+                let t_0: Value<i32> = Rc::new(RefCell::new((*t_0.borrow())));
+                let t_1: Value<i32> = Rc::new(RefCell::new((*t_1.borrow())));
+            },
+            || -> i32 {
+                return ({ sum_2({ (*t_0.borrow()) }, { (*t_1.borrow()) }) });
+            }
+        )
+        .call()
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();

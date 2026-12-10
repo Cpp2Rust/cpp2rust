@@ -64,68 +64,52 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     {
-        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        {
-            let mut __tmp_7 = { CxxVector::begin((&mut v).bind_lvalue()) };
-            let mut __n: isize = 0;
-            Subtraction::subtraction(
-                &raw mut __n,
-                (&(*temporary!(__tmp_8 = CxxVector::end((&mut v).bind_lvalue()))))
-                    .bind_lvalue_const(),
-                (&__tmp_7).bind_lvalue_const(),
-            );
-            let __at = |__i: isize| -> LvalueRef<i32> {
-                Subscripting::subscripting(
-                    (&__tmp_7).bind_lvalue_const(),
-                    (&__i).bind_lvalue_const(),
-                )
-            };
-            for __i in (1..__n).rev() {
-                let __j = libc::rand() as isize % (__i + 1);
-                Swappable::swap(__at(__i), __at(__j));
-            }
+        let mut __tmp_7 = { CxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
+            (&CxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_7).bind_lvalue_const(),
+        );
+        let __at = |__i: isize| -> LvalueRef<i32> {
+            Subscripting::subscripting((&__tmp_7).bind_lvalue_const(), (&__i).bind_lvalue_const())
+        };
+        for __i in (1..__n).rev() {
+            let __j = libc::rand() as isize % (__i + 1);
+            Swappable::swap(__at(__i), __at(__j));
         }
     };
     {
-        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        {
-            let mut __tmp_9 = { CxxVector::begin((&mut v).bind_lvalue()) };
-            let mut __n: isize = 0;
-            Subtraction::subtraction(
-                &raw mut __n,
-                (&(*temporary!(__tmp_10 = CxxVector::end((&mut v).bind_lvalue()))))
-                    .bind_lvalue_const(),
-                (&__tmp_9).bind_lvalue_const(),
-            );
-            let __at = |__i: isize| -> *mut i32 {
-                Subscripting::subscripting(
-                    (&__tmp_9).bind_lvalue_const(),
-                    (&__i).bind_lvalue_const(),
-                )
+        let mut __tmp_8 = { CxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
+            (&CxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_8).bind_lvalue_const(),
+        );
+        let __at = |__i: isize| -> *mut i32 {
+            Subscripting::subscripting((&__tmp_8).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
-            };
-            let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const i32;
-                let __b = __at(__y) as *const i32;
-                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                    std::cmp::Ordering::Less
-                } else if LessThanComparable::is_less(
-                    __b.bind_lvalue_const(),
-                    __a.bind_lvalue_const(),
-                ) {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
-            let __values: Vec<_> = __order
-                .iter()
-                .map(|&__i| std::ptr::read(__at(__i)))
-                .collect();
-            for (__i, __v) in (0..__n).zip(__values) {
-                std::ptr::write(__at(__i), __v);
+        };
+        let mut __order: Vec<isize> = (0..__n).collect();
+        __order.sort_by(|&__x, &__y| {
+            let __a = __at(__x) as *const i32;
+            let __b = __at(__y) as *const i32;
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
             }
+        });
+        let __values: Vec<_> = __order
+            .iter()
+            .map(|&__i| std::ptr::read(__at(__i)))
+            .collect();
+        for (__i, __v) in (0..__n).zip(__values) {
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(

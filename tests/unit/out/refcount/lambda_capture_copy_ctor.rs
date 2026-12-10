@@ -97,35 +97,27 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
-        temporary!(__tmp_1: Value<FnPtr<fn(Ptr< Counted > ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(
             __tmp_0,
             ({
-                (*temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(lambda!(
-                        {
-                            let c: Value<Counted> = Rc::new(RefCell::new({
-                                let __v: Value<Counted> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Counted::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind(c.as_pointer()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            }));
-                        },
-                        |__return: Ptr<Counted>| {
+                lambda!(
+                    {
+                        let c: Value<Counted> = Rc::new(RefCell::new({
+                            let __v: Value<Counted> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             Counted::constructor_2(
-                                __return.clone(),
+                                __v.as_pointer(),
                                 LvalueRef::bind(c.as_pointer()),
                             );
-                            return;
-                        }
-                    )))
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }));
+                    },
+                    |__return: Ptr<Counted>| {
+                        Counted::constructor_2(__return.clone(), LvalueRef::bind(c.as_pointer()));
+                        return;
+                    }
                 )
-                .upgrade()
-                .deref())
                 .call(__tmp_0.as_pointer())
             })
         )
@@ -143,10 +135,10 @@ fn main_0() -> i32 {
                 let __v: Value<Box<[Counted]>> = Rc::new(RefCell::new(
                     (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
                 ));
-                for __tmp_2 in 0..2 {
+                for __tmp_1 in 0..2 {
                     Counted::constructor_2(
-                        __v.as_pointer().decay().offset(__tmp_2),
-                        LvalueRef::bind(arr.decay().offset(__tmp_2)),
+                        __v.as_pointer().decay().offset(__tmp_1),
+                        LvalueRef::bind(arr.decay().offset(__tmp_1)),
                     );
                 }
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

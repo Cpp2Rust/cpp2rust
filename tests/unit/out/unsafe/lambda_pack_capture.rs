@@ -82,21 +82,16 @@ pub unsafe fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     return f.call();
 }
 pub unsafe fn implicit_8(mut t_0: i32, mut t_1: i32) -> i32 {
-    return {
-        temporary!(__tmp_0: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
-        (*temporary!(
-            __tmp_0 = lambda!(
-                {
-                    let t_0: i32 = t_0;
-                    let t_1: i32 = t_1;
-                },
-                || -> i32 {
-                    return sum_2(t_0, t_1);
-                }
-            )
-        ))
-        .call()
-    };
+    return lambda!(
+        {
+            let t_0: i32 = t_0;
+            let t_1: i32 = t_1;
+        },
+        || -> i32 {
+            return sum_2(t_0, t_1);
+        }
+    )
+    .call();
 }
 pub fn main() {
     unsafe {

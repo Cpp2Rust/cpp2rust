@@ -465,18 +465,7 @@ fn main_0() -> i32 {
     let m: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     let n: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     assert!((({ Mixed::operator_eq(m.as_pointer(), n.as_pointer(),) }) == 9));
-    {
-        temporary!(__tmp_2: Value<Result > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_2 = Rc::new(RefCell::new(
-                    ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) })
-                ))
-            )
-            .with(|__s| __s.r)
-                == 0)
-        )
-    };
+    assert!(({ ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) }).r } == 0));
     let ms: Value<Box<[Mixed]>> = Rc::new(RefCell::new(Box::new([
         Mixed { v: 6 },
         Mixed { v: 4 },
@@ -512,21 +501,21 @@ fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        temporary!(__tmp_3: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 MyBool::to_bool(temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
+                    __tmp_2 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
                 ))
             })
         )
     };
     {
-        temporary!(__tmp_4: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 MyBool::to_bool(temporary!(
-                    __tmp_4 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
+                    __tmp_3 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
                 ))
             })
         )

@@ -29,19 +29,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Option<Box<dyn std::any::Any>> = {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        Some(Box::new({
-            let mut __v: Point = ZeroInitialization::zero_init();
-            Point::constructor_1(
-                &raw mut __v,
-                (*temporary!(__tmp_0 = 3)),
-                (*temporary!(__tmp_1 = 4)),
-            );
-            __v
-        }))
-    };
+    let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
+        let mut __v: Point = ZeroInitialization::zero_init();
+        Point::constructor_1(&raw mut __v, 3, 4);
+        __v
+    }));
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { Destructible::destroy(__p) });
     assert!(a.is_some());
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
@@ -67,20 +59,12 @@ unsafe fn main_0() -> i32 {
         .is_null()
     );
     let q: *mut Point = {
-        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-        {
-            a = Some(Box::new({
-                let mut __v: Point = ZeroInitialization::zero_init();
-                Point::constructor_1(
-                    &raw mut __v,
-                    (*temporary!(__tmp_2 = 5)),
-                    (*temporary!(__tmp_3 = 6)),
-                );
-                __v
-            }));
-            a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
-        }
+        a = Some(Box::new({
+            let mut __v: Point = ZeroInitialization::zero_init();
+            Point::constructor_1(&raw mut __v, 5, 6);
+            __v
+        }));
+        a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
     };
     assert!((((*q).x) == (5)));
     assert!(
@@ -94,10 +78,7 @@ unsafe fn main_0() -> i32 {
         })
         .y) == (6))
     );
-    let mut b: Option<Box<dyn std::any::Any>> = {
-        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_4 = 7))))
-    };
+    let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new(7));
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { Destructible::destroy(__p) });
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)

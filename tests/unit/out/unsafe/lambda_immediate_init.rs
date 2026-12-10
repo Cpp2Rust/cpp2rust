@@ -29,44 +29,34 @@ impl Default for S {
         unsafe {
             S {
                 j: 10,
-                k: {
-                    temporary!(__tmp_0: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
-                    (((*temporary!(
-                        __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                            unsafe {
-                                return 3;
-                            }
-                        })
-                    ))
-                    .call())
-                        + (1))
-                },
+                k: ((FnPtr::<fn() -> i32>::new(|| -> i32 {
+                    unsafe {
+                        return 3;
+                    }
+                })
+                .call())
+                    + (1)),
             }
         }
     }
 }
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        temporary!(__tmp_1: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
-        (*temporary!(
-            __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                unsafe {
-                    let mut s: i32 = 0;
-                    {
-                        let mut i: i32 = 1;
-                        'loop_: while ((i) <= (4)) {
-                            'for_body: {
-                                s += i;
-                            }
-                            i.postfix_inc();
-                        }
+    FnPtr::<fn() -> i32>::new(|| -> i32 {
+        unsafe {
+            let mut s: i32 = 0;
+            {
+                let mut i: i32 = 1;
+                'loop_: while ((i) <= (4)) {
+                    'for_body: {
+                        s += i;
                     }
-                    return s;
+                    i.postfix_inc();
                 }
-            })
-        ))
-        .call()
-    }
+            }
+            return s;
+        }
+    })
+    .call()
 });
 pub fn main() {
     unsafe {
@@ -75,41 +65,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    {
-        temporary!(__tmp_2: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
-        assert!(
-            ((pick_0(
-                (*temporary!(
-                    __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        unsafe {
-                            return 237;
-                        }
-                    })
-                ))
-                .call(),
-            )) == (237))
-        )
-    };
+    assert!(
+        ((pick_0(
+            FnPtr::<fn() -> i32>::new(|| -> i32 {
+                unsafe {
+                    return 237;
+                }
+            })
+            .call(),
+        )) == (237))
+    );
     assert!(((pick_0(1,)) == (1)));
     let mut s: S = <S>::default();
     assert!(((s.k) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
     let mut a: i32 = 2;
-    let c: i32 = {
-        temporary!(__tmp_3: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
-        (*temporary!(
-            __tmp_3 = lambda!(
-                {
-                    let a: *mut i32 = &mut a;
-                },
-                || -> i32 {
-                    (*a).postfix_inc();
-                    return ((*a) * (10));
-                }
-            )
-        ))
-        .call()
-    };
+    let c: i32 = lambda!(
+        {
+            let a: *mut i32 = &mut a;
+        },
+        || -> i32 {
+            (*a).postfix_inc();
+            return ((*a) * (10));
+        }
+    )
+    .call();
     assert!(((c) == (30)));
     assert!(((a) == (3)));
     return 0;

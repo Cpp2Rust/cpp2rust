@@ -206,28 +206,21 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut widened: (i64, u32) = {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        (((*temporary!(__tmp_0 = -1_i32)) as i64), 2_u32)
-    };
+    let mut widened: (i64, u32) = ((-1_i32 as i64), 2_u32);
     assert!(((widened.0) == (-1_i64)));
     assert!(((widened.1) == (2_u32)));
-    let mut from_ints: (Celsius, Celsius) = {
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        (
-            {
-                let mut __v: Celsius = ZeroInitialization::zero_init();
-                Celsius::constructor_1(&raw mut __v, (*temporary!(__tmp_1 = 1)));
-                __v
-            },
-            {
-                let mut __v: Celsius = ZeroInitialization::zero_init();
-                Celsius::constructor_1(&raw mut __v, (*temporary!(__tmp_2 = 2)));
-                __v
-            },
-        )
-    };
+    let mut from_ints: (Celsius, Celsius) = (
+        {
+            let mut __v: Celsius = ZeroInitialization::zero_init();
+            Celsius::constructor_1(&raw mut __v, 1);
+            __v
+        },
+        {
+            let mut __v: Celsius = ZeroInitialization::zero_init();
+            Celsius::constructor_1(&raw mut __v, 2);
+            __v
+        },
+    );
     assert!(((from_ints.0.degrees) == (1)));
     assert!(((from_ints.1.degrees) == (2)));
     let mut m: Meters = Meters { value: 7 };
@@ -238,17 +231,17 @@ unsafe fn main_0() -> i32 {
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
     object!(from_moved_pair, (i64, f64), |from_moved_pair| {
-        temporary!(__tmp_4: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_4 = (3, 4)) as *mut (i32, i32)),) {
-            (__tmp_3,) => {
+        temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_1 = (3, 4)) as *mut (i32, i32)),) {
+            (__tmp_0,) => {
                 {
                     let (__return, (__arg0,)) =
-                        (&raw mut (*(from_moved_pair)).0, (&raw mut (*__tmp_3).0,));
+                        (&raw mut (*(from_moved_pair)).0, (&raw mut (*__tmp_0).0,));
                     __return.write(((*__arg0) as i64));
                 };
                 {
                     let (__return, (__arg0,)) =
-                        (&raw mut (*(from_moved_pair)).1, (&raw mut (*__tmp_3).1,));
+                        (&raw mut (*(from_moved_pair)).1, (&raw mut (*__tmp_0).1,));
                     __return.write(((*__arg0) as f64));
                 };
             }
@@ -284,22 +277,18 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((from_operator_pair.0) == (8)));
     assert!(((from_operator_pair.1) == (9)));
-    let mut celsius: (Celsius, Celsius) = {
-        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
-        (
-            {
-                let mut __v: Celsius = ZeroInitialization::zero_init();
-                Celsius::constructor_1(&raw mut __v, (*temporary!(__tmp_5 = 10)));
-                __v
-            },
-            {
-                let mut __v: Celsius = ZeroInitialization::zero_init();
-                Celsius::constructor_1(&raw mut __v, (*temporary!(__tmp_6 = 11)));
-                __v
-            },
-        )
-    };
+    let mut celsius: (Celsius, Celsius) = (
+        {
+            let mut __v: Celsius = ZeroInitialization::zero_init();
+            Celsius::constructor_1(&raw mut __v, 10);
+            __v
+        },
+        {
+            let mut __v: Celsius = ZeroInitialization::zero_init();
+            Celsius::constructor_1(&raw mut __v, 11);
+            __v
+        },
+    );
     object!(from_record_pair, (Label, Owner), |from_record_pair| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(from_record_pair)).0, (&raw const celsius.0,));
@@ -317,9 +306,9 @@ unsafe fn main_0() -> i32 {
         from_moved_record_pair,
         (Label, Owner),
         |from_moved_record_pair| {
-            temporary!(__tmp_8: (Celsius, Celsius) = ZeroInitialization::zero_init());
+            temporary!(__tmp_3: (Celsius, Celsius) = ZeroInitialization::zero_init());
             match ((temporary!(
-                __tmp_8 = (
+                __tmp_3 = (
                     {
                         let mut __v: Celsius = ZeroInitialization::zero_init();
                         Celsius::constructor_1(&raw mut __v, 12);
@@ -333,18 +322,18 @@ unsafe fn main_0() -> i32 {
                 )
             ) as *mut (Celsius, Celsius)),)
             {
-                (__tmp_7,) => {
+                (__tmp_2,) => {
                     {
                         let (__return, (__arg0,)) = (
                             &raw mut (*(from_moved_record_pair)).0,
-                            (&raw mut (*__tmp_7).0,),
+                            (&raw mut (*__tmp_2).0,),
                         );
                         Label::constructor_1(__return, LvalueRef::bind(__arg0));
                     };
                     {
                         let (__return, (__arg0,)) = (
                             &raw mut (*(from_moved_record_pair)).1,
-                            (&raw mut (*__tmp_7).1,),
+                            (&raw mut (*__tmp_2).1,),
                         );
                         Owner::constructor_2(__return, RvalueRef::bind(__arg0));
                     };
@@ -373,9 +362,9 @@ unsafe fn main_0() -> i32 {
         from_moved_by_value_pair,
         (Holder, Holder),
         |from_moved_by_value_pair| {
-            temporary!(__tmp_10: (Celsius, Celsius) = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: (Celsius, Celsius) = ZeroInitialization::zero_init());
             match ((temporary!(
-                __tmp_10 = (
+                __tmp_5 = (
                     {
                         let mut __v: Celsius = ZeroInitialization::zero_init();
                         Celsius::constructor_1(&raw mut __v, 14);
@@ -389,18 +378,18 @@ unsafe fn main_0() -> i32 {
                 )
             ) as *mut (Celsius, Celsius)),)
             {
-                (__tmp_9,) => {
+                (__tmp_4,) => {
                     {
                         let (__return, (__arg0,)) = (
                             &raw mut (*(from_moved_by_value_pair)).0,
-                            (&raw mut (*__tmp_9).0,),
+                            (&raw mut (*__tmp_4).0,),
                         );
                         Holder::constructor_1(__return, (*__arg0));
                     };
                     {
                         let (__return, (__arg0,)) = (
                             &raw mut (*(from_moved_by_value_pair)).1,
-                            (&raw mut (*__tmp_9).1,),
+                            (&raw mut (*__tmp_4).1,),
                         );
                         Holder::constructor_1(__return, (*__arg0));
                     };
@@ -462,15 +451,15 @@ unsafe fn main_0() -> i32 {
     assert!(((assigned.0.value) == (10)));
     assert!(((assigned.1) == (6_i64)));
     {
-        temporary!(__tmp_12: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_12 = (7, 8)) as *mut (i32, i32)),) {
-            (__tmp_11,) => {
+        temporary!(__tmp_7: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_7 = (7, 8)) as *mut (i32, i32)),) {
+            (__tmp_6,) => {
                 {
-                    let (__lhs, __arg0) = (&raw mut assigned.0, &raw mut (*__tmp_11).0);
+                    let (__lhs, __arg0) = (&raw mut assigned.0, &raw mut (*__tmp_6).0);
                     Gauge::operator_assign_1(&raw mut (*__lhs), (*__arg0));
                 };
                 {
-                    let (__lhs, __arg0) = (&raw mut assigned.1, &raw mut (*__tmp_11).1);
+                    let (__lhs, __arg0) = (&raw mut assigned.1, &raw mut (*__tmp_6).1);
                     (*__lhs) = ((*__arg0) as i64);
                 };
             }

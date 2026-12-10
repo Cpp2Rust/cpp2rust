@@ -25,20 +25,7 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    {
-        temporary!(__tmp_2: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (*temporary!(
-                __tmp_2 = Rc::new(RefCell::new(CxxVector::element(
-                    (v.as_pointer()).bind_lvalue(),
-                    0_usize
-                )))
-            )
-            .upgrade()
-            .deref())
-            .read()
-        )
-    };
+    assert!(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read());
     let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
     let mut copy: Ptr<bool> = (r).clone();
     assert!(copy.read());

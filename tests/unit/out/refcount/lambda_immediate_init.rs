@@ -30,75 +30,76 @@ impl Default for S {
         {
             S {
                 j: 10,
-                k: {
-                    temporary!(__tmp_0: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    (({
-                        (*temporary!(
-                            __tmp_0 =
-                                Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
-                                    {
-                                        return 3;
-                                    }
-                                })))
-                        )
-                        .upgrade()
-                        .deref())
-                        .call()
-                    }) + 1)
-                },
+                k: (({
+                    FnPtr::<fn() -> i32>::new(|| -> i32 {
+                        {
+                            return 3;
+                        }
+                    })
+                    .call()
+                }) + 1),
             }
         }
     }
 }
 thread_local!(
-    pub static g_1 : Value<i32 > = Rc::new(RefCell::new(({ temporary!(__tmp_1: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_1 = Rc::new(RefCell::new(FnPtr::<fn() -> i32 >::new ( | | -> i32 { { let mut s : i32 = 0 ;
-;
-;
-{ let mut i : i32 = 1 ;
-;
-;
-'loop_: while ( i <= 4 ) { 'for_body: { s += i ;
-} i . postfix_inc () ;
-} } return s ;
-} } ) ))) .upgrade().deref()) .call ( ) } ) } ).clone())) ;
+    pub static g_1: Value<i32> = Rc::new(RefCell::new(
+        ({
+            FnPtr::<fn() -> i32>::new(|| -> i32 {
+                {
+                    let mut s: i32 = 0;
+                    {
+                        let mut i: i32 = 1;
+                        'loop_: while (i <= 4) {
+                            'for_body: {
+                                s += i;
+                            }
+                            i.postfix_inc();
+                        }
+                    }
+                    return s;
+                }
+            })
+            .call()
+        }),
+    ));
 );
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    {
-        temporary!(__tmp_2: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (({
-                pick_0({
-                    ({
-                        (*temporary!(
-                            __tmp_2 =
-                                Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
-                                    {
-                                        return 237;
-                                    }
-                                })))
-                        )
-                        .upgrade()
-                        .deref())
-                        .call()
+    assert!(
+        (({
+            pick_0(
+                ({
+                    FnPtr::<fn() -> i32>::new(|| -> i32 {
+                        {
+                            return 237;
+                        }
                     })
-                    .clone()
-                })
-            }) == 237)
-        )
-    };
+                    .call()
+                }),
+            )
+        }) == 237)
+    );
     assert!((({ pick_0(1,) }) == 1));
     let mut s: S = <S>::default();
     assert!((s.k == 4));
     assert!((g_1.with(|rc| *rc.borrow()) == 10));
     let a: Value<i32> = Rc::new(RefCell::new(2));
-    let mut c : i32 = ({ temporary!(__tmp_3: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_3 = Rc::new(RefCell::new(lambda! ( { let a : Ptr< i32 > = a .as_pointer() ;
-} , | | -> i32 { a .with_mut(|__v| __v. postfix_inc ()) ;
-return ( (a.read()) * 10 ) ;
-} ) ))) .upgrade().deref()) .call ( ) } ) } ).clone() ;
+    let mut c: i32 = ({
+        lambda!(
+            {
+                let a: Ptr<i32> = a.as_pointer();
+            },
+            || -> i32 {
+                a.with_mut(|__v| __v.postfix_inc());
+                return ((a.read()) * 10);
+            }
+        )
+        .call()
+    });
     assert!((c == 30));
     assert!(({ ((*a.borrow()) == 3) }));
     return 0;

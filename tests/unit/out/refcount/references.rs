@@ -69,27 +69,19 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     )
     .offset((1) as isize);
     temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-    let chosen: Ptr<i32> = {
-        temporary!(__tmp_4: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(
-            __tmp_3 = Rc::new(RefCell::new(if c {
-                temporary!(__tmp_4 = Rc::new(RefCell::new(({ make_pair_1() })))).with(|__s| __s.x)
-            } else {
-                v
-            }))
-        )
-    };
-    temporary!(__tmp_5: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    let chosen: Ptr<i32> =
+        temporary!(__tmp_3 = Rc::new(RefCell::new(if c { { ({ make_pair_1() }).x } } else { v })));
+    temporary!(__tmp_4: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let comma: Ptr<i32> = {
         ({ note_3(10) });
         field_ptr!(
-            temporary!(__tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })))),
+            temporary!(__tmp_4 = Rc::new(RefCell::new(({ make_pair_1() })))),
             x
         )
     };
-    temporary!(__tmp_6: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+    temporary!(__tmp_5: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let rvalue: Ptr<i32> = field_ptr!(
-        temporary!(__tmp_6 = Rc::new(RefCell::new(({ make_pair_1() })))),
+        temporary!(__tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })))),
         y
     );
     assert!(((field.read()) == 2));
@@ -102,13 +94,13 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     assert!((calls_0.with(|rc| *rc.borrow()) == 18));
 }
 thread_local!(
-    static __tmp_7: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
+    static __tmp_6: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
     static once_5: Ptr<i32> =
-        array_field_ptr!(__tmp_7.with(Value::as_pointer), arr).offset((0) as isize);
+        array_field_ptr!(__tmp_6.with(Value::as_pointer), arr).offset((0) as isize);
 );
 thread_local!(
-    static __tmp_8: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
-    pub static global_field_6: Ptr<i32> = field_ptr!(__tmp_8.with(Value::as_pointer), x);
+    static __tmp_7: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
+    pub static global_field_6: Ptr<i32> = field_ptr!(__tmp_7.with(Value::as_pointer), x);
 );
 pub fn main() {
     __cpp2rust_init_globals();

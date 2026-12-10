@@ -1960,12 +1960,11 @@ bool Converter::VisitMaterializeTemporaryExpr(
                   expr->getType(), /*fresh=*/true);
       return false;
     }
-    auto value = DerefPtrExpr(ConvertFreshPointer(expr), expr->getType());
-    if (auto value_type = expr->getSubExpr()->IgnoreImplicit()->getType();
-        NeedsImplicitScalarCast(ctx_, expr->getType(), value_type)) {
-      value = ConvertScalarCast(std::move(value), expr->getType(), value_type);
+    if (!expr->getType().isDestructedType() &&
+        !GetTemporaryPlacementInitializer(ctx_, expr, expr->getType())) {
+      return true;
     }
-    StrCat(value);
+    StrCat(DerefPtrExpr(ConvertFreshPointer(expr), expr->getType()));
     SetValueFreshness(expr->getType());
     return false;
   }
@@ -4344,7 +4343,7 @@ void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
   bool base_is_this = clang::isa<clang::CXXThisExpr>(base->IgnoreCasts()) &&
                       !ThisIsRustPtr() && !AsLambdaOperatorCall(curr_function_);
   bool bound_object = isAddrOf() && clang::isa<clang::MaterializeTemporaryExpr>(
-                                        base->IgnoreParenImpCasts());
+                                        base->IgnoreImpCasts());
   PushExprKind push(*this, isLValue() ? ExprKind::LValue : ExprKind::RValue);
   if (base_is_this) {
     StrCat(keyword::kSelfValue);

@@ -106,11 +106,8 @@ unsafe fn main_0() -> i32 {
     object!(nt, NonTrivial::constructor_1());
     unused_ref_param_1(&nt);
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
-    let mut g: NonCopyable = {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        NonCopyable {
-            value: Some(Box::new((*temporary!(__tmp_0 = 9)))),
-        }
+    let mut g: NonCopyable = NonCopyable {
+        value: Some(Box::new(9)),
     };
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
     ();

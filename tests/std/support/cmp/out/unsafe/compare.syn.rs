@@ -49,12 +49,9 @@ pub unsafe fn test_1() {
     assert!(libcc2rs::is_gt(libcc2rs::PartialOrdering::from(
         (libcc2rs::WEAK_ORDERING_GREATER)
     )));
-    {
-        temporary!(__tmp_0: libcc2rs::StrongOrdering = ZeroInitialization::zero_init());
-        assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
-            (*temporary!(__tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))))
-        )))
-    };
+    assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))
+    )));
 }
 pub fn main() {
     unsafe {

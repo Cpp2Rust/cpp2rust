@@ -197,90 +197,55 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 7 };
     let mut b: S = S { v: 2 };
-    {
-        temporary!(__tmp_0: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_0 = ({
-                    let _a: *const S = &a;
-                    operator_add_9(_a, &b)
-                })
-            ))
-            .v) == (9))
-        )
-    };
-    {
-        temporary!(__tmp_1: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_1 = ({
-                    let _a: *const S = &a;
-                    operator_sub_10(_a, &b)
-                })
-            ))
-            .v) == (5))
-        )
-    };
-    {
-        temporary!(__tmp_2: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_2 = ({
-                    let _a: *const S = &a;
-                    operator_mul_6(_a, &b)
-                })
-            ))
-            .v) == (14))
-        )
-    };
-    {
-        temporary!(__tmp_3: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_3 = ({
-                    let _a: *const S = &a;
-                    operator_div_7(_a, &b)
-                })
-            ))
-            .v) == (3))
-        )
-    };
-    {
-        temporary!(__tmp_4: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_4 = ({
-                    let _a: *const S = &a;
-                    operator_rem_8(_a, &b)
-                })
-            ))
-            .v) == (1))
-        )
-    };
-    {
-        temporary!(__tmp_5: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_5 = ({
-                    let _a: *const S = &a;
-                    operator_pos_0(_a)
-                })
-            ))
-            .v) == (7))
-        )
-    };
-    {
-        temporary!(__tmp_6: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_6 = ({
-                    let _a: *const S = &a;
-                    operator_neg_1(_a)
-                })
-            ))
-            .v) == (-7_i32))
-        )
-    };
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_add_9(_a, &b)
+        })
+        .v) == (9))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_sub_10(_a, &b)
+        })
+        .v) == (5))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_mul_6(_a, &b)
+        })
+        .v) == (14))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_div_7(_a, &b)
+        })
+        .v) == (3))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_rem_8(_a, &b)
+        })
+        .v) == (1))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_pos_0(_a)
+        })
+        .v) == (7))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_neg_1(_a)
+        })
+        .v) == (-7_i32))
+    );
     assert!(
         (((*({
             let _a: *mut S = &mut a;
@@ -288,18 +253,13 @@ unsafe fn main_0() -> i32 {
         }))
         .v) == (8))
     );
-    {
-        temporary!(__tmp_7: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_7 = ({
-                    let _a: *mut S = &mut a;
-                    operator_post_inc_3(_a, 0)
-                })
-            ))
-            .v) == (8))
-        )
-    };
+    assert!(
+        ((({
+            let _a: *mut S = &mut a;
+            operator_post_inc_3(_a, 0)
+        })
+        .v) == (8))
+    );
     assert!(((a.v) == (9)));
     assert!(
         (((*({
@@ -308,35 +268,22 @@ unsafe fn main_0() -> i32 {
         }))
         .v) == (8))
     );
-    {
-        temporary!(__tmp_8: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_8 = ({
-                    let _a: *mut S = &mut a;
-                    operator_post_dec_5(_a, 0)
-                })
-            ))
-            .v) == (8))
-        )
-    };
+    assert!(
+        ((({
+            let _a: *mut S = &mut a;
+            operator_post_dec_5(_a, 0)
+        })
+        .v) == (8))
+    );
     assert!(((a.v) == (7)));
-    {
-        temporary!(__tmp_9: S = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_9 = ({
-                    let _a: *const S = &a;
-                    operator_add_11(_a, 1)
-                })
-            ))
-            .v) == (8))
-        )
-    };
-    {
-        temporary!(__tmp_10: S = ZeroInitialization::zero_init());
-        assert!((((*temporary!(__tmp_10 = (operator_add_12(1, &a,)))).v) == (8)))
-    };
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_add_11(_a, 1)
+        })
+        .v) == (8))
+    );
+    assert!((((operator_add_12(1, &a,)).v) == (8)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

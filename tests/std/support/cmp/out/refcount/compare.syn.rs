@@ -62,18 +62,9 @@ pub fn test_1() {
     assert!(libcc2rs::is_gt(libcc2rs::PartialOrdering::from(
         ({ (*libcc2rs::weak_ordering_greater().upgrade().deref()) })
     )));
-    {
-        temporary!(__tmp_0: Value<libcc2rs::StrongOrdering > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
-            (*temporary!(
-                __tmp_0 = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(1), &(2))
-                )))
-            )
-            .upgrade()
-            .deref())
-        )))
-    };
+    assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))
+    )));
 }
 pub fn main() {
     __cpp2rust_init_globals();

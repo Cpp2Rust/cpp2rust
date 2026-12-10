@@ -161,17 +161,10 @@ impl p2_common_comparison_category_Reading {
         _a0: *const p2_common_comparison_category_Reading,
     ) -> libcc2rs::PartialOrdering {
         {
-            let mut cmp: libcc2rs::PartialOrdering = {
-                temporary!(__tmp_0: libcc2rs::StrongOrdering = ZeroInitialization::zero_init());
-                libcc2rs::PartialOrdering::from(
-                    (*temporary!(
-                        __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                            &((*this).sensor),
-                            &((*_a0).sensor)
-                        ))
-                    )),
-                )
-            };
+            let mut cmp: libcc2rs::PartialOrdering =
+                libcc2rs::PartialOrdering::from(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&((*this).sensor), &((*_a0).sensor)),
+                ));
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -270,17 +263,10 @@ impl weak_ordering_from_user_operator_Fraction {
         this: *const Self,
         other: *const weak_ordering_from_user_operator_Fraction,
     ) -> libcc2rs::WeakOrdering {
-        return {
-            temporary!(__tmp_1: libcc2rs::StrongOrdering = ZeroInitialization::zero_init());
-            libcc2rs::WeakOrdering::from(
-                (*temporary!(
-                    __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                        &(((*this).numerator) * ((*other).denominator)),
-                        &(((*other).numerator) * ((*this).denominator))
-                    ))
-                )),
-            )
-        };
+        return libcc2rs::WeakOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(((*this).numerator) * ((*other).denominator)),
+            &(((*other).numerator) * ((*this).denominator)),
+        )));
     }
 }
 operators!(

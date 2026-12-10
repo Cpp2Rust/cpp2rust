@@ -78,18 +78,7 @@ fn main_0() -> i32 {
     assert!((({ S::operator_call_1(s.as_pointer(),) }) == 3));
     assert!((({ S::operator_call_2(s.as_pointer(), 1,) }) == 4));
     assert!((({ S::operator_call_3(s.as_pointer(), 1, 2,) }) == 6));
-    {
-        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (temporary!(
-                __tmp_0 = Rc::new(RefCell::new(
-                    ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) })
-                ))
-            )
-            .with(|__s| __s.v)
-                == 34)
-        )
-    };
+    assert!(({ ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }).v } == 34));
     let mut i: i32 = ({ S::to_i32(s.as_pointer()) });
     assert!((i == 3));
     assert!(((({ S::to_i32(s.as_pointer(),) }) + 1) == 4));
@@ -105,18 +94,18 @@ fn main_0() -> i32 {
     let st: Value<Static> = Rc::new(RefCell::new(<Static>::default()));
     assert!((({ Static::operator_call(6, 7,) }) == 42));
     {
-        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({ S::operator_call_1(temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 5 }))),) })
+            (({ S::operator_call_1(temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 5 }))),) })
                 == 5)
         )
     };
     {
-        temporary!(__tmp_2: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 S::operator_call_3(
-                    temporary!(__tmp_2 = Rc::new(RefCell::new(S { v: 5 }))),
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 5 }))),
                     1,
                     1,
                 )

@@ -44,16 +44,10 @@ impl Pair {
     }
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
-    let mut x1: Option<Box<i32>> = {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_0 = 0))))
-    };
+    let mut x1: Option<Box<i32>> = Some(Box::new(0));
     let _dtor_x1 =
         std::mem::DropGuard::new(&raw mut x1, |__p| unsafe { Destructible::destroy(__p) });
-    let mut x2: Option<Box<i32>> = {
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_1 = 0))))
-    };
+    let mut x2: Option<Box<i32>> = Some(Box::new(0));
     let _dtor_x2 =
         std::mem::DropGuard::new(&raw mut x2, |__p| unsafe { Destructible::destroy(__p) });
     (*x2.as_deref()
@@ -72,8 +66,8 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         }))
         .ptr as *mut Option<Box<i32>>),
     ) {
-        (__tmp_2,) => {
-            (*__tmp_2) = x1.take();
+        (__tmp_0,) => {
+            (*__tmp_0) = x1.take();
         }
     };
     SafePointer::inc(
@@ -86,16 +80,10 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
             v as *const SafePointer as *mut SafePointer
         })),
     );
-    let mut x3: Option<Box<i32>> = {
-        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_3 = 10))))
-    };
+    let mut x3: Option<Box<i32>> = Some(Box::new(10));
     let _dtor_x3 =
         std::mem::DropGuard::new(&raw mut x3, |__p| unsafe { Destructible::destroy(__p) });
-    let mut x4: Option<Box<i32>> = {
-        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_4 = 20))))
-    };
+    let mut x4: Option<Box<i32>> = Some(Box::new(20));
     let _dtor_x4 =
         std::mem::DropGuard::new(&raw mut x4, |__p| unsafe { Destructible::destroy(__p) });
     (*x3.as_deref()
@@ -326,10 +314,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut x: Option<Box<i32>> = {
-        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        Some(Box::new((*temporary!(__tmp_5 = 0))))
-    };
+    let mut x: Option<Box<i32>> = Some(Box::new(0));
     let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
     let _dtor_safe_ptr = std::mem::DropGuard::new(&raw mut safe_ptr, |__p| unsafe {
@@ -337,22 +322,22 @@ unsafe fn main_0() -> i32 {
     });
     DoStuffWithSafePointer_0(&mut safe_ptr);
     {
-        temporary!(__tmp_6: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_6 = safe_ptr.take());
-                Consume_1(ParameterObject::bind(&mut __tmp_6))
+                temporary!(__tmp_1 = safe_ptr.take());
+                Consume_1(ParameterObject::bind(&mut __tmp_1))
             }) == (60))
         )
     };
     let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe { Destructible::destroy(__p) });
     {
-        let mut __tmp_7 = { (Box::leak(Box::new(2)) as *mut i32) };
-        p = if __tmp_7.is_null() {
+        let mut __tmp_2 = { (Box::leak(Box::new(2)) as *mut i32) };
+        p = if __tmp_2.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_7))
+            Some(Box::from_raw(__tmp_2))
         }
     };
     assert!(

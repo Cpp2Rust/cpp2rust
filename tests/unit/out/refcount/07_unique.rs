@@ -17,12 +17,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(8))).read()),
-        )))
-    }));
+    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(8)))));
     let _dtor_f =
         std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ (*f.borrow()).as_pointer() }).write(9);
@@ -31,28 +26,24 @@ fn main_0() -> i32 {
     let mut f_ptr2: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr2.write(11);
     {
-        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_1: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (*f.borrow_mut()) = (temporary!(
-                __tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                    (temporary!(__tmp_2 = Rc::new(RefCell::new(9))).read())
-                )))))
-            ))
-            .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            (*f.borrow_mut()) =
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(9)))))))
+                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
     {
-        temporary!(__tmp_4: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_3: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (*f.borrow_mut()) = (temporary!(
-                __tmp_3,
+                __tmp_1,
                 ({
-                    temporary!(__tmp_4 = Rc::new(RefCell::new((*f.borrow_mut()).take())));
+                    temporary!(__tmp_2 = Rc::new(RefCell::new((*f.borrow_mut()).take())));
                     fn_0(
-                        __tmp_3.as_pointer(),
-                        ParameterObject::bind(__tmp_4.as_pointer()),
+                        __tmp_1.as_pointer(),
+                        ParameterObject::bind(__tmp_2.as_pointer()),
                     )
                 })
             ))

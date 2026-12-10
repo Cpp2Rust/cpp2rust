@@ -52,23 +52,19 @@ fn main_0() -> i32 {
     assert!(({ (({ (*g.borrow()).call() }) == 2) }));
     assert!(({ (({ (*h.borrow()).call() }) == 2) }));
     assert!(({ (({ (*f.borrow()).call() }) == 0) }));
-    let p: Value<FnPtr<fn() -> i32>> = {
-        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Rc::new(RefCell::new(lambda!(
-            {
-                let u: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(
-                    RefCell::new((temporary!(__tmp_2 = Rc::new(RefCell::new(5))).read())),
-                ))));
-            },
-            || -> i32 {
-                return if !({ (*u.borrow()).as_pointer() }).is_null() {
-                    (({ (*u.borrow()).as_pointer() }).read())
-                } else {
-                    0
-                };
-            }
-        )))
-    };
+    let p: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
+        {
+            let u: Value<Option<Value<i32>>> =
+                Rc::new(RefCell::new(Some(Rc::new(RefCell::new(5)))));
+        },
+        || -> i32 {
+            return if !({ (*u.borrow()).as_pointer() }).is_null() {
+                (({ (*u.borrow()).as_pointer() }).read())
+            } else {
+                0
+            };
+        }
+    )));
     let _dtor_p =
         std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let q: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*p.borrow()).move_from()));

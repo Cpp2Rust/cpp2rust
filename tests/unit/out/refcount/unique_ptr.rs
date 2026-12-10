@@ -51,20 +51,10 @@ impl Pair {
     }
 }
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
-    let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(0))).read()),
-        )))
-    }));
+    let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
     let _dtor_x1 =
         std::mem::DropGuard::new(x1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(0))).read()),
-        )))
-    }));
+    let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
     let _dtor_x2 =
         std::mem::DropGuard::new(x2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ (*x2.borrow()).as_pointer() }).write(1);
@@ -80,26 +70,16 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         ptr
     ),)
     {
-        (__tmp_2,) => __tmp_2.with_mut(|__b0| {
+        (__tmp_0,) => __tmp_0.with_mut(|__b0| {
             (*__b0) = (*x1.borrow_mut()).take();
         }),
     };
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
-    let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_3 = Rc::new(RefCell::new(10))).read()),
-        )))
-    }));
+    let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))));
     let _dtor_x3 =
         std::mem::DropGuard::new(x3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_4 = Rc::new(RefCell::new(20))).read()),
-        )))
-    }));
+    let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(20)))));
     let _dtor_x4 =
         std::mem::DropGuard::new(x4.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ (*x3.borrow()).as_pointer() }).write(
@@ -289,12 +269,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_5 = Rc::new(RefCell::new(0))).read()),
-        )))
-    }));
+    let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
     let _dtor_x =
         std::mem::DropGuard::new(x.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let safe_ptr: Value<Option<Value<SafePointer>>> =
@@ -306,11 +281,11 @@ fn main_0() -> i32 {
     });
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
     {
-        temporary!(__tmp_6: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_6 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
-                Consume_1(ParameterObject::bind(__tmp_6.as_pointer()))
+                temporary!(__tmp_1 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
+                Consume_1(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 60)
         )
     };

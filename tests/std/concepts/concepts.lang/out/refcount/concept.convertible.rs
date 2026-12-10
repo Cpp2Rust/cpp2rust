@@ -155,15 +155,10 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (
-            Rc::new(RefCell::new(1)),
-            Rc::new(RefCell::new(
-                ((temporary!(__tmp_2 = Rc::new(RefCell::new(2))).read()) as i16),
-            )),
-        )
-    }));
+    let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new(1)),
+        Rc::new(RefCell::new((2 as i16))),
+    )));
     object!(converted, (Value<i64>, Value<i32>), |converted| {
         {
             let (__return, (__arg0,)) = (
@@ -187,26 +182,26 @@ pub fn test_2() {
         })
     );
     object!(flags, (Value<bool>, Value<f64>), |flags| {
-        temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
-            __tmp_4 = Rc::new(RefCell::new((
+            __tmp_3 = Rc::new(RefCell::new((
                 Rc::new(RefCell::new(3)),
                 Rc::new(RefCell::new(4))
             )))
         ),)
         {
-            (__tmp_3,) => {
+            (__tmp_2,) => {
                 {
                     let (__return, (__arg0,)) = (
                         (flags.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_3.upgrade().deref()).0.as_pointer(),),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
                     );
                     __return.write(((__arg0.read()) != 0));
                 };
                 {
                     let (__return, (__arg0,)) = (
                         (flags.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_3.upgrade().deref()).1.as_pointer(),),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
                     );
                     __return.write(((__arg0.read()) as f64));
                 };
