@@ -126,11 +126,21 @@ thread_local!(
 thread_local!(
     pub static holder_8: Value<HoldsTracker> = {
         let __static = Rc::new(RefCell::new({
-            let __v: Value<HoldsTracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_0: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_0_dtor = None;
             {
-                Tracker::constructor_1(field_ptr!(__v.as_pointer(), member), 5);
-            };
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                let __v: Value<HoldsTracker> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                {
+                    {
+                        Tracker::constructor_1(__tmp_0.as_pointer(), 5);
+                        __tmp_0_dtor = Some(std::mem::DropGuard::new(__tmp_0.clone(), |__p| {
+                            Destructible::destroy(__p.as_pointer())
+                        }));
+                    };
+                };
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(holder_8.with(Value::clone).as_pointer())

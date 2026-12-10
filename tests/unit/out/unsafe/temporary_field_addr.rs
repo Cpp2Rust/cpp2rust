@@ -136,31 +136,34 @@ unsafe fn main_0() -> i32 {
     };
     let mut aggregate: i32 = {
         let mut __tmp_6: Outer = ZeroInitialization::zero_init();
-        let mut __tmp_7: CxxInitializerList<i32>;
+        let mut __tmp_7: Outer = ZeroInitialization::zero_init();
         let mut __tmp_8: CxxInitializerList<i32>;
+        let mut __tmp_9: CxxInitializerList<i32>;
         sum_1(
             &(*({
                 {
-                    Constructor::constructor(
-                        (&raw mut (*&raw mut __tmp_6).values),
-                        (({
-                            __tmp_7 = CxxInitializerList::new([7]);
-                            &mut __tmp_7
-                        })
-                        .bind_parameter_object(),),
-                    );
                     {
                         Constructor::constructor(
-                            (&raw mut (*&raw mut (*&raw mut __tmp_6).inner).values),
+                            (&raw mut (*&raw mut __tmp_7).values),
                             (({
-                                __tmp_8 = CxxInitializerList::new([8, 9]);
+                                __tmp_8 = CxxInitializerList::new([7]);
                                 &mut __tmp_8
                             })
                             .bind_parameter_object(),),
                         );
+                        {
+                            Constructor::constructor(
+                                (&raw mut (*&raw mut (*&raw mut __tmp_7).inner).values),
+                                (({
+                                    __tmp_9 = CxxInitializerList::new([8, 9]);
+                                    &mut __tmp_9
+                                })
+                                .bind_parameter_object(),),
+                            );
+                        };
+                        (&raw mut (*&raw mut __tmp_7).name)
+                            .write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
                     };
-                    (&raw mut (*&raw mut __tmp_6).name)
-                        .write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
                 };
                 &mut __tmp_6
             }))

@@ -152,33 +152,36 @@ fn main_0() -> i32 {
     };
     let mut aggregate: i32 = {
         let __tmp_11: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_12: Value<CxxInitializerList<i32>>;
+        let __tmp_12: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_13: Value<CxxInitializerList<i32>>;
+        let mut __tmp_14: Value<CxxInitializerList<i32>>;
         ({
             sum_1(
                 (match {
                     {
-                        Constructor::constructor(
-                            (field_ptr!(__tmp_11.as_pointer(), values)),
-                            (({
-                                __tmp_12 = Rc::new(RefCell::new(CxxInitializerList::new([7])));
-                                __tmp_12.as_pointer()
-                            })
-                            .bind_parameter_object(),),
-                        );
                         {
                             Constructor::constructor(
-                                (field_ptr!(field_ptr!(__tmp_11.as_pointer(), inner), values)),
+                                (field_ptr!(__tmp_12.as_pointer(), values)),
                                 (({
-                                    __tmp_13 =
-                                        Rc::new(RefCell::new(CxxInitializerList::new([8, 9])));
+                                    __tmp_13 = Rc::new(RefCell::new(CxxInitializerList::new([7])));
                                     __tmp_13.as_pointer()
                                 })
                                 .bind_parameter_object(),),
                             );
+                            {
+                                Constructor::constructor(
+                                    (field_ptr!(field_ptr!(__tmp_12.as_pointer(), inner), values)),
+                                    (({
+                                        __tmp_14 =
+                                            Rc::new(RefCell::new(CxxInitializerList::new([8, 9])));
+                                        __tmp_14.as_pointer()
+                                    })
+                                    .bind_parameter_object(),),
+                                );
+                            };
+                            (field_ptr!(__tmp_12.as_pointer(), name))
+                                .write(i8::array_from_literal(b"x\0\0\0\0\0\0\0"));
                         };
-                        (field_ptr!(__tmp_11.as_pointer(), name))
-                            .write(i8::array_from_literal(b"x\0\0\0\0\0\0\0"));
                     };
                     __tmp_11.as_pointer()
                 } {

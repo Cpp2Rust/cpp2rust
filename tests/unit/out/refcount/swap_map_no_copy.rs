@@ -850,8 +850,24 @@ fn main_0() -> i32 {
             && (copy_only_dtors_2.with(|rc| *rc.borrow()) == 1)
     );
     object!(cp, CopyOnlyPair, |cp| {
-        CopyOnly::constructor_1(field_ptr!(cp.clone(), x), 3);
-        CopyOnly::constructor_1(field_ptr!(cp.clone(), y), 4);
+        let __tmp_38: Value<CopyOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_38_dtor = None;
+        let __tmp_39: Value<CopyOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_39_dtor = None;
+        {
+            {
+                CopyOnly::constructor_1(__tmp_38.as_pointer(), 3);
+                __tmp_38_dtor = Some(std::mem::DropGuard::new(__tmp_38.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+            {
+                CopyOnly::constructor_1(__tmp_39.as_pointer(), 4);
+                __tmp_39_dtor = Some(std::mem::DropGuard::new(__tmp_39.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+        }
     });
     Swappable::swap(
         (field_ptr!(cp.as_pointer(), x)).bind_lvalue(),
@@ -866,8 +882,24 @@ fn main_0() -> i32 {
         (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
     {
-        CopyOnly::constructor_1(carr.as_pointer().decay().offset(0), 5);
-        CopyOnly::constructor_1(carr.as_pointer().decay().offset(1), 6);
+        let __tmp_40: Value<CopyOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_40_dtor = None;
+        let __tmp_41: Value<CopyOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_41_dtor = None;
+        {
+            {
+                CopyOnly::constructor_1(__tmp_40.as_pointer(), 5);
+                __tmp_40_dtor = Some(std::mem::DropGuard::new(__tmp_40.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+            {
+                CopyOnly::constructor_1(__tmp_41.as_pointer(), 6);
+                __tmp_41_dtor = Some(std::mem::DropGuard::new(__tmp_41.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+        }
     };
     Swappable::swap(
         (carr.decay().offset(0)).bind_lvalue(),
@@ -889,8 +921,24 @@ fn main_0() -> i32 {
     assert!(({ (*mv1.borrow()).v } == 2) && ({ (*mv2.borrow()).v } == 1));
     assert!(({ swapped_once_6() }));
     object!(mp, MovedPair, |mp| {
-        Moved::constructor_1(field_ptr!(mp.clone(), x), 3);
-        Moved::constructor_1(field_ptr!(mp.clone(), y), 4);
+        let __tmp_42: Value<Moved> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_42_dtor = None;
+        let __tmp_43: Value<Moved> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_43_dtor = None;
+        {
+            {
+                Moved::constructor_1(__tmp_42.as_pointer(), 3);
+                __tmp_42_dtor = Some(std::mem::DropGuard::new(__tmp_42.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+            {
+                Moved::constructor_1(__tmp_43.as_pointer(), 4);
+                __tmp_43_dtor = Some(std::mem::DropGuard::new(__tmp_43.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+        }
     });
     Swappable::swap(
         (field_ptr!(mp.as_pointer(), x)).bind_lvalue(),
@@ -902,8 +950,24 @@ fn main_0() -> i32 {
         (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
     {
-        Moved::constructor_1(marr.as_pointer().decay().offset(0), 5);
-        Moved::constructor_1(marr.as_pointer().decay().offset(1), 6);
+        let __tmp_44: Value<Moved> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_44_dtor = None;
+        let __tmp_45: Value<Moved> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_45_dtor = None;
+        {
+            {
+                Moved::constructor_1(__tmp_44.as_pointer(), 5);
+                __tmp_44_dtor = Some(std::mem::DropGuard::new(__tmp_44.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+            {
+                Moved::constructor_1(__tmp_45.as_pointer(), 6);
+                __tmp_45_dtor = Some(std::mem::DropGuard::new(__tmp_45.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            };
+        }
     };
     Swappable::swap(
         (marr.decay().offset(0)).bind_lvalue(),
@@ -921,23 +985,23 @@ fn main_0() -> i32 {
     assert!(({ swapped_once_6() }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let o1: Value<Owner> = Rc::new(RefCell::new({
-        let mut __tmp_38: i32;
+        let mut __tmp_46: i32;
         Owner {
             p: Some(Rc::new(RefCell::new(
                 (*{
-                    __tmp_38 = 1;
-                    &mut __tmp_38
+                    __tmp_46 = 1;
+                    &mut __tmp_46
                 }),
             ))),
         }
     }));
     let o2: Value<Owner> = Rc::new(RefCell::new({
-        let mut __tmp_39: i32;
+        let mut __tmp_47: i32;
         Owner {
             p: Some(Rc::new(RefCell::new(
                 (*{
-                    __tmp_39 = 2;
-                    &mut __tmp_39
+                    __tmp_47 = 2;
+                    &mut __tmp_47
                 }),
             ))),
         }

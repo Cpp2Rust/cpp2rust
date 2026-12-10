@@ -153,7 +153,16 @@ fn main_0() -> i32 {
         assert!(
             ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
         );
-        object!(d, Buffer, |d| ({ make_3(d.clone(), 2,) }));
+        object!(d, Buffer, |d| {
+            let __tmp_0: Value<Buffer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_0_dtor = None;
+            {
+                ({ make_3(__tmp_0.as_pointer(), 2) });
+                __tmp_0_dtor = Some(std::mem::DropGuard::new(__tmp_0.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+            }
+        });
         assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));
         assign!(d = b);
         assert!(

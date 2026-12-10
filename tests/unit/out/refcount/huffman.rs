@@ -261,9 +261,13 @@ pub fn Huffman_2(
     freq: Ptr<Option<Value<Box<[i32]>>>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
-        AllocMinHeap_1(minHeap.clone(), size)
-    }));
+    object!(minHeap, Option<Value<MinHeap>>, |minHeap| {
+        let __tmp_0: Value<Option<Value<MinHeap>>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            ({ AllocMinHeap_1(__tmp_0.as_pointer(), size) });
+        }
+    });
     ({
         MinHeap::Build(
             ({ (*minHeap.borrow()).as_pointer() }),
@@ -385,9 +389,13 @@ pub fn HuffmanCodes_5(
     freq: Ptr<Option<Value<Box<[i32]>>>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
-        Huffman_2(minHeap.clone(), (data).clone(), (freq).clone(), size)
-    }));
+    object!(minHeap, Option<Value<MinHeap>>, |minHeap| {
+        let __tmp_1: Value<Option<Value<MinHeap>>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            ({ Huffman_2(__tmp_1.as_pointer(), (data).clone(), (freq).clone(), size) });
+        }
+    });
     let mut root: Ptr<MinHeapNode> =
         ({ MinHeap::ExtractMin(({ (*minHeap.borrow()).as_pointer() })) });
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
@@ -441,9 +449,20 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(out, Option<Value<Box<[i32]>>>, |out| ({
-        HuffmanCodes_5(out.clone(), data.as_pointer(), freq.as_pointer(), size)
-    }));
+    object!(out, Option<Value<Box<[i32]>>>, |out| {
+        let __tmp_2: Value<Option<Value<Box<[i32]>>>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            ({
+                HuffmanCodes_5(
+                    __tmp_2.as_pointer(),
+                    data.as_pointer(),
+                    freq.as_pointer(),
+                    size,
+                )
+            });
+        }
+    });
     assert!(
         ((((((({ (*out.borrow()).decay().offset(0_usize) }).read()) == 0)
             && ((({ (*out.borrow()).decay().offset(1_usize) }).read()) == 100))

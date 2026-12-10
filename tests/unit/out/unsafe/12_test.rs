@@ -19,10 +19,13 @@ unsafe fn main_0() -> i32 {
     });
     {
         let mut __tmp_0: CxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             ({
-                Constructor::constructor((&raw mut __tmp_0), (10_usize,));
+                {
+                    Constructor::constructor((&raw mut __tmp_1), (10_usize,));
+                };
                 &mut __tmp_0
             })
             .bind_rvalue(),

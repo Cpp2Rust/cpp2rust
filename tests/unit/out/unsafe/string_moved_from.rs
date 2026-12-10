@@ -125,20 +125,28 @@ unsafe fn main_0() -> i32 {
         (word.len() - 1),
         (word.as_ptr()),
     );
-    object!(local, Vec<libc::c_char>, |local| return_local_1(local,));
+    object!(local, Vec<libc::c_char>, |local| {
+        let mut __tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        {
+            return_local_1(&raw mut __tmp_0);
+        }
+    });
     object!(parameter, Vec<libc::c_char>, |parameter| {
-        let mut __tmp_0: Vec<libc::c_char>;
-        ({
-            __tmp_0 = std::slice::from_raw_parts(
-                c"returned parameter".as_ptr(),
-                (0..)
-                    .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
-                    .count()
-                    + 1,
-            )
-            .to_vec();
-            return_parameter_2(parameter, ParameterObject::bind(&mut __tmp_0))
-        })
+        let mut __tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        let mut __tmp_2: Vec<libc::c_char>;
+        {
+            ({
+                __tmp_2 = std::slice::from_raw_parts(
+                    c"returned parameter".as_ptr(),
+                    (0..)
+                        .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
+                        .count()
+                        + 1,
+                )
+                .to_vec();
+                return_parameter_2(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
+            });
+        }
     });
     libc::printf(
         c"returns: %s %s\n".as_ptr() as *const libc::c_char,
@@ -153,11 +161,12 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    object!(
-        reference,
-        Vec<libc::c_char>,
-        |reference| return_reference_3(reference, &mut source,)
-    );
+    object!(reference, Vec<libc::c_char>, |reference| {
+        let mut __tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        {
+            return_reference_3(&raw mut __tmp_3, &mut source);
+        }
+    });
     print_moved_from_0(c"return reference".as_ptr(), &source, &reference);
     {
         source.splice(source.len().saturating_sub(1)..source.len(), {
@@ -168,7 +177,10 @@ unsafe fn main_0() -> i32 {
         });
     };
     object!(rvalue_reference, Vec<libc::c_char>, |rvalue_reference| {
-        return_rvalue_reference_4(rvalue_reference, &mut source)
+        let mut __tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        {
+            return_rvalue_reference_4(&raw mut __tmp_4, &mut source);
+        }
     });
     print_moved_from_0(
         c"return rvalue reference".as_ptr(),

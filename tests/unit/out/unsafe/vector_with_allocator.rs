@@ -445,17 +445,22 @@ unsafe fn main_0() -> i32 {
     );
     let src1: [u32; 3] = [1_u32, 2_u32, 3_u32];
     object!(v12, CxxVector<u32>, |v12| {
-        Constructor::constructor((v12), ());
-        CxxVector::<u32, CxxStdAllocator<u32>>::insert_iterators(
-            (v12).bind_lvalue(),
-            CxxVector::<u32, CxxStdAllocator<u32>>::end((v12).bind_lvalue()),
-            src1.as_ptr(),
-            src1.as_ptr().add(src1.len()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
-        );
+        let mut __tmp_21: CxxVector<u32> = ZeroInitialization::zero_init();
+        {
+            {
+                Constructor::constructor((&raw mut __tmp_21), ());
+                CxxVector::<u32, CxxStdAllocator<u32>>::insert_iterators(
+                    (&raw mut __tmp_21).bind_lvalue(),
+                    CxxVector::<u32, CxxStdAllocator<u32>>::end((&raw mut __tmp_21).bind_lvalue()),
+                    src1.as_ptr(),
+                    src1.as_ptr().add(src1.len()),
+                    |__dst, __src| {
+                        let (__return, (__arg0,)) = (__dst, (__src,));
+                        __return.write((*__arg0));
+                    },
+                );
+            };
+        }
     });
     assert!(((CxxVector::size((&mut v12).bind_lvalue_const())) == (3_usize)));
     assert!(

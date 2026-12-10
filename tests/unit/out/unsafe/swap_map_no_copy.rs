@@ -705,8 +705,24 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (1))
     );
     object!(cp, CopyOnlyPair, |cp| {
-        CopyOnly::constructor_1(&raw mut (*cp).x, 3);
-        CopyOnly::constructor_1(&raw mut (*cp).y, 4);
+        let mut __tmp_24: CopyOnly = ZeroInitialization::zero_init();
+        let mut __tmp_24_dtor = None;
+        let mut __tmp_25: CopyOnly = ZeroInitialization::zero_init();
+        let mut __tmp_25_dtor = None;
+        {
+            {
+                CopyOnly::constructor_1(&raw mut __tmp_24, 3);
+                __tmp_24_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_24, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+            {
+                CopyOnly::constructor_1(&raw mut __tmp_25, 4);
+                __tmp_25_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_25, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+        }
     });
     Swappable::swap(
         (&mut (*&mut cp).x).bind_lvalue(),
@@ -719,8 +735,24 @@ unsafe fn main_0() -> i32 {
     );
     let mut carr: [CopyOnly; 2] = ZeroInitialization::zero_init();
     {
-        CopyOnly::constructor_1(&raw mut (*&raw mut carr)[0], 5);
-        CopyOnly::constructor_1(&raw mut (*&raw mut carr)[1], 6);
+        let mut __tmp_26: CopyOnly = ZeroInitialization::zero_init();
+        let mut __tmp_26_dtor = None;
+        let mut __tmp_27: CopyOnly = ZeroInitialization::zero_init();
+        let mut __tmp_27_dtor = None;
+        {
+            {
+                CopyOnly::constructor_1(&raw mut __tmp_26, 5);
+                __tmp_26_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_26, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+            {
+                CopyOnly::constructor_1(&raw mut __tmp_27, 6);
+                __tmp_27_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_27, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+        }
     };
     Swappable::swap(
         (&mut carr[(0) as usize]).bind_lvalue(),
@@ -737,8 +769,24 @@ unsafe fn main_0() -> i32 {
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
     assert!(swapped_once_6());
     object!(mp, MovedPair, |mp| {
-        Moved::constructor_1(&raw mut (*mp).x, 3);
-        Moved::constructor_1(&raw mut (*mp).y, 4);
+        let mut __tmp_28: Moved = ZeroInitialization::zero_init();
+        let mut __tmp_28_dtor = None;
+        let mut __tmp_29: Moved = ZeroInitialization::zero_init();
+        let mut __tmp_29_dtor = None;
+        {
+            {
+                Moved::constructor_1(&raw mut __tmp_28, 3);
+                __tmp_28_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_28, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+            {
+                Moved::constructor_1(&raw mut __tmp_29, 4);
+                __tmp_29_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_29, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+        }
     });
     Swappable::swap(
         (&mut (*&mut mp).x).bind_lvalue(),
@@ -748,8 +796,24 @@ unsafe fn main_0() -> i32 {
     assert!(swapped_once_6());
     let mut marr: [Moved; 2] = ZeroInitialization::zero_init();
     {
-        Moved::constructor_1(&raw mut (*&raw mut marr)[0], 5);
-        Moved::constructor_1(&raw mut (*&raw mut marr)[1], 6);
+        let mut __tmp_30: Moved = ZeroInitialization::zero_init();
+        let mut __tmp_30_dtor = None;
+        let mut __tmp_31: Moved = ZeroInitialization::zero_init();
+        let mut __tmp_31_dtor = None;
+        {
+            {
+                Moved::constructor_1(&raw mut __tmp_30, 5);
+                __tmp_30_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_30, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+            {
+                Moved::constructor_1(&raw mut __tmp_31, 6);
+                __tmp_31_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_31, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+            };
+        }
     };
     Swappable::swap(
         (&mut marr[(0) as usize]).bind_lvalue(),
@@ -762,23 +826,23 @@ unsafe fn main_0() -> i32 {
     assert!(swapped_once_6());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut o1: Owner = {
-        let mut __tmp_24: i32;
+        let mut __tmp_32: i32;
         Owner {
             p: Some(Box::new(
                 (*{
-                    __tmp_24 = 1;
-                    &mut __tmp_24
+                    __tmp_32 = 1;
+                    &mut __tmp_32
                 }),
             )),
         }
     };
     let mut o2: Owner = {
-        let mut __tmp_25: i32;
+        let mut __tmp_33: i32;
         Owner {
             p: Some(Box::new(
                 (*{
-                    __tmp_25 = 2;
-                    &mut __tmp_25
+                    __tmp_33 = 2;
+                    &mut __tmp_33
                 }),
             )),
         }

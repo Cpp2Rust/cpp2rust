@@ -115,9 +115,12 @@ fn main_0() -> i32 {
             );
         }
     });
-    object!(__decomp_3, Holder, |__decomp_3| ({
-        Holder::extract(h.as_pointer(), __decomp_3.clone())
-    }));
+    object!(__decomp_3, Holder, |__decomp_3| {
+        let __tmp_2: Value<Holder> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            ({ Holder::extract(h.as_pointer(), __tmp_2.as_pointer()) });
+        }
+    });
     assert!(
         (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue_const()) == 3_usize)
     );

@@ -514,11 +514,18 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
     {
         let mut __tmp_0: Explicit = ZeroInitialization::zero_init();
+        let mut __tmp_1: Explicit = ZeroInitialization::zero_init();
+        let mut __tmp_1_dtor = None;
         let mut __tmp_0_dtor = None;
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
             ({
-                Explicit::constructor_1(&raw mut __tmp_0, 9);
+                {
+                    Explicit::constructor_1(&raw mut __tmp_1, 9);
+                    __tmp_1_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_1, |__p| unsafe {
+                        Destructible::destroy(__p)
+                    }));
+                };
                 __tmp_0_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_0, |__p| unsafe {
                     Destructible::destroy(__p)
                 }));
@@ -613,12 +620,12 @@ unsafe fn main_0() -> i32 {
     );
     object!(o1, Owner::constructor_1());
     {
-        let mut __tmp_1: i32;
+        let mut __tmp_2: i32;
         CxxVector::push_back_rvalue(
             (&mut (*&mut o1).data).bind_lvalue(),
             ({
-                __tmp_1 = 5;
-                &mut __tmp_1
+                __tmp_2 = 5;
+                &mut __tmp_2
             })
             .bind_rvalue(),
         )
@@ -627,11 +634,11 @@ unsafe fn main_0() -> i32 {
     o1.arr[(0) as usize] = 5;
     o1.arr[(1) as usize] = 6;
     {
-        let mut __tmp_2 = { (Box::leak(Box::new(7)) as *mut i32) };
-        o1.p = if __tmp_2.is_null() {
+        let mut __tmp_3 = { (Box::leak(Box::new(7)) as *mut i32) };
+        o1.p = if __tmp_3.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_2))
+            Some(Box::from_raw(__tmp_3))
         }
     };
     object!(o2, Owner, |o2| {
@@ -676,13 +683,13 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object!(c1, Copyable, |c1| {
-        let mut __tmp_3: CxxInitializerList<i32>;
+        let mut __tmp_4: CxxInitializerList<i32>;
         {
             Constructor::constructor(
                 (&raw mut (*c1).data),
                 (({
-                    __tmp_3 = CxxInitializerList::new([1, 2]);
-                    &mut __tmp_3
+                    __tmp_4 = CxxInitializerList::new([1, 2]);
+                    &mut __tmp_4
                 })
                 .bind_parameter_object(),),
             );
@@ -705,11 +712,11 @@ unsafe fn main_0() -> i32 {
     );
     object!(h1, Holder::constructor_1(4));
     {
-        let mut __tmp_4 = { (Box::leak(Box::new(9)) as *mut i32) };
-        h1.p = if __tmp_4.is_null() {
+        let mut __tmp_5 = { (Box::leak(Box::new(9)) as *mut i32) };
+        h1.p = if __tmp_5.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_4))
+            Some(Box::from_raw(__tmp_5))
         }
     };
     object!(h2, Holder, |h2| {
@@ -804,12 +811,12 @@ unsafe fn main_0() -> i32 {
         object!(a3, OutOfLineAssign::constructor_1());
         a1.v = 3;
         {
-            let mut __tmp_5: i32;
+            let mut __tmp_6: i32;
             CxxVector::push_back_rvalue(
                 (&mut (*&mut a1).w).bind_lvalue(),
                 ({
-                    __tmp_5 = 4;
-                    &mut __tmp_5
+                    __tmp_6 = 4;
+                    &mut __tmp_6
                 })
                 .bind_rvalue(),
             )

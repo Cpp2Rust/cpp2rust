@@ -72,9 +72,12 @@ pub unsafe fn matmul_1(
 ) {
     let m1 = (m1.as_ptr() as *mut Option<Box<[Option<Box<[i32]>>]>>);
     let m2 = (m2.as_ptr() as *mut Option<Box<[Option<Box<[i32]>>]>>);
-    object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| matalloc_0(
-        m3, n1, p2, 0,
-    ));
+    object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| {
+        let mut __tmp_3: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init();
+        {
+            matalloc_0(&raw mut __tmp_3, n1, p2, 0);
+        }
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (n1)) {
@@ -141,32 +144,41 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
-    object!(m1, Option<Box<[Option<Box<[i32]>>]>>, |m1| matalloc_0(
-        m1, n, p, 1,
-    ));
-    object!(m2, Option<Box<[Option<Box<[i32]>>]>>, |m2| matalloc_0(
-        m2, p, n, 2,
-    ));
+    object!(m1, Option<Box<[Option<Box<[i32]>>]>>, |m1| {
+        let mut __tmp_4: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init();
+        {
+            matalloc_0(&raw mut __tmp_4, n, p, 1);
+        }
+    });
+    object!(m2, Option<Box<[Option<Box<[i32]>>]>>, |m2| {
+        let mut __tmp_5: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init();
+        {
+            matalloc_0(&raw mut __tmp_5, p, n, 2);
+        }
+    });
     object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| {
-        let mut __tmp_3: Option<Box<[Option<Box<[i32]>>]>>;
-        let mut __tmp_4: Option<Box<[Option<Box<[i32]>>]>>;
-        ({
-            __tmp_3 = m1.take();
-            let _n1: i32 = n;
-            let _p1: i32 = p;
-            __tmp_4 = m2.take();
-            let _n2: i32 = p;
-            let _p2: i32 = n;
-            matmul_1(
-                m3,
-                ParameterObject::bind(&mut __tmp_3),
-                _n1,
-                _p1,
-                ParameterObject::bind(&mut __tmp_4),
-                _n2,
-                _p2,
-            )
-        })
+        let mut __tmp_6: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init();
+        let mut __tmp_7: Option<Box<[Option<Box<[i32]>>]>>;
+        let mut __tmp_8: Option<Box<[Option<Box<[i32]>>]>>;
+        {
+            ({
+                __tmp_7 = m1.take();
+                let _n1: i32 = n;
+                let _p1: i32 = p;
+                __tmp_8 = m2.take();
+                let _n2: i32 = p;
+                let _p2: i32 = n;
+                matmul_1(
+                    &raw mut __tmp_6,
+                    ParameterObject::bind(&mut __tmp_7),
+                    _n1,
+                    _p1,
+                    ParameterObject::bind(&mut __tmp_8),
+                    _n2,
+                    _p2,
+                )
+            });
+        }
     });
     assert!(
         ((*(*m3

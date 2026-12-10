@@ -581,11 +581,18 @@ fn main_0() -> i32 {
     );
     {
         let __tmp_0: Value<Explicit> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_1: Value<Explicit> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_1_dtor = None;
         let mut __tmp_0_dtor = None;
         CxxVector::push_back_rvalue(
             (vec_.as_pointer()).bind_lvalue(),
             ({
-                Explicit::constructor_1(__tmp_0.as_pointer(), 9);
+                {
+                    Explicit::constructor_1(__tmp_1.as_pointer(), 9);
+                    __tmp_1_dtor = Some(std::mem::DropGuard::new(__tmp_1.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                };
                 __tmp_0_dtor = Some(std::mem::DropGuard::new(__tmp_0.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 }));
@@ -709,12 +716,12 @@ fn main_0() -> i32 {
     );
     object!(o1, Owner::constructor_1());
     {
-        let mut __tmp_1: Value<i32>;
+        let mut __tmp_2: Value<i32>;
         CxxVector::push_back_rvalue(
             (field_ptr!(o1.as_pointer(), data)).bind_lvalue(),
             ({
-                __tmp_1 = Rc::new(RefCell::new(5));
-                __tmp_1.as_pointer()
+                __tmp_2 = Rc::new(RefCell::new(5));
+                __tmp_2.as_pointer()
             })
             .bind_rvalue(),
         )
@@ -752,13 +759,13 @@ fn main_0() -> i32 {
             && (({ (*o2.borrow()).p.clone() }.as_pointer()).is_null())
     );
     object!(c1, Copyable, |c1| {
-        let mut __tmp_2: Value<CxxInitializerList<i32>>;
+        let mut __tmp_3: Value<CxxInitializerList<i32>>;
         {
             Constructor::constructor(
                 (field_ptr!(c1.clone(), data)),
                 (({
-                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
-                    __tmp_2.as_pointer()
+                    __tmp_3 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+                    __tmp_3.as_pointer()
                 })
                 .bind_parameter_object(),),
             );
@@ -895,12 +902,12 @@ fn main_0() -> i32 {
         object!(a3, OutOfLineAssign::constructor_1());
         (*a1.borrow_mut()).v = 3;
         {
-            let mut __tmp_3: Value<i32>;
+            let mut __tmp_4: Value<i32>;
             CxxVector::push_back_rvalue(
                 (field_ptr!(a1.as_pointer(), w)).bind_lvalue(),
                 ({
-                    __tmp_3 = Rc::new(RefCell::new(4));
-                    __tmp_3.as_pointer()
+                    __tmp_4 = Rc::new(RefCell::new(4));
+                    __tmp_4.as_pointer()
                 })
                 .bind_rvalue(),
             )
