@@ -49,7 +49,7 @@ pub unsafe fn test_0() {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_0: p2_push_back_nothrow_move_Element  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(
@@ -60,7 +60,7 @@ pub unsafe fn test_0() {
         )
     };
     {
-        temporary!(__tmp_1: p2_push_back_nothrow_move_Element  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(
@@ -123,7 +123,7 @@ pub unsafe fn test_1() {
         |v| DefaultConstructible::default_constructor((v))
     );
     {
-        temporary!(__tmp_2: p2_push_back_throwing_move_copyable_Element  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: p2_push_back_throwing_move_copyable_Element = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(
@@ -134,7 +134,7 @@ pub unsafe fn test_1() {
         )
     };
     {
-        temporary!(__tmp_3: p2_push_back_throwing_move_copyable_Element  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: p2_push_back_throwing_move_copyable_Element = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(
@@ -184,7 +184,7 @@ pub unsafe fn test_2() {
         |v| DefaultConstructible::default_constructor((v))
     );
     {
-        temporary!(__tmp_4: p2_push_back_throwing_move_not_copyable_Element  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: p2_push_back_throwing_move_not_copyable_Element = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(
@@ -195,7 +195,7 @@ pub unsafe fn test_2() {
         )
     };
     {
-        temporary!(__tmp_5: p2_push_back_throwing_move_not_copyable_Element  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: p2_push_back_throwing_move_not_copyable_Element = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(

@@ -73,7 +73,7 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     {
-        temporary!(__tmp_3: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             out = match (
                 (temporary!(__tmp_3, temporary_1(&raw mut __tmp_3, &mut calls,))
@@ -166,8 +166,8 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
     );
     {
-        temporary!(__tmp_8: Vec<libc::c_char>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             out = match ((temporary!(
                 __tmp_6 = match ((temporary!(
@@ -260,8 +260,8 @@ unsafe fn main_0() -> i32 {
         ((*text.value).as_ptr()),
     );
     object!(strings, CxxVector<Vec<libc::c_char>>, |strings| {
-        temporary!(__tmp_11: [ Vec<libc::c_char> ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: CxxInitializerList<Vec<libc::c_char>>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: CxxInitializerList<Vec<libc::c_char>> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (strings),
             ((temporary!(

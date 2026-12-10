@@ -382,7 +382,7 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     {
-        temporary!(__tmp_0: Partial  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Partial = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_0, Partial::constructor_1(&raw mut __tmp_0, 9, 900));
             assign!(a = __tmp_0)
@@ -459,7 +459,7 @@ unsafe fn main_0() -> i32 {
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
     {
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut e1).w).bind_lvalue(),
             (temporary!(__tmp_1 = 5)).bind_rvalue(),
@@ -474,7 +474,7 @@ unsafe fn main_0() -> i32 {
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
     {
-        temporary!(__tmp_2: Swapped  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Swapped = ZeroInitialization::zero_init());
         ({
             temporary!(
                 __tmp_2,

@@ -144,7 +144,6 @@ pub fn operators_unsafe(input: TokenStream) -> TokenStream {
     operators::expand(input, true)
 }
 
-//     temporary!(t: T);               // let mut t: T;
 //     temporary!(t: T = init);        // let mut t: T = init;
 //     temporary!(t, construct);       // { construct; t.as_pointer() }
 //     temporary!(t = value);          // { t = value; t.as_pointer() }
@@ -152,9 +151,9 @@ pub fn operators_unsafe(input: TokenStream) -> TokenStream {
 //     temporary_unsafe!(t, construct);  // { construct; &mut t }
 //     temporary_unsafe!(t = value);     // { t = value; &mut t }
 //
-// A C++ temporary object t. Its storage is
-// declared at the start of the full-expression, with a guard that destroys t
-// at the end of the full-expression if t was constructed. t is constructed, in
+// A C++ temporary object t. Its storage is declared at the start of the
+// full-expression, with a guard that destroys t at the end of the
+// full-expression if t was constructed. t is constructed, in
 // its storage or by assignment, where C++ evaluates it, which arms the guard.
 
 #[proc_macro]

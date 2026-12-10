@@ -72,7 +72,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_2: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_2: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_1: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
@@ -86,7 +86,7 @@ fn main_0() -> i32 {
         )
     });
     object!(h, Holder, |h| {
-        temporary!(__tmp_4: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_4: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_3: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (field_ptr!(h.clone(), ref_)).write(v.as_pointer());

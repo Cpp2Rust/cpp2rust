@@ -158,7 +158,7 @@ thread_local!(
         let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_7: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_7: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_10: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -226,11 +226,13 @@ thread_local!(
 );
 thread_local!(
     pub static mapped_selected_12: Value<usize> = {
-        temporary!(__tmp_13: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __static: Value<usize> = Rc::new(RefCell::new(
                 (({
-                    temporary!(__tmp_13 = Rc::new(RefCell::new(right_11.with(|rc| *rc.borrow()))));
+                    temporary!(
+                        __tmp_13 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
+                    );
                     (if LessThanComparable::is_less(
                         __tmp_13.as_pointer().clone().bind_lvalue_const(),
                         left_10.with(|v| v.as_pointer()).clone().bind_lvalue_const(),
@@ -254,11 +256,13 @@ pub fn get_13() -> usize {
 }
 thread_local!(
     static value_14: Value<usize> = {
-        temporary!(__tmp_14: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_14: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __static: Value<usize> = Rc::new(RefCell::new(
                 (({
-                    temporary!(__tmp_14 = Rc::new(RefCell::new(right_11.with(|rc| *rc.borrow()))));
+                    temporary!(
+                        __tmp_14 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
+                    );
                     (if LessThanComparable::is_less(
                         left_10.with(|v| v.as_pointer()).clone().bind_lvalue_const(),
                         __tmp_14.as_pointer().clone().bind_lvalue_const(),
@@ -297,7 +301,7 @@ thread_local!(
         let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_19: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_15: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_15: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_22: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_20: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

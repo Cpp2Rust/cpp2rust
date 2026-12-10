@@ -290,7 +290,7 @@ pub fn test_20() {
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (values.clone()),

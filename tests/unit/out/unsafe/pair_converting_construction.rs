@@ -207,14 +207,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut widened: (i64, u32) = {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         (((*temporary!(__tmp_0 = -1_i32)) as i64), 2_u32)
     };
     assert!(((widened.0) == (-1_i64)));
     assert!(((widened.1) == (2_u32)));
     let mut from_ints: (Celsius, Celsius) = {
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         (
             {
                 let mut __v: Celsius = ZeroInitialization::zero_init();
@@ -238,7 +238,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
     object!(from_moved_pair, (i64, f64), |from_moved_pair| {
-        temporary!(__tmp_4: (i32, i32)  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_4 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_3,) => {
                 {
@@ -285,8 +285,8 @@ unsafe fn main_0() -> i32 {
     assert!(((from_operator_pair.0) == (8)));
     assert!(((from_operator_pair.1) == (9)));
     let mut celsius: (Celsius, Celsius) = {
-        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
         (
             {
                 let mut __v: Celsius = ZeroInitialization::zero_init();
@@ -317,7 +317,7 @@ unsafe fn main_0() -> i32 {
         from_moved_record_pair,
         (Label, Owner),
         |from_moved_record_pair| {
-            temporary!(__tmp_8: (Celsius, Celsius)  = ZeroInitialization::zero_init());
+            temporary!(__tmp_8: (Celsius, Celsius) = ZeroInitialization::zero_init());
             match ((temporary!(
                 __tmp_8 = (
                     {
@@ -373,7 +373,7 @@ unsafe fn main_0() -> i32 {
         from_moved_by_value_pair,
         (Holder, Holder),
         |from_moved_by_value_pair| {
-            temporary!(__tmp_10: (Celsius, Celsius)  = ZeroInitialization::zero_init());
+            temporary!(__tmp_10: (Celsius, Celsius) = ZeroInitialization::zero_init());
             match ((temporary!(
                 __tmp_10 = (
                     {
@@ -462,7 +462,7 @@ unsafe fn main_0() -> i32 {
     assert!(((assigned.0.value) == (10)));
     assert!(((assigned.1) == (6_i64)));
     {
-        temporary!(__tmp_12: (i32, i32)  = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_12 = (7, 8)) as *mut (i32, i32)),) {
             (__tmp_11,) => {
                 {

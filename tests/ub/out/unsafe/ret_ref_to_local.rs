@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0() -> *const i32 {
     return {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_0 = 5)
     };
 }

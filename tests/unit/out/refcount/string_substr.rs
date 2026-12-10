@@ -199,7 +199,7 @@ fn main_0() -> i32 {
         { (*text.borrow()).value.clone() }.decay()
     );
     object!(strings, CxxVector<Vec<i8>>, |strings| {
-        temporary!(__tmp_9: Value<Box<[ Vec<i8> ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_9: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_8: Value<CxxInitializerList<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (strings.clone()),

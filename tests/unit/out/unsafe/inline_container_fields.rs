@@ -90,7 +90,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
                 (*CxxVector::element((&mut (*s).elems).bind_lvalue(), (i as usize))).hist
                     [(i) as usize] = ((10) * (i));
                 {
-                    temporary!(__tmp_0: i16  = ZeroInitialization::zero_init());
+                    temporary!(__tmp_0: i16 = ZeroInitialization::zero_init());
                     CxxVector::resize_value(
                         (&mut (*&mut *CxxVector::element(
                             (&mut (*s).elems).bind_lvalue(),
@@ -107,9 +107,9 @@ pub unsafe fn fill_1(mut s: *mut State) {
         }
     }
     {
-        temporary!(__tmp_3: [ i32 ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: CxxVector<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: [ i32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*s).rows).bind_lvalue(),
             (temporary!(
@@ -453,7 +453,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_va =
         std::mem::DropGuard::new(&raw mut va, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut va[(0_usize)]).bind_lvalue(),
             (temporary!(__tmp_4 = 1)).bind_rvalue(),

@@ -47,15 +47,15 @@ pub unsafe fn note_3(mut v: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) += v;
 }
 pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
-    temporary!(__tmp_0: Pair  = ZeroInitialization::zero_init());
+    temporary!(__tmp_0: Pair = ZeroInitialization::zero_init());
     let field: *const i32 = &(*(temporary!(__tmp_0 = make_pair_1()))).y;
-    temporary!(__tmp_1: Nested  = ZeroInitialization::zero_init());
+    temporary!(__tmp_1: Nested = ZeroInitialization::zero_init());
     let nested: *const i32 = &(*(temporary!(__tmp_1 = make_nested_2()))).p.x;
-    temporary!(__tmp_2: Pair  = ZeroInitialization::zero_init());
+    temporary!(__tmp_2: Pair = ZeroInitialization::zero_init());
     let element: *const i32 = &(*(temporary!(__tmp_2 = make_pair_1()))).arr[(1) as usize];
-    temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
+    temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
     let chosen: *const i32 = {
-        temporary!(__tmp_4: Pair  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Pair = ZeroInitialization::zero_init());
         temporary!(
             __tmp_3 = if c {
                 (*temporary!(__tmp_4 = make_pair_1())).x
@@ -64,12 +64,12 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
             }
         )
     };
-    temporary!(__tmp_5: Pair  = ZeroInitialization::zero_init());
+    temporary!(__tmp_5: Pair = ZeroInitialization::zero_init());
     let comma: *const i32 = &(*({
         note_3(10);
         &mut (*temporary!(__tmp_5 = make_pair_1())).x
     }));
-    temporary!(__tmp_6: Pair  = ZeroInitialization::zero_init());
+    temporary!(__tmp_6: Pair = ZeroInitialization::zero_init());
     let rvalue: *const i32 = &(*(temporary!(__tmp_6 = make_pair_1()))).y;
     assert!(((*field) == (2)));
     assert!(((*nested) == (1)));

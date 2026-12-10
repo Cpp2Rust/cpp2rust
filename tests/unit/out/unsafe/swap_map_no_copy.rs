@@ -315,8 +315,8 @@ unsafe fn main_0() -> i32 {
     let _dtor_m1 =
         std::mem::DropGuard::new(&raw mut m1, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_0: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_0, Tracked::constructor_2(&raw mut __tmp_0, 10));
             assign!(
@@ -326,8 +326,8 @@ unsafe fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_2: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_2, Tracked::constructor_2(&raw mut __tmp_2, 20));
             assign!(
@@ -340,8 +340,8 @@ unsafe fn main_0() -> i32 {
     let _dtor_m2 =
         std::mem::DropGuard::new(&raw mut m2, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_4: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_4, Tracked::constructor_2(&raw mut __tmp_4, 30));
             assign!(
@@ -352,8 +352,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         Swappable::swap(
             (&mut (*m1
                 .subscript_move(temporary!(__tmp_6 = 1), || <Tracked>::default_constructed())))
@@ -364,8 +364,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
         assert!(
             (((*m1.subscript_move(temporary!(__tmp_8 = 1), || <Tracked>::default_constructed()))
                 .v)
@@ -379,7 +379,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap((&mut m1).bind_lvalue(), (&mut m2).bind_lvalue());
     {
-        temporary!(__tmp_10: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
         assert!(
             ((m1.len()) == (1_usize))
                 && (((*m1.subscript_move(temporary!(__tmp_10 = 3), || {
@@ -389,8 +389,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_11: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
         assert!(
             (((m2.len()) == (2_usize))
                 && (((*m2.subscript_move(temporary!(__tmp_11 = 1), || {
@@ -425,7 +425,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_))
     });
     {
-        temporary!(__tmp_13: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -441,7 +441,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_14: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -520,7 +520,7 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor((grid), (2_usize,))
     });
     {
-        temporary!(__tmp_15: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -536,7 +536,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_16: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -552,7 +552,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_17: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -610,8 +610,8 @@ unsafe fn main_0() -> i32 {
     let _dtor_maps =
         std::mem::DropGuard::new(&raw mut maps, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_18: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_19: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_18, Tracked::constructor_2(&raw mut __tmp_18, 1));
             assign!(
@@ -622,8 +622,8 @@ unsafe fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_20: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_21: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: i32 = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_20, Tracked::constructor_2(&raw mut __tmp_20, 2));
             assign!(
@@ -638,7 +638,7 @@ unsafe fn main_0() -> i32 {
         (&mut maps[(1) as usize]).bind_lvalue(),
     );
     {
-        temporary!(__tmp_22: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: i32 = ZeroInitialization::zero_init());
         assert!(
             ((maps[(0) as usize].len()) == (1_usize))
                 && (((*maps[(0) as usize].subscript_move(temporary!(__tmp_22 = 2), || {
@@ -648,7 +648,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_23: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
         assert!(
             ((maps[(1) as usize].len()) == (1_usize))
                 && (((*maps[(1) as usize].subscript_move(temporary!(__tmp_23 = 1), || {
@@ -728,7 +728,7 @@ unsafe fn main_0() -> i32 {
     assert!(swapped_once_6());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut o1: Owner = {
-        temporary!(__tmp_24: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
         Owner {
             p: Some(Box::new((*temporary!(__tmp_24 = 1)))),
         }
@@ -736,7 +736,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_o1 =
         std::mem::DropGuard::new(&raw mut o1, |__p| unsafe { Destructible::destroy(__p) });
     let mut o2: Owner = {
-        temporary!(__tmp_25: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
         Owner {
             p: Some(Box::new((*temporary!(__tmp_25 = 2)))),
         }

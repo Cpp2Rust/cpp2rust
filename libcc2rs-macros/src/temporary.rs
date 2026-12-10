@@ -11,7 +11,7 @@ enum Temporary {
     Storage {
         name: Ident,
         ty: Box<Type>,
-        init: Option<Box<Expr>>,
+        init: Box<Expr>,
     },
     Construct {
         name: Ident,
@@ -29,12 +29,8 @@ impl Parse for Temporary {
         if input.peek(Token![:]) {
             input.parse::<Token![:]>()?;
             let ty = input.parse()?;
-            let init = if input.peek(Token![=]) {
-                input.parse::<Token![=]>()?;
-                Some(input.parse()?)
-            } else {
-                None
-            };
+            input.parse::<Token![=]>()?;
+            let init = input.parse()?;
             return Ok(Temporary::Storage { name, ty, init });
         }
         if input.peek(Token![,]) {
@@ -77,9 +73,8 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     match temporary {
         Temporary::Storage { name, ty, init } => {
             let dtor = format_ident!("{}_dtor", name, span = name.span());
-            let init = init.map(|init| quote!(= #init));
             quote! {
-                let mut #name: #ty #init;
+                let mut #name: #ty = #init;
                 let mut #dtor = ::core::option::Option::None;
             }
         }

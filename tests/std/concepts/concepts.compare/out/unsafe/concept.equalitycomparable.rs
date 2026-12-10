@@ -85,7 +85,7 @@ operators!(
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         assert!(
             ({
                 temporary!(__tmp_0 = 3);
@@ -94,7 +94,7 @@ pub unsafe fn test_2() {
         )
     };
     {
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         assert!(
             ({
                 temporary!(__tmp_1 = 3);
@@ -103,7 +103,7 @@ pub unsafe fn test_2() {
         )
     };
     {
-        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         assert!(
             !({
                 temporary!(__tmp_2 = 4);
@@ -112,7 +112,7 @@ pub unsafe fn test_2() {
         )
     };
     {
-        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         assert!(
             !({
                 temporary!(__tmp_3 = 4);
@@ -151,8 +151,8 @@ operators!(
 );
 pub unsafe fn test_3() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
-        temporary!(__tmp_5: [ p1_different_types_Meters ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: CxxInitializerList<p1_different_types_Meters>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: [ p1_different_types_Meters ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: CxxInitializerList<p1_different_types_Meters> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (lengths),
             ((temporary!(
@@ -171,7 +171,7 @@ pub unsafe fn test_3() {
         )
     });
     let mut found: RandomAccessIterator<p1_different_types_Meters> = {
-        temporary!(__tmp_9: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
         match (
             { CxxVector::begin((&mut lengths).bind_lvalue()) },
             { CxxVector::end((&mut lengths).bind_lvalue()) },
@@ -195,7 +195,7 @@ pub unsafe fn test_3() {
         }
     };
     {
-        temporary!(__tmp_10: RandomAccessIterator<p1_different_types_Meters>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         assert!(NotEqualComparable::is_not_equal(
             (&mut found).bind_lvalue_const(),
             (temporary!(__tmp_10 = CxxVector::end((&mut lengths).bind_lvalue())))
@@ -206,9 +206,9 @@ pub unsafe fn test_3() {
         (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
     );
     {
-        temporary!(__tmp_15: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_11: RandomAccessIterator<p1_different_types_Meters>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: RandomAccessIterator<p1_different_types_Meters>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_11 = match (

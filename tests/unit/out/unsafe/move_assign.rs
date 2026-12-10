@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (2)));
     assert!(((b.v) == (0)));
     {
-        temporary!(__tmp_0: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_0, MoveOnly::constructor_1(&raw mut __tmp_0, 3));
             assign!(b = RvalueRef(__tmp_0))
@@ -95,7 +95,7 @@ unsafe fn main_0() -> i32 {
     assign!(c = RvalueRef((*assign!(a = RvalueRef(b)))));
     assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
     {
-        temporary!(__tmp_1: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: MoveOnly = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_1, MoveOnly::constructor_1(&raw mut __tmp_1, 5));
             assign!(a = RvalueRef(__tmp_1))
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((a.v) == (5)));
     {
-        temporary!(__tmp_2: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: MoveOnly = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_2, make_0(&raw mut __tmp_2, 6,));
             assign!(a = RvalueRef(__tmp_2))
@@ -119,7 +119,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_))
     });
     {
-        temporary!(__tmp_3: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: MoveOnly = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
             (temporary!(__tmp_3, MoveOnly::constructor_1(&raw mut __tmp_3, 7))).bind_rvalue(),

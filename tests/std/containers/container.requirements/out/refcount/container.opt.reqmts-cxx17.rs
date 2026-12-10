@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     object!(a, CxxVector<i32>, |a| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (a.clone()),
@@ -22,7 +22,7 @@ pub fn test_0() {
         )
     });
     object!(b, CxxVector<i32>, |b| {
-        temporary!(__tmp_3: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (b.clone()),
@@ -36,7 +36,7 @@ pub fn test_0() {
         )
     });
     object!(c, CxxVector<i32>, |c| {
-        temporary!(__tmp_5: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_4: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (c.clone()),
@@ -87,7 +87,7 @@ operators!(
 );
 pub fn test_1() {
     object!(a, CxxVector<ordering_Key>, |a| {
-        temporary!(__tmp_7: Value<Box<[ ordering_Key ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_7: Value<Box<[ ordering_Key ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_6: Value<CxxInitializerList<ordering_Key> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (a.clone()),
@@ -107,7 +107,7 @@ pub fn test_1() {
         )
     });
     object!(b, CxxVector<ordering_Key>, |b| {
-        temporary!(__tmp_9: Value<Box<[ ordering_Key ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_9: Value<Box<[ ordering_Key ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_8: Value<CxxInitializerList<ordering_Key> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (b.clone()),
@@ -127,7 +127,7 @@ pub fn test_1() {
         )
     });
     object!(c, CxxVector<ordering_Key>, |c| {
-        temporary!(__tmp_11: Value<Box<[ ordering_Key ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_11: Value<Box<[ ordering_Key ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_10: Value<CxxInitializerList<ordering_Key> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (c.clone()),
@@ -195,7 +195,7 @@ pub fn test_1() {
 }
 pub fn test_2() {
     object!(a, CxxVector<f64>, |a| {
-        temporary!(__tmp_13: Value<Box<[ f64 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_13: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_12: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (a.clone()),
@@ -212,7 +212,7 @@ pub fn test_2() {
         )
     });
     object!(b, CxxVector<f64>, |b| {
-        temporary!(__tmp_15: Value<Box<[ f64 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_15: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_14: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (b.clone()),

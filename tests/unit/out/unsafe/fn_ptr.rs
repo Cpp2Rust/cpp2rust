@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
     assert!(((m) == (42_usize)));
     assert!(((call_fn_5(Some(ret_size_4), 3,)) == (8_usize)));
     object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
-        temporary!(__tmp_0: Option<unsafe fn(bool ,) -> u64 >  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Option<unsafe fn(bool ,) -> u64 > = ZeroInitialization::zero_init());
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh,
             LvalueRef::bind(temporary!(
@@ -120,7 +120,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) == (5)));
     let mut pf: Option<unsafe fn(ParameterObject<(i32, i32)>) -> i32> = Some(pair_sum_9);
     {
-        temporary!(__tmp_1: (i32, i32)  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_1 = (1, 2));
@@ -131,7 +131,7 @@ unsafe fn main_0() -> i32 {
     let mut sf: Option<unsafe fn(ParameterObject<Vec<libc::c_char>>) -> usize> =
         Some(string_size_10);
     {
-        temporary!(__tmp_2: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(
@@ -147,9 +147,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> = Some(vector_sum_11);
     {
-        temporary!(__tmp_5: [ i32 ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: CxxVector<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: [ i32 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(

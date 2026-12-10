@@ -55,7 +55,7 @@ pub unsafe fn test_0() {
         DefaultConstructible::default_constructor((longs))
     });
     {
-        temporary!(__tmp_0: RandomAccessIterator<i64>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
         CxxVector::insert_iterators(
             (&mut longs).bind_lvalue(),
             {
@@ -107,7 +107,7 @@ pub unsafe fn test_1() {
         DefaultConstructible::default_constructor((ints))
     });
     {
-        temporary!(__tmp_1: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         CxxVector::insert_iterators(
             (&mut ints).bind_lvalue(),
             {

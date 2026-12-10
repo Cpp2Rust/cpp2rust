@@ -747,7 +747,7 @@ fn main_0() -> i32 {
             && (({ (*o2.borrow()).p.clone() }.as_pointer()).is_null())
     );
     object!(c1, Copyable, |c1| {
-        temporary!(__tmp_3: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             Constructor::constructor(

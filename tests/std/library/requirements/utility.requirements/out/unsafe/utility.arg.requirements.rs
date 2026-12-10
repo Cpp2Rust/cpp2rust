@@ -35,8 +35,8 @@ pub unsafe fn test_0() {
         tickets,
         CxxVector<table28_equal_operator_Ticket>,
         |tickets| {
-            temporary!(__tmp_1: [ table28_equal_operator_Ticket ; 5]  = ZeroInitialization::zero_init());
-            temporary!(__tmp_0: CxxInitializerList<table28_equal_operator_Ticket>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_1: [ table28_equal_operator_Ticket ; 5] = ZeroInitialization::zero_init());
+            temporary!(__tmp_0: CxxInitializerList<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
             Constructor::constructor(
                 (tickets),
                 ((temporary!(
@@ -58,8 +58,8 @@ pub unsafe fn test_0() {
         }
     );
     {
-        temporary!(__tmp_6: table28_equal_operator_Ticket  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: RandomAccessIterator<table28_equal_operator_Ticket>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: table28_equal_operator_Ticket = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
@@ -98,9 +98,9 @@ pub unsafe fn test_0() {
         )
     };
     {
-        temporary!(__tmp_11: table28_equal_operator_Ticket  = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: RandomAccessIterator<table28_equal_operator_Ticket>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: RandomAccessIterator<table28_equal_operator_Ticket>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: table28_equal_operator_Ticket = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_7 = match (
@@ -174,7 +174,7 @@ pub unsafe fn test_0() {
     );
     PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     {
-        temporary!(__tmp_15: RandomAccessIterator<table28_equal_operator_Ticket>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(NotEqualComparable::is_not_equal(
             (&mut last).bind_lvalue_const(),
             (temporary!(__tmp_15 = CxxVector::end((&mut tickets).bind_lvalue())))
@@ -183,7 +183,7 @@ pub unsafe fn test_0() {
     };
     PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     {
-        temporary!(__tmp_16: RandomAccessIterator<table28_equal_operator_Ticket>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (&mut last).bind_lvalue_const(),
             (temporary!(__tmp_16 = CxxVector::end((&mut tickets).bind_lvalue())))
@@ -264,7 +264,7 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            temporary!(__tmp_17: table28_result_convertible_to_bool_Truth  = ZeroInitialization::zero_init());
+            temporary!(__tmp_17: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
             table28_result_convertible_to_bool_Truth::to_bool(
                 &(*(temporary!(
                     __tmp_17 = table28_result_convertible_to_bool_Ticket::operator_eq(
@@ -304,7 +304,7 @@ operators!(
     },
     is_equal = |__lhs, __rhs| {
         {
-            temporary!(__tmp_18: table28_result_convertible_to_bool_Truth  = ZeroInitialization::zero_init());
+            temporary!(__tmp_18: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
             table28_result_convertible_to_bool_Truth::to_bool(
                 &(*(temporary!(
                     __tmp_18 = table28_result_convertible_to_bool_Badge::operator_eq(
@@ -321,8 +321,8 @@ pub unsafe fn test_1() {
         tickets,
         CxxVector<table28_result_convertible_to_bool_Ticket>,
         |tickets| {
-            temporary!(__tmp_20: [ table28_result_convertible_to_bool_Ticket ; 3]  = ZeroInitialization::zero_init());
-            temporary!(__tmp_19: CxxInitializerList<table28_result_convertible_to_bool_Ticket>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_20: [ table28_result_convertible_to_bool_Ticket ; 3] = ZeroInitialization::zero_init());
+            temporary!(__tmp_19: CxxInitializerList<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
             Constructor::constructor(
                 (tickets),
                 ((temporary!(
@@ -343,8 +343,8 @@ pub unsafe fn test_1() {
         }
     );
     {
-        temporary!(__tmp_25: table28_result_convertible_to_bool_Ticket  = ZeroInitialization::zero_init());
-        temporary!(__tmp_21: RandomAccessIterator<table28_result_convertible_to_bool_Ticket>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: table28_result_convertible_to_bool_Ticket = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
@@ -385,9 +385,9 @@ pub unsafe fn test_1() {
         )
     };
     {
-        temporary!(__tmp_30: table28_result_convertible_to_bool_Ticket  = ZeroInitialization::zero_init());
-        temporary!(__tmp_26: RandomAccessIterator<table28_result_convertible_to_bool_Ticket>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: RandomAccessIterator<table28_result_convertible_to_bool_Ticket>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_30: table28_result_convertible_to_bool_Ticket = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_26 = match (
@@ -424,8 +424,8 @@ pub unsafe fn test_1() {
         badges,
         CxxVector<table28_result_convertible_to_bool_Badge>,
         |badges| {
-            temporary!(__tmp_33: [ table28_result_convertible_to_bool_Badge ; 3]  = ZeroInitialization::zero_init());
-            temporary!(__tmp_32: CxxInitializerList<table28_result_convertible_to_bool_Badge>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_33: [ table28_result_convertible_to_bool_Badge ; 3] = ZeroInitialization::zero_init());
+            temporary!(__tmp_32: CxxInitializerList<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
             Constructor::constructor(
                 (badges),
                 ((temporary!(
@@ -446,8 +446,8 @@ pub unsafe fn test_1() {
         }
     );
     {
-        temporary!(__tmp_38: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_34: RandomAccessIterator<table28_result_convertible_to_bool_Badge>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_38: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_34: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
@@ -484,9 +484,9 @@ pub unsafe fn test_1() {
         )
     };
     {
-        temporary!(__tmp_43: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_39: RandomAccessIterator<table28_result_convertible_to_bool_Badge>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_44: RandomAccessIterator<table28_result_convertible_to_bool_Badge>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_43: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_39: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
+        temporary!(__tmp_44: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_39 = match (
@@ -588,8 +588,8 @@ pub unsafe fn test_3() {
         versions,
         CxxVector<table29_member_operator_Version>,
         |versions| {
-            temporary!(__tmp_46: [ table29_member_operator_Version ; 3]  = ZeroInitialization::zero_init());
-            temporary!(__tmp_45: CxxInitializerList<table29_member_operator_Version>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_46: [ table29_member_operator_Version ; 3] = ZeroInitialization::zero_init());
+            temporary!(__tmp_45: CxxInitializerList<table29_member_operator_Version> = ZeroInitialization::zero_init());
             Constructor::constructor(
                 (versions),
                 ((temporary!(
@@ -654,7 +654,7 @@ pub unsafe fn test_3() {
             && (((*CxxVector::element((&mut versions).bind_lvalue(), 2_usize)).minor) == (1))
     );
     {
-        temporary!(__tmp_48: RandomAccessIterator<table29_member_operator_Version>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_48: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(
@@ -710,7 +710,7 @@ pub unsafe fn test_3() {
     (*downloads.subscript(&new_version, || 0_i32)) += 1;
     assert!(((downloads.len()) == (2_usize)));
     {
-        temporary!(__tmp_51: BidirectionalIterator<(table29_member_operator_Version, i32)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_51: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_51 = downloads.begin())).bind_lvalue_const()
@@ -877,8 +877,8 @@ operators!(
 );
 pub unsafe fn test_5() {
     {
-        temporary!(__tmp_52: table29_other_operator_shapes_Weight  = ZeroInitialization::zero_init());
-        temporary!(__tmp_53: table29_other_operator_shapes_Weight  = ZeroInitialization::zero_init());
+        temporary!(__tmp_52: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
+        temporary!(__tmp_53: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_52 = table29_other_operator_shapes_Weight { grams: 3 });
@@ -898,8 +898,8 @@ pub unsafe fn test_5() {
         )
     };
     {
-        temporary!(__tmp_54: table29_other_operator_shapes_Height  = ZeroInitialization::zero_init());
-        temporary!(__tmp_55: table29_other_operator_shapes_Height  = ZeroInitialization::zero_init());
+        temporary!(__tmp_54: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
+        temporary!(__tmp_55: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_54 = table29_other_operator_shapes_Height { millimeters: 30 });
@@ -919,8 +919,8 @@ pub unsafe fn test_5() {
         )
     };
     {
-        temporary!(__tmp_56: table29_other_operator_shapes_Depth  = ZeroInitialization::zero_init());
-        temporary!(__tmp_57: table29_other_operator_shapes_Depth  = ZeroInitialization::zero_init());
+        temporary!(__tmp_56: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
+        temporary!(__tmp_57: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_56 = table29_other_operator_shapes_Depth { millimeters: 7 });
@@ -940,8 +940,8 @@ pub unsafe fn test_5() {
         )
     };
     {
-        temporary!(__tmp_58: table29_other_operator_shapes_Length  = ZeroInitialization::zero_init());
-        temporary!(__tmp_59: table29_other_operator_shapes_Length  = ZeroInitialization::zero_init());
+        temporary!(__tmp_58: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
+        temporary!(__tmp_59: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_58 = table29_other_operator_shapes_Length { meters: 2 });
@@ -1034,7 +1034,7 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            temporary!(__tmp_60: table29_result_convertible_to_bool_Truth  = ZeroInitialization::zero_init());
+            temporary!(__tmp_60: table29_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
             table29_result_convertible_to_bool_Truth::to_bool(
                 &(*(temporary!(
                     __tmp_60 = table29_result_convertible_to_bool_Priority::operator_lt(
@@ -1048,8 +1048,8 @@ operators!(
 );
 pub unsafe fn test_6() {
     {
-        temporary!(__tmp_61: table29_result_convertible_to_bool_Priority  = ZeroInitialization::zero_init());
-        temporary!(__tmp_62: table29_result_convertible_to_bool_Priority  = ZeroInitialization::zero_init());
+        temporary!(__tmp_61: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
+        temporary!(__tmp_62: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_61 = table29_result_convertible_to_bool_Priority { level: 2 });
@@ -1069,8 +1069,8 @@ pub unsafe fn test_6() {
         )
     };
     {
-        temporary!(__tmp_63: table29_result_convertible_to_bool_Priority  = ZeroInitialization::zero_init());
-        temporary!(__tmp_64: table29_result_convertible_to_bool_Priority  = ZeroInitialization::zero_init());
+        temporary!(__tmp_63: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
+        temporary!(__tmp_64: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_63 = table29_result_convertible_to_bool_Priority { level: 2 });
@@ -1093,8 +1093,8 @@ pub unsafe fn test_6() {
         priorities,
         CxxVector<table29_result_convertible_to_bool_Priority>,
         |priorities| {
-            temporary!(__tmp_66: [ table29_result_convertible_to_bool_Priority ; 3]  = ZeroInitialization::zero_init());
-            temporary!(__tmp_65: CxxInitializerList<table29_result_convertible_to_bool_Priority>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_66: [ table29_result_convertible_to_bool_Priority ; 3] = ZeroInitialization::zero_init());
+            temporary!(__tmp_65: CxxInitializerList<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
             Constructor::constructor(
                 (priorities),
                 ((temporary!(
@@ -1151,7 +1151,7 @@ pub unsafe fn test_6() {
     assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), 1_usize)).level) == (3)));
     assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), 2_usize)).level) == (5)));
     {
-        temporary!(__tmp_68: RandomAccessIterator<table29_result_convertible_to_bool_Priority>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_68: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(

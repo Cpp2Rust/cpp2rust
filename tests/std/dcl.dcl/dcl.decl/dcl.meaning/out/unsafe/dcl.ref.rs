@@ -60,7 +60,7 @@ pub unsafe fn test_6() {
     let mut x: i32 = 4;
     assert!(((take_5(&mut x,)) == (4)));
     {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0 = 11);

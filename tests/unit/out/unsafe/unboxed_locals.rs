@@ -147,7 +147,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (vec_),
             (3_usize, (temporary!(__tmp_0 = 1)).bind_lvalue_const()),
@@ -165,7 +165,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut high: i32 = 3;
     let mut low: i32 = {
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_1 = 2);
             (*{
@@ -181,7 +181,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((low) == (2)));
     object!(by_ref, CxxVector<i32>, |by_ref| {
-        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (by_ref),
             (2_usize, (temporary!(__tmp_2 = 3)).bind_lvalue_const()),
@@ -189,7 +189,7 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((total_2(&by_ref,)) == (6)));
     object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
-        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (elem_ptr),
             (2_usize, (temporary!(__tmp_3 = 0)).bind_lvalue_const()),
@@ -201,7 +201,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*CxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
     object!(data, CxxVector<i32>, |data| {
-        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (data),
             (2_usize, (temporary!(__tmp_4 = 0)).bind_lvalue_const()),

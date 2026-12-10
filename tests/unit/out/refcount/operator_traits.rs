@@ -129,7 +129,7 @@ fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!((w.v == 2));
     object!(lts, CxxVector<Lt>, |lts| {
-        temporary!(__tmp_1: Value<Box<[ Lt ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_1: Value<Box<[ Lt ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_0: Value<CxxInitializerList<Lt> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (lts.clone()),
@@ -183,7 +183,7 @@ fn main_0() -> i32 {
                 == 3)
     );
     object!(eqs, CxxVector<Eq>, |eqs| {
-        temporary!(__tmp_3: Value<Box<[ Eq ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_3: Value<Box<[ Eq ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_2: Value<CxxInitializerList<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (eqs.clone()),
@@ -276,7 +276,7 @@ fn main_0() -> i32 {
         ))
     };
     object!(cmps, CxxVector<Cmp>, |cmps| {
-        temporary!(__tmp_8: Value<Box<[ Cmp ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_8: Value<Box<[ Cmp ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_7: Value<CxxInitializerList<Cmp> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (cmps.clone()),
@@ -363,7 +363,7 @@ fn main_0() -> i32 {
         )
     };
     object!(frees, CxxVector<Free>, |frees| {
-        temporary!(__tmp_11: Value<Box<[ Free ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_11: Value<Box<[ Free ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_10: Value<CxxInitializerList<Free> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (frees.clone()),

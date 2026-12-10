@@ -176,7 +176,7 @@ pub unsafe fn member_array_6() {
 pub unsafe fn array_temporary_7() {
     reset_3();
     {
-        temporary!(__tmp_0: [ p13_array_elements_in_reverse_order_Tracked ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: [ p13_array_elements_in_reverse_order_Tracked ; 2] = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0, {

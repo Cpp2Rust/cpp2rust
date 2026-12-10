@@ -27,7 +27,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
@@ -42,7 +42,7 @@ fn main_0() -> i32 {
         )
     };
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_3: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_3: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v.clone()),
@@ -62,7 +62,7 @@ fn main_0() -> i32 {
             + (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()))
             == 15)
     );
-    temporary!(__tmp_4: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+    temporary!(__tmp_4: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
     let l: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new(
         temporary!(__tmp_4 = Rc::new(RefCell::new(Box::new([7, 8,])))).decay(),
         2,

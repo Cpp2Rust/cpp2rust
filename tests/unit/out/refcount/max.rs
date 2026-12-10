@@ -259,12 +259,12 @@ fn main_0() -> i32 {
         'loop_: while (i < 3) {
             'for_body: {
                 {
-                    temporary!(__tmp_17: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    temporary!(__tmp_18: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_17: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_18: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     largest = (({
-                        temporary!(__tmp_18 = Rc::new(RefCell::new(largest)));
+                        temporary!(__tmp_18 = Rc::new(RefCell::new((largest as u64))));
                         (match (temporary!(
-                            __tmp_17 = Rc::new(RefCell::new(({ size_of_2(i,) })))
+                            __tmp_17 = Rc::new(RefCell::new((({ size_of_2(i,) }) as u64)))
                         ),)
                         {
                             (__tmp_16,) => {

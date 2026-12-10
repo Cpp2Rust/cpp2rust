@@ -89,7 +89,7 @@ pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_0 = 1)).bind_rvalue(),
@@ -141,8 +141,8 @@ unsafe fn main_0() -> i32 {
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     {
-        temporary!(__tmp_2: CxxVector<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: CxxVector<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxVector<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
             ((CxxVector::size(
                 (temporary!(

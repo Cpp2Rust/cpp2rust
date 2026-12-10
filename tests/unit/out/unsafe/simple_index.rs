@@ -15,8 +15,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, CxxVector<bool>, |v| {
-        temporary!(__tmp_1: [ bool ; 1]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<bool>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: [ bool ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<bool> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(
@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_2: *mut bool  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: *mut bool = ZeroInitialization::zero_init());
         assert!(*(*temporary!(__tmp_2 = CxxVector::element((&mut v).bind_lvalue(), 0_usize))))
     };
     let mut r: *mut bool = CxxVector::element((&mut v).bind_lvalue(), 0_usize);

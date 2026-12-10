@@ -141,7 +141,7 @@ unsafe fn main_0() -> i32 {
     object!(e, MoveOnly, |e| make_1(e, 5,));
     assert!(((e.v) == (5)));
     {
-        temporary!(__tmp_0: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0, MoveOnly::constructor_1(&raw mut __tmp_0, 6));
@@ -150,7 +150,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_1: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: MoveOnly = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_))
     });
     {
-        temporary!(__tmp_2: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: MoveOnly = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
             (temporary!(__tmp_2, MoveOnly::constructor_1(&raw mut __tmp_2, 7))).bind_rvalue(),
@@ -205,7 +205,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((nv))
     });
     {
-        temporary!(__tmp_3: NoexceptMove  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: NoexceptMove = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut nv).bind_lvalue(),
             (temporary!(__tmp_3, NoexceptMove::constructor_1(&raw mut __tmp_3, 4))).bind_rvalue(),

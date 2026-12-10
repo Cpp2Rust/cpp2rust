@@ -73,7 +73,7 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (5)));
     object!(b, Tracked::constructor_1(6));
     object!(moved, Tracked, |moved| {
-        temporary!(__tmp_0: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
         ({
             temporary!(
                 __tmp_0,
@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b.v) == (0)));
     object!(c, Tracked::constructor_1(7));
     object!(copied, Tracked, |copied| {
-        temporary!(__tmp_1: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
         ({
             temporary!(
                 __tmp_1,

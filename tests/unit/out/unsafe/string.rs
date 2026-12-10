@@ -517,7 +517,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut receiver_calls: i32 = 0;
     {
-        temporary!(__tmp_2: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             once = match ((temporary!(
                 __tmp_2,
@@ -571,7 +571,7 @@ unsafe fn main_0() -> i32 {
         (ref_calls),
     );
     {
-        temporary!(__tmp_5: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
         libc::printf(
             c"copy: %s\n".as_ptr() as *const libc::c_char,
             ((*temporary!(__tmp_5 = target.clone())).as_ptr()),
@@ -777,7 +777,7 @@ unsafe fn main_0() -> i32 {
     let mut t4: usize = (t3).wrapping_add((s4.len() - 1));
     assert!((((t4).wrapping_add((s5.len() - 1))) == (139_usize)));
     {
-        temporary!(__tmp_7: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_7 = (-42_i32)
@@ -796,7 +796,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_8: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_8 = ((-9223372036854775807_i64) - (1_i64))
@@ -818,7 +818,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_9: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_9 = ((1_i64) << (40))
@@ -840,7 +840,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_10: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_10 = 4294967295_u32
@@ -862,7 +862,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_11: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_11 = 18446744073709551615_u64
@@ -884,7 +884,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_12: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_12 = 0_u64
@@ -903,7 +903,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_13: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_13 = libcc2rs::format_c(b"%f", &[VaArg::Double(1.5_f32 as f64)])
@@ -924,7 +924,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_14: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
                 __tmp_14 = libcc2rs::format_c(b"%f", &[VaArg::Double(-0.25_f64 as f64)])
@@ -964,8 +964,8 @@ unsafe fn main_0() -> i32 {
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
     {
-        temporary!(__tmp_15: Vec<libc::c_char>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
                 __tmp_15 = (-five)

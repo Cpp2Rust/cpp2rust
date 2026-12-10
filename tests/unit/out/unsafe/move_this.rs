@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     object!(c, Chain, |c| {
-        temporary!(__tmp_0: Chain  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Chain = ZeroInitialization::zero_init());
         Chain::take(
             &mut (*(temporary!(__tmp_0, Chain::constructor_1(&raw mut __tmp_0, 10)))),
             c,
@@ -83,7 +83,7 @@ unsafe fn main_0() -> i32 {
     assert!(((d.v) == (111)) && ((c.v) == (11)));
     object!(g, Chain::constructor_1(20));
     {
-        temporary!(__tmp_1: Chain  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Chain = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(

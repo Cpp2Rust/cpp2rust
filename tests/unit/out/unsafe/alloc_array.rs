@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
     All_0(&mut arr, N, 1);
     {
-        temporary!(__tmp_0: Option<Box<[i32]>>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Option<Box<[i32]>> = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0 = arr.take());

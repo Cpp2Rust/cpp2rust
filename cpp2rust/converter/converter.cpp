@@ -311,12 +311,6 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
   auto *declarations =
       extended ? materialized_temp_bindings_ : full_expression_temporaries_;
   assert(declarations && "temporary outside the scope of its lifetime");
-  if (auto value_type =
-          IgnoreTransparentStdCall(ctx_, init)->IgnoreImplicit()->getType();
-      NeedsImplicitScalarCast(ctx_, value_type,
-                              bound_type.getNonReferenceType())) {
-    bound_type = ctx_.getLValueReferenceType(value_type);
-  }
   auto type = bound_type.getNonReferenceType();
   bool is_static = extended && in_const_initializer_;
   Temporary temporary{.name = NewTempName()};
@@ -329,7 +323,8 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
                        GetPlacementReceiver(name));
     *declarations +=
         std::format("temporary!({}: {} = {});", name,
-                    PlacementStorageType(type), PlacementStorageValue(type));
+                    llvm::StringRef(PlacementStorageType(type)).trim().str(),
+                    PlacementStorageValue(type));
     temporary.binding =
         std::format("temporary!({}, {})", name, std::move(buf).str());
   } else {
@@ -356,7 +351,8 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
                                    storage_type, value);
     } else {
       *declarations += std::format("temporary!({}: {} = {});", name,
-                                   storage_type, PlacementStorageValue(type));
+                                   llvm::StringRef(storage_type).trim().str(),
+                                   PlacementStorageValue(type));
       temporary.binding = std::format("temporary!({} = {})", name, value);
     }
   }
@@ -1963,7 +1959,12 @@ bool Converter::VisitMaterializeTemporaryExpr(
                   expr->getType(), /*fresh=*/true);
       return false;
     }
-    StrCat(DerefPtrExpr(ConvertFreshPointer(expr), expr->getType()));
+    auto value = DerefPtrExpr(ConvertFreshPointer(expr), expr->getType());
+    if (auto value_type = expr->getSubExpr()->IgnoreImplicit()->getType();
+        NeedsImplicitScalarCast(ctx_, expr->getType(), value_type)) {
+      value = ConvertScalarCast(std::move(value), expr->getType(), value_type);
+    }
+    StrCat(value);
     SetValueFreshness(expr->getType());
     return false;
   }

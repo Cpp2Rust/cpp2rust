@@ -73,7 +73,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     __it
                 };
                 {
-                    temporary!(__tmp_2: RandomAccessIterator<u32>  = ZeroInitialization::zero_init());
+                    temporary!(__tmp_2: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
                     assert!(NotEqualComparable::is_not_equal(
                         (&mut it).bind_lvalue_const(),
                         (temporary!(__tmp_2 = CxxVector::end((&mut items).bind_lvalue())))
@@ -81,7 +81,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     ))
                 };
                 {
-                    temporary!(__tmp_4: RandomAccessIterator<u32>  = ZeroInitialization::zero_init());
+                    temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
                     (*code.offset((i) as isize)) = ((match ((temporary!(
                         __tmp_4 = CxxVector::begin((&mut items).bind_lvalue())
                     )
@@ -116,7 +116,7 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
     {
         let mut it: RandomAccessIterator<i32> = CxxVector::begin((v).bind_lvalue());
         'loop_: while {
-            temporary!(__tmp_5: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             NotEqualComparable::is_not_equal(
                 (&mut it).bind_lvalue_const(),
                 (temporary!(__tmp_5 = CxxVector::end((v).bind_lvalue()))).bind_lvalue_const(),
@@ -153,8 +153,8 @@ unsafe fn main_0() -> i32 {
             && ((code[(3) as usize]) == (0_u32))
     );
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_7: [ i32 ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: [ i32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             ((temporary!(

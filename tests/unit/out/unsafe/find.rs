@@ -34,21 +34,21 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_0 = 1)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_1 = 2)).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_2 = 3)).bind_rvalue(),
@@ -57,7 +57,7 @@ unsafe fn main_0() -> i32 {
     let mut v_begin: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     let mut v_end: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());
     let mut it: RandomAccessIterator<i32> = {
-        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         match (
             {
                 {
@@ -96,7 +96,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut v_result_true: bool = {
-        temporary!(__tmp_6: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
             (temporary!(__tmp_6 = CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),
@@ -105,15 +105,15 @@ unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, f64)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_7: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_7 = 1), || 0_f64)) = 1_f64
     };
     {
-        temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_8 = 2), || 0_f64)) = 2_f64
     };
     {
-        temporary!(__tmp_9: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
         (*m.subscript_move(temporary!(__tmp_9 = 3), || 0_f64)) = 3_f64
     };
     let mut m_begin: BidirectionalIterator<(i32, f64)> = m.begin();
@@ -123,9 +123,9 @@ unsafe fn main_0() -> i32 {
         (&mut m_end).bind_lvalue_const(),
     );
     {
-        temporary!(__tmp_14: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_15: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((v_result_true) && (m_result_true))
                 && (Cpp17EqualityComparable::is_equal(
@@ -163,8 +163,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     object!(w, CxxVector<i32>, |w| {
-        temporary!(__tmp_17: [ i32 ; 5]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: [ i32 ; 5] = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (w),
             ((temporary!(
@@ -177,11 +177,11 @@ unsafe fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_20: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_23: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_18: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_25: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_18 = match (
@@ -234,10 +234,10 @@ unsafe fn main_0() -> i32 {
         ))
     };
     {
-        temporary!(__tmp_28: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_26: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_32: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_32: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_26 = match (
@@ -281,12 +281,12 @@ unsafe fn main_0() -> i32 {
         ))
     };
     {
-        temporary!(__tmp_35: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_37: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_39: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_33: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_41: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_40: RandomAccessIterator<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_35: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_37: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_39: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_33: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_41: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_40: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_33 = match (
@@ -351,8 +351,8 @@ unsafe fn main_0() -> i32 {
         ))
     };
     object!(p, CxxVector<P>, |p| {
-        temporary!(__tmp_43: [ P ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_42: CxxInitializerList<P>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_43: [ P ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_42: CxxInitializerList<P> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (p),
             ((temporary!(
@@ -365,10 +365,10 @@ unsafe fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_48: P  = ZeroInitialization::zero_init());
-        temporary!(__tmp_44: RandomAccessIterator<P>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_50: RandomAccessIterator<P>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_49: RandomAccessIterator<P>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_48: P = ZeroInitialization::zero_init());
+        temporary!(__tmp_44: RandomAccessIterator<P> = ZeroInitialization::zero_init());
+        temporary!(__tmp_50: RandomAccessIterator<P> = ZeroInitialization::zero_init());
+        temporary!(__tmp_49: RandomAccessIterator<P> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_44 = match (

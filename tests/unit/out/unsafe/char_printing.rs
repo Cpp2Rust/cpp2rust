@@ -36,8 +36,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(vec_, CxxVector<u8>, |vec_| {
-        temporary!(__tmp_2: [ u8 ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: CxxInitializerList<u8>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: [ u8 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxInitializerList<u8> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (vec_),
             ((temporary!(
@@ -95,7 +95,7 @@ unsafe fn main_0() -> i32 {
         .concat()),
     );
     {
-        temporary!(__tmp_3: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
             &([
                 (&(*temporary!(__tmp_3, make_1(&raw mut __tmp_3, c"once".as_ptr(),)))
@@ -111,7 +111,7 @@ unsafe fn main_0() -> i32 {
         );
     };
     {
-        temporary!(__tmp_4: Vec<libc::c_char>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
             &(*temporary!(__tmp_4, make_1(&raw mut __tmp_4, c"alone".as_ptr(),)))
                 .split_last()

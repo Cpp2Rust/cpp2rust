@@ -22,10 +22,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-        temporary!(__tmp_3: [ i32 ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: [ CxxVector<i32> ; 1]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: [ i32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: [ CxxVector<i32> ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (rows),
             ((temporary!(
@@ -52,8 +52,8 @@ unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
     let mut alias: *mut CxxVector<CxxVector<i32>> = (&mut rows as *mut CxxVector<CxxVector<i32>>);
     {
-        temporary!(__tmp_5: *mut i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: *mut i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: *mut i32 = ZeroInitialization::zero_init());
         {
             let mut __tmp_4 = { select_rows_0(alias, (&mut calls as *mut i32)) };
             let mut __init: CxxVector<i32> = {

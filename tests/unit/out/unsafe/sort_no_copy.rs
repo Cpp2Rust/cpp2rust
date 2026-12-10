@@ -204,7 +204,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut vec_).bind_lvalue(), 4_usize);
     {
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -220,7 +220,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -236,7 +236,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -252,7 +252,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -400,7 +400,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        temporary!(__tmp_9: RandomAccessIterator<Tracked>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<Tracked> = ZeroInitialization::zero_init());
         {
             let mut __tmp_8 = {
                 {
@@ -463,7 +463,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_bags =
         std::mem::DropGuard::new(&raw mut bags, |__p| unsafe { Destructible::destroy(__p) });
     {
-        temporary!(__tmp_11: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -479,7 +479,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_12: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -495,7 +495,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_13: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -556,7 +556,7 @@ unsafe fn main_0() -> i32 {
         (3_usize,)
     ));
     {
-        temporary!(__tmp_15: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -573,7 +573,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_16: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -590,7 +590,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_17: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -656,9 +656,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        temporary!(__tmp_19: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_23: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_22: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_19 = {
@@ -693,9 +693,9 @@ unsafe fn main_0() -> i32 {
         ))
     };
     {
-        temporary!(__tmp_24: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_28: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_27: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_24 = {
@@ -780,7 +780,7 @@ unsafe fn main_0() -> i32 {
         || 0_i32,
     )) = 0;
     {
-        temporary!(__tmp_29: BidirectionalIterator<(Bag, i32)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_29 = bag_map.find(&bags[(2) as usize]))).bind_lvalue_const()
@@ -790,8 +790,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_30: BidirectionalIterator<(Bag, i32)>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: BidirectionalIterator<(Bag, i32)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_30: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(__tmp_30 = bag_map.find(&bags[(1) as usize]))).bind_lvalue_const(),
             (temporary!(__tmp_31 = bag_map.end())).bind_lvalue_const()
@@ -802,7 +802,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((moves))
     });
     {
-        temporary!(__tmp_32: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_32: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: MoveOnly = {
                 let mut __v: MoveOnly = ZeroInitialization::zero_init();
@@ -818,7 +818,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_33: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_33: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: MoveOnly = {
                 let mut __v: MoveOnly = ZeroInitialization::zero_init();
@@ -834,7 +834,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_34: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_34: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: MoveOnly = {
                 let mut __v: MoveOnly = ZeroInitialization::zero_init();

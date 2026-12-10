@@ -60,8 +60,8 @@ static mut kX2_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe 
 });
 pub unsafe fn from_local_class_6() -> i32 {
     return {
-        temporary!(__tmp_0: S_8  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: S_8  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: S_8 = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: S_8 = ZeroInitialization::zero_init());
         ((S_8::get(&(*(temporary!(__tmp_0 = <S_8>::default())))))
             + (S_8::get(&(*(temporary!(__tmp_1 = <S_8>::default()))))))
     };

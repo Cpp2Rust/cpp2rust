@@ -75,7 +75,7 @@ pub unsafe fn test_1() {
         }
     );
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (values),
             (2_usize, (temporary!(__tmp_0 = 7)).bind_lvalue_const()),

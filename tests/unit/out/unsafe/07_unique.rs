@@ -23,7 +23,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut f: Option<Box<i32>> = {
-        temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         Some(Box::new((*temporary!(__tmp_0 = 8))))
     };
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });
@@ -39,15 +39,15 @@ unsafe fn main_0() -> i32 {
         as *mut i32);
     (*f_ptr2) = 11;
     {
-        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: Option<Box<i32>>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
             f = (*(temporary!(__tmp_1 = Some(Box::new((*temporary!(__tmp_2 = 9))))))).take();
         }
     };
     {
-        temporary!(__tmp_4: Option<Box<i32>>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: Option<Box<i32>>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Option<Box<i32>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
             f = (*(temporary!(
                 __tmp_3,

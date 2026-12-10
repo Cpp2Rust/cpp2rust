@@ -55,7 +55,7 @@ pub fn read_by_value_2(it: RandomAccessIterator<i32>) -> i32 {
         .read());
 }
 pub fn test_3() {
-    temporary!(__tmp_0: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+    temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
     let source: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new(
         temporary!(__tmp_0 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
         3,
@@ -65,7 +65,7 @@ pub fn test_3() {
     assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_2: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_2: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_1: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (values.clone()),

@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     {
-        temporary!(__tmp_5: [i32; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: [i32; 3] = ZeroInitialization::zero_init());
         n = match ((temporary!(
             __tmp_5,
             make_array_6(&raw mut __tmp_5, (&mut calls as *mut i32),)

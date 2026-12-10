@@ -57,14 +57,14 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_0: *mut i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_0 = (Box::leak(Box::new(2)) as *mut i32))).bind_rvalue(),
         )
     };
     {
-        temporary!(__tmp_1: *mut i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(__tmp_1 = (Box::leak(Box::new(3)) as *mut i32))).bind_rvalue(),

@@ -18,7 +18,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_0: CxxVector<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
             (temporary!(

@@ -107,7 +107,7 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 12_u32 };
     let mut b: S = S { v: 10_u32 };
     {
-        temporary!(__tmp_0: S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: S = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_0 = ({
@@ -119,7 +119,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_1: S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: S = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_1 = ({
@@ -131,7 +131,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_2: S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: S = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_2 = ({
@@ -143,7 +143,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_3: S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: S = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_3 = ({
@@ -155,7 +155,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_4: S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: S = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_4 = ({
@@ -167,7 +167,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_5: S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: S = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_5 = ({

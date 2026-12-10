@@ -103,8 +103,8 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));
     let mut p: (Elem, Elem) = {
-        temporary!(__tmp_0: Elem  = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: Elem  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Elem = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Elem = ZeroInitialization::zero_init());
         (
             {
                 let mut __v: Elem = ZeroInitialization::zero_init();

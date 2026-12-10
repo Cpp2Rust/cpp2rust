@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    temporary!(__tmp_0: i32  = ZeroInitialization::zero_init());
+    temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
     let mut r: *const i32 = <*const i32>::default();
     goto_block!({
         '__entry: {

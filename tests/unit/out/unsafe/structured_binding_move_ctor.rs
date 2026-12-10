@@ -100,10 +100,10 @@ unsafe fn main_0() -> i32 {
     assert!(((m.x) == (0)));
     assert!(((m.y) == (0)));
     object!(h, Holder, |h| {
-        temporary!(__tmp_1: [ i32 ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: [ i32 ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: [ i32 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         {
             Constructor::constructor(
                 (&raw mut (*h).xs),

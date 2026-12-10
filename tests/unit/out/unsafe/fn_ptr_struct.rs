@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
         Some(scale_move_only_3);
     object!(n, MoveOnly, |n| {
-        temporary!(__tmp_0: MoveOnly  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
         ({
             temporary!(
                 __tmp_0,

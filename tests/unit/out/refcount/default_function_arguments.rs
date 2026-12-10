@@ -151,7 +151,7 @@ fn main_0() -> i32 {
     assert!((({ shifted_8(3, -1_i32,) }) == 2));
     assert!((({ shifted_8(3, 4,) }) == 7));
     {
-        temporary!(__tmp_5: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
             (({
                 temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([4, 5, 6,]))));

@@ -110,7 +110,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
     assert!((({ sum_2(arr.decay(),) }) == 6));
     {
-        temporary!(__tmp_0: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
             (({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(Box::new([1, 2, 3,]))));

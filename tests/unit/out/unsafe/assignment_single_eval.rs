@@ -1183,7 +1183,7 @@ pub unsafe fn test_borrows_29() {
         (((first.next) == (&mut second as *mut Link_33)) as i32),
     );
     object!(values, CxxVector<i32>, |values| {
-        temporary!(__tmp_97: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_97: i32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (values),
             (1_usize, (temporary!(__tmp_97 = 10)).bind_lvalue_const()),
@@ -1884,7 +1884,7 @@ pub unsafe fn test_stable_containers_58() {
     let mut k: i32 = 1;
     let mut key: u8 = 3_u8;
     object!(buf, CxxVector<u8>, |buf| {
-        temporary!(__tmp_137: u8  = ZeroInitialization::zero_init());
+        temporary!(__tmp_137: u8 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (buf),
             (2_usize, (temporary!(__tmp_137 = 10_u8)).bind_lvalue_const()),
@@ -1908,8 +1908,8 @@ pub unsafe fn test_stable_containers_58() {
     let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, Counts_59, |owner| {
-        temporary!(__tmp_141: [ u32 ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_140: CxxInitializerList<u32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_141: [ u32 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_140: CxxInitializerList<u32> = ZeroInitialization::zero_init());
         {
             Constructor::constructor(
                 (&raw mut (*owner).counts),
@@ -1932,14 +1932,14 @@ pub unsafe fn test_stable_containers_58() {
         }
     };
     object!(v, CxxVector<i32>, |v| {
-        temporary!(__tmp_144: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_144: i32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (v),
             (2_usize, (temporary!(__tmp_144 = 10)).bind_lvalue_const()),
         )
     });
     object!(vector_values, CxxVector<u32>, |vector_values| {
-        temporary!(__tmp_145: u32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_145: u32 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (vector_values),
             (
@@ -1958,7 +1958,7 @@ pub unsafe fn test_stable_containers_58() {
         }
     };
     object!(ps, CxxVector<Pair_60>, |ps| {
-        temporary!(__tmp_148: Pair_60  = ZeroInitialization::zero_init());
+        temporary!(__tmp_148: Pair_60 = ZeroInitialization::zero_init());
         Constructor::constructor(
             (ps),
             (
@@ -2003,8 +2003,8 @@ pub unsafe fn test_stable_containers_58() {
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
-        temporary!(__tmp_158: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_157: CxxVector<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_158: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_157: CxxVector<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (g),
             (

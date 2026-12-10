@@ -33,7 +33,7 @@ pub fn test_0() {
         tickets,
         CxxVector<table28_equal_operator_Ticket>,
         |tickets| {
-            temporary!(__tmp_1: Value<Box<[ table28_equal_operator_Ticket ]> >  = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_1: Value<Box<[ table28_equal_operator_Ticket ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_0: Value<CxxInitializerList<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (tickets.clone()),
@@ -409,7 +409,7 @@ pub fn test_1() {
         tickets,
         CxxVector<table28_result_convertible_to_bool_Ticket>,
         |tickets| {
-            temporary!(__tmp_14: Value<Box<[ table28_result_convertible_to_bool_Ticket ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_14: Value<Box<[ table28_result_convertible_to_bool_Ticket ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_13: Value<CxxInitializerList<table28_result_convertible_to_bool_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (tickets.clone()),
@@ -541,7 +541,7 @@ pub fn test_1() {
         badges,
         CxxVector<table28_result_convertible_to_bool_Badge>,
         |badges| {
-            temporary!(__tmp_23: Value<Box<[ table28_result_convertible_to_bool_Badge ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_23: Value<Box<[ table28_result_convertible_to_bool_Badge ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_22: Value<CxxInitializerList<table28_result_convertible_to_bool_Badge> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (badges.clone()),
@@ -732,7 +732,7 @@ pub fn test_3() {
         versions,
         CxxVector<table29_member_operator_Version>,
         |versions| {
-            temporary!(__tmp_32: Value<Box<[ table29_member_operator_Version ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_32: Value<Box<[ table29_member_operator_Version ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_31: Value<CxxInitializerList<table29_member_operator_Version> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (versions.clone()),
@@ -1367,7 +1367,7 @@ pub fn test_6() {
         priorities,
         CxxVector<table29_result_convertible_to_bool_Priority>,
         |priorities| {
-            temporary!(__tmp_65: Value<Box<[ table29_result_convertible_to_bool_Priority ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_65: Value<Box<[ table29_result_convertible_to_bool_Priority ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_64: Value<CxxInitializerList<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Constructor::constructor(
                 (priorities.clone()),

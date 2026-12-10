@@ -41,7 +41,7 @@ impl JPEGData {
 }
 pub unsafe fn push_param_0(mut dest: *mut CxxVector<CxxVector<u8>>) {
     {
-        temporary!(__tmp_0: CxxVector<u8>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxVector<u8> = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (dest).bind_lvalue(),
             (temporary!(
@@ -61,7 +61,7 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
         dest = (&mut (*jpg).app_data as *mut CxxVector<CxxVector<u8>>);
     }
     {
-        temporary!(__tmp_1: CxxVector<u8>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxVector<u8> = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (dest).bind_lvalue(),
             (temporary!(__tmp_1, {
@@ -99,7 +99,7 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
         dest = (&mut (*jpg).app_data as *mut CxxVector<CxxVector<u8>>);
     }
     {
-        temporary!(__tmp_2: *mut u8  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: *mut u8 = ZeroInitialization::zero_init());
         {
             let mut __init: CxxVector<u8> = {
                 let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
@@ -189,7 +189,7 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
         &mut *__elem
     };
     {
-        temporary!(__tmp_3: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Pair = {
                 let mut __v: Pair = ZeroInitialization::zero_init();
@@ -205,8 +205,8 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
         }
     };
     {
-        temporary!(__tmp_4: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Pair = {
                 let mut __v: Pair = ZeroInitialization::zero_init();
@@ -228,8 +228,8 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
 }
 pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
     {
-        temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         (*queue).push_mut({
             let mut __v: Pair = ZeroInitialization::zero_init();
             Pair::constructor_3(
@@ -264,8 +264,8 @@ pub unsafe fn emplace_scalar_9(mut values: *mut CxxVector<i64>, mut x: i32) {
 }
 pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut CxxVector<Pair>) {
     let p: *mut Pair = {
-        temporary!(__tmp_8: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Pair = {
                 let mut __v: Pair = ZeroInitialization::zero_init();
@@ -286,7 +286,7 @@ pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut CxxVector<Pair>) {
     };
     (*p).second = 3;
     {
-        temporary!(__tmp_10: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
         (*{
             let mut __init: Pair = {
                 let mut __v: Pair = ZeroInitialization::zero_init();
@@ -305,7 +305,7 @@ pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut CxxVector<Pair>) {
 }
 pub unsafe fn emplace_addr_11(values: *mut CxxVector<i32>) -> *mut i32 {
     return {
-        temporary!(__tmp_11: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
         ({
             let mut __init: i32 = (*temporary!(__tmp_11 = 9));
             let __elem = CxxVector::emplace_back(
@@ -322,7 +322,7 @@ pub unsafe fn emplace_self_reads_12(
     mut pairs: *mut CxxVector<Pair>,
 ) {
     {
-        temporary!(__tmp_12: usize  = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: usize = ZeroInitialization::zero_init());
         {
             let mut __init: i64 = ((*temporary!(
                 __tmp_12 = CxxVector::size(((values).cast_const()).bind_lvalue_const())
@@ -345,7 +345,7 @@ pub unsafe fn emplace_self_reads_12(
         &mut *__elem
     };
     {
-        temporary!(__tmp_13: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Pair = {
                 let mut __v: Pair = ZeroInitialization::zero_init();
@@ -400,7 +400,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
     let mut p: *mut u8 =
         CxxVector::data((&mut *CxxVector::element((v).bind_lvalue(), 0_usize)).bind_lvalue());
     {
-        temporary!(__tmp_14: *mut u8  = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: *mut u8 = ZeroInitialization::zero_init());
         {
             let mut __init: CxxVector<u8> = {
                 let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
@@ -482,7 +482,7 @@ impl Counted {
 impl Counted {}
 pub unsafe fn emplace_counted_17(mut v: *mut CxxVector<Counted>) {
     {
-        temporary!(__tmp_15: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Counted = {
                 let mut __v: Counted = ZeroInitialization::zero_init();
@@ -502,7 +502,7 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
     let mut p: *mut u8 = (*s).b.as_mut_ptr();
     let mut v: *mut CxxVector<CxxVector<u8>> = (&mut (*s).v as *mut CxxVector<CxxVector<u8>>);
     {
-        temporary!(__tmp_16: *mut u8  = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: *mut u8 = ZeroInitialization::zero_init());
         {
             let mut __init: CxxVector<u8> = {
                 let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
@@ -542,7 +542,7 @@ pub unsafe fn push_addresses_19(
             let chunk: *mut Chunk =
                 &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
             {
-                temporary!(__tmp_17: *mut Chunk  = ZeroInitialization::zero_init());
+                temporary!(__tmp_17: *mut Chunk = ZeroInitialization::zero_init());
                 CxxVector::push_back_rvalue(
                     (dest).bind_lvalue(),
                     (temporary!(__tmp_17 = (chunk))).bind_rvalue(),
@@ -693,7 +693,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((ints))
     });
     {
-        temporary!(__tmp_18: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: i32 = (*temporary!(__tmp_18 = 0));
             let __elem = CxxVector::emplace_back(
@@ -705,7 +705,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let r: *mut i32 = {
-        temporary!(__tmp_19: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: i32 = (*temporary!(__tmp_19 = 1));
             let __elem = CxxVector::emplace_back(
@@ -729,7 +729,7 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(__p)
     });
     {
-        temporary!(__tmp_20: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: i32 = ZeroInitialization::zero_init());
         (*ints_queue.push_mut((*temporary!(__tmp_20 = 2)))) += 3
     };
     assert!(((ints_queue[0]) == (5)));
@@ -746,8 +746,8 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut more_pairs).bind_lvalue(), 1_usize)).second) == (1))
     );
     object!(self_values, CxxVector<i64>, |self_values| {
-        temporary!(__tmp_22: [ i64 ; 1]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_21: CxxInitializerList<i64>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: [ i64 ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: CxxInitializerList<i64> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (self_values),
             ((temporary!(
@@ -761,8 +761,8 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((self_pairs))
     });
     {
-        temporary!(__tmp_23: i32  = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
         {
             let mut __init: Pair = {
                 let mut __v: Pair = ZeroInitialization::zero_init();
@@ -800,10 +800,10 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut self_pairs).bind_lvalue(), 2_usize)).second) == (4))
     );
     object!(rows, CxxVector<CxxVector<u8>>, |rows| {
-        temporary!(__tmp_28: [ u8 ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_27: CxxInitializerList<u8>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_26: [ CxxVector<u8> ; 1]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_25: CxxInitializerList<CxxVector<u8>>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: [ u8 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: CxxInitializerList<u8> = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: [ CxxVector<u8> ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: CxxInitializerList<CxxVector<u8>> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (rows),
             ((temporary!(

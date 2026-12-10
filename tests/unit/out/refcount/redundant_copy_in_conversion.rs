@@ -114,7 +114,7 @@ fn main_0() -> i32 {
     };
     assert!((r == 2));
     object!(values, CxxVector<u32>, |values| {
-        temporary!(__tmp_7: Value<Box<[ u32 ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_7: Value<Box<[ u32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_6: Value<CxxInitializerList<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (values.clone()),

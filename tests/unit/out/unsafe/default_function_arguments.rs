@@ -106,7 +106,7 @@ unsafe fn main_0() -> i32 {
     object!(b, Bar::constructor_1(1));
     assert!(((b.v) == (1)));
     {
-        temporary!(__tmp_0: Bar  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Bar = ZeroInitialization::zero_init());
         assert!((((*temporary!(__tmp_0, Bar::constructor_1(&raw mut __tmp_0, 2))).v) == (2)))
     };
     let mut arr: [Bar; 3] = ZeroInitialization::zero_init();
@@ -122,7 +122,7 @@ unsafe fn main_0() -> i32 {
     assert!(((lazy_4(next_3(),)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (1)));
     {
-        temporary!(__tmp_2: Bar  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Bar = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_2, Bar::constructor_1(&raw mut __tmp_2, 7));
@@ -131,7 +131,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_3: Bar  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: Bar = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_3, Bar::constructor_1(&raw mut __tmp_3, 3));
@@ -144,7 +144,7 @@ unsafe fn main_0() -> i32 {
             == (9))
     );
     {
-        temporary!(__tmp_4: Bar  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Bar = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_4, Bar::constructor_1(&raw mut __tmp_4, 4));
@@ -157,7 +157,7 @@ unsafe fn main_0() -> i32 {
     assert!(((shifted_8(3, -1_i32,)) == (2)));
     assert!(((shifted_8(3, 4,)) == (7)));
     {
-        temporary!(__tmp_5: [ i32 ; 3]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: [ i32 ; 3] = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_5 = [4, 5, 6,]);

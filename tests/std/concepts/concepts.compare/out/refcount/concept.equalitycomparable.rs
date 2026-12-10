@@ -163,7 +163,7 @@ operators!(
 );
 pub fn test_3() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
-        temporary!(__tmp_5: Value<Box<[ p1_different_types_Meters ]> >  = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_5: Value<Box<[ p1_different_types_Meters ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_4: Value<CxxInitializerList<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (lengths.clone()),

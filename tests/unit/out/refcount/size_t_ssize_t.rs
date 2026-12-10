@@ -323,10 +323,11 @@ pub fn size_t_in_rules_3() {
     );
     let k: Value<usize> = Rc::new(RefCell::new(9_usize));
     {
-        temporary!(__tmp_15: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_15 = Rc::new(RefCell::new((*k.borrow()))))).bind_lvalue_const(),
+            (temporary!(__tmp_15 = Rc::new(RefCell::new(((*k.borrow()) as u64)))))
+                .bind_lvalue_const(),
         )
     };
     ({
@@ -340,9 +341,9 @@ pub fn size_t_in_rules_3() {
         }
     });
     {
-        temporary!(__tmp_16: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_16 = Rc::new(RefCell::new((*k.borrow()))));
+            temporary!(__tmp_16 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
             {
                 let __it: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(
                     CxxVector::begin((v.as_pointer()).bind_lvalue()),
@@ -371,9 +372,9 @@ pub fn size_t_in_rules_3() {
         ((k.as_pointer()).reinterpret_cast::<u64>()).bind_lvalue(),
     );
     let mut big: usize = {
-        temporary!(__tmp_18: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
-            temporary!(__tmp_18 = Rc::new(RefCell::new((*k.borrow()))));
+            temporary!(__tmp_18 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
             (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
                 (__tmp_17,) => {
                     if LessThanComparable::is_less(
@@ -409,14 +410,14 @@ pub fn size_t_in_rules_3() {
         )
     };
     {
-        temporary!(__tmp_21: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_21: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_20: Value<BidirectionalIterator<(Value<u64>, Value<u64>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (((*(*Indirection::indirection(
                 (temporary!(
                     __tmp_20 = Rc::new(RefCell::new(
                         ({
-                            temporary!(__tmp_21 = Rc::new(RefCell::new((*k.borrow()))));
+                            temporary!(__tmp_21 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
                             m2.as_pointer()
                                 .with(|__m: &Map<u64, (Value<u64>, Value<u64>)>| {
                                     __m.find(&__tmp_21.as_pointer())
@@ -435,20 +436,20 @@ pub fn size_t_in_rules_3() {
         )
     };
     {
-        temporary!(__tmp_22: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_22: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             (*m2.borrow_mut()).subscript(
-                temporary!(__tmp_22 = Rc::new(RefCell::new((*k.borrow())))),
+                temporary!(__tmp_22 = Rc::new(RefCell::new(((*k.borrow()) as u64)))),
                 || 0_u64,
             )
         })
         .write((big as u64))
     };
     let mv: Ptr<usize> = {
-        temporary!(__tmp_23: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             (*m2.borrow_mut()).subscript(
-                temporary!(__tmp_23 = Rc::new(RefCell::new((*k.borrow())))),
+                temporary!(__tmp_23 = Rc::new(RefCell::new(((*k.borrow()) as u64)))),
                 || 0_u64,
             )
         })
@@ -465,7 +466,7 @@ pub fn size_t_in_rules_3() {
     ({ (*u.borrow()).as_pointer() }).write({ ((*k.borrow()) as u64) });
     ({ (*ua.borrow()).decay().offset(0_usize) }).write({ ((*k.borrow()) as u64) });
     object!(v3, CxxVector<u64>, |v3| {
-        temporary!(__tmp_25: Value<Box<[ u64 ]> >  = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_25: Value<Box<[ u64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_24: Value<CxxInitializerList<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (v3.clone()),
@@ -486,7 +487,7 @@ pub fn size_t_in_rules_3() {
     });
     {
         temporary!(__tmp_26: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_27: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_27: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert(
             (v3.as_pointer()).bind_lvalue(),
             {
@@ -503,26 +504,28 @@ pub fn size_t_in_rules_3() {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
-            (temporary!(__tmp_27 = Rc::new(RefCell::new((*k.borrow()))))).bind_lvalue_const(),
+            (temporary!(__tmp_27 = Rc::new(RefCell::new(((*k.borrow()) as u64)))))
+                .bind_lvalue_const(),
         )
     };
     {
-        temporary!(__tmp_28: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_28: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::resize_value(
             (v3.as_pointer()).bind_lvalue(),
             5_usize,
-            (temporary!(__tmp_28 = Rc::new(RefCell::new((*k.borrow()))))).bind_lvalue_const(),
+            (temporary!(__tmp_28 = Rc::new(RefCell::new(((*k.borrow()) as u64)))))
+                .bind_lvalue_const(),
         )
     };
     {
-        temporary!(__tmp_30: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_30: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_29: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_31: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(NotEqualComparable::is_not_equal(
             (temporary!(
                 __tmp_29,
                 ({
-                    temporary!(__tmp_30 = Rc::new(RefCell::new((*k.borrow()))));
+                    temporary!(__tmp_30 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
                     {
                         let __it: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(
                             CxxVector::begin((v3.as_pointer()).bind_lvalue()),
@@ -627,9 +630,9 @@ fn main_0() -> i32 {
     assert!((fr2 == 21_u64));
     let mut lo: usize = (({
         temporary!(__tmp_34: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_35: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_35: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_35 = Rc::new(RefCell::new(sz)));
+            temporary!(__tmp_35 = Rc::new(RefCell::new((sz as u64))));
             (match (temporary!(
                 __tmp_34 = Rc::new(RefCell::new(
                     (::std::mem::size_of::<i64>() as u64).wrapping_add((*ul.borrow()))
@@ -674,11 +677,14 @@ fn main_0() -> i32 {
     assert!((lo == (::std::mem::size_of::<i64>() as usize).wrapping_add(10_usize)));
     assert!((hi == (::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize)));
     let mut bound: usize = (({
-        temporary!(__tmp_39: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_40: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_39: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_40: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_40 = Rc::new(RefCell::new(sz)));
-            (match (temporary!(__tmp_39 = Rc::new(RefCell::new(4_usize))),) {
+            temporary!(__tmp_40 = Rc::new(RefCell::new((sz as u64))));
+            (match (temporary!(
+                __tmp_39 = Rc::new(RefCell::new((4_usize as u64)))
+            ),)
+            {
                 (__tmp_38,) => {
                     if LessThanComparable::is_less(
                         (__tmp_38).clone().clone().bind_lvalue_const(),
@@ -740,11 +746,11 @@ fn main_0() -> i32 {
     assert!((sm == 15_isize));
     assert!((sm > (l as isize)));
     let mut smin: isize = {
-        temporary!(__tmp_41: Value<isize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_42: Value<isize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_41: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_42: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
-            temporary!(__tmp_41 = Rc::new(RefCell::new(sm)));
-            temporary!(__tmp_42 = Rc::new(RefCell::new(sd)));
+            temporary!(__tmp_41 = Rc::new(RefCell::new((sm as i64))));
+            temporary!(__tmp_42 = Rc::new(RefCell::new((sd as i64))));
             (if LessThanComparable::is_less(
                 __tmp_41.as_pointer().clone().bind_lvalue_const(),
                 __tmp_42.as_pointer().clone().bind_lvalue_const(),
@@ -757,11 +763,11 @@ fn main_0() -> i32 {
         }) as isize)
     };
     let mut smax: isize = {
-        temporary!(__tmp_43: Value<isize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_44: Value<isize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_43: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_44: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
-            temporary!(__tmp_43 = Rc::new(RefCell::new(sd)));
-            temporary!(__tmp_44 = Rc::new(RefCell::new(sm)));
+            temporary!(__tmp_43 = Rc::new(RefCell::new((sd as i64))));
+            temporary!(__tmp_44 = Rc::new(RefCell::new((sm as i64))));
             (if LessThanComparable::is_less(
                 __tmp_43.as_pointer().clone().bind_lvalue_const(),
                 __tmp_44.as_pointer().clone().bind_lvalue_const(),
@@ -790,13 +796,13 @@ fn main_0() -> i32 {
     let mut mx: usize = 5_usize;
     let mut mins: [usize; 4] = {
         temporary!(__tmp_46: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_47: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_49: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_50: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_47: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_49: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_50: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         [
             0_usize,
             (({
-                temporary!(__tmp_47 = Rc::new(RefCell::new(mx)));
+                temporary!(__tmp_47 = Rc::new(RefCell::new((mx as u64))));
                 (match (temporary!(__tmp_46 = Rc::new(RefCell::new(1_u64))),) {
                     (__tmp_45,) => {
                         if LessThanComparable::is_less(
@@ -812,9 +818,9 @@ fn main_0() -> i32 {
                 .read())
             }) as usize),
             (({
-                temporary!(__tmp_50 = Rc::new(RefCell::new(mx)));
+                temporary!(__tmp_50 = Rc::new(RefCell::new((mx as u64))));
                 (match (temporary!(
-                    __tmp_49 = Rc::new(RefCell::new((mx).wrapping_sub(3_usize)))
+                    __tmp_49 = Rc::new(RefCell::new(((mx).wrapping_sub(3_usize) as u64)))
                 ),)
                 {
                     (__tmp_48,) => {

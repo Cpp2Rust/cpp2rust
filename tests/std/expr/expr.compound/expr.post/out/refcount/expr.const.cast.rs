@@ -30,7 +30,7 @@ pub fn test_1() {
     field!(cpair, x).write(2);
     assert!(({ (*pair.borrow()).x } == 2));
     object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_1: Value<Box<[ i32 ]> >  = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_1: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vec_.clone()),

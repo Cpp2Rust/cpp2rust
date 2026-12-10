@@ -111,7 +111,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((a) != (b)) as i32)) != 0;
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
     {
-        temporary!(__tmp_0: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut a_it).bind_lvalue_const(),
@@ -120,7 +120,7 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     {
-        temporary!(__tmp_1: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut b_it).bind_lvalue_const(),
@@ -129,7 +129,7 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     {
-        temporary!(__tmp_2: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
             & ((NotEqualComparable::is_not_equal(
                 (&mut b_it).bind_lvalue_const(),
@@ -211,7 +211,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((equivalent.len()) == (1_usize)) as i32)) != 0;
     if reused {
         {
-            temporary!(__tmp_3: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_3: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
             ok = ((ok as i32)
                 & ((NotEqualComparable::is_not_equal(
                     (&mut first_it).bind_lvalue_const(),
@@ -221,7 +221,7 @@ unsafe fn main_0() -> i32 {
         };
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
         {
-            temporary!(__tmp_4: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_4: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
             ok = ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (&mut first_it).bind_lvalue_const(),
@@ -230,7 +230,7 @@ unsafe fn main_0() -> i32 {
                 != 0
         };
         {
-            temporary!(__tmp_5: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
             ok = ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (&mut first_it).bind_lvalue_const(),
@@ -283,7 +283,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((equivalent.len()) == (2_usize)) as i32)) != 0;
     if reused {
         {
-            temporary!(__tmp_6: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+            temporary!(__tmp_6: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
             ok = ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (&mut first_it).bind_lvalue_const(),
@@ -341,7 +341,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matching.len()) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
     {
-        temporary!(__tmp_7: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut matched_it).bind_lvalue_const(),
@@ -369,7 +369,7 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
     {
-        temporary!(__tmp_8: BidirectionalIterator<(Key, Mapped)>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut matched_it).bind_lvalue_const(),

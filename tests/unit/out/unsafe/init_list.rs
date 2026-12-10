@@ -69,8 +69,8 @@ unsafe fn main_0() -> i32 {
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
     object!(vec_, CxxVector<i32>, |vec_| {
-        temporary!(__tmp_1: [ i32 ; 3]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (vec_),
             ((temporary!(
@@ -81,8 +81,8 @@ unsafe fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_3: [ i32 ; 4]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: [ i32 ; 4] = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         ({
             temporary!(
                 __tmp_2 =

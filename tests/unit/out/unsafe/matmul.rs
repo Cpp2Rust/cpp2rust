@@ -21,7 +21,7 @@ pub unsafe fn matalloc_0(
         'loop_: while ((i) < (n)) {
             'for_body: {
                 {
-                    temporary!(__tmp_2: Option<Box<[i32]>>  = ZeroInitialization::zero_init());
+                    temporary!(__tmp_2: Option<Box<[i32]>> = ZeroInitialization::zero_init());
                     match (
                         (m.as_deref()
                             .map_or(::std::ptr::null_mut(), |s| {
@@ -148,8 +148,8 @@ unsafe fn main_0() -> i32 {
         m2, p, n, 2,
     ));
     object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| {
-        temporary!(__tmp_3: Option<Box<[Option<Box<[i32]>>]>>  = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: Option<Box<[Option<Box<[i32]>>]>>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_3 = m1.take());
             let _n1: i32 = n;

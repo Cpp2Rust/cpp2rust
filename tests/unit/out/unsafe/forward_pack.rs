@@ -126,7 +126,7 @@ unsafe fn main_0() -> i32 {
     assert!(((forward_pack_5(&mut a,)) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
     {
-        temporary!(__tmp_0: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 2));
@@ -136,8 +136,8 @@ unsafe fn main_0() -> i32 {
     };
     let mut i: i32 = 3;
     {
-        temporary!(__tmp_1: Tracked  = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 4));
@@ -150,7 +150,7 @@ unsafe fn main_0() -> i32 {
     assert!(((i) == (3)));
     object!(lhs, Tracked::constructor_1(6));
     object!(p, Pair, |p| {
-        temporary!(__tmp_3: Tracked  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_3, Tracked::constructor_1(&raw mut __tmp_3, 7));
             forward_pack_into_ctor_8(p, &mut lhs, &mut __tmp_3)

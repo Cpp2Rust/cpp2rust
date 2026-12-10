@@ -175,15 +175,15 @@ pub unsafe fn test_6() {
     );
     assert!(((converted.value) == (15)));
     {
-        temporary!(__tmp_0: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init());
         assert!((((*temporary!(__tmp_0, pick_4(&raw mut __tmp_0, true,))).value) == (1)))
     };
     {
-        temporary!(__tmp_1: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init());
         assert!((((*temporary!(__tmp_1, pick_4(&raw mut __tmp_1, false,))).value) == (2)))
     };
     {
-        temporary!(__tmp_2: p7_1_class_prvalue_operands_Holder  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: p7_1_class_prvalue_operands_Holder = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_2,
@@ -195,7 +195,7 @@ pub unsafe fn test_6() {
         )
     };
     {
-        temporary!(__tmp_3: p7_1_class_prvalue_operands_Holder  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: p7_1_class_prvalue_operands_Holder = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_3,
@@ -207,7 +207,7 @@ pub unsafe fn test_6() {
         )
     };
     {
-        temporary!(__tmp_4: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(
@@ -223,7 +223,7 @@ pub unsafe fn test_6() {
         )
     };
     {
-        temporary!(__tmp_5: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
                 __tmp_5,

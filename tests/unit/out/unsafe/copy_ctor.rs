@@ -280,7 +280,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
     {
-        temporary!(__tmp_0: Counted  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Counted = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(
@@ -383,7 +383,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut selfs).bind_lvalue(), 2_usize);
     {
-        temporary!(__tmp_1: SelfPtr  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: SelfPtr = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut selfs).bind_lvalue(),
             (temporary!(__tmp_1, SelfPtr::constructor_1(&raw mut __tmp_1))).bind_rvalue(),
@@ -406,7 +406,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut temps).bind_lvalue(), 1_usize);
     {
-        temporary!(__tmp_2: Counted  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Counted = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut temps).bind_lvalue(),
             (temporary!(__tmp_2, Counted::constructor_1(&raw mut __tmp_2, 30))).bind_rvalue(),

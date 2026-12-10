@@ -162,7 +162,7 @@ impl p2_common_comparison_category_Reading {
     ) -> libcc2rs::PartialOrdering {
         {
             let mut cmp: libcc2rs::PartialOrdering = {
-                temporary!(__tmp_0: libcc2rs::StrongOrdering  = ZeroInitialization::zero_init());
+                temporary!(__tmp_0: libcc2rs::StrongOrdering = ZeroInitialization::zero_init());
                 libcc2rs::PartialOrdering::from(
                     (*temporary!(
                         __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
@@ -271,7 +271,7 @@ impl weak_ordering_from_user_operator_Fraction {
         other: *const weak_ordering_from_user_operator_Fraction,
     ) -> libcc2rs::WeakOrdering {
         return {
-            temporary!(__tmp_1: libcc2rs::StrongOrdering  = ZeroInitialization::zero_init());
+            temporary!(__tmp_1: libcc2rs::StrongOrdering = ZeroInitialization::zero_init());
             libcc2rs::WeakOrdering::from(
                 (*temporary!(
                     __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(

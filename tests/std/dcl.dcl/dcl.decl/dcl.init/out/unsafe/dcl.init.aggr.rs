@@ -189,7 +189,7 @@ pub unsafe fn test_4() {
     assert!(((from_braced.first.value) == (7)));
     assert!(((from_braced.second.value) == (8)));
     {
-        temporary!(__tmp_0: p4_2_elements_from_initializer_clauses_Pair  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: p4_2_elements_from_initializer_clauses_Pair = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(__tmp_0, {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -207,7 +207,7 @@ pub unsafe fn test_4() {
         )
     };
     {
-        temporary!(__tmp_1: p4_2_elements_from_initializer_clauses_Pair  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: p4_2_elements_from_initializer_clauses_Pair = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_1, {
@@ -510,7 +510,7 @@ pub unsafe fn test_7() {
     assert!(((holder.items[(0) as usize].value) == (13)));
     assert!(((holder.items[(1) as usize].value) == (14)));
     {
-        temporary!(__tmp_3: [ p4_2_array_elements_from_initializer_clauses_S ; 2]  = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: [ p4_2_array_elements_from_initializer_clauses_S ; 2] = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_3, {

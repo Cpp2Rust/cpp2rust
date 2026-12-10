@@ -520,7 +520,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
     {
-        temporary!(__tmp_0: Explicit  = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Explicit = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
             (temporary!(__tmp_0, Explicit::constructor_1(&raw mut __tmp_0, 9))).bind_rvalue(),
@@ -612,7 +612,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(o1, Owner::constructor_1());
     {
-        temporary!(__tmp_1: i32  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*&mut o1).data).bind_lvalue(),
             (temporary!(__tmp_1 = 5)).bind_rvalue(),
@@ -671,8 +671,8 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object!(c1, Copyable, |c1| {
-        temporary!(__tmp_4: [ i32 ; 2]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: [ i32 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         {
             Constructor::constructor(
                 (&raw mut (*c1).data),
@@ -802,7 +802,7 @@ unsafe fn main_0() -> i32 {
         object!(a3, OutOfLineAssign::constructor_1());
         a1.v = 3;
         {
-            temporary!(__tmp_6: i32  = ZeroInitialization::zero_init());
+            temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
             CxxVector::push_back_rvalue(
                 (&mut (*&mut a1).w).bind_lvalue(),
                 (temporary!(__tmp_6 = 4)).bind_rvalue(),

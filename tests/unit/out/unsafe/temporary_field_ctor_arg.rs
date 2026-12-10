@@ -24,8 +24,8 @@ impl Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
-        temporary!(__tmp_1: [ i32 ; 4]  = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32>  = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: [ i32 ; 4] = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),
@@ -63,7 +63,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(h, H, |h| {
-        temporary!(__tmp_2: Outer  = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
         H::constructor_1(
             h,
             LvalueRef::bind(&(*(temporary!(__tmp_2, make_0(&raw mut __tmp_2,)))).values),
