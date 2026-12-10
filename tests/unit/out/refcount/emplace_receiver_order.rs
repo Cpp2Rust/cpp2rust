@@ -29,7 +29,7 @@ fn main_0() -> i32 {
         let mut bound: i32 = 0;
         'loop_: while (bound < 2) {
             'for_body: {
-                object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+                object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
                     temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
                     Constructor::constructor(
                         (rows.clone()),

@@ -50,7 +50,7 @@ fn main_0() -> i32 {
         ) {
             object!(
                 i,
-                (Value<i32>, Value<f64>),
+                ((Value<i32>, Value<f64>)),
                 |i| match (
                     Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer(),
                 ) {
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
         ) {
             object!(
                 i,
-                (Value<i32>, Value<f64>),
+                ((Value<i32>, Value<f64>)),
                 |i| match (
                     Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer(),
                 ) {

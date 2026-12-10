@@ -394,7 +394,7 @@ pub fn test_18() {
 pub fn test_19() {
     ({ reset_3() });
     assert!((4usize == 4usize));
-    object!(declared, Tracked, |declared| ({
+    object!(declared, (Tracked), |declared| ({
         make_7(declared.clone(), 4)
     }));
     assert!(
@@ -466,7 +466,7 @@ pub fn test_22() {
     ({ reset_3() });
     {
         object!(first, Tracked::constructor_1(1));
-        object!(second, Tracked, |second| ({ make_7(second.clone(), 2,) }));
+        object!(second, (Tracked), |second| ({ make_7(second.clone(), 2,) }));
         object!(converted, Tracked::constructor_1(4));
         assert!(
             ((({ count_4() }) == 0) && ({ (*first.borrow()).id } == 1))
@@ -1065,7 +1065,7 @@ impl p4_constructor_argument_Wrapper {
 }
 pub fn test_47() {
     ({ reset_3() });
-    object!(direct, p4_constructor_argument_Wrapper, |direct| {
+    object!(direct, (p4_constructor_argument_Wrapper), |direct| {
         temporary!(__tmp_53: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         p4_constructor_argument_Wrapper::constructor_1(
             direct.clone(),
@@ -1079,7 +1079,7 @@ pub fn test_47() {
         (({ (*direct.borrow()).id } == 1) && ({ (*direct.borrow()).seen } == 0))
             && (({ count_4() }) == 1)
     );
-    object!(copied, p4_constructor_argument_Wrapper, |copied| {
+    object!(copied, (p4_constructor_argument_Wrapper), |copied| {
         temporary!(__tmp_54: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         p4_constructor_argument_Wrapper::constructor_1(
             copied.clone(),
@@ -1173,7 +1173,7 @@ pub fn test_50() {
     assert!((({ count_4() }) == 2));
     ({ reset_3() });
     {
-        object!(values, CxxVector<Tracked>, |values| {
+        object!(values, (CxxVector<Tracked>), |values| {
             DefaultConstructible::default_constructor((values.clone()))
         });
         CxxVector::reserve((values.as_pointer()).bind_lvalue(), 1_usize);
@@ -1191,7 +1191,7 @@ pub fn test_50() {
                     .with(|__s| __s.id)
                     == 3)
         );
-        object!(numbers, CxxVector<i32>, |numbers| {
+        object!(numbers, (CxxVector<i32>), |numbers| {
             DefaultConstructible::default_constructor((numbers.clone()))
         });
         CxxVector::push_back_rvalue(
@@ -1934,7 +1934,7 @@ pub fn test_77() {
         temporary!(__tmp_105: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __decomp_78: Ptr<Tracked> =
             temporary!(__tmp_105, ({ make_7(__tmp_105.as_pointer(), 1,) }));
-        object!(__decomp_79, Tracked, |__decomp_79| ({
+        object!(__decomp_79, (Tracked), |__decomp_79| ({
             make_7(__decomp_79.clone(), 2)
         }));
         assert!(

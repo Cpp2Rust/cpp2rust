@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn sink_0(mut it: BidirectionalIterator<(i32, i32)>) -> i32 {
-    object!(cit, BidirectionalIterator<(i32, i32)>, |cit| {
+    object!(cit, (BidirectionalIterator<(i32, i32)>), |cit| {
         CopyConstructible::copy_constructor((cit), (&mut it).bind_lvalue_const())
     });
     return if {
@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
     (*m.subscript_move(&mut (0), || 0_i32)) = 1;
     let mut end: BidirectionalIterator<(i32, i32)> = m.end();
     let mut it0: BidirectionalIterator<(i32, i32)> = m.find(&0);
-    object!(const_it, BidirectionalIterator<(i32, i32)>, |const_it| {
+    object!(const_it, (BidirectionalIterator<(i32, i32)>), |const_it| {
         CopyConstructible::copy_constructor((const_it), (&mut it0).bind_lvalue_const())
     });
     let mut r: i32 = if {
@@ -77,21 +77,21 @@ unsafe fn main_0() -> i32 {
         1
     };
     assert!(((r) == (2)));
-    object!(values, CxxVector<u32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<u32>), |values| Constructor::constructor(
         (values),
         (
             (&mut (CxxInitializerList::new((&mut ([7_u32, 8_u32, 9_u32,]) as *const u32), 3)))
                 .bind_parameter_object(),
         )
     ));
-    object!(middle, RandomAccessIterator<u32>, |middle| {
+    object!(middle, (RandomAccessIterator<u32>), |middle| {
         Addition::addition(
             (middle),
             (&mut (CxxVector::begin((&mut values).bind_lvalue()))).bind_lvalue_const(),
             (&1_isize).bind_lvalue_const(),
         )
     });
-    object!(const_middle, RandomAccessIterator<u32>, |const_middle| {
+    object!(const_middle, (RandomAccessIterator<u32>), |const_middle| {
         CopyConstructible::copy_constructor((const_middle), (&mut middle).bind_lvalue_const())
     });
     assert!(

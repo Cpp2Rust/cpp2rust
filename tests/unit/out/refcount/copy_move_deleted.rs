@@ -144,11 +144,11 @@ fn main_0() -> i32 {
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
     assert!((pim.with(|__s| __s.v) == 5));
-    object!(c, Container, |c| {
+    object!(c, (Container), |c| {
         NoCopy::constructor_1(field_ptr!(c.clone(), inner), 6);
         (field_ptr!(c.clone(), tag)).write(7);
     });
-    object!(d, Container, |d| {
+    object!(d, (Container), |d| {
         <Container as MoveConstructible>::move_constructor(
             d.clone(),
             RvalueRef::bind(c.as_pointer()),
@@ -159,7 +159,7 @@ fn main_0() -> i32 {
             && ({ (*c.borrow()).inner.v } == 0)
     );
     object!(h, VecHolder::constructor_1());
-    object!(h2, VecHolder, |h2| {
+    object!(h2, (VecHolder), |h2| {
         <VecHolder as MoveConstructible>::move_constructor(
             h2.clone(),
             RvalueRef::bind(h.as_pointer()),

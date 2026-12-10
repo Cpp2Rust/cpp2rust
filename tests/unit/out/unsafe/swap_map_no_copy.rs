@@ -333,7 +333,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((arr[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(vec_, CxxVector<Tracked>, |vec_| {
+    object!(vec_, (CxxVector<Tracked>), |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
     {
@@ -382,7 +382,7 @@ unsafe fn main_0() -> i32 {
             Tracked::constructor_2(&raw mut (*&raw mut (*&raw mut pairs)[1]).y, 9);
         };
     };
-    object!(p, Pair, |p| {
+    object!(p, (Pair), |p| {
         Tracked::constructor_2(&raw mut (*p).x, 10);
         Tracked::constructor_2(&raw mut (*p).y, 11);
     });
@@ -419,7 +419,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(grid, CxxVector<CxxVector<Tracked>>, |grid| {
+    object!(grid, (CxxVector<CxxVector<Tracked>>), |grid| {
         Constructor::constructor((grid), (2_usize,))
     });
     {
@@ -550,7 +550,7 @@ unsafe fn main_0() -> i32 {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (3))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (1))
     );
-    object!(cp, CopyOnlyPair, |cp| {
+    object!(cp, (CopyOnlyPair), |cp| {
         CopyOnly::constructor_1(&raw mut (*cp).x, 3);
         CopyOnly::constructor_1(&raw mut (*cp).y, 4);
     });
@@ -581,7 +581,7 @@ unsafe fn main_0() -> i32 {
     Swappable::swap((&mut mv1).bind_lvalue(), (&mut mv2).bind_lvalue());
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
     assert!(swapped_once_6());
-    object!(mp, MovedPair, |mp| {
+    object!(mp, (MovedPair), |mp| {
         Moved::constructor_1(&raw mut (*mp).x, 3);
         Moved::constructor_1(&raw mut (*mp).y, 4);
     });

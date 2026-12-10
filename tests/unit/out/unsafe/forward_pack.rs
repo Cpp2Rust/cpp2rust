@@ -149,7 +149,7 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (1)));
     assert!(((i) == (3)));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, Pair, |p| {
+    object!(p, (Pair), |p| {
         temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_3, Tracked::constructor_1(&raw mut __tmp_3, 7));

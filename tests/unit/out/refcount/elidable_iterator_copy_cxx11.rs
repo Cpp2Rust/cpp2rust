@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     CxxVector::push_back_rvalue(
@@ -22,7 +22,7 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(7))).as_pointer()).bind_rvalue(),
     );
-    object!(it, RandomAccessIterator<i32>, |it| {
+    object!(it, (RandomAccessIterator<i32>), |it| {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(7))),) {
             (__tmp_0,) => {

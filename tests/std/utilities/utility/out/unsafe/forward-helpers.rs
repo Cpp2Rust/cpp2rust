@@ -60,12 +60,12 @@ pub unsafe fn take_2(__return: *mut p6_forward_like_Movable, self_: *mut p6_forw
 }
 pub unsafe fn test_3() {
     object!(holder, p6_forward_like_Holder::constructor_1());
-    object!(copied, p6_forward_like_Movable, |copied| take_1(
+    object!(copied, (p6_forward_like_Movable), |copied| take_1(
         copied,
         &mut holder,
     ));
     assert!(((copied.value) == (1)) && ((holder.member.value) == (1)));
-    object!(moved, p6_forward_like_Movable, |moved| take_2(
+    object!(moved, (p6_forward_like_Movable), |moved| take_2(
         moved,
         &mut holder,
     ));
@@ -104,7 +104,7 @@ pub unsafe fn test_4() {
         p9_move_Movable::constructor_2(RvalueRef::bind(&mut source))
     );
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
-    object!(strings, CxxVector<Vec<libc::c_char>>, |strings| {
+    object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
         DefaultConstructible::default_constructor((strings))
     });
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -174,12 +174,12 @@ pub unsafe fn make_6(
 }
 pub unsafe fn test_7() {
     object!(a, p10_forward_in_template_A::constructor_1(1));
-    object!(copied, p10_forward_in_template_A, |copied| make_5(
+    object!(copied, (p10_forward_in_template_A), |copied| make_5(
         copied, &mut a,
     ));
     assert!((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0)));
     assert!(((a.value) == (1)));
-    object!(moved, p10_forward_in_template_A, |moved| make_6(
+    object!(moved, (p10_forward_in_template_A), |moved| make_6(
         moved, &mut a,
     ));
     assert!((((moved.value) == (1)) && ((moved.copies) == (0))) && ((moved.moves) == (1)));

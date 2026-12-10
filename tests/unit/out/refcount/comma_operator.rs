@@ -92,7 +92,7 @@ fn main_0() -> i32 {
         assert!((a == 1));
         assert!((b == 2));
     }
-    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
+    object!(v1, (CxxVector<i32>), |v1| Constructor::constructor(
         (v1.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
@@ -101,18 +101,16 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(
-        v2,
-        CxxVector<i32>,
-        |v2| CopyConstructible::copy_constructor(
+    object!(v2, (CxxVector<i32>), |v2| {
+        CopyConstructible::copy_constructor(
             (v2.clone()),
             ({
                 a = 5;
                 v1.as_pointer()
             })
-            .bind_lvalue_const()
+            .bind_lvalue_const(),
         )
-    );
+    });
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
@@ -149,7 +147,7 @@ fn main_0() -> i32 {
         }) == 3)
     );
     assert!((a == 7));
-    object!(c, Counted, |c| {
+    object!(c, (Counted), |c| {
         a = 8;
         Counted::constructor_1(c.clone(), 4)
     });

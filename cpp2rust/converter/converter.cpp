@@ -1251,6 +1251,18 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
     }
     StrCat(")]");
   }
+  if (auto *record = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+      record && IsCpp17Allocator(record)) {
+    StrCat("#[derive(Cpp17Allocator)]");
+    for (auto *name : {"value_type", "size_type", "difference_type"}) {
+      if (auto type = GetAllocatorMemberType(record, name); !type.isNull()) {
+        StrCat(std::format("#[{}({})]", name, GetUnboxedTypeAsString(type)));
+      }
+    }
+    for (auto *fact : GetTrueAllocatorFacts(GetSema(), record)) {
+      StrCat(std::format("#[{}]", fact));
+    }
+  }
 }
 
 void Converter::EmitReprC(clang::RecordDecl *decl) {
@@ -4830,8 +4842,7 @@ void Converter::EmitDeallocation(clang::CXXDeleteExpr *expr,
     auto type = ToString(destroyed_type);
     bool is_const = destroyed_type.isConstQualified();
     StrCat(std::format(
-        R"(
-        ::std::mem::drop(Box::from_raw(
+        R"(::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts{0}({1},
             libcc2rs::malloc_usable_size({1} as *mut ::libc::c_void) /
             ::std::mem::size_of::<{2}>()){3})))",
@@ -5090,7 +5101,7 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
   }
   if (!tail) {
     tail = std::format(
-        "{}, |{}| {}",
+        "({}), |{}| {}",
         GetUnboxedTypeAsString(decl->getInit()->getType().getUnqualifiedType()),
         name,
         declarations.empty() ? init

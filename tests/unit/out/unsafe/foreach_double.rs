@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -96,18 +96,18 @@ unsafe fn main_0() -> i32 {
             }
         }
     }
-    object!(m, CxxVector<CxxVector<i32>>, |m| {
+    object!(m, (CxxVector<CxxVector<i32>>), |m| {
         DefaultConstructible::default_constructor((m))
     });
-    object!(v1, CxxVector<i32>, |v1| {
+    object!(v1, (CxxVector<i32>), |v1| {
         DefaultConstructible::default_constructor((v1))
     });
     CxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v1).bind_rvalue());
-    object!(v2, CxxVector<i32>, |v2| {
+    object!(v2, (CxxVector<i32>), |v2| {
         DefaultConstructible::default_constructor((v2))
     });
     CxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v2).bind_rvalue());
-    object!(v3, CxxVector<i32>, |v3| {
+    object!(v3, (CxxVector<i32>), |v3| {
         DefaultConstructible::default_constructor((v3))
     });
     CxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v3).bind_rvalue());

@@ -373,7 +373,7 @@ unsafe fn main_0() -> i32 {
     assign!((*pa) = b);
     assert!(((a.v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (6)));
-    object!(h, Holder, |h| {
+    object!(h, (Holder), |h| {
         Partial::constructor_1(&raw mut (*h).p, 4, 40);
         {
             Partial::constructor_1(&raw mut (*&raw mut (*h).arr)[0], 5, 50);
@@ -397,7 +397,7 @@ unsafe fn main_0() -> i32 {
     let mut r1: RefQualified = <RefQualified>::default();
     assign!(r1 = r);
     assert!(((r1.mark) == (1)));
-    object!(h2, Holder, |h2| {
+    object!(h2, (Holder), |h2| {
         Partial::constructor_1(&raw mut (*h2).p, 7, 70);
         {
             Partial::constructor_1(&raw mut (*&raw mut (*h2).arr)[0], 8, 80);
@@ -412,14 +412,14 @@ unsafe fn main_0() -> i32 {
     object!(cc2, CopyCounted::constructor_1(2));
     assign!(cc1 = cc2);
     assert!(((cc1.v) == (2)));
-    object!(hc1, HasCopyCounted, |hc1| {
+    object!(hc1, (HasCopyCounted), |hc1| {
         CopyCounted::constructor_1(&raw mut (*hc1).c, 1);
         {
             CopyCounted::constructor_1(&raw mut (*&raw mut (*hc1).arr)[0], 2);
             CopyCounted::constructor_1(&raw mut (*&raw mut (*hc1).arr)[1], 3);
         };
     });
-    object!(hc2, HasCopyCounted, |hc2| {
+    object!(hc2, (HasCopyCounted), |hc2| {
         CopyCounted::constructor_1(&raw mut (*hc2).c, 4);
         {
             CopyCounted::constructor_1(&raw mut (*&raw mut (*hc2).arr)[0], 5);
@@ -457,10 +457,10 @@ unsafe fn main_0() -> i32 {
         ((sw1.v) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (1))
     );
-    object!(hs1, HoldsSwapped, |hs1| {
+    object!(hs1, (HoldsSwapped), |hs1| {
         Swapped::constructor_1(&raw mut (*hs1).s, 3);
     });
-    object!(hs2, HoldsSwapped, |hs2| {
+    object!(hs2, (HoldsSwapped), |hs2| {
         Swapped::constructor_1(&raw mut (*hs2).s, 4);
     });
     assign!(hs1 = hs2);

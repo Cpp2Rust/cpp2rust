@@ -50,7 +50,7 @@ pub fn test_0() {
     )));
     object!(
         converted,
-        (Value<p1_constructible_from_Meters>, Value<i32>),
+        ((Value<p1_constructible_from_Meters>, Value<i32>)),
         |converted| {
             {
                 let (__return, (__arg0,)) = (

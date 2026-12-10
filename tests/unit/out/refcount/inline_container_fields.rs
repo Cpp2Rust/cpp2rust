@@ -216,7 +216,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, State, |s| {
+    object!(s, (State), |s| {
         (field_ptr!(s.clone(), count)).write(0_i32);
         (field_ptr!(s.clone(), grid)).write(
             (0..2)
@@ -387,7 +387,7 @@ fn main_0() -> i32 {
             .read())
                 == 100)
     );
-    object!(elems, CxxVector<Elem>, |elems| Constructor::constructor(
+    object!(elems, (CxxVector<Elem>), |elems| Constructor::constructor(
         (elems.clone()),
         (2_usize,)
     ));
@@ -435,7 +435,7 @@ fn main_0() -> i32 {
             == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
     );
-    object!(moved, State, |moved| {
+    object!(moved, (State), |moved| {
         <State as MoveConstructible>::move_constructor(
             moved.clone(),
             RvalueRef::bind(t.as_pointer()),
@@ -456,7 +456,7 @@ fn main_0() -> i32 {
         ((elem!(field_ref!(moved.as_pointer(), arr).decay(), 1_usize).read()) == 7)
             && ((elem!(field_ref!(t.as_pointer(), arr).decay(), 1_usize).read()) == 7)
     );
-    object!(assigned, State, |assigned| {
+    object!(assigned, (State), |assigned| {
         (field_ptr!(assigned.clone(), count)).write(0_i32);
         (field_ptr!(assigned.clone(), grid)).write(
             (0..2)
@@ -505,7 +505,7 @@ fn main_0() -> i32 {
             <Counted>::default_constructed()
         }))));
     (*ca.borrow_mut())[1_usize].v = 5;
-    object!(cb, Box<[Counted]>, |cb| {
+    object!(cb, (Box<[Counted]>), |cb| {
         (cb.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
         let __p: Ptr<Counted> = (cb.clone()).decay();
         for __i in 0..3 {
@@ -517,7 +517,7 @@ fn main_0() -> i32 {
             && ({ (*cb.borrow())[1_usize].v } == 5))
             && ({ (*ca.borrow())[1_usize].v } == -1_i32)
     );
-    object!(cc, Box<[Counted]>, |cc| {
+    object!(cc, (Box<[Counted]>), |cc| {
         (cc.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
         let __p: Ptr<Counted> = (cc.clone()).decay();
         for __i in 0..3 {
@@ -567,7 +567,7 @@ fn main_0() -> i32 {
         (va.decay().offset(0_usize)).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
-    object!(vb, Box<[CxxVector<i32>]>, |vb| {
+    object!(vb, (Box<[CxxVector<i32>]>), |vb| {
         (vb.clone()).write((0..2).map(|_| ZeroInitialization::zero_init()).collect());
         let __p: Ptr<CxxVector<i32>> = (vb.clone()).decay();
         for __i in 0..2 {

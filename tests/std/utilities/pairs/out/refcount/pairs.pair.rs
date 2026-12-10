@@ -14,16 +14,20 @@ pub fn test_0() {
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
     });
-    object!(target, (Value<Option<Value<i32>>>, Value<i32>), |target| {
-        MoveConstructible::move_constructor(
-            (target.clone()).with(|__p| __p.0.as_pointer()),
-            (*source.borrow()).0.as_pointer().bind_rvalue(),
-        );
-        MoveConstructible::move_constructor(
-            (target.clone()).with(|__p| __p.1.as_pointer()),
-            (*source.borrow()).1.as_pointer().bind_rvalue(),
-        );
-    });
+    object!(
+        target,
+        ((Value<Option<Value<i32>>>, Value<i32>)),
+        |target| {
+            MoveConstructible::move_constructor(
+                (target.clone()).with(|__p| __p.0.as_pointer()),
+                (*source.borrow()).0.as_pointer().bind_rvalue(),
+            );
+            MoveConstructible::move_constructor(
+                (target.clone()).with(|__p| __p.1.as_pointer()),
+                (*source.borrow()).1.as_pointer().bind_rvalue(),
+            );
+        }
+    );
     assert!(((({ (*(*target.borrow()).0.borrow()).as_pointer() }).read()) == 1));
     assert!(({ ((*(*target.borrow()).1.borrow()) == 2) }));
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
@@ -68,7 +72,7 @@ pub fn test_1() {
             })
         })
     );
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
         (
             2_usize,
@@ -117,7 +121,7 @@ pub fn test_2() {
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     object!(
         converted,
-        (Value<i64>, Value<Option<Value<i32>>>),
+        ((Value<i64>, Value<Option<Value<i32>>>)),
         |converted| {
             {
                 let (__return, (__arg0,)) = (

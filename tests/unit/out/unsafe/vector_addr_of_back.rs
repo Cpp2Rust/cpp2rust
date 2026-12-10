@@ -14,10 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(outer, CxxVector<CxxVector<i32>>, |outer| {
+    object!(outer, (CxxVector<CxxVector<i32>>), |outer| {
         DefaultConstructible::default_constructor((outer))
     });
-    object!(inner, CxxVector<i32>, |inner| {
+    object!(inner, (CxxVector<i32>), |inner| {
         DefaultConstructible::default_constructor((inner))
     });
     CxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());

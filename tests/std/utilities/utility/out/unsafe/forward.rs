@@ -36,7 +36,7 @@ pub unsafe fn test_1() {
     assert!(((other.x) == (3)) && ((other.y) == (4)));
     object!(
         points,
-        CxxVector<p9_move_trivially_copyable_Point>,
+        (CxxVector<p9_move_trivially_copyable_Point>),
         |points| DefaultConstructible::default_constructor((points))
     );
     let mut element: p9_move_trivially_copyable_Point =
@@ -73,7 +73,7 @@ pub unsafe fn test_2() {
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
-    object!(values, CxxVector<p10_move_constructor_A>, |values| {
+    object!(values, (CxxVector<p10_move_constructor_A>), |values| {
         DefaultConstructible::default_constructor((values))
     });
     object!(element, p10_move_constructor_A::constructor_1(2));

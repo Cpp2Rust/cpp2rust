@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     object!(s, S::constructor_1(2));
     assert!((({ sum_0(s.as_pointer(),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
-    object!(t, T, |t| {
+    object!(t, (T), |t| {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -88,7 +88,7 @@ impl S {}
 impl T {}
 pub fn shuffle_1(mut x: i32) -> i32 {
     object!(a, S::constructor_1(x));
-    object!(b, S, |b| <S as MoveConstructible>::move_constructor(
+    object!(b, (S), |b| <S as MoveConstructible>::move_constructor(
         b.clone(),
         RvalueRef::bind(a.as_pointer())
     ));
@@ -100,7 +100,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     assert!(CxxVector::empty(
         (field_ptr!(b.as_pointer(), v)).bind_lvalue_const()
     ));
-    object!(t, T, |t| {
+    object!(t, (T), |t| {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -111,7 +111,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
             .bind_parameter_object(),),
         );
     });
-    object!(u, T, |u| <T as MoveConstructible>::move_constructor(
+    object!(u, (T), |u| <T as MoveConstructible>::move_constructor(
         u.clone(),
         RvalueRef::bind(t.as_pointer())
     ));

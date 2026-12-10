@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
     assert!(((q) == (42_usize)));
     assert!(((m) == (42_usize)));
     assert!(((call_fn_5(Some(ret_size_4), 3,)) == (8_usize)));
-    object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
+    object!(hh, (HashHolder_unsigned_long__ptr__bool__), |hh| {
         temporary!(__tmp_0: Option<unsafe fn(bool ,) -> u64 > = ZeroInitialization::zero_init());
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh,

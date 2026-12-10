@@ -47,11 +47,11 @@ pub unsafe fn test_2() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) = 0;
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         Constructor::constructor((v), ());
-        CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+        CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
             (v).bind_lvalue(),
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue()),
+            CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((5) as isize),
             |__dst, __src| {
@@ -83,11 +83,11 @@ pub unsafe fn test_3() {
     }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) = 0;
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         Constructor::constructor((v), ());
-        CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+        CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
             (v).bind_lvalue(),
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue()),
+            CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue()),
             src.begin(),
             src.end(),
             |__dst, __src| {
@@ -160,11 +160,11 @@ impl IteratorTraits for p10_input_iterators_Input {
 pub unsafe fn test_4() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
-    object!(v, CxxVector<Foo>, |v| {
+    object!(v, (CxxVector<Foo>), |v| {
         Constructor::constructor((v), ());
-        CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+        CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
             (v).bind_lvalue(),
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue()),
+            CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue()),
             (p10_input_iterators_Input {
                 p: src.as_mut_ptr(),
             }),

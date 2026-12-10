@@ -53,7 +53,7 @@ unsafe fn main_0() -> i32 {
             libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
         }
     }
-    object!(v, CxxVector<*mut i32>, |v| {
+    object!(v, (CxxVector<*mut i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     CxxVector::push_back_rvalue(

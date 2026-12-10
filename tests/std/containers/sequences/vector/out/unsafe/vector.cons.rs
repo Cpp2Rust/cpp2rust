@@ -27,7 +27,7 @@ impl Default for Foo {
     }
 }
 pub unsafe fn test_0() {
-    object!(v, CxxVector<Foo>, |v| Constructor::constructor(
+    object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
         (v),
         (2_usize,)
     ));

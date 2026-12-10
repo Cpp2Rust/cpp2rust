@@ -121,7 +121,7 @@ pub fn test_6() {
     let mut no: bool = false;
     object!(
         from_constructors,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |from_constructors| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(from_constructors.clone(), 5);
         } else {
@@ -131,7 +131,7 @@ pub fn test_6() {
     assert!(({ (*from_constructors.borrow()).value } == 5));
     object!(
         from_call,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |from_call| if no {
             p7_1_class_prvalue_operands_S::constructor_1(from_call.clone(), 7);
         } else {
@@ -139,7 +139,7 @@ pub fn test_6() {
         }
     );
     assert!(({ (*from_call.borrow()).value } == 8));
-    object!(nested, p7_1_class_prvalue_operands_S, |nested| if no {
+    object!(nested, (p7_1_class_prvalue_operands_S), |nested| if no {
         p7_1_class_prvalue_operands_S::constructor_1(nested.clone(), 9);
     } else {
         if yes {
@@ -151,7 +151,7 @@ pub fn test_6() {
     assert!(({ (*nested.borrow()).value } == 10));
     object!(
         parenthesized,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |parenthesized| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(parenthesized.clone(), 12);
         } else {
@@ -161,7 +161,7 @@ pub fn test_6() {
     assert!(({ (*parenthesized.borrow()).value } == 12));
     object!(
         converted,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |converted| if no {
             p7_1_class_prvalue_operands_S::constructor_1(converted.clone(), 14);
         } else {

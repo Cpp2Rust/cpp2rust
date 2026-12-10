@@ -55,13 +55,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(t, Two, |t| {
+    object!(t, (Two), |t| {
         Elem::constructor_1(&raw mut (*t).a, 1);
         Elem::constructor_1(&raw mut (*t).b, 2);
     });
     let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    object!(__decomp_3, Two, |__decomp_3| {
+    object!(__decomp_3, (Two), |__decomp_3| {
         <Two as CopyConstructible>::copy_constructor(__decomp_3, LvalueRef::bind(&t))
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
@@ -73,7 +73,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*__decomp_4).a.v) == (1)));
     (*__decomp_4).a.v = 50;
     assert!(((t.a.v) == (50)));
-    object!(__decomp_5, Two, |__decomp_5| {
+    object!(__decomp_5, (Two), |__decomp_5| {
         <Two as MoveConstructible>::move_constructor(__decomp_5, RvalueRef::bind(&mut t))
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
     assert!(((t.a.v) == (-1_i32)));
     let mut before_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut before_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    object!(__decomp_6, Two, |__decomp_6| make_two_2(__decomp_6,));
+    object!(__decomp_6, (Two), |__decomp_6| make_two_2(__decomp_6,));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (before_copies)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));
@@ -115,7 +115,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
-    object!(__decomp_7, (Elem, Elem), |__decomp_7| {
+    object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).0,
             (&raw const (*&mut p).0).bind_lvalue_const(),

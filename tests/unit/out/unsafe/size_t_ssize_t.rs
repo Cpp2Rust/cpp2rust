@@ -53,7 +53,7 @@ pub unsafe fn size_t_in_rules_3() {
     };
     assert!(((dst[(2) as usize]) == (3_usize)));
     let mut ar: [u64; 3] = [1_u64, 2_u64, 3_u64];
-    object!(ar2, [u64; 3], |ar2| CopyConstructible::copy_constructor(
+    object!(ar2, ([u64; 3]), |ar2| CopyConstructible::copy_constructor(
         (ar2),
         (&raw const *&mut ar).bind_lvalue_const()
     ));
@@ -62,7 +62,7 @@ pub unsafe fn size_t_in_rules_3() {
             assign!(ar2[__i] = ar[__i]);
         }
     };
-    object!(ar3, [u64; 3], |ar3| for __i in 0..3 {
+    object!(ar3, ([u64; 3]), |ar3| for __i in 0..3 {
         MoveConstructible::move_constructor(
             &raw mut (*(ar3))[__i],
             (&raw mut ar2[__i]).bind_rvalue(),
@@ -94,11 +94,13 @@ pub unsafe fn size_t_in_rules_3() {
             .0) == (1_u64))
         )
     };
-    object!(m2, Map<u64, (u64, u64)> , |m2| MoveConstructible::move_constructor((m2), (&raw mut m ).bind_rvalue()) );
+    object!(m2, (Map<u64, (u64, u64)>), |m2| {
+        MoveConstructible::move_constructor((m2), (&raw mut m).bind_rvalue())
+    });
     assert!(((m2.len()) == (2_usize)));
     let mut p: (u64, u64) = ((1 as u64), (2 as u64));
     assert!(((*p.get_mut::<0>()) == (1_u64)));
-    object!(p2, (u64, u64), |p2| {
+    object!(p2, ((u64, u64)), |p2| {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_2,) => {
@@ -114,7 +116,7 @@ pub unsafe fn size_t_in_rules_3() {
         }
     });
     let mut pi: (i32, i32) = (5, 6);
-    object!(p3, (u64, u64), |p3| {
+    object!(p3, ((u64, u64)), |p3| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw const pi.0,));
             __return.write(((*__arg0) as u64));
@@ -184,7 +186,7 @@ pub unsafe fn size_t_in_rules_3() {
                 .map_or(::std::ptr::null_mut(), |v| v as *const u64 as *mut u64))
                 == (3_u64))
     );
-    object!(v, CxxVector<u64>, |v| Constructor::constructor(
+    object!(v, (CxxVector<u64>), |v| Constructor::constructor(
         (v),
         (3_usize,)
     ));
@@ -197,11 +199,11 @@ pub unsafe fn size_t_in_rules_3() {
         );
         __v
     });
-    object!(v2, CxxVector<u64>, |v2| {
+    object!(v2, (CxxVector<u64>), |v2| {
         Constructor::constructor((v2), ());
-        CxxVector::<u64, CxxStdAllocator<u64>>::insert_iterators(
+        CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
             (v2).bind_lvalue(),
-            CxxVector::<u64, CxxStdAllocator<u64>>::end((v2).bind_lvalue()),
+            CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
             |__dst, __src| {
@@ -293,7 +295,7 @@ pub unsafe fn size_t_in_rules_3() {
     (*ua.as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
         .add(0_usize)) = (k as u64);
-    object!(v3, CxxVector<u64>, |v3| Constructor::constructor(
+    object!(v3, (CxxVector<u64>), |v3| Constructor::constructor(
         (v3),
         (
             (&mut (CxxInitializerList::new((&mut ([(k as u64), (k as u64),]) as *const u64), 2)))
@@ -342,7 +344,7 @@ pub unsafe fn size_t_in_rules_3() {
         (((CxxVector::size((&mut v3).bind_lvalue_const())) == (5_usize)) && ((big) >= (k)))
             && (((pk.1) as usize) == (k))
     );
-    object!(ci, RandomAccessIterator<u64>, |ci| {
+    object!(ci, (RandomAccessIterator<u64>), |ci| {
         CopyConstructible::copy_constructor(
             (ci),
             (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),

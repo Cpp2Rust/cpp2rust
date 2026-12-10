@@ -46,7 +46,7 @@ pub unsafe fn test_0() {
     );
     object!(
         converted,
-        (p1_constructible_from_Meters, i32),
+        ((p1_constructible_from_Meters, i32)),
         |converted| {
             {
                 let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));

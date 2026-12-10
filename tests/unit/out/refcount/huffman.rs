@@ -265,7 +265,7 @@ pub fn Huffman_2(
     freq: Ptr<Option<Value<Box<[i32]>>>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
+    object!(minHeap, (Option<Value<MinHeap>>), |minHeap| ({
         AllocMinHeap_1(minHeap.clone(), size)
     }));
     ({
@@ -389,7 +389,7 @@ pub fn HuffmanCodes_5(
     freq: Ptr<Option<Value<Box<[i32]>>>>,
     mut size: i32,
 ) {
-    object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
+    object!(minHeap, (Option<Value<MinHeap>>), |minHeap| ({
         Huffman_2(minHeap.clone(), (data).clone(), (freq).clone(), size)
     }));
     let mut root: Ptr<MinHeapNode> =
@@ -453,7 +453,7 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(out, Option<Value<Box<[i32]>>>, |out| ({
+    object!(out, (Option<Value<Box<[i32]>>>), |out| ({
         HuffmanCodes_5(out.clone(), data.as_pointer(), freq.as_pointer(), size)
     }));
     assert!(

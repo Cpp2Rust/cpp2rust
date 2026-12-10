@@ -118,7 +118,7 @@ pub unsafe fn test_6() {
     let mut no: bool = false;
     object!(
         from_constructors,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |from_constructors| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(from_constructors, 5);
         } else {
@@ -128,7 +128,7 @@ pub unsafe fn test_6() {
     assert!(((from_constructors.value) == (5)));
     object!(
         from_call,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |from_call| if no {
             p7_1_class_prvalue_operands_S::constructor_1(from_call, 7);
         } else {
@@ -136,7 +136,7 @@ pub unsafe fn test_6() {
         }
     );
     assert!(((from_call.value) == (8)));
-    object!(nested, p7_1_class_prvalue_operands_S, |nested| if no {
+    object!(nested, (p7_1_class_prvalue_operands_S), |nested| if no {
         p7_1_class_prvalue_operands_S::constructor_1(nested, 9);
     } else {
         if yes {
@@ -148,7 +148,7 @@ pub unsafe fn test_6() {
     assert!(((nested.value) == (10)));
     object!(
         parenthesized,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |parenthesized| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(parenthesized, 12);
         } else {
@@ -158,7 +158,7 @@ pub unsafe fn test_6() {
     assert!(((parenthesized.value) == (12)));
     object!(
         converted,
-        p7_1_class_prvalue_operands_S,
+        (p7_1_class_prvalue_operands_S),
         |converted| if no {
             p7_1_class_prvalue_operands_S::constructor_1(converted, 14);
         } else {

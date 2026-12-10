@@ -129,7 +129,7 @@ fn main_0() -> i32 {
     };
     assert!((((((r1 + r2) + r3) + r4) + r5) == 56));
     let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 7, 7, 3])));
-    object!(max, Ptr<i32>, |max| {
+    object!(max, (Ptr<i32>), |max| {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay().offset((4) as isize)));
         object!(__best, Ptr<i32>, |__this| {
