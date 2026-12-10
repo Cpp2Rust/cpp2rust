@@ -76,6 +76,8 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
 
 impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
 
+// [container.alloc.reqmts]/2.3
+// TODO: require allocator_traits<A>::construct(m, p, rv) through A, not T alone.
 pub trait Cpp17MoveInsertable<A>:
     MoveConstructible
     + IsNothrowMoveConstructible
@@ -92,9 +94,17 @@ impl<T, A> Cpp17MoveInsertable<A> for T where
 {
 }
 
+// [container.alloc.reqmts]/2.4
+// TODO: require allocator_traits<A>::construct(m, p, v) through A, not T alone.
 pub trait Cpp17CopyInsertable<A>: Cpp17MoveInsertable<A> + CopyConstructible {}
 
 impl<T, A> Cpp17CopyInsertable<A> for T where T: Cpp17MoveInsertable<A> + CopyConstructible {}
+
+// [container.alloc.reqmts]/2.6
+// TODO: require allocator_traits<A>::destroy(m, p) through A, not T alone.
+pub trait Cpp17Erasable<A>: Destructible {}
+
+impl<T: Destructible, A> Cpp17Erasable<A> for T {}
 
 pub trait TriviallyCopyConstructible: CopyConstructible {
     fn trivial_copy(src: &Self) -> Self;
@@ -206,6 +216,8 @@ impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)
 {
 }
 
+// [container.alloc.reqmts]/2.3
+// TODO: require allocator_traits<A>::construct(m, p, rv) through A, not T alone.
 pub trait Cpp17MoveInsertableUnsafe<A>:
     MoveConstructibleUnsafe
     + IsNothrowMoveConstructible
@@ -222,6 +234,8 @@ impl<T, A> Cpp17MoveInsertableUnsafe<A> for T where
 {
 }
 
+// [container.alloc.reqmts]/2.4
+// TODO: require allocator_traits<A>::construct(m, p, v) through A, not T alone.
 pub trait Cpp17CopyInsertableUnsafe<A>:
     Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
 {
@@ -231,6 +245,12 @@ impl<T, A> Cpp17CopyInsertableUnsafe<A> for T where
     T: Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
 {
 }
+
+// [container.alloc.reqmts]/2.6
+// TODO: require allocator_traits<A>::destroy(m, p) through A, not T alone.
+pub trait Cpp17ErasableUnsafe<A>: DestructibleUnsafe {}
+
+impl<T: DestructibleUnsafe, A> Cpp17ErasableUnsafe<A> for T {}
 
 pub trait TriviallyMoveConstructibleUnsafe: MoveConstructibleUnsafe {
     /// # Safety
