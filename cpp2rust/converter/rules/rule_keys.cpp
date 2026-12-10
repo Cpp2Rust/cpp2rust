@@ -136,11 +136,30 @@ std::optional<ExprKey> getMemberKey(const clang::Decl *parent,
   return Member{parent, name};
 }
 
+std::optional<ExprKey> getDestructorKey(clang::ASTContext &ctx,
+                                        const clang::Decl *parent) {
+  if (!parent) {
+    return std::nullopt;
+  }
+  auto record = llvm::dyn_cast<clang::CXXRecordDecl>(parent);
+  if (auto tmpl = llvm::dyn_cast<clang::ClassTemplateDecl>(parent)) {
+    record = tmpl->getTemplatedDecl();
+  }
+  if (!record) {
+    return std::nullopt;
+  }
+  return Member{parent, ctx.DeclarationNames.getCXXDestructorName(
+                            ctx.getCanonicalTagType(record))};
+}
+
 } // namespace
 
 std::optional<ExprKey> GetDeclKey(const clang::NamedDecl *decl) {
   if (auto ctor = llvm::dyn_cast<clang::CXXConstructorDecl>(decl)) {
     return getConstructorKey(getParent(ctor));
+  }
+  if (llvm::isa<clang::CXXDestructorDecl>(decl)) {
+    return getDestructorKey(decl->getASTContext(), getParent(decl));
   }
   return getMemberKey(getParent(decl), decl->getDeclName());
 }
@@ -174,6 +193,9 @@ std::optional<ExprKey> GetExprKey(clang::ASTContext &ctx,
       return GetDeclKey(callee);
     }
     return GetExprKey(ctx, call->getCallee());
+  }
+  if (auto dtor = llvm::dyn_cast<clang::CXXPseudoDestructorExpr>(expr)) {
+    return getDestructorKey(ctx, getParent(dtor->getBase()->getType()));
   }
   if (auto member = llvm::dyn_cast<clang::UnresolvedMemberExpr>(expr)) {
     return getMemberKey(getParent(member->getBaseType()),

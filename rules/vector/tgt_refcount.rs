@@ -470,3 +470,7 @@ where
 {
     CxxVector::compare_three_way(a0, a1)
 }
+
+fn f138<T1: Cpp17Erasable<T2> + 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) {
+    Destructible::destroy(a0.as_pointer())
+}

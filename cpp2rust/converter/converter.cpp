@@ -920,8 +920,7 @@ bool Converter::RecordDerivesCopy(clang::QualType type) {
 }
 
 bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) {
-  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      cxx && RecordNeedsDestruction(cxx)) {
+  if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
     return false;
   }
   for (auto f : decl->fields()) {
@@ -2334,7 +2333,8 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
   // p->~T() is a no-op when T has nothing to destruct
   if (auto *dtor = clang::dyn_cast_or_null<clang::CXXDestructorDecl>(
           expr->getCalleeDecl());
-      dtor && !RecordNeedsDestruction(dtor->getParent())) {
+      dtor &&
+      !TypeNeedsDestruction(ctx_.getCanonicalTagType(dtor->getParent()))) {
     MarkFresh();
     return true;
   }

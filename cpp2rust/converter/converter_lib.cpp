@@ -2388,25 +2388,16 @@ bool TypeNeedsDestruction(clang::QualType type) {
     type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
   }
   auto *record = type->getAsCXXRecordDecl();
-  return record && RecordNeedsDestruction(record);
-}
-
-bool HasFieldsNeedingDestruction(const clang::CXXRecordDecl *decl) {
-  if (!decl->hasDefinition() || !IsUserDefinedDecl(decl)) {
+  if (!record || !record->hasDefinition()) {
     return false;
   }
-  for (const auto *field : decl->fields()) {
-    if (TypeNeedsDestruction(field->getType())) {
-      return true;
-    }
+  if (!IsUserDefinedDecl(record)) {
+    return !record->hasTrivialDestructor();
   }
-  return false;
-}
-
-bool RecordNeedsDestruction(const clang::RecordDecl *decl) {
-  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  return cxx &&
-         (GetUserDefinedDestructor(cxx) || HasFieldsNeedingDestruction(cxx));
+  return GetUserDefinedDestructor(record) ||
+         llvm::any_of(record->fields(), [](const clang::FieldDecl *field) {
+           return TypeNeedsDestruction(field->getType());
+         });
 }
 
 std::vector<const clang::FieldDecl *>

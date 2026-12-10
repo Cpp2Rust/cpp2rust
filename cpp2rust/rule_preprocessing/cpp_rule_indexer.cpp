@@ -273,6 +273,15 @@ void IndexRuleFile(clang::ASTContext &ctx, const std::string &dir_name,
                    << dir_name << " is not a rule\n";
       std::exit(EXIT_FAILURE);
     }
+    if (auto fn = decl->getAsFunction()) {
+      auto body = llvm::dyn_cast_or_null<clang::CompoundStmt>(fn->getBody());
+      if (!body || body->size() != 1 ||
+          !llvm::isa<clang::ReturnStmt>(body->body_front())) {
+        llvm::errs() << "ERROR: body of rule '" << name << "' in rule dir "
+                     << dir_name << " is not a single return statement\n";
+        std::exit(EXIT_FAILURE);
+      }
+    }
     auto alias = llvm::dyn_cast<clang::TypedefNameDecl>(decl);
     if (auto tmpl = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(decl)) {
       alias = tmpl->getTemplatedDecl();

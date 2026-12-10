@@ -305,3 +305,8 @@ template <typename T1, typename T2 = std::allocator<T1>>
 bool f126(const std::vector<T1, T2> &a0, const std::vector<T1, T2> &a1) {
   return a0 == a1;
 }
+
+template <typename T1, typename T2 = std::allocator<T1>>
+void f138(std::vector<T1, T2> &a0) {
+  return a0.~vector();
+}

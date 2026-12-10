@@ -476,3 +476,7 @@ where
 {
     CxxVector::compare_three_way(a0, a1)
 }
+
+unsafe fn f138<T1: Cpp17Erasable<T2>, T2>(a0: LvalueRef<CxxVector<T1, T2>>) {
+    Destructible::destroy(a0.as_ptr())
+}
