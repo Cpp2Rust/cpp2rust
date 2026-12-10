@@ -462,21 +462,29 @@ pub unsafe fn test_22() {
 #[derive(Constructors)]
 #[constructor(constructor_1, Pointer<Const<libc::c_char >>)]
 pub struct p4_pointer_into_argument_temporary_Text {
-    pub chars: Vec<libc::c_char>,
+    pub chars: CxxVector<libc::c_char>,
 }
 impl p4_pointer_into_argument_temporary_Text {
     pub unsafe fn constructor_1(this: *mut Self, chars: Pointer<Const<libc::c_char>>) {
         let mut chars = (chars.as_ptr() as *const libc::c_char);
-        (&raw mut (*this).chars).write(
-            std::slice::from_raw_parts(
+        {
+            Constructor::constructor((&raw mut (*this).chars), ());
+            CxxVector::<libc::c_char, CxxStdAllocator<libc::c_char>>::insert_iterators(
+                (&raw mut (*this).chars).bind_lvalue(),
+                CxxVector::<libc::c_char, CxxStdAllocator<libc::c_char>>::end(
+                    (&raw mut (*this).chars).bind_lvalue(),
+                ),
                 chars,
-                (0..).take_while(|&i| *chars.add(i) != 0).count() + 1,
-            )
-            .to_vec(),
-        );
+                chars.offset((6) as isize),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    __return.write((*__arg0));
+                },
+            );
+        };
     }
     pub unsafe fn data(this: *const Self) -> *const libc::c_char {
-        return (*this).chars.as_ptr();
+        return CxxVector::data_const((&(*this).chars).bind_lvalue_const());
     }
 }
 pub unsafe fn data_of_23(
