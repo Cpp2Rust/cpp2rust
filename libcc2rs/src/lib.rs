@@ -250,6 +250,7 @@ pub mod unsafe_model {
     pub use crate::PrefixDecrementUnsafe as PrefixDecrement;
     pub use crate::PrefixIncrementUnsafe as PrefixIncrement;
     pub use crate::RandomAccessIteratorUnsafe as RandomAccessIterator;
+    pub use crate::RangeInsertionUnsafe as RangeInsertion;
     pub use crate::RemainderAssignmentUnsafe as RemainderAssignment;
     pub use crate::RemainderUnsafe as Remainder;
     pub use crate::RightShiftAssignmentUnsafe as RightShiftAssignment;

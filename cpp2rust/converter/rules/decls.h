@@ -67,4 +67,19 @@ clang::QualType SkipInternalTypedefs(clang::ASTContext &ctx,
 const clang::TypedefNameDecl *SpelledTypedef(clang::ASTContext &ctx,
                                              clang::QualType use);
 
+// [iterator.traits]: std::iterator_traits<iterator>, or null when it declares
+// no iterator_category, that is when iterator is not an iterator.
+const clang::CXXRecordDecl *IteratorTraits(clang::Sema &sema,
+                                           clang::QualType iterator,
+                                           clang::SourceLocation loc);
+
+inline constexpr llvm::StringRef kIteratorTraitsMembers[] = {
+    "difference_type", "value_type", "pointer", "reference",
+    "iterator_category"};
+
+// The member type of std::iterator_traits named name.
+clang::QualType IteratorTraitsMember(clang::Sema &sema,
+                                     const clang::CXXRecordDecl *traits,
+                                     llvm::StringRef name);
+
 } // namespace cpp2rust::RuleDecls

@@ -26,6 +26,16 @@ template <
         !std::is_pointer<It>::value>::type>
 using t5 = It;
 
+typedef std::input_iterator_tag t6;
+
+typedef std::output_iterator_tag t7;
+
+typedef std::forward_iterator_tag t8;
+
+typedef std::bidirectional_iterator_tag t9;
+
+typedef std::random_access_iterator_tag t10;
+
 template <
     typename T1, typename T2 = typename std::iterator_traits<T1>::value_type,
     typename = typename std::enable_if<
