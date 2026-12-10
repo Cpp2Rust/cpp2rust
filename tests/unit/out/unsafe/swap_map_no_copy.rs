@@ -296,6 +296,7 @@ pub unsafe fn swapped_once_6() -> bool {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Owner {
+    #[destroy]
     pub p: Option<Box<i32>>,
 }
 impl Owner {
@@ -316,6 +317,8 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (2)) && ((b.v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: Map<i32, (i32, Tracked)> = Map::new();
+    let _dtor_m1 =
+        std::mem::DropGuard::new(&raw mut m1, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_0: Tracked  = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 );
@@ -339,6 +342,8 @@ unsafe fn main_0() -> i32 {
         })
     };
     let mut m2: Map<i32, (i32, Tracked)> = Map::new();
+    let _dtor_m2 =
+        std::mem::DropGuard::new(&raw mut m2, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_4: Tracked  = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 );
@@ -607,6 +612,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [Map<i32, (i32, Tracked)>; 2] = std::array::from_fn::<_, 2, _>(|_| Map::new());
+    let _dtor_maps =
+        std::mem::DropGuard::new(&raw mut maps, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_18: Tracked  = ZeroInitialization::zero_init());
         temporary!(__tmp_19: i32 );
@@ -727,12 +734,16 @@ unsafe fn main_0() -> i32 {
             p: Some(Box::new((*temporary!(__tmp_24 = 1)))),
         }
     };
+    let _dtor_o1 =
+        std::mem::DropGuard::new(&raw mut o1, |__p| unsafe { Destructible::destroy(__p) });
     let mut o2: Owner = {
         temporary!(__tmp_25: i32 );
         Owner {
             p: Some(Box::new((*temporary!(__tmp_25 = 2)))),
         }
     };
+    let _dtor_o2 =
+        std::mem::DropGuard::new(&raw mut o2, |__p| unsafe { Destructible::destroy(__p) });
     Swappable::swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());
     assert!(
         ((*o1

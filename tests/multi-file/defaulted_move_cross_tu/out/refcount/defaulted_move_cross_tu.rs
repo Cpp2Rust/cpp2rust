@@ -16,6 +16,7 @@ use std::rc::{Rc, Weak};
 pub struct S {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub v: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(8)]
@@ -45,6 +46,7 @@ impl S {
 pub struct T {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl T {

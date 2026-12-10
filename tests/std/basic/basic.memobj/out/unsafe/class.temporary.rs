@@ -488,6 +488,7 @@ pub unsafe fn test_22() {
 #[derive(Constructors)]
 #[constructor(constructor_1, Pointer<Const<libc::c_char >>)]
 pub struct p4_pointer_into_argument_temporary_Text {
+    #[destroy]
     pub chars: Vec<libc::c_char>,
 }
 impl p4_pointer_into_argument_temporary_Text {

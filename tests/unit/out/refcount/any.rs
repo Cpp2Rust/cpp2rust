@@ -41,6 +41,8 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))
     }));
+    let _dtor_a =
+        std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
         let mut __tmp_2 = { (a.as_pointer()) };
@@ -119,6 +121,8 @@ fn main_0() -> i32 {
             (temporary!(__tmp_8 = Rc::new(RefCell::new(7))).read()),
         )))
     }));
+    let _dtor_b =
+        std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
         (({
             let mut __tmp_9 = { (b.as_pointer()) };

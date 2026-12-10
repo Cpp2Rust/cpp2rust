@@ -18,6 +18,7 @@ pub struct S {
     pub tag: i32,
     #[offset(8)]
     #[byte_size(24)]
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl S {
@@ -70,7 +71,11 @@ fn main_0() -> i32 {
     };
     field!(heap, tag).write(7);
     ({ run_1((heap).clone()) });
-    heap.delete();
+    {
+        let __p = heap;
+        Destructible::destroy(__p.clone());
+        __p.delete();
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

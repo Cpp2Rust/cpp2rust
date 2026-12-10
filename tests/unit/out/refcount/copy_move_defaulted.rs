@@ -145,9 +145,11 @@ impl CopyAssignable for UserCopyDefaultMove {
 pub struct Buffer {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub data: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
+    #[destroy]
     pub rows: CxxVector<CxxVector<i32>>,
     #[offset(48)]
     pub n: i32,
@@ -185,6 +187,7 @@ impl Buffer {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub data: CxxVector<i32>,
     #[offset(24)]
     pub n: i32,
@@ -194,6 +197,7 @@ pub struct Owner {
     pub arr: Box<[i32]>,
     #[offset(40)]
     #[byte_size(8)]
+    #[destroy]
     pub p: Option<Value<i32>>,
 }
 impl Owner {
@@ -214,6 +218,7 @@ impl Owner {
 pub struct Copyable {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub data: CxxVector<i32>,
 }
 impl Copyable {
@@ -238,6 +243,7 @@ pub struct Holder {
     pub e: Explicit,
     #[offset(24)]
     #[byte_size(8)]
+    #[destroy]
     pub p: Option<Value<i32>>,
 }
 impl Holder {
@@ -300,6 +306,7 @@ pub struct HasSeesThis {
     pub s: SeesThis,
     #[offset(8)]
     #[byte_size(24)]
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl HasSeesThis {
@@ -352,6 +359,7 @@ pub struct HasCounted {
     pub c: Counted_int_,
     #[offset(8)]
     #[byte_size(24)]
+    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl HasCounted {
@@ -416,6 +424,7 @@ pub struct HasCtorSeesThis {
     pub x: CtorSeesThis,
     #[offset(16)]
     #[byte_size(24)]
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl HasCtorSeesThis {
@@ -486,6 +495,7 @@ pub struct OutOfLineAssign {
     pub v: i32,
     #[offset(16)]
     #[byte_size(24)]
+    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl OutOfLineAssign {
@@ -756,6 +766,8 @@ fn main_0() -> i32 {
         }
     });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
+    let _dtor_c2 =
+        std::mem::DropGuard::new(c2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     object!(c3, Copyable, |c3| {
         <Copyable as MoveConstructible>::move_constructor(
             c3.clone(),

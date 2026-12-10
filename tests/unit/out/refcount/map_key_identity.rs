@@ -70,6 +70,9 @@ fn main_0() -> i32 {
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_distinct = std::mem::DropGuard::new(distinct.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     let a: Ptr<Mapped> = ({
         (*distinct.borrow_mut())
             .subscript(distinct_a.as_pointer(), || <Mapped>::default_constructed())
@@ -230,6 +233,9 @@ fn main_0() -> i32 {
     };
     let equivalent: Value<Map<Key, (Value<Key>, Value<Mapped>)>> =
         Rc::new(RefCell::new(Map::new()));
+    let _dtor_equivalent = std::mem::DropGuard::new(equivalent.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     let mut before_equivalent: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let first: Ptr<Mapped> = ({
         (*equivalent.borrow_mut()).subscript(equivalent_a.as_pointer(), || {
@@ -436,6 +442,9 @@ fn main_0() -> i32 {
     }));
     let mut before_matching: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let matching: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_matching = std::mem::DropGuard::new(matching.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     let matched: Ptr<Mapped> = ({
         (*matching.borrow_mut())
             .subscript(matching_a.as_pointer(), || <Mapped>::default_constructed())

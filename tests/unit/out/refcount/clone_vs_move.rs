@@ -334,6 +334,8 @@ fn main_0() -> i32 {
         }
     }
     let map1: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_map1 =
+        std::mem::DropGuard::new(map1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < N) {
@@ -410,6 +412,8 @@ fn main_0() -> i32 {
         })),
         Rc::new(RefCell::new(0)),
     )));
+    let _dtor_pair3 =
+        std::mem::DropGuard::new(pair3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     object!(pair4, (Value<CxxVector<i32>>, Value<i32>), |pair4| {
         CopyConstructible::copy_constructor(
             (pair4.clone()).with(|__p| __p.0.as_pointer()),
@@ -441,7 +445,11 @@ fn main_0() -> i32 {
         .cloned()
         .chain(std::iter::once(0))
         .collect();
+    let _dtor_s1 =
+        std::mem::DropGuard::new(s1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut s2: Vec<i8> = (s1).clone();
+    let _dtor_s2 =
+        std::mem::DropGuard::new(s2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     s2[0_usize] = ('b' as i8);
     s2[1_usize] = ('b' as i8);
     s2[2_usize] = ('b' as i8);

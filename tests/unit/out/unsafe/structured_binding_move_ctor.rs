@@ -62,7 +62,9 @@ impl Movable {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
+    #[destroy]
     pub xs: CxxVector<i32>,
+    #[destroy]
     pub ys: CxxVector<i32>,
 }
 impl Holder {

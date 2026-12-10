@@ -444,6 +444,8 @@ fn main_0() -> i32 {
         )
     };
     let m: Value<Map<Lt, (Value<Lt>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_14: Value<Lt >);
         match (temporary!(__tmp_14 = Rc::new(RefCell::new(Lt { v: 2 }))),) {

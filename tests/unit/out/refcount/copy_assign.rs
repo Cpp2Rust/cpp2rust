@@ -179,6 +179,7 @@ impl HasCopyCounted {}
 pub struct ExplicitOperatorCall {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl ExplicitOperatorCall {

@@ -37,8 +37,11 @@ unsafe fn main_0() -> i32 {
             return ((CxxVector::size((&mut v).bind_lvalue_const())) as i32);
         }
     );
+    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });
     let mut g: FnPtr<fn() -> i32> = f.copy_from();
+    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
     let mut h: FnPtr<fn() -> i32> = f.move_from();
+    let _dtor_h = std::mem::DropGuard::new(&raw mut h, |__p| unsafe { Destructible::destroy(__p) });
     assert!(((g.call()) == (2)));
     assert!(((h.call()) == (2)));
     assert!(((f.call()) == (0)));
@@ -62,7 +65,9 @@ unsafe fn main_0() -> i32 {
             }
         )
     };
+    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe { Destructible::destroy(__p) });
     let mut q: FnPtr<fn() -> i32> = p.move_from();
+    let _dtor_q = std::mem::DropGuard::new(&raw mut q, |__p| unsafe { Destructible::destroy(__p) });
     assert!(((q.call()) == (5)));
     assert!(((p.call()) == (0)));
     let mut n: i32 = 0;

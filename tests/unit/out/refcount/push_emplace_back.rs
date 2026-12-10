@@ -36,9 +36,11 @@ pub struct Writer {
 pub struct JPEGData {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub com_data: CxxVector<CxxVector<u8>>,
     #[offset(24)]
     #[byte_size(24)]
+    #[destroy]
     pub app_data: CxxVector<CxxVector<u8>>,
 }
 impl JPEGData {
@@ -426,6 +428,7 @@ pub fn emplace_ref_self_read_13(values: Ptr<CxxVector<i64>>) -> Ptr<i64> {
 pub struct Bytes {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub v: CxxVector<CxxVector<u8>>,
     #[offset(24)]
     #[byte_size(3)]
@@ -765,6 +768,8 @@ fn main_0() -> i32 {
                 == 10)
     );
     let queue: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
+    let _dtor_queue =
+        std::mem::DropGuard::new(queue.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ emplace_deque_8((queue.as_pointer())) });
     assert!(
         (queue.decay().with(|__s| __s.first) == 6) && (queue.decay().with(|__s| __s.second) == 14)
@@ -832,6 +837,9 @@ fn main_0() -> i32 {
             && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), 2_usize).read()) == 10)
     );
     let ints_queue: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    let _dtor_ints_queue = std::mem::DropGuard::new(ints_queue.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     {
         temporary!(__tmp_21: Value<i32 >);
         {

@@ -14,6 +14,8 @@ fn main_0() -> i32 {
     let mut N: i32 = 10000;
     let sentinel: Value<i32> = Rc::new(RefCell::new((N / 2)));
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let __rhs = (*sentinel.borrow());
     ({ (*m.borrow_mut()).subscript(sentinel.as_pointer(), || 0_i32) }).write(__rhs);
     let it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(

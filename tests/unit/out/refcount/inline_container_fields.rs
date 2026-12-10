@@ -22,6 +22,7 @@ pub struct Elem {
     pub hist: Box<[i32]>,
     #[offset(24)]
     #[byte_size(24)]
+    #[destroy]
     pub coeffs: CxxVector<i16>,
 }
 impl Elem {
@@ -51,9 +52,11 @@ pub struct State {
     pub arr: Box<[i32]>,
     #[offset(40)]
     #[byte_size(24)]
+    #[destroy]
     pub elems: CxxVector<Elem>,
     #[offset(64)]
     #[byte_size(24)]
+    #[destroy]
     pub rows: CxxVector<CxxVector<i32>>,
 }
 impl State {
@@ -340,6 +343,8 @@ fn main_0() -> i32 {
             == 9)
     );
     let t: Value<State> = Rc::new(RefCell::new((*s.borrow()).clone()));
+    let _dtor_t =
+        std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     array_elem!(
         CxxVector::element((field_ptr!(t.as_pointer(), elems)).bind_lvalue(), 2_usize),
         hist,
@@ -591,6 +596,8 @@ fn main_0() -> i32 {
     let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
+    let _dtor_va =
+        std::mem::DropGuard::new(va.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_4: Value<i32 >);
         CxxVector::push_back_rvalue(
@@ -612,6 +619,8 @@ fn main_0() -> i32 {
     let vc: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
+    let _dtor_vc =
+        std::mem::DropGuard::new(vc.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         for __i in 0..2 {
             assign!(*vc.as_pointer().decay().offset(__i) = RvalueRef(*vb.decay().offset(__i)));

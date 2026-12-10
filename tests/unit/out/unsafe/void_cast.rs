@@ -16,6 +16,7 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct NonTrivial {
+    #[destroy]
     pub data: CxxVector<i32>,
 }
 impl NonTrivial {
@@ -56,6 +57,7 @@ pub struct Holder {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct NonCopyable {
+    #[destroy]
     pub value: Option<Box<i32>>,
 }
 impl NonCopyable {
@@ -122,6 +124,7 @@ unsafe fn main_0() -> i32 {
             value: Some(Box::new((*temporary!(__tmp_0 = 9)))),
         }
     };
+    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
     ();
     unused_noncopyable_param_5(&g);
     assert!(

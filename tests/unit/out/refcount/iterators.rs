@@ -16,6 +16,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_x =
+        std::mem::DropGuard::new(x.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         'loop_: for __begin1 in Iterator::new(
             RandomAccessIterator::Vec(x.decay()),

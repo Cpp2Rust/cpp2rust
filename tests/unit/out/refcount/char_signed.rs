@@ -63,6 +63,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     };
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     printf!(b"%d %d\n", (s[0_usize] as i32), (s[1_usize] as i32));
     let mut sum: i8 = (((c as i32) + (c as i32)) as i8);
     printf!(b"%d\n", (sum as i32));

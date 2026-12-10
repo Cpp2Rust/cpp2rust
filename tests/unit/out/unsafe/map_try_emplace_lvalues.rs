@@ -122,6 +122,7 @@ pub unsafe fn make_nested_6() -> Nested {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Owner {
+    #[destroy]
     pub ptr: Option<Box<Temporary>>,
 }
 impl Owner {
@@ -374,6 +375,7 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_12)) == (1))
     );
     let mut m: Map<i32, (i32, Item)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     let mut key: i32 = 0;
     let mut counter: i32 = 0;
     {
@@ -624,6 +626,9 @@ unsafe fn main_0() -> i32 {
         ((counter) == (17)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4))
     );
     let mut unsigned_map: Map<i32, (i32, u32)> = Map::new();
+    let _dtor_unsigned_map = std::mem::DropGuard::new(&raw mut unsigned_map, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     let mut n: u32 = !0_u32;
     let mut wrapped: (BidirectionalIterator<(i32, u32)>, bool) =
         match ((match ({ 1_u32 }, (&mut n as *mut u32)) {
@@ -661,6 +666,9 @@ unsafe fn main_0() -> i32 {
                 == (1_u32))
     );
     let mut changed: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_changed = std::mem::DropGuard::new(&raw mut changed, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     (*changed.subscript(&key, || 0_i32)) = 10;
     let mut effects: i32 = 0;
     let mut erased: (BidirectionalIterator<(i32, i32)>, bool) = match (({
@@ -696,6 +704,9 @@ unsafe fn main_0() -> i32 {
                 == (2))
     );
     let mut pointers: Map<i32, (i32, *mut i32)> = Map::new();
+    let _dtor_pointers = std::mem::DropGuard::new(&raw mut pointers, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     let mut p: *mut i32 = array.as_mut_ptr();
     let mut pointer: (BidirectionalIterator<(i32, *mut i32)>, bool) =
         match ((match ({ 1 }, (&mut p as *mut *mut i32)) {
@@ -717,6 +728,9 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((hit) < (2)) {
             'for_body: {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
+                let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
+                    Destructible::destroy(__p)
+                });
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
                     {
@@ -832,6 +846,10 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((choose) < (2)) {
                         'for_body: {
                             let mut selected: Map<i32, (i32, Item)> = Map::new();
+                            let _dtor_selected =
+                                std::mem::DropGuard::new(&raw mut selected, |__p| unsafe {
+                                    Destructible::destroy(__p)
+                                });
                             let keys: [i32; 3] = [0, 1, 2];
                             if (hit != 0) {
                                 {
@@ -1022,6 +1040,9 @@ unsafe fn main_0() -> i32 {
                     }
                 }
                 let mut values: Map<i32, (i32, i32)> = Map::new();
+                let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
+                    Destructible::destroy(__p)
+                });
                 let keys: [i32; 3] = [0, 1, 2];
                 if (hit != 0) {
                     {
@@ -1085,6 +1106,10 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((choose) < (2)) {
                         'for_body: {
                             let mut references: Map<i32, (i32, Held)> = Map::new();
+                            let _dtor_references =
+                                std::mem::DropGuard::new(&raw mut references, |__p| unsafe {
+                                    Destructible::destroy(__p)
+                                });
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
                                 references.try_emplace(key, || {
@@ -1140,6 +1165,10 @@ unsafe fn main_0() -> i32 {
                                     }))
                             );
                             let mut arrays: Map<i32, (i32, Held)> = Map::new();
+                            let _dtor_arrays =
+                                std::mem::DropGuard::new(&raw mut arrays, |__p| unsafe {
+                                    Destructible::destroy(__p)
+                                });
                             let ordinary_array: [i32; 2] = [9, 10];
                             if (hit != 0) {
                                 {
@@ -1212,6 +1241,9 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((hit) < (2)) {
             'for_body: {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
+                let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
+                    Destructible::destroy(__p)
+                });
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
                     {
@@ -1370,6 +1402,10 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((choose) < (2)) {
                         'for_body: {
                             let mut references: Map<i32, (i32, Held)> = Map::new();
+                            let _dtor_references =
+                                std::mem::DropGuard::new(&raw mut references, |__p| unsafe {
+                                    Destructible::destroy(__p)
+                                });
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
                                 references.try_emplace(key, || {
@@ -1447,6 +1483,10 @@ unsafe fn main_0() -> i32 {
                                     }))
                             );
                             let mut owners: Map<i32, (i32, Held)> = Map::new();
+                            let _dtor_owners =
+                                std::mem::DropGuard::new(&raw mut owners, |__p| unsafe {
+                                    Destructible::destroy(__p)
+                                });
                             {
                                 temporary!(__tmp_125: Owner  = ZeroInitialization::zero_init());
                                 {
@@ -1481,6 +1521,9 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut move_only: Map<i32, (i32, (Option<Box<Noncopy>>, i32))> = Map::new();
+    let _dtor_move_only = std::mem::DropGuard::new(&raw mut move_only, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     let mut move_new: (
         BidirectionalIterator<(i32, (Option<Box<Noncopy>>, i32))>,
         bool,
@@ -1528,6 +1571,9 @@ unsafe fn main_0() -> i32 {
                 == (7))
     );
     let mut strings: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
+    let _dtor_strings = std::mem::DropGuard::new(&raw mut strings, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"value".as_ptr(),
         (0..)
@@ -1536,6 +1582,8 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_text =
+        std::mem::DropGuard::new(&raw mut text, |__p| unsafe { Destructible::destroy(__p) });
     strings.try_emplace(key, || {
         std::slice::from_raw_parts(
             c"original".as_ptr(),

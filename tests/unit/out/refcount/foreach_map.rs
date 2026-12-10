@@ -12,6 +12,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         let mut k: i32 = 100;

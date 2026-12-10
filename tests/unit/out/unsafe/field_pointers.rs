@@ -34,6 +34,7 @@ pub struct Outer {
     pub x: i32,
     pub inner: Inner,
     pub items: [Inner; 3],
+    #[destroy]
     pub v: CxxVector<i32>,
     pub cursor: *mut i32,
     pub buf: [i32; 4],

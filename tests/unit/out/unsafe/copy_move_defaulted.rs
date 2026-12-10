@@ -132,7 +132,9 @@ impl CopyAssignable for UserCopyDefaultMove {
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct Buffer {
+    #[destroy]
     pub data: CxxVector<i32>,
+    #[destroy]
     pub rows: CxxVector<CxxVector<i32>>,
     pub n: i32,
     pub arr: [i32; 2],
@@ -160,9 +162,11 @@ impl Buffer {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Owner {
+    #[destroy]
     pub data: CxxVector<i32>,
     pub n: i32,
     pub arr: [i32; 2],
+    #[destroy]
     pub p: Option<Box<i32>>,
 }
 impl Owner {
@@ -181,6 +185,7 @@ impl Owner {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Copyable {
+    #[destroy]
     pub data: CxxVector<i32>,
 }
 impl Copyable {
@@ -199,6 +204,7 @@ pub struct Holder {
     pub inner: Inner,
     #[destroy]
     pub e: Explicit,
+    #[destroy]
     pub p: Option<Box<i32>>,
 }
 impl Holder {
@@ -254,6 +260,7 @@ impl Default for SeesThis {
 #[constructor(constructor_1)]
 pub struct HasSeesThis {
     pub s: SeesThis,
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl HasSeesThis {
@@ -300,6 +307,7 @@ impl Default for Counted_int_ {
 #[constructor(constructor_1)]
 pub struct HasCounted {
     pub c: Counted_int_,
+    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl HasCounted {
@@ -360,6 +368,7 @@ impl MoveAssignable for CtorSeesThis {
 #[constructor(constructor_1)]
 pub struct HasCtorSeesThis {
     pub x: CtorSeesThis,
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl HasCtorSeesThis {
@@ -418,6 +427,7 @@ impl OutOfLineDefaulted {}
 pub struct OutOfLineAssign {
     pub s: SeesThis,
     pub v: i32,
+    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl OutOfLineAssign {
@@ -678,6 +688,8 @@ unsafe fn main_0() -> i32 {
         }
     });
     let mut c2: Copyable = c1.clone();
+    let _dtor_c2 =
+        std::mem::DropGuard::new(&raw mut c2, |__p| unsafe { Destructible::destroy(__p) });
     object!(c3, Copyable, |c3| {
         <Copyable as MoveConstructible>::move_constructor(c3, RvalueRef::bind(&mut c1))
     });

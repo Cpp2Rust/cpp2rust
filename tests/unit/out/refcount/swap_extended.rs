@@ -63,16 +63,20 @@ fn main_0() -> i32 {
             (Ptr::alloc(10)).offset((0) as isize),
         )
     });
-    let mut j: Option<Value<i32>> = Ptr::alloc(11).to_owned_opt();
-    let mut k: Ptr<i32> = j.as_pointer();
+    let j: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(11).to_owned_opt()));
+    let _dtor_j =
+        std::mem::DropGuard::new(j.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let mut k: Ptr<i32> = ({ (*j.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
-    let mut l: Option<Value<i32>> = {
+    let l: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<i32 >);
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(11))).read()),
         )))
-    };
-    let mut m: Ptr<i32> = l.as_pointer();
+    }));
+    let _dtor_l =
+        std::mem::DropGuard::new(l.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let mut m: Ptr<i32> = ({ (*l.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (m.read()),);
     assert!(({ ((*c.borrow()) == 2) }));
     return 0;

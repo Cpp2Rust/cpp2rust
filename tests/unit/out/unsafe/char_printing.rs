@@ -55,6 +55,8 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"foo.".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_str =
+        std::mem::DropGuard::new(&raw mut str, |__p| unsafe { Destructible::destroy(__p) });
     write!((*libcc2rs::cout_unsafe()), "{:} a", i,);
     (*libcc2rs::cout_unsafe()).write_all(
         &([

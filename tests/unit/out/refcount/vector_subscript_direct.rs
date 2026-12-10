@@ -31,9 +31,11 @@ impl Point {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub values: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
+    #[destroy]
     pub points: CxxVector<Point>,
 }
 impl Holder {

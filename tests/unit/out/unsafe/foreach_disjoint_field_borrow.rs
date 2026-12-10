@@ -15,6 +15,7 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct S {
+    #[destroy]
     pub v: CxxVector<i32>,
     pub a: i32,
 }

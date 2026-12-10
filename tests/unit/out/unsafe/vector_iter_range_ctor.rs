@@ -166,6 +166,7 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v5).bind_lvalue(), 4_usize)) as i32) == (50))
     );
     let mut m: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_1: i32 );
         (*m.subscript_move(temporary!(__tmp_1 = 1), || 0_i32)) = 10

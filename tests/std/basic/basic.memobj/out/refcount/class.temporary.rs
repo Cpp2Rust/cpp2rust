@@ -516,6 +516,7 @@ pub fn test_22() {
 pub struct p4_pointer_into_argument_temporary_Text {
     #[offset(0)]
     #[byte_size(32)]
+    #[destroy]
     pub chars: Vec<i8>,
 }
 impl p4_pointer_into_argument_temporary_Text {

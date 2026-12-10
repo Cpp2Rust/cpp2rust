@@ -25,7 +25,9 @@ pub unsafe fn copy_0(copy_vector: ParameterObject<CxxVector<i32>>) {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Foo {
+    #[destroy]
     pub a: CxxVector<i32>,
+    #[destroy]
     pub b: CxxVector<i32>,
 }
 impl Foo {

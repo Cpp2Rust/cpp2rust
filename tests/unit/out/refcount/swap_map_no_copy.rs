@@ -320,6 +320,7 @@ pub fn swapped_once_6() -> bool {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
+    #[destroy]
     pub p: Option<Value<i32>>,
 }
 impl Owner {
@@ -341,6 +342,8 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 2) && ({ (*b.borrow()).v } == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let m1: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m1 =
+        std::mem::DropGuard::new(m1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_0: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<i32 >);
@@ -376,6 +379,8 @@ fn main_0() -> i32 {
         })
     };
     let m2: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m2 =
+        std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_6: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<i32 >);
@@ -732,6 +737,8 @@ fn main_0() -> i32 {
             .map(|_| Map::new())
             .collect::<Box<[Map<i32, (Value<i32>, Value<Tracked>)>]>>(),
     ));
+    let _dtor_maps =
+        std::mem::DropGuard::new(maps.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_28: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_30: Value<i32 >);
@@ -893,6 +900,8 @@ fn main_0() -> i32 {
             ))),
         }
     }));
+    let _dtor_o1 =
+        std::mem::DropGuard::new(o1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let o2: Value<Owner> = Rc::new(RefCell::new({
         temporary!(__tmp_39: Value<i32 >);
         Owner {
@@ -901,6 +910,8 @@ fn main_0() -> i32 {
             ))),
         }
     }));
+    let _dtor_o2 =
+        std::mem::DropGuard::new(o2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     Swappable::swap(
         (o1.as_pointer()).bind_lvalue(),
         (o2.as_pointer()).bind_lvalue(),

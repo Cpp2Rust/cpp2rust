@@ -15,6 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, f64)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         let mut k: i32 = 100;

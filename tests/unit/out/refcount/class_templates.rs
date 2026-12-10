@@ -16,6 +16,7 @@ use std::rc::{Rc, Weak};
 pub struct MyContainer_int_ {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     vec_: CxxVector<i32>,
 }
 impl MyContainer_int_ {
@@ -52,6 +53,7 @@ impl MyContainer_int_ {
 pub struct MyContainer_char_ {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     vec_: CxxVector<i8>,
 }
 impl MyContainer_char_ {
@@ -88,6 +90,7 @@ impl MyContainer_char_ {
 pub struct MyContainer_float_ {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     vec_: CxxVector<f32>,
 }
 impl MyContainer_float_ {

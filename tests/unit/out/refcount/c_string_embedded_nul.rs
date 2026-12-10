@@ -45,6 +45,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     };
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     printf!(b"%zu\n", (s.len() - 1));
     printf!(
         b"%zu %zu\n",
@@ -62,6 +64,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     };
+    let _dtor_t =
+        std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     printf!(b"%zu\n", (t.len() - 1));
     return 0;
 }

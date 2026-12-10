@@ -16,6 +16,7 @@ use std::rc::Rc;
 #[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl S {
@@ -71,6 +72,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = heap;
         if !__p.is_null() {
+            Destructible::destroy(__p);
             ::std::mem::drop(Box::from_raw(__p))
         }
     };

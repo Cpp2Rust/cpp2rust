@@ -103,6 +103,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut m: Map<i32, (i32, f64)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_7: i32 );
         (*m.subscript_move(temporary!(__tmp_7 = 1), || 0_f64)) = 1_f64

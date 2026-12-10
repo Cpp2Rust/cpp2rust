@@ -72,6 +72,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     printf!(b"%s\n", s.decay());
     {
         temporary!(__tmp_2: Value<Vec<i8> >);

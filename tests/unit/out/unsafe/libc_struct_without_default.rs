@@ -16,6 +16,7 @@ use std::rc::Rc;
 #[constructor(constructor_1)]
 pub struct UserDefined {
     pub a: [i32; 1],
+    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl UserDefined {

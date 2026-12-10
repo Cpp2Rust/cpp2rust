@@ -30,7 +30,9 @@ pub struct Writer {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct JPEGData {
+    #[destroy]
     pub com_data: CxxVector<CxxVector<u8>>,
+    #[destroy]
     pub app_data: CxxVector<CxxVector<u8>>,
 }
 impl JPEGData {
@@ -387,6 +389,7 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut CxxVector<i64>) -> *mut i64 
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Bytes {
+    #[destroy]
     pub v: CxxVector<CxxVector<u8>>,
     pub b: [u8; 3],
 }
@@ -664,6 +667,8 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut pairs).bind_lvalue(), 2_usize)).second) == (10))
     );
     let mut queue: Vec<Pair> = Vec::new();
+    let _dtor_queue =
+        std::mem::DropGuard::new(&raw mut queue, |__p| unsafe { Destructible::destroy(__p) });
     emplace_deque_8((&mut queue as *mut Vec<Pair>));
     assert!((((queue[0]).first) == (6)) && (((queue[0]).second) == (14)));
     assert!(
@@ -723,6 +728,9 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut ints).bind_lvalue(), 2_usize)) == (10))
     );
     let mut ints_queue: Vec<i32> = Vec::new();
+    let _dtor_ints_queue = std::mem::DropGuard::new(&raw mut ints_queue, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     {
         temporary!(__tmp_20: i32 );
         (*ints_queue.push_mut((*temporary!(__tmp_20 = 2)))) += 3

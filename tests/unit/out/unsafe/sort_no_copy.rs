@@ -114,6 +114,7 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Bag {
+    #[destroy]
     pub items: CxxVector<Tracked>,
 }
 impl Bag {
@@ -766,6 +767,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bag_map: Map<Bag, (Bag, i32)> = Map::new();
+    let _dtor_bag_map = std::mem::DropGuard::new(&raw mut bag_map, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     (*bag_map.subscript_move(
         &mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize),
         || 0_i32,

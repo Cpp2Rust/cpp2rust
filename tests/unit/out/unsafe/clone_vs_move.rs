@@ -293,6 +293,8 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut map1: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_map1 =
+        std::mem::DropGuard::new(&raw mut map1, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -348,6 +350,8 @@ unsafe fn main_0() -> i32 {
         },
         0,
     );
+    let _dtor_pair3 =
+        std::mem::DropGuard::new(&raw mut pair3, |__p| unsafe { Destructible::destroy(__p) });
     object!(pair4, (CxxVector<i32>, i32), |pair4| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).0,
@@ -375,7 +379,11 @@ unsafe fn main_0() -> i32 {
         .cloned()
         .chain(std::iter::once(0))
         .collect();
+    let _dtor_s1 =
+        std::mem::DropGuard::new(&raw mut s1, |__p| unsafe { Destructible::destroy(__p) });
     let mut s2: Vec<libc::c_char> = s1.clone();
+    let _dtor_s2 =
+        std::mem::DropGuard::new(&raw mut s2, |__p| unsafe { Destructible::destroy(__p) });
     s2[(0_usize)] = ('b' as libc::c_char);
     s2[(1_usize)] = ('b' as libc::c_char);
     s2[(2_usize)] = ('b' as libc::c_char);

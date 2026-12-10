@@ -16,6 +16,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_str =
+        std::mem::DropGuard::new(str.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let file: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(
         b"test_stdcopy_ostream\xc3\xa9.txt\0",
     )));
@@ -25,6 +27,8 @@ fn main_0() -> i32 {
                 .with_c_os_str(|__path| ::std::fs::File::create(__path))
                 .expect("Failed to open file"),
         ));
+        let _dtor_ofs =
+            std::mem::DropGuard::new(ofs.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         {
             let mut __tmp_0 = { RandomAccessIterator::Vec(str.decay()) };
             let mut __tmp_1 = { RandomAccessIterator::Vec(str.decay().to_last()) };

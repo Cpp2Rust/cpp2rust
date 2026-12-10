@@ -43,7 +43,11 @@ pub fn operator_eq_0(
 }
 pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let n: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_n =
+        std::mem::DropGuard::new(n.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_1: Value<i32 >);
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))),) {
@@ -76,6 +80,8 @@ pub fn test_1() {
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub fn test_2() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_5: Value<i32 >);
         match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))),) {

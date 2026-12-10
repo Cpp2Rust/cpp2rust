@@ -15,6 +15,7 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct NonCopy {
+    #[destroy]
     pub data: CxxVector<i32>,
     pub tag: i32,
 }

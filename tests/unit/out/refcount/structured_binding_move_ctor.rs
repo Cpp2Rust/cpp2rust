@@ -65,9 +65,11 @@ impl Movable {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub xs: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
+    #[destroy]
     pub ys: CxxVector<i32>,
 }
 impl Holder {

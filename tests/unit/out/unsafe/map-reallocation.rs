@@ -17,6 +17,7 @@ unsafe fn main_0() -> i32 {
     let N: i32 = 10000;
     let sentinel: i32 = ((N) / (2));
     let mut m: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     (*m.subscript(&sentinel, || 0_i32)) = sentinel;
     let mut it: BidirectionalIterator<(i32, i32)> = m.find(&sentinel);
     let mut p: *mut i32 =

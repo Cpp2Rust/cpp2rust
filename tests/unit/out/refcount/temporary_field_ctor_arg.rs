@@ -16,6 +16,7 @@ use std::rc::{Rc, Weak};
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub values: CxxVector<i32>,
 }
 impl Outer {

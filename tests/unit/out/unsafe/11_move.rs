@@ -12,6 +12,7 @@ pub unsafe fn change_0(n: *mut Option<Box<i32>>) {
         temporary!(__tmp_0: i32 );
         Some(Box::new((*temporary!(__tmp_0 = 20))))
     };
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         (*n) = m.take();
     };
@@ -32,6 +33,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 );
         Some(Box::new((*temporary!(__tmp_1 = 10))))
     };
+    let _dtor_n = std::mem::DropGuard::new(&raw mut n, |__p| unsafe { Destructible::destroy(__p) });
     change_0(&mut n);
     assert!(
         ((*n.as_deref()

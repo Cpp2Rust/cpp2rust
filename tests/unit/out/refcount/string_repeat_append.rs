@@ -82,6 +82,9 @@ fn main_0() -> i32 {
                                                 .chain(std::iter::once(0))
                                                 .collect(),
                                         ));
+                                        let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
+                                            Destructible::destroy(__p.as_pointer())
+                                        });
                                         {
                                             let mut i: usize = 0_usize;
                                             'loop_: while (i < length) {
@@ -157,6 +160,9 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     };
+    let _dtor_unboxed = std::mem::DropGuard::new(unboxed.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     {
         unboxed.pop();
         unboxed.resize(unboxed.len() + 2_usize, ('b' as i8));
@@ -171,6 +177,9 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_indirect = std::mem::DropGuard::new(indirect.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     ({ append_to_reference_0(indirect.as_pointer()) });
     assert!(
         ({
@@ -197,6 +206,9 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_chained = std::mem::DropGuard::new(chained.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     {
         chained.with_mut(|__b0| {
             (*__b0).pop();

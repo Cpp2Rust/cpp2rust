@@ -1905,6 +1905,7 @@ pub unsafe fn test_stable_containers_58() {
         (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, Counts_59, |owner| {
         temporary!(__tmp_141: [ u32 ; 2] );
@@ -2065,6 +2066,7 @@ pub unsafe fn test_stable_containers_58() {
         }
     }) as u32);
     let mut m: Map<i32, (i32, u32)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     (*m.subscript(&k, || 0_u32)) = 10_u32;
     let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
         (__tmp_163, __tmp_164) => {
@@ -2086,6 +2088,7 @@ pub unsafe fn test_stable_containers_58() {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Counts_59 {
+    #[destroy]
     pub counts: CxxVector<u32>,
 }
 impl Counts_59 {

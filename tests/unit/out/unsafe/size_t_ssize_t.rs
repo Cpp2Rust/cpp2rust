@@ -78,6 +78,7 @@ pub unsafe fn size_t_in_rules_3() {
     let mut mn: usize = ((<u64>::MIN) as usize);
     assert!(((mx) > (mn)));
     let mut m: Map<u64, (u64, u64)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_1: u64 );
         (*m.subscript_move(temporary!(__tmp_1 = 1_u64), || 0_u64)) = 2_u64
@@ -165,6 +166,8 @@ pub unsafe fn size_t_in_rules_3() {
     };
     assert!((((p.0) == (7_u64)) && ((p2.1) == (4_u64))) && ((p3.0) == (5_u64)));
     let mut ua: Option<Box<[u64]>> = Some((0..3_usize).map(|_| 0_u64).collect::<Box<[_]>>());
+    let _dtor_ua =
+        std::mem::DropGuard::new(&raw mut ua, |__p| unsafe { Destructible::destroy(__p) });
     (*ua.as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
         .add(1_usize)) = 4_u64;
@@ -176,6 +179,7 @@ pub unsafe fn size_t_in_rules_3() {
             == (4_u64))
     );
     let mut u: Option<Box<u64>> = None;
+    let _dtor_u = std::mem::DropGuard::new(&raw mut u, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut __tmp_12 = { (Box::leak(Box::new((3_usize as u64))) as *mut u64) };
         u = if __tmp_12.is_null() {

@@ -101,6 +101,7 @@ impl Container {}
 pub struct VecHolder {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub items: CxxVector<NoCopy>,
 }
 impl VecHolder {

@@ -12,9 +12,12 @@ pub fn matalloc_0(
     mut p: i32,
     mut e: i32,
 ) {
-    let mut m: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = Some(Rc::new(RefCell::new(
-        (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
-    )));
+    let m: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+            (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
+        )))));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < n) {
@@ -22,7 +25,7 @@ pub fn matalloc_0(
                 {
                     temporary!(__tmp_2: Value<Option<Value<Box<[i32]>>> >);
                     match (
-                        m.decay().offset((i as usize)),
+                        ({ (*m.borrow()).decay().offset((i as usize)) }),
                         temporary!(
                             __tmp_2 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
                                 (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
@@ -40,9 +43,11 @@ pub fn matalloc_0(
                     'loop_: while (j < p) {
                         'for_body: {
                             ({
-                                (*m.decay().offset((i as usize)).upgrade().deref())
-                                    .decay()
-                                    .offset((j as usize))
+                                (*({ (*m.borrow()).decay().offset((i as usize)) })
+                                    .upgrade()
+                                    .deref())
+                                .decay()
+                                .offset((j as usize))
                             })
                             .write(e);
                         }
@@ -53,7 +58,7 @@ pub fn matalloc_0(
             i.prefix_inc();
         }
     }
-    __return.write(m.take());
+    __return.write((*m.borrow_mut()).take());
     return;
 }
 pub fn matmul_1(

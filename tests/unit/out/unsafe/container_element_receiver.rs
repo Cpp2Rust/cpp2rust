@@ -24,6 +24,7 @@ use std::rc::Rc;
 #[memberwise(move_constructor)]
 pub struct Holder {
     pub ref_: *mut CxxVector<i32>,
+    #[destroy]
     pub vec_: CxxVector<i32>,
 }
 pub unsafe fn pick_0(
@@ -97,6 +98,7 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
     assert!(((*CxxVector::element((&mut (*&mut h).vec_).bind_lvalue(), 0_usize)) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_5: i32 );
         temporary!(__tmp_6: i32 );

@@ -48,6 +48,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut m: Map<i16, (i16, u32)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_0: i16 );
         (*m.subscript_move(temporary!(__tmp_0 = 0_i16), || 0_u32)) = 1_u32
@@ -335,6 +336,9 @@ unsafe fn main_0() -> i32 {
         ))
     };
     let mut other_map: Map<(i32, i64), ((i32, i64), f64)> = Map::new();
+    let _dtor_other_map = std::mem::DropGuard::new(&raw mut other_map, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     assert!(((other_map.len()) == (0_usize)));
     let mut key0: (i32, i64) = {
         temporary!(__tmp_51: i32 );
@@ -377,6 +381,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut m2: Map<i32, (i32, bool)> = Map::new();
+    let _dtor_m2 =
+        std::mem::DropGuard::new(&raw mut m2, |__p| unsafe { Destructible::destroy(__p) });
     assert!(((m2.len()) == (0_usize)));
     object!(indexes, CxxVector<i32>, |indexes| {
         DefaultConstructible::default_constructor((indexes))
@@ -450,6 +456,8 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut m3: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_m3 =
+        std::mem::DropGuard::new(&raw mut m3, |__p| unsafe { Destructible::destroy(__p) });
     let mut inserted: (BidirectionalIterator<(i32, i32)>, bool) = m3.emplace((1, 2));
     assert!(((inserted.1) as bool));
     assert!(
@@ -529,6 +537,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((m3.len()) == (4_usize)));
     let mut points: Map<i32, (i32, Point)> = Map::new();
+    let _dtor_points =
+        std::mem::DropGuard::new(&raw mut points, |__p| unsafe { Destructible::destroy(__p) });
     let mut point_new: (BidirectionalIterator<(i32, Point)>, bool) = {
         temporary!(__tmp_69: i32 );
         temporary!(__tmp_71: i32 );
@@ -614,6 +624,9 @@ unsafe fn main_0() -> i32 {
     let mut pk1: i32 = 0;
     let mut pk2: i32 = 0;
     let mut ptr_counts: Map<*mut i32, (*mut i32, i32)> = Map::new();
+    let _dtor_ptr_counts = std::mem::DropGuard::new(&raw mut ptr_counts, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     let mut ptr_key: *mut i32 = (&mut pk1 as *mut i32);
     (*ptr_counts.subscript(&ptr_key, || 0_i32)) = 1;
     ptr_key = (&mut pk2 as *mut i32);
@@ -637,6 +650,8 @@ unsafe fn main_0() -> i32 {
     assert!(((pk1) == (0)) && ((pk2) == (0)));
     {
         let mut t: Map<i64, (i64, i32)> = Map::new();
+        let _dtor_t =
+            std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
         {
             temporary!(__tmp_79: i64 );
             (*t.subscript_move(temporary!(__tmp_79 = 1_i64), || 0_i32)) = 5

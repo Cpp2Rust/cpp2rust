@@ -37,6 +37,9 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
                 let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
+                let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+                    Destructible::destroy(__p)
+                });
                 object!(v, CxxVector<i32>, |v| {
                     temporary!(__tmp_1: [ i32 ; 3] );
                     temporary!(__tmp_0: CxxInitializerList<i32> );

@@ -39,6 +39,9 @@ fn main_0() -> i32 {
             'for_body: {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
+                let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                });
                 object!(v, CxxVector<i32>, |v| {
                     temporary!(__tmp_1: Value<Box<[ i32 ]> > );
                     temporary!(__tmp_0: Value<CxxInitializerList<i32> >);

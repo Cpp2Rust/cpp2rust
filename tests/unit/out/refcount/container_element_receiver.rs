@@ -27,6 +27,7 @@ pub struct Holder {
     pub ref_: Ptr<CxxVector<i32>>,
     #[offset(8)]
     #[byte_size(24)]
+    #[destroy]
     pub vec_: CxxVector<i32>,
 }
 pub fn pick_0(
@@ -120,6 +121,8 @@ fn main_0() -> i32 {
             == 7)
     );
     let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_6: Value<i32 >);
         temporary!(__tmp_7: Value<i32 >);

@@ -22,6 +22,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
     {
         'loop_: for __begin1 in Iterator::new(
             RandomAccessIterator::Vec(x.as_mut_ptr()),

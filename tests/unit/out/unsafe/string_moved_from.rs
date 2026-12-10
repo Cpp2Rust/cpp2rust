@@ -22,6 +22,8 @@ pub unsafe fn print_moved_from_0(
         __tmp1.push(0);
         __tmp1
     };
+    let _dtor_sub =
+        std::mem::DropGuard::new(&raw mut sub, |__p| unsafe { Destructible::destroy(__p) });
     libc::printf(
         c"%s: %zu %zu %d %zu %d [%s]\n".as_ptr() as *const libc::c_char,
         (label),
@@ -42,6 +44,8 @@ pub unsafe fn return_local_1(__return: *mut Vec<libc::c_char>) {
             + 1,
     )
     .to_vec();
+    let _dtor_word =
+        std::mem::DropGuard::new(&raw mut word, |__p| unsafe { Destructible::destroy(__p) });
     (__return).write(std::mem::replace(&mut (word), vec![0]));
     return;
 }
@@ -72,6 +76,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut empty: Vec<libc::c_char> = vec![0];
+    let _dtor_empty =
+        std::mem::DropGuard::new(&raw mut empty, |__p| unsafe { Destructible::destroy(__p) });
     object!(from_empty, Vec<libc::c_char>, |from_empty| (from_empty)
         .write(std::mem::replace(&mut empty, vec![0])));
     print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
@@ -83,6 +89,8 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_word =
+        std::mem::DropGuard::new(&raw mut word, |__p| unsafe { Destructible::destroy(__p) });
     object!(from_word, Vec<libc::c_char>, |from_word| (from_word)
         .write(std::mem::replace(&mut word, vec![0])));
     print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
@@ -94,11 +102,17 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_long_word = std::mem::DropGuard::new(&raw mut long_word, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     let mut assigned: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"x".as_ptr(),
         (0..).take_while(|&i| *c"x".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_assigned = std::mem::DropGuard::new(&raw mut assigned, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     {
         assigned = std::mem::replace(&mut long_word, vec![0]);
     };
@@ -108,7 +122,13 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_short_word = std::mem::DropGuard::new(&raw mut short_word, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     let mut assigned_short: Vec<libc::c_char> = vec![0];
+    let _dtor_assigned_short = std::mem::DropGuard::new(&raw mut assigned_short, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     {
         assigned_short = std::mem::replace(&mut short_word, vec![0]);
     };
@@ -155,6 +175,8 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     object!(
         reference,
         Vec<libc::c_char>,

@@ -24,6 +24,7 @@ pub struct Data {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
+    #[destroy]
     pub data: Option<Value<Data>>,
     #[offset(8)]
     pub n: i32,

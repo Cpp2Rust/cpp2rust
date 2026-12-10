@@ -112,6 +112,8 @@ pub unsafe fn test_4() {
         (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_text =
+        std::mem::DropGuard::new(&raw mut text, |__p| unsafe { Destructible::destroy(__p) });
     CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
         (*CxxVector::element((&mut strings).bind_lvalue(), 0_usize)) == {

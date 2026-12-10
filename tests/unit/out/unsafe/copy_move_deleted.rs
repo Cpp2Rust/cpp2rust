@@ -94,6 +94,7 @@ impl Container {}
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct VecHolder {
+    #[destroy]
     pub items: CxxVector<NoCopy>,
 }
 impl VecHolder {

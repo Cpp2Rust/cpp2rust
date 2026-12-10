@@ -7,16 +7,18 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn change_0(n: Ptr<Option<Value<i32>>>) {
-    let mut m: Option<Value<i32>> = {
+    let m: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<i32 >);
         Some(Rc::new(RefCell::new(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(20))).read()),
         )))
-    };
+    }));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     n.with_mut(|__b0| {
-        (*__b0) = m.take();
+        (*__b0) = (*m.borrow_mut()).take();
     });
-    assert!((m.as_pointer()).is_null());
+    assert!(({ (*m.borrow()).as_pointer() }).is_null());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -29,6 +31,8 @@ fn main_0() -> i32 {
             (temporary!(__tmp_1 = Rc::new(RefCell::new(10))).read()),
         )))
     }));
+    let _dtor_n =
+        std::mem::DropGuard::new(n.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ change_0(n.as_pointer()) });
     assert!(((({ (*n.borrow()).as_pointer() }).read()) == 20));
     return 0;

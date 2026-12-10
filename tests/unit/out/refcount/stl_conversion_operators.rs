@@ -21,7 +21,11 @@ fn main_0() -> i32 {
         __v.push(0);
         __v
     }));
+    let _dtor_p =
+        std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut s: Vec<i8> = (*p.borrow()).clone();
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(((s.len() - 1) == 12_usize));
     assert!(
         Ptr::<i8>::from_string_literal(b"dir/file.txt")

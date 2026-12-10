@@ -22,6 +22,8 @@ fn main_0() -> i32 {
         }
         .to_owned_opt(),
     ));
+    let _dtor_v =
+        std::mem::DropGuard::new(v.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut p: Ptr<u8> = CxxVector::data(({ (*v.borrow()).as_pointer() }).bind_lvalue());
     elem!(p, 2).write(1_u8);
     elem!(({ first_0(v.as_pointer(),) }), 0).write(5_u8);

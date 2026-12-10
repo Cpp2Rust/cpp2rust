@@ -50,6 +50,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_str =
+        std::mem::DropGuard::new(str.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     write!(libcc2rs::cout(), "{:} a", i,);
     libcc2rs::cout().write_all(
         &([

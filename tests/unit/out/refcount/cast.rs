@@ -57,6 +57,7 @@ pub struct Bag {
     pub n: i32,
     #[offset(8)]
     #[byte_size(24)]
+    #[destroy]
     pub items: CxxVector<i32>,
 }
 impl Bag {

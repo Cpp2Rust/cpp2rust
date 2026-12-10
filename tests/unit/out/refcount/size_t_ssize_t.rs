@@ -97,6 +97,8 @@ pub fn size_t_in_rules_3() {
     let mut mn: usize = ((<u64>::MIN) as usize);
     assert!((mx > mn));
     let m: Value<Map<u64, (Value<u64>, Value<u64>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_m =
+        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_1: Value<u64 >);
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(1_u64))),) {
@@ -160,6 +162,8 @@ pub fn size_t_in_rules_3() {
         m.as_pointer()
             .with_mut(|__m: &mut Map<u64, (Value<u64>, Value<u64>)>| std::mem::take(__m)),
     ));
+    let _dtor_m2 =
+        std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ ((*m2.borrow()).len() == 2_usize) }));
     let p: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new({
         temporary!(__tmp_8: Value<i32 >);
@@ -264,12 +268,16 @@ pub fn size_t_in_rules_3() {
                 && ((*(*p3.borrow()).0.borrow()) == 5_u64)
         })
     );
-    let mut ua: Option<Value<Box<[u64]>>> = Some(Rc::new(RefCell::new(
+    let ua: Value<Option<Value<Box<[u64]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..3_usize).map(|_| 0_u64).collect::<Box<[_]>>(),
-    )));
-    ua.decay().offset(1_usize).write(4_u64);
-    assert!(((ua.decay().offset(1_usize).read()) == 4_u64));
+    )))));
+    let _dtor_ua =
+        std::mem::DropGuard::new(ua.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    ({ (*ua.borrow()).decay().offset(1_usize) }).write(4_u64);
+    assert!(((({ (*ua.borrow()).decay().offset(1_usize) }).read()) == 4_u64));
     let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
+    let _dtor_u =
+        std::mem::DropGuard::new(u.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     u.as_pointer()
         .write(Ptr::alloc((3_usize as u64)).to_owned_opt());
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
@@ -445,7 +453,7 @@ pub fn size_t_in_rules_3() {
     )));
     (*(*pk.borrow()).0.borrow_mut()) = ((*k.borrow()) as u64);
     ({ (*u.borrow()).as_pointer() }).write({ ((*k.borrow()) as u64) });
-    ua.decay().offset(0_usize).write({ ((*k.borrow()) as u64) });
+    ({ (*ua.borrow()).decay().offset(0_usize) }).write({ ((*k.borrow()) as u64) });
     object!(v3, CxxVector<u64>, |v3| {
         temporary!(__tmp_24: Value<Box<[ u64 ]> > );
         temporary!(__tmp_23: Value<CxxInitializerList<u64> >);

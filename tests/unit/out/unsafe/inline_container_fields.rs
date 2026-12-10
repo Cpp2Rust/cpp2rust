@@ -17,6 +17,7 @@ use std::rc::Rc;
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
+    #[destroy]
     pub coeffs: CxxVector<i16>,
 }
 impl Elem {
@@ -37,7 +38,9 @@ pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
     pub arr: [i32; 3],
+    #[destroy]
     pub elems: CxxVector<Elem>,
+    #[destroy]
     pub rows: CxxVector<CxxVector<i32>>,
 }
 impl State {
@@ -288,6 +291,7 @@ unsafe fn main_0() -> i32 {
         )) == (9))
     );
     let mut t: State = s.clone();
+    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
     (*CxxVector::element((&mut (*&mut t).elems).bind_lvalue(), 2_usize)).hist[(0) as usize] = 100;
     t.grid[(0) as usize][(0) as usize] = 100;
     (*CxxVector::element(
@@ -449,6 +453,8 @@ unsafe fn main_0() -> i32 {
     );
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
+    let _dtor_va =
+        std::mem::DropGuard::new(&raw mut va, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_4: i32 );
         CxxVector::push_back_rvalue(
@@ -468,6 +474,8 @@ unsafe fn main_0() -> i32 {
     );
     let mut vc: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
+    let _dtor_vc =
+        std::mem::DropGuard::new(&raw mut vc, |__p| unsafe { Destructible::destroy(__p) });
     {
         for __i in 0..2 {
             assign!(vc[__i] = RvalueRef(vb[__i]));

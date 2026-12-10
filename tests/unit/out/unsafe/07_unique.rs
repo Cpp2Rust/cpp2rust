@@ -26,6 +26,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 );
         Some(Box::new((*temporary!(__tmp_0 = 8))))
     };
+    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });
     (*f.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 9;
     let mut f_ptr1: *mut i32 = f

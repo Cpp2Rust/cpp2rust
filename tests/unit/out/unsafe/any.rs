@@ -42,6 +42,7 @@ unsafe fn main_0() -> i32 {
             __v
         }))
     };
+    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { Destructible::destroy(__p) });
     assert!(a.is_some());
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
         .as_mut()
@@ -97,6 +98,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: i32 );
         Some(Box::new((*temporary!(__tmp_4 = 7))))
     };
+    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { Destructible::destroy(__p) });
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()

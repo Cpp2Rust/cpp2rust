@@ -169,6 +169,7 @@ impl HasCopyCounted {}
 )]
 #[constructor(constructor_1)]
 pub struct ExplicitOperatorCall {
+    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl ExplicitOperatorCall {

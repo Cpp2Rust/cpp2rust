@@ -15,6 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_0: i32 );
         (*a.subscript_move(temporary!(__tmp_0 = 1), || 0_i32)) = 10
@@ -29,6 +30,7 @@ unsafe fn main_0() -> i32 {
         assert!(((*a.subscript_move(temporary!(__tmp_2 = 1), || 0_i32)) == (10)))
     };
     let mut x: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_3: i32 );
         (*x.subscript_move(temporary!(__tmp_3 = 2), || 0_i32)) = 3

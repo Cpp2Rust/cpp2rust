@@ -107,6 +107,7 @@ pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
 pub struct Bag {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub items: CxxVector<Tracked>,
 }
 impl Bag {
@@ -792,6 +793,9 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_bag_map = std::mem::DropGuard::new(bag_map.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     match (CxxVector::element(
         (bag_vec.as_pointer()).bind_lvalue(),
         2_usize,

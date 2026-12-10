@@ -44,6 +44,7 @@ pub struct Grid {
 #[constructor(constructor_1)]
 pub struct Bag {
     pub n: i32,
+    #[destroy]
     pub items: CxxVector<i32>,
 }
 impl Bag {

@@ -237,6 +237,12 @@ fn main_0() -> i32 {
                                                     let m: Value<
                                                         Map<i32, (Value<i32>, Value<i32>)>,
                                                     > = Rc::new(RefCell::new(Map::new()));
+                                                    let _dtor_m = std::mem::DropGuard::new(
+                                                        m.clone(),
+                                                        |__p| {
+                                                            Destructible::destroy(__p.as_pointer())
+                                                        },
+                                                    );
                                                     let mut size: i32 = 0;
                                                     {
                                                         let k: Value<i32> =
@@ -417,6 +423,8 @@ fn main_0() -> i32 {
         }
     }
     let items: Value<Map<i32, (Value<i32>, Value<Item>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_items =
+        std::mem::DropGuard::new(items.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let key: Value<i32> = Rc::new(RefCell::new(0));
     {
         temporary!(__tmp_8: Value<i32 >);
@@ -636,6 +644,8 @@ fn main_0() -> i32 {
             != 0
     };
     let refs: Value<Map<i32, (Value<i32>, Value<RefItem>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_refs =
+        std::mem::DropGuard::new(refs.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*key.borrow_mut()) = 0;
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     {

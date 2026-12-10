@@ -17,6 +17,7 @@ pub fn unused_param_0(mut x: i32) {}
 pub struct NonTrivial {
     #[offset(0)]
     #[byte_size(24)]
+    #[destroy]
     pub data: CxxVector<i32>,
 }
 impl NonTrivial {
@@ -57,6 +58,7 @@ pub struct Holder {
 pub struct NonCopyable {
     #[offset(0)]
     #[byte_size(8)]
+    #[destroy]
     pub value: Option<Value<i32>>,
 }
 impl NonCopyable {
@@ -123,6 +125,8 @@ fn main_0() -> i32 {
             ))),
         }
     }));
+    let _dtor_g =
+        std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ();
     ({ unused_noncopyable_param_5(g.as_pointer()) });
     assert!((({ (*g.borrow()).value.clone() }.as_pointer().read()) == 9));

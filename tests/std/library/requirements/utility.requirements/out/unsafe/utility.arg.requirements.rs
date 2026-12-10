@@ -702,6 +702,9 @@ pub unsafe fn test_3() {
         table29_member_operator_Version,
         (table29_member_operator_Version, i32),
     > = Map::new();
+    let _dtor_downloads = std::mem::DropGuard::new(&raw mut downloads, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     (*downloads.subscript(&new_version, || 0_i32)) = 7;
     (*downloads.subscript(&old_version, || 0_i32)) = 3;
     (*downloads.subscript(&new_version, || 0_i32)) += 1;
