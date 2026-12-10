@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static factor_0: Value<i32> = Rc::new(RefCell::new(3));
+    pub static factor_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(3));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(factor_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn scaled_1(mut v: i32) -> i32 {
     return (v * factor_0.with(|rc| *rc.borrow()));

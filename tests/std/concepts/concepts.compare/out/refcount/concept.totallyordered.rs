@@ -7,13 +7,31 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static greater_calls_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static greater_calls_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(greater_calls_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static less_equal_calls_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static less_equal_calls_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(less_equal_calls_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static greater_equal_calls_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static greater_equal_calls_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(greater_equal_calls_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -207,7 +225,13 @@ pub fn test_4() {
     );
 }
 thread_local!(
-    pub static greater_calls_5: Value<i32> = Rc::new(RefCell::new(0));
+    pub static greater_calls_5: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(greater_calls_5.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -391,10 +415,10 @@ pub fn test_8() {
             degrees: -5_i32,
         }));
     {
-        let mut __tmp_0: Value<i32>;
+        temporary!(__tmp_0: Value<i32 >);
         assert!(
             ({
-                __tmp_0 = Rc::new(RefCell::new(0));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(0)));
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     cold.as_pointer(),
                     __tmp_0.as_pointer(),
@@ -403,10 +427,10 @@ pub fn test_8() {
         )
     };
     {
-        let mut __tmp_1: Value<i32>;
+        temporary!(__tmp_1: Value<i32 >);
         assert!(
             !({
-                __tmp_1 = Rc::new(RefCell::new(-10_i32));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(-10_i32)));
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     cold.as_pointer(),
                     __tmp_1.as_pointer(),
@@ -415,10 +439,10 @@ pub fn test_8() {
         )
     };
     {
-        let mut __tmp_2: Value<i32>;
+        temporary!(__tmp_2: Value<i32 >);
         assert!(
             ({
-                __tmp_2 = Rc::new(RefCell::new(-5_i32));
+                temporary!(__tmp_2 = Rc::new(RefCell::new(-5_i32)));
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     cold.as_pointer(),
                     __tmp_2.as_pointer(),
@@ -427,10 +451,10 @@ pub fn test_8() {
         )
     };
     {
-        let mut __tmp_3: Value<i32>;
+        temporary!(__tmp_3: Value<i32 >);
         assert!(
             !({
-                __tmp_3 = Rc::new(RefCell::new(0));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     cold.as_pointer(),
                     __tmp_3.as_pointer(),

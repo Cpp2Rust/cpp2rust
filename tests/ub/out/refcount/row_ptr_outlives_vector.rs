@@ -8,13 +8,13 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-        let __tmp_1: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
         let mut __tmp_3: Value<Box<[i32]>>;
         let mut __tmp_2: Value<CxxInitializerList<i32>>;
         let mut __tmp_5: Value<Box<[i32]>>;
         let mut __tmp_4: Value<CxxInitializerList<i32>>;
+        let __tmp_1: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+        ));
         let mut __tmp_0: Value<CxxInitializerList<CxxVector<i32>>>;
         Constructor::constructor(
             (rows.clone()),

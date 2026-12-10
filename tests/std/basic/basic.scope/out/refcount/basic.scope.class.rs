@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static balance_0: Value<i32> = Rc::new(RefCell::new(50));
+    pub static balance_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(50));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(balance_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -57,7 +63,13 @@ pub fn test_1() {
     assert!((balance_0.with(|rc| *rc.borrow()) == 54));
 }
 thread_local!(
-    pub static initial_2: Value<i32> = Rc::new(RefCell::new(100));
+    pub static initial_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(100));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(initial_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -79,10 +91,22 @@ impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     }
 }
 thread_local!(
-    pub static initial_3: Value<i32> = Rc::new(RefCell::new(6));
+    pub static initial_3: Value<i32> = {
+        let __static = Rc::new(RefCell::new(6));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(initial_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static total_4: Value<i32> = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
+    pub static total_4: Value<i32> = {
+        let __static = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(total_4.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {

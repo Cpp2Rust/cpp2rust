@@ -428,11 +428,11 @@ pub unsafe fn test_3() {
 }
 pub unsafe fn test_4() {
     object!(a, CxxVector<CxxVector<i32>>, |a| {
-        let mut __tmp_19: [CxxVector<i32>; 2] = ZeroInitialization::zero_init();
         let mut __tmp_21: [i32; 1];
         let mut __tmp_20: CxxInitializerList<i32>;
         let mut __tmp_23: [i32; 1];
         let mut __tmp_22: CxxInitializerList<i32>;
+        let mut __tmp_19: [CxxVector<i32>; 2] = ZeroInitialization::zero_init();
         let mut __tmp_18: CxxInitializerList<CxxVector<i32>>;
         Constructor::constructor(
             (a),
@@ -479,11 +479,11 @@ pub unsafe fn test_4() {
         )
     });
     object!(b, CxxVector<CxxVector<i32>>, |b| {
-        let mut __tmp_25: [CxxVector<i32>; 2] = ZeroInitialization::zero_init();
         let mut __tmp_27: [i32; 1];
         let mut __tmp_26: CxxInitializerList<i32>;
         let mut __tmp_29: [i32; 2];
         let mut __tmp_28: CxxInitializerList<i32>;
+        let mut __tmp_25: [CxxVector<i32>; 2] = ZeroInitialization::zero_init();
         let mut __tmp_24: CxxInitializerList<CxxVector<i32>>;
         Constructor::constructor(
             (b),

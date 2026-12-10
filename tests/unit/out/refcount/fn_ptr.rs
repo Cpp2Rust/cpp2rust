@@ -139,9 +139,9 @@ fn main_0() -> i32 {
     let mut vf: FnPtr<fn(ParameterObject<CxxVector<i32>>) -> i32> =
         FnPtr::<fn(ParameterObject<CxxVector<i32>>) -> i32>::new(vector_sum_11);
     {
-        let __tmp_3: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_5: Value<Box<[i32]>>;
         let mut __tmp_4: Value<CxxInitializerList<i32>>;
+        let __tmp_3: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(
             (({
                 Constructor::constructor(

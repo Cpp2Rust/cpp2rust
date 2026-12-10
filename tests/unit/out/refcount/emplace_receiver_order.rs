@@ -30,11 +30,11 @@ fn main_0() -> i32 {
         'loop_: while (bound < 2) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+                    let mut __tmp_3: Value<Box<[i32]>>;
+                    let mut __tmp_2: Value<CxxInitializerList<i32>>;
                     let __tmp_1: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
                         (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
                     ));
-                    let mut __tmp_3: Value<Box<[i32]>>;
-                    let mut __tmp_2: Value<CxxInitializerList<i32>>;
                     let mut __tmp_0: Value<CxxInitializerList<CxxVector<i32>>>;
                     Constructor::constructor(
                         (rows.clone()),

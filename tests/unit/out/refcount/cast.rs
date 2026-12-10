@@ -423,8 +423,8 @@ pub fn nested_5() {
     );
     assert!(((b.as_pointer()).to_int() != ib));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
-        let __tmp_6: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_7: Value<i32>;
+        let __tmp_6: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Constructor::constructor(
             (vv.clone()),
             (

@@ -59,8 +59,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_3: Option<Box<i32>> = ZeroInitialization::zero_init();
         let mut __tmp_4: Option<Box<i32>>;
+        let mut __tmp_3: Option<Box<i32>> = ZeroInitialization::zero_init();
         {
             f = (*({
                 ({

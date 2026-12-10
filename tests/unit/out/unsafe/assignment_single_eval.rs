@@ -1869,8 +1869,8 @@ pub unsafe fn test_stable_containers_58() {
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
-        let mut __tmp_157: CxxVector<i32> = ZeroInitialization::zero_init();
         let mut __tmp_158: i32;
+        let mut __tmp_157: CxxVector<i32> = ZeroInitialization::zero_init();
         Constructor::constructor(
             (g),
             (

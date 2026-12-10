@@ -115,17 +115,19 @@ pub fn test_1() {
         converted,
         (Value<p1_convertible_to_Meters>, Value<i32>),
         |converted| {
-            let mut __tmp_1: Value<(Value<i32>, Value<p1_convertible_to_Ratio>)>;
+            temporary!(__tmp_1: Value<(Value<i32>, Value<p1_convertible_to_Ratio>) >);
             match ({
-                __tmp_1 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(3)),
-                    Rc::new(RefCell::new(
-                        (p1_convertible_to_Ratio {
-                            numerator: 10,
-                            denominator: 5,
-                        }),
-                    )),
-                )));
+                temporary!(
+                    __tmp_1 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(3)),
+                        Rc::new(RefCell::new(
+                            (p1_convertible_to_Ratio {
+                                numerator: 10,
+                                denominator: 5,
+                            })
+                        ))
+                    )))
+                );
                 __tmp_1.as_pointer()
             },)
             {
@@ -157,12 +159,12 @@ pub fn test_1() {
 }
 pub fn test_2() {
     let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new({
-        let mut __tmp_2: i32;
+        temporary!(__tmp_2: i32 );
         (
             Rc::new(RefCell::new(1)),
             Rc::new(RefCell::new(
                 ((*{
-                    __tmp_2 = 2;
+                    temporary!(__tmp_2 = 2);
                     &mut __tmp_2
                 }) as i16),
             )),
@@ -191,12 +193,14 @@ pub fn test_2() {
         })
     );
     object!(flags, (Value<bool>, Value<f64>), |flags| {
-        let mut __tmp_4: Value<(Value<i32>, Value<i32>)>;
+        temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) >);
         match ({
-            __tmp_4 = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(3)),
-                Rc::new(RefCell::new(4)),
-            )));
+            temporary!(
+                __tmp_4 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(3)),
+                    Rc::new(RefCell::new(4))
+                )))
+            );
             __tmp_4.as_pointer()
         },)
         {

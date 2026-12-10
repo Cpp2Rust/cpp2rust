@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static handler_runs_0: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static handler_runs_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(handler_runs_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_1() {
     let mut code: i32 = 1;
@@ -18,7 +24,13 @@ pub fn test_1() {
     assert!((code == 1));
 }
 thread_local!(
-    pub static handler_runs_2: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static handler_runs_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(handler_runs_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_3() {
     let mut stage: i32 = 10;

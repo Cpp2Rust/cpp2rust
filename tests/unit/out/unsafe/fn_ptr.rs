@@ -138,9 +138,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> = Some(vector_sum_11);
     {
-        let mut __tmp_3: CxxVector<i32> = ZeroInitialization::zero_init();
         let mut __tmp_5: [i32; 2];
         let mut __tmp_4: CxxInitializerList<i32>;
+        let mut __tmp_3: CxxVector<i32> = ZeroInitialization::zero_init();
         assert!(
             (({
                 Constructor::constructor(

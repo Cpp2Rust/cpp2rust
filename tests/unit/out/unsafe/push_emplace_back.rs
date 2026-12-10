@@ -865,9 +865,9 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut self_pairs).bind_lvalue(), 2_usize)).second) == (4))
     );
     object!(rows, CxxVector<CxxVector<u8>>, |rows| {
-        let mut __tmp_26: [CxxVector<u8>; 1] = ZeroInitialization::zero_init();
         let mut __tmp_28: [u8; 3];
         let mut __tmp_27: CxxInitializerList<u8>;
+        let mut __tmp_26: [CxxVector<u8>; 1] = ZeroInitialization::zero_init();
         let mut __tmp_25: CxxInitializerList<CxxVector<u8>>;
         Constructor::constructor(
             (rows),

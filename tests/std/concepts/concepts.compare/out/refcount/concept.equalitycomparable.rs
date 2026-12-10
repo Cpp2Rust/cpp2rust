@@ -234,9 +234,9 @@ pub fn test_3() {
             == 2)
     );
     {
+        let mut __tmp_11: Value<i32>;
         let __tmp_9: Value<RandomAccessIterator<p1_different_types_Meters>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_11: Value<i32>;
         let mut __tmp_12: Value<RandomAccessIterator<p1_different_types_Meters>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({

@@ -2281,9 +2281,9 @@ pub fn test_stable_containers_58() {
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
+        let mut __tmp_158: Value<i32>;
         let __tmp_157: Value<CxxVector<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_158: Value<i32>;
         Constructor::constructor(
             (g.clone()),
             (

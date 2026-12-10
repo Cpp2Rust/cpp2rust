@@ -225,8 +225,8 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_20: RandomAccessIterator<i32>;
         let mut __tmp_23: i32;
         let mut __tmp_18: RandomAccessIterator<i32>;
-        let mut __tmp_24: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         let mut __tmp_25: RandomAccessIterator<i32>;
+        let mut __tmp_24: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 __tmp_18 = match (
@@ -347,8 +347,8 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_37: RandomAccessIterator<i32>;
         let mut __tmp_39: i32;
         let mut __tmp_33: RandomAccessIterator<i32>;
-        let mut __tmp_40: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         let mut __tmp_41: RandomAccessIterator<i32>;
+        let mut __tmp_40: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 __tmp_33 = match (
@@ -444,8 +444,8 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_48: P;
         let mut __tmp_44: RandomAccessIterator<P>;
-        let mut __tmp_49: RandomAccessIterator<P> = ZeroInitialization::zero_init();
         let mut __tmp_50: RandomAccessIterator<P>;
+        let mut __tmp_49: RandomAccessIterator<P> = ZeroInitialization::zero_init();
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 __tmp_44 = match (

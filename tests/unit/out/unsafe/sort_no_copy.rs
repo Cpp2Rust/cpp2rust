@@ -710,8 +710,8 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_19: RandomAccessIterator<Bag>;
-        let mut __tmp_22: RandomAccessIterator<Bag> = ZeroInitialization::zero_init();
         let mut __tmp_23: RandomAccessIterator<Bag>;
+        let mut __tmp_22: RandomAccessIterator<Bag> = ZeroInitialization::zero_init();
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 __tmp_19 = {
@@ -751,8 +751,8 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_24: RandomAccessIterator<Bag>;
-        let mut __tmp_27: RandomAccessIterator<Bag> = ZeroInitialization::zero_init();
         let mut __tmp_28: RandomAccessIterator<Bag>;
+        let mut __tmp_27: RandomAccessIterator<Bag> = ZeroInitialization::zero_init();
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 __tmp_24 = {

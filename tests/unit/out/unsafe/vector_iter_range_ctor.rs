@@ -230,8 +230,8 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v6).bind_lvalue(), 2_usize)).1) == (30))
     );
     {
-        let mut __tmp_4: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
         let mut __tmp_5: RandomAccessIterator<(i32, i32)>;
+        let mut __tmp_4: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
         CxxVector::insert_iterators(
             (&mut v6).bind_lvalue(),
             {

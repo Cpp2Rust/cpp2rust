@@ -384,8 +384,8 @@ pub unsafe fn nested_5() {
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
-        let mut __tmp_7: CxxVector<i32> = ZeroInitialization::zero_init();
         let mut __tmp_8: i32;
+        let mut __tmp_7: CxxVector<i32> = ZeroInitialization::zero_init();
         Constructor::constructor(
             (vv),
             (

@@ -978,11 +978,11 @@ fn main_0() -> i32 {
                 == 4)
     );
     object!(rows, CxxVector<CxxVector<u8>>, |rows| {
+        let mut __tmp_29: Value<Box<[u8]>>;
+        let mut __tmp_28: Value<CxxInitializerList<u8>>;
         let __tmp_27: Value<Box<[CxxVector<u8>]>> = Rc::new(RefCell::new(
             (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
         ));
-        let mut __tmp_29: Value<Box<[u8]>>;
-        let mut __tmp_28: Value<CxxInitializerList<u8>>;
         let mut __tmp_26: Value<CxxInitializerList<CxxVector<u8>>>;
         Constructor::constructor(
             (rows.clone()),

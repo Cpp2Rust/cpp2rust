@@ -261,9 +261,9 @@ fn main_0() -> i32 {
         })
     );
     {
+        let mut __tmp_7: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>>;
         let __tmp_6: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_7: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>>;
         CxxVector::insert_iterators(
             (v6.as_pointer()).bind_lvalue(),
             {

@@ -189,9 +189,9 @@ fn main_0() -> i32 {
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 2_usize).read()) == 3));
     let x: Value<i32> = Rc::new(RefCell::new(7));
     {
+        let mut __tmp_9: Value<RandomAccessIterator<i32>>;
         let __tmp_8: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_9: Value<RandomAccessIterator<i32>>;
         CxxVector::insert(
             (v2.as_pointer()).bind_lvalue(),
             {
@@ -259,9 +259,9 @@ fn main_0() -> i32 {
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 4_usize).read()) == 9));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 5_usize).read()) == 9));
     {
+        let mut __tmp_13: Value<RandomAccessIterator<i32>>;
         let __tmp_12: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_13: Value<RandomAccessIterator<i32>>;
         let mut __tmp_15: Value<Box<[i32]>>;
         let mut __tmp_14: Value<CxxInitializerList<i32>>;
         CxxVector::insert_list(
@@ -402,9 +402,9 @@ fn main_0() -> i32 {
         'loop_: while (i < 4) {
             'for_body: {
                 {
+                    let mut __tmp_22: Value<RandomAccessIterator<i32>>;
                     let __tmp_21: Value<RandomAccessIterator<i32>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    let mut __tmp_22: Value<RandomAccessIterator<i32>>;
                     CxxVector::erase((v2.as_pointer()).bind_lvalue(), {
                         let __v: Value<RandomAccessIterator<i32>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -899,9 +899,9 @@ fn main_0() -> i32 {
         )
     });
     let inserted: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
+        let mut __tmp_43: Value<RandomAccessIterator<i32>>;
         let __tmp_42: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_43: Value<RandomAccessIterator<i32>>;
         let mut __tmp_44: Value<i32>;
         CxxVector::insert_rvalue(
             (v16.as_pointer()).bind_lvalue(),
@@ -997,9 +997,9 @@ fn main_0() -> i32 {
             )
         });
         let pos: Value<RandomAccessIterator<i64>> = Rc::new(RefCell::new({
+            let mut __tmp_49: Value<RandomAccessIterator<i64>>;
             let __tmp_48: Value<RandomAccessIterator<i64>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            let mut __tmp_49: Value<RandomAccessIterator<i64>>;
             CxxVector::insert_iterators(
                 (longs.as_pointer()).bind_lvalue(),
                 {

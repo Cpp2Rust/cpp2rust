@@ -688,9 +688,9 @@ fn main_0() -> i32 {
     {
         let __tmp_12: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_14: Value<RandomAccessIterator<Bag>>;
         let __tmp_13: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_14: Value<RandomAccessIterator<Bag>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 {
@@ -742,9 +742,9 @@ fn main_0() -> i32 {
     {
         let __tmp_15: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_17: Value<RandomAccessIterator<Bag>>;
         let __tmp_16: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_17: Value<RandomAccessIterator<Bag>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
                 {

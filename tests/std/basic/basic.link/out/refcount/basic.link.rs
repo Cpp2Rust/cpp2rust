@@ -14,7 +14,13 @@ pub fn test_1() {
     assert!((({ pick_in_b_2() }) == 2));
 }
 thread_local!(
-    pub static limit_3: Value<i32> = Rc::new(RefCell::new(10));
+    pub static limit_3: Value<i32> = {
+        let __static = Rc::new(RefCell::new(10));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(limit_3.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_4() {
     assert!((limit_3.with(|rc| *rc.borrow()) == 10));
@@ -48,7 +54,13 @@ impl anon_13 {
     }
 }
 thread_local!(
-    pub static anon_13: Value<anon_13> = Rc::new(RefCell::new(<anon_13>::default()));
+    pub static anon_13: Value<anon_13> = {
+        let __static = Rc::new(RefCell::new(<anon_13>::default()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(anon_13.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_14() {
     anon_13::whole(anon_13.with(|v| v.as_pointer())).write(5);
@@ -57,7 +69,13 @@ pub fn test_14() {
     assert!((({ whole_in_b_16() }) == 6));
 }
 thread_local!(
-    pub static counter_17: Value<i32> = Rc::new(RefCell::new(1));
+    pub static counter_17: Value<i32> = {
+        let __static = Rc::new(RefCell::new(1));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(counter_17.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn bump_18() -> i32 {
     return (*(*counter_17.with(Value::clone).borrow_mut()).prefix_inc());
@@ -82,7 +100,13 @@ impl Default for Record_19 {
     }
 }
 thread_local!(
-    pub static depth_20: Value<i32> = Rc::new(RefCell::new(3));
+    pub static depth_20: Value<i32> = {
+        let __static = Rc::new(RefCell::new(3));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(depth_20.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_21() {
     assert!((({ bump_18() }) == 2));
@@ -118,7 +142,13 @@ impl Tally_31 {
     }
 }
 thread_local!(
-    pub static total_32: Value<i32> = Rc::new(RefCell::new(10));
+    pub static total_32: Value<i32> = {
+        let __static = Rc::new(RefCell::new(10));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(total_32.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_33() {
     let tally: Value<Tally_31> = Rc::new(RefCell::new(<Tally_31>::default()));
@@ -146,7 +176,13 @@ pub fn test_39() {
     assert!((({ read_remote_37() }) == 71));
 }
 thread_local!(
-    pub static hidden_41: Value<i32> = Rc::new(RefCell::new(80));
+    pub static hidden_41: Value<i32> = {
+        let __static = Rc::new(RefCell::new(80));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(hidden_41.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn read_hidden_through_extern_42() -> i32 {
     let mut hidden: i32 = 1;
@@ -178,10 +214,22 @@ pub fn test_49() {
     assert!((({ next_in_b_50() }) == 2000));
 }
 thread_local!(
-    static count_46: Value<i32> = Rc::new(RefCell::new(0));
+    static count_46: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(count_46.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static count_48: Value<i32> = Rc::new(RefCell::new(1));
+    static count_48: Value<i32> = {
+        let __static = Rc::new(RefCell::new(1));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(count_48.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn first_key_51() -> i32 {
     let mut entry: Entry_52 = <Entry_52>::default();
@@ -275,7 +323,13 @@ pub fn pick_in_b_2() -> i32 {
     return ({ pick_60() });
 }
 thread_local!(
-    pub static limit_61: Value<i32> = Rc::new(RefCell::new(20));
+    pub static limit_61: Value<i32> = {
+        let __static = Rc::new(RefCell::new(20));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(limit_61.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn limit_in_b_5() -> i32 {
     return limit_61.with(|rc| *rc.borrow());
@@ -284,13 +338,25 @@ pub fn limit_address_in_b_6() -> Ptr<i32> {
     return (limit_61.with(|v| v.as_pointer()));
 }
 thread_local!(
-    pub static threshold_7: Value<i32> = Rc::new(RefCell::new(30));
+    pub static threshold_7: Value<i32> = {
+        let __static = Rc::new(RefCell::new(30));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(threshold_7.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn threshold_address_in_b_9() -> Ptr<i32> {
     return (threshold_7.with(|v| v.as_pointer()));
 }
 thread_local!(
-    pub static ceiling_10: Value<i32> = Rc::new(RefCell::new(40));
+    pub static ceiling_10: Value<i32> = {
+        let __static = Rc::new(RefCell::new(40));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ceiling_10.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn ceiling_address_in_b_12() -> Ptr<i32> {
     return (ceiling_10.with(|v| v.as_pointer()));
@@ -314,7 +380,13 @@ impl anon_62 {
     }
 }
 thread_local!(
-    pub static anon_62: Value<anon_62> = Rc::new(RefCell::new(<anon_62>::default()));
+    pub static anon_62: Value<anon_62> = {
+        let __static = Rc::new(RefCell::new(<anon_62>::default()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(anon_62.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn set_whole_in_b_15(mut value: i32) {
     anon_62::whole(anon_62.with(|v| v.as_pointer())).write(value);
@@ -323,7 +395,13 @@ pub fn whole_in_b_16() -> i32 {
     return (anon_62::whole(anon_62.with(|v| v.as_pointer())).read());
 }
 thread_local!(
-    pub static counter_63: Value<i32> = Rc::new(RefCell::new(50));
+    pub static counter_63: Value<i32> = {
+        let __static = Rc::new(RefCell::new(50));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(counter_63.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn bump_64() -> i32 {
     return (*(*counter_63.with(Value::clone).borrow_mut()).prefix_inc());
@@ -355,7 +433,13 @@ impl Default for Record_65 {
     }
 }
 thread_local!(
-    pub static depth_66: Value<i32> = Rc::new(RefCell::new(4));
+    pub static depth_66: Value<i32> = {
+        let __static = Rc::new(RefCell::new(4));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(depth_66.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn bump_in_b_22() -> i32 {
     return ({ bump_64() });
@@ -368,13 +452,25 @@ pub fn depth_in_b_24() -> i32 {
     return depth_66.with(|rc| *rc.borrow());
 }
 thread_local!(
-    pub static shared_total_25: Value<i32> = Rc::new(RefCell::new(5));
+    pub static shared_total_25: Value<i32> = {
+        let __static = Rc::new(RefCell::new(5));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(shared_total_25.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn add_in_b_27(mut amount: i32) {
     shared_total_25.with(|rc| *rc.borrow_mut() += amount);
 }
 thread_local!(
-    pub static level_28: Value<i32> = Rc::new(RefCell::new(1));
+    pub static level_28: Value<i32> = {
+        let __static = Rc::new(RefCell::new(1));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(level_28.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn raise_30(mut by: i32) -> i32 {
     level_28.with(|rc| *rc.borrow_mut() += by);
@@ -392,14 +488,26 @@ impl Tally_67 {
     }
 }
 thread_local!(
-    pub static total_68: Value<i32> = Rc::new(RefCell::new(100));
+    pub static total_68: Value<i32> = {
+        let __static = Rc::new(RefCell::new(100));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(total_68.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn add_in_b_34(mut amount: i32) -> i32 {
     let tally: Value<Tally_67> = Rc::new(RefCell::new(<Tally_67>::default()));
     return ({ Tally_67::add(tally.as_pointer(), amount) });
 }
 thread_local!(
-    pub static balance_35: Value<i32> = Rc::new(RefCell::new(50));
+    pub static balance_35: Value<i32> = {
+        let __static = Rc::new(RefCell::new(50));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(balance_35.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 impl p5_members_of_class_with_external_linkage_Ledger {
     pub fn deposit(mut amount: i32) -> i32 {
@@ -408,13 +516,25 @@ impl p5_members_of_class_with_external_linkage_Ledger {
     }
 }
 thread_local!(
-    pub static remote_38: Value<i32> = Rc::new(RefCell::new(70));
+    pub static remote_38: Value<i32> = {
+        let __static = Rc::new(RefCell::new(70));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(remote_38.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn set_remote_in_b_40(mut value: i32) {
     remote_38.with(|rc| *rc.borrow_mut() = value);
 }
 thread_local!(
-    pub static hidden_69: Value<i32> = Rc::new(RefCell::new(90));
+    pub static hidden_69: Value<i32> = {
+        let __static = Rc::new(RefCell::new(90));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(hidden_69.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn hidden_in_b_44() -> i32 {
     return hidden_69.with(|rc| *rc.borrow());
@@ -424,7 +544,13 @@ pub fn next_in_b_50() -> i32 {
     return count_70.with(|rc| *rc.borrow());
 }
 thread_local!(
-    static count_70: Value<i32> = Rc::new(RefCell::new(0));
+    static count_70: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(count_70.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn key_in_b_56() -> i32 {
     let mut entry: Entry_71 = <Entry_71>::default();
@@ -450,7 +576,13 @@ impl Default for Entry_71 {
     }
 }
 thread_local!(
-    pub static table_57: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    pub static table_57: Value<Box<[i32]>> = {
+        let __static = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(table_57.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn table_sum_in_b_59() -> i32 {
     return ((({

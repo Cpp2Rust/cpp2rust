@@ -139,8 +139,13 @@ thread_local!(
     };
 );
 thread_local!(
-    pub static trivial_9: Value<TriviallyDestructible> =
-        Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
+    pub static trivial_9: Value<TriviallyDestructible> = {
+        let __static = Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(trivial_9.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

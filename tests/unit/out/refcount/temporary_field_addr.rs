@@ -168,11 +168,11 @@ fn main_0() -> i32 {
         .count()
     };
     let mut aggregate: i32 = {
-        let __tmp_13: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_15: Value<Box<[i32]>>;
         let mut __tmp_14: Value<CxxInitializerList<i32>>;
         let mut __tmp_17: Value<Box<[i32]>>;
         let mut __tmp_16: Value<CxxInitializerList<i32>>;
+        let __tmp_13: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({
             sum_1(
                 (match {

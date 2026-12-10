@@ -322,8 +322,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x3) == (4_u32)));
     let mut x4: u32 = if {
-        let mut __tmp_23: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init();
         let mut __tmp_24: BidirectionalIterator<(i16, u32)>;
+        let mut __tmp_23: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init();
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             ({

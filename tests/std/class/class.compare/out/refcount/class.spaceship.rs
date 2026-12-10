@@ -225,13 +225,15 @@ impl p2_common_comparison_category_Reading {
     ) -> libcc2rs::PartialOrdering {
         {
             let cmp: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new({
-                let mut __tmp_0: libcc2rs::StrongOrdering;
+                temporary!(__tmp_0: libcc2rs::StrongOrdering );
                 libcc2rs::PartialOrdering::from(
                     (*{
-                        __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                            &(this.with(|__s| __s.sensor)),
-                            &(_a0.with(|__s| __s.sensor)),
-                        ));
+                        temporary!(
+                            __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                                &(this.with(|__s| __s.sensor)),
+                                &(_a0.with(|__s| __s.sensor))
+                            ))
+                        );
                         &mut __tmp_0
                     }),
                 )
@@ -366,17 +368,19 @@ impl weak_ordering_from_user_operator_Fraction {
         other: Ptr<weak_ordering_from_user_operator_Fraction>,
     ) -> libcc2rs::WeakOrdering {
         return {
-            let mut __tmp_1: libcc2rs::StrongOrdering;
+            temporary!(__tmp_1: libcc2rs::StrongOrdering );
             libcc2rs::WeakOrdering::from(
                 (*{
-                    __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                        &({ this.with(|__s| __s.numerator) } * {
-                            other.with(|__s| __s.denominator)
-                        }),
-                        &({ other.with(|__s| __s.numerator) } * {
-                            this.with(|__s| __s.denominator)
-                        }),
-                    ));
+                    temporary!(
+                        __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                            &({ this.with(|__s| __s.numerator) } * {
+                                other.with(|__s| __s.denominator)
+                            }),
+                            &({ other.with(|__s| __s.numerator) } * {
+                                this.with(|__s| __s.denominator)
+                            })
+                        ))
+                    );
                     &mut __tmp_1
                 }),
             )

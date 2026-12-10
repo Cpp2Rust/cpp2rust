@@ -152,11 +152,11 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut aggregate: i32 = {
-        let mut __tmp_8: Outer = ZeroInitialization::zero_init();
         let mut __tmp_10: [i32; 1];
         let mut __tmp_9: CxxInitializerList<i32>;
         let mut __tmp_12: [i32; 2];
         let mut __tmp_11: CxxInitializerList<i32>;
+        let mut __tmp_8: Outer = ZeroInitialization::zero_init();
         sum_1(
             &(*({
                 {

@@ -7,10 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static same_name_different_type_0: Value<i32> = Rc::new(RefCell::new(1));
+    pub static same_name_different_type_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(1));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(same_name_different_type_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static same_name_same_type_1: Value<i32> = Rc::new(RefCell::new(5));
+    pub static same_name_same_type_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(5));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(same_name_same_type_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn a_foo_2() -> i32 {
     return same_name_different_type_0.with(|rc| *rc.borrow());
@@ -30,10 +42,22 @@ fn main_0() -> i32 {
     return 0;
 }
 thread_local!(
-    pub static same_name_different_type_6: Value<f32> = Rc::new(RefCell::new(1_f32));
+    pub static same_name_different_type_6: Value<f32> = {
+        let __static = Rc::new(RefCell::new(1_f32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(same_name_different_type_6.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static same_name_same_type_7: Value<i32> = Rc::new(RefCell::new(6));
+    pub static same_name_same_type_7: Value<i32> = {
+        let __static = Rc::new(RefCell::new(6));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(same_name_same_type_7.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn b_foo_4() -> f32 {
     return same_name_different_type_6.with(|rc| *rc.borrow());

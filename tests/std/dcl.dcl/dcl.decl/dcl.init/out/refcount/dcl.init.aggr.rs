@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
@@ -196,11 +202,10 @@ pub fn test_4() {
     assert!(({ (*from_braced.borrow()).first.value } == 7));
     assert!(({ (*from_braced.borrow()).second.value } == 8));
     {
-        let __tmp_0: Value<p4_2_elements_from_initializer_clauses_Pair> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                {
+                temporary!(__tmp_0, {
                     p4_2_elements_from_initializer_clauses_S::constructor_1(
                         field_ptr!(__tmp_0.as_pointer(), first),
                         9,
@@ -209,7 +214,7 @@ pub fn test_4() {
                         field_ptr!(__tmp_0.as_pointer(), second),
                         10,
                     );
-                };
+                });
                 __tmp_0.as_pointer()
             }
             .with(|__s| __s.second.value)
@@ -217,11 +222,10 @@ pub fn test_4() {
         )
     };
     {
-        let __tmp_1: Value<p4_2_elements_from_initializer_clauses_Pair> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                {
+                temporary!(__tmp_1, {
                     p4_2_elements_from_initializer_clauses_S::constructor_1(
                         field_ptr!(__tmp_1.as_pointer(), first),
                         11,
@@ -230,7 +234,7 @@ pub fn test_4() {
                         field_ptr!(__tmp_1.as_pointer(), second),
                         12,
                     );
-                };
+                });
                 sum_3(__tmp_1.as_pointer())
             }) == 23)
         )
@@ -347,7 +351,13 @@ pub fn test_4() {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
 }
 thread_local!(
-    pub static copies_5: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_5: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_5.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
@@ -529,12 +539,10 @@ pub fn test_7() {
     assert!((array_elem!(holder.as_pointer(), items, 0).with(|__s| __s.value) == 13));
     assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 14));
     {
-        let __tmp_3: Value<Box<[p4_2_array_elements_from_initializer_clauses_S]>> = Rc::new(
-            RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect()),
-        );
+        temporary!(__tmp_3: Value<Box<[ p4_2_array_elements_from_initializer_clauses_S ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
             (({
-                {
+                temporary!(__tmp_3, {
                     p4_2_array_elements_from_initializer_clauses_S::constructor_1(
                         __tmp_3.as_pointer().decay().offset(0),
                         15,
@@ -543,7 +551,7 @@ pub fn test_7() {
                         __tmp_3.as_pointer().decay().offset(1),
                         16,
                     );
-                };
+                });
                 second_of_6(__tmp_3.decay())
             }) == 16)
         )
@@ -551,7 +559,13 @@ pub fn test_7() {
     assert!((copies_5.with(|rc| *rc.borrow()) == 0));
 }
 thread_local!(
-    pub static copies_8: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_8: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(copies_8.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(
     TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,

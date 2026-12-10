@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static stock_0: Value<i32> = Rc::new(RefCell::new(100));
+    pub static stock_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(100));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(stock_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn minimum_1() -> i32 {
     return 50;
@@ -57,10 +63,22 @@ pub fn test_3() {
     assert!((stock_0.with(|rc| *rc.borrow()) == 100));
 }
 thread_local!(
-    pub static step_4: Value<i32> = Rc::new(RefCell::new(100));
+    pub static step_4: Value<i32> = {
+        let __static = Rc::new(RefCell::new(100));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(step_4.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static step_5: Value<i32> = Rc::new(RefCell::new(4));
+    pub static step_5: Value<i32> = {
+        let __static = Rc::new(RefCell::new(4));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(step_5.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -110,16 +128,34 @@ pub fn test_6() {
     assert!((step_4.with(|rc| *rc.borrow()) == 100));
 }
 thread_local!(
-    pub static member_calls_7: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static member_calls_7: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(member_calls_7.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static base_8: Value<i32> = Rc::new(RefCell::new(100));
+    pub static base_8: Value<i32> = {
+        let __static = Rc::new(RefCell::new(100));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(base_8.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn scaled_9(mut amount: i32) -> i32 {
     return (amount * 1000);
 }
 thread_local!(
-    pub static base_10: Value<i32> = Rc::new(RefCell::new(4));
+    pub static base_10: Value<i32> = {
+        let __static = Rc::new(RefCell::new(4));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(base_10.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

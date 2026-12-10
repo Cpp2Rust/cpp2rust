@@ -96,8 +96,8 @@ unsafe fn main_0() -> i32 {
     let mut h: FnPtr<fn() -> i32> = f.move_from();
     assert!(((h.call()) == (11)));
     let mut returned: i32 = {
-        let mut __tmp_0: Counted = ZeroInitialization::zero_init();
         let mut __tmp_1: FnPtr<fn(*mut Counted)>;
+        let mut __tmp_0: Counted = ZeroInitialization::zero_init();
         (*{
             (*{
                 __tmp_1 = lambda!(

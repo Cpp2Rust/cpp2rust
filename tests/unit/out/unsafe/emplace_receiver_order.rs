@@ -30,9 +30,9 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((bound) < (2)) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
-                    let mut __tmp_1: [CxxVector<i32>; 1] = ZeroInitialization::zero_init();
                     let mut __tmp_3: [i32; 3];
                     let mut __tmp_2: CxxInitializerList<i32>;
+                    let mut __tmp_1: [CxxVector<i32>; 1] = ZeroInitialization::zero_init();
                     let mut __tmp_0: CxxInitializerList<CxxVector<i32>>;
                     Constructor::constructor(
                         (rows),

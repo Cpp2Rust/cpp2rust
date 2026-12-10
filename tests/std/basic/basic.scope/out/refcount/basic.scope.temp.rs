@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static width_0: Value<i32> = Rc::new(RefCell::new(3));
+    pub static width_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(3));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(width_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn area_1(mut height: i32) -> i32 {
     return (5 * height);

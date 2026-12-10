@@ -201,8 +201,8 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((grid.clone()))
     });
     {
-        let __tmp_4: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_5: Value<i32>;
+        let __tmp_4: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         CxxVector::push_back_rvalue(
             (grid.as_pointer()).bind_lvalue(),
             ({
@@ -223,8 +223,8 @@ fn main_0() -> i32 {
         )
     };
     {
-        let __tmp_6: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_7: Value<i32>;
+        let __tmp_6: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         CxxVector::push_back_rvalue(
             (grid.as_pointer()).bind_lvalue(),
             ({

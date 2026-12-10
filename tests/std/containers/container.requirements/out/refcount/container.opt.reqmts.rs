@@ -445,13 +445,13 @@ pub fn test_3() {
 }
 pub fn test_4() {
     object!(a, CxxVector<CxxVector<i32>>, |a| {
-        let __tmp_19: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
         let mut __tmp_21: Value<Box<[i32]>>;
         let mut __tmp_20: Value<CxxInitializerList<i32>>;
         let mut __tmp_23: Value<Box<[i32]>>;
         let mut __tmp_22: Value<CxxInitializerList<i32>>;
+        let __tmp_19: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+        ));
         let mut __tmp_18: Value<CxxInitializerList<CxxVector<i32>>>;
         Constructor::constructor(
             (a.clone()),
@@ -498,13 +498,13 @@ pub fn test_4() {
         )
     });
     object!(b, CxxVector<CxxVector<i32>>, |b| {
-        let __tmp_25: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
         let mut __tmp_27: Value<Box<[i32]>>;
         let mut __tmp_26: Value<CxxInitializerList<i32>>;
         let mut __tmp_29: Value<Box<[i32]>>;
         let mut __tmp_28: Value<CxxInitializerList<i32>>;
+        let __tmp_25: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+        ));
         let mut __tmp_24: Value<CxxInitializerList<CxxVector<i32>>>;
         Constructor::constructor(
             (b.clone()),

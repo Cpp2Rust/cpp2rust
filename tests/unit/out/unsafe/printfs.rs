@@ -86,8 +86,8 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
     {
-        let mut __tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init();
         let mut __tmp_1: Vec<libc::c_char>;
+        let mut __tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init();
         libc::printf(
             c"%s\n".as_ptr() as *const libc::c_char,
             ((*{

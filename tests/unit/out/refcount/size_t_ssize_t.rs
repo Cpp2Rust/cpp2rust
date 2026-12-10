@@ -537,9 +537,9 @@ pub fn size_t_in_rules_3() {
         )
     };
     {
+        let mut __tmp_29: Value<u64>;
         let __tmp_28: Value<RandomAccessIterator<u64>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_29: Value<u64>;
         let mut __tmp_30: Value<RandomAccessIterator<u64>>;
         assert!(NotEqualComparable::is_not_equal(
             ({

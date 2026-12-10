@@ -407,9 +407,9 @@ fn main_0() -> i32 {
     };
     assert!((x3 == 4_u32));
     let mut x4: u32 = if {
+        let mut __tmp_44: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>>;
         let __tmp_43: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_44: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>>;
         Cpp17EqualityComparable::is_equal(
             (const_it.as_pointer()).bind_lvalue_const(),
             ({

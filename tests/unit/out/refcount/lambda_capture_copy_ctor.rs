@@ -97,8 +97,8 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
-        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_1: FnPtr<fn(Ptr<Counted>)>;
+        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
             ({
                 (*{

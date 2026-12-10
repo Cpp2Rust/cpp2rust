@@ -7,7 +7,15 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut width_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
+pub static mut width_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static = 3;
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut width_0))
+        });
+        __static
+    }
+});
 pub unsafe fn area_1(mut height: i32) -> i32 {
     return ((5) * (height));
 }

@@ -144,7 +144,15 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
     }
 });
 pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
-    std::cell::LazyCell::new(|| unsafe { TriviallyDestructible { value: 6 } });
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let __static = TriviallyDestructible { value: 6 };
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut trivial_9))
+            });
+            __static
+        }
+    });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

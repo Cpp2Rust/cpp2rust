@@ -160,8 +160,8 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((grid))
     });
     {
-        let mut __tmp_4: CxxVector<i32> = ZeroInitialization::zero_init();
         let mut __tmp_5: i32;
+        let mut __tmp_4: CxxVector<i32> = ZeroInitialization::zero_init();
         CxxVector::push_back_rvalue(
             (&mut grid).bind_lvalue(),
             ({
@@ -182,8 +182,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_6: CxxVector<i32> = ZeroInitialization::zero_init();
         let mut __tmp_7: i32;
+        let mut __tmp_6: CxxVector<i32> = ZeroInitialization::zero_init();
         CxxVector::push_back_rvalue(
             (&mut grid).bind_lvalue(),
             ({

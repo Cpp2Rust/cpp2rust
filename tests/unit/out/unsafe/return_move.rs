@@ -137,8 +137,8 @@ unsafe fn main_0() -> i32 {
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     {
-        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
         let mut __tmp_2: CxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
         assert!(
             ((CxxVector::size(
                 ({

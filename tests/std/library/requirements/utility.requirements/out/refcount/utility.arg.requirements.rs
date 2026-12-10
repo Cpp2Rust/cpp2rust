@@ -58,9 +58,9 @@ pub fn test_0() {
         }
     );
     {
+        let mut __tmp_4: Value<table28_equal_operator_Ticket>;
         let __tmp_2: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_4: Value<table28_equal_operator_Ticket>;
         assert!(
             (Indirection::indirection(
                 ({
@@ -106,9 +106,9 @@ pub fn test_0() {
         )
     };
     {
+        let mut __tmp_7: Value<table28_equal_operator_Ticket>;
         let __tmp_5: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_7: Value<table28_equal_operator_Ticket>;
         let mut __tmp_8: Value<RandomAccessIterator<table28_equal_operator_Ticket>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
@@ -434,9 +434,9 @@ pub fn test_1() {
         }
     );
     {
+        let mut __tmp_17: Value<table28_result_convertible_to_bool_Ticket>;
         let __tmp_15: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_17: Value<table28_result_convertible_to_bool_Ticket>;
         assert!(
             (Indirection::indirection(
                 ({
@@ -486,9 +486,9 @@ pub fn test_1() {
         )
     };
     {
+        let mut __tmp_20: Value<table28_result_convertible_to_bool_Ticket>;
         let __tmp_18: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_20: Value<table28_result_convertible_to_bool_Ticket>;
         let mut __tmp_21: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({
@@ -566,9 +566,9 @@ pub fn test_1() {
         }
     );
     {
+        let mut __tmp_26: Value<i32>;
         let __tmp_24: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_26: Value<i32>;
         assert!(
             (Indirection::indirection(
                 ({
@@ -615,9 +615,9 @@ pub fn test_1() {
         )
     };
     {
+        let mut __tmp_29: Value<i32>;
         let __tmp_27: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_29: Value<i32>;
         let mut __tmp_30: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge>>;
         assert!(Cpp17EqualityComparable::is_equal(
             ({

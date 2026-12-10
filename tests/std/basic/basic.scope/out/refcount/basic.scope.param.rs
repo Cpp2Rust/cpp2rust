@@ -43,7 +43,13 @@ pub fn test_0() {
     assert!(({ (*object.borrow()).amount } == 5));
 }
 thread_local!(
-    pub static rate_1: Value<i32> = Rc::new(RefCell::new(3));
+    pub static rate_1: Value<i32> = {
+        let __static = Rc::new(RefCell::new(3));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(rate_1.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn scale_2(mut rate: i32) -> i32 {
     rate *= 2;

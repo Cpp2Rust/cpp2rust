@@ -7,7 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static level_0: Value<i32> = Rc::new(RefCell::new(11));
+    pub static level_0: Value<i32> = {
+        let __static = Rc::new(RefCell::new(11));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(level_0.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_1() {
     let mut level: i32 = 22;
@@ -20,7 +26,13 @@ pub fn test_1() {
     assert!((level_0.with(|rc| *rc.borrow()) == 33));
 }
 thread_local!(
-    pub static function_calls_2: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static function_calls_2: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(function_calls_2.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_3() {
     let mut measure: i32 = 5;
@@ -75,7 +87,13 @@ pub fn test_5() {
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small as i32) == 3));
 }
 thread_local!(
-    pub static count_6: Value<i32> = Rc::new(RefCell::new(0));
+    pub static count_6: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(count_6.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -114,7 +132,13 @@ impl anon_8 {
     }
 }
 thread_local!(
-    pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
+    pub static anon_8: Value<anon_8> = {
+        let __static = Rc::new(RefCell::new(<anon_8>::default()));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(anon_8.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -253,10 +277,22 @@ pub fn test_12() {
     assert!(({ (*object.borrow()).const_calls } == 1));
 }
 thread_local!(
-    pub static explicit_calls_13: Value<i32> = Rc::new(RefCell::new(0));
+    pub static explicit_calls_13: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(explicit_calls_13.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static rvalue_calls_14: Value<i32> = Rc::new(RefCell::new(0));
+    pub static rvalue_calls_14: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(rvalue_calls_14.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -309,12 +345,10 @@ pub fn test_15() {
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 0));
     {
-        let mut __tmp_0: Value<
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
-        >;
+        temporary!(__tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >);
         assert!(
             (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( { __tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )); __tmp_0.as_pointer() } , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( { temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() ))); __tmp_0.as_pointer() } , 2 , )
             }) == 112)
         )
     };
@@ -322,10 +356,22 @@ pub fn test_15() {
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
-    pub static lvalue_calls_16: Value<i32> = Rc::new(RefCell::new(0));
+    pub static lvalue_calls_16: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(lvalue_calls_16.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static rvalue_calls_17: Value<i32> = Rc::new(RefCell::new(0));
+    pub static rvalue_calls_17: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(rvalue_calls_17.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -356,14 +402,11 @@ pub fn test_18() {
     assert!((lvalue_calls_16.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_17.with(|rc| *rc.borrow()) == 0));
     {
-        let mut __tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>;
+        temporary!(__tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >);
         assert!(
             (({
                 p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2({
-                    __tmp_1 = Rc::new(RefCell::new(
-                        <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default(
-                        ),
-                    ));
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >::default() )));
                     __tmp_1.as_pointer()
                 })
             }) == 4)
@@ -449,10 +492,22 @@ pub fn test_19() {
     assert!(({ (*object.borrow()).const_calls } == 1));
 }
 thread_local!(
-    pub static lvalue_calls_20: Value<i32> = Rc::new(RefCell::new(0));
+    pub static lvalue_calls_20: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(lvalue_calls_20.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static rvalue_calls_21: Value<i32> = Rc::new(RefCell::new(0));
+    pub static rvalue_calls_21: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(rvalue_calls_21.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -479,12 +534,10 @@ pub fn test_22() {
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 0));
     {
-        let mut __tmp_2: Value<
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads,
-        >;
+        temporary!(__tmp_2: Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >);
         assert!(
             (({
-                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( { __tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )); __tmp_2.as_pointer() } , 10 , )
+                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( { temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ))); __tmp_2.as_pointer() } , 10 , )
             }) == 14)
         )
     };
@@ -499,7 +552,13 @@ pub fn test_22() {
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 2));
 }
 thread_local!(
-    pub static friend_calls_23: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static friend_calls_23: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(friend_calls_23.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -520,10 +579,22 @@ pub fn test_25() {
     assert!((friend_calls_23.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
-    pub static library_calls_26: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static library_calls_26: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(library_calls_26.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static local_calls_27: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static local_calls_27: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(local_calls_27.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn describe_28(mut amount: i32) -> i32 {
     (*library_calls_26.with(Value::clone).borrow_mut()).prefix_inc();
@@ -542,7 +613,13 @@ pub fn test_30() {
     assert!((local_calls_27.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
-    pub static function_calls_31: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static function_calls_31: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(function_calls_31.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -573,7 +650,13 @@ pub struct p4_2_class_and_variable_share_name_Limit {
     pub value: i32,
 }
 thread_local!(
-    pub static Limit_34: Value<i32> = Rc::new(RefCell::new(12));
+    pub static Limit_34: Value<i32> = {
+        let __static = Rc::new(RefCell::new(12));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(Limit_34.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_35() {
     let mut limit: p4_2_class_and_variable_share_name_Limit =
@@ -585,10 +668,22 @@ pub fn test_35() {
     assert!((limit.value == 3));
 }
 thread_local!(
-    pub static int_calls_36: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static int_calls_36: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(int_calls_36.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static unit_calls_37: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static unit_calls_37: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(unit_calls_37.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub type p4_3_1_typedef_parameter_redeclares_function_Unit = i32;
 pub const p4_3_1_typedef_parameter_redeclares_function_Unit_single:
@@ -610,10 +705,22 @@ pub fn describe_40(mut amount: i32) -> i32 {
     return (amount + 10);
 }
 thread_local!(
-    pub static value_calls_41: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static value_calls_41: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(value_calls_41.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static pointer_calls_42: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static pointer_calls_42: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(pointer_calls_42.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn describe_43(mut renamed: i32) -> i32 {
     (*value_calls_41.with(Value::clone).borrow_mut()).prefix_inc();
@@ -633,10 +740,22 @@ pub fn test_45() {
     assert!((pointer_calls_42.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
-    pub static value_calls_46: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static value_calls_46: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(value_calls_46.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static pointer_calls_47: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static pointer_calls_47: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(pointer_calls_47.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn describe_48(mut value: i32) -> i32 {
     (*value_calls_46.with(Value::clone).borrow_mut()).prefix_inc();
@@ -656,10 +775,22 @@ pub fn test_50() {
     assert!((pointer_calls_47.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
-    pub static type_parameter_calls_51: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static type_parameter_calls_51: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(type_parameter_calls_51.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    pub static value_parameter_calls_52: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static value_parameter_calls_52: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(value_parameter_calls_52.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn describe_53(mut value: i32) -> i32 {
     (*type_parameter_calls_51.with(Value::clone).borrow_mut()).prefix_inc();
@@ -678,14 +809,26 @@ pub fn test_55() {
     assert!((value_parameter_calls_52.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
-    pub static version_calls_56: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static version_calls_56: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0_i32));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(version_calls_56.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn version_58() -> i32 {
     (*version_calls_56.with(Value::clone).borrow_mut()).prefix_inc();
     return 2;
 }
 thread_local!(
-    pub static revision_57: Value<i32> = Rc::new(RefCell::new(40));
+    pub static revision_57: Value<i32> = {
+        let __static = Rc::new(RefCell::new(40));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(revision_57.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn test_59() {
     assert!((({ version_58() }) == 2));
@@ -710,10 +853,22 @@ pub fn test_64() {
     assert!((({ next_id_62() }) == 2));
 }
 thread_local!(
-    static last_61: Value<i32> = Rc::new(RefCell::new(0));
+    static last_61: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(last_61.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 thread_local!(
-    static last_63: Value<i32> = Rc::new(RefCell::new(0));
+    static last_63: Value<i32> = {
+        let __static = Rc::new(RefCell::new(0));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(last_63.with(Value::clone).as_pointer())
+        });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

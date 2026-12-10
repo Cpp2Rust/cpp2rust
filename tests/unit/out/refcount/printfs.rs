@@ -74,8 +74,8 @@ fn main_0() -> i32 {
     }));
     printf!(b"%s\n", s.decay());
     {
-        let __tmp_1: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_2: Value<Vec<i8>>;
+        let __tmp_1: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         printf!(
             b"%s\n",
             {

@@ -177,8 +177,8 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 2_usize)) == (3)));
     let mut x: i32 = 7;
     {
-        let mut __tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         let mut __tmp_9: RandomAccessIterator<i32>;
+        let mut __tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         CxxVector::insert(
             (&mut v2).bind_lvalue(),
             {
@@ -237,8 +237,8 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 4_usize)) == (9)));
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 5_usize)) == (9)));
     {
-        let mut __tmp_12: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         let mut __tmp_13: RandomAccessIterator<i32>;
+        let mut __tmp_12: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         let mut __tmp_15: [i32; 3];
         let mut __tmp_14: CxxInitializerList<i32>;
         CxxVector::insert_list(
@@ -364,8 +364,8 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (4)) {
             'for_body: {
                 {
-                    let mut __tmp_21: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
                     let mut __tmp_22: RandomAccessIterator<i32>;
+                    let mut __tmp_21: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
                     CxxVector::erase((&mut v2).bind_lvalue(), {
                         let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
                         CopyConstructible::copy_constructor(
@@ -778,8 +778,8 @@ unsafe fn main_0() -> i32 {
         )
     });
     let mut inserted: RandomAccessIterator<i32> = {
-        let mut __tmp_42: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         let mut __tmp_43: RandomAccessIterator<i32>;
+        let mut __tmp_42: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
         let mut __tmp_44: i32;
         CxxVector::insert_rvalue(
             (&mut v16).bind_lvalue(),
@@ -858,8 +858,8 @@ unsafe fn main_0() -> i32 {
             )
         });
         let mut pos: RandomAccessIterator<i64> = {
-            let mut __tmp_48: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
             let mut __tmp_49: RandomAccessIterator<i64>;
+            let mut __tmp_48: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
             CxxVector::insert_iterators(
                 (&mut longs).bind_lvalue(),
                 {

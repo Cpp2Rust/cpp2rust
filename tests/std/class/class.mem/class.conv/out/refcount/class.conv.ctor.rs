@@ -106,12 +106,14 @@ pub fn test_1() {
             Value<i64>
         ),
         |moved| {
-            let mut __tmp_1: Value<(Value<i32>, Value<i32>)>;
+            temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) >);
             match ({
-                __tmp_1 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(6)),
-                    Rc::new(RefCell::new(7)),
-                )));
+                temporary!(
+                    __tmp_1 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(6)),
+                        Rc::new(RefCell::new(7))
+                    )))
+                );
                 __tmp_1.as_pointer()
             },)
             {
@@ -167,12 +169,14 @@ pub fn test_2() {
         converted,
         (Value<p2_explicit_constructor_Celsius>, Value<i32>),
         |converted| {
-            let mut __tmp_3: Value<(Value<i32>, Value<i32>)>;
+            temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) >);
             match ({
-                __tmp_3 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(5)),
-                    Rc::new(RefCell::new(6)),
-                )));
+                temporary!(
+                    __tmp_3 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(5)),
+                        Rc::new(RefCell::new(6))
+                    )))
+                );
                 __tmp_3.as_pointer()
             },)
             {
