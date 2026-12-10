@@ -256,9 +256,11 @@ public:
 
   bool VarTypeNeedsDestructor(clang::QualType type) const;
 
-  virtual std::string StaticDestructorCall(const clang::VarDecl *decl);
+  virtual std::string StaticDestructorCall(std::string_view name);
 
-  virtual void EmitScopedDestructor(const clang::VarDecl *decl);
+  void EmitScopedDestructor(const clang::VarDecl *decl);
+
+  virtual std::string DestructorGuard(std::string_view name);
 
   void EmitDeallocation(clang::CXXDeleteExpr *expr,
                         const std::string &argument_as_string);

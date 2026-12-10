@@ -877,21 +877,15 @@ bool ConverterRefCount::VisitVarDecl(clang::VarDecl *decl) {
   return false;
 }
 
-void ConverterRefCount::EmitScopedDestructor(const clang::VarDecl *decl) {
-  if (!NeedsScopedDestructor(decl)) {
-    return;
-  }
-  StrCat(token::kSemiColon,
-         std::format("let _dtor_{0} = std::mem::DropGuard::new({0}.clone(), "
+std::string ConverterRefCount::DestructorGuard(std::string_view name) {
+  return std::format("std::mem::DropGuard::new({}.clone(), "
                      "|__p| Destructible::destroy(__p.as_pointer()))",
-                     GetNamedDeclAsString(decl)));
+                     name);
 }
 
-std::string
-ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
+std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {
   return std::format(
-      "Destructible::destroy({}.with(Value::clone).as_pointer())",
-      GetNamedDeclAsString(decl));
+      "Destructible::destroy({}.with(Value::clone).as_pointer())", name);
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {

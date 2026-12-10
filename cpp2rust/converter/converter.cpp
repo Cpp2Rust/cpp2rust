@@ -328,6 +328,12 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     auto value = place ? Converter::TemporaryValue(init, bound_type)
                        : TemporaryValue(init, bound_type);
     std::string static_mut = place || *keyword_mut_ ? "mut " : "";
+    if (is_static && TypeNeedsDestruction(type)) {
+      value = std::format("{{ let __static = {}; "
+                          "libcc2rs::register_static_destructor(|| {}); "
+                          "__static }}",
+                          value, StaticDestructorCall(name));
+    }
     if (is_static && LazyStaticInit()) {
       *declarations += std::format(
           "static mut {} : {}{}> = {} unsafe {{ {} }});", name,
@@ -344,6 +350,12 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       *declarations += std::format("let mut {} : {};", name, storage_type);
       temporary.binding = std::format("{} = {};", name, value);
     }
+  }
+  if (!is_static && TypeNeedsDestruction(type)) {
+    *declarations += std::format("let mut {}_dtor = None;", name);
+    temporary.binding += std::format("{}_dtor = Some({});", name,
+                                     place ? Converter::DestructorGuard(name)
+                                           : DestructorGuard(name));
   }
   temporary.ref = place ? Converter::TemporaryPointer(name, type, is_static)
                         : TemporaryPointer(name, type, is_static);
@@ -713,7 +725,7 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
   if (registers_destructor) {
     StrCat(std::format(
         "; libcc2rs::register_static_destructor(|| {}); __static }}",
-        StaticDestructorCall(decl)));
+        StaticDestructorCall(GetNamedDeclAsString(decl))));
   }
   if (!declarations.empty()) {
     rs_code_->insert(start, "{ " + declarations);
@@ -843,20 +855,25 @@ bool Converter::VarTypeNeedsDestructor(clang::QualType type) const {
          TypeNeedsDestruction(type);
 }
 
-std::string Converter::StaticDestructorCall(const clang::VarDecl *decl) {
+std::string Converter::StaticDestructorCall(std::string_view name) {
   return std::format("Destructible::destroy("
                      "std::cell::LazyCell::force_mut(&mut *&raw mut {}))",
-                     GetNamedDeclAsString(decl));
+                     name);
 }
 
 void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
   if (!NeedsScopedDestructor(decl)) {
     return;
   }
+  auto name = GetNamedDeclAsString(decl);
   StrCat(token::kSemiColon,
-         std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
+         std::format("let _dtor_{} = {}", name, DestructorGuard(name)));
+}
+
+std::string Converter::DestructorGuard(std::string_view name) {
+  return std::format("std::mem::DropGuard::new(&raw mut {}, "
                      "|__p| unsafe {{ Destructible::destroy(__p) }})",
-                     GetNamedDeclAsString(decl)));
+                     name);
 }
 
 bool Converter::IsPassThroughRule(clang::Expr *expr) {
@@ -4980,6 +4997,16 @@ bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
   assert(BuildsInStorage(producer));
   if (in_place_.expr == producer) {
     return false;
+  }
+  if (isVoid() && full_expression_temporaries_ &&
+      TypeNeedsDestruction(producer->getType())) {
+    auto temporary = CreateTemporary(
+        producer, ctx_.getLValueReferenceType(producer->getType()),
+        TemporaryLifetime::kFullExpression);
+    PushBrace block(*this);
+    StrCat(temporary.binding);
+    MarkFresh();
+    return true;
   }
   PushBrace block(*this);
   StrCat(CreatePlacementStorage(producer->getType()));

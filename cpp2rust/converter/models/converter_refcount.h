@@ -422,9 +422,9 @@ private:
 
   std::string DestroyMembers(const clang::CXXRecordDecl *decl) override;
 
-  void EmitScopedDestructor(const clang::VarDecl *decl) override;
+  std::string DestructorGuard(std::string_view name) override;
 
-  std::string StaticDestructorCall(const clang::VarDecl *decl) override;
+  std::string StaticDestructorCall(std::string_view name) override;
 
   std::string TemporaryType(clang::QualType type) override;
 
