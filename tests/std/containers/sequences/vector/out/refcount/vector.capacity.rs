@@ -53,12 +53,60 @@ pub fn test_0() {
             && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.w) == 7)
     );
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(4)]
+pub struct p18_copy_insertable_only_Fixed {
+    #[offset(0)]
+    pub v: i32,
+}
+pub fn test_1() {
+    object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
+        Constructor::constructor(
+            (v.clone()),
+            ((Rc::new(RefCell::new(CxxInitializerList::new([
+                p18_copy_insertable_only_Fixed { v: 1 },
+            ])))
+            .as_pointer())
+            .bind_parameter_object(),),
+        )
+    });
+    CxxVector::resize_value(
+        (v.as_pointer()).bind_lvalue(),
+        4_usize,
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue_const(),
+    );
+    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize));
+    'loop_: for __begin1 in Iterator::new(
+        CxxVector::begin((v.as_pointer()).bind_lvalue()),
+        CxxVector::end((v.as_pointer()).bind_lvalue()),
+    ) {
+        let f: Ptr<p18_copy_insertable_only_Fixed> =
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+        assert!((f.with(|__s| __s.v) == 1));
+    }
+    ({
+        let __tmp_0: Value<p18_copy_insertable_only_Fixed> =
+            Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }));
+        CxxVector::resize_value(
+            (v.as_pointer()).bind_lvalue(),
+            2_usize,
+            (__tmp_0.as_pointer()).bind_lvalue_const(),
+        )
+    });
+    assert!(
+        (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 1)
+    );
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
     ({ test_0() });
+    ({ test_1() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

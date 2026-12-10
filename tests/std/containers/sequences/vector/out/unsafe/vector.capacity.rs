@@ -44,6 +44,47 @@ pub unsafe fn test_0() {
             && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).w) == (7))
     );
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct p18_copy_insertable_only_Fixed {
+    pub v: i32,
+}
+pub unsafe fn test_1() {
+    object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
+        Constructor::constructor(
+            (v),
+            (
+                (&mut { CxxInitializerList::new([p18_copy_insertable_only_Fixed { v: 1 }]) })
+                    .bind_parameter_object(),
+            ),
+        )
+    });
+    CxxVector::resize_value(
+        (&mut v).bind_lvalue(),
+        4_usize,
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue_const(),
+    );
+    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)));
+    'loop_: for __begin1 in Iterator::new(
+        CxxVector::begin((&mut v).bind_lvalue()),
+        CxxVector::end((&mut v).bind_lvalue()),
+    ) {
+        let f: *const p18_copy_insertable_only_Fixed =
+            &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+        assert!((((*f).v) == (1)));
+    }
+    CxxVector::resize_value(
+        (&mut v).bind_lvalue(),
+        2_usize,
+        (&mut { p18_copy_insertable_only_Fixed { v: 9 } }).bind_lvalue_const(),
+    );
+    assert!(
+        ((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (1))
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -52,6 +93,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     test_0();
+    test_1();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

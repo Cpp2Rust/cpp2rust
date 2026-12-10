@@ -45,7 +45,7 @@ fn f47(a0: Ptr<bool>) -> bool {
     a0.read()
 }
 
-fn f60<T1: MoveAssignable + Destructible + ZeroInitialization, T2: 'static>(
+fn f60<T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
 ) -> RandomAccessIterator<T1> {
@@ -64,7 +64,7 @@ fn f63<T1: 'static, T2: 'static>(ret: Ptr<CxxVector<T1, T2>>) {
     DefaultConstructible::default_constructor(ret)
 }
 
-fn f64<T1: Destructible + ZeroInitialization + ByteRepr, T2: 'static>(
+fn f64<T1: Cpp17Erasable<T2> + ZeroInitialization + ByteRepr, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     CxxVector::pop_back(a0)
@@ -94,7 +94,7 @@ fn f70<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usi
     CxxVector::capacity(a0)
 }
 
-fn f71<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
+fn f71<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
@@ -105,21 +105,21 @@ fn f72<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAcce
     CxxVector::begin(a0)
 }
 
-fn f73<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
+fn f73<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<T1>,
 ) {
     CxxVector::push_back_rvalue(a0, a1)
 }
 
-fn f74<T1: Destructible + ValueInitialization + Cpp17MoveInsertable<T2>, T2: 'static>(
+fn f74<T1: Cpp17Erasable<T2> + ValueInitialization + Cpp17MoveInsertable<T2>, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
     CxxVector::resize(a0, a1)
 }
 
-fn f75<T1: Destructible + ZeroInitialization + ByteRepr, T2: 'static>(
+fn f75<T1: Cpp17Erasable<T2> + ZeroInitialization + ByteRepr, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     CxxVector::clear(a0)
@@ -130,7 +130,7 @@ fn f76<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAcce
 }
 
 fn f77<
-    T1: Destructible + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -149,7 +149,7 @@ fn f78<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
 }
 
 fn f79<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -159,7 +159,7 @@ fn f79<
     CxxVector::insert(a0, a1, a2)
 }
 
-fn f80<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2: 'static>(
+fn f80<T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T1>>,
 ) {
@@ -177,7 +177,7 @@ fn f92<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
-        + Destructible
+        + Cpp17Erasable<T2>
         + ZeroInitialization
         + ByteRepr,
     T2: 'static,
@@ -233,7 +233,7 @@ fn f101<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
-        + Destructible
+        + Cpp17Erasable<T2>
         + ZeroInitialization
         + ByteRepr,
     T2: 'static,
@@ -250,10 +250,7 @@ fn f101<
     })
 }
 
-fn f102<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
-    T2: 'static,
->(
+fn f102<T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,
@@ -261,7 +258,7 @@ fn f102<
     CxxVector::resize_value(a0, a1, a2)
 }
 
-fn f103<T1: Destructible + 'static, T2: 'static>(
+fn f103<T1: Cpp17Erasable<T2> + 'static, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
 ) -> Ptr<CxxVector<T1, T2>> {
@@ -274,14 +271,14 @@ fn f104<T1: 'static, T2: 'static>(
     CxxVector::end_const(a0)
 }
 
-fn f105<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
+fn f105<T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> Ptr<CxxVector<T1, T2>> {
     CopyAssignable::copy_assign(a0.as_pointer(), a1)
 }
 
-fn f106<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
+fn f106<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     CxxVector::shrink_to_fit(a0)
@@ -298,7 +295,7 @@ fn f110<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
     CopyConstructible::copy_constructor(ret, a0)
 }
 
-fn f114<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
+fn f114<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) -> Ptr<T1> {
@@ -307,7 +304,7 @@ fn f114<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'st
     CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(__init.as_pointer()),))
 }
 
-fn f122<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
+fn f122<T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) {
@@ -317,7 +314,7 @@ fn f122<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'st
 }
 
 fn f115<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -329,7 +326,7 @@ fn f115<
 }
 
 fn f116<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
