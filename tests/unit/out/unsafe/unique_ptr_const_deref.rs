@@ -15,7 +15,6 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    #[destroy]
     pub val: Option<Box<i32>>,
 }
 impl Holder {

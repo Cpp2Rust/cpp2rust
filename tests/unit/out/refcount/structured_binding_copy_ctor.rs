@@ -19,6 +19,7 @@ thread_local!(
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,

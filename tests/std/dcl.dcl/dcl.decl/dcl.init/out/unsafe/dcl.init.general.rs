@@ -434,7 +434,14 @@ pub static mut constructed_22: std::cell::LazyCell<i32> = std::cell::LazyCell::n
 });
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
@@ -458,7 +465,7 @@ impl p7_2_default_initialized_array_S {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

@@ -2343,12 +2343,6 @@ bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor) {
   return user && user->getCanonicalDecl() == dtor->getCanonicalDecl();
 }
 
-bool IsDestroyedByDerive(const clang::FieldDecl *field) {
-  auto *record = clang::dyn_cast<clang::CXXRecordDecl>(field->getParent());
-  return record && !record->isUnion() && !GetUserDefinedDestructor(record) &&
-         TypeNeedsDestruction(field->getType());
-}
-
 const clang::CXXMethodDecl *
 GetWrappedCopyAssignment(const clang::CXXRecordDecl *decl) {
   for (auto *method : decl->methods()) {
@@ -2388,7 +2382,13 @@ bool TypeNeedsDestruction(clang::QualType type) {
     type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
   }
   auto *record = type->getAsCXXRecordDecl();
-  return record && RecordNeedsDestruction(record);
+  if (!record || !record->hasDefinition()) {
+    return false;
+  }
+  if (!IsUserDefinedDecl(record)) {
+    return !record->hasTrivialDestructor();
+  }
+  return RecordNeedsDestruction(record);
 }
 
 bool HasFieldsNeedingDestruction(const clang::CXXRecordDecl *decl) {

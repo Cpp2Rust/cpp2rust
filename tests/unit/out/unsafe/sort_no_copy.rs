@@ -19,7 +19,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -82,7 +82,7 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -114,7 +114,6 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Bag {
-    #[destroy]
     pub items: CxxVector<Tracked>,
 }
 impl Bag {
@@ -461,6 +460,8 @@ unsafe fn main_0() -> i32 {
     for __tmp_10 in 0..3 {
         Bag::constructor_1(&raw mut (*&raw mut bags)[__tmp_10]);
     }
+    let _dtor_bags =
+        std::mem::DropGuard::new(&raw mut bags, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_11: i32 );
         {

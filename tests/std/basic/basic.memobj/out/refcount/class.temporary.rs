@@ -161,7 +161,6 @@ impl Destructible for Plain {
 pub struct Nested {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub inner: Plain,
     #[offset(4)]
     pub other: i32,
@@ -516,7 +515,6 @@ pub fn test_22() {
 pub struct p4_pointer_into_argument_temporary_Text {
     #[offset(0)]
     #[byte_size(32)]
-    #[destroy]
     pub chars: Vec<i8>,
 }
 impl p4_pointer_into_argument_temporary_Text {
@@ -1556,7 +1554,6 @@ pub fn test_64() {
 pub struct p4_contextual_conversion_Truthy {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub tracked: Tracked,
 }
 impl p4_contextual_conversion_Truthy {
@@ -2247,7 +2244,6 @@ pub fn test_87() {
 pub struct p7_range_initializer_Holder {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub tracked: Tracked,
     #[offset(4)]
     #[byte_size(8)]
@@ -2305,7 +2301,6 @@ pub fn test_88() {
 pub struct p7_reference_argument_extended_Holder {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub tracked: Tracked,
     #[offset(4)]
     #[byte_size(8)]
@@ -2380,7 +2375,6 @@ pub fn test_91() {
 pub struct p7_parameter_object_not_extended_Holder {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub tracked: Tracked,
 }
 pub fn values_of_92(holder: ParameterObject<p7_parameter_object_not_extended_Holder>) -> Ptr<i32> {

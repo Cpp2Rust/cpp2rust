@@ -19,7 +19,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -67,7 +67,7 @@ impl Default for Tracked {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -93,7 +93,7 @@ impl Default for Pair {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -180,9 +180,7 @@ impl CopyAssignable for CopyOnly {
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 pub struct CopyOnlyPair {
-    #[destroy]
     pub x: CopyOnly,
-    #[destroy]
     pub y: CopyOnly,
 }
 impl CopyOnlyPair {}
@@ -269,9 +267,7 @@ impl Destructible for Moved {
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 pub struct MovedPair {
-    #[destroy]
     pub x: Moved,
-    #[destroy]
     pub y: Moved,
 }
 impl MovedPair {}
@@ -296,7 +292,6 @@ pub unsafe fn swapped_once_6() -> bool {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Owner {
-    #[destroy]
     pub p: Option<Box<i32>>,
 }
 impl Owner {
@@ -689,6 +684,8 @@ unsafe fn main_0() -> i32 {
         CopyOnly::constructor_1(&raw mut (*&raw mut carr)[0], 5);
         CopyOnly::constructor_1(&raw mut (*&raw mut carr)[1], 6);
     };
+    let _dtor_carr =
+        std::mem::DropGuard::new(&raw mut carr, |__p| unsafe { Destructible::destroy(__p) });
     Swappable::swap(
         (&mut carr[(0) as usize]).bind_lvalue(),
         (&mut carr[(1) as usize]).bind_lvalue(),
@@ -718,6 +715,8 @@ unsafe fn main_0() -> i32 {
         Moved::constructor_1(&raw mut (*&raw mut marr)[0], 5);
         Moved::constructor_1(&raw mut (*&raw mut marr)[1], 6);
     };
+    let _dtor_marr =
+        std::mem::DropGuard::new(&raw mut marr, |__p| unsafe { Destructible::destroy(__p) });
     Swappable::swap(
         (&mut marr[(0) as usize]).bind_lvalue(),
         (&mut marr[(1) as usize]).bind_lvalue(),

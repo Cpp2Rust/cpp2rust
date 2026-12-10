@@ -130,10 +130,11 @@ void Converter::EmitOpaqueRecords(Model model, std::string &out) {
   record_decls_.ForEachUndefined([&](const std::string &name) {
     if (model == Model::kRefCount) {
       out += "#[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, "
-             "ZeroInitialization, Destructible)]";
+             "ZeroInitialization, Destructible, TriviallyDestructible)]";
       out += "#[byte_size(1)]";
     } else {
-      out += "#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible)]";
+      out += "#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, "
+             "TriviallyDestructible)]";
     }
     out += "pub struct ";
     out += name;
@@ -1485,9 +1486,6 @@ Converter::ConvertConstructorFieldWrite(const std::string &field_name,
 }
 
 bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
-  if (IsDestroyedByDerive(decl)) {
-    StrCat("#[destroy]");
-  }
   auto access_spec = AccessSpecifierAsString(decl->getAccess());
   auto field_name = GetNamedDeclAsString(decl);
   StrCat(access_spec, std::move(field_name), token::kColon);
@@ -4761,7 +4759,7 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     EmitDeallocation(expr, "__p");
     return false;
   }
-  auto record_name = GetRecordName(destroyed_type->getAsCXXRecordDecl());
+  auto record_name = ToString(destroyed_type);
   if (expr->isArrayForm()) {
     StrCat(
         std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
@@ -5026,6 +5024,7 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
   if (decl->getType()->isArrayType()) {
     StrCat(CreatePlacementStorage(decl->getType(), name));
     ConstructInPlace(decl->getInit(), GetPlacementReceiver(name));
+    EmitScopedDestructor(decl);
     return;
   }
   std::optional<std::string> tail;
@@ -6291,6 +6290,10 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
     attrs.emplace_back(kDefaultConstructible.name);
   } else if (derives_destructible) {
     attrs.emplace_back(kDestructible.name);
+  }
+  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+      derives_destructible && cxx && cxx->hasTrivialDestructor()) {
+    attrs.emplace_back(kTriviallyDestructible.name);
   }
   if (!GetDerivedCopyOrMoves(decl).empty()) {
     attrs.emplace_back(kMemberwise.name);

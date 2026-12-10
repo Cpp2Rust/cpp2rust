@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub values: CxxVector<i32>,
 }
 impl Inner {
@@ -34,11 +33,9 @@ impl Inner {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub values: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
-    #[destroy]
     pub inner: Inner,
 }
 impl Outer {

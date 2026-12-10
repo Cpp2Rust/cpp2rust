@@ -26,7 +26,6 @@ pub struct Inner {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(8)]
-    #[destroy]
     pub inner: Option<Value<Inner>>,
 }
 impl Outer {

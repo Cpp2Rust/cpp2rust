@@ -39,7 +39,7 @@ impl S {
         return (x + 3);
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<MoveOnly >)]
 #[byte_size(4)]

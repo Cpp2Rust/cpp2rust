@@ -36,11 +36,9 @@ pub struct Writer {
 pub struct JPEGData {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub com_data: CxxVector<CxxVector<u8>>,
     #[offset(24)]
     #[byte_size(24)]
-    #[destroy]
     pub app_data: CxxVector<CxxVector<u8>>,
 }
 impl JPEGData {
@@ -428,7 +426,6 @@ pub fn emplace_ref_self_read_13(values: Ptr<CxxVector<i64>>) -> Ptr<i64> {
 pub struct Bytes {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub v: CxxVector<CxxVector<u8>>,
     #[offset(24)]
     #[byte_size(3)]

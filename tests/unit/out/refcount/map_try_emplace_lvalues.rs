@@ -132,7 +132,6 @@ pub fn make_nested_6() -> Nested {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
-    #[destroy]
     pub ptr: Option<Value<Temporary>>,
 }
 impl Owner {
@@ -147,7 +146,7 @@ impl Owner {
         return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Noncopy {

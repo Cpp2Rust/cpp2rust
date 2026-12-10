@@ -35,7 +35,7 @@ pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     }
 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Key >>)]
 #[constructor(constructor_3, RvalueRef<Key >)]

@@ -158,7 +158,14 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     }
 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, TriviallyDefaultConstructible, Destructible, Constructors)]
+#[derive(
+    TypeTraits,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
+    Constructors,
+)]
 #[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
 #[constructor(constructor_3, RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
@@ -179,7 +186,14 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
+#[derive(
+    TypeTraits,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+)]
 #[memberwise(copy_constructor, move_constructor)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,

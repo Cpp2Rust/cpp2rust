@@ -16,7 +16,6 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct NonTrivial {
-    #[destroy]
     pub data: CxxVector<i32>,
 }
 impl NonTrivial {
@@ -57,7 +56,6 @@ pub struct Holder {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct NonCopyable {
-    #[destroy]
     pub value: Option<Box<i32>>,
 }
 impl NonCopyable {

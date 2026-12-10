@@ -44,7 +44,6 @@ impl Destructible for S {
 )]
 #[memberwise(copy_assign)]
 pub struct Defaulted {
-    #[destroy]
     pub s: S,
 }
 #[repr(C)]
@@ -63,7 +62,6 @@ pub struct Defaulted {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct Middle {
-    #[destroy]
     pub s: S,
 }
 #[repr(C)]
@@ -82,7 +80,6 @@ pub struct Middle {
 )]
 #[memberwise(copy_assign, move_assign)]
 pub struct Outer {
-    #[destroy]
     pub m: Middle,
 }
 #[repr(C)]
@@ -101,7 +98,6 @@ pub struct Outer {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct ArrayMember {
-    #[destroy]
     pub items: [S; 3],
 }
 #[repr(C)]
@@ -219,13 +215,10 @@ impl Destructible for Tagged {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct Ordered {
-    #[destroy]
     pub first: Tagged,
     pub dummy1: i32,
-    #[destroy]
     pub second: Tagged,
     pub dummy2: i32,
-    #[destroy]
     pub third: Tagged,
 }
 pub fn main() {

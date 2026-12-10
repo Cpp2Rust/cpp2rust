@@ -24,7 +24,9 @@ thread_local!(
         __static
     };
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

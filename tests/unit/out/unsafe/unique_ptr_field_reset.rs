@@ -22,7 +22,6 @@ pub struct Data {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    #[destroy]
     pub data: Option<Box<Data>>,
     pub n: i32,
 }

@@ -13,7 +13,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[constructor(constructor_3, RvalueRef<Tracked >)]
@@ -97,7 +97,7 @@ impl Pair {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1_1, LvalueRef<Tracked >, RvalueRef<Tracked >)]

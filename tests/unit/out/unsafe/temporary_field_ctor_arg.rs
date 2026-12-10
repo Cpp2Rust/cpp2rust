@@ -15,7 +15,6 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    #[destroy]
     pub values: CxxVector<i32>,
 }
 impl Outer {

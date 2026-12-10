@@ -21,7 +21,7 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible)]
 pub struct M {
     pub v: i32,
 }

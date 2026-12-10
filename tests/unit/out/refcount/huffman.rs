@@ -62,13 +62,11 @@ pub struct MinHeap {
     pub capacity: i32,
     #[offset(8)]
     #[byte_size(8)]
-    #[destroy]
     pub arr: Option<Value<Box<[Ptr<MinHeapNode>]>>>,
     #[offset(16)]
     pub next: i32,
     #[offset(24)]
     #[byte_size(8)]
-    #[destroy]
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
 }
 impl MinHeap {

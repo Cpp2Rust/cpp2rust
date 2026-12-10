@@ -24,7 +24,6 @@ use std::rc::Rc;
 #[memberwise(move_constructor)]
 pub struct Holder {
     pub ref_: *mut CxxVector<i32>,
-    #[destroy]
     pub vec_: CxxVector<i32>,
 }
 pub unsafe fn pick_0(

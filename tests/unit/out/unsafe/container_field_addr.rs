@@ -16,7 +16,6 @@ use std::rc::Rc;
 #[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
-    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl S {

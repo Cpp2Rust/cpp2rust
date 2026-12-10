@@ -21,6 +21,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -45,7 +46,14 @@ impl Counted {
 }
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
@@ -78,6 +86,7 @@ impl Default for NonConst {
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -101,7 +110,9 @@ impl Ignored {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct Holder {
     pub c: Counted,
@@ -111,7 +122,7 @@ impl Holder {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -131,7 +142,7 @@ impl Box_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 pub struct Owner {
     pub box_: Box_int_,
@@ -142,6 +153,7 @@ impl Owner {}
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -167,7 +179,14 @@ impl OutOfLine {
 impl OutOfLine {}
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    Constructors,
 )]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
@@ -209,7 +228,7 @@ pub unsafe fn make_3(__return: *mut Counted, mut v: i32) {
     return;
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<SelfPtr >>)]
 #[constructor(constructor_3, RvalueRef<SelfPtr >)]
@@ -235,7 +254,7 @@ impl SelfPtr {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct EmptyBase {}
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

@@ -23,7 +23,6 @@ pub struct Inner {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    #[destroy]
     pub inner: Option<Box<Inner>>,
 }
 impl Outer {

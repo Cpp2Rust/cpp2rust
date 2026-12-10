@@ -184,7 +184,6 @@ impl Destructible for Plain {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct Nested {
-    #[destroy]
     pub inner: Plain,
     pub other: i32,
 }
@@ -488,7 +487,6 @@ pub unsafe fn test_22() {
 #[derive(Constructors)]
 #[constructor(constructor_1, Pointer<Const<libc::c_char >>)]
 pub struct p4_pointer_into_argument_temporary_Text {
-    #[destroy]
     pub chars: Vec<libc::c_char>,
 }
 impl p4_pointer_into_argument_temporary_Text {
@@ -1485,7 +1483,6 @@ pub unsafe fn test_64() {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct p4_contextual_conversion_Truthy {
-    #[destroy]
     pub tracked: Tracked,
 }
 impl p4_contextual_conversion_Truthy {
@@ -2078,7 +2075,6 @@ pub unsafe fn test_87() {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct p7_range_initializer_Holder {
-    #[destroy]
     pub tracked: Tracked,
     pub values: [i32; 2],
 }
@@ -2129,7 +2125,6 @@ pub unsafe fn test_88() {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct p7_reference_argument_extended_Holder {
-    #[destroy]
     pub tracked: Tracked,
     pub values: [i32; 2],
 }
@@ -2202,7 +2197,6 @@ pub unsafe fn test_91() {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct p7_parameter_object_not_extended_Holder {
-    #[destroy]
     pub tracked: Tracked,
 }
 pub unsafe fn values_of_92(

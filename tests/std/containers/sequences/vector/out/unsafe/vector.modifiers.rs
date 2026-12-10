@@ -10,7 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_nothrow_move_Element >)]
@@ -82,7 +82,7 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_copyable_Element >)]
@@ -156,7 +156,7 @@ pub unsafe fn test_1() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
 pub struct p2_push_back_throwing_move_not_copyable_Element {
@@ -215,7 +215,7 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_vector_of_vectors_Element >)]

@@ -2490,7 +2490,6 @@ pub fn test_stable_containers_58() {
 pub struct Counts_59 {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub counts: CxxVector<u32>,
 }
 impl Counts_59 {

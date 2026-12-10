@@ -19,6 +19,7 @@ thread_local!(
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -57,7 +58,9 @@ impl CopyAssignable for Partial {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Copyable, Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct NonConstAssign {
@@ -84,7 +87,17 @@ impl Default for NonConstAssign {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    TriviallyDestructible,
+    CopyConstructible,
+    Movable,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct RefQualified {
@@ -108,7 +121,9 @@ impl Default for RefQualified {
         { RefQualified { mark: 0 } }
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Holder {
@@ -134,6 +149,7 @@ thread_local!(
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -158,7 +174,9 @@ impl CopyCounted {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(12)]
 pub struct HasCopyCounted {
@@ -179,7 +197,6 @@ impl HasCopyCounted {}
 pub struct ExplicitOperatorCall {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl ExplicitOperatorCall {
@@ -210,7 +227,13 @@ thread_local!(
     };
 );
 #[derive(
-    TypeTraits, CppRecord, DefaultInitializable, MoveConstructible, Swappable, Constructors,
+    TypeTraits,
+    CppRecord,
+    DefaultInitializable,
+    TriviallyDestructible,
+    MoveConstructible,
+    Swappable,
+    Constructors,
 )]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Swapped >>)]
@@ -256,7 +279,9 @@ impl MoveAssignable for Swapped {
         Ptr::clone(&this.clone())
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(4)]
 pub struct HoldsSwapped {
@@ -273,6 +298,7 @@ impl HoldsSwapped {}
     CppRecord,
     VaArg,
     Destructible,
+    TriviallyDestructible,
     CopyConstructible,
     MoveConstructible,
     Swappable,
@@ -311,7 +337,17 @@ impl Default for VoidAssign {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

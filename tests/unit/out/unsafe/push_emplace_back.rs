@@ -30,9 +30,7 @@ pub struct Writer {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct JPEGData {
-    #[destroy]
     pub com_data: CxxVector<CxxVector<u8>>,
-    #[destroy]
     pub app_data: CxxVector<CxxVector<u8>>,
 }
 impl JPEGData {
@@ -389,7 +387,6 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut CxxVector<i64>) -> *mut i64 
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Bytes {
-    #[destroy]
     pub v: CxxVector<CxxVector<u8>>,
     pub b: [u8; 3],
 }

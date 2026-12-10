@@ -27,7 +27,6 @@ pub struct Holder {
     pub ref_: Ptr<CxxVector<i32>>,
     #[offset(8)]
     #[byte_size(24)]
-    #[destroy]
     pub vec_: CxxVector<i32>,
 }
 pub fn pick_0(

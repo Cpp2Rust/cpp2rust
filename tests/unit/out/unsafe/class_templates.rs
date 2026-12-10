@@ -15,7 +15,6 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct MyContainer_int_ {
-    #[destroy]
     vec_: CxxVector<i32>,
 }
 impl MyContainer_int_ {
@@ -50,7 +49,6 @@ impl MyContainer_int_ {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct MyContainer_char_ {
-    #[destroy]
     vec_: CxxVector<libc::c_char>,
 }
 impl MyContainer_char_ {
@@ -85,7 +83,6 @@ impl MyContainer_char_ {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct MyContainer_float_ {
-    #[destroy]
     vec_: CxxVector<f32>,
 }
 impl MyContainer_float_ {

@@ -70,7 +70,6 @@ pub unsafe fn id_of_2(
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p13_array_elements_in_reverse_order_Holder {
-    #[destroy]
     pub elems: [p13_array_elements_in_reverse_order_Tracked; 2],
 }
 impl p13_array_elements_in_reverse_order_Holder {
@@ -109,6 +108,8 @@ pub unsafe fn local_array_4() {
                 3,
             );
         };
+        let _dtor_elems =
+            std::mem::DropGuard::new(&raw mut elems, |__p| unsafe { Destructible::destroy(__p) });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (3)));
@@ -145,6 +146,8 @@ pub unsafe fn nested_local_array_5() {
                 );
             };
         };
+        let _dtor_elems =
+            std::mem::DropGuard::new(&raw mut elems, |__p| unsafe { Destructible::destroy(__p) });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (4)));

@@ -387,13 +387,12 @@ pub fn derive_memberwise_unsafe(input: TokenStream) -> TokenStream {
 
 //     #[derive(Destructible)]
 //     pub struct S {
-//         #[destroy]
 //         pub x: X,
 //         ...
 //     }
 //
-// Implements the C++ implicit destructor of S, which destroys the fields with a
-// destroy attribute, in reverse declaration order.
+// Implements the C++ implicit destructor of S, which destroys the fields in
+// reverse declaration order.
 
 #[proc_macro_derive(TriviallyDefaultConstructible)]
 pub fn derive_trivially_default_constructible(input: TokenStream) -> TokenStream {
@@ -421,14 +420,14 @@ pub fn derive_trivial_unsafe(input: TokenStream) -> TokenStream {
     impls
 }
 
-#[proc_macro_derive(DefaultInitializable, attributes(destroy))]
+#[proc_macro_derive(DefaultInitializable)]
 pub fn derive_default_initializable(input: TokenStream) -> TokenStream {
     let mut impls = constructor::expand_default_constructible(input.clone(), false);
     impls.extend(destructor::expand(input, false));
     impls
 }
 
-#[proc_macro_derive(DefaultInitializableUnsafe, attributes(destroy))]
+#[proc_macro_derive(DefaultInitializableUnsafe)]
 pub fn derive_default_initializable_unsafe(input: TokenStream) -> TokenStream {
     let mut impls = constructor::expand_default_constructible(input.clone(), true);
     impls.extend(destructor::expand(input, true));
@@ -445,14 +444,24 @@ pub fn derive_constructors_unsafe(input: TokenStream) -> TokenStream {
     constructors::expand(input, true)
 }
 
-#[proc_macro_derive(Destructible, attributes(destroy))]
+#[proc_macro_derive(Destructible)]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)
 }
 
-#[proc_macro_derive(DestructibleUnsafe, attributes(destroy))]
+#[proc_macro_derive(DestructibleUnsafe)]
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
+}
+
+#[proc_macro_derive(TriviallyDestructible)]
+pub fn derive_trivially_destructible(input: TokenStream) -> TokenStream {
+    destructor::expand_trivially_destructible(input, false)
+}
+
+#[proc_macro_derive(TriviallyDestructibleUnsafe)]
+pub fn derive_trivially_destructible_unsafe(input: TokenStream) -> TokenStream {
+    destructor::expand_trivially_destructible(input, true)
 }
 
 #[proc_macro_derive(

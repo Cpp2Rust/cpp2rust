@@ -26,7 +26,7 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     }
 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
 #[constructor(constructor_3, RvalueRef<Movable >)]
@@ -62,9 +62,7 @@ impl Movable {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    #[destroy]
     pub xs: CxxVector<i32>,
-    #[destroy]
     pub ys: CxxVector<i32>,
 }
 impl Holder {

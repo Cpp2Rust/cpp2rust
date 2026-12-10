@@ -15,7 +15,6 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct NonCopy {
-    #[destroy]
     pub data: CxxVector<i32>,
     pub tag: i32,
 }
@@ -36,6 +35,8 @@ unsafe fn main_0() -> i32 {
     for __tmp_0 in 0..3 {
         NonCopy::constructor_1(&raw mut (*&raw mut arr)[__tmp_0]);
     }
+    let _dtor_arr =
+        std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
     arr[(0) as usize].tag = 7;
     {
         temporary!(__tmp_1: i32 );

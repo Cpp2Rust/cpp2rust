@@ -176,6 +176,8 @@ inline constexpr RecordTrait kDestructible{
     {"unsafe fn destroy(this: *mut Self)", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr, "TriviallyDefaultConstructible"};
+inline constexpr RecordTrait kTriviallyDestructible{nullptr,
+                                                    "TriviallyDestructible"};
 inline constexpr RecordTrait kDefaultInitializable{nullptr,
                                                    "DefaultInitializable"};
 inline constexpr RecordTrait kMovable{nullptr, "Movable"};
@@ -593,10 +595,6 @@ clang::CXXDestructorDecl *
 GetUserDefinedDestructor(const clang::CXXRecordDecl *decl);
 
 bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
-
-// Whether field is destroyed by the Destructible derive of its record, which is
-// the C++ implicit destructor.
-bool IsDestroyedByDerive(const clang::FieldDecl *field);
 
 // A copy assignment operator that the user wrote but that isn't a
 // CopyAssignable method, as it takes its argument by value or doesn't return a

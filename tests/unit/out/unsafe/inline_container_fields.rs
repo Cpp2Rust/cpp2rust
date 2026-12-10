@@ -17,7 +17,6 @@ use std::rc::Rc;
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
-    #[destroy]
     pub coeffs: CxxVector<i16>,
 }
 impl Elem {
@@ -38,9 +37,7 @@ pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
     pub arr: [i32; 3],
-    #[destroy]
     pub elems: CxxVector<Elem>,
-    #[destroy]
     pub rows: CxxVector<CxxVector<i32>>,
 }
 impl State {
@@ -173,7 +170,7 @@ pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::n
     }
 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]

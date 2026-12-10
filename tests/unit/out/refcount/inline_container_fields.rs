@@ -22,7 +22,6 @@ pub struct Elem {
     pub hist: Box<[i32]>,
     #[offset(24)]
     #[byte_size(24)]
-    #[destroy]
     pub coeffs: CxxVector<i16>,
 }
 impl Elem {
@@ -52,11 +51,9 @@ pub struct State {
     pub arr: Box<[i32]>,
     #[offset(40)]
     #[byte_size(24)]
-    #[destroy]
     pub elems: CxxVector<Elem>,
     #[offset(64)]
     #[byte_size(24)]
-    #[destroy]
     pub rows: CxxVector<CxxVector<i32>>,
 }
 impl State {
@@ -199,7 +196,7 @@ thread_local!(
         __static
     };
 );
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]

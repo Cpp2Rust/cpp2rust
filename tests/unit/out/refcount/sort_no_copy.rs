@@ -17,7 +17,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -76,7 +76,7 @@ pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -107,7 +107,6 @@ pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
 pub struct Bag {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub items: CxxVector<Tracked>,
 }
 impl Bag {
@@ -455,6 +454,8 @@ fn main_0() -> i32 {
     for __tmp_5 in 0..3 {
         Bag::constructor_1(bags.as_pointer().decay().offset(__tmp_5));
     }
+    let _dtor_bags =
+        std::mem::DropGuard::new(bags.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         temporary!(__tmp_6: Value<i32 >);
         {

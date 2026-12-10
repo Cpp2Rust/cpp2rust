@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
 pub struct SafePointer {
     #[offset(0)]
     #[byte_size(8)]
-    #[destroy]
     pub ptr: Option<Value<i32>>,
 }
 impl SafePointer {

@@ -15,7 +15,6 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct S {
-    #[destroy]
     pub v: CxxVector<i32>,
     pub n: [i32; 2],
 }
@@ -36,7 +35,6 @@ impl S {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct T {
-    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl T {

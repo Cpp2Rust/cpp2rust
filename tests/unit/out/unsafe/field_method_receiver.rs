@@ -40,7 +40,6 @@ pub struct S {
     pub tag: i32,
     pub c: Counter,
     pub arr: [Counter; 2],
-    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl S {

@@ -17,7 +17,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -66,7 +66,7 @@ impl Default for Tracked {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -96,7 +96,7 @@ impl Default for Pair {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -193,11 +193,9 @@ impl CopyAssignable for CopyOnly {
 pub struct CopyOnlyPair {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub x: CopyOnly,
     #[offset(4)]
     #[byte_size(4)]
-    #[destroy]
     pub y: CopyOnly,
 }
 impl CopyOnlyPair {}
@@ -285,11 +283,9 @@ impl Destructible for Moved {
 pub struct MovedPair {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub x: Moved,
     #[offset(4)]
     #[byte_size(4)]
-    #[destroy]
     pub y: Moved,
 }
 impl MovedPair {}
@@ -320,7 +316,6 @@ pub fn swapped_once_6() -> bool {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
-    #[destroy]
     pub p: Option<Value<i32>>,
 }
 impl Owner {
@@ -841,6 +836,8 @@ fn main_0() -> i32 {
         CopyOnly::constructor_1(carr.as_pointer().decay().offset(0), 5);
         CopyOnly::constructor_1(carr.as_pointer().decay().offset(1), 6);
     };
+    let _dtor_carr =
+        std::mem::DropGuard::new(carr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     Swappable::swap(
         (carr.decay().offset(0)).bind_lvalue(),
         (carr.decay().offset(1)).bind_lvalue(),
@@ -877,6 +874,8 @@ fn main_0() -> i32 {
         Moved::constructor_1(marr.as_pointer().decay().offset(0), 5);
         Moved::constructor_1(marr.as_pointer().decay().offset(1), 6);
     };
+    let _dtor_marr =
+        std::mem::DropGuard::new(marr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     Swappable::swap(
         (marr.decay().offset(0)).bind_lvalue(),
         (marr.decay().offset(1)).bind_lvalue(),

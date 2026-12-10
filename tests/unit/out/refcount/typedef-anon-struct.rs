@@ -26,7 +26,6 @@ pub struct Outer_RunInfo {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {

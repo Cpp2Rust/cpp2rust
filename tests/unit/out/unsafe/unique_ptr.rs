@@ -15,7 +15,6 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct SafePointer {
-    #[destroy]
     pub ptr: Option<Box<i32>>,
 }
 impl SafePointer {

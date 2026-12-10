@@ -24,7 +24,7 @@ thread_local!(
         __static
     };
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
 #[constructor(constructor_3, RvalueRef<Movable >)]
@@ -65,11 +65,9 @@ impl Movable {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub xs: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
-    #[destroy]
     pub ys: CxxVector<i32>,
 }
 impl Holder {

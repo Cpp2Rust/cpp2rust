@@ -111,11 +111,9 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
 pub struct DisjointSet {
     #[offset(0)]
     #[byte_size(8)]
-    #[destroy]
     pub rank: Option<Value<Box<[i32]>>>,
     #[offset(8)]
     #[byte_size(8)]
-    #[destroy]
     pub parent: Option<Value<Box<[i32]>>>,
     #[offset(16)]
     pub n: i32,
@@ -238,7 +236,6 @@ impl DisjointSet {
 pub struct Graph {
     #[offset(0)]
     #[byte_size(8)]
-    #[destroy]
     pub edges: Option<Value<Box<[Edge]>>>,
     #[offset(8)]
     pub V: i32,

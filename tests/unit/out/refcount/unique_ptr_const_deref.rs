@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
 pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
-    #[destroy]
     pub val: Option<Value<i32>>,
 }
 impl Holder {

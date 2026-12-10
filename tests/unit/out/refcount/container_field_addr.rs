@@ -18,7 +18,6 @@ pub struct S {
     pub tag: i32,
     #[offset(8)]
     #[byte_size(24)]
-    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl S {

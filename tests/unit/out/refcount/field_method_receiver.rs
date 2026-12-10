@@ -53,7 +53,6 @@ pub struct S {
     pub arr: Box<[Counter]>,
     #[offset(16)]
     #[byte_size(24)]
-    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl S {

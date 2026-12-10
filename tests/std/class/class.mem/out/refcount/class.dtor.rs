@@ -71,7 +71,6 @@ pub struct p13_array_elements_in_reverse_order_Holder {
     #[offset(0)]
     #[byte_size(8)]
     #[array_len(2)]
-    #[destroy]
     pub elems: Box<[p13_array_elements_in_reverse_order_Tracked]>,
 }
 impl p13_array_elements_in_reverse_order_Holder {
@@ -111,6 +110,8 @@ pub fn local_array_4() {
                 3,
             );
         };
+        let _dtor_elems =
+            std::mem::DropGuard::new(elems.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((next_1.with(|rc| *rc.borrow()) == 0));
     }
     assert!((next_1.with(|rc| *rc.borrow()) == 3));
@@ -160,6 +161,8 @@ pub fn nested_local_array_5() {
                 );
             };
         };
+        let _dtor_elems =
+            std::mem::DropGuard::new(elems.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((next_1.with(|rc| *rc.borrow()) == 0));
     }
     assert!((next_1.with(|rc| *rc.borrow()) == 4));

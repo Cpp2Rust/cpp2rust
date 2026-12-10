@@ -49,7 +49,6 @@ impl Destructible for Tracker {
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct HoldsTracker {
-    #[destroy]
     pub member: Tracker,
 }
 #[repr(C)]

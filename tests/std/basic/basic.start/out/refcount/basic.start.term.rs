@@ -48,7 +48,6 @@ impl Destructible for Tracker {
 pub struct HoldsTracker {
     #[offset(0)]
     #[byte_size(4)]
-    #[destroy]
     pub member: Tracker,
 }
 #[derive(TypeTraits)]

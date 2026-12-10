@@ -2088,7 +2088,6 @@ pub unsafe fn test_stable_containers_58() {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Counts_59 {
-    #[destroy]
     pub counts: CxxVector<u32>,
 }
 impl Counts_59 {

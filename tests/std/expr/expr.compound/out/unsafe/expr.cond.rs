@@ -60,6 +60,7 @@ pub static mut constructed_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -102,7 +103,9 @@ pub unsafe fn read_5(s: *const p7_1_class_prvalue_operands_S) -> i32 {
     return (*s).value;
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, bool)]

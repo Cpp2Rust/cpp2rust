@@ -62,6 +62,7 @@ pub struct Implicit {
     VaArg,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     CopyConstructible,
     Swappable,
@@ -97,7 +98,7 @@ impl MoveAssignable for DefaultCopyUserMove {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -132,9 +133,7 @@ impl CopyAssignable for UserCopyDefaultMove {
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct Buffer {
-    #[destroy]
     pub data: CxxVector<i32>,
-    #[destroy]
     pub rows: CxxVector<CxxVector<i32>>,
     pub n: i32,
     pub arr: [i32; 2],
@@ -162,11 +161,9 @@ impl Buffer {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Owner {
-    #[destroy]
     pub data: CxxVector<i32>,
     pub n: i32,
     pub arr: [i32; 2],
-    #[destroy]
     pub p: Option<Box<i32>>,
 }
 impl Owner {
@@ -185,7 +182,6 @@ impl Owner {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Copyable {
-    #[destroy]
     pub data: CxxVector<i32>,
 }
 impl Copyable {
@@ -202,9 +198,7 @@ impl Copyable {
 #[constructor(constructor_1, i32)]
 pub struct Holder {
     pub inner: Inner,
-    #[destroy]
     pub e: Explicit,
-    #[destroy]
     pub p: Option<Box<i32>>,
 }
 impl Holder {
@@ -220,7 +214,7 @@ pub unsafe fn same_0(a: *const Explicit, b: *const Explicit) -> bool {
         && (((*a).arr[(1) as usize]) == ((*b).arr[(1) as usize]));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 pub struct SeesThis {
     pub self_: *mut SeesThis,
@@ -260,7 +254,6 @@ impl Default for SeesThis {
 #[constructor(constructor_1)]
 pub struct HasSeesThis {
     pub s: SeesThis,
-    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl HasSeesThis {
@@ -270,7 +263,7 @@ impl HasSeesThis {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<Counted_int_ >)]
 pub struct Counted_int_ {
@@ -307,7 +300,6 @@ impl Default for Counted_int_ {
 #[constructor(constructor_1)]
 pub struct HasCounted {
     pub c: Counted_int_,
-    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl HasCounted {
@@ -317,7 +309,7 @@ impl HasCounted {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<CtorSeesThis >>)]
@@ -368,7 +360,6 @@ impl MoveAssignable for CtorSeesThis {
 #[constructor(constructor_1)]
 pub struct HasCtorSeesThis {
     pub x: CtorSeesThis,
-    #[destroy]
     pub v: CxxVector<i32>,
 }
 impl HasCtorSeesThis {
@@ -378,7 +369,7 @@ impl HasCtorSeesThis {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -394,7 +385,14 @@ impl InitsCtorSeesThis {
 }
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
@@ -427,7 +425,6 @@ impl OutOfLineDefaulted {}
 pub struct OutOfLineAssign {
     pub s: SeesThis,
     pub v: i32,
-    #[destroy]
     pub w: CxxVector<i32>,
 }
 impl OutOfLineAssign {

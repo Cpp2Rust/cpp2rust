@@ -122,7 +122,6 @@ pub unsafe fn make_nested_6() -> Nested {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Owner {
-    #[destroy]
     pub ptr: Option<Box<Temporary>>,
 }
 impl Owner {
@@ -141,7 +140,7 @@ impl Owner {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 pub struct Noncopy {
     pub n: i32,

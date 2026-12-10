@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
 pub struct NonCopy {
     #[offset(0)]
     #[byte_size(24)]
-    #[destroy]
     pub data: CxxVector<i32>,
     #[offset(24)]
     pub tag: i32,
@@ -38,6 +37,8 @@ fn main_0() -> i32 {
     for __tmp_0 in 0..3 {
         NonCopy::constructor_1(arr.as_pointer().decay().offset(__tmp_0));
     }
+    let _dtor_arr =
+        std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     {
         temporary!(__tmp_1: Value<i32 >);

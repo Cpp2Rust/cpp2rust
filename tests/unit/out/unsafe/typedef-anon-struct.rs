@@ -23,7 +23,6 @@ pub struct Outer_RunInfo {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    #[destroy]
     pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {

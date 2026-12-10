@@ -28,9 +28,7 @@ impl Point {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    #[destroy]
     pub values: CxxVector<i32>,
-    #[destroy]
     pub points: CxxVector<Point>,
 }
 impl Holder {

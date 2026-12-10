@@ -36,6 +36,7 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,

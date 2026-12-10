@@ -38,6 +38,7 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,

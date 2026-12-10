@@ -52,10 +52,8 @@ pub unsafe fn Swap_0(a: *mut MinHeapNode, b: *mut MinHeapNode) {
 pub struct MinHeap {
     pub size: i32,
     pub capacity: i32,
-    #[destroy]
     pub arr: Option<Box<[*mut MinHeapNode]>>,
     pub next: i32,
-    #[destroy]
     pub alloc: Option<Box<[MinHeapNode]>>,
 }
 impl MinHeap {

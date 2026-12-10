@@ -15,7 +15,6 @@ use std::rc::Rc;
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Inner {
-    #[destroy]
     pub values: CxxVector<i32>,
 }
 impl Inner {
@@ -31,9 +30,7 @@ impl Inner {
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    #[destroy]
     pub values: CxxVector<i32>,
-    #[destroy]
     pub inner: Inner,
     pub name: [libc::c_char; 8],
 }
