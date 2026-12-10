@@ -26,6 +26,7 @@
 #include "converter/mapper.h"
 #include "converter/models/boxed_vars.h"
 #include "converter/printer.h"
+#include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 
 namespace cpp2rust {
@@ -1088,8 +1089,28 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
     EmitOperatorTraits(cxx);
     DeclareRecordTraits(cxx);
     AddAssignmentTraits(cxx);
+    EmitIteratorTraits(cxx);
   }
   AddDefaultTrait(decl);
+}
+
+void Converter::EmitIteratorTraits(const clang::CXXRecordDecl *decl) {
+  auto *traits = RuleDecls::IteratorTraits(
+      *sema_, ctx_.getCanonicalTagType(decl), decl->getLocation());
+  if (!traits) {
+    return;
+  }
+  static constexpr const char *kAssociatedTypes[] = {
+      "DifferenceType", "ValueType", "Pointer", "Reference",
+      "IteratorCategory"};
+  StrCat(keyword::kImpl, "IteratorTraits for", GetRecordName(decl));
+  PushBrace impl_brace(*this);
+  for (auto [name, member] :
+       llvm::zip_equal(kAssociatedTypes, RuleDecls::kIteratorTraitsMembers)) {
+    StrCat(std::format(
+        "type {} = {};", name,
+        ToString(RuleDecls::IteratorTraitsMember(*sema_, traits, member))));
+  }
 }
 
 void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {

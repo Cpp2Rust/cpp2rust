@@ -11,6 +11,26 @@ fn t5<T1>() -> RandomAccessIterator<T1> {
     RandomAccessIterator::default()
 }
 
+fn t6() -> InputIteratorTag {
+    InputIteratorTag
+}
+
+fn t7() -> OutputIteratorTag {
+    OutputIteratorTag
+}
+
+fn t8() -> ForwardIteratorTag {
+    ForwardIteratorTag
+}
+
+fn t9() -> BidirectionalIteratorTag {
+    BidirectionalIteratorTag
+}
+
+fn t10() -> RandomAccessIteratorTag {
+    RandomAccessIteratorTag
+}
+
 unsafe fn f1<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<Const<T1>>) {
     CopyConstructible::copy_constructor(ret, a0)
 }

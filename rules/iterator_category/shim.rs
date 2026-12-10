@@ -14,7 +14,7 @@ use crate::{
     PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
     PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
     SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
-    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitializationUnsafe,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -90,6 +90,92 @@ impl<I, T: ByteRepr> CppRandomAccessIterator<T> for I where
         + Subscripting<isize, SubscriptingResult = LvalueRef<T>>
 {
 }
+
+// [iterator.tags]: the categories of iterators. A tag derives from the tags
+// of the categories that it refines, which here are its supertraits.
+pub trait InputIteratorCategory {}
+
+pub trait OutputIteratorCategory {}
+
+pub trait ForwardIteratorCategory: InputIteratorCategory {}
+
+pub trait BidirectionalIteratorCategory: ForwardIteratorCategory {}
+
+pub trait RandomAccessIteratorCategory: BidirectionalIteratorCategory {}
+
+pub trait ContiguousIteratorCategory: RandomAccessIteratorCategory {}
+
+pub struct InputIteratorTag;
+
+pub struct OutputIteratorTag;
+
+pub struct ForwardIteratorTag;
+
+pub struct BidirectionalIteratorTag;
+
+pub struct RandomAccessIteratorTag;
+
+pub struct ContiguousIteratorTag;
+
+macro_rules! iterator_tag {
+    ($tag:ty: $($category:ident),*) => {
+        $(impl $category for $tag {})*
+    };
+}
+
+iterator_tag!(InputIteratorTag: InputIteratorCategory);
+iterator_tag!(OutputIteratorTag: OutputIteratorCategory);
+iterator_tag!(ForwardIteratorTag: InputIteratorCategory, ForwardIteratorCategory);
+iterator_tag!(
+    BidirectionalIteratorTag: InputIteratorCategory,
+    ForwardIteratorCategory,
+    BidirectionalIteratorCategory
+);
+iterator_tag!(
+    RandomAccessIteratorTag: InputIteratorCategory,
+    ForwardIteratorCategory,
+    BidirectionalIteratorCategory,
+    RandomAccessIteratorCategory
+);
+iterator_tag!(
+    ContiguousIteratorTag: InputIteratorCategory,
+    ForwardIteratorCategory,
+    BidirectionalIteratorCategory,
+    RandomAccessIteratorCategory,
+    ContiguousIteratorCategory
+);
+
+// [iterator.traits]: std::iterator_traits<I>.
+pub trait IteratorTraits {
+    type DifferenceType;
+    type ValueType;
+    type Pointer;
+    type Reference;
+    type IteratorCategory;
+}
+
+macro_rules! iterator_traits {
+    (<$t:ident $(: $bound:path)?> $ty:ty, $pointer:ty, $reference:ty, $category:ty) => {
+        impl<$t $(: $bound)?> IteratorTraits for $ty {
+            type DifferenceType = isize;
+            type ValueType = $t;
+            type Pointer = $pointer;
+            type Reference = $reference;
+            type IteratorCategory = $category;
+        }
+    };
+}
+
+// [iterator.traits]/5: the iterator category of a pointer is
+// random_access_iterator_tag.
+iterator_traits!(<T: ByteRepr> Ptr<T>, Ptr<T>, LvalueRef<T>, RandomAccessIteratorTag);
+iterator_traits!(<T: ZeroInitializationUnsafe> *mut T, *mut T, LvalueRefUnsafe<T>, RandomAccessIteratorTag);
+iterator_traits!(
+    <T: ZeroInitializationUnsafe> *const T,
+    *const T,
+    LvalueRefUnsafe<T>,
+    RandomAccessIteratorTag
+);
 
 pub trait CppIteratorUnsafe<T>:
     CopyConstructibleUnsafe
@@ -280,6 +366,13 @@ impl<T> Clone for BidirectionalIterator<T> {
 
 impl<T: 'static> ByteRepr for BidirectionalIterator<T> {}
 
+iterator_traits!(
+    <T: ByteRepr> BidirectionalIterator<T>,
+    Ptr<T>,
+    LvalueRef<T>,
+    BidirectionalIteratorTag
+);
+
 crate::operators!(
     <T: 'static> BidirectionalIterator<T>,
     is_equal = |this, rhs| this.with(|a| {
@@ -336,6 +429,13 @@ impl<T> Clone for BidirectionalIteratorUnsafe<T> {
         }
     }
 }
+
+iterator_traits!(
+    <T: ZeroInitializationUnsafe> BidirectionalIteratorUnsafe<T>,
+    *mut T,
+    LvalueRefUnsafe<T>,
+    BidirectionalIteratorTag
+);
 
 crate::operators_unsafe!(
     <T> BidirectionalIteratorUnsafe<T>,
@@ -454,6 +554,19 @@ random_access_iterator!(
     std::ptr::null_mut(),
     |p: &*mut T, n: isize| p.wrapping_offset(n),
     |a: &*mut T, b: &*mut T| unsafe { a.offset_from(*b) }
+);
+
+iterator_traits!(
+    <T: ByteRepr> RandomAccessIterator<T>,
+    Ptr<T>,
+    LvalueRef<T>,
+    RandomAccessIteratorTag
+);
+iterator_traits!(
+    <T: ZeroInitializationUnsafe> RandomAccessIteratorUnsafe<T>,
+    *mut T,
+    LvalueRefUnsafe<T>,
+    RandomAccessIteratorTag
 );
 
 bidirectional_operators!(
