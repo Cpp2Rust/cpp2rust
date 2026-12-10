@@ -7,40 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static ctorCount_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ctorCount_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static ctorCount_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static copyCount_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copyCount_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copyCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static dtorCount_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(dtorCount_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static dtorCount_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static useCount_3: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(useCount_3.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits, CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]

@@ -88,16 +88,10 @@ pub fn total_len_13(names: Ptr<Ptr<i8>>) -> i32 {
     return (({ len5_1((elem!(names, 0).read())) }) + ({ len5_1((elem!(names, 1).read())) }));
 }
 thread_local!(
-    pub static kTable_14: Value<Box<[Box<[i32]>]>> = {
-        let __static: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::new([
-            Box::new([1, 2, 3]),
-            Box::new([4, 5, 6]),
-        ])));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(kTable_14.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static kTable_14: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::new([
+        Box::new([1, 2, 3]),
+        Box::new([4, 5, 6]),
+    ])));
 );
 pub fn main() {
     __cpp2rust_init_globals();

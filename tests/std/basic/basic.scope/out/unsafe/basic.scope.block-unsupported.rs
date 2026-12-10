@@ -7,17 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut handler_runs_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0_i32;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut handler_runs_0,
-            ))
-        });
-        __static
-    }
-});
+pub static mut handler_runs_0: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn test_1() {
     let mut code: i32 = 1;
     {
@@ -26,17 +17,8 @@ pub unsafe fn test_1() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut handler_runs_0)) == (1)));
     assert!(((code) == (1)));
 }
-pub static mut handler_runs_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0_i32;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut handler_runs_2,
-            ))
-        });
-        __static
-    }
-});
+pub static mut handler_runs_2: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn test_3() {
     let mut stage: i32 = 10;
     {

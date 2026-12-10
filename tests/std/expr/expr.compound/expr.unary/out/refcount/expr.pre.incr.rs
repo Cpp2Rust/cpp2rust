@@ -106,13 +106,7 @@ pub fn test_1() {
     assert!(((n.read()) == 2) && ({ (n).clone() } == { (p).clone() }));
 }
 thread_local!(
-    pub static global_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static global_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

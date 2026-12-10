@@ -32,9 +32,9 @@ fn main_0() -> i32 {
         {
             let mut __tmp_0 = { RandomAccessIterator::Vec(str.decay()) };
             let mut __tmp_1 = { RandomAccessIterator::Vec(str.decay().to_last()) };
-            let __it: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(__tmp_0));
-            let __last: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(__tmp_1));
-            let __out = &mut (*ofs.borrow_mut());
+            let mut __tmp_2 = { ofs.as_pointer() };
+            let __it: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new((__tmp_0).clone()));
+            let __last: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new((__tmp_1).clone()));
             let mut __bytes: Vec<u8> = Vec::new();
             while NotEqualComparable::is_not_equal(
                 __it.as_pointer().bind_lvalue_const(),
@@ -47,8 +47,11 @@ fn main_0() -> i32 {
                 );
                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             }
-            __out.write_all(&__bytes);
-            __out.try_clone().unwrap()
+            __tmp_2.with(|__out| {
+                let mut __out: &::std::fs::File = __out;
+                __out.write_all(&__bytes)
+            });
+            (__tmp_2).clone()
         };
         write!(ofs.as_pointer(), "{:}", 42,);
     }

@@ -24,15 +24,7 @@ pub struct pair_t {
     pub n: *mut node,
 }
 pub static mut global_node_0: std::cell::LazyCell<*mut node> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: *mut node = std::ptr::null_mut();
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub unsafe fn id_1(mut n: *mut node) -> *mut node {
     return n;
 }

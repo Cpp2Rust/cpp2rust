@@ -27,13 +27,7 @@ impl NonTrivial {
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
-    pub static side_effect_counter_3: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(side_effect_counter_3.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static side_effect_counter_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn bump_and_return_4() -> i32 {
     (*side_effect_counter_3.with(Value::clone).borrow_mut()).prefix_inc();

@@ -13,14 +13,8 @@ pub fn triple_it_1(mut x: i32) -> i32 {
     return (x * 3);
 }
 thread_local!(
-    pub static g_op_2: Value<FnPtr<fn(i32) -> i32>> = {
-        let __static: Value<FnPtr<fn(i32) -> i32>> =
-            Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::null()));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(g_op_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static g_op_2: Value<FnPtr<fn(i32) -> i32>> =
+        Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::null()));
 );
 pub fn set_op_3(mut fn_: FnPtr<fn(i32) -> i32>) {
     g_op_2.with(|rc| *rc.borrow_mut() = (fn_).clone());

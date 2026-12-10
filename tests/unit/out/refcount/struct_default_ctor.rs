@@ -62,13 +62,7 @@ impl Default for Holder {
     }
 }
 thread_local!(
-    pub static kInit_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(3));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(kInit_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static kInit_0: Value<i32> = Rc::new(RefCell::new(3));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

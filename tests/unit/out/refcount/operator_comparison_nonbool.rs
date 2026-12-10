@@ -386,17 +386,11 @@ operators!(
     },
 );
 thread_local!(
-    pub static ref_true_8: Value<RefBool> = {
-        let __static: Value<RefBool> = Rc::new(RefCell::new({
-            let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            RefBool::constructor_1(__v.as_pointer(), true);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ref_true_8.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
+        let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        RefBool::constructor_1(__v.as_pointer(), true);
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

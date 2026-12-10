@@ -504,14 +504,8 @@ pub fn emplace_plain_15(mut v: Ptr<CxxVector<Plain>>) {
     });
 }
 thread_local!(
-    pub static all_counted_16: Value<Ptr<CxxVector<Counted>>> = {
-        let __static: Value<Ptr<CxxVector<Counted>>> =
-            Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(all_counted_16.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static all_counted_16: Value<Ptr<CxxVector<Counted>>> =
+        Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

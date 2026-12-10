@@ -7,15 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut made_0))
-        });
-        __static
-    }
-});
+pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_char) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     __return.write({

@@ -8,15 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut g_cursor_0: std::cell::LazyCell<*mut *mut i32> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: *mut *mut i32 = std::ptr::null_mut();
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_cursor_0))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub unsafe fn advance_1() -> i32 {
     (*(*std::cell::LazyCell::force_mut(&mut *&raw mut g_cursor_0))).prefix_inc();
     return 10;

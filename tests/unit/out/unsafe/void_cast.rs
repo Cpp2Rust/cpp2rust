@@ -26,17 +26,7 @@ impl NonTrivial {
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
 pub unsafe fn unused_ptr_param_2(mut p: *const NonTrivial) {}
 pub static mut side_effect_counter_3: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: i32 = 0;
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut side_effect_counter_3,
-                ))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn bump_and_return_4() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)).prefix_inc();
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3));

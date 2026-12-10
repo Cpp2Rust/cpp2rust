@@ -17,15 +17,8 @@ pub struct Config {
     pub count: i32,
     pub mode: Mode,
 }
-pub static mut config_0: std::cell::LazyCell<Config> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: Config = <Config>::default();
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut config_0))
-        });
-        __static
-    }
-});
+pub static mut config_0: std::cell::LazyCell<Config> =
+    std::cell::LazyCell::new(|| unsafe { <Config>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

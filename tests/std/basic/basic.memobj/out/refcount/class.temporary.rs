@@ -7,32 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static destroyed_0: Value<Box<[i32]>> = {
-        let __static: Value<Box<[i32]>> =
-            Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(destroyed_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static destroyed_0: Value<Box<[i32]>> =
+        Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
 thread_local!(
-    pub static destructions_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(destructions_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static destructions_1: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static constructions_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(constructions_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static constructions_2: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn reset_3() {
     destructions_1.with(|rc| *rc.borrow_mut() = 0);
@@ -1368,45 +1350,27 @@ pub fn test_57() {
     );
 }
 thread_local!(
-    static alive_56: Value<bool> = {
-        let __static: Value<bool> = Rc::new(RefCell::new({
-            temporary!(__tmp_72: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (({
-                temporary!(__tmp_72, Tracked::constructor_1(__tmp_72.as_pointer(), 1));
-                id_of_11(__tmp_72.as_pointer())
-            }) == 1)
-                && (({ count_4() }) == 0)
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(alive_56.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static alive_56: Value<bool> = Rc::new(RefCell::new({
+        temporary!(__tmp_72: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (({
+            temporary!(__tmp_72, Tracked::constructor_1(__tmp_72.as_pointer(), 1));
+            id_of_11(__tmp_72.as_pointer())
+        }) == 1)
+            && (({ count_4() }) == 0)
+    }));
 );
 thread_local!(
-    pub static alive_58: Value<bool> = {
-        let __static: Value<bool> = Rc::new(RefCell::new({
-            temporary!(__tmp_73: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (({
-                temporary!(__tmp_73, Tracked::constructor_1(__tmp_73.as_pointer(), 1));
-                id_of_11(__tmp_73.as_pointer())
-            }) == 1)
-                && (({ count_4() }) == 0)
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(alive_58.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static alive_58: Value<bool> = Rc::new(RefCell::new({
+        temporary!(__tmp_73: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (({
+            temporary!(__tmp_73, Tracked::constructor_1(__tmp_73.as_pointer(), 1));
+            id_of_11(__tmp_73.as_pointer())
+        }) == 1)
+            && (({ count_4() }) == 0)
+    }));
 );
 thread_local!(
-    pub static seen_59: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(({ count_4() })));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(seen_59.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static seen_59: Value<i32> = Rc::new(RefCell::new(({ count_4() })));
 );
 pub fn test_60() {
     assert!((alive_58.with(|rc| *rc.borrow())) && (seen_59.with(|rc| *rc.borrow()) == 1));
@@ -2384,13 +2348,7 @@ pub fn test_94() {
     assert!((sum == 5) && (({ count_4() }) == 1));
 }
 thread_local!(
-    static values_93: Value<Box<[i32]>> = {
-        let __static: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 3])));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(values_93.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static values_93: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 3])));
 );
 pub fn test_95() {
     ({ reset_3() });
@@ -2480,23 +2438,11 @@ pub fn test_97() {
     );
 }
 thread_local!(
-    pub static order_98: Value<Box<[i32]>> = {
-        let __static: Value<Box<[i32]>> =
-            Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(order_98.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static order_98: Value<Box<[i32]>> =
+        Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
 thread_local!(
-    pub static next_99: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(next_99.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static next_99: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

@@ -340,15 +340,9 @@ operators!(
 );
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static: RefBool = {
-            let mut __v: RefBool = ZeroInitialization::zero_init();
-            RefBool::constructor_1(&raw mut __v, true);
-            __v
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8))
-        });
-        __static
+        let mut __v: RefBool = ZeroInitialization::zero_init();
+        RefBool::constructor_1(&raw mut __v, true);
+        __v
     }
 });
 #[repr(C)]

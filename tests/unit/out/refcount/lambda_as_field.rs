@@ -121,13 +121,7 @@ pub fn wrap_1(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     );
 }
 thread_local!(
-    pub static count_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(count_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {
     __cpp2rust_init_globals();

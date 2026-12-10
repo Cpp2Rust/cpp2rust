@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static first_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(100));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(first_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static first_0: Value<i32> = Rc::new(RefCell::new(100));
 );
 pub type p1_enumerator_initializer_finds_earlier_enumerator_Step = i32;
 pub const p1_enumerator_initializer_finds_earlier_enumerator_Step_first:
@@ -35,13 +29,7 @@ pub const p1_scoped_enumerator_does_not_hide_outer_name_Power_off:
 pub const p1_scoped_enumerator_does_not_hide_outer_name_Power_on:
     p1_scoped_enumerator_does_not_hide_outer_name_Power = 8;
 thread_local!(
-    pub static off_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(40));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(off_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static off_2: Value<i32> = Rc::new(RefCell::new(40));
 );
 pub fn test_3() {
     assert!((off_2.with(|rc| *rc.borrow()) == 40));

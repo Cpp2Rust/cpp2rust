@@ -28,15 +28,8 @@ pub struct Val {
 pub unsafe fn sum_1(mut a: Val, mut b: Val) -> i32 {
     return ((a.x) + (b.x));
 }
-pub static mut stored_2: std::cell::LazyCell<*mut i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: *mut i32 = std::ptr::null_mut();
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut stored_2))
-        });
-        __static
-    }
-});
+pub static mut stored_2: std::cell::LazyCell<*mut i32> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub unsafe fn store_3(mut v: i32) {
     (*(*std::cell::LazyCell::force_mut(&mut *&raw mut stored_2))) = ((v) + (1));
 }

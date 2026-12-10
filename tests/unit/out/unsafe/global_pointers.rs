@@ -16,52 +16,30 @@ pub struct Entry {
     pub p: *mut i32,
 }
 pub static mut single_entry_0: std::cell::LazyCell<Entry> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: Entry = Entry {
-            name: c"alone".as_ptr(),
-            p: std::ptr::null_mut(),
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut single_entry_0,
-            ))
-        });
-        __static
+    Entry {
+        name: c"alone".as_ptr(),
+        p: std::ptr::null_mut(),
     }
 });
 pub static mut entries_1: std::cell::LazyCell<[Entry; 2]> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: [Entry; 2] = [
-            Entry {
-                name: c"first".as_ptr(),
-                p: std::ptr::null_mut(),
-            },
-            Entry {
-                name: c"second".as_ptr(),
-                p: std::ptr::null_mut(),
-            },
-        ];
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut entries_1))
-        });
-        __static
-    }
+    [
+        Entry {
+            name: c"first".as_ptr(),
+            p: std::ptr::null_mut(),
+        },
+        Entry {
+            name: c"second".as_ptr(),
+            p: std::ptr::null_mut(),
+        },
+    ]
 });
 pub static mut arr_of_pointers_2: std::cell::LazyCell<[*mut libc::c_char; 3]> =
     std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: [*mut libc::c_char; 3] = [
-                std::ptr::null_mut(),
-                std::ptr::null_mut(),
-                std::ptr::null_mut(),
-            ];
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut arr_of_pointers_2,
-                ))
-            });
-            __static
-        }
+        [
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+        ]
     });
 pub fn main() {
     unsafe {

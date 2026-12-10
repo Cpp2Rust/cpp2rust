@@ -51,8 +51,7 @@ impl Default for S {
     }
 }
 thread_local!(
-    pub static g_1: Value<i32> = {
-        let __static: Value<i32 >  = Rc::new(RefCell::new(({ temporary!(__tmp_1: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_1 = Rc::new(RefCell::new(FnPtr::<fn() -> i32 >::new ( | | -> i32 { { let mut s : i32 = 0 ;
+    pub static g_1 : Value<i32 > = Rc::new(RefCell::new(({ temporary!(__tmp_1: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_1 = Rc::new(RefCell::new(FnPtr::<fn() -> i32 >::new ( | | -> i32 { { let mut s : i32 = 0 ;
 ;
 ;
 { let mut i : i32 = 1 ;
@@ -62,11 +61,6 @@ thread_local!(
 } i . postfix_inc () ;
 } } return s ;
 } } ) ))) .upgrade().deref()) .call ( ) } ) } ).clone())) ;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(g_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

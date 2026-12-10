@@ -7,31 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static greater_calls_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(greater_calls_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static greater_calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static less_equal_calls_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(less_equal_calls_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static less_equal_calls_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static greater_equal_calls_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(greater_equal_calls_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static greater_equal_calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -225,13 +207,7 @@ pub fn test_4() {
     );
 }
 thread_local!(
-    pub static greater_calls_5: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(greater_calls_5.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static greater_calls_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

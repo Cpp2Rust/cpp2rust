@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static made_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(made_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static made_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn make_1(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {
     (*made_0.with(Value::clone).borrow_mut()).prefix_inc();

@@ -7,42 +7,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))
-        });
-        __static
-    }
-});
-pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut made_1))
-        });
-        __static
-    }
-});
-pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
-        });
-        __static
-    }
-});
-pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moves_3))
-        });
-        __static
-    }
-});
+pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
@@ -122,62 +90,31 @@ pub static mut global_map_6: std::cell::LazyCell<Map<i32, (i32, i32)>> =
             __static
         }
     });
-pub static mut global_key_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7))
-        });
-        __static
-    }
-});
-pub static mut global_counter_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut global_counter_8,
-            ))
-        });
-        __static
-    }
-});
+pub static mut global_key_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut global_counter_8: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut seed_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static: i32 = {
-            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6)).subscript(
-                &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
-                || 0_i32,
-            )) = 10;
-            0
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut seed_9))
-        });
-        __static
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6)).subscript(
+            &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
+            || 0_i32,
+        )) = 10;
+        0
     }
 });
 pub static mut global_hit_10: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
+        match (({
+            let __tmp_1 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_8));
+            (*__tmp_1).prefix_inc();
+            __tmp_1
+        } as *mut i32),)
         {
-            let __static: (BidirectionalIterator<(i32, i32)>, bool) = match (({
-                let __tmp_1 =
-                    &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_8));
-                (*__tmp_1).prefix_inc();
-                __tmp_1
-            }
-                as *mut i32),)
-            {
-                (__tmp_0,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6))
-                    .try_emplace(
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
-                        || (*__tmp_0),
-                    ),
-            };
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_hit_10))
-            });
-            __static
+            (__tmp_0,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6))
+                .try_emplace(
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
+                    || (*__tmp_0),
+                ),
         }
     });
 pub fn main() {

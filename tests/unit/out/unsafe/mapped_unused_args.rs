@@ -15,42 +15,16 @@ pub unsafe fn pick_1(a: *mut [i32; 1], mut calls: *mut i32) -> *mut [i32; 1] {
     (*calls).prefix_inc();
     return a;
 }
-pub static mut global_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut global_calls_2,
-            ))
-        });
-        __static
-    }
-});
+pub static mut global_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut global_array_3: std::cell::LazyCell<[i32; 1]> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: [i32; 1] = std::array::from_fn::<_, 1, _>(|_| 0_i32);
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut global_array_3,
-                ))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { std::array::from_fn::<_, 1, _>(|_| 0_i32) });
 pub unsafe fn global_pick_4() -> *mut [i32; 1] {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_2)).prefix_inc();
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_3));
 }
 pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: usize = match ((global_pick_4() as *const [i32; 1]),) {
-            (__tmp_0,) => 1,
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_size_5))
-        });
-        __static
+    match ((global_pick_4() as *const [i32; 1]),) {
+        (__tmp_0,) => 1,
     }
 });
 pub unsafe fn make_array_6(__return: *mut [i32; 3], mut calls: *mut i32) {

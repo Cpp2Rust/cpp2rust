@@ -7,15 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut balance_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 50;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut balance_0))
-        });
-        __static
-    }
-});
+pub static mut balance_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 50 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -57,15 +49,7 @@ pub unsafe fn test_1() {
     assert!(((object.balance) == (10)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) == (54)));
 }
-pub static mut initial_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 100;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut initial_2))
-        });
-        __static
-    }
-});
+pub static mut initial_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -84,23 +68,9 @@ impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
         unsafe { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
     }
 }
-pub static mut initial_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 6;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut initial_3))
-        });
-        __static
-    }
-});
+pub static mut initial_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 6 });
 pub static mut total_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut initial_3)) + (1));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut total_4))
-        });
-        __static
-    }
+    ((*std::cell::LazyCell::force_mut(&mut *&raw mut initial_3)) + (1))
 });
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {

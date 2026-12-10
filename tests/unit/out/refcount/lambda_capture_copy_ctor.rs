@@ -43,13 +43,7 @@ impl Default for Counted {
     }
 }
 thread_local!(
-    pub static drops_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(drops_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits, CppRecord, Constructors)]
 #[constructor(constructor_1)]

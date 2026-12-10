@@ -7,22 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static calls_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(calls_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static xs_1: Value<Box<[i32]>> = {
-        let __static: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(xs_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static xs_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
 );
 pub fn size_of_2(mut i: i32) -> usize {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();

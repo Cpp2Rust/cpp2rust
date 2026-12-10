@@ -22,18 +22,12 @@ pub unsafe fn sum_bytes_0(mut buf: *const libc::c_char, mut len: u32) -> i32 {
 }
 pub static mut g_packet_1: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: *const libc::c_char = (&[
-                (1 as libc::c_char),
-                (0 as libc::c_char),
-                (0 as libc::c_char),
-            ])
-                .as_ptr();
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_packet_1))
-            });
-            __static
-        }
+        (&[
+            (1 as libc::c_char),
+            (0 as libc::c_char),
+            (0 as libc::c_char),
+        ])
+            .as_ptr()
     });
 pub fn main() {
     unsafe {

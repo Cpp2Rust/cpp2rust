@@ -7,31 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static moves_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(moves_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static made_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(made_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]

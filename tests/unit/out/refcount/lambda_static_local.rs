@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static a_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(a_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static a_0: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -76,31 +70,13 @@ fn main_0() -> i32 {
     return 0;
 }
 thread_local!(
-    static n_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(n_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static n_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    static calls_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(calls_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    static calls_3: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(calls_3.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static calls_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

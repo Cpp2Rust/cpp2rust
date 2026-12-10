@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static global_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static global_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -184,23 +178,11 @@ impl Destructible for Copied {
     }
 }
 thread_local!(
-    pub static order_1: Value<Box<[i32]>> = {
-        let __static: Value<Box<[i32]>> =
-            Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(order_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static order_1: Value<Box<[i32]>> =
+        Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
 thread_local!(
-    pub static order_count_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(order_count_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static order_count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

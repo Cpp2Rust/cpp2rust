@@ -44,13 +44,7 @@ impl HashHolder_unsigned_long__ptr__bool__ {
     }
 }
 thread_local!(
-    pub static total_7: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(total_7.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn add_to_total_8(mut x: i32) {
     total_7.with(|rc| *rc.borrow_mut() += x);

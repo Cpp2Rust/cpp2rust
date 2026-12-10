@@ -7,22 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static ctorCount_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ctorCount_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static ctorCount_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static dtorCount_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(dtorCount_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static dtorCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -75,22 +63,10 @@ pub fn test_2() {
     assert!((dtorCount_1.with(|rc| *rc.borrow()) == 3));
 }
 thread_local!(
-    pub static ctorCount_3: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ctorCount_3.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static ctorCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static dtorCount_4: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(dtorCount_4.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static dtorCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

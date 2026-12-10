@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
     TypeTraits,
@@ -357,13 +351,7 @@ pub fn test_4() {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
 }
 thread_local!(
-    pub static copies_5: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copies_5.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copies_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
     TypeTraits,
@@ -572,13 +560,7 @@ pub fn test_7() {
     assert!((copies_5.with(|rc| *rc.borrow()) == 0));
 }
 thread_local!(
-    pub static copies_8: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copies_8.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copies_8: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
     TypeTraits,

@@ -22,24 +22,18 @@ pub fn probe_two_0() -> i32 {
     return 1;
 }
 thread_local!(
-    pub static table_1: Value<Box<[label]>> = {
-        let __static: Value<Box<[label]>> = Rc::new(RefCell::new(Box::new([
-            label {
-                name: Ptr::<i8>::from_string_literal(b"first"),
-                probe: FnPtr::<fn() -> i32>::null(),
-                mask: (1 << 4),
-            },
-            label {
-                name: Ptr::<i8>::from_string_literal(b"second"),
-                probe: (FnPtr::<fn() -> i32>::new(probe_two_0)),
-                mask: (1 << 5),
-            },
-        ])));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(table_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static table_1: Value<Box<[label]>> = Rc::new(RefCell::new(Box::new([
+        label {
+            name: Ptr::<i8>::from_string_literal(b"first"),
+            probe: FnPtr::<fn() -> i32>::null(),
+            mask: (1 << 4),
+        },
+        label {
+            name: Ptr::<i8>::from_string_literal(b"second"),
+            probe: (FnPtr::<fn() -> i32>::new(probe_two_0)),
+            mask: (1 << 5),
+        },
+    ])));
 );
 pub fn main() {
     __cpp2rust_init_globals();

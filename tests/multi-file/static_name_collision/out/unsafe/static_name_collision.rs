@@ -8,29 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut same_name_different_type_0: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: i32 = 1;
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut same_name_different_type_0,
-                ))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { 1 });
 pub static mut same_name_same_type_1: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: i32 = 5;
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut same_name_same_type_1,
-                ))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { 5 });
 pub unsafe fn a_foo_2() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut same_name_different_type_0));
 }
@@ -51,29 +31,9 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub static mut same_name_different_type_6: std::cell::LazyCell<f32> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: f32 = 1_f32;
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut same_name_different_type_6,
-                ))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { 1_f32 });
 pub static mut same_name_same_type_7: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe {
-        {
-            let __static: i32 = 6;
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut same_name_same_type_7,
-                ))
-            });
-            __static
-        }
-    });
+    std::cell::LazyCell::new(|| unsafe { 6 });
 pub unsafe fn b_foo_4() -> f32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut same_name_different_type_6));
 }

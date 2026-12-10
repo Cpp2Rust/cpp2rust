@@ -22,13 +22,7 @@ pub struct Vtable {
     pub destroy: FnPtr<fn(AnyPtr)>,
 }
 thread_local!(
-    pub static storage_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(storage_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static storage_0: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn int_create_1(mut val: i32) -> AnyPtr {
     storage_0.with(|rc| *rc.borrow_mut() = val);

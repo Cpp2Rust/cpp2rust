@@ -14,31 +14,19 @@ pub struct table {
     pub count: usize,
 }
 pub static mut T1_0: std::cell::LazyCell<table> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: table = table {
-            rows: [std::mem::transmute(*b"alpha\0\0\0\0\0"), [0; 10], [0; 10]],
-            count: 1_usize,
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut T1_0))
-        });
-        __static
+    table {
+        rows: [std::mem::transmute(*b"alpha\0\0\0\0\0"), [0; 10], [0; 10]],
+        count: 1_usize,
     }
 });
 pub static mut T2_1: std::cell::LazyCell<table> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: table = table {
-            rows: [
-                std::mem::transmute(*b"alpha\0\0\0\0\0"),
-                std::mem::transmute(*b"beta\0\0\0\0\0\0"),
-                [0; 10],
-            ],
-            count: 2_usize,
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut T2_1))
-        });
-        __static
+    table {
+        rows: [
+            std::mem::transmute(*b"alpha\0\0\0\0\0"),
+            std::mem::transmute(*b"beta\0\0\0\0\0\0"),
+            [0; 10],
+        ],
+        count: 2_usize,
     }
 });
 pub fn main() {

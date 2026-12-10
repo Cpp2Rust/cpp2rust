@@ -47,31 +47,25 @@ impl Default for S {
 }
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static: i32 = {
-            temporary!(__tmp_1: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
-            (*temporary!(
-                __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                    unsafe {
-                        let mut s: i32 = 0;
-                        {
-                            let mut i: i32 = 1;
-                            'loop_: while ((i) <= (4)) {
-                                'for_body: {
-                                    s += i;
-                                }
-                                i.postfix_inc();
+        temporary!(__tmp_1: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
+        (*temporary!(
+            __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                unsafe {
+                    let mut s: i32 = 0;
+                    {
+                        let mut i: i32 = 1;
+                        'loop_: while ((i) <= (4)) {
+                            'for_body: {
+                                s += i;
                             }
+                            i.postfix_inc();
                         }
-                        return s;
                     }
-                })
-            ))
-            .call()
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_1))
-        });
-        __static
+                    return s;
+                }
+            })
+        ))
+        .call()
     }
 });
 pub fn main() {

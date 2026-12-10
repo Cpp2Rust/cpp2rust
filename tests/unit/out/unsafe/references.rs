@@ -23,15 +23,7 @@ pub struct Pair {
 pub struct Nested {
     pub p: Pair,
 }
-pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))
-        });
-        __static
-    }
-});
+pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_pair_1() -> Pair {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return Pair {
@@ -80,27 +72,13 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut once_5))) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (18)));
 }
-static mut __tmp_7: std::cell::LazyCell<Pair> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: Pair = make_pair_1();
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7))
-        });
-        __static
-    }
-});
+static mut __tmp_7: std::cell::LazyCell<Pair> =
+    std::cell::LazyCell::new(|| unsafe { make_pair_1() });
 static mut once_5: std::cell::LazyCell<*const i32> = std::cell::LazyCell::new(|| unsafe {
     &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7))).arr[(0) as usize]
 });
-static mut __tmp_8: std::cell::LazyCell<Pair> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: Pair = make_pair_1();
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_8))
-        });
-        __static
-    }
-});
+static mut __tmp_8: std::cell::LazyCell<Pair> =
+    std::cell::LazyCell::new(|| unsafe { make_pair_1() });
 pub static mut global_field_6: std::cell::LazyCell<*const i32> =
     std::cell::LazyCell::new(|| unsafe {
         &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_8))).x

@@ -13,51 +13,11 @@ pub unsafe fn foo_0() -> i32 {
         + (*std::cell::LazyCell::force_mut(&mut *&raw mut kX2_5)))
         + (*std::cell::LazyCell::force_mut(&mut *&raw mut static_i_1)));
 }
-static mut static_i_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0_i32;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut static_i_1))
-        });
-        __static
-    }
-});
-static mut static_f_2: std::cell::LazyCell<f32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: f32 = 0_f32;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut static_f_2))
-        });
-        __static
-    }
-});
-static mut static_b_3: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: bool = false;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut static_b_3))
-        });
-        __static
-    }
-});
-static mut kX1_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 1;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut kX1_4))
-        });
-        __static
-    }
-});
-static mut kX2_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 2;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut kX2_5))
-        });
-        __static
-    }
-});
+static mut static_i_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+static mut static_f_2: std::cell::LazyCell<f32> = std::cell::LazyCell::new(|| unsafe { 0_f32 });
+static mut static_b_3: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+static mut kX1_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
+static mut kX2_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
 pub unsafe fn from_local_class_6() -> i32 {
     return {
         temporary!(__tmp_0: S_8 = ZeroInitialization::zero_init());
@@ -66,15 +26,7 @@ pub unsafe fn from_local_class_6() -> i32 {
             + (S_8::get(&(*(temporary!(__tmp_1 = <S_8>::default()))))))
     };
 }
-static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 3;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut x_7))
-        });
-        __static
-    }
-});
+static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

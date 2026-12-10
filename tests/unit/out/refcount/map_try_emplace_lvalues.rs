@@ -7,22 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static made_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(made_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static made_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static visits_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(visits_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static visits_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -65,13 +53,7 @@ pub fn place_3(n: Ptr<i32>) -> Ptr<i32> {
     return (n).clone();
 }
 thread_local!(
-    pub static temporary_calls_4: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(temporary_calls_4.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static temporary_calls_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -205,203 +187,140 @@ thread_local!(
     };
 );
 thread_local!(
-    pub static global_key_8: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_key_8.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static global_key_8: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static conditional_key_9: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(1));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(conditional_key_9.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static conditional_key_9: Value<i32> = Rc::new(RefCell::new(1));
 );
 thread_local!(
-    pub static owned_key_10: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(2));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(owned_key_10.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static owned_key_10: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static global_a_11: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_a_11.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static global_a_11: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static global_b_12: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_b_12.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static global_b_12: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static global_choose_13: Value<bool> = {
-        let __static: Value<bool> = Rc::new(RefCell::new(false));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_choose_13.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static global_choose_13: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
     pub static global_temporary_14: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
-    )> = {
-        let __static: Value<(
-            Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
-            Value<bool>,
-        )> = Rc::new(RefCell::new({
-            temporary!(__tmp_2: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (
-                (match temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() })))) {
-                    __tmp_1 => field_ptr!(__tmp_1, n),
-                }),
-            ) {
-                (__tmp_0,) => {
-                    let (__it, __inserted) = Map::emplace(
-                        global_values_7.with(|v| v.as_pointer()),
-                        &global_key_8.with(|v| v.as_pointer()),
-                        || {
-                            (
-                                Rc::new(RefCell::new(copy_constructed(
-                                    global_key_8.with(|v| v.as_pointer()).clone(),
-                                ))),
-                                Rc::new(RefCell::new((__tmp_0.read()))),
-                            )
-                        },
-                    );
-                    (
-                        Rc::new(RefCell::new(__it)),
-                        Rc::new(RefCell::new(__inserted)),
-                    )
-                }
+    )> = Rc::new(RefCell::new({
+        temporary!(__tmp_2: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (
+            (match temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() })))) {
+                __tmp_1 => field_ptr!(__tmp_1, n),
+            }),
+        ) {
+            (__tmp_0,) => {
+                let (__it, __inserted) = Map::emplace(
+                    global_values_7.with(|v| v.as_pointer()),
+                    &global_key_8.with(|v| v.as_pointer()),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(
+                                global_key_8.with(|v| v.as_pointer()).clone(),
+                            ))),
+                            Rc::new(RefCell::new((__tmp_0.read()))),
+                        )
+                    },
+                );
+                (
+                    Rc::new(RefCell::new(__it)),
+                    Rc::new(RefCell::new(__inserted)),
+                )
             }
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_temporary_14.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+        }
+    }));
 );
 thread_local!(
     pub static global_conditional_15: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
-    )> = {
-        let __static: Value<(
-            Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
-            Value<bool>,
-        )> = Rc::new(RefCell::new(
-            match (if global_choose_13.with(|rc| *rc.borrow()) {
-                ({
-                    let __tmp_4 = global_a_11.with(|v| v.as_pointer());
-                    __tmp_4.with_mut(|__v| {
-                        __v.prefix_inc();
-                    });
-                    __tmp_4
-                })
-            } else {
-                ({
-                    let __tmp_5 = global_b_12.with(|v| v.as_pointer());
-                    __tmp_5.with_mut(|__v| {
-                        __v.prefix_inc();
-                    });
-                    __tmp_5
-                })
-            },)
-            {
-                (__tmp_3,) => {
-                    let (__it, __inserted) = Map::emplace(
-                        global_values_7.with(|v| v.as_pointer()),
-                        &conditional_key_9.with(|v| v.as_pointer()),
-                        || {
-                            (
-                                Rc::new(RefCell::new(copy_constructed(
-                                    conditional_key_9.with(|v| v.as_pointer()).clone(),
-                                ))),
-                                Rc::new(RefCell::new((__tmp_3.read()))),
-                            )
-                        },
-                    );
-                    (
-                        Rc::new(RefCell::new(__it)),
-                        Rc::new(RefCell::new(__inserted)),
-                    )
-                }
-            },
-        ));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_conditional_15.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    )> = Rc::new(RefCell::new(
+        match (if global_choose_13.with(|rc| *rc.borrow()) {
+            ({
+                let __tmp_4 = global_a_11.with(|v| v.as_pointer());
+                __tmp_4.with_mut(|__v| {
+                    __v.prefix_inc();
+                });
+                __tmp_4
+            })
+        } else {
+            ({
+                let __tmp_5 = global_b_12.with(|v| v.as_pointer());
+                __tmp_5.with_mut(|__v| {
+                    __v.prefix_inc();
+                });
+                __tmp_5
+            })
+        },)
+        {
+            (__tmp_3,) => {
+                let (__it, __inserted) = Map::emplace(
+                    global_values_7.with(|v| v.as_pointer()),
+                    &conditional_key_9.with(|v| v.as_pointer()),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(
+                                conditional_key_9.with(|v| v.as_pointer()).clone(),
+                            ))),
+                            Rc::new(RefCell::new((__tmp_3.read()))),
+                        )
+                    },
+                );
+                (
+                    Rc::new(RefCell::new(__it)),
+                    Rc::new(RefCell::new(__inserted)),
+                )
+            }
+        },
+    ));
 );
 thread_local!(
     pub static global_owned_16: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
-    )> = {
-        let __static: Value<(
-            Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
-            Value<bool>,
-        )> = Rc::new(RefCell::new({
-            temporary!(__tmp_7: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (field_ptr!(
-                (*temporary!(
-                    __tmp_7 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                        let __v: Value<Temporary> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Temporary::constructor_1(__v.as_pointer());
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    })))))
+    )> = Rc::new(RefCell::new({
+        temporary!(__tmp_7: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (field_ptr!(
+            (*temporary!(
+                __tmp_7 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
+                    let __v: Value<Temporary> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Temporary::constructor_1(__v.as_pointer());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })))))
+            )
+            .upgrade()
+            .deref())
+            .as_pointer(),
+            n
+        ),)
+        {
+            (__tmp_6,) => {
+                let (__it, __inserted) = Map::emplace(
+                    global_values_7.with(|v| v.as_pointer()),
+                    &owned_key_10.with(|v| v.as_pointer()),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(
+                                owned_key_10.with(|v| v.as_pointer()).clone(),
+                            ))),
+                            Rc::new(RefCell::new((__tmp_6.read()))),
+                        )
+                    },
+                );
+                (
+                    Rc::new(RefCell::new(__it)),
+                    Rc::new(RefCell::new(__inserted)),
                 )
-                .upgrade()
-                .deref())
-                .as_pointer(),
-                n
-            ),)
-            {
-                (__tmp_6,) => {
-                    let (__it, __inserted) = Map::emplace(
-                        global_values_7.with(|v| v.as_pointer()),
-                        &owned_key_10.with(|v| v.as_pointer()),
-                        || {
-                            (
-                                Rc::new(RefCell::new(copy_constructed(
-                                    owned_key_10.with(|v| v.as_pointer()).clone(),
-                                ))),
-                                Rc::new(RefCell::new((__tmp_6.read()))),
-                            )
-                        },
-                    );
-                    (
-                        Rc::new(RefCell::new(__it)),
-                        Rc::new(RefCell::new(__inserted)),
-                    )
-                }
             }
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_owned_16.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+        }
+    }));
 );
 pub fn main() {
     __cpp2rust_init_globals();

@@ -40,15 +40,7 @@ pub unsafe fn test_0() {
     );
     assert!(((object.amount) == (5)));
 }
-pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 3;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut rate_1))
-        });
-        __static
-    }
-});
+pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 pub unsafe fn scale_2(mut rate: i32) -> i32 {
     rate *= 2;
     return rate;

@@ -7,24 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut order_0: std::cell::LazyCell<[i32; 8]> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: [i32; 8] = [0_i32; 8];
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut order_0))
-        });
-        __static
-    }
-});
-pub static mut next_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut next_1))
-        });
-        __static
-    }
-});
+pub static mut order_0: std::cell::LazyCell<[i32; 8]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 8] });
+pub static mut next_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -206,24 +191,9 @@ pub unsafe fn test_8() {
     member_array_6();
     array_temporary_7();
 }
-pub static mut order_9: std::cell::LazyCell<[i32; 3]> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: [i32; 3] = [0_i32; 3];
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut order_9))
-        });
-        __static
-    }
-});
-pub static mut next_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut next_10))
-        });
-        __static
-    }
-});
+pub static mut order_9: std::cell::LazyCell<[i32; 3]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 3] });
+pub static mut next_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

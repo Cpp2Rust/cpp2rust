@@ -29,13 +29,7 @@ pub struct pair_t {
     pub n: Ptr<node>,
 }
 thread_local!(
-    pub static global_node_0: Value<Ptr<node>> = {
-        let __static: Value<Ptr<node>> = Rc::new(RefCell::new(Ptr::<node>::null()));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_node_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static global_node_0: Value<Ptr<node>> = Rc::new(RefCell::new(Ptr::<node>::null()));
 );
 pub fn id_1(mut n: Ptr<node>) -> Ptr<node> {
     return n;

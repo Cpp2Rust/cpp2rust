@@ -15,16 +15,10 @@ pub struct S {
     pub buf: [libc::c_char; 4],
 }
 pub static mut s_0: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: S = S {
-            head: 5,
-            tail: [0; 3],
-            buf: [0; 4],
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut s_0))
-        });
-        __static
+    S {
+        head: 5,
+        tail: [0; 3],
+        buf: [0; 4],
     }
 });
 #[repr(C)]
@@ -33,33 +27,11 @@ pub struct P {
     pub x: i32,
     pub y: i32,
 }
-pub static mut g_1: std::cell::LazyCell<[i32; 5]> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: [i32; 5] = [0_i32; 5];
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_1))
-        });
-        __static
-    }
-});
-pub static mut k_2: std::cell::LazyCell<[i32; 8]> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: [i32; 8] = [3, 0, 4, 0_i32, 0_i32, 0_i32, 0_i32, 0_i32];
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut k_2))
-        });
-        __static
-    }
-});
-pub static mut counter_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut counter_3))
-        });
-        __static
-    }
-});
+pub static mut g_1: std::cell::LazyCell<[i32; 5]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 5] });
+pub static mut k_2: std::cell::LazyCell<[i32; 8]> =
+    std::cell::LazyCell::new(|| unsafe { [3, 0, 4, 0_i32, 0_i32, 0_i32, 0_i32, 0_i32] });
+pub static mut counter_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn next_counter_4() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_3)).prefix_inc());
 }

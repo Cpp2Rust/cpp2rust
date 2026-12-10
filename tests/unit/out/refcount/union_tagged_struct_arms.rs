@@ -141,16 +141,10 @@ fn main_0() -> i32 {
     return 0;
 }
 thread_local!(
-    static items_4: Value<Box<[Ptr<i8>]>> = {
-        let __static: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
-            Ptr::<i8>::from_string_literal(b"a"),
-            Ptr::<i8>::from_string_literal(b"b"),
-            Ptr::<i8>::from_string_literal(b"c"),
-        ])));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(items_4.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static items_4: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
+        Ptr::<i8>::from_string_literal(b"a"),
+        Ptr::<i8>::from_string_literal(b"b"),
+        Ptr::<i8>::from_string_literal(b"c"),
+    ])));
 );
 pub fn __cpp2rust_init_globals() {}

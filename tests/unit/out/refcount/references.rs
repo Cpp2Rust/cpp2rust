@@ -30,13 +30,7 @@ pub struct Nested {
     pub p: Pair,
 }
 thread_local!(
-    pub static calls_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(calls_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn make_pair_1() -> Pair {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -108,24 +102,12 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     assert!((calls_0.with(|rc| *rc.borrow()) == 18));
 }
 thread_local!(
-    static __tmp_7: Value<Pair> = {
-        let __static: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(__tmp_7.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static __tmp_7: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
     static once_5: Ptr<i32> =
         array_field_ptr!(__tmp_7.with(Value::as_pointer), arr).offset((0) as isize);
 );
 thread_local!(
-    static __tmp_8: Value<Pair> = {
-        let __static: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(__tmp_8.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    static __tmp_8: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
     pub static global_field_6: Ptr<i32> = field_ptr!(__tmp_8.with(Value::as_pointer), x);
 );
 pub fn main() {

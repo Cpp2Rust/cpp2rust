@@ -69,15 +69,7 @@ pub unsafe fn test_1() {
     let mut n: *mut i32 = (*p.prefix_dec());
     assert!(((*n) == (2)) && ((n) == (p)));
 }
-pub static mut global_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_2))
-        });
-        __static
-    }
-});
+pub static mut global_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

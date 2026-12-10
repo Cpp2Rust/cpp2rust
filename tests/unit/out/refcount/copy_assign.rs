@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static assigns_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(assigns_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static assigns_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
     TypeTraits,
@@ -137,13 +131,7 @@ pub struct Holder {
 }
 impl Holder {}
 thread_local!(
-    pub static copies_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copies_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
     TypeTraits,
@@ -218,13 +206,7 @@ impl CopyAssignable for ExplicitOperatorCall {
     }
 }
 thread_local!(
-    pub static swap_copies_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(swap_copies_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static swap_copies_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
     TypeTraits,

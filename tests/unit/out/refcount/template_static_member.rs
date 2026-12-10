@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static s_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(55));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(s_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static s_0: Value<i32> = Rc::new(RefCell::new(55));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -21,13 +15,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct Static_int_ {}
 thread_local!(
-    pub static s_1: Value<i8> = {
-        let __static: Value<i8> = Rc::new(RefCell::new(55_i8));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(s_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static s_1: Value<i8> = Rc::new(RefCell::new(55_i8));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -35,13 +23,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct Static_char_ {}
 thread_local!(
-    pub static s_2: Value<i64> = {
-        let __static: Value<i64> = Rc::new(RefCell::new(55_i64));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(s_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static s_2: Value<i64> = Rc::new(RefCell::new(55_i64));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -49,22 +31,10 @@ thread_local!(
 #[byte_size(1)]
 pub struct Static_long_ {}
 thread_local!(
-    pub static lo_3: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(-1_i32));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(lo_3.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static lo_3: Value<i32> = Rc::new(RefCell::new(-1_i32));
 );
 thread_local!(
-    pub static hi_4: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(1));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(hi_4.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static hi_4: Value<i32> = Rc::new(RefCell::new(1));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -72,22 +42,10 @@ thread_local!(
 #[byte_size(1)]
 pub struct Range_int_ {}
 thread_local!(
-    pub static lo_5: Value<i64> = {
-        let __static: Value<i64> = Rc::new(RefCell::new((-2_i32 as i64)));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(lo_5.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static lo_5: Value<i64> = Rc::new(RefCell::new((-2_i32 as i64)));
 );
 thread_local!(
-    pub static hi_6: Value<i64> = {
-        let __static: Value<i64> = Rc::new(RefCell::new(2_i64));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(hi_6.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static hi_6: Value<i64> = Rc::new(RefCell::new(2_i64));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

@@ -7,13 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copies_0.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -131,22 +125,10 @@ impl Default for Arrays {
     }
 }
 thread_local!(
-    pub static copy_only_copies_1: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copy_only_copies_1.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copy_only_copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static copy_only_dtors_2: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(copy_only_dtors_2.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static copy_only_dtors_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
     TypeTraits,
@@ -200,31 +182,13 @@ pub struct CopyOnlyPair {
 }
 impl CopyOnlyPair {}
 thread_local!(
-    pub static moves_3: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(moves_3.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static move_assigns_4: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(move_assigns_4.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static move_assigns_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static moved_dtors_5: Value<i32> = {
-        let __static: Value<i32> = Rc::new(RefCell::new(0));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(moved_dtors_5.with(Value::clone).as_pointer())
-        });
-        __static
-    };
+    pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

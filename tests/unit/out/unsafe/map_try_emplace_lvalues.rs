@@ -7,24 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut made_0))
-        });
-        __static
-    }
-});
-pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut visits_1))
-        });
-        __static
-    }
-});
+pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -60,17 +44,8 @@ pub unsafe fn place_3(n: *mut i32) -> *mut i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
     return n;
 }
-pub static mut temporary_calls_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut temporary_calls_4,
-            ))
-        });
-        __static
-    }
-});
+pub static mut temporary_calls_4: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -197,144 +172,70 @@ pub static mut global_values_7: std::cell::LazyCell<Map<i32, (i32, i32)>> =
             __static
         }
     });
-pub static mut global_key_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_key_8))
-        });
-        __static
-    }
-});
-pub static mut conditional_key_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 1;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut conditional_key_9,
-            ))
-        });
-        __static
-    }
-});
-pub static mut owned_key_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 2;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_10))
-        });
-        __static
-    }
-});
-pub static mut global_a_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_a_11))
-        });
-        __static
-    }
-});
-pub static mut global_b_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: i32 = 0;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_b_12))
-        });
-        __static
-    }
-});
-pub static mut global_choose_13: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: bool = false;
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut global_choose_13,
-            ))
-        });
-        __static
-    }
-});
+pub static mut global_key_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut conditional_key_9: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 1 });
+pub static mut owned_key_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
+pub static mut global_a_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut global_b_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut global_choose_13: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 pub static mut global_temporary_14: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static: (BidirectionalIterator<(i32, i32)>, bool) = {
-                temporary!(__tmp_1: Temporary = ZeroInitialization::zero_init());
-                match ((&mut (*temporary!(__tmp_1 = make_temporary_5())).n as *mut i32),) {
-                    (__tmp_0,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7))
-                        .try_emplace(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_8)),
-                            || (*__tmp_0),
-                        ),
-                }
-            };
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut global_temporary_14,
-                ))
-            });
-            __static
+            temporary!(__tmp_1: Temporary = ZeroInitialization::zero_init());
+            match ((&mut (*temporary!(__tmp_1 = make_temporary_5())).n as *mut i32),) {
+                (__tmp_0,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7))
+                    .try_emplace(
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_8)),
+                        || (*__tmp_0),
+                    ),
+            }
         }
     });
 pub static mut global_conditional_15: std::cell::LazyCell<(
     BidirectionalIterator<(i32, i32)>,
     bool,
 )> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let __static: (BidirectionalIterator<(i32, i32)>, bool) = match (
-            (if (*std::cell::LazyCell::force_mut(&mut *&raw mut global_choose_13)) {
-                (&mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_11)).prefix_inc())
-                    as *mut i32)
-            } else {
-                (&mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_12)).prefix_inc())
-                    as *mut i32)
-            } as *mut i32),
-        ) {
-            (__tmp_2,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7))
-                .try_emplace(
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut conditional_key_9)),
-                    || (*__tmp_2),
-                ),
-        };
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut global_conditional_15,
-            ))
-        });
-        __static
+    match (
+        (if (*std::cell::LazyCell::force_mut(&mut *&raw mut global_choose_13)) {
+            (&mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_a_11)).prefix_inc())
+                as *mut i32)
+        } else {
+            (&mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_12)).prefix_inc())
+                as *mut i32)
+        } as *mut i32),
+    ) {
+        (__tmp_2,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7))
+            .try_emplace(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut conditional_key_9)),
+                || (*__tmp_2),
+            ),
     }
 });
 pub static mut global_owned_16: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static: (BidirectionalIterator<(i32, i32)>, bool) = {
-                temporary!(__tmp_4: Option<Box<Temporary>> = ZeroInitialization::zero_init());
-                match ((&mut (*(*temporary!(
-                    __tmp_4 = Some(Box::new({
-                        let mut __v: Temporary = ZeroInitialization::zero_init();
-                        Temporary::constructor_1(&raw mut __v);
-                        __v
-                    }))
-                ))
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| {
-                    v as *const Temporary as *mut Temporary
+            temporary!(__tmp_4: Option<Box<Temporary>> = ZeroInitialization::zero_init());
+            match ((&mut (*(*temporary!(
+                __tmp_4 = Some(Box::new({
+                    let mut __v: Temporary = ZeroInitialization::zero_init();
+                    Temporary::constructor_1(&raw mut __v);
+                    __v
                 }))
-                .n as *mut i32),)
-                {
-                    (__tmp_3,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7))
-                        .try_emplace(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_10)),
-                            || (*__tmp_3),
-                        ),
-                }
-            };
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut global_owned_16,
-                ))
-            });
-            __static
+            ))
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const Temporary as *mut Temporary
+            }))
+            .n as *mut i32),)
+            {
+                (__tmp_3,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7))
+                    .try_emplace(
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_10)),
+                        || (*__tmp_3),
+                    ),
+            }
         }
     });
 pub fn main() {
