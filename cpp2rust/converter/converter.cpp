@@ -4343,7 +4343,8 @@ void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
   auto *base = expr->getBase();
   bool base_is_this = clang::isa<clang::CXXThisExpr>(base->IgnoreCasts()) &&
                       !ThisIsRustPtr() && !AsLambdaOperatorCall(curr_function_);
-  bool bound_object = isAddrOf();
+  bool bound_object = isAddrOf() && clang::isa<clang::MaterializeTemporaryExpr>(
+                                        base->IgnoreParenImpCasts());
   PushExprKind push(*this, isLValue() ? ExprKind::LValue : ExprKind::RValue);
   if (base_is_this) {
     StrCat(keyword::kSelfValue);

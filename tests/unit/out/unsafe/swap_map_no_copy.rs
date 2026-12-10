@@ -429,8 +429,8 @@ unsafe fn main_0() -> i32 {
         Tracked::constructor_2(&raw mut (*p).y, 11);
     });
     Swappable::swap(
-        (&mut (*&mut pairs[(0) as usize]).x).bind_lvalue(),
-        (&mut (*&mut p).y).bind_lvalue(),
+        (&mut pairs[(0) as usize].x).bind_lvalue(),
+        (&mut p.y).bind_lvalue(),
     );
     assert!(((pairs[(0) as usize].x.v) == (11)) && ((p.y.v) == (6)));
     Swappable::swap(
@@ -439,14 +439,11 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((pairs[(0) as usize].x.v) == (8)) && ((pairs[(1) as usize].x.v) == (11)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    Swappable::swap(
-        (&mut (*&mut p).x).bind_lvalue(),
-        (&mut (*&mut p).y).bind_lvalue(),
-    );
+    Swappable::swap((&mut p.x).bind_lvalue(), (&mut p.y).bind_lvalue());
     assert!(((p.x.v) == (6)) && ((p.y.v) == (10)));
     Swappable::swap(
-        (&mut (*&mut pairs[(0) as usize]).x).bind_lvalue(),
-        (&mut (*&mut pairs[(1) as usize]).y).bind_lvalue(),
+        (&mut pairs[(0) as usize].x).bind_lvalue(),
+        (&mut pairs[(1) as usize].y).bind_lvalue(),
     );
     assert!(((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -618,10 +615,7 @@ unsafe fn main_0() -> i32 {
         CopyOnly::constructor_1(&raw mut (*cp).x, 3);
         CopyOnly::constructor_1(&raw mut (*cp).y, 4);
     });
-    Swappable::swap(
-        (&mut (*&mut cp).x).bind_lvalue(),
-        (&mut (*&mut cp).y).bind_lvalue(),
-    );
+    Swappable::swap((&mut cp.x).bind_lvalue(), (&mut cp.y).bind_lvalue());
     assert!(((cp.x.v) == (4)) && ((cp.y.v) == (3)));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (6))
@@ -652,10 +646,7 @@ unsafe fn main_0() -> i32 {
         Moved::constructor_1(&raw mut (*mp).x, 3);
         Moved::constructor_1(&raw mut (*mp).y, 4);
     });
-    Swappable::swap(
-        (&mut (*&mut mp).x).bind_lvalue(),
-        (&mut (*&mut mp).y).bind_lvalue(),
-    );
+    Swappable::swap((&mut mp.x).bind_lvalue(), (&mut mp.y).bind_lvalue());
     assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
     assert!(swapped_once_6());
     let mut marr: [Moved; 2] = ZeroInitialization::zero_init();

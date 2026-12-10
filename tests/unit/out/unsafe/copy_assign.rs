@@ -437,15 +437,15 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&mut (*&mut e1).w).bind_lvalue(),
+            (&mut e1.w).bind_lvalue(),
             (temporary!(__tmp_1 = 5)).bind_rvalue(),
         )
     };
     assign!(e2 = e1);
     assert!(
-        (((CxxVector::size((&mut (*&mut e2).w).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut (*&mut e2).w).bind_lvalue(), 0_usize)) == (5)))
-            && ((CxxVector::size((&mut (*&mut e1).w).bind_lvalue_const())) == (1_usize))
+        (((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
+            && ((*CxxVector::element((&mut e2.w).bind_lvalue(), 0_usize)) == (5)))
+            && ((CxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize))
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));

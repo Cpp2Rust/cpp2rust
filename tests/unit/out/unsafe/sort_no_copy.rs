@@ -463,7 +463,7 @@ unsafe fn main_0() -> i32 {
                 __v
             };
             let __elem = CxxVector::emplace_back(
-                (&mut (*&mut bags[(0) as usize]).items).bind_lvalue(),
+                (&mut bags[(0) as usize].items).bind_lvalue(),
                 (RvalueRef::<Tracked>::bind(&raw mut __init),),
             );
             Destructible::destroy(&raw mut __init);
@@ -479,7 +479,7 @@ unsafe fn main_0() -> i32 {
                 __v
             };
             let __elem = CxxVector::emplace_back(
-                (&mut (*&mut bags[(0) as usize]).items).bind_lvalue(),
+                (&mut bags[(0) as usize].items).bind_lvalue(),
                 (RvalueRef::<Tracked>::bind(&raw mut __init),),
             );
             Destructible::destroy(&raw mut __init);
@@ -495,7 +495,7 @@ unsafe fn main_0() -> i32 {
                 __v
             };
             let __elem = CxxVector::emplace_back(
-                (&mut (*&mut bags[(2) as usize]).items).bind_lvalue(),
+                (&mut bags[(2) as usize].items).bind_lvalue(),
                 (RvalueRef::<Tracked>::bind(&raw mut __init),),
             );
             Destructible::destroy(&raw mut __init);
@@ -536,10 +536,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::empty((&mut (*&mut bags[(0) as usize]).items).bind_lvalue_const()))
-            && ((CxxVector::size((&mut (*&mut bags[(1) as usize]).items).bind_lvalue_const()))
+        ((CxxVector::empty((&mut bags[(0) as usize].items).bind_lvalue_const()))
+            && ((CxxVector::size((&mut bags[(1) as usize].items).bind_lvalue_const()))
                 == (1_usize)))
-            && ((CxxVector::size((&mut (*&mut bags[(2) as usize]).items).bind_lvalue_const()))
+            && ((CxxVector::size((&mut bags[(2) as usize].items).bind_lvalue_const()))
                 == (2_usize))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -556,7 +556,7 @@ unsafe fn main_0() -> i32 {
                 __v
             };
             let __elem = CxxVector::emplace_back(
-                (&mut (*&mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
+                (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
                     .bind_lvalue(),
                 (RvalueRef::<Tracked>::bind(&raw mut __init),),
             );
@@ -573,7 +573,7 @@ unsafe fn main_0() -> i32 {
                 __v
             };
             let __elem = CxxVector::emplace_back(
-                (&mut (*&mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
+                (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
                     .bind_lvalue(),
                 (RvalueRef::<Tracked>::bind(&raw mut __init),),
             );
@@ -590,7 +590,7 @@ unsafe fn main_0() -> i32 {
                 __v
             };
             let __elem = CxxVector::emplace_back(
-                (&mut (*&mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
+                (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
                     .bind_lvalue(),
                 (RvalueRef::<Tracked>::bind(&raw mut __init),),
             );
@@ -633,14 +633,14 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((CxxVector::empty(
-            (&mut (*&mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize)).items)
+            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize)).items)
                 .bind_lvalue_const()
         )) && ((CxxVector::size(
-            (&mut (*&mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
+            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
                 .bind_lvalue_const()
         )) == (1_usize)))
             && (((*CxxVector::element(
-                (&mut (*&mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
+                (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
                     .bind_lvalue(),
                 1_usize
             ))

@@ -1759,7 +1759,7 @@ pub unsafe fn test_stable_containers_58() {
     });
     match (
         { 1_u32 },
-        &mut (*CxxVector::element((&mut (*&mut owner).counts).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_142, __tmp_143) => {
             (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
@@ -1880,7 +1880,7 @@ pub unsafe fn test_stable_containers_58() {
         ((*CxxVector::element((&mut buf).bind_lvalue(), (k as usize))) as u32),
         (a[(k as usize)]),
         (s[(k as usize)] as i32),
-        (*CxxVector::element((&mut (*&mut owner).counts).bind_lvalue(), (k as usize))),
+        (*CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
         (*CxxVector::element((vr).bind_lvalue(), (k as usize))),
         ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
         (compound),

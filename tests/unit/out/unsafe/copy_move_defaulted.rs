@@ -558,26 +558,24 @@ unsafe fn main_0() -> i32 {
         <Buffer as MoveConstructible>::move_constructor(q, RvalueRef::bind(&mut p))
     });
     assert!(
-        ((((q.n) == (3))
-            && ((CxxVector::size((&mut (*&mut q).data).bind_lvalue_const())) == (3_usize)))
-            && ((*CxxVector::element((&mut (*&mut q).data).bind_lvalue(), 2_usize)) == (3)))
-            && (CxxVector::empty((&mut (*&mut p).data).bind_lvalue_const()))
+        ((((q.n) == (3)) && ((CxxVector::size((&mut q.data).bind_lvalue_const())) == (3_usize)))
+            && ((*CxxVector::element((&mut q.data).bind_lvalue(), 2_usize)) == (3)))
+            && (CxxVector::empty((&mut p.data).bind_lvalue_const()))
     );
     object!(r, Buffer::constructor_1(1));
     assign!(r = RvalueRef(q));
     assert!(
-        ((((r.n) == (3))
-            && ((CxxVector::size((&mut (*&mut r).data).bind_lvalue_const())) == (3_usize)))
+        ((((r.n) == (3)) && ((CxxVector::size((&mut r.data).bind_lvalue_const())) == (3_usize)))
             && ((r.arr[(1) as usize]) == (4)))
-            && (CxxVector::empty((&mut (*&mut q).data).bind_lvalue_const()))
+            && (CxxVector::empty((&mut q.data).bind_lvalue_const()))
     );
     assert!(
-        (((CxxVector::size((&mut (*&mut r).rows).bind_lvalue_const())) == (1_usize))
+        (((CxxVector::size((&mut r.rows).bind_lvalue_const())) == (1_usize))
             && ((CxxVector::size(
-                (&mut *CxxVector::element((&mut (*&mut r).rows).bind_lvalue(), 0_usize))
+                (&mut *CxxVector::element((&mut r.rows).bind_lvalue(), 0_usize))
                     .bind_lvalue_const()
             )) == (3_usize)))
-            && (CxxVector::empty((&mut (*&mut q).rows).bind_lvalue_const()))
+            && (CxxVector::empty((&mut q.rows).bind_lvalue_const()))
     );
     object!(bufs, CxxVector<Buffer>, |bufs| {
         DefaultConstructible::default_constructor((bufs))
@@ -602,11 +600,11 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((((*CxxVector::element((&mut bufs).bind_lvalue(), 1_usize)).n) == (3))
             && ((CxxVector::size(
-                (&mut (*&mut *CxxVector::element((&mut bufs).bind_lvalue(), 1_usize)).data)
+                (&mut (*CxxVector::element((&mut bufs).bind_lvalue(), 1_usize)).data)
                     .bind_lvalue_const()
             )) == (3_usize)))
             && (CxxVector::empty(
-                (&mut (*&mut *CxxVector::element((&mut bufs).bind_lvalue(), 0_usize)).data)
+                (&mut (*CxxVector::element((&mut bufs).bind_lvalue(), 0_usize)).data)
                     .bind_lvalue_const()
             ))
     );
@@ -614,7 +612,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&mut (*&mut o1).data).bind_lvalue(),
+            (&mut o1.data).bind_lvalue(),
             (temporary!(__tmp_1 = 5)).bind_rvalue(),
         )
     };
@@ -633,8 +631,7 @@ unsafe fn main_0() -> i32 {
         <Owner as MoveConstructible>::move_constructor(o2, RvalueRef::bind(&mut o1))
     });
     assert!(
-        ((((o2.n) == (5))
-            && ((CxxVector::size((&mut (*&mut o2).data).bind_lvalue_const())) == (1_usize)))
+        ((((o2.n) == (5)) && ((CxxVector::size((&mut o2.data).bind_lvalue_const())) == (1_usize)))
             && ((o2.arr[(1) as usize]) == (6)))
             && ((*o2
                 .p
@@ -643,7 +640,7 @@ unsafe fn main_0() -> i32 {
                 == (7))
     );
     assert!(
-        (CxxVector::empty((&mut (*&mut o1).data).bind_lvalue_const()))
+        (CxxVector::empty((&mut o1.data).bind_lvalue_const()))
             && ((o1
                 .p
                 .as_deref_mut()
@@ -654,7 +651,7 @@ unsafe fn main_0() -> i32 {
     assign!(o3 = RvalueRef(o2));
     assert!(
         ((((o3.n) == (5))
-            && ((*CxxVector::element((&mut (*&mut o3).data).bind_lvalue(), 0_usize)) == (5)))
+            && ((*CxxVector::element((&mut o3.data).bind_lvalue(), 0_usize)) == (5)))
             && ((o3.arr[(0) as usize]) == (5)))
             && ((*o3
                 .p
@@ -663,7 +660,7 @@ unsafe fn main_0() -> i32 {
                 == (7))
     );
     assert!(
-        (CxxVector::empty((&mut (*&mut o2).data).bind_lvalue_const()))
+        (CxxVector::empty((&mut o2.data).bind_lvalue_const()))
             && ((o2
                 .p
                 .as_deref_mut()
@@ -691,15 +688,15 @@ unsafe fn main_0() -> i32 {
         <Copyable as MoveConstructible>::move_constructor(c3, RvalueRef::bind(&mut c1))
     });
     assert!(
-        ((CxxVector::size((&mut (*&mut c2).data).bind_lvalue_const())) == (2_usize))
-            && ((CxxVector::size((&mut (*&mut c3).data).bind_lvalue_const())) == (2_usize))
+        ((CxxVector::size((&mut c2.data).bind_lvalue_const())) == (2_usize))
+            && ((CxxVector::size((&mut c3.data).bind_lvalue_const())) == (2_usize))
     );
-    assert!(CxxVector::empty((&mut (*&mut c1).data).bind_lvalue_const()));
+    assert!(CxxVector::empty((&mut c1.data).bind_lvalue_const()));
     object!(c4, Copyable::constructor_1());
     assign!(c4 = RvalueRef(c3));
     assert!(
-        ((*CxxVector::element((&mut (*&mut c4).data).bind_lvalue(), 1_usize)) == (2))
-            && (CxxVector::empty((&mut (*&mut c3).data).bind_lvalue_const()))
+        ((*CxxVector::element((&mut c4.data).bind_lvalue(), 1_usize)) == (2))
+            && (CxxVector::empty((&mut c3.data).bind_lvalue_const()))
     );
     object!(h1, Holder::constructor_1(4));
     {
@@ -804,21 +801,19 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
             CxxVector::push_back_rvalue(
-                (&mut (*&mut a1).w).bind_lvalue(),
+                (&mut a1.w).bind_lvalue(),
                 (temporary!(__tmp_6 = 4)).bind_rvalue(),
             )
         };
         assign!(a2 = a1);
         assert!(
-            (((a2.v) == (3))
-                && ((CxxVector::size((&mut (*&mut a2).w).bind_lvalue_const())) == (1_usize)))
-                && ((CxxVector::size((&mut (*&mut a1).w).bind_lvalue_const())) == (1_usize))
+            (((a2.v) == (3)) && ((CxxVector::size((&mut a2.w).bind_lvalue_const())) == (1_usize)))
+                && ((CxxVector::size((&mut a1.w).bind_lvalue_const())) == (1_usize))
         );
         assert!(((a2.s.self_) == (&mut a2.s as *mut SeesThis)));
         assign!(a3 = RvalueRef(a2));
         assert!(
-            (((a3.v) == (3))
-                && ((CxxVector::size((&mut (*&mut a3).w).bind_lvalue_const())) == (1_usize)))
+            (((a3.v) == (3)) && ((CxxVector::size((&mut a3.w).bind_lvalue_const())) == (1_usize)))
                 && ((a3.s.self_) == (&mut a3.s as *mut SeesThis))
         );
         let r: *mut OutOfLineAssign = &mut (*assign!(a1 = a3));

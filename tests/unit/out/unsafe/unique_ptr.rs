@@ -67,9 +67,9 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         as *mut i32);
     (*raw_ptr1).prefix_inc();
     match (
-        (&mut (*((*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        (&mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const SafePointer as *mut SafePointer
-        })))
+        }))
         .ptr as *mut Option<Box<i32>>),
     ) {
         (__tmp_2,) => {

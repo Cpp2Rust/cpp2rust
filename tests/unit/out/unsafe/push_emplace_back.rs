@@ -558,40 +558,35 @@ unsafe fn main_0() -> i32 {
     ));
     object!(jpg, JPEGData::constructor_1());
     push_local_from_field_1((&mut jpg as *mut JPEGData), true);
-    assert!(((CxxVector::size((&mut (*&mut jpg).com_data).bind_lvalue_const())) == (1_usize)));
+    assert!(((CxxVector::size((&mut jpg.com_data).bind_lvalue_const())) == (1_usize)));
     assert!(
         ((CxxVector::size(
-            (&mut *CxxVector::element((&mut (*&mut jpg).com_data).bind_lvalue(), 0_usize))
+            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), 0_usize))
                 .bind_lvalue_const()
         )) == (3_usize))
     );
     assert!(
         (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut (*&mut jpg).com_data).bind_lvalue(), 0_usize))
-                .bind_lvalue(),
+            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), 0_usize)).bind_lvalue(),
             0_usize
         )) as i32)
             == (1))
     );
     assert!(
         (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut (*&mut jpg).com_data).bind_lvalue(), 0_usize))
-                .bind_lvalue(),
+            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), 0_usize)).bind_lvalue(),
             1_usize
         )) as i32)
             == (2))
     );
     assert!(
         (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut (*&mut jpg).com_data).bind_lvalue(), 0_usize))
-                .bind_lvalue(),
+            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), 0_usize)).bind_lvalue(),
             2_usize
         )) as i32)
             == (3))
     );
-    assert!(CxxVector::empty(
-        (&mut (*&mut jpg).app_data).bind_lvalue_const()
-    ));
+    assert!(CxxVector::empty((&mut jpg.app_data).bind_lvalue_const()));
     object!(chunks, CxxVector<Chunk>, |chunks| {
         DefaultConstructible::default_constructor((chunks))
     });
@@ -604,30 +599,28 @@ unsafe fn main_0() -> i32 {
     assert!(((CxxVector::size((&mut chunks).bind_lvalue_const())) == (1_usize)));
     assert!((((*CxxVector::element((&mut chunks).bind_lvalue(), 0_usize)).data) == (42)));
     emplace_local_from_field_4((&mut jpg as *mut JPEGData), false);
-    assert!(((CxxVector::size((&mut (*&mut jpg).app_data).bind_lvalue_const())) == (1_usize)));
+    assert!(((CxxVector::size((&mut jpg.app_data).bind_lvalue_const())) == (1_usize)));
     assert!(
         ((CxxVector::size(
-            (&mut *CxxVector::element((&mut (*&mut jpg).app_data).bind_lvalue(), 0_usize))
+            (&mut *CxxVector::element((&mut jpg.app_data).bind_lvalue(), 0_usize))
                 .bind_lvalue_const()
         )) == (3_usize))
     );
     assert!(
         (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut (*&mut jpg).app_data).bind_lvalue(), 0_usize))
-                .bind_lvalue(),
+            (&mut *CxxVector::element((&mut jpg.app_data).bind_lvalue(), 0_usize)).bind_lvalue(),
             0_usize
         )) as i32)
             == (1))
     );
     assert!(
         (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut (*&mut jpg).app_data).bind_lvalue(), 0_usize))
-                .bind_lvalue(),
+            (&mut *CxxVector::element((&mut jpg.app_data).bind_lvalue(), 0_usize)).bind_lvalue(),
             2_usize
         )) as i32)
             == (3))
     );
-    assert!(((CxxVector::size((&mut (*&mut jpg).com_data).bind_lvalue_const())) == (1_usize)));
+    assert!(((CxxVector::size((&mut jpg.com_data).bind_lvalue_const())) == (1_usize)));
     w.chunk.data = 99;
     w.output = (&mut chunks as *mut CxxVector<Chunk>);
     nested_emplace_move_5((&mut w as *mut Writer));
@@ -831,10 +824,9 @@ unsafe fn main_0() -> i32 {
     });
     emplace_from_sibling_18((&mut bytes as *mut Bytes));
     assert!(
-        ((CxxVector::size((&mut (*&mut bytes).v).bind_lvalue_const())) == (1_usize))
+        ((CxxVector::size((&mut bytes.v).bind_lvalue_const())) == (1_usize))
             && (((*CxxVector::element(
-                (&mut *CxxVector::element((&mut (*&mut bytes).v).bind_lvalue(), 0_usize))
-                    .bind_lvalue(),
+                (&mut *CxxVector::element((&mut bytes.v).bind_lvalue(), 0_usize)).bind_lvalue(),
                 2_usize
             )) as i32)
                 == (6))

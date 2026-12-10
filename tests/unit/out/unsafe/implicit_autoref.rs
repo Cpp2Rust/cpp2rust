@@ -56,24 +56,24 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&mut (*&mut h).v).bind_lvalue(),
+            (&mut h.v).bind_lvalue(),
             (temporary!(__tmp_2 = 40)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&mut (*&mut h).v).bind_lvalue(),
+            (&mut h.v).bind_lvalue(),
             (temporary!(__tmp_3 = 50)).bind_rvalue(),
         )
     };
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    let mut b: i32 = (*CxxVector::element((&mut (*(hp)).v).bind_lvalue(), 0_usize));
-    (*CxxVector::element((&mut (*(hp)).v).bind_lvalue(), 1_usize)) = 60;
+    let mut b: i32 = (*CxxVector::element((&mut (*hp).v).bind_lvalue(), 0_usize));
+    (*CxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) = 60;
     assert!(((a) == (10)));
     assert!(((*CxxVector::element((p).bind_lvalue(), 1_usize)) == (30)));
     assert!(((b) == (40)));
-    assert!(((*CxxVector::element((&mut (*(hp)).v).bind_lvalue(), 1_usize)) == (60)));
+    assert!(((*CxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) == (60)));
     write_through_0((&mut *CxxVector::at((p).bind_lvalue(), 0_usize)));
     assert!(((*CxxVector::element((p).bind_lvalue(), 0_usize)) == (42)));
     return 0;

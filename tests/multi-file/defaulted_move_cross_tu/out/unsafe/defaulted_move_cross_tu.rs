@@ -84,10 +84,10 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         b,
         RvalueRef::bind(&mut a)
     ));
-    assert!(CxxVector::empty((&mut (*&mut a).v).bind_lvalue_const()));
+    assert!(CxxVector::empty((&mut a.v).bind_lvalue_const()));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!(CxxVector::empty((&mut (*&mut b).v).bind_lvalue_const()));
+    assert!(CxxVector::empty((&mut b.v).bind_lvalue_const()));
     object!(t, T, |t| {
         temporary!(__tmp_1: [ i32 ; 1] = ZeroInitialization::zero_init());
         temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());

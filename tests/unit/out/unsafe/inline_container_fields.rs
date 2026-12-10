@@ -92,10 +92,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
                 {
                     temporary!(__tmp_0: i16 = ZeroInitialization::zero_init());
                     CxxVector::resize_value(
-                        (&mut (*&mut *CxxVector::element(
-                            (&mut (*s).elems).bind_lvalue(),
-                            (i as usize),
-                        ))
+                        (&mut (*CxxVector::element((&mut (*s).elems).bind_lvalue(), (i as usize)))
                             .coeffs)
                             .bind_lvalue(),
                         4_usize,
@@ -200,12 +197,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((s.arr[(1_usize)]) == (7)));
     let mut e: *mut Elem =
-        (&mut (*CxxVector::element((&mut (*&mut s).elems).bind_lvalue(), 2_usize)) as *mut Elem);
+        (&mut (*CxxVector::element((&mut s.elems).bind_lvalue(), 2_usize)) as *mut Elem);
     let mut h: *mut i32 = (*e).hist.as_mut_ptr();
     let mut c: *mut i16 =
         (&mut (*CxxVector::element((&mut (*e).coeffs).bind_lvalue(), 1_usize)) as *mut i16);
     let mut id: *mut i32 =
-        (&mut (*CxxVector::element((&mut (*&mut s).elems).bind_lvalue(), 1_usize)).id as *mut i32);
+        (&mut (*CxxVector::element((&mut s.elems).bind_lvalue(), 1_usize)).id as *mut i32);
     {
         let mut k: i32 = 0;
         'loop_: while ((k) < (4)) {
@@ -220,60 +217,56 @@ unsafe fn main_0() -> i32 {
     s.count = 3;
     assert!(
         ((sum_0(
-            ((*CxxVector::element((&mut (*&mut s).elems).bind_lvalue(), 2_usize))
+            ((*CxxVector::element((&mut s.elems).bind_lvalue(), 2_usize))
                 .hist
                 .as_mut_ptr())
             .cast_const(),
             4,
         )) == (26))
             && (((*CxxVector::element(
-                (&mut (*&mut *CxxVector::element((&mut (*&mut s).elems).bind_lvalue(), 2_usize))
-                    .coeffs)
+                (&mut (*CxxVector::element((&mut s.elems).bind_lvalue(), 2_usize)).coeffs)
                     .bind_lvalue(),
                 1_usize
             )) as i32)
                 == (7))
     );
     assert!(
-        (((*CxxVector::element((&mut (*&mut s).elems).bind_lvalue(), 1_usize)).id) == (11))
+        (((*CxxVector::element((&mut s.elems).bind_lvalue(), 1_usize)).id) == (11))
             && ((h.offset((3) as isize))
-                == (&mut (*CxxVector::element((&mut (*&mut s).elems).bind_lvalue(), 2_usize)).hist
+                == (&mut (*CxxVector::element((&mut s.elems).bind_lvalue(), 2_usize)).hist
                     [(3) as usize] as *mut i32))
     );
     let mut row: *mut i32 = (&mut (*CxxVector::element(
-        (&mut *CxxVector::element((&mut (*&mut s).rows).bind_lvalue(), 0_usize)).bind_lvalue(),
+        (&mut *CxxVector::element((&mut s.rows).bind_lvalue(), 0_usize)).bind_lvalue(),
         0_usize,
     )) as *mut i32);
     (*row.offset((2) as isize)) = 9;
     assert!(
         ((*CxxVector::element(
-            (&mut *CxxVector::element((&mut (*&mut s).rows).bind_lvalue(), 0_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&mut s.rows).bind_lvalue(), 0_usize)).bind_lvalue(),
             2_usize
         )) == (9))
     );
     let mut t: State = s.clone();
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
-    (*CxxVector::element((&mut (*&mut t).elems).bind_lvalue(), 2_usize)).hist[(0) as usize] = 100;
+    (*CxxVector::element((&mut t.elems).bind_lvalue(), 2_usize)).hist[(0) as usize] = 100;
     t.grid[(0) as usize][(0) as usize] = 100;
     (*CxxVector::element(
-        (&mut *CxxVector::element((&mut (*&mut t).rows).bind_lvalue(), 0_usize)).bind_lvalue(),
+        (&mut *CxxVector::element((&mut t.rows).bind_lvalue(), 0_usize)).bind_lvalue(),
         0_usize,
     )) = 100;
     assert!(
-        ((((*CxxVector::element((&mut (*&mut s).elems).bind_lvalue(), 2_usize)).hist
-            [(0) as usize])
+        ((((*CxxVector::element((&mut s.elems).bind_lvalue(), 2_usize)).hist[(0) as usize])
             == (0))
             && ((s.grid[(0) as usize][(0) as usize]) == (0)))
             && ((*CxxVector::element(
-                (&mut *CxxVector::element((&mut (*&mut s).rows).bind_lvalue(), 0_usize))
-                    .bind_lvalue(),
+                (&mut *CxxVector::element((&mut s.rows).bind_lvalue(), 0_usize)).bind_lvalue(),
                 0_usize
             )) == (1))
     );
     assert!(
         (((*CxxVector::element(
-            (&mut (*&mut *CxxVector::element((&mut (*&mut t).elems).bind_lvalue(), 2_usize))
-                .coeffs)
+            (&mut (*CxxVector::element((&mut t.elems).bind_lvalue(), 2_usize)).coeffs)
                 .bind_lvalue(),
             1_usize
         )) as i32)
@@ -283,8 +276,7 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::element((&mut (*p).elems).bind_lvalue(), 0_usize)).hist[(3) as usize] =
         (((*p).grid[(1) as usize][(1) as usize]) + ((&mut (*p)).arr[(1_usize)]));
     assert!(
-        (((*CxxVector::element((&mut (*&mut t).elems).bind_lvalue(), 0_usize)).hist[(3) as usize])
-            == (11))
+        (((*CxxVector::element((&mut t.elems).bind_lvalue(), 0_usize)).hist[(3) as usize]) == (11))
     );
     CxxVector::push_back(
         (&mut (*p).elems).bind_lvalue(),
@@ -303,19 +295,16 @@ unsafe fn main_0() -> i32 {
     let mut first: *mut Elem =
         (&mut (*CxxVector::element((&mut elems).bind_lvalue(), 0_usize)) as *mut Elem);
     CxxVector::resize(
-        (&mut (*&mut *CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).coeffs)
-            .bind_lvalue(),
+        (&mut (*CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).coeffs).bind_lvalue(),
         2_usize,
     );
     (*CxxVector::element(
-        (&mut (*&mut *CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).coeffs)
-            .bind_lvalue(),
+        (&mut (*CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).coeffs).bind_lvalue(),
         1_usize,
     )) = 4_i16;
     (*CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).hist[(2) as usize] =
         (((*CxxVector::element(
-            (&mut (*&mut *CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).coeffs)
-                .bind_lvalue(),
+            (&mut (*CxxVector::element((&mut elems).bind_lvalue(), 1_usize)).coeffs).bind_lvalue(),
             1_usize,
         )) as i32)
             + (1));
@@ -331,9 +320,9 @@ unsafe fn main_0() -> i32 {
             && ((moved.grid[(1) as usize][(2) as usize]) == (5))
     );
     assert!(
-        (((CxxVector::size((&mut (*&mut moved).elems).bind_lvalue_const())) == (4_usize))
-            && (CxxVector::empty((&mut (*&mut t).elems).bind_lvalue_const())))
-            && (CxxVector::empty((&mut (*&mut t).rows).bind_lvalue_const()))
+        (((CxxVector::size((&mut moved.elems).bind_lvalue_const())) == (4_usize))
+            && (CxxVector::empty((&mut t.elems).bind_lvalue_const())))
+            && (CxxVector::empty((&mut t.rows).bind_lvalue_const()))
     );
     assert!(((moved.arr[(1_usize)]) == (7)) && ((t.arr[(1_usize)]) == (7)));
     object!(assigned, State, |assigned| {
@@ -350,16 +339,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (((*CxxVector::element(
-            (&mut (*&mut *CxxVector::element(
-                (&mut (*&mut assigned).elems).bind_lvalue(),
-                2_usize
-            ))
-                .coeffs)
+            (&mut (*CxxVector::element((&mut assigned.elems).bind_lvalue(), 2_usize)).coeffs)
                 .bind_lvalue(),
             1_usize
         )) as i32)
             == (7))
-            && (CxxVector::empty((&mut (*&mut moved).elems).bind_lvalue_const()))
+            && (CxxVector::empty((&mut moved.elems).bind_lvalue_const()))
     );
     assert!(((assigned.arr[(1_usize)]) == (7)) && ((moved.arr[(1_usize)]) == (7)));
     let mut ca: [Counted; 3] = std::array::from_fn::<_, 3, _>(|_| <Counted>::default_constructed());
