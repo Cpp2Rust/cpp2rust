@@ -331,7 +331,7 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     auto storage_type = TemporaryType(type);
     auto value = TemporaryValue(init, bound_type);
     std::string static_mut = *keyword_mut_ ? "mut " : "";
-    if (is_static) {
+    if (is_static && type.isDestructedType()) {
       value = std::format("{{ let __static: {} = {}; "
                           "libcc2rs::register_static_destructor(|| {}); "
                           "__static }}",
@@ -856,7 +856,8 @@ bool Converter::NeedsScopedDestructor(const clang::VarDecl *decl) const {
 }
 
 bool Converter::NeedsStaticDestructor(const clang::VarDecl *decl) const {
-  return IsGlobalVar(decl) && !decl->getType()->isReferenceType();
+  return IsGlobalVar(decl) && !decl->getType()->isReferenceType() &&
+         decl->getType().isDestructedType();
 }
 
 bool Converter::VarTypeNeedsDestructor(clang::QualType type) const {
