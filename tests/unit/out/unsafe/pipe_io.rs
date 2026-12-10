@@ -18,7 +18,7 @@ unsafe fn main_0() -> i32 {
     assert!(((libc::pipe(fds.as_mut_ptr())) == (0)));
     assert!(
         ((libc::write(
-            { fds[(1) as usize] },
+            fds[(1) as usize],
             (c"ab".as_ptr().cast_mut() as *const ::libc::c_void),
             2_usize
         )) == (2_isize))
@@ -34,7 +34,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((libc::read(
-            { fds[(0) as usize] },
+            fds[(0) as usize],
             (buf.as_mut_ptr() as *mut ::libc::c_void),
             ::std::mem::size_of::<[libc::c_char; 4]>()
         )) == (2_isize))
@@ -45,15 +45,15 @@ unsafe fn main_0() -> i32 {
             (c"ab".as_ptr().cast_mut()).cast_const()
         )) == (0))
     );
-    assert!(((libc::close({ fds[(1) as usize] })) == (0)));
+    assert!(((libc::close(fds[(1) as usize])) == (0)));
     assert!(
         ((libc::read(
-            { fds[(0) as usize] },
+            fds[(0) as usize],
             (buf.as_mut_ptr() as *mut ::libc::c_void),
             ::std::mem::size_of::<[libc::c_char; 4]>()
         )) == (0_isize))
     );
-    assert!(((libc::close({ fds[(0) as usize] })) == (0)));
+    assert!(((libc::close(fds[(0) as usize])) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

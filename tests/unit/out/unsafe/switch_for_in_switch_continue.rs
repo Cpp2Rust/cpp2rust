@@ -10,16 +10,16 @@ use std::rc::Rc;
 pub unsafe fn for_in_switch_continue_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { { n } } {
+        match { n } {
             __v if __v == 0 => {
                 {
                     let mut i: i32 = 0;
-                    'loop_: while (({ i }) < (5)) {
+                    'loop_: while ((i) < (5)) {
                         'for_body: {
-                            if ((({ i }) % (2)) == (0)) {
+                            if (((i) % (2)) == (0)) {
                                 break 'for_body;
                             }
-                            r += { i };
+                            r += i;
                         }
                         i.prefix_inc();
                     }
@@ -32,7 +32,7 @@ pub unsafe fn for_in_switch_continue_0(mut n: i32) -> i32 {
             }
         }
     };
-    return { r };
+    return r;
 }
 pub fn main() {
     unsafe {

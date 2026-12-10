@@ -33,9 +33,9 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!(({ fd } >= 0));
+    assert!((fd >= 0));
     assert!(
-        (match FdRegistry::with_fd({ fd }, |__fd| {
+        (match FdRegistry::with_fd(fd, |__fd| {
             (Ptr::<i8>::from_string_literal(b"hello world"))
                 .to_any()
                 .reinterpret_cast::<u8>()
@@ -48,7 +48,7 @@ fn main_0() -> i32 {
             }
         } == 11_isize)
     );
-    assert!((FdRegistry::close({ fd }) == 0));
+    assert!((FdRegistry::close(fd) == 0));
     fd = {
         let __mode = match Box::<[VaArg]>::from([]).first() {
             Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
@@ -68,7 +68,7 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!(({ fd } >= 0));
+    assert!((fd >= 0));
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
         let mut __tmp_0 = { (buf.decay()).to_any() };
@@ -78,7 +78,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_1 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd({ fd }, |__fd| {
+            match FdRegistry::with_fd(fd, |__fd| {
                 __tmp_1
                     .reinterpret_cast::<u8>()
                     .with_slice_mut(::std::mem::size_of::<[i8; 16]>(), |__buf| {
@@ -112,7 +112,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_2 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd({ fd }, |__fd| {
+            match FdRegistry::with_fd(fd, |__fd| {
                 __tmp_2
                     .reinterpret_cast::<u8>()
                     .with_slice_mut(::std::mem::size_of::<[i8; 16]>(), |__buf| {
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
             }
         } == 0_isize)
     );
-    assert!((FdRegistry::close({ fd }) == 0));
+    assert!((FdRegistry::close(fd) == 0));
     assert!(
         (match path.with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,

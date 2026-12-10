@@ -8,18 +8,18 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn dowhile_0(mut x: i32) -> i32 {
     let mut __do_while = true;
-    'loop_: while __do_while || ({ x } <= 200) {
+    'loop_: while __do_while || (x <= 200) {
         __do_while = false;
         x += 1;
         let mut __do_while = true;
-        'loop_: while __do_while || ({ x } <= 100) {
+        'loop_: while __do_while || (x <= 100) {
             __do_while = false;
             x += 1;
             x += 1;
         }
         x += 1;
     }
-    return { x };
+    return x;
 }
 pub fn main() {
     __cpp2rust_init_globals();

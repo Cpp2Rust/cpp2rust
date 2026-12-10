@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn strlen_0(mut s: Ptr<i8>) -> usize {
     let mut begin: Ptr<i8> = (s).clone();
-    'loop_: while ({ (s.read()) } != 0) {
+    'loop_: while ((s.read()) != 0) {
         s.prefix_inc();
     }
     return (((s - begin) as i64) as usize);

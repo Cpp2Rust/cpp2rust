@@ -29,11 +29,11 @@ unsafe fn main_0() -> i32 {
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
             let mut elem: i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            sum += { elem };
+                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            sum += elem;
         }
     }
-    assert!((({ sum }) == (3)));
+    assert!(((sum) == (3)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

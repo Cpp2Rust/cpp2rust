@@ -28,14 +28,11 @@ impl S {
         Constructor::constructor(
             (field_ptr!(this, v)),
             (
-                ({ ({ (*x.borrow()) } as usize) }),
+                ({ ((*x.borrow()) as usize) }),
                 (x.as_pointer()).bind_lvalue_const(),
             ),
         );
-        field!(this, n).write(Box::<[_]>::from([
-            { (*x.borrow()) },
-            ({ (*x.borrow()) } + 1),
-        ]));
+        field!(this, n).write(Box::<[_]>::from([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
 #[derive(TypeTraits)]
@@ -61,9 +58,9 @@ impl T {
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
         ({ ((CxxVector::size((field_ptr!(s, v)).bind_lvalue_const())) as i32) } + {
-            { (array_elem!(s, n, 0).read()) }
+            (array_elem!(s, n, 0).read())
         })
-    } + { { (array_elem!(s, n, 1).read()) } });
+    } + { (array_elem!(s, n, 1).read()) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -90,7 +87,7 @@ fn main_0() -> i32 {
 impl S {}
 impl T {}
 pub fn shuffle_1(mut x: i32) -> i32 {
-    object!(a, S::constructor_1({ x }));
+    object!(a, S::constructor_1(x));
     object!(b, S, |b| <S as MoveConstructible>::move_constructor(
         b.clone(),
         RvalueRef::bind(a.as_pointer())

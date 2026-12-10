@@ -21,14 +21,14 @@ pub fn test_1() {
     let v: Value<i32> = Rc::new(RefCell::new(1));
     let cr: Ptr<i32> = v.as_pointer();
     cr.write(2);
-    assert!(({ ({ (*v.borrow()) } == 2) }));
+    assert!(({ ((*v.borrow()) == 2) }));
     ({ take_0((cr).clone()) });
-    assert!(({ ({ (*v.borrow()) } == 8) }));
+    assert!(({ ((*v.borrow()) == 8) }));
     let pair: Value<p4_reference_const_cast_Pair> =
         Rc::new(RefCell::new(p4_reference_const_cast_Pair { x: 1 }));
     let cpair: Ptr<p4_reference_const_cast_Pair> = pair.as_pointer();
     field!(cpair, x).write(2);
-    assert!(({ { (*pair.borrow()).x } } == 2));
+    assert!(({ (*pair.borrow()).x } == 2));
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(

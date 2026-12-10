@@ -13,11 +13,11 @@ pub unsafe fn test_0() {
     let unstable: *mut i32 = &mut x;
     let read_only_unstable: *const i32 = &x;
     (*unstable) = 2;
-    assert!((({ (*read_only) }) == (2)));
-    assert!((({ (*read_only_unstable) }) == (2)));
-    assert!((({ read_only }) == ((&mut x as *mut i32).cast_const())));
-    assert!((({ unstable }) == (&mut x as *mut i32)));
-    assert!((({ read_only_unstable }) == ((&mut x as *mut i32).cast_const())));
+    assert!(((*read_only) == (2)));
+    assert!(((*read_only_unstable) == (2)));
+    assert!(((read_only) == ((&mut x as *mut i32).cast_const())));
+    assert!(((unstable) == (&mut x as *mut i32)));
+    assert!(((read_only_unstable) == ((&mut x as *mut i32).cast_const())));
 }
 pub unsafe fn which_1(_a0: *mut i32) -> i32 {
     return 1;

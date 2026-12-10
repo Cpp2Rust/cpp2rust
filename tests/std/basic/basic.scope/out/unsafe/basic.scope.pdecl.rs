@@ -10,14 +10,14 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut level: i32 = 5;
     {
-        let mut saved: i32 = { level };
-        let mut level: i32 = (({ saved }) + (1));
-        let mut next: i32 = (({ level }) + (1));
-        assert!((({ saved }) == (5)));
-        assert!((({ level }) == (6)));
-        assert!((({ next }) == (7)));
+        let mut saved: i32 = level;
+        let mut level: i32 = ((saved) + (1));
+        let mut next: i32 = ((level) + (1));
+        assert!(((saved) == (5)));
+        assert!(((level) == (6)));
+        assert!(((next) == (7)));
     }
-    assert!((({ level }) == (5)));
+    assert!(((level) == (5)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -42,12 +42,12 @@ pub unsafe fn test_1() {
             next: (&mut node as *mut p1_own_address_in_initializer_SelfLinked),
             value: 7,
         };
-        assert!((({ node.next }) == (&mut node as *mut p1_own_address_in_initializer_SelfLinked)));
-        assert!((({ node.next }) != ({ outer })));
-        assert!((({ (*{ node.next }).value }) == (7)));
+        assert!(((node.next) == (&mut node as *mut p1_own_address_in_initializer_SelfLinked)));
+        assert!(((node.next) != (outer)));
+        assert!((((*node.next).value) == (7)));
     }
-    assert!(({ node.next }).is_null());
-    assert!((({ node.value }) == (3)));
+    assert!((node.next).is_null());
+    assert!(((node.value) == (3)));
 }
 pub unsafe fn test_2() {
     let length: i32 = 2;
@@ -58,10 +58,10 @@ pub unsafe fn test_2() {
                 .wrapping_div((::std::mem::size_of::<i32>() as usize)))
                 == (2_usize))
         );
-        assert!((({ length[(0) as usize] }) == (7)));
-        assert!((({ length[(1) as usize] }) == (8)));
+        assert!(((length[(0) as usize]) == (7)));
+        assert!(((length[(1) as usize]) == (8)));
     }
-    assert!((({ length }) == (2)));
+    assert!(((length) == (2)));
 }
 pub unsafe fn test_3() {
     let limit: i32 = 12;
@@ -69,7 +69,7 @@ pub unsafe fn test_3() {
         assert!(((anon_4_limit as i32) == (13)));
         assert!(((anon_4_above as i32) == (14)));
     }
-    assert!((({ limit }) == (12)));
+    assert!(((limit) == (12)));
 }
 pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
@@ -85,7 +85,7 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
 impl p9_func_declared_before_function_body_RecordsConstructorName {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).name).write(c"RecordsConstructorName".as_ptr());
-        assert!((({ (*this).name }) == (c"RecordsConstructorName".as_ptr())));
+        assert!((((*this).name) == (c"RecordsConstructorName".as_ptr())));
     }
 }
 pub unsafe fn plain_function_5() -> *const libc::c_char {
@@ -98,7 +98,7 @@ pub unsafe fn test_6() {
         object,
         p9_func_declared_before_function_body_RecordsConstructorName::constructor_1()
     );
-    assert!(((libc::strcmp({ object.name }, c"RecordsConstructorName".as_ptr())) == (0)));
+    assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));
     let mut enclosing: *const libc::c_char = c"test".as_ptr();
     let mut lambda: FnPtr<fn() -> *const libc::c_char> =
         FnPtr::<fn() -> *const libc::c_char>::new(|| -> *const libc::c_char {
@@ -106,8 +106,8 @@ pub unsafe fn test_6() {
                 return c"operator()".as_ptr();
             }
         });
-    assert!(((lambda.call()) != ({ enclosing })));
-    assert!(((libc::strcmp({ enclosing }, c"test".as_ptr())) == (0)));
+    assert!(((lambda.call()) != (enclosing)));
+    assert!(((libc::strcmp(enclosing, c"test".as_ptr())) == (0)));
 }
 pub unsafe fn test_7() {
     let mut values: [i32; 3] = [2, 5, 9];
@@ -118,17 +118,17 @@ pub unsafe fn test_7() {
             values.as_mut_ptr(),
             values.as_mut_ptr().offset((3_i64) as isize),
         ) {
-            let mut values: i32 = { (*{ (*__begin1) }) };
+            let mut values: i32 = (*(*__begin1));
             values *= 2;
             steps.prefix_inc();
-            sum += { values };
+            sum += values;
         }
     }
-    assert!((({ steps }) == (3)));
-    assert!((({ sum }) == (32)));
-    assert!((({ values[(0) as usize] }) == (2)));
-    assert!((({ values[(1) as usize] }) == (5)));
-    assert!((({ values[(2) as usize] }) == (9)));
+    assert!(((steps) == (3)));
+    assert!(((sum) == (32)));
+    assert!(((values[(0) as usize]) == (2)));
+    assert!(((values[(1) as usize]) == (5)));
+    assert!(((values[(2) as usize]) == (9)));
 }
 pub fn main() {
     unsafe {

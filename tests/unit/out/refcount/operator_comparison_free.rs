@@ -26,36 +26,36 @@ operators!(
 operators!(
     S,
     i32,
-    is_less = |__lhs, __rhs| { ({ operator_lt_6((__lhs).clone(), { (__rhs.read()) },) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_6((__lhs).clone(), (__rhs.read()),) }) },
 );
 operators!(
     i32,
     S,
-    is_less = |__lhs, __rhs| { ({ operator_lt_7({ (__lhs.read()) }, (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_7((__lhs.read()), (__rhs).clone(),) }) },
 );
 pub fn operator_eq_0(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ { a.with(|__s| __s.v) } } == { { b.with(|__s| __s.v) } });
+    return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
 }
 pub fn operator_ne_1(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ { a.with(|__s| __s.v) } } != { { b.with(|__s| __s.v) } });
+    return ({ a.with(|__s| __s.v) } != { b.with(|__s| __s.v) });
 }
 pub fn operator_lt_2(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ { a.with(|__s| __s.v) } } < { { b.with(|__s| __s.v) } });
+    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 pub fn operator_gt_3(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ { a.with(|__s| __s.v) } } > { { b.with(|__s| __s.v) } });
+    return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
 pub fn operator_le_4(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ { a.with(|__s| __s.v) } } <= { { b.with(|__s| __s.v) } });
+    return ({ a.with(|__s| __s.v) } <= { b.with(|__s| __s.v) });
 }
 pub fn operator_ge_5(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ { a.with(|__s| __s.v) } } >= { { b.with(|__s| __s.v) } });
+    return ({ a.with(|__s| __s.v) } >= { b.with(|__s| __s.v) });
 }
 pub fn operator_lt_6(a: Ptr<S>, mut b: i32) -> bool {
-    return ({ { a.with(|__s| __s.v) } } < { { b } });
+    return ({ a.with(|__s| __s.v) } < { b });
 }
 pub fn operator_lt_7(mut a: i32, b: Ptr<S>) -> bool {
-    return ({ { a } } < { { b.with(|__s| __s.v) } });
+    return ({ a } < { b.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -97,16 +97,16 @@ operators!(
     },
 );
 pub fn operator_eq_8(mut a: V, mut b: V) -> bool {
-    return ({ a.v } == { b.v });
+    return (a.v == b.v);
 }
 pub fn operator_ne_9(mut a: V, mut b: V) -> bool {
-    return ({ a.v } != { b.v });
+    return (a.v != b.v);
 }
 pub fn operator_lt_10(mut a: V, mut b: V) -> bool {
-    return ({ a.v } < { b.v });
+    return (a.v < b.v);
 }
 pub fn operator_gt_11(mut a: V, mut b: V) -> bool {
-    return ({ a.v } > { b.v });
+    return (a.v > b.v);
 }
 pub fn main() {
     __cpp2rust_init_globals();

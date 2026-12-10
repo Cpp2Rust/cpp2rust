@@ -9,10 +9,10 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut twice: FnPtr<Generic> = lambda!(Generic, {}, |mut x: i32| -> i32 {
-        return (({ x }) * (2));
+        return ((x) * (2));
     });
     let mut n: i32 = 4;
-    assert!((({ n }) == (4)));
+    assert!(((n) == (4)));
     assert!(((twice.spec::<fn(i32) -> i32>(0).call(3,)) == (6)));
 }
 pub fn main() {

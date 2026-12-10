@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_expect_0() {
     let mut x: i32 = 42;
-    assert!((((({ x } == 42) as i32) as i64) != 0));
+    assert!(((((x == 42) as i32) as i64) != 0));
 }
 pub fn test_ctz_1() {
     assert!((8_u32.trailing_zeros() as i32 == 3));
@@ -41,15 +41,15 @@ pub fn test_clzl_8() {
 }
 pub fn test_inff_9() {
     let mut inf: f32 = f32::INFINITY;
-    assert!(({ inf } > 0_f32));
-    assert!(({ inf } == ({ inf } * 2_f32)));
-    assert!(((1_f32 / { inf }) == 0_f32));
+    assert!((inf > 0_f32));
+    assert!((inf == (inf * 2_f32)));
+    assert!(((1_f32 / inf) == 0_f32));
 }
 pub fn test_nanf_10() {
     let mut nan: f32 = f32::NAN;
-    assert!(({ nan } != { nan }));
-    assert!(!({ nan } < 0_f32));
-    assert!(!({ nan } > 0_f32));
+    assert!((nan != nan));
+    assert!(!(nan < 0_f32));
+    assert!(!(nan > 0_f32));
 }
 pub fn test_mul_overflow_long_11() {
     let r: Value<i64> = Rc::new(RefCell::new(0_i64));
@@ -60,7 +60,7 @@ pub fn test_mul_overflow_long_11() {
             ovf
         })
     );
-    assert!(({ ({ (*r.borrow()) } == 21_i64) }));
+    assert!(({ ((*r.borrow()) == 21_i64) }));
     assert!({
         let (val, ovf) = 9223372036854775807_i64.overflowing_mul(2_i64);
         (r.as_pointer()).write(val);
@@ -76,7 +76,7 @@ pub fn test_mul_overflow_long_long_12() {
             ovf
         })
     );
-    assert!(({ ({ (*r.borrow()) } == 1000000_i64) }));
+    assert!(({ ((*r.borrow()) == 1000000_i64) }));
     assert!({
         let (val, ovf) = 9223372036854775807_i64.overflowing_mul(2_i64);
         (r.as_pointer()).write(val);

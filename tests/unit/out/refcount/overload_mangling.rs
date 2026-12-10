@@ -13,11 +13,11 @@ pub fn inc_0(mut p: Ptr<i32>) {
 }
 pub fn add_1(mut p: Ptr<i32>, mut n: i32) {
     {
-        p.with_mut(|__v| *__v = *__v + { n })
+        p.with_mut(|__v| *__v = *__v + n)
     };
 }
 pub fn twice_2(mut n: i32) -> i32 {
-    return ({ n } * 2);
+    return (n * 2);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -26,16 +26,16 @@ pub fn twice_2(mut n: i32) -> i32 {
 pub struct Access_S_ {}
 impl Access_S_ {
     pub fn get_1(this: Ptr<Self>, mut p: Ptr<S>) -> i32 {
-        return { p.with(|__s| __s.base) };
+        return p.with(|__s| __s.base);
     }
     pub fn get_2(this: Ptr<Self>, mut p: Ptr<S>) -> i32 {
-        return ({ p.with(|__s| __s.base) } + 1);
+        return (p.with(|__s| __s.base) + 1);
     }
     pub fn ref_3(this: Ptr<Self>, r: Ptr<S>) -> i32 {
-        return ({ r.with(|__s| __s.base) } + 2);
+        return (r.with(|__s| __s.base) + 2);
     }
     pub fn ref_4(this: Ptr<Self>, r: Ptr<S>) -> i32 {
-        return ({ r.with(|__s| __s.base) } + 3);
+        return (r.with(|__s| __s.base) + 3);
     }
 }
 #[derive(TypeTraits)]
@@ -48,38 +48,37 @@ pub struct S {
 }
 impl S {
     pub fn plain_4(this: Ptr<Self>, mut x: i32) -> i32 {
-        return ({ this.with(|__s| __s.base) } + { x });
+        return (this.with(|__s| __s.base) + x);
     }
     pub fn plain_5(this: Ptr<Self>, mut x: i64) -> i32 {
-        return (({ this.with(|__s| __s.base) } + ({ x } as i32)) + 1);
+        return ((this.with(|__s| __s.base) + (x as i32)) + 1);
     }
     pub fn take_6(this: Ptr<Self>, x: Ptr<i32>) -> i32 {
-        return (({ { this.with(|__s| __s.base) } } + { { (x.read()) } }) + 1);
+        return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 1);
     }
     pub fn take_7(this: Ptr<Self>, x: Ptr<i32>) -> i32 {
-        return (({ { this.with(|__s| __s.base) } } + { { (x.read()) } }) + 2);
+        return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 2);
     }
     pub fn pick_8(this: Ptr<Self>, p: ParameterObject<(Value<i32>, Value<i32>)>) -> i32 {
         let p = p.as_pointer();
-        return ({ this.with(|__s| __s.base) } + { (*(*p.upgrade().deref()).0.borrow()) });
+        return (this.with(|__s| __s.base) + (*(*p.upgrade().deref()).0.borrow()));
     }
     pub fn pick_9(this: Ptr<Self>, p: ParameterObject<(Value<i32>, Value<i64>)>) -> i32 {
         let p = p.as_pointer();
-        return ({ this.with(|__s| __s.base) }
-            + (({ (*(*p.upgrade().deref()).1.borrow()) }) as i32));
+        return (this.with(|__s| __s.base) + ((*(*p.upgrade().deref()).1.borrow()) as i32));
     }
     pub fn apply_10(this: Ptr<Self>, mut f: FnPtr<fn(Ptr<i32>)>, x: i32) -> i32 {
         let x: Value<i32> = Rc::new(RefCell::new(x));
         ({ f.call((x.as_pointer())) });
-        return ({ this.with(|__s| __s.base) } + { (*x.borrow()) });
+        return (this.with(|__s| __s.base) + (*x.borrow()));
     }
     pub fn apply_11(this: Ptr<Self>, mut f: FnPtr<fn(Ptr<i32>, i32)>, x: i32) -> i32 {
         let x: Value<i32> = Rc::new(RefCell::new(x));
         ({ f.call((x.as_pointer()), 10) });
-        return ({ this.with(|__s| __s.base) } + { (*x.borrow()) });
+        return (this.with(|__s| __s.base) + (*x.borrow()));
     }
     pub fn apply_12(this: Ptr<Self>, mut f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-        return ({ { this.with(|__s| __s.base) } } + { ({ f.call({ x }) }) });
+        return ({ this.with(|__s| __s.base) } + { ({ f.call(x) }) });
     }
     pub fn combine_13(
         this: Ptr<Self>,
@@ -90,11 +89,9 @@ impl S {
     ) -> i32 {
         return ({
             ({
-                ({ { this.with(|__s| __s.base) } } + {
-                    (({ (*(*p.upgrade().deref()).1.borrow()) }) as i32)
-                })
-            } + { ({ f.call({ (q.read()) }) }) })
-        } + { ({ n } as i32) });
+                ({ this.with(|__s| __s.base) } + { ((*(*p.upgrade().deref()).1.borrow()) as i32) })
+            } + { ({ f.call((q.read())) }) })
+        } + { (n as i32) });
     }
     pub fn combine_14(
         this: Ptr<Self>,
@@ -103,28 +100,27 @@ impl S {
         mut q: Ptr<i32>,
         mut n: u64,
     ) -> i32 {
-        ({ f.call((q).clone(), ({ n } as i32)) });
-        return ({
-            ({ { this.with(|__s| __s.base) } } + { { (*(*p.upgrade().deref()).0.borrow()) } })
-        } + { { (q.read()) } });
+        ({ f.call((q).clone(), (n as i32)) });
+        return ({ ({ this.with(|__s| __s.base) } + { (*(*p.upgrade().deref()).0.borrow()) }) }
+            + { (q.read()) });
     }
     pub fn width_1_char(this: Ptr<Self>, mut x: i32) -> i32 {
-        return ({ this.with(|__s| __s.base) } + ({ x } * (::std::mem::size_of::<i8>() as i32)));
+        return (this.with(|__s| __s.base) + (x * (::std::mem::size_of::<i8>() as i32)));
     }
     pub fn width_1_int(this: Ptr<Self>, mut x: i32) -> i32 {
-        return ({ this.with(|__s| __s.base) } + ({ x } * (::std::mem::size_of::<i32>() as i32)));
+        return (this.with(|__s| __s.base) + (x * (::std::mem::size_of::<i32>() as i32)));
     }
     pub fn scale_2_2(this: Ptr<Self>, mut x: i32) -> i32 {
-        return ({ this.with(|__s| __s.base) } + ({ x } * 2));
+        return (this.with(|__s| __s.base) + (x * 2));
     }
     pub fn scale_2_3(this: Ptr<Self>, mut x: i32) -> i32 {
-        return ({ this.with(|__s| __s.base) } + ({ x } * 3));
+        return (this.with(|__s| __s.base) + (x * 3));
     }
     pub fn count_3(this: Ptr<Self>, mut x: i32) -> i32 {
-        return (({ this.with(|__s| __s.base) } + { x }) + (0 as i32));
+        return ((this.with(|__s| __s.base) + x) + (0 as i32));
     }
     pub fn count_3_int_long(this: Ptr<Self>, mut x: i32) -> i32 {
-        return (({ this.with(|__s| __s.base) } + { x }) + (2 as i32));
+        return ((this.with(|__s| __s.base) + x) + (2 as i32));
     }
 }
 #[derive(TypeTraits)]
@@ -233,7 +229,7 @@ fn main_0() -> i32 {
             }) == 107)
         )
     };
-    assert!(({ ({ (*z.borrow()) } == 6) }));
+    assert!(({ ((*z.borrow()) == 6) }));
     let a: Value<Access_S_> = Rc::new(RefCell::new(<Access_S_>::default()));
     let mut cs: Ptr<S> = (s.as_pointer());
     let cr: Ptr<S> = s.as_pointer();
@@ -242,7 +238,7 @@ fn main_0() -> i32 {
     assert!((({ Access_S_::ref_3(a.as_pointer(), s.as_pointer(),) }) == 102));
     assert!((({ Access_S_::ref_4(a.as_pointer(), (cr).clone(),) }) == 103));
     let mut b: Box_ = Box_ { v: 4 };
-    assert!(({ b.v } == 4));
+    assert!((b.v == 4));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

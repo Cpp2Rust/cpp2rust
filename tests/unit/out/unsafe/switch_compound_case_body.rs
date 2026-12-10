@@ -10,16 +10,16 @@ use std::rc::Rc;
 pub unsafe fn compound_case_body_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { { x } } {
+        match { x } {
             __v if __v == 1 => {
                 let mut y: i32 = 10;
                 let mut z: i32 = 20;
-                r = (({ y }) + ({ z }));
+                r = ((y) + (z));
                 break 'switch;
             }
             __v if __v == 2 => {
                 let mut y: i32 = 100;
-                r = (({ y }) - (1));
+                r = ((y) - (1));
                 break 'switch;
             }
             _ => {
@@ -28,7 +28,7 @@ pub unsafe fn compound_case_body_0(mut x: i32) -> i32 {
             }
         }
     };
-    return { r };
+    return r;
 }
 pub fn main() {
     unsafe {

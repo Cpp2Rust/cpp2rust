@@ -27,7 +27,7 @@ pub fn dispatch_0(option: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let mut result: i32 = 0;
     'switch: {
-        match { { (*option.borrow()) } } {
+        match { (*option.borrow()) } {
             __v if __v == (opt_OPT_STRING_OUT as i32) => {
                 let mut out: Ptr<Ptr<i8>> = (*ap.borrow_mut()).arg::<Ptr<Ptr<i8>>>();
                 out.write(Ptr::<i8>::from_string_literal(b"hello"));
@@ -41,7 +41,7 @@ pub fn dispatch_0(option: i32, __args: Box<[VaArg]>) -> i32 {
             }
             __v if __v == (opt_OPT_NODE as i32) => {
                 let mut n: Ptr<node> = (*ap.borrow_mut()).arg::<Ptr<node>>();
-                result = { n.with(|__s| __s.data) };
+                result = n.with(|__s| __s.data);
                 break 'switch;
             }
             __v if __v == (opt_OPT_NODE_OUT as i32) => {
@@ -53,7 +53,7 @@ pub fn dispatch_0(option: i32, __args: Box<[VaArg]>) -> i32 {
             _ => {}
         }
     };
-    return { result };
+    return result;
 }
 pub fn main() {
     __cpp2rust_init_globals();

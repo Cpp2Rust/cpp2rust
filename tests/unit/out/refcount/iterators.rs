@@ -37,7 +37,7 @@ fn main_0() -> i32 {
         ) {
             let c: Ptr<i8> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-            printf!(b"%c\n", ({ (c.read()) } as i32));
+            printf!(b"%c\n", ((c.read()) as i32));
         }
     }
     {
@@ -45,12 +45,10 @@ fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.decay()),
             RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
-            let mut c: i8 = {
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                    .as_pointer()
-                    .read())
-            };
-            printf!(b"%c\n", ({ c } as i32));
+            let mut c: i8 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read());
+            printf!(b"%c\n", (c as i32));
         }
     }
     object!(v, CxxVector<Ptr<i32>>, |v| {
@@ -73,7 +71,7 @@ fn main_0() -> i32 {
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                     .as_pointer()
                     .read());
-            printf!(b"%d\n", { (p.read()) });
+            printf!(b"%d\n", (p.read()));
         }
     }
     return 0;

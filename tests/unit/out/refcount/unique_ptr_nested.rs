@@ -53,25 +53,22 @@ fn main_0() -> i32 {
         )
         .with_mut(|__v| *__v = *__v + 5)
     };
-    let mut sum: i32 = ({
-        ({ (*o.borrow()).as_pointer() })
+    let mut sum: i32 = (({ (*o.borrow()).as_pointer() })
+        .with(|__s| __s.inner.clone())
+        .as_pointer()
+        .with(|__s| __s.x)
+        + ({ (*o.borrow()).as_pointer() })
             .with(|__s| __s.inner.clone())
             .as_pointer()
-            .with(|__s| __s.x)
-    } + {
-        ({ (*o.borrow()).as_pointer() })
-            .with(|__s| __s.inner.clone())
-            .as_pointer()
-            .with(|__s| __s.y)
-    });
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({ 100 })))));
+            .with(|__s| __s.y));
+    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(100)))));
     let _dtor_a =
         std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({ 0 })))));
+    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
     let _dtor_b =
         std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    ({ (*b.borrow()).as_pointer() }).write({ (({ (*a.borrow()).as_pointer() }).read()) });
-    assert!((({ sum } + { (({ (*b.borrow()).as_pointer() }).read()) }) == 135));
+    ({ (*b.borrow()).as_pointer() }).write((({ (*a.borrow()).as_pointer() }).read()));
+    assert!(((sum + (({ (*b.borrow()).as_pointer() }).read())) == 135));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

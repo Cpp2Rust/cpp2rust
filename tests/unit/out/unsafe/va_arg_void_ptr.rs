@@ -25,13 +25,13 @@ pub unsafe fn registry_update_0(
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
     'switch: {
-        match { ({ field } as u32) } {
+        match { (field as u32) } {
             __v if __v == ((field_FIELD_SLOT as i32) as u32) => {
-                (*{ r }).slot = ap.arg::<*mut ::libc::c_void>();
+                (*r).slot = ap.arg::<*mut ::libc::c_void>();
                 break 'switch;
             }
             __v if __v == ((field_FIELD_LEVEL as i32) as u32) => {
-                (*{ r }).level = ap.arg::<i64>();
+                (*r).level = ap.arg::<i64>();
                 break 'switch;
             }
             _ => {
@@ -40,7 +40,7 @@ pub unsafe fn registry_update_0(
             }
         }
     };
-    return { result };
+    return result;
 }
 pub fn main() {
     unsafe {
@@ -68,9 +68,9 @@ unsafe fn main_0() -> i32 {
             Box::new([(5_i64).into(),])
         )) == (0))
     );
-    assert!((({ r.slot }) == ((&mut payload as *mut i32) as *mut ::libc::c_void)));
-    assert!((({ (*({ r.slot } as *mut i32)) }) == (7)));
-    assert!((({ r.level }) == (5_i64)));
+    assert!(((r.slot) == ((&mut payload as *mut i32) as *mut ::libc::c_void)));
+    assert!(((*(r.slot as *mut i32)) == (7)));
+    assert!(((r.level) == (5_i64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

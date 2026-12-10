@@ -8,14 +8,14 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn fallthrough_into_block_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
-    switch!(match { x } {
+    switch!(match x {
         __v if __v == 1 => {
             r += 1;
         }
         __v if __v == 2 => {
             {
-                let mut tmp: i32 = ({ r } * 10);
-                r = ({ tmp } + 5);
+                let mut tmp: i32 = (r * 10);
+                r = (tmp + 5);
                 break;
             }
         }
@@ -24,7 +24,7 @@ pub fn fallthrough_into_block_0(mut x: i32) -> i32 {
             break;
         }
     });
-    return { r };
+    return r;
 }
 pub fn main() {
     __cpp2rust_init_globals();

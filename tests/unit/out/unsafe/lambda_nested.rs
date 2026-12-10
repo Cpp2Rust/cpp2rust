@@ -24,10 +24,10 @@ impl S {
                 let mut inner: FnPtr<fn(i32) -> i32> = lambda!(
                     {
                         let this_: *mut S = this_;
-                        let y: i32 = { y };
+                        let y: i32 = y;
                     },
                     |mut z: i32| -> i32 {
-                        return ((({ (*this_).v }) + ({ y })) + ({ z }));
+                        return ((((*this_).v) + (y)) + (z));
                     }
                 );
                 return inner.call(1);
@@ -51,11 +51,11 @@ unsafe fn main_0() -> i32 {
         |mut y: i32| -> i32 {
             let mut inner: FnPtr<fn(i32) -> i32> = lambda!(
                 {
-                    let x: *mut i32 = { x };
-                    let y: i32 = { y };
+                    let x: *mut i32 = x;
+                    let y: i32 = y;
                 },
                 |mut z: i32| -> i32 {
-                    return ((({ (*x) }) + ({ y })) + ({ z }));
+                    return (((*x) + (y)) + (z));
                 }
             );
             return inner.call(1);

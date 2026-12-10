@@ -12,7 +12,7 @@ pub const anon_0_ALPHA: anon_0 = 7;
 pub unsafe fn a_value_1() -> i32 {
     let mut x: i32 = 0;
     x |= (anon_0_ALPHA as i32);
-    return { x };
+    return x;
 }
 pub fn main() {
     unsafe {
@@ -30,6 +30,6 @@ pub const anon_3_BETA: anon_3 = 9;
 pub unsafe fn b_value_2() -> i32 {
     let mut x: i32 = 0;
     x |= (anon_3_BETA as i32);
-    return { x };
+    return x;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

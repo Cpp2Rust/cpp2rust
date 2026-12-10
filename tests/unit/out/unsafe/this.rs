@@ -20,24 +20,24 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut a: i32) {
-        (&raw mut (*this).a_).write({ a });
+        (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut a: i32, other: Pointer<S>) {
         let mut other = (other.as_ptr() as *mut S);
-        (&raw mut (*this).a_).write({ a });
+        (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
-        if ((this) == ({ other })) {
+        if ((this) == (other)) {
             (*this).self__ = std::ptr::null_mut();
         } else {
-            (*this).self__ = { other };
+            (*this).self__ = other;
         }
     }
     pub unsafe fn constructor_3(this: *mut Self, mut a: i32, other: Pointer<Const<S>>) {
         let mut other = (other.as_ptr() as *const S);
-        (&raw mut (*this).a_).write({ a });
+        (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
-        if (((this).cast_const()) == ({ other })) {
+        if (((this).cast_const()) == (other)) {
             (*this).self__ = std::ptr::null_mut();
         }
     }
@@ -52,10 +52,10 @@ impl S {
         return &mut (*this);
     }
     pub unsafe fn set_from_this(this: *mut Self) {
-        (*this).a_ = (({ (*this).a_ }) + (1));
+        (*this).a_ = (((*this).a_) + (1));
     }
     pub unsafe fn get(this: *mut Self) -> i32 {
-        return { (*this).a_ };
+        return (*this).a_;
     }
     pub unsafe fn twice(this: *mut Self) -> i32 {
         return ((S::get(this)) * (2));
@@ -70,7 +70,7 @@ impl S {
         return &(*this);
     }
     pub unsafe fn is(this: *const Self, mut o: *const S) -> bool {
-        return (({ o }) == (this));
+        return ((o) == (this));
     }
     pub unsafe fn destroy(this: *mut Self) {
         {
@@ -88,24 +88,24 @@ impl S {
         };
     }
     pub unsafe fn copy_if_different_const(this: *mut Self, mut other: *const S) -> bool {
-        if (((this).cast_const()) == ({ other })) {
+        if (((this).cast_const()) == (other)) {
             return false;
         }
-        (*this).a_ = { (*{ other }).a_ };
-        (*this).self__ = { (*{ other }).self__ };
+        (*this).a_ = (*other).a_;
+        (*this).self__ = (*other).self__;
         return true;
     }
     pub unsafe fn copy_if_different(this: *mut Self, mut other: *mut S) -> bool {
-        if ((this) == ({ other })) {
+        if ((this) == (other)) {
             return false;
         }
-        (*this).a_ = { (*{ other }).a_ };
-        (*this).self__ = { (*{ other }).self__ };
+        (*this).a_ = (*other).a_;
+        (*this).self__ = (*other).self__;
         return true;
     }
 }
 pub unsafe fn bump_0(mut p: *mut S) {
-    (*{ p }).a_.postfix_inc();
+    (*p).a_.postfix_inc();
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -117,7 +117,7 @@ pub struct D {
 }
 impl D {
     pub unsafe fn constructor_1(this: *mut Self, mut a: i32) {
-        (&raw mut (*this).a_).write({ a });
+        (&raw mut (*this).a_).write(a);
         (*this).a_ *= 2;
     }
 }
@@ -131,25 +131,25 @@ unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
     let ref_: *mut S = S::returns_this_reference(&raw mut s);
     (*ref_).a_.postfix_inc();
-    assert!((({ s.a_ }) == (2)));
+    assert!(((s.a_) == (2)));
     let mut ptr: *mut S = S::returns_this_pointer(&raw mut s);
-    (*{ ptr }).a_.postfix_inc();
-    assert!((({ s.a_ }) == (3)));
+    (*ptr).a_.postfix_inc();
+    assert!(((s.a_) == (3)));
     S::inc(&raw mut (*S::inc(&raw mut (*S::inc(&raw mut s)))));
-    assert!((({ s.a_ }) == (6)));
+    assert!(((s.a_) == (6)));
     S::set_from_this(&raw mut s);
-    assert!((({ s.a_ }) == (7)));
+    assert!(((s.a_) == (7)));
     assert!(((S::twice(&raw mut s,)) == (14)));
     S::link(&raw mut s);
-    assert!((({ s.self__ }) == (&mut s as *mut S)));
-    (*{ s.self__ }).a_.postfix_inc();
-    assert!((({ s.a_ }) == (8)));
+    assert!(((s.self__) == (&mut s as *mut S)));
+    (*s.self__).a_.postfix_inc();
+    assert!(((s.a_) == (8)));
     S::bump_me(&raw mut s);
-    assert!((({ s.a_ }) == (9)));
+    assert!(((s.a_) == (9)));
     object!(d, D::constructor_1(3));
-    assert!((({ d.a_ }) == (6)));
+    assert!(((d.a_) == (6)));
     let cr: *const S = S::cref(&raw const s);
-    assert!((({ (*cr).a_ }) == (9)));
+    assert!((((*cr).a_) == (9)));
     object!(t, S::constructor_1(0));
     assert!(
         ({
@@ -163,11 +163,11 @@ unsafe fn main_0() -> i32 {
         S::constructor_1(__p, 1);
         __p
     };
-    let mut q: *mut S = S::returns_this_pointer(&raw mut (*{ p }));
-    (*{ q }).a_.postfix_inc();
-    assert!((({ (*{ p }).a_ }) == (2)));
+    let mut q: *mut S = S::returns_this_pointer(&raw mut (*p));
+    (*q).a_.postfix_inc();
+    assert!((((*p).a_) == (2)));
     {
-        let __p = { p };
+        let __p = p;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }
@@ -177,10 +177,10 @@ unsafe fn main_0() -> i32 {
         S::constructor_1(__p, 5);
         __p
     };
-    S::destroy(&raw mut (*{ h }));
+    S::destroy(&raw mut (*h));
     S::reset(&raw mut s);
-    assert!((({ s.a_ }) == (0)));
-    assert!(({ s.self__ }).is_null());
+    assert!(((s.a_) == (0)));
+    assert!((s.self__).is_null());
     assert!(
         ((({
             let _other: *mut S = (&mut s as *mut S);
@@ -197,16 +197,16 @@ unsafe fn main_0() -> i32 {
     );
     object!(other, S::constructor_1(22));
     assert!(((S::copy_if_different(&raw mut s, (&mut other as *mut S),) as i32) == (true as i32)));
-    assert!((({ s.a_ }) == ({ other.a_ })));
-    assert!((({ s.self__ }) == ({ other.self__ })));
+    assert!(((s.a_) == (other.a_)));
+    assert!(((s.self__) == (other.self__)));
     object!(u, S::constructor_2(1, Pointer::bind((&mut s as *mut S))));
-    assert!((({ u.self__ }) == (&mut s as *mut S)));
+    assert!(((u.self__) == (&mut s as *mut S)));
     object!(s_const, S::constructor_1(100));
     object!(
         u1,
         S::constructor_3(1, Pointer::bind((&s_const as *const S)))
     );
-    assert!(({ u1.self__ }).is_null());
+    assert!((u1.self__).is_null());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

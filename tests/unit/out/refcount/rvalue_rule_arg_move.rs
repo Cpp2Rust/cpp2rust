@@ -27,16 +27,16 @@ pub struct Elem {
 }
 impl Elem {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write({ v });
+        field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
         let o = o.as_pointer();
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Elem>) {
         let o = o.as_pointer();
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -81,19 +81,18 @@ fn main_0() -> i32 {
         },
         (b.as_pointer()).bind_lvalue_const(),
     );
-    let mut ok: bool = ((({ copies_0.with(|rc| *rc.borrow()) } == 1)
-        && ({ moves_1.with(|rc| *rc.borrow()) } == 1))
-        && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) }
-            == 1))
-        && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) } == 2);
+    let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
+        && (moves_1.with(|rc| *rc.borrow()) == 1))
+        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1))
+        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 2);
     let mut pa: Ptr<Elem> = (a.as_pointer());
     printf!(
         b"%d %d %d\n",
-        { copies_0.with(|rc| *rc.borrow()) },
-        { moves_1.with(|rc| *rc.borrow()) },
-        { pa.with(|__s| __s.v) }
+        copies_0.with(|rc| *rc.borrow()),
+        moves_1.with(|rc| *rc.borrow()),
+        pa.with(|__s| __s.v)
     );
-    return if { ok } { 0 } else { 1 };
+    return if ok { 0 } else { 1 };
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

@@ -16,85 +16,84 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_add_1(this: *mut Self, mut a: i32) -> i32 {
-        return (({ (*this).v }) + ({ a }));
+        return (((*this).v) + (a));
     }
     pub unsafe fn operator_add_2(this: *const Self, mut a: i32) -> i32 {
-        return ((({ (*this).v }) + ({ a })) + (1));
+        return ((((*this).v) + (a)) + (1));
     }
     pub unsafe fn operator_add_3(this: *mut Self, mut a: i32) -> i32 {
-        return ((({ (*this).v }) + ({ a })) + (2));
+        return ((((*this).v) + (a)) + (2));
     }
     pub unsafe fn operator_sub_4(this: *mut Self, mut a: i32) -> i32 {
-        return (({ (*this).v }) - ({ a }));
+        return (((*this).v) - (a));
     }
     pub unsafe fn operator_sub_5(this: *mut Self, mut a: i32) -> i32 {
-        return ((({ (*this).v }) - ({ a })) - (1));
+        return ((((*this).v) - (a)) - (1));
     }
     pub unsafe fn operator_mul_6(this: *const Self, mut a: i32) -> i32 {
-        return (({ (*this).v }) * ({ a }));
+        return (((*this).v) * (a));
     }
     pub unsafe fn operator_mul_7(this: *const Self, mut a: i32) -> i32 {
-        return ((({ (*this).v }) * ({ a })) * (2));
+        return ((((*this).v) * (a)) * (2));
     }
     pub unsafe fn operator_index_8(this: *mut Self, mut i: i32) -> i32 {
-        return (({ (*this).v }) + ({ i }));
+        return (((*this).v) + (i));
     }
     pub unsafe fn operator_index_9(this: *const Self, mut i: i32) -> i32 {
-        return ((({ (*this).v }) + ({ i })) + (100));
+        return ((((*this).v) + (i)) + (100));
     }
 }
 operators!(
     S,
     i32,
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_6(&raw const (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_mul_6(&raw const (*__lhs), (*__rhs)));
     },
     addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_add_2(&raw const (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_add_2(&raw const (*__lhs), (*__rhs)));
     },
-    subscripting =
-        |__lhs, __rhs| -> i32 { S::operator_index_9(&raw const (*__lhs), { (*__rhs) },) },
+    subscripting = |__lhs, __rhs| -> i32 { S::operator_index_9(&raw const (*__lhs), (*__rhs),) },
 );
 operators!(
     S,
     i32,
     multiplication = |__return, __lhs: RvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(S::operator_mul_7(&(*__lhs), { (*__rhs) }));
+        __return.write(S::operator_mul_7(&(*__lhs), (*__rhs)));
     },
 );
 operators!(
     S,
     i32,
     addition = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(S::operator_add_1(&raw mut (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_add_1(&raw mut (*__lhs), (*__rhs)));
     },
 );
 operators!(
     S,
     i32,
     addition = |__return, __lhs: LvalueRef<Volatile<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(S::operator_add_3(&raw mut (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_add_3(&raw mut (*__lhs), (*__rhs)));
     },
 );
 operators!(
     S,
     i32,
     subtraction = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(S::operator_sub_4(&raw mut (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_sub_4(&raw mut (*__lhs), (*__rhs)));
     },
 );
 operators!(
     S,
     i32,
     subtraction = |__return, __lhs: RvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(S::operator_sub_5(&mut (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_sub_5(&mut (*__lhs), (*__rhs)));
     },
 );
 operators!(
     S,
     i32,
     subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        S::operator_index_8(&raw mut (*__lhs), { (*__rhs) })
+        S::operator_index_8(&raw mut (*__lhs), (*__rhs))
     },
 );
 pub fn main() {

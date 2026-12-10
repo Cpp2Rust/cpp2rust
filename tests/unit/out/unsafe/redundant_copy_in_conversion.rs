@@ -25,7 +25,7 @@ pub unsafe fn sink_0(mut it: BidirectionalIterator<(i32, i32)>) -> i32 {
             .bind_lvalue_const(),
         )
     } {
-        { (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1 }
+        (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
     } else {
         0
     };
@@ -76,7 +76,7 @@ unsafe fn main_0() -> i32 {
     } else {
         1
     };
-    assert!((({ r }) == (2)));
+    assert!(((r) == (2)));
     object!(values, CxxVector<u32>, |values| Constructor::constructor(
         (values),
         (
@@ -95,8 +95,7 @@ unsafe fn main_0() -> i32 {
         CopyConstructible::copy_constructor((const_middle), (&mut middle).bind_lvalue_const())
     });
     assert!(
-        (({ (*Indirection::indirection((&mut const_middle).bind_lvalue_const()).as_ptr()) })
-            == (8_u32))
+        ((*Indirection::indirection((&mut const_middle).bind_lvalue_const()).as_ptr()) == (8_u32))
     );
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut const_middle).bind_lvalue_const(),

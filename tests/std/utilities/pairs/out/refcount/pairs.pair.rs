@@ -24,10 +24,10 @@ pub fn test_0() {
             (*source.borrow()).1.as_pointer().bind_rvalue(),
         );
     });
-    assert!(({ (({ (*(*target.borrow()).0.borrow()).as_pointer() }).read()) } == 1));
-    assert!(({ ({ (*(*target.borrow()).1.borrow()) } == 2) }));
+    assert!(((({ (*(*target.borrow()).0.borrow()).as_pointer() }).read()) == 1));
+    assert!(({ ((*(*target.borrow()).1.borrow()) == 2) }));
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
-    assert!(({ ({ (*(*source.borrow()).1.borrow()) } == 2) }));
+    assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
 pub fn test_1() {
     let owner: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(3).to_owned_opt()));
@@ -40,8 +40,8 @@ pub fn test_1() {
     let _dtor_moved =
         std::mem::DropGuard::new(moved.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ (*owner.borrow()).as_pointer() }).is_null());
-    assert!(({ (({ (*(*moved.borrow()).0.borrow()).as_pointer() }).read()) } == 3));
-    assert!(({ ({ (*(*moved.borrow()).1.borrow()) } == 1) }));
+    assert!(((({ (*(*moved.borrow()).0.borrow()).as_pointer() }).read()) == 3));
+    assert!(({ ((*(*moved.borrow()).1.borrow()) == 1) }));
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
         __bytes.push(0);
@@ -85,13 +85,12 @@ pub fn test_1() {
     assert!((CxxVector::size((values.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
         (CxxVector::size(({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const()) == 2_usize)
-            && ({
-                (CxxVector::element(
-                    ({ (*copied.borrow()).0.as_pointer() }).bind_lvalue(),
-                    1_usize,
-                )
-                .read())
-            } == 7)
+            && ((CxxVector::element(
+                ({ (*copied.borrow()).0.as_pointer() }).bind_lvalue(),
+                1_usize
+            )
+            .read())
+                == 7)
     );
     let referent: Value<i32> = Rc::new(RefCell::new(5));
     let bound: Value<(Value<LvalueRef<Const<i32>>>, Value<i8>)> = Rc::new(RefCell::new((
@@ -99,13 +98,13 @@ pub fn test_1() {
         Rc::new(RefCell::new(('c' as i8))),
     )));
     (*referent.borrow_mut()) = 6;
-    assert!(({ ({ ((*bound.borrow()).0.borrow().as_pointer().read()) } == 6) }));
+    assert!(({ (((*bound.borrow()).0.borrow().as_pointer().read()) == 6) }));
     assert!(
         ({
             ({ ((*bound.borrow()).0.borrow().as_pointer()).clone() } == { (referent.as_pointer()) })
         })
     );
-    assert!(({ ((({ (*(*bound.borrow()).1.borrow()) }) as i32) == (('c' as i8) as i32)) }));
+    assert!(({ (((*(*bound.borrow()).1.borrow()) as i32) == (('c' as i8) as i32)) }));
 }
 pub fn test_2() {
     let source: Value<(Value<i32>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
@@ -125,7 +124,7 @@ pub fn test_2() {
                     (converted.clone()).with(|__p| __p.0.as_pointer()),
                     ((*source.borrow()).0.as_pointer(),),
                 );
-                __return.write(({ (__arg0.read()) } as i64));
+                __return.write(((__arg0.read()) as i64));
             };
             {
                 let (__return, (__arg0,)) = (
@@ -136,9 +135,9 @@ pub fn test_2() {
             };
         }
     );
-    assert!(({ ({ (*(*converted.borrow()).0.borrow()) } == 0_i64) }));
+    assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
     assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
-    assert!(({ (({ (*(*converted.borrow()).1.borrow()).as_pointer() }).read()) } == 81));
+    assert!(((({ (*(*converted.borrow()).1.borrow()).as_pointer() }).read()) == 81));
     assert!(({ (*(*source.borrow()).1.borrow()).as_pointer() }).is_null());
 }
 pub fn test_3() {
@@ -163,7 +162,7 @@ pub fn test_3() {
                 (*target.borrow()).0.as_pointer(),
                 (*source.borrow()).0.as_pointer(),
             );
-            __lhs.write(({ (__arg0.read()) } as i64));
+            __lhs.write(((__arg0.read()) as i64));
         };
         {
             let (__lhs, __arg0) = (
@@ -175,9 +174,9 @@ pub fn test_3() {
             });
         };
     };
-    assert!(({ ({ (*(*target.borrow()).0.borrow()) } == 4_i64) }));
+    assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
     assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
-    assert!(({ (({ (*(*target.borrow()).1.borrow()).as_pointer() }).read()) } == 9));
+    assert!(((({ (*(*target.borrow()).1.borrow()).as_pointer() }).read()) == 9));
     assert!(({ (*(*source.borrow()).1.borrow()).as_pointer() }).is_null());
 }
 pub fn test_4() {
@@ -264,7 +263,7 @@ pub fn test_4() {
         (b.as_pointer()).bind_lvalue_const(),
         (c.as_pointer()).bind_lvalue_const(),
     ));
-    assert!({ ordered });
+    assert!(ordered);
 }
 pub fn test_5() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
@@ -281,11 +280,11 @@ pub fn test_5() {
         assign!((*to_x.borrow()).0 = (*to_y.borrow()).0);
         assign!((*to_x.borrow()).1 = (*to_y.borrow()).1);
     };
-    assert!(({ ({ (*x.borrow()) } == 2) }));
+    assert!(({ ((*x.borrow()) == 2) }));
     assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) }));
-    assert!(({ ({ (*(*to_x.borrow()).1.borrow()) } == 5) }));
+    assert!(({ ((*(*to_x.borrow()).1.borrow()) == 5) }));
     (*y.borrow_mut()) = 9;
-    assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer().read()) } == 2) }));
+    assert!(({ (((*to_x.borrow()).0.borrow().as_pointer().read()) == 2) }));
     let u: Value<i32> = Rc::new(RefCell::new(1));
     let v: Value<i32> = Rc::new(RefCell::new(2));
     let at_u: Value<(Value<Ptr<i32>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -300,7 +299,7 @@ pub fn test_5() {
         assign!((*at_u.borrow()).0 = (*at_v.borrow()).0);
         assign!((*at_u.borrow()).1 = (*at_v.borrow()).1);
     };
-    assert!(({ ({ (*u.borrow()) } == 1) }));
+    assert!(({ ((*u.borrow()) == 1) }));
     assert!(({ ({ (*(*at_u.borrow()).0.borrow()).clone() } == { (v.as_pointer()) }) }));
 }
 pub fn test_6() {
@@ -318,8 +317,8 @@ pub fn test_6() {
         assign!((*to_x.borrow()).0 = RvalueRef((*to_y.borrow()).0));
         assign!((*to_x.borrow()).1 = RvalueRef((*to_y.borrow()).1));
     };
-    assert!(({ ({ (*x.borrow()) } == 2) }));
-    assert!(({ ({ (*y.borrow()) } == 2) }));
+    assert!(({ ((*x.borrow()) == 2) }));
+    assert!(({ ((*y.borrow()) == 2) }));
     assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) }));
 }
 pub fn test_7() {
@@ -364,9 +363,9 @@ pub fn test_8() {
     ({ (*to_x.borrow()).get_value::<0>().as_pointer() })
         .with(|__r| __r.as_pointer())
         .write(7);
-    assert!(({ ({ (*x.borrow()) } == 7) }));
+    assert!(({ ((*x.borrow()) == 7) }));
     ({ (*to_x.borrow()).get_value::<1>().as_pointer() }).write(3);
-    assert!(({ ({ (*(*to_x.borrow()).1.borrow()) } == 3) }));
+    assert!(({ ((*(*to_x.borrow()).1.borrow()) == 3) }));
 }
 pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
@@ -375,7 +374,7 @@ pub fn test_9() {
         Rc::new(RefCell::new(0)),
     )));
     (*x.borrow_mut()) = 5;
-    assert!(({ ({ ((*read_only.borrow()).0.borrow().as_pointer().read()) } == 5) }));
+    assert!(({ (((*read_only.borrow()).0.borrow().as_pointer().read()) == 5) }));
     assert!(
         ({ ({ ((*read_only.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) })
     );
@@ -387,7 +386,7 @@ pub fn test_10() {
         Rc::new(RefCell::new(0)),
     )));
     (*owned.borrow()).0.borrow().as_pointer().write(7);
-    assert!(({ ({ (*x.borrow()) } == 7) }));
+    assert!(({ ((*x.borrow()) == 7) }));
     assert!(
         ({ ({ ((*owned.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) })
     );
@@ -405,7 +404,7 @@ pub fn test_10() {
         assign!((*to_a.borrow()).0 = RvalueRef((*to_b.borrow()).0));
         assign!((*to_a.borrow()).1 = RvalueRef((*to_b.borrow()).1));
     };
-    assert!(({ ({ (*a.borrow()) } == 2) }));
+    assert!(({ ((*a.borrow()) == 2) }));
     assert!(({ ({ ((*to_a.borrow()).0.borrow().as_pointer()).clone() } == { (a.as_pointer()) }) }));
 }
 pub fn main() {

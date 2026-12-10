@@ -21,11 +21,9 @@ pub struct p1_default_member_initializer_names_object_Holder {
 impl p1_default_member_initializer_names_object_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
-        field!(this, value).write({ value });
+        field!(this, value).write(value);
         assert!((this.with(|__s| __s.self_.clone()) == this));
-        assert!(
-            ({ { this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } } == { { value } })
-        );
+        assert!(({ this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
     }
 }
 pub fn test_0() {
@@ -33,7 +31,7 @@ pub fn test_0() {
         holder,
         p1_default_member_initializer_names_object_Holder::constructor_1(4)
     );
-    assert!(({ { (*holder.borrow()).value } } == 4));
+    assert!(({ (*holder.borrow()).value } == 4));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -50,12 +48,12 @@ pub struct p1_mem_initializer_names_object_Holder {
 impl p1_mem_initializer_names_object_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
-        field!(this, value).write({ value });
+        field!(this, value).write(value);
         assert!((this.with(|__s| __s.self_.clone()) == this));
         {
             field!(this.with(|__s| __s.self_.clone()), value).with_mut(|__v| *__v = *__v + 1)
         };
-        assert!(({ this.with(|__s| __s.value) } == ({ value } + 1)));
+        assert!((this.with(|__s| __s.value) == (value + 1)));
     }
 }
 pub fn test_1() {
@@ -63,7 +61,7 @@ pub fn test_1() {
         holder,
         p1_mem_initializer_names_object_Holder::constructor_1(4)
     );
-    assert!(({ { (*holder.borrow()).value } } == 5));
+    assert!(({ (*holder.borrow()).value } == 5));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -82,7 +80,7 @@ impl p1_this_is_a_copy_of_the_pointer_Node {
         cursor: Ptr<Ptr<p1_this_is_a_copy_of_the_pointer_Node>>,
     ) -> i32 {
         cursor.write(this.with(|__s| __s.next.clone()));
-        return { this.with(|__s| __s.value) };
+        return this.with(|__s| __s.value);
     }
 }
 pub fn test_2() {

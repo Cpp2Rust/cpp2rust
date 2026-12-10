@@ -32,22 +32,19 @@ fn main_0() -> i32 {
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut e1: i32 = {
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                    .as_pointer()
-                    .read())
-            };
+            let mut e1: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read());
             {
                 'loop_: for __begin2 in Iterator::new(
                     CxxVector::begin((v.as_pointer()).bind_lvalue()),
                     CxxVector::end((v.as_pointer()).bind_lvalue()),
                 ) {
-                    let mut e2: i32 = {
+                    let mut e2: i32 =
                         (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer()
-                            .read())
-                    };
-                    square += ({ e1 } * { e2 });
+                            .read());
+                    square += (e1 * e2);
                 }
             }
         }
@@ -67,7 +64,7 @@ fn main_0() -> i32 {
                     let e2: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += ({ { (e1.read()) } } * { { (e2.read()) } });
+                    square += ({ (e1.read()) } * { (e2.read()) });
                 }
             }
         }
@@ -87,7 +84,7 @@ fn main_0() -> i32 {
                     let e2: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += ({ { (e1.read()) } } * { { (e2.read()) } });
+                    square += ({ (e1.read()) } * { (e2.read()) });
                 }
             }
         }
@@ -107,7 +104,7 @@ fn main_0() -> i32 {
                     let e2: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += ({ { (e1.read()) } } * { { (e2.read()) } });
+                    square += ({ (e1.read()) } * { (e2.read()) });
                 }
             }
         }
@@ -151,12 +148,12 @@ fn main_0() -> i32 {
                     let col: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer();
-                    square += { (col.read()) };
+                    square += (col.read());
                 }
             }
         }
     }
-    assert!(({ square } == 144));
+    assert!((square == 144));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

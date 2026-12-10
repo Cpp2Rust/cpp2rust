@@ -69,7 +69,7 @@ pub fn test_fputc_fputs_0() {
         (libcc2rs::c_fread(
             (buf.decay().offset((1) as isize)).to_any(),
             1_usize,
-            ({ ({ (*buf.borrow())[(0) as usize] } as usize) }),
+            ({ ((*buf.borrow())[(0) as usize] as usize) }),
             (fp).clone()
         ) == 2_usize)
     );
@@ -405,7 +405,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
             }
         } == { buf.decay() })
     );
-    assert!(({ (({ (*buf.borrow())[(0) as usize] } as i32) == ('\0' as i32)) }));
+    assert!(({ (((*buf.borrow())[(0) as usize] as i32) == ('\0' as i32)) }));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"x")
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())

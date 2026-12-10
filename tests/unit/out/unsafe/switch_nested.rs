@@ -10,10 +10,10 @@ use std::rc::Rc;
 pub unsafe fn nested_0(mut a: i32, mut b: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { { a } } {
+        match { a } {
             __v if __v == 1 => {
                 'switch: {
-                    match { { b } } {
+                    match { b } {
                         __v if __v == 10 => {
                             r = 11;
                             break 'switch;
@@ -41,7 +41,7 @@ pub unsafe fn nested_0(mut a: i32, mut b: i32) -> i32 {
             }
         }
     };
-    return { r };
+    return r;
 }
 pub fn main() {
     unsafe {

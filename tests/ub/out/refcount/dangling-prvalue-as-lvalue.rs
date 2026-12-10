@@ -40,6 +40,6 @@ fn main_0() -> i32 {
         })
     };
     CxxVector::clear((v.as_pointer()).bind_lvalue());
-    return { (b.read()) };
+    return (b.read());
 }
 pub fn __cpp2rust_init_globals() {}

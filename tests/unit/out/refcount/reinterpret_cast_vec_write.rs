@@ -24,16 +24,15 @@ fn main_0() -> i32 {
     );
     let mut bytes: Ptr<u8> =
         CxxVector::data((vec_.as_pointer()).bind_lvalue()).reinterpret_cast::<u8>();
-    assert!((({ (elem!(bytes, 0).read()) } as i32) == 1));
-    assert!((({ (elem!(bytes, 1).read()) } as i32) == 2));
-    assert!((({ (elem!(bytes, 2).read()) } as i32) == 3));
-    assert!((({ (elem!(bytes, 3).read()) } as i32) == 4));
-    assert!((({ (elem!(bytes, 4).read()) } as i32) == 5));
-    assert!((({ (elem!(bytes, 7).read()) } as i32) == 8));
+    assert!((((elem!(bytes, 0).read()) as i32) == 1));
+    assert!((((elem!(bytes, 1).read()) as i32) == 2));
+    assert!((((elem!(bytes, 2).read()) as i32) == 3));
+    assert!((((elem!(bytes, 3).read()) as i32) == 4));
+    assert!((((elem!(bytes, 4).read()) as i32) == 5));
+    assert!((((elem!(bytes, 7).read()) as i32) == 8));
     elem!(bytes, 4).write(255_u8);
     assert!(
-        ({ (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) }
-            == 134678271_u32)
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) == 134678271_u32)
     );
     return 0;
 }

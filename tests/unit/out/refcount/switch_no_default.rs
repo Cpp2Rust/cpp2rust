@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn no_default_0(mut x: i32) -> i32 {
     let mut r: i32 = -1_i32;
     'switch: {
-        match { { x } } {
+        match { x } {
             __v if __v == 7 => {
                 r = 1;
                 break 'switch;
@@ -21,7 +21,7 @@ pub fn no_default_0(mut x: i32) -> i32 {
             _ => {}
         }
     };
-    return { r };
+    return r;
 }
 pub fn main() {
     __cpp2rust_init_globals();

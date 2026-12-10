@@ -19,11 +19,11 @@ pub struct p1_3_not_equal_Meters {
 }
 impl p1_3_not_equal_Meters {
     pub fn operator_eq(this: Ptr<Self>, other: Ptr<p1_3_not_equal_Meters>) -> bool {
-        return ({ { this.with(|__s| __s.value) } } == { { other.with(|__s| __s.value) } });
+        return ({ this.with(|__s| __s.value) } == { other.with(|__s| __s.value) });
     }
     pub fn operator_ne(this: Ptr<Self>, other: Ptr<p1_3_not_equal_Meters>) -> bool {
         (*not_equal_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ { this.with(|__s| __s.value) } } != { { other.with(|__s| __s.value) } });
+        return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
 operators!(
@@ -47,7 +47,7 @@ pub fn test_1() {
         !({ p1_3_not_equal_Meters::operator_ne(three.as_pointer(), also_three.as_pointer(),) })
     );
     assert!(({ p1_3_not_equal_Meters::operator_ne(three.as_pointer(), four.as_pointer(),) }));
-    assert!(({ not_equal_calls_0.with(|rc| *rc.borrow()) } == 2));
+    assert!((not_equal_calls_0.with(|rc| *rc.borrow()) == 2));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -59,7 +59,7 @@ pub struct p1_2_reversed_operands_Meters {
 }
 impl p1_2_reversed_operands_Meters {
     pub fn operator_eq(this: Ptr<Self>, other: Ptr<i32>) -> bool {
-        return ({ { this.with(|__s| __s.value) } } == { { (other.read()) } });
+        return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
 operators!(
@@ -132,7 +132,7 @@ pub struct p1_different_types_Meters {
 }
 impl p1_different_types_Meters {
     pub fn operator_eq(this: Ptr<Self>, other: Ptr<i32>) -> bool {
-        return ({ { this.with(|__s| __s.value) } } == { { (other.read()) } });
+        return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
 operators!(
@@ -213,11 +213,10 @@ pub fn test_3() {
         .bind_lvalue_const()
     ));
     assert!(
-        ({
-            Indirection::indirection((found.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .with(|__s| __s.value)
-        } == 2)
+        (Indirection::indirection((found.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .with(|__s| __s.value)
+            == 2)
     );
     {
         temporary!(__tmp_6: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -273,7 +272,7 @@ pub struct p1_not_equal_only_Code {
 }
 impl p1_not_equal_only_Code {
     pub fn operator_ne(this: Ptr<Self>, other: Ptr<p1_not_equal_only_Code>) -> bool {
-        return ({ { this.with(|__s| __s.value) } } != { { other.with(|__s| __s.value) } });
+        return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
 operators!(

@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn switch_char_0(mut c: i8) -> i32 {
     'switch: {
-        match { ({ c } as i32) } {
+        match { (c as i32) } {
             __v if __v == (('a' as i8) as i32) => {
                 return 1;
             }

@@ -52,11 +52,10 @@ fn main_0() -> i32 {
             .bind_lvalue_const()
     ));
     assert!(
-        ({
-            (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .read())
-        } == 7)
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 7)
     );
     {
         let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
@@ -111,8 +110,8 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     assert!(
-        ({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) } == 4)
-            && ({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) } == 7)
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 4)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) == 7)
     );
     return 0;
 }

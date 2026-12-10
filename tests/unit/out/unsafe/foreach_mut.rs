@@ -26,9 +26,8 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v1).bind_lvalue()),
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
-            let mut x: i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            sum += { (*x.prefix_inc()) };
+            let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            sum += (*x.prefix_inc());
         }
     }
     {
@@ -36,9 +35,8 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v1).bind_lvalue()),
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
-            let x: i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            sum += { x };
+            let x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            sum += x;
         }
     }
     {
@@ -47,7 +45,7 @@ unsafe fn main_0() -> i32 {
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
             let x: *mut i32 =
-                &mut (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr());
+                &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
             (*x) += 10;
         }
     }
@@ -57,8 +55,8 @@ unsafe fn main_0() -> i32 {
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
             let x: *const i32 =
-                &(*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr());
-            sum += { (*x) };
+                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            sum += (*x);
         }
     }
     object!(v2, CxxVector<*mut i32>, |v2| {
@@ -85,8 +83,8 @@ unsafe fn main_0() -> i32 {
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
             let mut p: *mut i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            (*{ p }) += 5;
+                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            (*p) += 5;
         }
     }
     {
@@ -94,9 +92,8 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v2).bind_lvalue()),
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
-            let p: *mut i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            sum += { (*{ p }) };
+            let p: *mut i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            sum += (*p);
         }
     }
     {
@@ -105,8 +102,8 @@ unsafe fn main_0() -> i32 {
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
             let mut p: *mut i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            (*{ p }) += 5;
+                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            (*p) += 5;
         }
     }
     {
@@ -115,12 +112,11 @@ unsafe fn main_0() -> i32 {
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
             let mut p: *const i32 =
-                ({ (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) })
-                    .cast_const();
-            sum += { (*{ p }) };
+                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr()).cast_const();
+            sum += (*p);
         }
     }
-    assert!((({ sum }) == (168)));
+    assert!(((sum) == (168)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

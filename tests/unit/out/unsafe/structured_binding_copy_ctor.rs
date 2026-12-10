@@ -29,13 +29,13 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write({ x });
-        (&raw mut (*this).y).write({ y });
+        (&raw mut (*this).x).write(x);
+        (&raw mut (*this).y).write(y);
     }
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Counted>>) {
         let other = (other.as_ptr() as *const Counted);
-        (&raw mut (*this).x).write((({ (*other).x }) * (2)));
-        (&raw mut (*this).y).write((({ (*other).y }) * (2)));
+        (&raw mut (*this).x).write((((*other).x) * (2)));
+        (&raw mut (*this).y).write((((*other).y) * (2)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
@@ -52,24 +52,24 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, Counted::constructor_1(1, 2));
     object!(__decomp_2, Counted::constructor_2(LvalueRef::bind(&s)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (1)));
-    assert!((({ __decomp_2.x }) == (2)));
-    assert!((({ __decomp_2.y }) == (4)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
+    assert!(((__decomp_2.x) == (2)));
+    assert!(((__decomp_2.y) == (4)));
     let __decomp_3: *mut Counted = &mut s;
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (1)));
-    assert!((({ (*__decomp_3).x }) == (1)));
-    assert!((({ (*__decomp_3).y }) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
+    assert!((((*__decomp_3).x) == (1)));
+    assert!((((*__decomp_3).y) == (2)));
     let __decomp_4: *const Counted = &s;
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (1)));
-    assert!((({ (*__decomp_4).x }) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
+    assert!((((*__decomp_4).x) == (1)));
     object!(
         __decomp_5,
         Counted,
         |__decomp_5| make_counted_1(__decomp_5,)
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (1)));
-    assert!((({ __decomp_5.x }) == (5)));
-    assert!((({ __decomp_5.y }) == (6)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
+    assert!(((__decomp_5.x) == (5)));
+    assert!(((__decomp_5.y) == (6)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

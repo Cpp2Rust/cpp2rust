@@ -29,14 +29,14 @@ operators!(
     p16_rebind_member_Alloc_std_pair_const_int__int__,
     is_equal = |__lhs, __rhs| {
         ({
-            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = { __lhs };
-            operator_eq_0(_a, { __rhs })
+            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+            operator_eq_0(_a, __rhs)
         })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = { __lhs };
-            operator_eq_0(_a, { __rhs })
+            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+            operator_eq_0(_a, __rhs)
         })
     },
 );
@@ -49,7 +49,7 @@ pub unsafe fn operator_eq_0(
     a: *const p16_rebind_member_Alloc_std_pair_const_int__int__,
     b: *const p16_rebind_member_Alloc_std_pair_const_int__int__,
 ) -> bool {
-    return (({ (*a).id }) == ({ (*b).id }));
+    return (((*a).id) == ((*b).id));
 }
 pub unsafe fn test_1() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
@@ -61,7 +61,7 @@ pub unsafe fn test_1() {
         MoveAssignable::move_assign((&mut n).bind_lvalue().as_ptr(), (&mut m).bind_rvalue());
         &mut *(&mut n).bind_lvalue().as_ptr()
     };
-    assert!((({ (*n.subscript_move(&mut (1), || 0_i32)) }) == (2)));
+    assert!(((*n.subscript_move(&mut (1), || 0_i32)) == (2)));
     assert!(((n.len()) == (1_usize)));
 }
 #[repr(C)]
@@ -73,7 +73,7 @@ pub unsafe fn test_2() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     (*m.subscript_move(&mut (1), || 0_i32)) = 2;
-    assert!((({ (*m.subscript_move(&mut (1), || 0_i32)) }) == (2)));
+    assert!(((*m.subscript_move(&mut (1), || 0_i32)) == (2)));
     assert!(((m.len()) == (1_usize)));
 }
 pub fn main() {

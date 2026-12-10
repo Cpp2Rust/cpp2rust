@@ -7,14 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn deref_0(mut p: Ptr<i32>) -> i32 {
-    return { (p.read()) };
+    return (p.read());
 }
 pub fn strlen_1(mut s: Ptr<i8>) -> i32 {
     let mut c: i32 = 0;
-    'loop_: while ({ (s.postfix_inc().read()) } != 0) {
+    'loop_: while ((s.postfix_inc().read()) != 0) {
         c.prefix_inc();
     }
-    return { c };
+    return c;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -50,12 +50,12 @@ fn main_0() -> i32 {
     let mut field: Ptr<Box<[i32]>> = (field_ptr!(r.as_pointer(), a));
     let mut whole: Ptr<Box<[i32]>> = (m.decay().offset(0));
     assert!(
-        (({ (row.read())[(2) as usize] } == 6) && ({ (field.read())[(1) as usize] } == 8))
-            && ({ (whole.read())[(0) as usize] } == 1)
+        (((row.read())[(2) as usize] == 6) && ((field.read())[(1) as usize] == 8))
+            && ((whole.read())[(0) as usize] == 1)
     );
     assert!(
-        (({ row.decay() } == { m.decay().offset(1).decay() }) && ({ (field.decay().read()) } == 7))
-            && ({ (elem!((array_field_ptr!(r.as_pointer(), a)), 2).read()) } == 9)
+        (({ row.decay() } == { m.decay().offset(1).decay() }) && ((field.decay().read()) == 7))
+            && ((elem!((array_field_ptr!(r.as_pointer(), a)), 2).read()) == 9)
     );
     let mut v: AnyPtr = (array_field_ptr!(r.as_pointer(), a)).to_any();
     assert!(

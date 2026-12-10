@@ -11,12 +11,12 @@ pub unsafe fn select_rows_0(
     mut rows: *mut CxxVector<CxxVector<i32>>,
     mut calls: *mut i32,
 ) -> *mut CxxVector<CxxVector<i32>> {
-    (*{ calls }).prefix_inc();
+    (*calls).prefix_inc();
     (*CxxVector::element(
-        (&mut *CxxVector::element(({ rows }).bind_lvalue(), 0_usize)).bind_lvalue(),
+        (&mut *CxxVector::element((rows).bind_lvalue(), 0_usize)).bind_lvalue(),
         2_usize,
     )) = 9;
-    return { rows };
+    return rows;
 }
 pub fn main() {
     unsafe {
@@ -27,7 +27,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut bound: i32 = 0;
-        'loop_: while (({ bound }) < (2)) {
+        'loop_: while ((bound) < (2)) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
                     temporary!(__tmp_0: [ CxxVector<i32> ; 1] = ZeroInitialization::zero_init());
@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
                 });
                 CxxVector::reserve((&mut rows).bind_lvalue(), 2_usize);
                 let mut calls: i32 = 0;
-                if ({ bound } != 0) {
+                if (bound != 0) {
                     let mut receiver: *mut CxxVector<CxxVector<i32>> = select_rows_0(
                         (&mut rows as *mut CxxVector<CxxVector<i32>>),
                         (&mut calls as *mut i32),
@@ -66,35 +66,31 @@ unsafe fn main_0() -> i32 {
                                     CxxVector::<i32, CxxStdAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     ),
-                                    {
-                                        CxxVector::data(
-                                            (&mut *CxxVector::element(
-                                                (&mut rows).bind_lvalue(),
-                                                0_usize,
-                                            ))
-                                                .bind_lvalue(),
-                                        )
-                                    },
-                                    {
-                                        CxxVector::data(
-                                            (&mut *CxxVector::element(
-                                                (&mut rows).bind_lvalue(),
-                                                0_usize,
-                                            ))
-                                                .bind_lvalue(),
-                                        )
-                                        .offset((3) as isize)
-                                    },
+                                    CxxVector::data(
+                                        (&mut *CxxVector::element(
+                                            (&mut rows).bind_lvalue(),
+                                            0_usize,
+                                        ))
+                                            .bind_lvalue(),
+                                    ),
+                                    CxxVector::data(
+                                        (&mut *CxxVector::element(
+                                            (&mut rows).bind_lvalue(),
+                                            0_usize,
+                                        ))
+                                            .bind_lvalue(),
+                                    )
+                                    .offset((3) as isize),
                                     |__dst, __src| {
                                         let (__return, (__arg0,)) = (__dst, (__src,));
-                                        __return.write({ (*__arg0) });
+                                        __return.write((*__arg0));
                                     },
                                 );
                             };
                             __v
                         };
                         CxxVector::push_back_rvalue(
-                            ({ receiver }).bind_lvalue(),
+                            (receiver).bind_lvalue(),
                             RvalueRef::<CxxVector<i32>>::bind(&raw mut __init),
                         );
                         Destructible::destroy(&raw mut __init);
@@ -116,28 +112,24 @@ unsafe fn main_0() -> i32 {
                                     CxxVector::<i32, CxxStdAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     ),
-                                    {
-                                        CxxVector::data(
-                                            (&mut *CxxVector::element(
-                                                (&mut rows).bind_lvalue(),
-                                                0_usize,
-                                            ))
-                                                .bind_lvalue(),
-                                        )
-                                    },
-                                    {
-                                        CxxVector::data(
-                                            (&mut *CxxVector::element(
-                                                (&mut rows).bind_lvalue(),
-                                                0_usize,
-                                            ))
-                                                .bind_lvalue(),
-                                        )
-                                        .offset((3) as isize)
-                                    },
+                                    CxxVector::data(
+                                        (&mut *CxxVector::element(
+                                            (&mut rows).bind_lvalue(),
+                                            0_usize,
+                                        ))
+                                            .bind_lvalue(),
+                                    ),
+                                    CxxVector::data(
+                                        (&mut *CxxVector::element(
+                                            (&mut rows).bind_lvalue(),
+                                            0_usize,
+                                        ))
+                                            .bind_lvalue(),
+                                    )
+                                    .offset((3) as isize),
                                     |__dst, __src| {
                                         let (__return, (__arg0,)) = (__dst, (__src,));
-                                        __return.write({ (*__arg0) });
+                                        __return.write((*__arg0));
                                     },
                                 );
                             };
@@ -152,21 +144,17 @@ unsafe fn main_0() -> i32 {
                 }
                 libc::printf(
                     c"source=%d inserted=%d calls=%d\n".as_ptr() as *const libc::c_char,
-                    ({
-                        (*CxxVector::element(
-                            (&mut *CxxVector::element((&mut rows).bind_lvalue(), 0_usize))
-                                .bind_lvalue(),
-                            2_usize,
-                        ))
-                    }),
-                    ({
-                        (*CxxVector::element(
-                            (&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize))
-                                .bind_lvalue(),
-                            2_usize,
-                        ))
-                    }),
-                    ({ calls }),
+                    (*CxxVector::element(
+                        (&mut *CxxVector::element((&mut rows).bind_lvalue(), 0_usize))
+                            .bind_lvalue(),
+                        2_usize,
+                    )),
+                    (*CxxVector::element(
+                        (&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize))
+                            .bind_lvalue(),
+                        2_usize,
+                    )),
+                    (calls),
                 );
             }
             bound.prefix_inc();

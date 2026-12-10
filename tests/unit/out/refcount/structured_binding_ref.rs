@@ -20,13 +20,8 @@ pub struct Triple {
 }
 pub fn sum_0(t: Ptr<Triple>) -> i32 {
     let __decomp_1: Ptr<Triple> = (t).clone();
-    return (({ __decomp_1.with(|__s| __s.a) }
-        + (if { __decomp_1.with(|__s| __s.b) } {
-            1
-        } else {
-            0
-        }))
-        + { __decomp_1.with(|__s| __s.c) });
+    return ((__decomp_1.with(|__s| __s.a) + (if __decomp_1.with(|__s| __s.b) { 1 } else { 0 }))
+        + __decomp_1.with(|__s| __s.c));
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -44,16 +39,16 @@ fn main_0() -> i32 {
     {
         field!(__decomp_2, c).with_mut(|__v| *__v = *__v + 1)
     };
-    assert!(({ { (*t.borrow()).a } } == 11));
-    assert!({ { (*t.borrow()).b } });
-    assert!(({ { (*t.borrow()).c } } == 21));
+    assert!(({ (*t.borrow()).a } == 11));
+    assert!({ (*t.borrow()).b });
+    assert!(({ (*t.borrow()).c } == 21));
     (*t.borrow_mut()).a = 12;
-    assert!(({ __decomp_2.with(|__s| __s.a) } == 12));
+    assert!((__decomp_2.with(|__s| __s.a) == 12));
     let __decomp_3: Ptr<Triple> = t.as_pointer();
     (*t.borrow_mut()).c = 30;
-    assert!(({ __decomp_3.with(|__s| __s.a) } == 12));
-    assert!({ __decomp_3.with(|__s| __s.b) });
-    assert!(({ __decomp_3.with(|__s| __s.c) } == 30));
+    assert!((__decomp_3.with(|__s| __s.a) == 12));
+    assert!(__decomp_3.with(|__s| __s.b));
+    assert!((__decomp_3.with(|__s| __s.c) == 30));
     assert!((({ sum_0(t.as_pointer(),) }) == 43));
     return 0;
 }

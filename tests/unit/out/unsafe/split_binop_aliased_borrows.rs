@@ -23,8 +23,8 @@ unsafe fn main_0() -> i32 {
     ));
     let mut p: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     let r: *const i32 = &(*CxxVector::element((&mut v).bind_lvalue(), 1_usize));
-    (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr()) = { (*r) };
-    assert!((({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) }) == (2)));
+    (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr()) = (*r);
+    assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

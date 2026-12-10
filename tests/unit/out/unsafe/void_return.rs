@@ -65,11 +65,11 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
-            (&{ last }).bind_lvalue_const(),
-            (&{ first }).bind_lvalue_const(),
+            (&last).bind_lvalue_const(),
+            (&first).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&{ first }).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            Subscripting::subscripting((&first).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();

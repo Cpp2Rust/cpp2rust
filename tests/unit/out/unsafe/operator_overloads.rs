@@ -16,45 +16,37 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_eq_1(this: *const Self, mut o: i32) -> i32 {
-        return if (({ (*this).v }) == ({ o })) { 1 } else { 0 };
+        return if (((*this).v) == (o)) { 1 } else { 0 };
     }
     pub unsafe fn operator_eq_2(this: *const Self, mut o: i64) -> i32 {
-        return if (({ (*this).v } as i64) == ({ o })) {
-            2
-        } else {
-            0
-        };
+        return if (((*this).v as i64) == (o)) { 2 } else { 0 };
     }
     pub unsafe fn operator_eq_3(this: *const Self, mut o: f64) -> i32 {
-        return if (({ (*this).v } as f64) == ({ o })) {
-            3
-        } else {
-            0
-        };
+        return if (((*this).v as f64) == (o)) { 3 } else { 0 };
     }
     pub unsafe fn operator_add(this: *const Self, o: *const S) -> i32 {
-        return (({ (*this).v }) + ({ (*o).v }));
+        return (((*this).v) + ((*o).v));
     }
     pub unsafe fn operator_sub(this: *const Self, mut o: S) -> i32 {
-        return (({ (*this).v }) - ({ o.v }));
+        return (((*this).v) - (o.v));
     }
     pub unsafe fn operator_mul_6(this: *const Self, o: *const S) -> i32 {
-        return (({ (*this).v }) * ({ (*o).v }));
+        return (((*this).v) * ((*o).v));
     }
     pub unsafe fn operator_mul_7(this: *const Self, mut o: i32) -> i32 {
-        return ((({ (*this).v }) * ({ o })) + (1));
+        return ((((*this).v) * (o)) + (1));
     }
 }
 operators!(
     S,
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_6(&raw const (*__lhs), { __rhs }));
+        __return.write(S::operator_mul_6(&raw const (*__lhs), __rhs));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
-                let _a: *const S = { __lhs };
-                operator_div_0(_a, { __rhs })
+                let _a: *const S = __lhs;
+                operator_div_0(_a, __rhs)
             }),
         );
     },
@@ -67,7 +59,7 @@ operators!(
         );
     },
     addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_add(&raw const (*__lhs), { __rhs }));
+        __return.write(S::operator_add(&raw const (*__lhs), __rhs));
     },
     subtraction = |__return, __lhs, __rhs| -> i32 {
         __return.write(S::operator_sub(&raw const (*__lhs), (*__rhs)));
@@ -77,25 +69,25 @@ operators!(
     S,
     i32,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_eq_1(&raw const (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_eq_1(&raw const (*__lhs), (*__rhs)));
     },
-    is_equal = |__lhs, __rhs| { (S::operator_eq_1(&raw const (*__lhs), { (*__rhs) },) != 0) },
+    is_equal = |__lhs, __rhs| { (S::operator_eq_1(&raw const (*__lhs), (*__rhs),) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_7(&raw const (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_mul_7(&raw const (*__lhs), (*__rhs)));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
                 let _a: S = (*__lhs);
-                operator_div_2(_a, { (*__rhs) })
+                operator_div_2(_a, (*__rhs))
             }),
         );
     },
     remainder = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
-                let _a: *const S = { __lhs };
-                operator_rem_3(_a, { (*__rhs) })
+                let _a: *const S = __lhs;
+                operator_rem_3(_a, (*__rhs))
             }),
         );
     },
@@ -106,14 +98,14 @@ operators!(
     equal = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
-                let _a: i32 = { (*__lhs) };
+                let _a: i32 = (*__lhs);
                 operator_eq_4(_a, (*__rhs))
             }),
         );
     },
     is_equal = |__lhs, __rhs| {
         (({
-            let _a: i32 = { (*__lhs) };
+            let _a: i32 = (*__lhs);
             operator_eq_4(_a, (*__rhs))
         }) != 0)
     },
@@ -122,28 +114,25 @@ operators!(
     S,
     i64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_eq_2(&raw const (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_eq_2(&raw const (*__lhs), (*__rhs)));
     },
-    is_equal = |__lhs, __rhs| { (S::operator_eq_2(&raw const (*__lhs), { (*__rhs) },) != 0) },
+    is_equal = |__lhs, __rhs| { (S::operator_eq_2(&raw const (*__lhs), (*__rhs),) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_7(
-            &raw const (*__lhs),
-            ({ (*__rhs) } as i32),
-        ));
+        __return.write(S::operator_mul_7(&raw const (*__lhs), ((*__rhs) as i32)));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
                 let _a: S = (*__lhs);
-                operator_div_2(_a, ({ (*__rhs) } as i32))
+                operator_div_2(_a, ((*__rhs) as i32))
             }),
         );
     },
     remainder = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
-                let _a: *const S = { __lhs };
-                operator_rem_3(_a, ({ (*__rhs) } as i32))
+                let _a: *const S = __lhs;
+                operator_rem_3(_a, ((*__rhs) as i32))
             }),
         );
     },
@@ -154,15 +143,15 @@ operators!(
     equal = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
-                let _a: i64 = { (*__lhs) };
-                operator_eq_5(_a, { __rhs })
+                let _a: i64 = (*__lhs);
+                operator_eq_5(_a, __rhs)
             }),
         );
     },
     is_equal = |__lhs, __rhs| {
         (({
-            let _a: i64 = { (*__lhs) };
-            operator_eq_5(_a, { __rhs })
+            let _a: i64 = (*__lhs);
+            operator_eq_5(_a, __rhs)
         }) != 0)
     },
 );
@@ -170,53 +159,46 @@ operators!(
     S,
     f64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_eq_3(&raw const (*__lhs), { (*__rhs) }));
+        __return.write(S::operator_eq_3(&raw const (*__lhs), (*__rhs)));
     },
-    is_equal = |__lhs, __rhs| { (S::operator_eq_3(&raw const (*__lhs), { (*__rhs) },) != 0) },
+    is_equal = |__lhs, __rhs| { (S::operator_eq_3(&raw const (*__lhs), (*__rhs),) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_7(
-            &raw const (*__lhs),
-            ({ (*__rhs) } as i32),
-        ));
+        __return.write(S::operator_mul_7(&raw const (*__lhs), ((*__rhs) as i32)));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
                 let _a: S = (*__lhs);
-                operator_div_2(_a, ({ (*__rhs) } as i32))
+                operator_div_2(_a, ((*__rhs) as i32))
             }),
         );
     },
     remainder = |__return, __lhs, __rhs| -> i32 {
         __return.write(
             ({
-                let _a: *const S = { __lhs };
-                operator_rem_3(_a, ({ (*__rhs) } as i32))
+                let _a: *const S = __lhs;
+                operator_rem_3(_a, ((*__rhs) as i32))
             }),
         );
     },
 );
 pub unsafe fn operator_div_0(a: *const S, b: *const S) -> i32 {
-    return (({ (*a).v }) / ({ (*b).v }));
+    return (((*a).v) / ((*b).v));
 }
 pub unsafe fn operator_div_2(mut a: S, mut b: i32) -> i32 {
-    return ((({ a.v }) / ({ b })) + (1));
+    return (((a.v) / (b)) + (1));
 }
 pub unsafe fn operator_rem_1(mut a: S, mut b: S) -> i32 {
-    return (({ a.v }) % ({ b.v }));
+    return ((a.v) % (b.v));
 }
 pub unsafe fn operator_rem_3(a: *const S, mut b: i32) -> i32 {
-    return ((({ (*a).v }) % ({ b })) + (1));
+    return ((((*a).v) % (b)) + (1));
 }
 pub unsafe fn operator_eq_4(mut a: i32, mut b: S) -> i32 {
-    return if (({ a }) == ({ b.v })) { 4 } else { 0 };
+    return if ((a) == (b.v)) { 4 } else { 0 };
 }
 pub unsafe fn operator_eq_5(mut a: i64, b: *const S) -> i32 {
-    return if (({ a }) == ({ (*b).v } as i64)) {
-        5
-    } else {
-        0
-    };
+    return if ((a) == ((*b).v as i64)) { 5 } else { 0 };
 }
 pub fn main() {
     unsafe {

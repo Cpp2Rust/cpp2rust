@@ -17,7 +17,7 @@ pub struct p1_convertible_to_Meters {
 }
 impl p1_convertible_to_Meters {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write({ v });
+        field!(this, value).write(v);
     }
 }
 #[derive(TypeTraits)]
@@ -31,7 +31,7 @@ pub struct p1_convertible_to_Celsius {
 }
 impl p1_convertible_to_Celsius {
     pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
-        field!(this, degrees).write({ d });
+        field!(this, degrees).write(d);
     }
 }
 #[derive(TypeTraits)]
@@ -47,7 +47,7 @@ pub struct p1_convertible_to_Ratio {
 }
 impl p1_convertible_to_Ratio {
     pub fn to_i32(this: Ptr<Self>) -> i32 {
-        return ({ this.with(|__s| __s.numerator) } / { this.with(|__s| __s.denominator) });
+        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
 operators!(
@@ -104,13 +104,13 @@ pub fn test_1() {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });
-    assert!(({ meters.value } == 7));
+    assert!((meters.value == 7));
     let ratio: Value<p1_convertible_to_Ratio> = Rc::new(RefCell::new(p1_convertible_to_Ratio {
         numerator: 8,
         denominator: 4,
     }));
     let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(ratio.as_pointer()) });
-    assert!(({ value } == 2));
+    assert!((value == 2));
     object!(
         converted,
         (Value<p1_convertible_to_Meters>, Value<i32>),
@@ -134,9 +134,7 @@ pub fn test_1() {
                             (converted.clone()).with(|__p| __p.0.as_pointer()),
                             ((*__tmp_0.upgrade().deref()).0.as_pointer(),),
                         );
-                        p1_convertible_to_Meters::constructor_1(__return.clone(), {
-                            (__arg0.read())
-                        });
+                        p1_convertible_to_Meters::constructor_1(__return.clone(), (__arg0.read()));
                     };
                     {
                         let (__return, (__arg0,)) = (
@@ -151,15 +149,15 @@ pub fn test_1() {
     );
     assert!(
         ({
-            ({ { (*(*converted.borrow()).0.borrow()).value } } == 3)
-                && ({ (*(*converted.borrow()).1.borrow()) } == 2)
+            ({ (*(*converted.borrow()).0.borrow()).value } == 3)
+                && ((*(*converted.borrow()).1.borrow()) == 2)
         })
     );
 }
 pub fn test_2() {
     let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(1)),
-        Rc::new(RefCell::new(({ 2 } as i16))),
+        Rc::new(RefCell::new((2 as i16))),
     )));
     object!(converted, (Value<i64>, Value<i32>), |converted| {
         {
@@ -167,20 +165,20 @@ pub fn test_2() {
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer(),),
             );
-            __return.write(({ (__arg0.read()) } as i64));
+            __return.write(((__arg0.read()) as i64));
         };
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer(),),
             );
-            __return.write(({ (__arg0.read()) } as i32));
+            __return.write(((__arg0.read()) as i32));
         };
     });
     assert!(
         ({
-            ({ (*(*converted.borrow()).0.borrow()) } == 1_i64)
-                && ({ (*(*converted.borrow()).1.borrow()) } == 2)
+            ((*(*converted.borrow()).0.borrow()) == 1_i64)
+                && ((*(*converted.borrow()).1.borrow()) == 2)
         })
     );
     object!(flags, (Value<bool>, Value<f64>), |flags| {
@@ -198,23 +196,19 @@ pub fn test_2() {
                         (flags.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
                     );
-                    __return.write(({ (__arg0.read()) } != 0));
+                    __return.write(((__arg0.read()) != 0));
                 };
                 {
                     let (__return, (__arg0,)) = (
                         (flags.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
                     );
-                    __return.write(({ (__arg0.read()) } as f64));
+                    __return.write(((__arg0.read()) as f64));
                 };
             }
         }
     });
-    assert!(
-        ({
-            ({ (*(*flags.borrow()).0.borrow()) }) && ({ (*(*flags.borrow()).1.borrow()) } == 4_f64)
-        })
-    );
+    assert!(({ (*(*flags.borrow()).0.borrow()) && ((*(*flags.borrow()).1.borrow()) == 4_f64) }));
 }
 pub fn main() {
     __cpp2rust_init_globals();

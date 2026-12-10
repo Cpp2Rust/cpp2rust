@@ -22,8 +22,8 @@ impl Destructible for Element {
     unsafe fn destroy(this: *mut Self) {
         libc::printf(
             c"%ld:%ld ".as_ptr() as *const libc::c_char,
-            ({ (*this).id }),
-            ({ (*this).value }),
+            ((*this).id),
+            ((*this).value),
         );
     }
 }
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
     ]))
     .as_mut_ptr();
     {
-        let __p = { a };
+        let __p = a;
         if !__p.is_null() {
             for __i in (0..libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
                 / ::std::mem::size_of::<Element>())

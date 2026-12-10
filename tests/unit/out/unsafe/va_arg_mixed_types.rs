@@ -19,25 +19,25 @@ pub unsafe fn sum_mixed_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < ({ count })) {
+        'loop_: while ((i) < (count)) {
             'for_body: {
                 let mut tag: i32 = ap.arg::<i32>();
-                if (({ tag }) == (0)) {
+                if ((tag) == (0)) {
                     total += ap.arg::<i32>();
-                } else if (({ tag }) == (1)) {
+                } else if ((tag) == (1)) {
                     total += (ap.arg::<f64>() as i32);
-                } else if (({ tag }) == (3)) {
+                } else if ((tag) == (3)) {
                     let mut p: pair = ap.arg::<pair>();
-                    total += (({ p.a }) * ({ p.b }));
+                    total += ((p.a) * (p.b));
                 } else {
                     let mut val: i64 = ap.arg::<i64>();
-                    total += ({ val } as i32);
+                    total += (val as i32);
                 }
             }
             i.postfix_inc();
         }
     };
-    return { total };
+    return total;
 }
 pub fn main() {
     unsafe {
@@ -70,7 +70,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((sum_mixed_0(
             2,
-            Box::new([(3).into(), ({ p }).into(), (0).into(), (5).into(),])
+            Box::new([(3).into(), (p).into(), (0).into(), (5).into(),])
         )) == (61))
     );
     return 0;

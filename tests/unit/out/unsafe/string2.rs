@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
     arr[(1_usize)] = ('b' as libc::c_char);
     let mut p: *const libc::c_char = arr.as_ptr().offset((1) as isize);
-    assert!((({ (*{ p }) } as i32) == (('b' as libc::c_char) as i32)));
+    assert!((((*p) as i32) == (('b' as libc::c_char) as i32)));
     assert!(
         arr == {
             std::slice::from_raw_parts(
@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut names: [*mut libc::c_char; 1] = [arr.as_mut_ptr()];
     let mut copy: Vec<libc::c_char> = {
-        let mut __tmp_0 = { ({ names[(0) as usize] }).cast_const() };
+        let mut __tmp_0 = { (names[(0) as usize]).cast_const() };
         std::slice::from_raw_parts(
             __tmp_0,
             (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,

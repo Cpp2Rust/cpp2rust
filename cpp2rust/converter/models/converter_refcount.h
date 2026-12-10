@@ -171,7 +171,7 @@ public:
 
   // FnPtr does not implement Copy
   bool TypeIsCopyable(clang::QualType ty) override {
-    return !ty->isPointerType() && !ty->isFunctionType() &&
+    return !ty->isFunctionPointerType() && !ty->isFunctionType() &&
            Converter::TypeIsCopyable(ty);
   }
 

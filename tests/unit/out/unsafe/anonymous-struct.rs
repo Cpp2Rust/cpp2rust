@@ -92,34 +92,30 @@ unsafe fn main_0() -> i32 {
     o.anon_3.i = 9;
     o.anon_3.inner_named.j = 10;
     o.anon_3.anon_5.k = 11;
-    assert!((({ o.named.a }) == (1)));
-    assert!((({ o.named.b }) == (2)));
-    assert!((({ o.anonymous_named_0.c }) == (3)));
-    assert!((({ o.anonymous_named_0.d }) == (4)));
-    assert!((({ o.anonymous_named_1.g }) == (5)));
-    assert!((({ o.anonymous_named_1.h }) == (6)));
-    assert!((({ o.anon_2.e }) == (7)));
-    assert!((({ o.anon_2.f }) == (8)));
-    assert!((({ o.anon_3.i }) == (9)));
-    assert!((({ o.anon_3.inner_named.j }) == (10)));
-    assert!((({ o.anon_3.anon_5.k }) == (11)));
+    assert!(((o.named.a) == (1)));
+    assert!(((o.named.b) == (2)));
+    assert!(((o.anonymous_named_0.c) == (3)));
+    assert!(((o.anonymous_named_0.d) == (4)));
+    assert!(((o.anonymous_named_1.g) == (5)));
+    assert!(((o.anonymous_named_1.h) == (6)));
+    assert!(((o.anon_2.e) == (7)));
+    assert!(((o.anon_2.f) == (8)));
+    assert!(((o.anon_3.i) == (9)));
+    assert!(((o.anon_3.inner_named.j) == (10)));
+    assert!(((o.anon_3.anon_5.k) == (11)));
     let mut s: anon_6 = <anon_6>::default();
     s.x = 1;
     s.z = 2;
     assert!(
         ({
-            {
-                s.x = 1;
-                s.x
-            }
+            s.x = 1;
+            s.x
         } != 0)
     );
     assert!(
         ({
-            {
-                s.z = 2;
-                s.z
-            }
+            s.z = 2;
+            s.z
         } != 0)
     );
     return 0;

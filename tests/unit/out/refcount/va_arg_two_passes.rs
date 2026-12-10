@@ -10,8 +10,8 @@ pub fn sum_then_product_0(first: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let first: Value<i32> = Rc::new(RefCell::new(first));
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
-    let mut sum: i32 = { (*first.borrow()) };
-    let mut product: i32 = { (*first.borrow()) };
+    let mut sum: i32 = (*first.borrow());
+    let mut product: i32 = (*first.borrow());
     (*ap.borrow_mut()) = __args.decay();
     let mut val: i32 = 0_i32;
     'loop_: while (({
@@ -19,7 +19,7 @@ pub fn sum_then_product_0(first: i32, __args: Box<[VaArg]>) -> i32 {
         val
     }) != 0)
     {
-        sum += { val };
+        sum += val;
     }
     (*ap.borrow_mut()) = __args.decay();
     'loop_: while (({
@@ -27,9 +27,9 @@ pub fn sum_then_product_0(first: i32, __args: Box<[VaArg]>) -> i32 {
         val
     }) != 0)
     {
-        product *= { val };
+        product *= val;
     }
-    return ({ sum } + { product });
+    return (sum + product);
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -63,7 +63,7 @@ pub struct ordering_Key {
 }
 impl ordering_Key {
     pub fn operator_lt(this: Ptr<Self>, o: Ptr<ordering_Key>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } < { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
 operators!(

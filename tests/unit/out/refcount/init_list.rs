@@ -39,7 +39,7 @@ impl Holder {
     }
 }
 pub fn sum_1(p: Ptr<Pair>) -> i32 {
-    return ({ { p.with(|__s| __s.a) } } + { { p.with(|__s| __s.b) } });
+    return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -96,14 +96,14 @@ fn main_0() -> i32 {
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     object!(h, Holder::constructor_1());
     Holder::operator_assign_1(h.as_pointer(), p.as_pointer());
-    assert!(({ { (*h.borrow()).p.a } } == 1) && ({ { (*h.borrow()).p.b } } == 2));
+    assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
     assert!((({ sum_1(p.as_pointer(),) }) == 3));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < 4) {
+        'loop_: while (i < 4) {
             'for_body: {
-                assert!(({ sevens[({ i }) as usize].v } == 7));
+                assert!((sevens[(i) as usize].v == 7));
             }
             i.postfix_inc();
         }

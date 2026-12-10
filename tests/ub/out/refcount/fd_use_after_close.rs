@@ -30,11 +30,11 @@ fn main_0() -> i32 {
             }
         }
     };
-    FdRegistry::close({ fd });
+    FdRegistry::close(fd);
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..4).map(|_| 0_i8).collect::<Box<[i8]>>()));
     let mut n: isize = {
         let mut __tmp_0 = { (buf.decay()).to_any() };
-        match FdRegistry::with_fd({ fd }, |__fd| {
+        match FdRegistry::with_fd(fd, |__fd| {
             __tmp_0
                 .reinterpret_cast::<u8>()
                 .with_slice_mut(::std::mem::size_of::<[i8; 4]>(), |__buf| {
@@ -48,6 +48,6 @@ fn main_0() -> i32 {
             }
         }
     };
-    return if ({ n } == (-1_i32 as isize)) { 0 } else { 1 };
+    return if (n == (-1_i32 as isize)) { 0 } else { 1 };
 }
 pub fn __cpp2rust_init_globals() {}

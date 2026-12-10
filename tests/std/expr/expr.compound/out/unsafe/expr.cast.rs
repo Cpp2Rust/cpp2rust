@@ -16,10 +16,10 @@ pub unsafe fn take_1(r: *mut i32) {
 pub unsafe fn test_2() {
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
-    set_0(({ cr }).cast_mut());
-    assert!((({ v }) == (7)));
-    take_1(({ cr }).cast_mut());
-    assert!((({ v }) == (8)));
+    set_0((cr).cast_mut());
+    assert!(((v) == (7)));
+    take_1((cr).cast_mut());
+    assert!(((v) == (8)));
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
         (
@@ -28,10 +28,7 @@ pub unsafe fn test_2() {
         )
     ));
     let cvec: *const CxxVector<i32> = &vec_;
-    CxxVector::push_back_rvalue(
-        (({ cvec }).cast_mut()).bind_lvalue(),
-        (&mut (2)).bind_rvalue(),
-    );
+    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut (2)).bind_rvalue());
     assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {

@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn pick_0(mut x: i32) -> i32 {
-    return { x };
+    return x;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -50,14 +50,14 @@ thread_local!(
                     let mut s: i32 = 0;
                     {
                         let mut i: i32 = 1;
-                        'loop_: while ({ i } <= 4) {
+                        'loop_: while (i <= 4) {
                             'for_body: {
-                                s += { i };
+                                s += i;
                             }
                             i.postfix_inc();
                         }
                     }
-                    return { s };
+                    return s;
                 }
             })
             .call()
@@ -85,8 +85,8 @@ fn main_0() -> i32 {
     );
     assert!((({ pick_0(1,) }) == 1));
     let mut s: S = <S>::default();
-    assert!(({ s.k } == 4));
-    assert!(({ g_1.with(|rc| *rc.borrow()) } == 10));
+    assert!((s.k == 4));
+    assert!((g_1.with(|rc| *rc.borrow()) == 10));
     let a: Value<i32> = Rc::new(RefCell::new(2));
     let mut c: i32 = ({
         lambda!(
@@ -95,13 +95,13 @@ fn main_0() -> i32 {
             },
             || -> i32 {
                 a.with_mut(|__v| __v.postfix_inc());
-                return ({ (a.read()) } * 10);
+                return ((a.read()) * 10);
             }
         )
         .call()
     });
-    assert!(({ c } == 30));
-    assert!(({ ({ (*a.borrow()) } == 3) }));
+    assert!((c == 30));
+    assert!(({ ((*a.borrow()) == 3) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

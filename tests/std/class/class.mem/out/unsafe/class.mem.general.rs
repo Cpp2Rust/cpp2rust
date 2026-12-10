@@ -23,8 +23,8 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
 }
 impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub unsafe fn take(this: *mut Self, mut amount: i32) -> i32 {
-        (*this).stock -= { amount };
-        return ((({ (*this).stock })
+        (*this).stock -= amount;
+        return ((((*this).stock)
             + (p7_1_function_body_names_later_member_HasLaterMembers::minimum(
                 (this).cast_const(),
             )))
@@ -49,8 +49,8 @@ pub unsafe fn test_3() {
         ((p7_1_function_body_names_later_member_HasLaterMembers::take(&raw mut object, 3,))
             == (38))
     );
-    assert!((({ object.stock }) == (6)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut stock_0)) }) == (100)));
+    assert!(((object.stock) == (6)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut stock_0)) == (100)));
 }
 pub static mut step_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
@@ -64,8 +64,8 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
 }
 impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub unsafe fn advance(this: *mut Self, mut amount: i32) -> i32 {
-        (*this).total += { amount };
-        return { (*this).total };
+        (*this).total += amount;
+        return (*this).total;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -82,7 +82,7 @@ pub unsafe fn test_6() {
     assert!(
         ((p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
             &raw mut object,
-            { (*std::cell::LazyCell::force_mut(&mut *&raw mut step_5)) },
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut step_5)),
         )) == (5))
     );
     assert!(
@@ -91,13 +91,13 @@ pub unsafe fn test_6() {
             2,
         )) == (7))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut step_4)) }) == (100)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_4)) == (100)));
 }
 pub static mut member_calls_7: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut base_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub unsafe fn scaled_9(mut amount: i32) -> i32 {
-    return (({ amount }) * (1000));
+    return ((amount) * (1000));
 }
 pub static mut base_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
@@ -112,20 +112,20 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub unsafe fn scaled(this: *const Self, mut amount: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)).prefix_inc();
-        return (({ amount }) * (10));
+        return ((amount) * (10));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).first)
-            .write((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut base_10)) }) + (1)));
-        (&raw mut (*this).second).write(( { let _amount: i32  = { ( * this ) . first  } ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( ( this ) .cast_const() , _amount , ) } ) );
+            .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_10)) + (1)));
+        (&raw mut (*this).second).write(( { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( ( this ) .cast_const() , _amount , ) } ) );
     }
 }
 pub unsafe fn test_11() {
     object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());
-    assert!((({ object.first }) == (5)));
-    assert!((({ object.second }) == (50)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)) }) == (1)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut base_8)) }) == (100)));
+    assert!(((object.first) == (5)));
+    assert!(((object.second) == (50)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_8)) == (100)));
 }
 pub fn main() {
     unsafe {

@@ -27,6 +27,6 @@ pub fn helper_0(mut x: i32) -> i32 {
     &({ unrelated1_1() });
     &({ unrelated2_2() });
     &({ unrelated3_3() });
-    return ({ x } + 1);
+    return (x + 1);
 }
 pub fn __cpp2rust_init_globals() {}

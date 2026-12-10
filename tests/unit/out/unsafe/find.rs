@@ -16,12 +16,12 @@ pub struct P {
 }
 impl P {
     pub unsafe fn operator_eq(this: *const Self, o: *const P) -> bool {
-        return (({ (*this).x }) == ({ (*o).x }));
+        return (((*this).x) == ((*o).x));
     }
 }
 operators!(
     P,
-    is_equal = |__lhs, __rhs| { P::operator_eq(&raw const (*__lhs), { __rhs },) },
+    is_equal = |__lhs, __rhs| { P::operator_eq(&raw const (*__lhs), __rhs,) },
 );
 pub fn main() {
     unsafe {
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
         (&mut m_end).bind_lvalue_const(),
     );
     assert!(
-        (({ v_result_true }) && ({ m_result_true }))
+        ((v_result_true) && (m_result_true))
             && (Cpp17EqualityComparable::is_equal(
                 (&mut (match (
                     { CxxVector::begin((&mut v).bind_lvalue()) },

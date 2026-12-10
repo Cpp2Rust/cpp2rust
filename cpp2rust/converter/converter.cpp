@@ -312,20 +312,23 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       extended ? materialized_temp_bindings_ : full_expression_temporaries_;
   assert(declarations && "temporary outside the scope of its lifetime");
   auto type = bound_type.getNonReferenceType();
+  bool outer_borrows = std::exchange(borrows_, false);
+  std::optional<std::string> inline_value;
   if (inline_temporaries_ && !extended && !type.isDestructedType() &&
       !GetTemporaryPlacementInitializer(ctx_, init, type)) {
-    bool outer_borrows = std::exchange(borrows_, false);
-    Temporary temporary;
-    temporary.ref = TemporaryPointer(
-        std::format("({})", TemporaryValue(init, bound_type)), type, false);
-    temporary.expression = temporary.ref;
-    borrows_ = outer_borrows;
-    return temporary;
+    inline_value = TemporaryValue(init, bound_type);
+    if (!isRead()) {
+      Temporary temporary;
+      temporary.ref =
+          TemporaryPointer(std::format("({})", *inline_value), type, false);
+      temporary.expression = temporary.ref;
+      borrows_ = outer_borrows;
+      return temporary;
+    }
   }
   bool is_static = extended && in_const_initializer_;
   Temporary temporary{.name = NewTempName()};
   const auto &name = temporary.name;
-  bool outer_borrows = std::exchange(borrows_, false);
   if (auto *placement = GetTemporaryPlacementInitializer(ctx_, init, type);
       placement && !is_static) {
     Buffer buf(*this);
@@ -339,7 +342,8 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
         std::format("temporary!({}, {})", name, std::move(buf).str());
   } else {
     auto storage_type = TemporaryType(type);
-    auto value = TemporaryValue(init, bound_type);
+    auto value = inline_value ? std::move(*inline_value)
+                              : TemporaryValue(init, bound_type);
     std::string static_mut = *keyword_mut_ ? "mut " : "";
     if (is_static && type.isDestructedType()) {
       value = std::format("{{ let __static: {} = {}; "
@@ -418,8 +422,14 @@ std::string Converter::ConvertFreshRValue(
     PushExprKind push(*this, ExprKind::FreshRValue);
     str = ToString(expr, implicit_convert_to);
   }
-  if (expr->getType()->isVoidType() || expr->getType()->isPointerType()) {
+  if (expr->getType()->isVoidType()) {
     MarkFresh();
+    return str;
+  }
+  if (expr->getType()->isPointerType()) {
+    if (!isFresh()) {
+      MarkRead();
+    }
     return str;
   }
   return MakeFresh(std::move(str));
@@ -3094,18 +3104,8 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto type = expr->getType();
   switch (expr->getCastKind()) {
   case clang::CastKind::CK_LValueToRValue: {
-    std::string str;
-    {
-      Buffer buf(*this);
-      PushExprKind push(*this, ExprKind::RValue);
-      Convert(sub_expr);
-      str = std::move(buf).str();
-    }
-    if (TypeIsCopyable(type) && !IsVaListType(type)) {
-      EmitFresh(std::format("{{ {} }}", str));
-      break;
-    }
-    StrCat(str);
+    PushExprKind push(*this, ExprKind::RValue);
+    Convert(sub_expr);
     // The value may have been copied out already.
     if (!isFresh()) {
       SetValueFreshness(type);
@@ -3142,14 +3142,6 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     break;
   }
   case clang::CastKind::CK_NoOp: {
-    if (expr->isPRValue() && sub_expr->isGLValue()) {
-      PushExprKind push(*this, ExprKind::RValue);
-      Convert(sub_expr);
-      if (!isFresh()) {
-        SetValueFreshness(type);
-      }
-      break;
-    }
     const char *suffix = nullptr;
     bool type_changed = false;
     if (type->isPointerType() && sub_expr->getType()->isPointerType()) {
@@ -4086,12 +4078,6 @@ void Converter::ConvertDeclRefValue(clang::Expr *expr, clang::ValueDecl *decl) {
   if (!type->getAs<clang::ReferenceType>() && isAddrOf()) {
     StrCat(token::kRef, type.isConstQualified() ? "" : keyword_mut_, str);
     MarkFresh();
-    return;
-  }
-
-  if (type->getAs<clang::ReferenceType>() && isAddrOf() &&
-      TypeIsCopyable(ctx_.getPointerType(type.getNonReferenceType()))) {
-    EmitFresh(std::format("{{ {} }}", str));
     return;
   }
 
@@ -7155,8 +7141,8 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     }
     if (by_value && !type->isRecordType()) {
       all_args[i] = clang::ImplicitCastExpr::Create(
-          ctx_, type, clang::CK_NoOp, all_args[i], nullptr, clang::VK_PRValue,
-          clang::FPOptionsOverride());
+          ctx_, type, clang::CK_LValueToRValue, all_args[i], nullptr,
+          clang::VK_PRValue, clang::FPOptionsOverride());
     }
 
     // The variable is passed instead of a temporary.
@@ -7861,7 +7847,7 @@ void Converter::EmitFresh(std::string_view str) {
 
 void Converter::SetValueFreshness(clang::QualType type) {
   if (TypeIsCopyable(type)) {
-    MarkFresh();
+    MarkRead();
   } else {
     MarkNotFresh();
   }

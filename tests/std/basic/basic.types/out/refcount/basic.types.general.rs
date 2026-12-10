@@ -47,7 +47,7 @@ pub fn test_0() {
     };
     assert!(
         ({
-            ({ (*pm.borrow()) }
+            ((*pm.borrow())
                 == DataMemberPointer::from_offset(offset_of_field!(
                     p2_pointer_to_data_member_bytes_round_trip_HasTwoInts,
                     second
@@ -60,7 +60,7 @@ pub fn test_0() {
             second: 4,
         },
     ));
-    assert!(({ ({ ((obj.as_pointer()).member::<i32>({ (*pm.borrow()) }).read()) } == 4) }));
+    assert!(({ (((obj.as_pointer()).member::<i32>((*pm.borrow())).read()) == 4) }));
     let null_pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
     {
         let mut __tmp_2 = { (bytes.decay()).to_any() };
@@ -82,7 +82,7 @@ pub fn test_0() {
         );
         (__tmp_3).clone()
     };
-    assert!(({ ({ (*null_pm.borrow()) }).is_null() }));
+    assert!(({ (*null_pm.borrow()).is_null() }));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -115,7 +115,7 @@ pub fn test_1() {
         );
         (__tmp_4).clone()
     };
-    assert!(({ ({ (*destination.borrow()) } == { (*source.borrow()) }) }));
+    assert!(({ ((*destination.borrow()) == (*source.borrow())) }));
     let obj: Value<p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts> =
         Rc::new(RefCell::new(
             p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
@@ -125,11 +125,10 @@ pub fn test_1() {
         ));
     assert!(
         ({
-            ({
-                ((obj.as_pointer())
-                    .member::<i32>({ (*destination.borrow()) })
-                    .read())
-            } == 4)
+            (((obj.as_pointer())
+                .member::<i32>((*destination.borrow()))
+                .read())
+                == 4)
         })
     );
     let null_source: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
@@ -141,7 +140,7 @@ pub fn test_1() {
         );
         (__tmp_5).clone()
     };
-    assert!(({ ({ (*destination.borrow()) }).is_null() }));
+    assert!(({ (*destination.borrow()).is_null() }));
 }
 pub fn main() {
     __cpp2rust_init_globals();

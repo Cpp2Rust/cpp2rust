@@ -16,7 +16,7 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub struct S {}
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += { x };
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
     }
 }
 pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
@@ -40,7 +40,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) }) == (11)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (11)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -85,15 +85,14 @@ pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
             CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
             CxxVector::end_const(((values).clone()).bind_lvalue_const()),
         ) {
-            let mut value: i32 = {
+            let mut value: i32 =
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                     .as_pointer()
-                    .read())
-            };
-            total += { value };
+                    .read());
+            total += value;
         }
     }
-    return { total };
+    return total;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -129,19 +128,17 @@ fn main_0() -> i32 {
     };
     let mut element: i32 = {
         temporary!(__tmp_5: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (CxxVector::at(
-                (match temporary!(
-                    __tmp_5,
-                    ({ make_0(__tmp_5.as_pointer(), calls.as_pointer(),) })
-                ) {
-                    __tmp_4 => field_ptr!(__tmp_4, values),
-                })
-                .bind_lvalue(),
-                ({ (({ (*calls.borrow()) } - 2) as usize) }),
-            )
-            .read())
-        }
+        (CxxVector::at(
+            (match temporary!(
+                __tmp_5,
+                ({ make_0(__tmp_5.as_pointer(), calls.as_pointer(),) })
+            ) {
+                __tmp_4 => field_ptr!(__tmp_4, values),
+            })
+            .bind_lvalue(),
+            ({ (((*calls.borrow()) - 2) as usize) }),
+        )
+        .read())
     };
     let mut length: usize = {
         temporary!(__tmp_7: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -189,12 +186,12 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d %d %zu %d %d\n",
-        { member },
-        { nested },
-        { element },
-        { length },
-        { aggregate },
-        { (*calls.borrow()) }
+        member,
+        nested,
+        element,
+        length,
+        aggregate,
+        (*calls.borrow())
     );
     return 0;
 }

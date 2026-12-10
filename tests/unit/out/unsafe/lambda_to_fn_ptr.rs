@@ -8,31 +8,31 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn apply_0(mut x: i32, mut fn_: Option<unsafe fn(i32) -> i32>) -> i32 {
-    return ({ fn_ }).unwrap()({ x });
+    return (fn_).unwrap()(x);
 }
 pub unsafe fn call_nttp_1(mut x: i32) -> i32 {
     return (Some(|mut x: i32| -> i32 {
         unsafe {
-            return (({ x }) - (1));
+            return ((x) - (1));
         }
     }))
-    .unwrap()({ x });
+    .unwrap()(x);
 }
 pub unsafe fn call_nttp_2(mut x: i32) -> i32 {
     return (Some(|mut x: i32| -> i32 {
         unsafe {
-            return (({ x }) * (10));
+            return ((x) * (10));
         }
     }))
-    .unwrap()({ x });
+    .unwrap()(x);
 }
 pub unsafe fn call_nttp_3(mut x: i32) -> i32 {
     return FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
         unsafe {
-            return (({ x }) + (100));
+            return ((x) + (100));
         }
     })
-    .call({ x });
+    .call(x);
 }
 pub fn main() {
     unsafe {
@@ -43,39 +43,39 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut fresh: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
         unsafe {
-            return -{ x };
+            return -x;
         }
     });
-    assert!(((({ fresh }).unwrap()(5,)) == (-5_i32)));
+    assert!((((fresh).unwrap()(5,)) == (-5_i32)));
     let mut twice: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
         unsafe {
-            return (({ x }) * (2));
+            return ((x) * (2));
         }
     });
     let mut named: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
         unsafe {
-            return (({ x }) * (2));
+            return ((x) * (2));
         }
     });
-    assert!(((({ named }).unwrap()(5,)) == (10)));
+    assert!((((named).unwrap()(5,)) == (10)));
     assert!(
         ((apply_0(
             5,
             Some(|mut x: i32| -> i32 {
                 unsafe {
-                    return (({ x }) * (2));
+                    return ((x) * (2));
                 }
             }),
         )) == (10))
     );
-    named = { fresh };
-    assert!(((({ named }).unwrap()(3,)) == (-3_i32)));
+    named = fresh;
+    assert!((((named).unwrap()(3,)) == (-3_i32)));
     let mut p: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
         unsafe {
-            return (({ x }) * (3));
+            return ((x) * (3));
         }
     });
-    assert!(((({ p }).unwrap()(2,)) == (6)));
+    assert!((((p).unwrap()(2,)) == (6)));
     assert!(((call_nttp_1(5,)) == (4)));
     assert!(((call_nttp_2(5,)) == (50)));
     assert!(((call_nttp_3(5,)) == (105)));
@@ -87,14 +87,14 @@ unsafe fn main_0() -> i32 {
                 let mut s: i32 = 0;
                 {
                     let mut i: i32 = 0;
-                    'loop_: while (({ i }) < ({ n })) {
+                    'loop_: while ((i) < (n)) {
                         'for_body: {
                             s += ap.arg::<i32>();
                         }
                         i.postfix_inc();
                     }
                 };
-                return { s };
+                return s;
             }
         });
     assert!(((sum.call(2, Box::new([(5).into(), (5).into(),]))) == (10)));

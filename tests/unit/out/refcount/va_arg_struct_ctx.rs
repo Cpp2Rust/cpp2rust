@@ -17,7 +17,7 @@ pub struct context {
 pub fn set_error_0(mut ctx: Ptr<context>, fmt: Ptr<i8>, __args: Box<[VaArg]>) {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let fmt: Value<Ptr<i8>> = Rc::new(RefCell::new(fmt));
-    if ({ ctx.with(|__s| __s.verbose) } != 0) {
+    if (ctx.with(|__s| __s.verbose) != 0) {
         let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
         (*ap.borrow_mut()) = __args.decay();
         field!(ctx, last_error).write((*ap.borrow_mut()).arg::<i32>());
@@ -45,10 +45,10 @@ pub fn pick_1(use_long: i32, __args: Box<[VaArg]>) -> i64 {
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
     let v: Value<value> = Rc::new(RefCell::new((*ap.borrow_mut()).arg::<value>()));
-    if ({ (*use_long.borrow()) } != 0) {
-        return { (value::l(v.as_pointer()).read()) };
+    if ((*use_long.borrow()) != 0) {
+        return (value::l(v.as_pointer()).read());
     }
-    return ({ (value::i(v.as_pointer()).read()) } as i64);
+    return ((value::i(v.as_pointer()).read()) as i64);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -65,7 +65,7 @@ fn main_0() -> i32 {
             Box::new([(42).into()]),
         )
     });
-    assert!(({ { (*ctx.borrow()).last_error } } == 42));
+    assert!(({ (*ctx.borrow()).last_error } == 42));
     (*ctx.borrow_mut()).verbose = 0;
     ({
         set_error_0(
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
             Box::new([(99).into()]),
         )
     });
-    assert!(({ { (*ctx.borrow()).last_error } } == 42));
+    assert!(({ (*ctx.borrow()).last_error } == 42));
     let v: Value<value> = <Value<value>>::default();
     value::l(v.as_pointer()).write((1_i64 << 40));
     assert!(({ (({ pick_1(1, Box::new([((*v.borrow()).clone()).into(),])) }) == (1_i64 << 40)) }));

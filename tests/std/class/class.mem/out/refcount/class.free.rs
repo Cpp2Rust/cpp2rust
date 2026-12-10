@@ -17,11 +17,11 @@ pub struct p1_allocation_function_is_static_Allocates {}
 impl p1_allocation_function_is_static_Allocates {
     pub fn operator_new(mut size: usize) -> AnyPtr {
         (*allocations_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return libcc2rs::c_malloc({ size });
+        return libcc2rs::c_malloc(size);
     }
     pub fn operator_new_arr(mut size: usize) -> AnyPtr {
         allocations_0.with(|rc| *rc.borrow_mut() += 10);
-        return libcc2rs::c_malloc({ size });
+        return libcc2rs::c_malloc(size);
     }
 }
 pub fn test_1() {
@@ -30,8 +30,8 @@ pub fn test_1() {
     })
     .reinterpret_cast::<i32>();
     one.write(7);
-    assert!(({ (one.read()) } == 7));
-    assert!(({ allocations_0.with(|rc| *rc.borrow()) } == 1));
+    assert!(((one.read()) == 7));
+    assert!((allocations_0.with(|rc| *rc.borrow()) == 1));
     libcc2rs::c_free((one).to_any());
     let mut many: Ptr<i32> = ({
         p1_allocation_function_is_static_Allocates::operator_new_arr(
@@ -41,8 +41,8 @@ pub fn test_1() {
     .reinterpret_cast::<i32>();
     elem!(many, 0).write(1);
     elem!(many, 1).write(2);
-    assert!((({ (elem!(many, 0).read()) } + { (elem!(many, 1).read()) }) == 3));
-    assert!(({ allocations_0.with(|rc| *rc.borrow()) } == 11));
+    assert!((((elem!(many, 0).read()) + (elem!(many, 1).read())) == 3));
+    assert!((allocations_0.with(|rc| *rc.borrow()) == 11));
     libcc2rs::c_free((many).to_any());
 }
 thread_local!(
@@ -67,12 +67,12 @@ pub fn test_3() {
     let mut one: Ptr<i32> =
         libcc2rs::c_malloc(::std::mem::size_of::<i32>()).reinterpret_cast::<i32>();
     ({ p3_deallocation_function_is_static_Deallocates::operator_delete((one).to_any()) });
-    assert!(({ deallocations_2.with(|rc| *rc.borrow()) } == 1));
+    assert!((deallocations_2.with(|rc| *rc.borrow()) == 1));
     let mut many: Ptr<i32> =
         libcc2rs::c_malloc((::std::mem::size_of::<i32>() as usize).wrapping_mul(2_usize))
             .reinterpret_cast::<i32>();
     ({ p3_deallocation_function_is_static_Deallocates::operator_delete_arr((many).to_any()) });
-    assert!(({ deallocations_2.with(|rc| *rc.borrow()) } == 11));
+    assert!((deallocations_2.with(|rc| *rc.borrow()) == 11));
 }
 pub fn main() {
     __cpp2rust_init_globals();

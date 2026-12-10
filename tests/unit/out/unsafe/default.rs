@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
     )
     .as_mut_ptr();
     {
-        let __p = { default_pointers };
+        let __p = default_pointers;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -65,7 +65,7 @@ unsafe fn main_0() -> i32 {
     )
     .as_mut_ptr();
     {
-        let __p = { small };
+        let __p = small;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
     )
     .as_mut_ptr();
     {
-        let __p = { big };
+        let __p = big;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

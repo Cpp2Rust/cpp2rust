@@ -22,10 +22,10 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
     let mut sink: *mut CxxVector<i32> = (&mut *CxxVector::back((&mut outer).bind_lvalue()));
-    assert!(((CxxVector::size((({ sink }).cast_const()).bind_lvalue_const())) == (0_usize)));
+    assert!(((CxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
     let mut p: *mut CxxVector<CxxVector<i32>> = (&mut outer as *mut CxxVector<CxxVector<i32>>);
-    sink = (&mut *CxxVector::back(({ p }).bind_lvalue()));
-    assert!(((CxxVector::size((({ sink }).cast_const()).bind_lvalue_const())) == (0_usize)));
+    sink = (&mut *CxxVector::back((p).bind_lvalue()));
+    assert!(((CxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

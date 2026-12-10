@@ -11,18 +11,18 @@ pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let bytes = (bytes.as_ptr() as *mut CxxInitializerList<i32>);
     let mut buf: *mut CxxVector<i32> = {
         let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
-        Constructor::constructor((__p), (({ bytes }).bind_parameter_object(),));
+        Constructor::constructor((__p), ((bytes).bind_parameter_object(),));
         __p
     };
-    let mut n: usize = CxxInitializerList::size(({ bytes }).bind_lvalue_const());
+    let mut n: usize = CxxInitializerList::size((bytes).bind_lvalue_const());
     {
-        let __p = { buf };
+        let __p = buf;
         if !__p.is_null() {
             Destructible::destroy(__p);
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    return { n };
+    return n;
 }
 pub fn main() {
     unsafe {
@@ -55,9 +55,9 @@ unsafe fn main_0() -> i32 {
     ));
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
-        (((({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) })
-            + ({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) }))
-            + ({ (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) }))
+        ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))
+            + (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)))
+            + (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)))
             == (15))
     );
     temporary!(__tmp_2: [ i32 ; 2] = ZeroInitialization::zero_init());

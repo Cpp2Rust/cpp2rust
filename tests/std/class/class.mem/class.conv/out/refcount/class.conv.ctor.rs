@@ -12,7 +12,7 @@ impl p1_template_constructor_from_own_type_Probe {
         u: LvalueRef<p1_template_constructor_from_own_type_Probe>,
     ) {
         let u = u.as_pointer();
-        field!(this, value).write(({ u.with(|__s| __s.value) } + 1));
+        field!(this, value).write((u.with(|__s| __s.value) + 1));
     }
 }
 #[derive(TypeTraits)]
@@ -27,7 +27,7 @@ pub struct p1_template_constructor_from_own_type_Probe {
 }
 impl p1_template_constructor_from_own_type_Probe {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write({ v });
+        field!(this, value).write(v);
     }
 }
 pub fn test_0() {
@@ -41,7 +41,7 @@ pub fn test_0() {
             probe.as_pointer()
         ))
     );
-    assert!(({ { (*converted.borrow()).value } } == 23));
+    assert!(({ (*converted.borrow()).value } == 23));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -54,7 +54,7 @@ pub struct p1_implicit_conversion_by_constructor_Meters {
 }
 impl p1_implicit_conversion_by_constructor_Meters {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write({ v });
+        field!(this, value).write(v);
     }
 }
 pub fn test_1() {
@@ -62,7 +62,7 @@ pub fn test_1() {
         m,
         p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
     );
-    assert!(({ { (*m.borrow()).value } } == 5));
+    assert!(({ (*m.borrow()).value } == 5));
     let source: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(3)),
         Rc::new(RefCell::new(4)),
@@ -79,23 +79,24 @@ pub fn test_1() {
                     (copied.clone()).with(|__p| __p.0.as_pointer()),
                     ((*source.borrow()).0.as_pointer(),),
                 );
-                p1_implicit_conversion_by_constructor_Meters::constructor_1(__return.clone(), {
-                    (__arg0.read())
-                });
+                p1_implicit_conversion_by_constructor_Meters::constructor_1(
+                    __return.clone(),
+                    (__arg0.read()),
+                );
             };
             {
                 let (__return, (__arg0,)) = (
                     (copied.clone()).with(|__p| __p.1.as_pointer()),
                     ((*source.borrow()).1.as_pointer(),),
                 );
-                __return.write(({ (__arg0.read()) } as i64));
+                __return.write(((__arg0.read()) as i64));
             };
         }
     );
     assert!(
         ({
-            ({ { (*(*copied.borrow()).0.borrow()).value } } == 3)
-                && ({ (*(*copied.borrow()).1.borrow()) } == 4_i64)
+            ({ (*(*copied.borrow()).0.borrow()).value } == 3)
+                && ((*(*copied.borrow()).1.borrow()) == 4_i64)
         })
     );
     object!(
@@ -121,7 +122,7 @@ pub fn test_1() {
                         );
                         p1_implicit_conversion_by_constructor_Meters::constructor_1(
                             __return.clone(),
-                            { (__arg0.read()) },
+                            (__arg0.read()),
                         );
                     };
                     {
@@ -129,7 +130,7 @@ pub fn test_1() {
                             (moved.clone()).with(|__p| __p.1.as_pointer()),
                             ((*__tmp_0.upgrade().deref()).1.as_pointer(),),
                         );
-                        __return.write(({ (__arg0.read()) } as i64));
+                        __return.write(((__arg0.read()) as i64));
                     };
                 }
             }
@@ -137,8 +138,8 @@ pub fn test_1() {
     );
     assert!(
         ({
-            ({ { (*(*moved.borrow()).0.borrow()).value } } == 6)
-                && ({ (*(*moved.borrow()).1.borrow()) } == 7_i64)
+            ({ (*(*moved.borrow()).0.borrow()).value } == 6)
+                && ((*(*moved.borrow()).1.borrow()) == 7_i64)
         })
     );
 }
@@ -153,14 +154,14 @@ pub struct p2_explicit_constructor_Celsius {
 }
 impl p2_explicit_constructor_Celsius {
     pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
-        field!(this, degrees).write({ d });
+        field!(this, degrees).write(d);
     }
 }
 pub fn test_2() {
     object!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
-    assert!(({ { (*direct.borrow()).degrees } } == 3));
+    assert!(({ (*direct.borrow()).degrees } == 3));
     object!(cast, p2_explicit_constructor_Celsius::constructor_1(4));
-    assert!(({ { (*cast.borrow()).degrees } } == 4));
+    assert!(({ (*cast.borrow()).degrees } == 4));
     object!(
         converted,
         (Value<p2_explicit_constructor_Celsius>, Value<i32>),
@@ -179,16 +180,17 @@ pub fn test_2() {
                             (converted.clone()).with(|__p| __p.0.as_pointer()),
                             ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
                         );
-                        p2_explicit_constructor_Celsius::constructor_1(__return.clone(), {
-                            (__arg0.read())
-                        });
+                        p2_explicit_constructor_Celsius::constructor_1(
+                            __return.clone(),
+                            (__arg0.read()),
+                        );
                     };
                     {
                         let (__return, (__arg0,)) = (
                             (converted.clone()).with(|__p| __p.1.as_pointer()),
                             ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
                         );
-                        __return.write({ (__arg0.read()) });
+                        __return.write((__arg0.read()));
                     };
                 }
             }
@@ -196,8 +198,8 @@ pub fn test_2() {
     );
     assert!(
         ({
-            ({ { (*(*converted.borrow()).0.borrow()).degrees } } == 5)
-                && ({ (*(*converted.borrow()).1.borrow()) } == 6)
+            ({ (*(*converted.borrow()).0.borrow()).degrees } == 5)
+                && ((*(*converted.borrow()).1.borrow()) == 6)
         })
     );
 }
@@ -228,7 +230,7 @@ impl p2_explicit_constructor_and_conversion_function_Target {
         field!(this, from).write(1);
     }
     pub fn constructor_2(this: Ptr<Self>, mut f: i32) {
-        field!(this, from).write({ f });
+        field!(this, from).write(f);
     }
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
@@ -256,11 +258,11 @@ pub fn test_3() {
             source.as_pointer()
         ))
     );
-    assert!(({ { (*direct.borrow()).from } } == 1));
+    assert!(({ (*direct.borrow()).from } == 1));
     let mut copied: p2_explicit_constructor_and_conversion_function_Target = ({
         p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( source .as_pointer() , )
     });
-    assert!(({ copied.from } == 2));
+    assert!((copied.from == 2));
 }
 pub fn main() {
     __cpp2rust_init_globals();

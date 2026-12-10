@@ -7,18 +7,18 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn f2_0(mut x: f64, mut y: f64) -> f64 {
-    return ({ x } - { y });
+    return (x - y);
 }
 pub fn f3_1(mut x: f64, mut y: f64, mut z: f64) -> f64 {
-    return (({ f2_0({ x }, { y }) }) + { z });
+    return (({ f2_0(x, y) }) + z);
 }
 pub fn f1_2(mut x: f64, mut y: f64) -> f64 {
-    let mut z1: f64 = ({ f2_0({ x }, { y }) });
-    if (({ f2_0({ z1 }, { y }) }) < 0_f64) {
-        let mut z2: f64 = -({ f3_1({ z1 }, ({ f2_0({ x }, { y }) }), { y }) });
-        return ({ f2_0(({ f2_0({ z2 }, ({ f3_1({ z1 }, { z2 }, { x }) })) }), { y }) });
+    let mut z1: f64 = ({ f2_0(x, y) });
+    if (({ f2_0(z1, y) }) < 0_f64) {
+        let mut z2: f64 = -({ f3_1(z1, ({ f2_0(x, y) }), y) });
+        return ({ f2_0(({ f2_0(z2, ({ f3_1(z1, z2, x) })) }), y) });
     }
-    return ({ f2_0({ z1 }, { x }) });
+    return ({ f2_0(z1, x) });
 }
 pub fn main() {
     __cpp2rust_init_globals();

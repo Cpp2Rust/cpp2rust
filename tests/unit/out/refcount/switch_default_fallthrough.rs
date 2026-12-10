@@ -8,22 +8,22 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn default_chain_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
-    switch!(match { x } {
+    switch!(match x {
         __v if __v == 2 => {
             r = 2;
         }
         _ => {
-            r = (({ r } * 10) + 9);
+            r = ((r * 10) + 9);
         }
         __v if __v == 1 => {
-            r = (({ r } * 10) + 1);
+            r = ((r * 10) + 1);
         }
     });
-    return { r };
+    return r;
 }
 pub fn default_break_1(mut x: i32) -> i32 {
     let mut r: i32 = 0;
-    switch!(match { x } {
+    switch!(match x {
         _ => {
             r = 9;
             break;
@@ -36,7 +36,7 @@ pub fn default_break_1(mut x: i32) -> i32 {
             r = 2;
         }
     });
-    return { r };
+    return r;
 }
 pub fn main() {
     __cpp2rust_init_globals();

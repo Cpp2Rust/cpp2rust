@@ -24,22 +24,22 @@ impl Tracked {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write({ v });
+        (&raw mut (*this).v).write(v);
     }
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
-        (&raw mut (*this).v).write({ (*o).v });
+        (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_4(this: *mut Self, o: RvalueRef<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
-        (&raw mut (*this).v).write({ (*o).v });
+        (&raw mut (*this).v).write((*o).v);
     }
 }
 impl CopyAssignable for Tracked {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
         let o = (o.as_ptr() as *const Tracked);
-        (*this).v = { (*o).v };
+        (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
         return &mut (*this);
     }
@@ -47,7 +47,7 @@ impl CopyAssignable for Tracked {
 impl MoveAssignable for Tracked {
     unsafe fn move_assign(this: *mut Self, o: RvalueRef<Tracked>) -> *mut Tracked {
         let o = (o.as_ptr() as *mut Tracked);
-        (*this).v = { (*o).v };
+        (*this).v = (*o).v;
         return &mut (*this);
     }
 }
@@ -55,8 +55,8 @@ operators!(
     Tracked,
     is_less = |__lhs, __rhs| {
         ({
-            let _a: *const Tracked = { __lhs };
-            operator_lt_1(_a, { __rhs })
+            let _a: *const Tracked = __lhs;
+            operator_lt_1(_a, __rhs)
         })
     },
 );
@@ -66,10 +66,10 @@ impl Default for Tracked {
     }
 }
 pub unsafe fn operator_lt_1(a: *const Tracked, b: *const Tracked) -> bool {
-    return (({ (*a).v }) < ({ (*b).v }));
+    return (((*a).v) < ((*b).v));
 }
 pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
-    return (({ (*a).v }) > ({ (*b).v }));
+    return (((*a).v) > ((*b).v));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -83,20 +83,20 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write({ v });
+        (&raw mut (*this).v).write(v);
     }
 }
 operators!(
     MoveOnly,
     is_less = |__lhs, __rhs| {
         ({
-            let _a: *const MoveOnly = { __lhs };
-            operator_lt_3(_a, { __rhs })
+            let _a: *const MoveOnly = __lhs;
+            operator_lt_3(_a, __rhs)
         })
     },
 );
 pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
-    return (({ (*a).v }) < ({ (*b).v }));
+    return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -117,14 +117,14 @@ operators!(
     Bag,
     is_equal = |__lhs, __rhs| {
         ({
-            let _a: *const Bag = { __lhs };
-            operator_eq_4(_a, { __rhs })
+            let _a: *const Bag = __lhs;
+            operator_eq_4(_a, __rhs)
         })
     },
     is_less = |__lhs, __rhs| {
         ({
-            let _a: *const Bag = { __lhs };
-            operator_lt_5(_a, { __rhs })
+            let _a: *const Bag = __lhs;
+            operator_lt_5(_a, __rhs)
         })
     },
 );
@@ -185,12 +185,12 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((({ arr[(0) as usize].v }) == (1)) && (({ arr[(1) as usize].v }) == (1)))
-            && (({ arr[(2) as usize].v }) == (3)))
-            && (({ arr[(3) as usize].v }) == (4)))
-            && (({ arr[(4) as usize].v }) == (5))
+        (((((arr[(0) as usize].v) == (1)) && ((arr[(1) as usize].v) == (1)))
+            && ((arr[(2) as usize].v) == (3)))
+            && ((arr[(3) as usize].v) == (4)))
+            && ((arr[(4) as usize].v) == (5))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(vec_, CxxVector<Tracked>, |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
@@ -198,7 +198,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 2 });
+            Tracked::constructor_2(&raw mut __v, 2);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -211,7 +211,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 7 });
+            Tracked::constructor_2(&raw mut __v, 7);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -224,7 +224,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 1 });
+            Tracked::constructor_2(&raw mut __v, 1);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -237,7 +237,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 8 });
+            Tracked::constructor_2(&raw mut __v, 8);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -281,12 +281,12 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((({ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v }) == (1))
-            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v }) == (2)))
-            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 2_usize)).v }) == (7)))
-            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v }) == (8))
+        (((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 2_usize)).v) == (7)))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (8))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_2 = { CxxVector::begin((&mut vec_).bind_lvalue()) };
         let mut __n: isize = 0;
@@ -322,10 +322,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v }) == (8))
-            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v }) == (1))
+        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (1))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_3 = { CxxVector::begin((&mut vec_).bind_lvalue()) };
         let mut __n: isize = 0;
@@ -345,7 +345,7 @@ unsafe fn main_0() -> i32 {
             if FnPtr::<fn(*const Tracked, *const Tracked) -> bool>::new(
                 |a: *const Tracked, b: *const Tracked| -> bool {
                     unsafe {
-                        return (({ (*a).v }) < ({ (*b).v }));
+                        return (((*a).v) < ((*b).v));
                     }
                 },
             )
@@ -355,7 +355,7 @@ unsafe fn main_0() -> i32 {
             } else if FnPtr::<fn(*const Tracked, *const Tracked) -> bool>::new(
                 |a: *const Tracked, b: *const Tracked| -> bool {
                     unsafe {
-                        return (({ (*a).v }) < ({ (*b).v }));
+                        return (((*a).v) < ((*b).v));
                     }
                 },
             )
@@ -375,10 +375,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v }) == (1))
-            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v }) == (8))
+        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (8))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_4 = {
             {
@@ -424,11 +424,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((({ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v }) == (1))
-            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v }) == (8)))
-            && (({ (*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v }) == (2))
+        ((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (8)))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (2))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bags: [Bag; 3] = ZeroInitialization::zero_init();
     for __tmp_5 in 0..3 {
         Bag::constructor_1(&raw mut (*&raw mut bags)[__tmp_5]);
@@ -438,7 +438,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 1 });
+            Tracked::constructor_2(&raw mut __v, 1);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -451,7 +451,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 2 });
+            Tracked::constructor_2(&raw mut __v, 2);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -464,7 +464,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 3 });
+            Tracked::constructor_2(&raw mut __v, 3);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -514,7 +514,7 @@ unsafe fn main_0() -> i32 {
             && ((CxxVector::size((&mut bags[(2) as usize].items).bind_lvalue_const()))
                 == (2_usize))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::constructor(
         (bag_vec),
         (3_usize,)
@@ -522,7 +522,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 4 });
+            Tracked::constructor_2(&raw mut __v, 4);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -535,7 +535,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 5 });
+            Tracked::constructor_2(&raw mut __v, 5);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -548,7 +548,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, { 6 });
+            Tracked::constructor_2(&raw mut __v, 6);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -599,16 +599,14 @@ unsafe fn main_0() -> i32 {
             (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
                 .bind_lvalue_const()
         )) == (1_usize)))
-            && (({
-                (*CxxVector::element(
-                    (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
-                        .bind_lvalue(),
-                    1_usize,
-                ))
-                .v
-            }) == (5))
+            && (((*CxxVector::element(
+                (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
+                    .bind_lvalue(),
+                1_usize
+            ))
+            .v) == (5))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         temporary!(__tmp_10: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
@@ -710,7 +708,7 @@ unsafe fn main_0() -> i32 {
             }
         }) == ((&mut bags[(2) as usize] as *mut Bag).cast_const()))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bag_map: Map<Bag, (Bag, i32)> = Map::new();
     let _dtor_bag_map = std::mem::DropGuard::new(&raw mut bag_map, |__p| unsafe {
         Destructible::destroy(__p)
@@ -726,27 +724,25 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_14: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
         assert!(
-            (({
-                (*Indirection::indirection(
-                    (temporary!(__tmp_14 = bag_map.find(&bags[(2) as usize]))).bind_lvalue_const(),
-                )
-                .as_ptr())
-                .1
-            }) == (2))
+            (((*Indirection::indirection(
+                (temporary!(__tmp_14 = bag_map.find(&bags[(2) as usize]))).bind_lvalue_const()
+            )
+            .as_ptr())
+            .1) == (2))
         )
     };
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut (bag_map.find(&bags[(1) as usize]))).bind_lvalue_const(),
         (&mut (bag_map.end())).bind_lvalue_const()
     ));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(moves, CxxVector<MoveOnly>, |moves| {
         DefaultConstructible::default_constructor((moves))
     });
     {
         let mut __init: MoveOnly = {
             let mut __v: MoveOnly = ZeroInitialization::zero_init();
-            MoveOnly::constructor_1(&raw mut __v, { 3 });
+            MoveOnly::constructor_1(&raw mut __v, 3);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -759,7 +755,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: MoveOnly = {
             let mut __v: MoveOnly = ZeroInitialization::zero_init();
-            MoveOnly::constructor_1(&raw mut __v, { 1 });
+            MoveOnly::constructor_1(&raw mut __v, 1);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -772,7 +768,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: MoveOnly = {
             let mut __v: MoveOnly = ZeroInitialization::zero_init();
-            MoveOnly::constructor_1(&raw mut __v, { 2 });
+            MoveOnly::constructor_1(&raw mut __v, 2);
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -816,9 +812,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((({ (*CxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v }) == (1))
-            && (({ (*CxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v }) == (2)))
-            && (({ (*CxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v }) == (3))
+        ((((*CxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v) == (3))
     );
     {
         let mut __tmp_16 = { CxxVector::begin((&mut moves).bind_lvalue()) };
@@ -839,7 +835,7 @@ unsafe fn main_0() -> i32 {
             if FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
                 |a: *const MoveOnly, b: *const MoveOnly| -> bool {
                     unsafe {
-                        return (({ (*a).v }) > ({ (*b).v }));
+                        return (((*a).v) > ((*b).v));
                     }
                 },
             )
@@ -849,7 +845,7 @@ unsafe fn main_0() -> i32 {
             } else if FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
                 |a: *const MoveOnly, b: *const MoveOnly| -> bool {
                     unsafe {
-                        return (({ (*a).v }) > ({ (*b).v }));
+                        return (((*a).v) > ((*b).v));
                     }
                 },
             )
@@ -869,11 +865,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((({ (*CxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v }) == (3))
-            && (({ (*CxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v }) == (2)))
-            && (({ (*CxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v }) == (1))
+        ((((*CxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v) == (3))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v) == (1))
     );
-    return { (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) };
+    return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

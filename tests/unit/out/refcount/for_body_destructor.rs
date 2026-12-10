@@ -19,12 +19,12 @@ pub struct Guard {
 }
 impl Guard {
     pub fn to_bool(this: Ptr<Self>) -> bool {
-        return ({ this.with(|__s| __s.digit) } != 0);
+        return (this.with(|__s| __s.digit) != 0);
     }
 }
 impl Destructible for Guard {
     fn destroy(this: Ptr<Self>) {
-        printf!(b"%d ", { this.with(|__s| __s.digit) });
+        printf!(b"%d ", this.with(|__s| __s.digit));
     }
 }
 pub fn step_0(i: Ptr<i32>) {
@@ -41,7 +41,7 @@ fn main_0() -> i32 {
     printf!(b"normal/continue: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ({ (*i.borrow()) } < 2) {
+        'loop_: while ((*i.borrow()) < 2) {
             'for_body: {
                 let first: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 1 }));
                 let _dtor_first = std::mem::DropGuard::new(first.clone(), |__p| {
@@ -51,7 +51,7 @@ fn main_0() -> i32 {
                 let _dtor_second = std::mem::DropGuard::new(second.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
-                if ({ (*i.borrow()) } == 0) {
+                if ((*i.borrow()) == 0) {
                     break 'for_body;
                 }
             }
@@ -61,7 +61,7 @@ fn main_0() -> i32 {
     printf!(b"\nbreak: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ({ (*i.borrow()) } < 2) {
+        'loop_: while ((*i.borrow()) < 2) {
             'for_body: {
                 let g: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 3 }));
                 let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
@@ -75,7 +75,7 @@ fn main_0() -> i32 {
     printf!(b"\nnested for: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ({ (*i.borrow()) } < 1) {
+        'loop_: while ((*i.borrow()) < 1) {
             'for_body: {
                 let outer: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 4 }));
                 let _dtor_outer = std::mem::DropGuard::new(outer.clone(), |__p| {
@@ -83,13 +83,13 @@ fn main_0() -> i32 {
                 });
                 {
                     let j: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ({ (*j.borrow()) } < 2) {
+                    'loop_: while ((*j.borrow()) < 2) {
                         'for_body: {
                             let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 5 }));
                             let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
                                 Destructible::destroy(__p.as_pointer())
                             });
-                            if ({ (*j.borrow()) } == 0) {
+                            if ((*j.borrow()) == 0) {
                                 break 'for_body;
                             }
                             break 'loop_;
@@ -105,19 +105,19 @@ fn main_0() -> i32 {
     printf!(b"\ninner while/do/range: ");
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ({ (*i.borrow()) } < 1) {
+        'loop_: while ((*i.borrow()) < 1) {
             'for_body: {
                 let outer: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 4 }));
                 let _dtor_outer = std::mem::DropGuard::new(outer.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
                 let mut j: i32 = 0;
-                'loop_: while ({ (*j.prefix_inc()) } < 3) {
+                'loop_: while ((*j.prefix_inc()) < 3) {
                     let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 5 }));
                     let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
                         Destructible::destroy(__p.as_pointer())
                     });
-                    if ({ j } == 1) {
+                    if (j == 1) {
                         continue 'loop_;
                     }
                     break;
@@ -136,12 +136,12 @@ fn main_0() -> i32 {
                     'loop_: for __begin2 in
                         Iterator::new(values.decay(), values.decay().offset((2_i64) as isize))
                     {
-                        let mut value: i32 = { ((__begin2.read()).read()) };
-                        let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: { value } }));
+                        let mut value: i32 = ((__begin2.read()).read());
+                        let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: value }));
                         let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
                             Destructible::destroy(__p.as_pointer())
                         });
-                        if ({ value } == 1) {
+                        if (value == 1) {
                             continue 'loop_;
                         }
                         break;
@@ -156,7 +156,7 @@ fn main_0() -> i32 {
     {
         let mut i: i32 = 2;
         'loop_: loop {
-            let condition: Value<Guard> = Rc::new(RefCell::new(Guard { digit: { i } }));
+            let condition: Value<Guard> = Rc::new(RefCell::new(Guard { digit: i }));
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(__p.as_pointer())
             });
@@ -168,13 +168,13 @@ fn main_0() -> i32 {
                 let _dtor_body = std::mem::DropGuard::new(body.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
-                if ({ i } == 2) {
+                if (i == 2) {
                     break 'for_body;
                 }
             }
             {
                 i.prefix_dec();
-                printf!(b"inc%d ", { { (*condition.borrow()).digit } })
+                printf!(b"inc%d ", { (*condition.borrow()).digit })
             };
         }
     }
@@ -184,7 +184,7 @@ fn main_0() -> i32 {
         let init: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 5 }));
         let _dtor_init =
             std::mem::DropGuard::new(init.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-        'loop_: while ({ (*i.borrow()) } < 2) {
+        'loop_: while ((*i.borrow()) < 2) {
             'for_body: {
                 let body: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 6 }));
                 let _dtor_body = std::mem::DropGuard::new(body.clone(), |__p| {
@@ -197,9 +197,9 @@ fn main_0() -> i32 {
     printf!(b"\nno increment: ");
     {
         let mut j: i32 = 0;
-        'loop_: while ({ j } < 2) {
+        'loop_: while (j < 2) {
             let g: Value<Guard> = Rc::new(RefCell::new(Guard {
-                digit: { (*j.prefix_inc()) },
+                digit: (*j.prefix_inc()),
             }));
             let _dtor_g =
                 std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));

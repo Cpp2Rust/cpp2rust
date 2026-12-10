@@ -7,10 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn borrow_in_condition_and_in_body_0(mut x: i32) -> i32 {
-    switch!(match { x } {
+    switch!(match x {
         __v if __v == 0 => {}
         _ => {
-            return ({ x } + 1);
+            return (x + 1);
         }
     });
     panic!("ub: non-void function does not return a value")

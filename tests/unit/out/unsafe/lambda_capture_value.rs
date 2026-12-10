@@ -16,7 +16,7 @@ pub struct S {
     pub y: i32,
 }
 pub unsafe fn read_0(v: *const i32) -> i32 {
-    return { (*v) };
+    return (*v);
 }
 pub fn main() {
     unsafe {
@@ -28,10 +28,10 @@ unsafe fn main_0() -> i32 {
     let mut factor: i32 = 3;
     let mut scale: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let factor: i32 = { factor };
+            let factor: i32 = factor;
         },
         |mut x: i32| -> i32 {
-            return (({ x }) * ({ factor }));
+            return ((x) * (factor));
         }
     );
     assert!(((scale.call(4,)) == (12)));
@@ -41,10 +41,10 @@ unsafe fn main_0() -> i32 {
     let mut p: *mut i32 = (&mut slot as *mut i32);
     let mut read_ptr: FnPtr<fn() -> i32> = lambda!(
         {
-            let p: *mut i32 = { p };
+            let p: *mut i32 = p;
         },
         || -> i32 {
-            return { (*{ p }) };
+            return (*p);
         }
     );
     slot = 8;
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
             let s: S = s;
         },
         || -> i32 {
-            return (({ s.x }) + ({ s.y }));
+            return ((s.x) + (s.y));
         }
     );
     s.x = 50;
@@ -63,38 +63,38 @@ unsafe fn main_0() -> i32 {
     let mut base: i32 = 10;
     let mut shifted: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let y: i32 = (({ base }) + (1));
+            let y: i32 = ((base) + (1));
         },
         |mut x: i32| -> i32 {
-            return (({ x }) + ({ y }));
+            return ((x) + (y));
         }
     );
     assert!(((shifted.call(5,)) == (16)));
     let k: i32 = 3;
     let mut by_copy: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let k: i32 = { k };
+            let k: i32 = k;
         },
         |mut x: i32| -> i32 {
-            return (({ x }) + ({ (3) }));
+            return ((x) + (3));
         }
     );
     assert!(((by_copy.call(1,)) == (4)));
     let mut by_copy_used: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let k: i32 = { k };
+            let k: i32 = k;
         },
         |mut x: i32| -> i32 {
-            return (({ x }) + (read_0(&k)));
+            return ((x) + (read_0(&k)));
         }
     );
     assert!(((by_copy_used.call(1,)) == (4)));
     let mut implicit_used: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let k: i32 = { k };
+            let k: i32 = k;
         },
         |mut x: i32| -> i32 {
-            return (({ x }) + (read_0(&k)));
+            return ((x) + (read_0(&k)));
         }
     );
     assert!(((implicit_used.call(1,)) == (4)));
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
             let k: *const i32 = &k;
         },
         |mut x: i32| -> i32 {
-            return (({ x }) + ({ (3) }));
+            return ((x) + (3));
         }
     );
     assert!(((by_ref.call(1,)) == (4)));

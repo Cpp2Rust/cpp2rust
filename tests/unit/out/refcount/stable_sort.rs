@@ -36,7 +36,7 @@ fn main_0() -> i32 {
             let __b = __at(__y);
             if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
-                    return ({ x } < { y });
+                    return (x < y);
                 }
             })
             .call(__a.read(), __b.read())
@@ -44,7 +44,7 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Less
             } else if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
-                    return ({ x } < { y });
+                    return (x < y);
                 }
             })
             .call(__b.read(), __a.read())

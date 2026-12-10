@@ -11,16 +11,16 @@ pub unsafe fn test_0() {
     let mut total: i32 = 4;
     let mut bump: FnPtr<fn() -> i32> = lambda!(
         {
-            let total: i32 = (({ total }) + (1));
+            let total: i32 = ((total) + (1));
         },
         || -> i32 {
-            return { (*total.prefix_inc()) };
+            return (*total.prefix_inc());
         }
     );
-    assert!((({ total }) == (4)));
+    assert!(((total) == (4)));
     assert!(((bump.call()) == (6)));
     assert!(((bump.call()) == (7)));
-    assert!((({ total }) == (4)));
+    assert!(((total) == (4)));
 }
 pub fn main() {
     unsafe {

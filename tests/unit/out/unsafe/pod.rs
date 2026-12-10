@@ -34,12 +34,12 @@ unsafe fn main_0() -> i32 {
         x3: 12,
     };
     let mut p2: POD = POD {
-        x1: { p1.x1 },
-        x2: { p1.x2 },
-        x3: { p1.x3 },
+        x1: p1.x1,
+        x2: p1.x2,
+        x3: p1.x3,
     };
     PODIncrement_0(&mut p2);
-    assert!((((({ p2.x1 }) + ({ p2.x2 })) + ({ p2.x3 })) == (39)));
+    assert!(((((p2.x1) + (p2.x2)) + (p2.x3)) == (39)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

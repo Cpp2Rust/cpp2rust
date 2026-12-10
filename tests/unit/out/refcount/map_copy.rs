@@ -30,12 +30,13 @@ fn main_0() -> i32 {
         .write(20)
     };
     assert!(
-        ({
-            (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-                (__tmp_4,) => ({ (*a.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
+        ((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+            (__tmp_4,) => {
+                ({ (*a.borrow_mut()).subscript_move(__tmp_4, || 0_i32) })
             }
-            .read())
-        } == 10)
+        }
+        .read())
+            == 10)
     );
     let x: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_x =
@@ -56,12 +57,13 @@ fn main_0() -> i32 {
         .write(4)
     };
     assert!(
-        ({
-            (match ((Rc::new(RefCell::new(2))).as_pointer(),) {
-                (__tmp_9,) => ({ (*x.borrow_mut()).subscript_move(__tmp_9, || 0_i32) }),
+        ((match ((Rc::new(RefCell::new(2))).as_pointer(),) {
+            (__tmp_9,) => {
+                ({ (*x.borrow_mut()).subscript_move(__tmp_9, || 0_i32) })
             }
-            .read())
-        } == 3)
+        }
+        .read())
+            == 3)
     );
     return 0;
 }

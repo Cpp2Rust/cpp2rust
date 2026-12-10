@@ -18,14 +18,14 @@ fn main_0() -> i32 {
                                                    mut n: i32|
          -> i32 {
             let self_: Value<FnPtr<Generic>> = Rc::new(RefCell::new(self_));
-            if ({ n } <= 1) {
+            if (n <= 1) {
                 return 1;
             }
-            return ({ n }
+            return (n
                 * ({
                     (*self_.borrow())
                         .spec::<fn(FnPtr<Generic>, i32) -> i32>(0)
-                        .call({ (*self_.borrow()).copy_from() }, ({ n } - 1))
+                        .call({ (*self_.borrow()).copy_from() }, (n - 1))
                 }));
         })));
     assert!(
@@ -45,17 +45,17 @@ fn main_0() -> i32 {
         },
         |self_: Ptr<FnPtr<Generic>>, mut n: i32| -> i32 {
             calls.with_mut(|__v| __v.postfix_inc());
-            if ({ n } <= 2) {
+            if (n <= 2) {
                 return 1;
             }
             return (({
                 (*self_.upgrade().deref())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call((self_).clone(), ({ n } - 1))
+                    .call((self_).clone(), (n - 1))
             }) + ({
                 (*self_.upgrade().deref())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call((self_).clone(), ({ n } - 2))
+                    .call((self_).clone(), (n - 2))
             }));
         }
     )));
@@ -68,7 +68,7 @@ fn main_0() -> i32 {
             }) == 8)
         })
     );
-    assert!(({ ({ (*calls.borrow()) } == 15) }));
+    assert!(({ ((*calls.borrow()) == 15) }));
     let depth: Value<i32> = Rc::new(RefCell::new(0));
     let count_down: Value<FnPtr<Generic>> = Rc::new(RefCell::new(lambda!(
         Generic,
@@ -76,14 +76,14 @@ fn main_0() -> i32 {
             let depth: Ptr<i32> = depth.as_pointer();
         },
         |self_: Ptr<FnPtr<Generic>>, mut n: i32| {
-            if ({ n } == 0) {
+            if (n == 0) {
                 return;
             }
             depth.with_mut(|__v| __v.postfix_inc());
             ({
                 (*self_.upgrade().deref())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32)>(0)
-                    .call((self_).clone(), ({ n } - 1))
+                    .call((self_).clone(), (n - 1))
             });
         }
     )));
@@ -92,7 +92,7 @@ fn main_0() -> i32 {
             .spec::<fn(Ptr<FnPtr<Generic>>, i32)>(0)
             .call(count_down.as_pointer(), 4)
     });
-    assert!(({ ({ (*depth.borrow()) } == 4) }));
+    assert!(({ ((*depth.borrow()) == 4) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

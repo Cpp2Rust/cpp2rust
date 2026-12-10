@@ -18,38 +18,38 @@ unsafe fn main_0() -> i32 {
         Generic,
         {},
         |mut x: i32| -> i32 {
-            return -{ x };
+            return -x;
         },
         |mut x: f64| -> f64 {
-            return -{ x };
+            return -x;
         }
     );
     let mut fi: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
-        return -{ x };
+        return -x;
     });
     let mut fd: Option<unsafe fn(f64) -> f64> = Some(|mut x: f64| -> f64 {
-        return -{ x };
+        return -x;
     });
-    assert!(((({ fi }).unwrap()(3,)) == (-3_i32)));
-    assert!(((({ fd }).unwrap()(1.5_f64,)) == (-1.5_f64)));
+    assert!((((fi).unwrap()(3,)) == (-3_i32)));
+    assert!((((fd).unwrap()(1.5_f64,)) == (-1.5_f64)));
     let mut square: FnPtr<Generic> = lambda!(
         Generic,
         {},
         |mut x: i32| -> i32 {
-            return (({ x }) * ({ x }));
+            return ((x) * (x));
         },
         |mut x: f64| -> f64 {
-            return (({ x }) * ({ x }));
+            return ((x) * (x));
         }
     );
     let mut si: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
-        return (({ x }) * ({ x }));
+        return ((x) * (x));
     });
     let mut sd: Option<unsafe fn(f64) -> f64> = Some(|mut x: f64| -> f64 {
-        return (({ x }) * ({ x }));
+        return ((x) * (x));
     });
-    assert!(((({ si }).unwrap()(3,)) == (9)));
-    assert!(((({ sd }).unwrap()(1.5_f64,)) == (2.25_f64)));
+    assert!((((si).unwrap()(3,)) == (9)));
+    assert!((((sd).unwrap()(1.5_f64,)) == (2.25_f64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

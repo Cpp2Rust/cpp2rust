@@ -18,10 +18,10 @@ pub unsafe fn set_error_0(
     mut fmt: *const libc::c_char,
     __args: Box<[VaArg]>,
 ) {
-    if ({ (*{ ctx }).verbose } != 0) {
+    if ((*ctx).verbose != 0) {
         let mut ap: *const VaArg = ::std::ptr::null();
         ap = __args.as_ptr();
-        (*{ ctx }).last_error = ap.arg::<i32>();
+        (*ctx).last_error = ap.arg::<i32>();
     }
 }
 #[repr(C)]
@@ -34,10 +34,10 @@ pub unsafe fn pick_1(mut use_long: i32, __args: Box<[VaArg]>) -> i64 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
     let mut v: value = ap.arg::<value>();
-    if ({ use_long } != 0) {
-        return { v.l };
+    if (use_long != 0) {
+        return v.l;
     }
-    return ({ v.i } as i64);
+    return (v.i as i64);
 }
 pub fn main() {
     unsafe {
@@ -54,19 +54,19 @@ unsafe fn main_0() -> i32 {
         (c"error %d".as_ptr().cast_mut()).cast_const(),
         Box::new([(42).into()]),
     );
-    assert!((({ ctx.last_error }) == (42)));
+    assert!(((ctx.last_error) == (42)));
     ctx.verbose = 0;
     set_error_0(
         (&mut ctx as *mut context),
         (c"error %d".as_ptr().cast_mut()).cast_const(),
         Box::new([(99).into()]),
     );
-    assert!((({ ctx.last_error }) == (42)));
+    assert!(((ctx.last_error) == (42)));
     let mut v: value = <value>::default();
     v.l = ((1_i64) << (40));
-    assert!(((pick_1(1, Box::new([({ v }).into(),]))) == ((1_i64) << (40))));
+    assert!(((pick_1(1, Box::new([(v).into(),]))) == ((1_i64) << (40))));
     v.i = 7;
-    assert!(((pick_1(0, Box::new([({ v }).into(),]))) == (7_i64)));
+    assert!(((pick_1(0, Box::new([(v).into(),]))) == (7_i64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

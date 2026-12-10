@@ -70,8 +70,9 @@ pub fn make_0(__return: Ptr<Outer>) {
     return;
 }
 pub fn two_1(a: Ptr<CxxVector<i32>>, b: Ptr<CxxVector<i32>>) -> i32 {
-    return ({ { (CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize).read()) } }
-        + { { (CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize).read()) } });
+    return ({ (CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize).read()) } + {
+        (CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize).read())
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();

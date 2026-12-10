@@ -11,15 +11,15 @@ pub unsafe fn test_0() {
     let less: *const libcc2rs::PartialOrdering = &(libcc2rs::PARTIAL_ORDERING_LESS);
     let unordered: *const libcc2rs::PartialOrdering = &(libcc2rs::PARTIAL_ORDERING_UNORDERED);
     assert!(
-        (({ less })
+        ((less)
             == (&raw const (libcc2rs::PARTIAL_ORDERING_LESS) as *const libcc2rs::PartialOrdering))
     );
     assert!(
-        (({ unordered })
+        ((unordered)
             == (&raw const (libcc2rs::PARTIAL_ORDERING_UNORDERED)
                 as *const libcc2rs::PartialOrdering))
     );
-    assert!((({ less }) != ({ unordered })));
+    assert!(((less) != (unordered)));
     assert!({
         let __a = libcc2rs::PartialOrdering::from((libcc2rs::PARTIAL_ORDERING_LESS));
         let __b = libcc2rs::PartialOrdering::from((libcc2rs::PARTIAL_ORDERING_LESS));

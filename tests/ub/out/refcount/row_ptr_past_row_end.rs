@@ -16,6 +16,6 @@ fn main_0() -> i32 {
         Box::<[_]>::from([4, 5, 6]),
     ])));
     let mut p: Ptr<i32> = rows.decay().offset(0).decay();
-    return { (elem!(p, 3).read()) };
+    return (elem!(p, 3).read());
 }
 pub fn __cpp2rust_init_globals() {}

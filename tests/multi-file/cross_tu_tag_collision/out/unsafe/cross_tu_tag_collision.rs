@@ -15,7 +15,7 @@ pub struct widget {
 pub unsafe fn a_value_0() -> i32 {
     let mut w: widget = <widget>::default();
     w.id = 11;
-    return { w.id };
+    return w.id;
 }
 pub fn main() {
     unsafe {
@@ -34,6 +34,6 @@ pub const widget_enum_WIDGET_B: widget_enum = 1;
 pub const widget_enum_WIDGET_C: widget_enum = 2;
 pub unsafe fn b_value_1() -> i32 {
     let mut w: widget_enum = widget_enum_WIDGET_C;
-    return ({ w } as i32);
+    return (w as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

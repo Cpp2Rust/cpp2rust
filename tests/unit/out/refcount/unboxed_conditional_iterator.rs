@@ -7,29 +7,29 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn median_0(mut w: i32, mut n: i32, mut nw: i32) -> i32 {
-    let mut mx: i32 = { if ({ w } > { n }) { w } else { n } };
-    let mut mn: i32 = (({ w } + { n }) - { mx });
-    if ({ nw } > { mx }) {
-        return { mn };
-    } else if ({ nw } < { mn }) {
-        return { mx };
+    let mut mx: i32 = if (w > n) { w } else { n };
+    let mut mn: i32 = ((w + n) - mx);
+    if (nw > mx) {
+        return mn;
+    } else if (nw < mn) {
+        return mx;
     }
-    return (({ n } + { w }) - { nw });
+    return ((n + w) - nw);
 }
 pub fn at_least_1(mut w: i32, mut lo: i32) -> i32 {
-    let mut bound: i32 = { lo };
-    return { if ({ w } > { bound }) { w } else { bound } };
+    let mut bound: i32 = lo;
+    return if (w > bound) { w } else { bound };
 }
 pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let b: Value<i32> = Rc::new(RefCell::new(2));
-    if { c } {
+    if c {
         (a.as_pointer())
     } else {
         (b.as_pointer())
     }
-    .write({ v });
-    if { c } {
+    .write(v);
+    if c {
         (a.as_pointer())
     } else {
         (b.as_pointer())
@@ -37,26 +37,25 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     .with_mut(|__v| {
         __v.prefix_inc();
     });
-    return (({ (*a.borrow()) } * 10) + { (*b.borrow()) });
+    return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
     object!(items, CxxVector<u32>, |items| Constructor::constructor(
         (items.clone()),
-        (({ len } as usize),)
+        ((len as usize),)
     ));
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ({ i } < { len }) {
+        'loop_: while (i < len) {
             'for_body: {
-                CxxVector::element((items.as_pointer()).bind_lvalue(), ({ i } as usize))
-                    .write({ i });
+                CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)).write(i);
             }
             i.prefix_inc();
         }
     }
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ({ i } < { len }) {
+        'loop_: while (i < len) {
             'for_body: {
                 object!(it, RandomAccessIterator<u32>, |it| {
                     let __it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
@@ -72,7 +71,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                             .as_pointer()
                             .bind_lvalue_const(),
-                        sigma.offset(({ i }) as isize).clone().bind_lvalue_const(),
+                        sigma.offset((i) as isize).clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
@@ -107,7 +106,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             __r.as_pointer().read()
                         }
                     }) as u32);
-                    elem!(code, { i }).write(__rhs)
+                    elem!(code, i).write(__rhs)
                 };
                 CxxVector::erase((items.as_pointer()).bind_lvalue(), {
                     let __v: Value<RandomAccessIterator<u32>> =
@@ -134,16 +133,14 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
                 .bind_lvalue_const(),
         ) {
             'for_body: {
-                s += {
-                    (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                        .as_pointer()
-                        .read())
-                };
+                s += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .read());
             }
             PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
         }
     }
-    return { s };
+    return s;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -164,10 +161,10 @@ fn main_0() -> i32 {
     ({ lehmer_3(sigma.decay(), 4_u32, code.decay()) });
     assert!(
         ({
-            ((({ (*code.borrow())[(0) as usize] } == 2_u32)
-                && ({ (*code.borrow())[(1) as usize] } == 0_u32))
-                && ({ (*code.borrow())[(2) as usize] } == 1_u32))
-                && ({ (*code.borrow())[(3) as usize] } == 0_u32)
+            ((((*code.borrow())[(0) as usize] == 2_u32)
+                && ((*code.borrow())[(1) as usize] == 0_u32))
+                && ((*code.borrow())[(2) as usize] == 1_u32))
+                && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );
     object!(v, CxxVector<i32>, |v| Constructor::constructor(

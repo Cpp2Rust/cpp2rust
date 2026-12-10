@@ -13,15 +13,15 @@ pub unsafe fn logf_impl_0(mut fmt: *const libc::c_char, mut ap: *const VaArg) ->
 pub unsafe fn logf_1(mut fmt: *const libc::c_char, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut result: i32 = logf_impl_0({ fmt }, ap);
-    return { result };
+    let mut result: i32 = logf_impl_0(fmt, ap);
+    return result;
 }
 pub unsafe fn lenf_2(mut fmt: *const libc::c_char, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
     let mut s: *const libc::c_char = ap.arg::<*const libc::c_char>();
-    let mut result: i32 = ((libc::strlen({ s })) as i32);
-    return { result };
+    let mut result: i32 = ((libc::strlen(s)) as i32);
+    return result;
 }
 pub fn main() {
     unsafe {
@@ -34,7 +34,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((logf_1(
             (c"hello %d %d".as_ptr().cast_mut()).cast_const(),
-            Box::new([(10).into(), (libc::strlen({ dummy })).into(),])
+            Box::new([(10).into(), (libc::strlen(dummy)).into(),])
         )) == (15))
     );
     assert!(
@@ -46,14 +46,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((lenf_2(
             (c"%s".as_ptr().cast_mut()).cast_const(),
-            Box::new([({ dummy }).into(),])
+            Box::new([(dummy).into(),])
         )) == (5))
     );
     assert!(
         ((lenf_2(
             (c"%s".as_ptr().cast_mut()).cast_const(),
-            Box::new([(if (({ (*{ dummy }.offset((0) as isize)) } as i32) != 0) {
-                { dummy }
+            Box::new([(if (((*dummy.offset((0) as isize)) as i32) != 0) {
+                dummy
             } else {
                 (c"".as_ptr().cast_mut() as *const libc::c_char)
             })

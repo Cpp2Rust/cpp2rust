@@ -81,21 +81,17 @@ fn main_0() -> i32 {
     };
     {
         let mut i: u32 = 0_u32;
-        'loop_: while (({ i } as usize)
+        'loop_: while ((i as usize)
             < (CxxVector::size((v.as_pointer()).bind_lvalue_const())).wrapping_sub(1_usize))
         {
             'for_body: {
                 assert!(
-                    ({
-                        (CxxVector::element((v.as_pointer()).bind_lvalue(), ({ i } as usize))
-                            .read())
-                    } < {
-                        (CxxVector::element(
+                    ((CxxVector::element((v.as_pointer()).bind_lvalue(), (i as usize)).read())
+                        < (CxxVector::element(
                             (v.as_pointer()).bind_lvalue(),
-                            ((({ i }).wrapping_add(1_u32)) as usize),
+                            (((i).wrapping_add(1_u32)) as usize)
                         )
-                        .read())
-                    })
+                        .read()))
                 );
             }
             i.prefix_inc();

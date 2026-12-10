@@ -66,7 +66,7 @@ fn main_0() -> i32 {
                     .offset((3) as isize),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write({ (__arg0.read()) });
+                        __return.write((__arg0.read()));
                     },
                 );
             };
@@ -80,15 +80,13 @@ fn main_0() -> i32 {
     };
     printf!(
         b"calls=%d size=%zu last=%d\n",
-        { (*calls.borrow()) },
+        (*calls.borrow()),
         CxxVector::size((rows.as_pointer()).bind_lvalue_const()),
-        {
-            (CxxVector::element(
-                (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-                2_usize,
-            )
-            .read())
-        }
+        (CxxVector::element(
+            (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+            2_usize
+        )
+        .read())
     );
     0
 }

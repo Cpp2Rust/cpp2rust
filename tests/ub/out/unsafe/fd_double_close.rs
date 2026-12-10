@@ -18,8 +18,8 @@ unsafe fn main_0() -> i32 {
         (c"/dev/null".as_ptr().cast_mut()).cast_const() as *const i8,
         ::libc::O_RDONLY as i32,
     );
-    libc::close({ fd });
-    return if ((libc::close({ fd })) == (-1_i32)) {
+    libc::close(fd);
+    return if ((libc::close(fd)) == (-1_i32)) {
         0
     } else {
         1

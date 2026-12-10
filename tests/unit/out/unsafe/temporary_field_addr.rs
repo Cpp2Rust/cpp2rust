@@ -68,15 +68,15 @@ pub unsafe fn sum_1(values: *const CxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin_const(({ values }).bind_lvalue_const()),
-            CxxVector::end_const(({ values }).bind_lvalue_const()),
+            CxxVector::begin_const((values).bind_lvalue_const()),
+            CxxVector::end_const((values).bind_lvalue_const()),
         ) {
             let mut value: i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            total += { value };
+                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            total += value;
         }
     }
-    return { total };
+    return total;
 }
 pub fn main() {
     unsafe {
@@ -100,13 +100,11 @@ unsafe fn main_0() -> i32 {
     };
     let mut element: i32 = {
         temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
-        {
-            (*CxxVector::at(
-                (&mut (*temporary!(__tmp_2, make_0(&raw mut __tmp_2, &mut calls,))).values)
-                    .bind_lvalue(),
-                ((({ calls }) - (2)) as usize),
-            ))
-        }
+        (*CxxVector::at(
+            (&mut (*temporary!(__tmp_2, make_0(&raw mut __tmp_2, &mut calls,))).values)
+                .bind_lvalue(),
+            (((calls) - (2)) as usize),
+        ))
     };
     let mut length: usize = {
         temporary!(__tmp_3: Outer = ZeroInitialization::zero_init());
@@ -145,12 +143,12 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d %zu %d %d\n".as_ptr() as *const libc::c_char,
-        ({ member }),
-        ({ nested }),
-        ({ element }),
-        ({ length }),
-        ({ aggregate }),
-        ({ calls }),
+        (member),
+        (nested),
+        (element),
+        (length),
+        (aggregate),
+        (calls),
     );
     return 0;
 }

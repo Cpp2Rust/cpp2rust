@@ -22,9 +22,9 @@ impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
         Constructor::constructor(
             (&raw mut (*this).v),
-            (({ x } as usize), (&mut x).bind_lvalue_const()),
+            ((x as usize), (&mut x).bind_lvalue_const()),
         );
-        (&raw mut (*this).n).write([{ x }, (({ x }) + (1))]);
+        (&raw mut (*this).n).write([x, ((x) + (1))]);
     }
 }
 #[repr(C)]
@@ -46,9 +46,8 @@ impl T {
     }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
-    return ((((CxxVector::size((&(*s).v).bind_lvalue_const())) as i32)
-        + ({ (*s).n[(0) as usize] }))
-        + ({ (*s).n[(1) as usize] }));
+    return ((((CxxVector::size((&(*s).v).bind_lvalue_const())) as i32) + ((*s).n[(0) as usize]))
+        + ((*s).n[(1) as usize]));
 }
 pub fn main() {
     unsafe {
@@ -75,7 +74,7 @@ unsafe fn main_0() -> i32 {
 impl S {}
 impl T {}
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
-    object!(a, S::constructor_1({ x }));
+    object!(a, S::constructor_1(x));
     object!(b, S, |b| <S as MoveConstructible>::move_constructor(
         b,
         RvalueRef::bind(&mut a)

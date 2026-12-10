@@ -8,11 +8,11 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn empty_switch_0(mut x: i32) -> i32 {
     'switch: {
-        match { { x } } {
+        match { x } {
             _ => {}
         }
     };
-    return { x };
+    return x;
 }
 pub fn main() {
     __cpp2rust_init_globals();

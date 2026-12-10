@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn fill_row_0(mut row: Ptr<i8>, mut c: i8) {
-    elem!(row, 0).write({ c });
+    elem!(row, 0).write(c);
     elem!(row, 1).write((('\0' as i32) as i8));
 }
 pub fn main() {
@@ -22,24 +22,19 @@ fn main_0() -> i32 {
     ));
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < 3) {
+        'loop_: while (i < 3) {
             'for_body: {
-                ({
-                    fill_row_0(
-                        grid.decay().offset({ i }).decay(),
-                        ((('a' as i32) + { i }) as i8),
-                    )
-                });
+                ({ fill_row_0(grid.decay().offset(i).decay(), ((('a' as i32) + i) as i8)) });
             }
             i.postfix_inc();
         }
     }
-    assert!(({ (({ (*grid.borrow())[(0) as usize][(0) as usize] } as i32) == ('a' as i32)) }));
-    assert!(({ (({ (*grid.borrow())[(1) as usize][(0) as usize] } as i32) == ('b' as i32)) }));
-    assert!(({ (({ (*grid.borrow())[(2) as usize][(0) as usize] } as i32) == ('c' as i32)) }));
-    assert!(({ (({ (*grid.borrow())[(1) as usize][(1) as usize] } as i32) == ('\0' as i32)) }));
+    assert!(({ (((*grid.borrow())[(0) as usize][(0) as usize] as i32) == ('a' as i32)) }));
+    assert!(({ (((*grid.borrow())[(1) as usize][(0) as usize] as i32) == ('b' as i32)) }));
+    assert!(({ (((*grid.borrow())[(2) as usize][(0) as usize] as i32) == ('c' as i32)) }));
+    assert!(({ (((*grid.borrow())[(1) as usize][(1) as usize] as i32) == ('\0' as i32)) }));
     (*grid.borrow_mut())[(2) as usize][(5) as usize] = (('z' as i32) as i8);
-    assert!(({ (({ (*grid.borrow())[(2) as usize][(5) as usize] } as i32) == ('z' as i32)) }));
+    assert!(({ (((*grid.borrow())[(2) as usize][(5) as usize] as i32) == ('z' as i32)) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

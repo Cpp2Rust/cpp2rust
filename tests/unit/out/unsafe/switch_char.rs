@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn switch_char_0(mut c: libc::c_char) -> i32 {
     'switch: {
-        match { ({ c } as i32) } {
+        match { (c as i32) } {
             __v if __v == (('a' as libc::c_char) as i32) => {
                 return 1;
             }

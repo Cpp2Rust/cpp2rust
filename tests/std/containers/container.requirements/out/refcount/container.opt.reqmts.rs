@@ -101,7 +101,7 @@ pub struct p4_less_than_comparable_elements_Key {
 }
 impl p4_less_than_comparable_elements_Key {
     pub fn operator_lt(this: Ptr<Self>, o: Ptr<p4_less_than_comparable_elements_Key>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } < { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
 operators!(
@@ -213,16 +213,16 @@ impl p4_user_three_way_elements_Version {
         this: Ptr<Self>,
         o: Ptr<p4_user_three_way_elements_Version>,
     ) -> libcc2rs::StrongOrdering {
-        if ({ { this.with(|__s| __s.major) } } < { { o.with(|__s| __s.major) } }) {
+        if ({ this.with(|__s| __s.major) } < { o.with(|__s| __s.major) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
-        if ({ { this.with(|__s| __s.major) } } > { { o.with(|__s| __s.major) } }) {
+        if ({ this.with(|__s| __s.major) } > { o.with(|__s| __s.major) }) {
             return (*libcc2rs::strong_ordering_greater().upgrade().deref());
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<p4_user_three_way_elements_Version>) -> bool {
-        return ({ { this.with(|__s| __s.major) } } == { { o.with(|__s| __s.major) } });
+        return ({ this.with(|__s| __s.major) } == { o.with(|__s| __s.major) });
     }
 }
 operators!(

@@ -45,14 +45,12 @@ pub fn test_0() {
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 0_usize);
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 2_usize);
     assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) } == 0)
-            && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.w) }
-                == 7)
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 0)
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.w) == 7)
     );
     assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) } == 0)
-            && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.w) }
-                == 7)
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 0)
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.w) == 7)
     );
 }
 #[derive(TypeTraits)]
@@ -91,7 +89,7 @@ pub fn test_1() {
         ) {
             let f: Ptr<p18_copy_insertable_only_Fixed> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-            assert!(({ f.with(|__s| __s.v) } == 1));
+            assert!((f.with(|__s| __s.v) == 1));
         }
     }
     CxxVector::resize_value(
@@ -102,8 +100,7 @@ pub fn test_1() {
     );
     assert!(
         (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) }
-                == 1)
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 1)
     );
 }
 pub fn main() {

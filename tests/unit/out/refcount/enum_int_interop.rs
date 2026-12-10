@@ -61,11 +61,11 @@ thread_local!(
     ])));
 );
 pub fn as_int_4(mut c: Color) -> i32 {
-    return ({ c } as i32);
+    return (c as i32);
 }
 pub fn classify_option_5(mut option: i32) -> i32 {
     'switch: {
-        match { { option } } {
+        match { option } {
             __v if __v == (Option_OPT_NONE as i32) => {
                 return -1_i32;
             }
@@ -86,7 +86,7 @@ pub fn classify_option_5(mut option: i32) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub fn make_color_6(mut n: i32) -> Color {
-    return (({ n }) as Color);
+    return ((n) as Color);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -94,14 +94,14 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut c: Color = Color_RED;
-    assert!((({ c } as i32) == (Color_RED as i32)));
-    assert!((({ c } as i32) == 0));
-    assert!((({ c } as i32) != 1));
-    if (({ c } as i32) == (Color_GREEN as i32)) {
+    assert!(((c as i32) == (Color_RED as i32)));
+    assert!(((c as i32) == 0));
+    assert!(((c as i32) != 1));
+    if ((c as i32) == (Color_GREEN as i32)) {
         return 1;
     }
     'switch: {
-        match { ({ c } as i32) } {
+        match { (c as i32) } {
             __v if __v == 0 => {
                 break 'switch;
             }
@@ -116,39 +116,39 @@ fn main_0() -> i32 {
             }
         }
     };
-    let mut x: i32 = ({ c } as i32);
-    assert!(({ x } == 0));
-    let mut y: i32 = (({ c } as i32) + 1);
-    assert!(({ y } == 1));
+    let mut x: i32 = (c as i32);
+    assert!((x == 0));
+    let mut y: i32 = ((c as i32) + 1);
+    assert!((y == 1));
     c = ((2) as Color);
-    assert!((({ c } as i32) == (Color_BLUE as i32)));
-    assert!((({ c } as i32) == 2));
+    assert!(((c as i32) == (Color_BLUE as i32)));
+    assert!(((c as i32) == 2));
     c = ({ make_color_6(1) });
-    assert!((({ c } as i32) == (Color_GREEN as i32)));
-    let mut cmp: Color = ((({ c } as i32) + 1) as Color);
-    assert!((({ cmp } as i32) == (Color_BLUE as i32)));
+    assert!(((c as i32) == (Color_GREEN as i32)));
+    let mut cmp: Color = (((c as i32) + 1) as Color);
+    assert!(((cmp as i32) == (Color_BLUE as i32)));
     let mut o: Option = Option_OPT_A;
-    assert!((({ o } as i32) == (Option_OPT_A as i32)));
-    assert!((({ o } as i32) == 10));
-    let mut oi: i32 = ({ o } as i32);
-    assert!(({ oi } == 10));
+    assert!(((o as i32) == (Option_OPT_A as i32)));
+    assert!(((o as i32) == 10));
+    let mut oi: i32 = (o as i32);
+    assert!((oi == 10));
     o = ((20) as Option);
-    assert!((({ o } as i32) == (Option_OPT_B as i32)));
-    let mut rc: i32 = ({ classify_option_5(({ o } as i32)) });
-    assert!(({ rc } == 2));
+    assert!(((o as i32) == (Option_OPT_B as i32)));
+    let mut rc: i32 = ({ classify_option_5((o as i32)) });
+    assert!((rc == 2));
     rc = ({ classify_option_5(20) });
-    assert!(({ rc } == 2));
+    assert!((rc == 2));
     rc = ({ classify_option_5((Option_OPT_C as i32)) });
-    assert!(({ rc } == 3));
+    assert!((rc == 3));
     let mut t: Tag = Tag_TAG_ONE;
-    assert!((({ t } as i32) == 1));
-    assert!((({ t } as i32) == (Tag_TAG_ONE as i32)));
-    let mut ti: i32 = ({ t } as i32);
-    assert!(({ ti } == 1));
+    assert!(((t as i32) == 1));
+    assert!(((t as i32) == (Tag_TAG_ONE as i32)));
+    let mut ti: i32 = (t as i32);
+    assert!((ti == 1));
     t = ((2) as Tag);
-    assert!((({ t } as i32) == (Tag_TAG_TWO as i32)));
+    assert!(((t as i32) == (Tag_TAG_TWO as i32)));
     'switch: {
-        match { ({ t } as i32) } {
+        match { (t as i32) } {
             __v if __v == (Tag_TAG_ZERO as i32) => {
                 return 90;
             }
@@ -162,32 +162,32 @@ fn main_0() -> i32 {
         }
     };
     let mut extra: i32 = (((Color_RED as i32) + (Color_GREEN as i32)) + (Color_BLUE as i32));
-    assert!(({ extra } == ((0 + 1) + 2)));
-    assert!((({ global_color_0.with(|rc| *rc.borrow()) } as i32) == (Color_GREEN as i32)));
-    assert!((({ global_opt_1.with(|rc| *rc.borrow()) } as i32) == (Option_OPT_B as i32)));
-    assert!((({ global_tag_2.with(|rc| *rc.borrow()) } as i32) == (Tag_TAG_TWO as i32)));
+    assert!((extra == ((0 + 1) + 2)));
+    assert!(((global_color_0.with(|rc| *rc.borrow()) as i32) == (Color_GREEN as i32)));
+    assert!(((global_opt_1.with(|rc| *rc.borrow()) as i32) == (Option_OPT_B as i32)));
+    assert!(((global_tag_2.with(|rc| *rc.borrow()) as i32) == (Tag_TAG_TWO as i32)));
     assert!(
-        (({ { (*entries_3.with(Value::clone).borrow())[(0) as usize].color } } as i32)
+        (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].color } as i32)
             == (Color_RED as i32))
     );
     assert!(
-        (({ { (*entries_3.with(Value::clone).borrow())[(0) as usize].opt } } as i32)
+        (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].opt } as i32)
             == (Option_OPT_NONE as i32))
     );
     assert!(
-        (({ { (*entries_3.with(Value::clone).borrow())[(1) as usize].color } } as i32)
+        (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].color } as i32)
             == (Color_GREEN as i32))
     );
     assert!(
-        (({ { (*entries_3.with(Value::clone).borrow())[(1) as usize].opt } } as i32)
+        (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].opt } as i32)
             == (Option_OPT_A as i32))
     );
     assert!(
-        (({ { (*entries_3.with(Value::clone).borrow())[(2) as usize].color } } as i32)
+        (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].color } as i32)
             == (Color_BLUE as i32))
     );
     assert!(
-        (({ { (*entries_3.with(Value::clone).borrow())[(2) as usize].opt } } as i32)
+        (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].opt } as i32)
             == (Option_OPT_C as i32))
     );
     return 0;

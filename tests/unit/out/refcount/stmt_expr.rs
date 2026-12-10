@@ -14,42 +14,42 @@ fn main_0() -> i32 {
     let mut x: i32 = {
         let mut a: i32 = 1;
         let mut b: i32 = 2;
-        ({ a } + { b })
+        (a + b)
     };
-    assert!(({ x } == 3));
+    assert!((x == 3));
     let mut counter: i32 = 0;
     let mut y: i32 = {
         counter.postfix_inc();
-        ({ counter } * 10)
+        (counter * 10)
     };
-    assert!(({ y } == 10));
-    assert!(({ counter } == 1));
+    assert!((y == 10));
+    assert!((counter == 1));
     let mut z: i32 = {
         let mut v: i32 = 5;
-        if ({ v } > 0) {
-            v = ({ v } * 2);
+        if (v > 0) {
+            v = (v * 2);
         }
-        { v }
+        v
     };
-    assert!(({ z } == 10));
+    assert!((z == 10));
     assert!(
         ({
             let mut inner: i32 = {
                 let mut a: i32 = 100;
-                { a }
+                a
             };
-            { inner }
+            inner
         } == 100)
     );
     {
         counter.postfix_inc()
     };
     {
-        if ({ counter } != 2) {
+        if (counter != 2) {
             counter = 2;
         }
     };
-    assert!(({ counter } == 2));
+    assert!((counter == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

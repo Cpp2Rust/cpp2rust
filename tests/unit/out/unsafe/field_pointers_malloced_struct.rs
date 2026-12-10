@@ -17,8 +17,8 @@ pub struct S {
     pub c: i32,
 }
 pub unsafe fn bump_0(mut s: *mut S) -> i32 {
-    (*{ s }).b += 10;
-    return { (*{ s }).b };
+    (*s).b += 10;
+    return (*s).b;
 }
 pub fn main() {
     unsafe {
@@ -28,43 +28,37 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: *mut S = ((c_calloc(1_usize, ::std::mem::size_of::<S>())) as *mut S);
-    assert!(!(({ s }).is_null()));
-    (*{ s }).b = 1;
-    (*{ s }).a = bump_0({ s });
-    assert!((({ (*{ s }).a }) == (11)));
-    assert!((({ (*{ s }).b }) == (11)));
-    (*{ s }).a = 1;
-    (*{ s }).b = 2;
-    (*{ s }).c = 0;
-    if (({ (*{ s }).a }) < ({ (*{ s }).b })) && (((*{ s }).c.postfix_inc()) == (0)) {
-        (*{ s }).a = 5;
+    assert!(!((s).is_null()));
+    (*s).b = 1;
+    (*s).a = bump_0(s);
+    assert!((((*s).a) == (11)));
+    assert!((((*s).b) == (11)));
+    (*s).a = 1;
+    (*s).b = 2;
+    (*s).c = 0;
+    if (((*s).a) < ((*s).b)) && (((*s).c.postfix_inc()) == (0)) {
+        (*s).a = 5;
     }
-    assert!((({ (*{ s }).a }) == (5)) && (({ (*{ s }).c }) == (1)));
-    if (({ (*{ s }).a }) < ({ (*{ s }).b })) && (((*{ s }).c.postfix_inc()) == (0)) {
-        (*{ s }).a = 6;
+    assert!((((*s).a) == (5)) && (((*s).c) == (1)));
+    if (((*s).a) < ((*s).b)) && (((*s).c.postfix_inc()) == (0)) {
+        (*s).a = 6;
     }
-    assert!((({ (*{ s }).a }) == (5)) && (({ (*{ s }).c }) == (1)));
-    let mut x: i32 = (({ (*{ s }).a })
+    assert!((((*s).a) == (5)) && (((*s).c) == (1)));
+    let mut x: i32 = (((*s).a)
         + ({
-            ({
-                (*{ s }).b = 3;
-                (*{ s }).b
-            })
+            (*s).b = 3;
+            (*s).b
         }));
-    assert!((({ x }) == (8)) && (({ (*{ s }).b }) == (3)));
+    assert!(((x) == (8)) && (((*s).b) == (3)));
     let mut y: i32 = 0;
-    (*{ s }).c = {
-        ({
-            y = 99;
-            y
-        })
-    };
-    assert!((({ (*{ s }).c }) == (99)) && (({ y }) == (99)));
-    (*{ s }).a += bump_0({ s });
-    assert!(
-        ((({ (*{ s }).a }) == (18)) && (({ (*{ s }).b }) == (13))) && (({ (*{ s }).c }) == (99))
-    );
-    c_free(({ s } as *mut ::libc::c_void));
+    (*s).c = ({
+        y = 99;
+        y
+    });
+    assert!((((*s).c) == (99)) && ((y) == (99)));
+    (*s).a += bump_0(s);
+    assert!(((((*s).a) == (18)) && (((*s).b) == (13))) && (((*s).c) == (99)));
+    c_free((s as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

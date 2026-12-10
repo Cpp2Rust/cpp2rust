@@ -18,13 +18,9 @@ fn main_0() -> i32 {
     let mut words: Ptr<u16> = arr.decay().reinterpret_cast::<u16>();
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < 8) {
+        'loop_: while (i < 8) {
             'for_body: {
-                assert!(
-                    ({ ({ (elem!(words, { i }).read()) } as i32) } == {
-                        ((({ i } + 1) as u16) as i32)
-                    })
-                );
+                assert!(({ ((elem!(words, i).read()) as i32) } == { (((i + 1) as u16) as i32) }));
             }
             i.postfix_inc();
         }

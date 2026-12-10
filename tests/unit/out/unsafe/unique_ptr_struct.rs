@@ -16,7 +16,7 @@ pub struct Point {
     pub y: i32,
 }
 pub unsafe fn sum_0(mut p: Point) -> i32 {
-    return (({ p.x }) + ({ p.y }));
+    return ((p.x) + (p.y));
 }
 pub fn main() {
     unsafe {
@@ -32,20 +32,18 @@ unsafe fn main_0() -> i32 {
     .x += 10;
     (*p.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .y = (({
-        (*p.as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-        .x
-    }) + ({
-        (*p.as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-        .y
-    }));
+    .y = (((*p
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+    .x) + ((*p
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+    .y));
     let mut s: i32 = sum_0(
         (*p.as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)),
     );
-    assert!((({ s }) == (30)));
+    assert!(((s) == (30)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

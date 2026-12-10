@@ -21,7 +21,7 @@ pub fn reset_3() {
     constructions_2.with(|rc| *rc.borrow_mut() = 0);
 }
 pub fn count_4() -> i32 {
-    return { destructions_1.with(|rc| *rc.borrow()) };
+    return destructions_1.with(|rc| *rc.borrow());
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -36,21 +36,21 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>, mut id: i32) {
-        field!(this, id).write({ id });
+        field!(this, id).write(id);
         (*constructions_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn get(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.id) };
+        return this.with(|__s| __s.id);
     }
     pub fn bump(this: Ptr<Self>) -> i32 {
-        return { field!(this, id).with_mut(|__v| __v.prefix_inc().clone()) };
+        return field!(this, id).with_mut(|__v| __v.prefix_inc().clone());
     }
 }
 impl Destructible for Tracked {
     fn destroy(this: Ptr<Self>) {
         (*destroyed_0.with(Value::clone).borrow_mut())
             [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            { this.with(|__s| __s.id) };
+            this.with(|__s| __s.id);
     }
 }
 operators!(
@@ -73,7 +73,7 @@ pub struct Source {
 }
 impl Source {
     pub fn to_Tracked(this: Ptr<Self>, __return: Ptr<Tracked>) {
-        Tracked::constructor_1(__return.clone(), { this.with(|__s| __s.id) });
+        Tracked::constructor_1(__return.clone(), this.with(|__s| __s.id));
         return;
     }
 }
@@ -81,7 +81,7 @@ impl Destructible for Source {
     fn destroy(this: Ptr<Self>) {
         (*destroyed_0.with(Value::clone).borrow_mut())
             [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            -{ this.with(|__s| __s.id) };
+            -this.with(|__s| __s.id);
     }
 }
 operators!(
@@ -122,7 +122,7 @@ impl Destructible for Plain {
     fn destroy(this: Ptr<Self>) {
         (*destroyed_0.with(Value::clone).borrow_mut())
             [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            { this.with(|__s| __s.id) };
+            this.with(|__s| __s.id);
     }
 }
 #[derive(TypeTraits)]
@@ -148,31 +148,31 @@ pub struct Nested {
     pub other: i32,
 }
 pub fn operator_lt_5(left: Ptr<Tracked>, right: Ptr<Tracked>) -> bool {
-    return ({ { left.with(|__s| __s.id) } } < { { right.with(|__s| __s.id) } });
+    return ({ left.with(|__s| __s.id) } < { right.with(|__s| __s.id) });
 }
 pub fn operator_add_6(left: Ptr<Tracked>, right: Ptr<Tracked>) -> i32 {
-    return ({ { left.with(|__s| __s.id) } } + { { right.with(|__s| __s.id) } });
+    return ({ left.with(|__s| __s.id) } + { right.with(|__s| __s.id) });
 }
 pub fn make_7(__return: Ptr<Tracked>, mut id: i32) {
-    Tracked::constructor_1(__return.clone(), { id });
+    Tracked::constructor_1(__return.clone(), id);
     return;
 }
 pub fn make_plain_8(__return: Ptr<Plain>, mut id: i32) {
-    __return.write(Plain { id: { id } });
+    __return.write(Plain { id: id });
     return;
 }
 pub fn make_nested_9(__return: Ptr<Nested>, mut id: i32) {
     __return.write(Nested {
-        inner: Plain { id: { id } },
+        inner: Plain { id: id },
         other: 0,
     });
     return;
 }
 pub fn plain_id_of_10(plain: Ptr<Plain>) -> i32 {
-    return { plain.with(|__s| __s.id) };
+    return plain.with(|__s| __s.id);
 }
 pub fn id_of_11(tracked: Ptr<Tracked>) -> i32 {
-    return { tracked.with(|__s| __s.id) };
+    return tracked.with(|__s| __s.id);
 }
 pub fn identity_12(tracked: Ptr<Tracked>) -> Ptr<Tracked> {
     return (tracked).clone();
@@ -184,26 +184,22 @@ pub fn test_14() {
     ({ reset_3() });
     let mut seen: i32 = {
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (({
-                temporary!(__tmp_4 = Rc::new(RefCell::new(5)));
-                same_13(__tmp_4.as_pointer())
-            })
-            .read())
-        }
+        (({
+            temporary!(__tmp_4 = Rc::new(RefCell::new(5)));
+            same_13(__tmp_4.as_pointer())
+        })
+        .read())
     };
-    assert!(({ seen } == 5));
+    assert!((seen == 5));
     {
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        seen = {
-            (({
-                temporary!(__tmp_5 = Rc::new(RefCell::new((2.5_f64 as i32))));
-                same_13(__tmp_5.as_pointer())
-            })
-            .read())
-        }
+        seen = (({
+            temporary!(__tmp_5 = Rc::new(RefCell::new((2.5_f64 as i32))));
+            same_13(__tmp_5.as_pointer())
+        })
+        .read())
     };
-    assert!(({ seen } == 2));
+    assert!((seen == 2));
     let mut alive: bool = {
         temporary!(__tmp_6: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
@@ -212,15 +208,13 @@ pub fn test_14() {
         }) == 1)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!(
         (({ count_4() }) == 1)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
     {
         object!(local, Tracked::constructor_1(7));
@@ -233,13 +227,11 @@ pub fn test_14() {
                 && (({ count_4() }) == 1)
         };
         assert!(
-            (({ alive }) && (({ count_4() }) == 2))
-                && ({
-                    ({
-                        let __idx0 = (1) as usize;
-                        destroyed_0.with(|rc| rc.borrow()[__idx0])
-                    })
-                } == 7)
+            ((alive) && (({ count_4() }) == 2))
+                && (({
+                    let __idx0 = (1) as usize;
+                    destroyed_0.with(|rc| rc.borrow()[__idx0])
+                }) == 7)
         );
     }
 }
@@ -247,23 +239,21 @@ pub fn test_15() {
     ({ reset_3() });
     let mut id: i32 = {
         temporary!(__tmp_8: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        { temporary!(__tmp_8, Tracked::constructor_1(__tmp_8.as_pointer(), 1)).with(|__s| __s.id) }
+        temporary!(__tmp_8, Tracked::constructor_1(__tmp_8.as_pointer(), 1)).with(|__s| __s.id)
     };
-    assert!(({ id } == 1) && (({ count_4() }) == 1));
+    assert!((id == 1) && (({ count_4() }) == 1));
     let mut alive: bool = {
         temporary!(__tmp_9: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({ Tracked::get(temporary!(__tmp_9, ({ make_7(__tmp_9.as_pointer(), 2,) }))) }) == 2)
             && (({ count_4() }) == 1)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!(
         (({ count_4() }) == 2)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2)
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2)
     );
     let mut bumped: i32 = {
         temporary!(__tmp_10: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -275,102 +265,83 @@ pub fn test_15() {
         })
     };
     assert!(
-        (({ bumped } == 4) && (({ count_4() }) == 3))
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 4)
+        ((bumped == 4) && (({ count_4() }) == 3))
+            && (({
+                let __idx0 = (2) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 4)
     );
     let mut plain: i32 = {
         temporary!(__tmp_11: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        { temporary!(__tmp_11 = Rc::new(RefCell::new(Plain { id: 5 }))).with(|__s| __s.id) }
+        temporary!(__tmp_11 = Rc::new(RefCell::new(Plain { id: 5 }))).with(|__s| __s.id)
     };
     assert!(
-        (({ plain } == 5) && (({ count_4() }) == 4))
-            && ({
-                ({
-                    let __idx0 = (3) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 5)
+        ((plain == 5) && (({ count_4() }) == 4))
+            && (({
+                let __idx0 = (3) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 5)
     );
     let mut inner: i32 = {
         temporary!(__tmp_12: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(__tmp_12, ({ make_nested_9(__tmp_12.as_pointer(), 6,) }))
-                .with(|__s| __s.inner.id)
-        }
+        temporary!(__tmp_12, ({ make_nested_9(__tmp_12.as_pointer(), 6,) }))
+            .with(|__s| __s.inner.id)
     };
     assert!(
-        (({ inner } == 6) && (({ count_4() }) == 5))
-            && ({
-                ({
-                    let __idx0 = (4) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 6)
+        ((inner == 6) && (({ count_4() }) == 5))
+            && (({
+                let __idx0 = (4) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 6)
     );
 }
 pub fn test_16() {
     ({ reset_3() });
     let mut id: i32 = {
         temporary!(__tmp_13: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        {
-            elem!(
-                temporary!(__tmp_13, {
-                    Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(0), 1);
-                    Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(1), 2);
-                })
-                .decay(),
-                1
-            )
-            .with(|__s| __s.id)
-        }
-    };
-    assert!(({ id } == 2) && (({ count_4() }) == 2));
-    assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
-                destroyed_0.with(|rc| rc.borrow()[__idx0])
+        elem!(
+            temporary!(__tmp_13, {
+                Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(0), 1);
+                Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(1), 2);
             })
-        } == 2)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            .decay(),
+            1
+        )
+        .with(|__s| __s.id)
+    };
+    assert!((id == 2) && (({ count_4() }) == 2));
+    assert!(
+        (({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 2)
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
     let mut alive: bool = {
         temporary!(__tmp_14: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        ({
-            (temporary!(__tmp_14, {
-                Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(0), 3);
-                Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(1), 4);
-            })
-            .decay()
-            .offset((1) as isize))
-            .with(|__s| __s.id)
-        } == 4)
+        ((temporary!(__tmp_14, {
+            Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(0), 3);
+            Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(1), 4);
+        })
+        .decay()
+        .offset((1) as isize))
+        .with(|__s| __s.id)
+            == 4)
             && (({ count_4() }) == 2)
     };
-    assert!(({ alive }) && (({ count_4() }) == 4));
+    assert!((alive) && (({ count_4() }) == 4));
     assert!(
-        ({
-            ({
-                let __idx0 = (2) as usize;
+        (({
+            let __idx0 = (2) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 4)
+            && (({
+                let __idx0 = (3) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 4)
-            && ({
-                ({
-                    let __idx0 = (3) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3)
+            }) == 3)
     );
 }
 pub fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i32 {
@@ -382,10 +353,10 @@ pub fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i32 {
             CxxInitializerList::end(((list).clone()).bind_lvalue_const()),
         ) {
             let tracked: Ptr<Tracked> = (__begin1.read());
-            sum += { tracked.with(|__s| __s.id) };
+            sum += tracked.with(|__s| __s.id);
         }
     }
-    return { sum };
+    return sum;
 }
 pub fn test_18() {
     ({ reset_3() });
@@ -407,21 +378,17 @@ pub fn test_18() {
         }) == 3)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!(
         ((({ count_4() }) == 2)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2))
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2))
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn test_19() {
@@ -431,8 +398,7 @@ pub fn test_19() {
         make_7(declared.clone(), 4)
     }));
     assert!(
-        (({ { (*declared.borrow()).id } } == 4)
-            && ({ constructions_2.with(|rc| *rc.borrow()) } == 1))
+        (({ (*declared.borrow()).id } == 4) && (constructions_2.with(|rc| *rc.borrow()) == 1))
             && (({ count_4() }) == 0)
     );
 }
@@ -460,12 +426,10 @@ pub fn test_20() {
     };
     assert!(
         (({ count_4() }) == 3)
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3)
+            && (({
+                let __idx0 = (2) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 3)
     );
     {
         temporary!(__tmp_20: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -475,12 +439,10 @@ pub fn test_20() {
     };
     assert!(
         (({ count_4() }) == 4)
-            && ({
-                ({
-                    let __idx0 = (3) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 4)
+            && (({
+                let __idx0 = (3) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 4)
     );
     {
         temporary!(__tmp_21: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -490,17 +452,15 @@ pub fn test_20() {
     };
     assert!(
         (({ count_4() }) == 5)
-            && ({
-                ({
-                    let __idx0 = (4) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 5)
+            && (({
+                let __idx0 = (4) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 5)
     );
 }
 pub fn by_value_21(tracked: ParameterObject<Tracked>) -> i32 {
     let tracked = tracked.as_pointer();
-    return { tracked.with(|__s| __s.id) };
+    return tracked.with(|__s| __s.id);
 }
 pub fn test_22() {
     ({ reset_3() });
@@ -509,10 +469,10 @@ pub fn test_22() {
         object!(second, Tracked, |second| ({ make_7(second.clone(), 2,) }));
         object!(converted, Tracked::constructor_1(4));
         assert!(
-            ((({ count_4() }) == 0) && ({ { (*first.borrow()).id } } == 1))
-                && ({ { (*second.borrow()).id } } == 2)
+            ((({ count_4() }) == 0) && ({ (*first.borrow()).id } == 1))
+                && ({ (*second.borrow()).id } == 2)
         );
-        assert!(({ { (*converted.borrow()).id } } == 4));
+        assert!(({ (*converted.borrow()).id } == 4));
     }
     assert!((({ count_4() }) == 3));
     ({ reset_3() });
@@ -523,7 +483,7 @@ pub fn test_22() {
             by_value_21(ParameterObject::bind(__tmp_22.as_pointer()))
         })
     };
-    assert!(({ id } == 3) && (({ count_4() }) == 1));
+    assert!((id == 3) && (({ count_4() }) == 1));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -565,15 +525,13 @@ pub fn make_24(__return: Ptr<p4_pointer_into_argument_temporary_Text>) {
 pub fn test_25() {
     let mut first: i8 = {
         temporary!(__tmp_23: Value<p4_pointer_into_argument_temporary_Text > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (({
-                temporary!(__tmp_23, ({ make_24(__tmp_23.as_pointer(),) }));
-                data_of_23(__tmp_23.as_pointer())
-            })
-            .read())
-        }
+        (({
+            temporary!(__tmp_23, ({ make_24(__tmp_23.as_pointer(),) }));
+            data_of_23(__tmp_23.as_pointer())
+        })
+        .read())
     };
-    assert!((({ first } as i32) == (('h' as i8) as i32)));
+    assert!(((first as i32) == (('h' as i8) as i32)));
 }
 pub fn test_26() {
     ({ reset_3() });
@@ -585,15 +543,13 @@ pub fn test_26() {
         }) == 1)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!(
         (({ count_4() }) == 1)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
     let mut sum: i32 = {
         temporary!(__tmp_25: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -606,7 +562,7 @@ pub fn test_26() {
             plain_id_of_10(__tmp_26.as_pointer())
         }))
     };
-    assert!(({ sum } == 5) && (({ count_4() }) == 3));
+    assert!((sum == 5) && (({ count_4() }) == 3));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -623,7 +579,7 @@ pub struct p4_pointer_into_conditional_temporary_Text {
 }
 impl p4_pointer_into_conditional_temporary_Text {
     pub fn constructor_1(this: Ptr<Self>, mut first: i8) {
-        field!(this, chars).write(Box::<[_]>::from([{ first }, 0_i8]));
+        field!(this, chars).write(Box::<[_]>::from([first, 0_i8]));
     }
     pub fn data(this: Ptr<Self>) -> Ptr<i8> {
         return array_field_ptr!(this, chars);
@@ -638,32 +594,30 @@ pub fn data_of_27(text: Ptr<p4_pointer_into_conditional_temporary_Text>) -> Ptr<
     return ({ p4_pointer_into_conditional_temporary_Text::data((text).clone()) });
 }
 pub fn make_28(__return: Ptr<p4_pointer_into_conditional_temporary_Text>, mut first: i8) {
-    p4_pointer_into_conditional_temporary_Text::constructor_1(__return.clone(), { first });
+    p4_pointer_into_conditional_temporary_Text::constructor_1(__return.clone(), first);
     return;
 }
 pub fn test_29(mut flag: bool) {
     let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x");
     let mut first: i8 = {
         temporary!(__tmp_27: Value<p4_pointer_into_conditional_temporary_Text > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            ((if { flag } {
-                ({
-                    temporary!(__tmp_27, ({ make_28(__tmp_27.as_pointer(), ('h' as i8),) }));
-                    data_of_27(__tmp_27.as_pointer())
-                })
-            } else {
-                (other).clone()
+        ((if flag {
+            ({
+                temporary!(__tmp_27, ({ make_28(__tmp_27.as_pointer(), ('h' as i8),) }));
+                data_of_27(__tmp_27.as_pointer())
             })
-            .read())
-        }
+        } else {
+            (other).clone()
+        })
+        .read())
     };
-    assert!((({ first } as i32) == (('h' as i8) as i32)));
+    assert!(((first as i32) == (('h' as i8) as i32)));
 }
 pub fn test_30(mut flag: bool) {
     ({ reset_3() });
     let mut alive: bool = {
         temporary!(__tmp_28: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ((if { flag } {
+        ((if flag {
             ({
                 temporary!(__tmp_28, Tracked::constructor_1(__tmp_28.as_pointer(), 1));
                 id_of_11(__tmp_28.as_pointer())
@@ -673,32 +627,30 @@ pub fn test_30(mut flag: bool) {
         }) == 1)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!(
         (({ count_4() }) == 1)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn test_31(mut flag: bool) {
     ({ reset_3() });
     let mut taken: bool = {
         temporary!(__tmp_29: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({ flag })
+        (flag)
             && (({
                 temporary!(__tmp_29, Tracked::constructor_1(__tmp_29.as_pointer(), 1));
                 id_of_11(__tmp_29.as_pointer())
             }) == 1)
     };
-    assert!((!({ taken })) && (({ count_4() }) == 0));
+    assert!((!(taken)) && (({ count_4() }) == 0));
     let mut seen: i32 = {
         temporary!(__tmp_30: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_31: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        if { flag } {
+        if flag {
             ({
                 temporary!(__tmp_30, Tracked::constructor_1(__tmp_30.as_pointer(), 2));
                 id_of_11(__tmp_30.as_pointer())
@@ -711,25 +663,22 @@ pub fn test_31(mut flag: bool) {
         }
     };
     assert!(
-        (({ seen } == 3) && (({ count_4() }) == 1))
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3)
+        ((seen == 3) && (({ count_4() }) == 1))
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 3)
     );
     let mut skipped: bool = {
         temporary!(__tmp_32: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (!({ flag }))
+        (!(flag))
             || (({
                 temporary!(__tmp_32, Tracked::constructor_1(__tmp_32.as_pointer(), 4));
                 id_of_11(__tmp_32.as_pointer())
             }) == 4)
     };
     assert!(
-        (({ skipped }) && (({ count_4() }) == 1))
-            && ({ constructions_2.with(|rc| *rc.borrow()) } == 1)
+        ((skipped) && (({ count_4() }) == 1)) && (constructions_2.with(|rc| *rc.borrow()) == 1)
     );
 }
 pub fn test_32() {
@@ -744,7 +693,7 @@ pub fn test_32() {
             ({ count_4() })
         }
     };
-    assert!(({ seen } == 0) && (({ count_4() }) == 1));
+    assert!((seen == 0) && (({ count_4() }) == 1));
 }
 pub fn test_33() {
     ({ reset_3() });
@@ -754,15 +703,15 @@ pub fn test_33() {
         (({
             temporary!(
                 __tmp_34,
-                Tracked::constructor_1(__tmp_34.as_pointer(), { iterations })
+                Tracked::constructor_1(__tmp_34.as_pointer(), iterations)
             );
             id_of_11(__tmp_34.as_pointer())
         }) < 3)
     } {
-        assert!((({ count_4() }) == ({ iterations } + 1)));
+        assert!((({ count_4() }) == (iterations + 1)));
         iterations.prefix_inc();
     }
-    assert!(({ iterations } == 3) && (({ count_4() }) == 4));
+    assert!((iterations == 3) && (({ count_4() }) == 4));
 }
 pub fn test_34() {
     ({ reset_3() });
@@ -774,7 +723,7 @@ pub fn test_34() {
         })
     };
     let mut seen: i32 = ({ count_4() });
-    assert!(({ id } == 1) && ({ seen } == 1));
+    assert!((id == 1) && (seen == 1));
 }
 pub fn test_35() {
     ({ reset_3() });
@@ -802,14 +751,13 @@ pub fn test_36() {
         };
         'loop_: while {
             temporary!(__tmp_38: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({ i }
-                < ({
-                    temporary!(__tmp_38, Tracked::constructor_1(__tmp_38.as_pointer(), 2));
-                    id_of_11(__tmp_38.as_pointer())
-                }))
+            (i < ({
+                temporary!(__tmp_38, Tracked::constructor_1(__tmp_38.as_pointer(), 2));
+                id_of_11(__tmp_38.as_pointer())
+            }))
         } {
             'for_body: {
-                assert!((({ count_4() }) == ((2 * { i }) + 2)));
+                assert!((({ count_4() }) == ((2 * i) + 2)));
             }
             {
                 temporary!(__tmp_39: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -850,7 +798,7 @@ pub fn test_40() {
         }) == 0)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!((({ count_4() }) == 1));
 }
 #[derive(TypeTraits)]
@@ -888,7 +836,7 @@ impl Default for p4_mem_initializer_Wrapper {
 pub fn test_41() {
     ({ reset_3() });
     let mut wrapper: p4_mem_initializer_Wrapper = <p4_mem_initializer_Wrapper>::default();
-    assert!(({ wrapper.id } == 1) && ({ wrapper.seen } == 1));
+    assert!((wrapper.id == 1) && (wrapper.seen == 1));
 }
 pub fn test_42() {
     ({ reset_3() });
@@ -915,8 +863,8 @@ pub fn test_42() {
                 id_of_11(__tmp_44.as_pointer())
             })
         };
-        if ({ id } != 0) {
-            assert!(({ id } == 2) && (({ count_4() }) == 2));
+        if (id != 0) {
+            assert!((id == 2) && (({ count_4() }) == 2));
         }
     }
     {
@@ -927,7 +875,7 @@ pub fn test_42() {
                 id_of_11(__tmp_45.as_pointer())
             })
         };
-        if ({ id } == 3) {
+        if (id == 3) {
             assert!((({ count_4() }) == 3));
         }
     }
@@ -939,7 +887,7 @@ pub fn test_42() {
             (({
                 temporary!(
                     __tmp_46,
-                    Tracked::constructor_1(__tmp_46.as_pointer(), { iterations })
+                    Tracked::constructor_1(__tmp_46.as_pointer(), iterations)
                 );
                 id_of_11(__tmp_46.as_pointer())
             }) < 2)
@@ -948,7 +896,7 @@ pub fn test_42() {
         __do_while = false;
         iterations.prefix_inc();
     }
-    assert!(({ iterations } == 2) && (({ count_4() }) == 5));
+    assert!((iterations == 2) && (({ count_4() }) == 5));
 }
 pub fn test_43() {
     let mut round: i32 = 0_i32;
@@ -963,14 +911,14 @@ pub fn test_43() {
                 (({
                     temporary!(
                         __tmp_47,
-                        Tracked::constructor_1(__tmp_47.as_pointer(), { round })
+                        Tracked::constructor_1(__tmp_47.as_pointer(), round)
                     );
                     id_of_11(__tmp_47.as_pointer())
-                }) == { round })
-                    && (({ count_4() }) == { round })
+                }) == round)
+                    && (({ count_4() }) == round)
             };
-            assert!({ alive });
-            if ({ (*round.prefix_inc()) } < 2) {
+            assert!(alive);
+            if ((*round.prefix_inc()) < 2) {
                 goto!('again);
             }
             assert!((({ count_4() }) == 2));
@@ -989,10 +937,7 @@ pub fn test_44() {
             ({ count_4() }),
         ]
     };
-    assert!(
-        (({ values[(0) as usize] } == 1) && ({ values[(1) as usize] } == 0))
-            && (({ count_4() }) == 1)
-    );
+    assert!(((values[(0) as usize] == 1) && (values[(1) as usize] == 0)) && (({ count_4() }) == 1));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1030,7 +975,7 @@ pub fn test_45() {
     ({ reset_3() });
     let mut defaults: p4_default_member_initializer_of_constructor_Defaults =
         <p4_default_member_initializer_of_constructor_Defaults>::default();
-    assert!((({ defaults.id } == 1) && ({ defaults.seen } == 1)) && (({ count_4() }) == 1));
+    assert!(((defaults.id == 1) && (defaults.seen == 1)) && (({ count_4() }) == 1));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1087,8 +1032,8 @@ pub fn test_46() {
         }
     };
     assert!(
-        (({ { (*elements.borrow())[(0) as usize].seen } } == 0)
-            && ({ { (*elements.borrow())[(1) as usize].seen } } == 0))
+        (({ (*elements.borrow())[(0) as usize].seen } == 0)
+            && ({ (*elements.borrow())[(1) as usize].seen } == 0))
             && (({ count_4() }) == 2)
     );
 }
@@ -1106,7 +1051,7 @@ pub struct p4_constructor_argument_Wrapper {
 impl p4_constructor_argument_Wrapper {
     pub fn constructor_1(this: Ptr<Self>, tracked: LvalueRef<Const<Tracked>>) {
         let tracked = tracked.as_pointer();
-        field!(this, id).write({ tracked.with(|__s| __s.id) });
+        field!(this, id).write(tracked.with(|__s| __s.id));
         field!(this, seen).write(({ count_4() }));
     }
 }
@@ -1123,7 +1068,7 @@ pub fn test_47() {
         )
     });
     assert!(
-        (({ { (*direct.borrow()).id } } == 1) && ({ { (*direct.borrow()).seen } } == 0))
+        (({ (*direct.borrow()).id } == 1) && ({ (*direct.borrow()).seen } == 0))
             && (({ count_4() }) == 1)
     );
     object!(copied, p4_constructor_argument_Wrapper, |copied| {
@@ -1137,7 +1082,7 @@ pub fn test_47() {
         )
     });
     assert!(
-        (({ { (*copied.borrow()).id } } == 2) && ({ { (*copied.borrow()).seen } } == 1))
+        (({ (*copied.borrow()).id } == 2) && ({ (*copied.borrow()).seen } == 1))
             && (({ count_4() }) == 2)
     );
 }
@@ -1158,7 +1103,7 @@ pub fn test_48() {
         },
     )));
     let mut inner: bool = ({ (*run.borrow()).call() }) && (({ count_4() }) == 1);
-    assert!({ inner });
+    assert!(inner);
 }
 pub fn test_49() {
     ({ reset_3() });
@@ -1166,7 +1111,7 @@ pub fn test_49() {
         Rc::new(RefCell::new(FnPtr::<fn(Ptr<Tracked>) -> i32>::new(
             |tracked: Ptr<Tracked>| -> i32 {
                 {
-                    return { tracked.with(|__s| __s.id) };
+                    return tracked.with(|__s| __s.id);
                 }
             },
         )));
@@ -1178,7 +1123,7 @@ pub fn test_49() {
         }) == 1)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!((({ count_4() }) == 1));
 }
 pub fn test_50() {
@@ -1192,32 +1137,31 @@ pub fn test_50() {
             operator_add_6(__tmp_57.as_pointer(), __tmp_58.as_pointer())
         })
     };
-    assert!(({ sum } == 3) && (({ count_4() }) == 2));
+    assert!((sum == 3) && (({ count_4() }) == 2));
     ({ reset_3() });
     let mut alive: bool = {
         temporary!(__tmp_60: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_62: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            match (
-                temporary!(__tmp_60, Tracked::constructor_1(__tmp_60.as_pointer(), 1)),
-                temporary!(__tmp_62, Tracked::constructor_1(__tmp_62.as_pointer(), 2)),
-            ) {
-                (__tmp_59, __tmp_61) => {
-                    if LessThanComparable::is_less(
-                        (__tmp_59).clone().clone().bind_lvalue_const(),
-                        (__tmp_61).clone().clone().bind_lvalue_const(),
-                    ) {
-                        (__tmp_61).clone()
-                    } else {
-                        (__tmp_59).clone()
-                    }
+        (match (
+            temporary!(__tmp_60, Tracked::constructor_1(__tmp_60.as_pointer(), 1)),
+            temporary!(__tmp_62, Tracked::constructor_1(__tmp_62.as_pointer(), 2)),
+        ) {
+            (__tmp_59, __tmp_61) => {
+                if LessThanComparable::is_less(
+                    (__tmp_59).clone().clone().bind_lvalue_const(),
+                    (__tmp_61).clone().clone().bind_lvalue_const(),
+                ) {
+                    (__tmp_61).clone()
+                } else {
+                    (__tmp_59).clone()
                 }
             }
-            .with(|__s| __s.id)
-        } == 2)
+        }
+        .with(|__s| __s.id)
+            == 2)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!((({ count_4() }) == 2));
     ({ reset_3() });
     {
@@ -1235,10 +1179,9 @@ pub fn test_50() {
         };
         assert!(
             (({ count_4() }) == 1)
-                && ({
-                    CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)
-                        .with(|__s| __s.id)
-                } == 3)
+                && (CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)
+                    .with(|__s| __s.id)
+                    == 3)
         );
         object!(numbers, CxxVector<i32>, |numbers| {
             DefaultConstructible::default_constructor((numbers.clone()))
@@ -1247,9 +1190,7 @@ pub fn test_50() {
             (numbers.as_pointer()).bind_lvalue(),
             ((Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
         );
-        assert!(
-            ({ (CxxVector::element((numbers.as_pointer()).bind_lvalue(), 0_usize).read()) } == 5)
-        );
+        assert!(((CxxVector::element((numbers.as_pointer()).bind_lvalue(), 0_usize).read()) == 5));
     }
     assert!((({ count_4() }) == 2));
 }
@@ -1257,77 +1198,68 @@ pub fn test_51(mut flag: bool) {
     ({ reset_3() });
     let mut late: bool = {
         temporary!(__tmp_64: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (({ constructions_2.with(|rc| *rc.borrow()) } == 0)
+        ((constructions_2.with(|rc| *rc.borrow()) == 0)
             && (({
                 temporary!(__tmp_64, Tracked::constructor_1(__tmp_64.as_pointer(), 1));
                 id_of_11(__tmp_64.as_pointer())
             }) == 1))
-            && ({ constructions_2.with(|rc| *rc.borrow()) } == 1)
+            && (constructions_2.with(|rc| *rc.borrow()) == 1)
     };
-    assert!({ late });
+    assert!(late);
     let mut seen: i32 = {
         temporary!(__tmp_65: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        if { flag } {
+        if flag {
             ({
                 temporary!(__tmp_65, Tracked::constructor_1(__tmp_65.as_pointer(), 2));
                 id_of_11(__tmp_65.as_pointer())
             })
         } else {
-            { constructions_2.with(|rc| *rc.borrow()) }
+            constructions_2.with(|rc| *rc.borrow())
         }
     };
     assert!(
-        (({ seen } == 1) && ({ constructions_2.with(|rc| *rc.borrow()) } == 1))
-            && (({ count_4() }) == 1)
+        ((seen == 1) && (constructions_2.with(|rc| *rc.borrow()) == 1)) && (({ count_4() }) == 1)
     );
 }
 pub fn test_52(mut flag: bool) {
     ({ reset_3() });
     let mut id: i32 = {
         temporary!(__tmp_66: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(
-                __tmp_66,
-                if { flag } {
-                    ({ make_7(__tmp_66.as_pointer(), 1) });
-                } else {
-                    ({ make_7(__tmp_66.as_pointer(), 2) });
-                }
-            )
-            .with(|__s| __s.id)
-        }
+        temporary!(
+            __tmp_66,
+            if flag {
+                ({ make_7(__tmp_66.as_pointer(), 1) });
+            } else {
+                ({ make_7(__tmp_66.as_pointer(), 2) });
+            }
+        )
+        .with(|__s| __s.id)
     };
     assert!(
-        (({ id } == 1) && (({ count_4() }) == 1))
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+        ((id == 1) && (({ count_4() }) == 1))
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
     let mut plain: i32 = {
         temporary!(__tmp_67: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(
-                __tmp_67,
-                if { flag } {
-                    ({ make_plain_8(__tmp_67.as_pointer(), 3) });
-                } else {
-                    (__tmp_67.as_pointer()).write(Plain { id: 4 });
-                }
-            )
-            .with(|__s| __s.id)
-        }
+        temporary!(
+            __tmp_67,
+            if flag {
+                ({ make_plain_8(__tmp_67.as_pointer(), 3) });
+            } else {
+                (__tmp_67.as_pointer()).write(Plain { id: 4 });
+            }
+        )
+        .with(|__s| __s.id)
     };
     assert!(
-        (({ plain } == 3) && (({ count_4() }) == 2))
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3)
+        ((plain == 3) && (({ count_4() }) == 2))
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 3)
     );
 }
 #[derive(TypeTraits)]
@@ -1337,7 +1269,7 @@ pub fn test_52(mut flag: bool) {
 pub struct p4_member_function_and_pointer_arguments_Receiver {}
 impl p4_member_function_and_pointer_arguments_Receiver {
     pub fn id_of(this: Ptr<Self>, tracked: Ptr<Tracked>) -> i32 {
-        return { tracked.with(|__s| __s.id) };
+        return tracked.with(|__s| __s.id);
     }
 }
 pub fn test_53() {
@@ -1356,7 +1288,7 @@ pub fn test_53() {
         }) == 1)
             && (({ count_4() }) == 0)
     };
-    assert!(({ alive }) && (({ count_4() }) == 1));
+    assert!((alive) && (({ count_4() }) == 1));
     let mut pointer: FnPtr<fn(Ptr<Tracked>) -> i32> =
         FnPtr::<fn(Ptr<Tracked>) -> i32>::new(id_of_11);
     {
@@ -1367,7 +1299,7 @@ pub fn test_53() {
         }) == 2)
             && (({ count_4() }) == 1)
     };
-    assert!(({ alive }) && (({ count_4() }) == 2));
+    assert!((alive) && (({ count_4() }) == 2));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1400,18 +1332,18 @@ pub fn test_54() {
         };
         __p
     };
-    assert!(({ wrapper.with(|__s| __s.seen) } == 0) && (({ count_4() }) == 1));
+    assert!((wrapper.with(|__s| __s.seen) == 0) && (({ count_4() }) == 1));
     wrapper.delete();
 }
 pub fn once_55() -> bool {
-    return { alive_56.with(|rc| *rc.borrow()) };
+    return alive_56.with(|rc| *rc.borrow());
 }
 pub fn test_57() {
     ({ reset_3() });
     assert!(({ once_55() }) && (({ count_4() }) == 1));
     assert!(
         (({ once_55() }) && (({ count_4() }) == 1))
-            && ({ constructions_2.with(|rc| *rc.borrow()) } == 1)
+            && (constructions_2.with(|rc| *rc.borrow()) == 1)
     );
 }
 thread_local!(
@@ -1438,7 +1370,7 @@ thread_local!(
     pub static seen_59: Value<i32> = Rc::new(RefCell::new(({ count_4() })));
 );
 pub fn test_60() {
-    assert!(({ alive_58.with(|rc| *rc.borrow()) }) && ({ seen_59.with(|rc| *rc.borrow()) } == 1));
+    assert!((alive_58.with(|rc| *rc.borrow())) && (seen_59.with(|rc| *rc.borrow()) == 1));
 }
 pub fn test_61() {
     ({ reset_3() });
@@ -1459,20 +1391,16 @@ pub fn test_61() {
         }) == 1)
             && (({ count_4() }) == 0)
     };
-    assert!(({ alive }) && (({ count_4() }) == 2));
+    assert!((alive) && (({ count_4() }) == 2));
     assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
+        (({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 1)
+            && (({
+                let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 1)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == -1_i32)
+            }) == -1_i32)
     );
     {
         temporary!(__tmp_75: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1483,13 +1411,11 @@ pub fn test_61() {
             && (({ count_4() }) == 2)
     };
     assert!(
-        (({ alive }) && (({ count_4() }) == 3))
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2)
+        ((alive) && (({ count_4() }) == 3))
+            && (({
+                let __idx0 = (2) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2)
     );
 }
 pub fn test_62() {
@@ -1503,13 +1429,11 @@ pub fn test_62() {
         })
     };
     assert!(
-        (({ { (*target.borrow()).id } } == 1) && (({ count_4() }) == 1))
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+        (({ (*target.borrow()).id } == 1) && (({ count_4() }) == 1))
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
     {
         temporary!(__tmp_77: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1519,13 +1443,11 @@ pub fn test_62() {
         })
     };
     assert!(
-        (({ { (*target.borrow()).id } } == 2) && (({ count_4() }) == 2))
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2)
+        (({ (*target.borrow()).id } == 2) && (({ count_4() }) == 2))
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2)
     );
 }
 #[derive(TypeTraits)]
@@ -1564,20 +1486,16 @@ pub fn build_63() -> p4_return_order_Snapshot {
 pub fn test_64() {
     ({ reset_3() });
     let mut snapshot: p4_return_order_Snapshot = ({ build_63() });
-    assert!(({ snapshot.seen } == 0) && (({ count_4() }) == 2));
+    assert!((snapshot.seen == 0) && (({ count_4() }) == 2));
     assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
+        (({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 2)
+            && (({
+                let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 2)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 1)
     );
 }
 #[derive(TypeTraits)]
@@ -1623,9 +1541,9 @@ pub fn test_66() {
     ({ reset_3() });
     let mut id : i32 = ({ temporary!(__tmp_80: Value<FnPtr<fn() -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { (*temporary!(__tmp_80 = Rc::new(RefCell::new(lambda! ( { let tracked : Value<Tracked > = Rc::new(RefCell::new({ let __v: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Tracked::constructor_1(__v.as_pointer(), 1 ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ;
-} , | | -> i32 { return { { (*tracked.borrow()) . id  }  } ;
+} , | | -> i32 { return { (*tracked.borrow()) . id  } ;
 } ) ))) .upgrade().deref()) .call ( ) } ) } ).clone() ;
-    assert!(({ id } == 1) && (({ count_4() }) == 1));
+    assert!((id == 1) && (({ count_4() }) == 1));
     let mut alive: bool = {
         temporary!(__tmp_81: Value<FnPtr<fn() -> bool > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
@@ -1650,13 +1568,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ;
         }) && (({ count_4() }) == 1)
     };
     assert!(
-        (({ alive }) && (({ count_4() }) == 2))
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2)
+        ((alive) && (({ count_4() }) == 2))
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2)
     );
 }
 #[derive(TypeTraits)]
@@ -1706,8 +1622,8 @@ pub fn test_67() {
         }
     };
     assert!(
-        (({ { (*elements.borrow())[(0) as usize].seen } } == 0)
-            && ({ { (*elements.borrow())[(1) as usize].seen } } == 1))
+        (({ (*elements.borrow())[(0) as usize].seen } == 0)
+            && ({ (*elements.borrow())[(1) as usize].seen } == 1))
             && (({ count_4() }) == 2)
     );
 }
@@ -1764,8 +1680,8 @@ pub fn test_68() {
         __p
     };
     assert!(
-        (({ elem!(elements, 0).with(|__s| __s.seen) } == 0)
-            && ({ elem!(elements, 1).with(|__s| __s.seen) } == 1))
+        ((elem!(elements, 0).with(|__s| __s.seen) == 0)
+            && (elem!(elements, 1).with(|__s| __s.seen) == 1))
             && (({ count_4() }) == 2)
     );
     elements.delete();
@@ -1776,16 +1692,14 @@ pub fn test_69() {
         temporary!(__tmp_87: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let bound: Ptr<Tracked> =
             temporary!(__tmp_87, Tracked::constructor_1(__tmp_87.as_pointer(), 1));
-        assert!((({ count_4() }) == 0) && ({ bound.with(|__s| __s.id) } == 1));
+        assert!((({ count_4() }) == 0) && (bound.with(|__s| __s.id) == 1));
     }
     assert!(
         (({ count_4() }) == 1)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn test_70() {
@@ -1804,40 +1718,32 @@ pub fn test_70() {
         let explicit_conversion: Ptr<Tracked> =
             temporary!(__tmp_91, Tracked::constructor_1(__tmp_91.as_pointer(), 4));
         assert!((({ count_4() }) == 0));
-        assert!(({ constant.with(|__s| __s.id) } == 1) && ({ dynamic.with(|__s| __s.id) } == 2));
+        assert!((constant.with(|__s| __s.id) == 1) && (dynamic.with(|__s| __s.id) == 2));
         assert!(
-            ({ reinterpreted.with(|__s| __s.id) } == 3)
-                && ({ explicit_conversion.with(|__s| __s.id) } == 4)
+            (reinterpreted.with(|__s| __s.id) == 3)
+                && (explicit_conversion.with(|__s| __s.id) == 4)
         );
     }
     assert!((({ count_4() }) == 4));
     assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
+        (({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 4)
+            && (({
+                let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 4)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3)
+            }) == 3)
     );
     assert!(
-        ({
-            ({
-                let __idx0 = (2) as usize;
+        (({
+            let __idx0 = (2) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 2)
+            && (({
+                let __idx0 = (3) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 2)
-            && ({
-                ({
-                    let __idx0 = (3) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 1)
     );
 }
 pub fn test_71() {
@@ -1860,34 +1766,26 @@ pub fn test_71() {
     }
     assert!(
         ((({ count_4() }) == 2)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2))
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2))
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn test_72() {
     ({ reset_3() });
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < 2) {
+        'loop_: while (i < 2) {
             'for_body: {
                 temporary!(__tmp_93: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let bound: Ptr<Tracked> = temporary!(
-                    __tmp_93,
-                    Tracked::constructor_1(__tmp_93.as_pointer(), { i })
-                );
-                assert!(
-                    (({ count_4() }) == { i }) && ({ { bound.with(|__s| __s.id) } } == { { i } })
-                );
+                let bound: Ptr<Tracked> =
+                    temporary!(__tmp_93, Tracked::constructor_1(__tmp_93.as_pointer(), i));
+                assert!((({ count_4() }) == i) && ({ bound.with(|__s| __s.id) } == { i }));
             }
             i.prefix_inc();
         }
@@ -1898,7 +1796,7 @@ pub fn leave_early_73() -> i32 {
     temporary!(__tmp_94: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let bound: Ptr<Tracked> =
         temporary!(__tmp_94, Tracked::constructor_1(__tmp_94.as_pointer(), 2));
-    if ({ bound.with(|__s| __s.id) } == 2) {
+    if (bound.with(|__s| __s.id) == 2) {
         return ({ count_4() });
     }
     return -1_i32;
@@ -1911,7 +1809,7 @@ pub fn test_74() {
                 temporary!(__tmp_95: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let bound: Ptr<Tracked> =
                     temporary!(__tmp_95, Tracked::constructor_1(__tmp_95.as_pointer(), 1));
-                if ({ bound.with(|__s| __s.id) } == 1) {
+                if (bound.with(|__s| __s.id) == 1) {
                     break;
                 };
             }
@@ -1921,7 +1819,7 @@ pub fn test_74() {
                 temporary!(__tmp_96: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 let bound: Ptr<Tracked> =
                     temporary!(__tmp_96, Tracked::constructor_1(__tmp_96.as_pointer(), 3));
-                if ({ bound.with(|__s| __s.id) } == 3) {
+                if (bound.with(|__s| __s.id) == 3) {
                     goto!('out);
                 }
             }
@@ -1929,12 +1827,10 @@ pub fn test_74() {
         'out: {
             assert!(
                 (({ count_4() }) == 3)
-                    && ({
-                        ({
-                            let __idx0 = (2) as usize;
-                            destroyed_0.with(|rc| rc.borrow()[__idx0])
-                        })
-                    } == 3)
+                    && (({
+                        let __idx0 = (2) as usize;
+                        destroyed_0.with(|rc| rc.borrow()[__idx0])
+                    }) == 3)
             );
         }
     });
@@ -1945,7 +1841,7 @@ pub fn test_75() {
         temporary!(__tmp_97: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let bound: Ptr<Tracked> =
             temporary!(__tmp_97, Tracked::constructor_1(__tmp_97.as_pointer(), 1));
-        if ({ bound.with(|__s| __s.id) } == 1) {
+        if (bound.with(|__s| __s.id) == 1) {
             assert!((({ count_4() }) == 0));
         }
     }
@@ -1977,13 +1873,11 @@ pub fn test_76() {
         };
         assert!(
             ((({ count_4() }) == 1)
-                && ({
-                    ({
-                        let __idx0 = (0) as usize;
-                        destroyed_0.with(|rc| rc.borrow()[__idx0])
-                    })
-                } == -1_i32))
-                && ({ converted.with(|__s| __s.id) } == 1)
+                && (({
+                    let __idx0 = (0) as usize;
+                    destroyed_0.with(|rc| rc.borrow()[__idx0])
+                }) == -1_i32))
+                && (converted.with(|__s| __s.id) == 1)
         );
         temporary!(__tmp_100: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let constructed: Ptr<Tracked> =
@@ -1995,42 +1889,35 @@ pub fn test_76() {
         let widened: Ptr<f64> = temporary!(__tmp_102 = Rc::new(RefCell::new(4_f64)));
         let mut narrow: i32 = 5;
         temporary!(__tmp_103: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let copied: Ptr<i64> = temporary!(__tmp_103 = Rc::new(RefCell::new(({ narrow } as i64))));
+        let copied: Ptr<i64> = temporary!(__tmp_103 = Rc::new(RefCell::new((narrow as i64))));
         narrow = 6;
         let mut bits: p6_1_converted_initializer_Bits =
             p6_1_converted_initializer_Bits { field: 7 };
         temporary!(__tmp_104: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let field: Ptr<i32> = temporary!(__tmp_104 = Rc::new(RefCell::new({ bits.field })));
+        let field: Ptr<i32> = temporary!(__tmp_104 = Rc::new(RefCell::new(bits.field)));
         bits.field = 1;
         assert!(
-            ((({ count_4() }) == 1) && ({ constructed.with(|__s| __s.id) } == 2))
-                && ({ listed.with(|__s| __s.id) } == 3)
+            ((({ count_4() }) == 1) && (constructed.with(|__s| __s.id) == 2))
+                && (listed.with(|__s| __s.id) == 3)
         );
         assert!(
-            (({ (widened.read()) } == 4_f64) && ({ (copied.read()) } == 5_i64))
-                && ({ (field.read()) } == 7)
+            (((widened.read()) == 4_f64) && ((copied.read()) == 5_i64)) && ((field.read()) == 7)
         );
     }
     assert!((({ count_4() }) == 4));
     assert!(
-        (({
-            ({
-                let __idx0 = (1) as usize;
+        ((({
+            let __idx0 = (1) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 3)
+            && (({
+                let __idx0 = (2) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 3)
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2))
-            && ({
-                ({
-                    let __idx0 = (3) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 2))
+            && (({
+                let __idx0 = (3) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn test_77() {
@@ -2043,24 +1930,20 @@ pub fn test_77() {
             make_7(__decomp_79.clone(), 2)
         }));
         assert!(
-            ((({ count_4() }) == 0) && ({ __decomp_78.with(|__s| __s.id) } == 1))
-                && ({ { (*__decomp_79.borrow()).id } } == 2)
+            ((({ count_4() }) == 0) && (__decomp_78.with(|__s| __s.id) == 1))
+                && ({ (*__decomp_79.borrow()).id } == 2)
         );
     }
     assert!(
         ((({ count_4() }) == 2)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2))
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2))
+            && (({
+                let __idx0 = (1) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn test_80() {
@@ -2071,16 +1954,14 @@ pub fn test_80() {
             temporary!(__tmp_106, Tracked::constructor_1(__tmp_106.as_pointer(), 1)),
             id
         );
-        assert!((({ count_4() }) == 0) && ({ (id.read()) } == 1));
+        assert!((({ count_4() }) == 0) && ((id.read()) == 1));
     }
     assert!(
         (({ count_4() }) == 1)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn test_81(mut flag: bool) {
@@ -2107,7 +1988,7 @@ pub fn test_81(mut flag: bool) {
             temporary!(__tmp_110, Tracked::constructor_1(__tmp_110.as_pointer(), 5));
         temporary!(__tmp_111: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_112: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let chosen: Ptr<Tracked> = if { flag } {
+        let chosen: Ptr<Tracked> = if flag {
             temporary!(__tmp_111, Tracked::constructor_1(__tmp_111.as_pointer(), 6))
         } else {
             temporary!(__tmp_112, Tracked::constructor_1(__tmp_112.as_pointer(), 7))
@@ -2119,62 +2000,48 @@ pub fn test_81(mut flag: bool) {
         };
         assert!((({ count_4() }) == 0));
         assert!(
-            (({ parenthesized.with(|__s| __s.id) } == 1) && ({ element.with(|__s| __s.id) } == 2))
-                && ({ (member.read()) } == 4)
+            ((parenthesized.with(|__s| __s.id) == 1) && (element.with(|__s| __s.id) == 2))
+                && ((member.read()) == 4)
         );
         assert!(
-            (({ cast.with(|__s| __s.id) } == 5) && ({ chosen.with(|__s| __s.id) } == 6))
-                && ({ last.with(|__s| __s.id) } == 8)
+            ((cast.with(|__s| __s.id) == 5) && (chosen.with(|__s| __s.id) == 6))
+                && (last.with(|__s| __s.id) == 8)
         );
     }
     assert!((({ count_4() }) == 7));
     assert!(
-        (({
-            ({
-                let __idx0 = (0) as usize;
+        ((({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 8)
+            && (({
+                let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 8)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 6))
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 5)
+            }) == 6))
+            && (({
+                let __idx0 = (2) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 5)
+    );
+    assert!(
+        ((({
+            let __idx0 = (3) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 4)
+            && (({
+                let __idx0 = (4) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 3))
+            && (({
+                let __idx0 = (5) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2)
     );
     assert!(
         (({
-            ({
-                let __idx0 = (3) as usize;
-                destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 4)
-            && ({
-                ({
-                    let __idx0 = (4) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3))
-            && ({
-                ({
-                    let __idx0 = (5) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2)
-    );
-    assert!(
-        ({
-            ({
-                let __idx0 = (6) as usize;
-                destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 1)
+            let __idx0 = (6) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 1)
     );
 }
 #[derive(TypeTraits)]
@@ -2198,7 +2065,7 @@ pub fn test_82() {
         );
         assert!(
             (({ count_4() }) == 0)
-                && ({ holder.with(|__s| __s.tracked.clone()).with(|__s| __s.id) } == 1)
+                && (holder.with(|__s| __s.tracked.clone()).with(|__s| __s.id) == 1)
         );
     }
     assert!((({ count_4() }) == 1));
@@ -2207,28 +2074,25 @@ pub fn test_83() {
     ({ reset_3() });
     let mut alive: bool = {
         temporary!(__tmp_116: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ({
-            ({
-                temporary!(__tmp_116, Tracked::constructor_1(__tmp_116.as_pointer(), 1));
-                identity_12(__tmp_116.as_pointer())
-            })
-            .with(|__s| __s.id)
-        } == 1)
+        (({
+            temporary!(__tmp_116, Tracked::constructor_1(__tmp_116.as_pointer(), 1));
+            identity_12(__tmp_116.as_pointer())
+        })
+        .with(|__s| __s.id)
+            == 1)
             && (({ count_4() }) == 0)
     };
-    assert!({ alive });
+    assert!(alive);
     assert!(
         (({ count_4() }) == 1)
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn take_84(tracked: Ptr<Tracked>) -> i32 {
-    return { tracked.with(|__s| __s.id) };
+    return tracked.with(|__s| __s.id);
 }
 pub fn test_85() {
     ({ reset_3() });
@@ -2240,7 +2104,7 @@ pub fn test_85() {
         }) == 1)
             && (({ count_4() }) == 0)
     };
-    assert!(({ alive }) && (({ count_4() }) == 1));
+    assert!((alive) && (({ count_4() }) == 1));
     {
         temporary!(__tmp_118: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         alive = (({
@@ -2251,7 +2115,7 @@ pub fn test_85() {
         }) == 2)
             && (({ count_4() }) == 1)
     };
-    assert!(({ alive }) && (({ count_4() }) == 2));
+    assert!((alive) && (({ count_4() }) == 2));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2301,7 +2165,7 @@ pub fn test_87() {
             tracked: temporary!(__tmp_121, Tracked::constructor_1(__tmp_121.as_pointer(), 2)),
         })
     };
-    assert!((({ count_4() }) == 1) && ({ holder.with(|__s| __s.id) } == 1));
+    assert!((({ count_4() }) == 1) && (holder.with(|__s| __s.id) == 1));
     holder.delete();
 }
 #[derive(TypeTraits)]
@@ -2348,19 +2212,17 @@ pub fn test_88() {
         );
         'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
         {
-            let mut value: i32 = { ((__begin1.read()).read()) };
+            let mut value: i32 = ((__begin1.read()).read());
             assert!((({ count_4() }) == 0));
-            sum += { value };
+            sum += value;
         }
     }
     assert!(
-        (({ sum } == 5) && (({ count_4() }) == 1))
-            && ({
-                ({
-                    let __idx0 = (0) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+        ((sum == 5) && (({ count_4() }) == 1))
+            && (({
+                let __idx0 = (0) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 #[derive(TypeTraits)]
@@ -2403,12 +2265,12 @@ pub fn test_90() {
         });
         'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
         {
-            let mut value: i32 = { ((__begin1.read()).read()) };
+            let mut value: i32 = ((__begin1.read()).read());
             assert!((({ count_4() }) == 0));
-            sum += { value };
+            sum += value;
         }
     }
-    assert!(({ sum } == 5) && (({ count_4() }) == 1));
+    assert!((sum == 5) && (({ count_4() }) == 1));
 }
 pub fn test_91() {
     ({ reset_3() });
@@ -2432,10 +2294,10 @@ pub fn test_91() {
         ) {
             let tracked: Ptr<Tracked> = (__begin1.read());
             assert!((({ count_4() }) == 0));
-            sum += { tracked.with(|__s| __s.id) };
+            sum += tracked.with(|__s| __s.id);
         }
     }
-    assert!(({ sum } == 3) && (({ count_4() }) == 2));
+    assert!((sum == 3) && (({ count_4() }) == 2));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2475,12 +2337,12 @@ pub fn test_94() {
         };
         'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
         {
-            let mut value: i32 = { ((__begin1.read()).read()) };
+            let mut value: i32 = ((__begin1.read()).read());
             assert!((({ count_4() }) == 1));
-            sum += { value };
+            sum += value;
         }
     }
-    assert!(({ sum } == 5) && (({ count_4() }) == 1));
+    assert!((sum == 5) && (({ count_4() }) == 1));
 }
 thread_local!(
     static values_93: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 3])));
@@ -2504,20 +2366,16 @@ pub fn test_95() {
             id_of_11(__tmp_127.as_pointer())
         })
     };
-    assert!(({ seen } == 2) && (({ count_4() }) == 2));
+    assert!((seen == 2) && (({ count_4() }) == 2));
     assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
+        (({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 2)
+            && (({
+                let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 2)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 1)
     );
 }
 pub fn test_96(mut flag: bool) {
@@ -2529,7 +2387,7 @@ pub fn test_96(mut flag: bool) {
             temporary!(__tmp_129, Tracked::constructor_1(__tmp_129.as_pointer(), 1));
             id_of_11(__tmp_129.as_pointer())
         }) == 1)
-            && ((if { flag } {
+            && ((if flag {
                 ({
                     temporary!(__tmp_130, Tracked::constructor_1(__tmp_130.as_pointer(), 2));
                     id_of_11(__tmp_130.as_pointer())
@@ -2538,20 +2396,16 @@ pub fn test_96(mut flag: bool) {
                 0
             }) == 2)
     };
-    assert!(({ both }) && (({ count_4() }) == 2));
+    assert!((both) && (({ count_4() }) == 2));
     assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
+        (({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 2)
+            && (({
+                let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 2)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 1)
     );
 }
 pub fn test_97() {
@@ -2562,28 +2416,22 @@ pub fn test_97() {
         let bound: Ptr<Tracked> =
             temporary!(__tmp_131, Tracked::constructor_1(__tmp_131.as_pointer(), 2));
         object!(last, Tracked::constructor_1(3));
-        assert!(({ bound.with(|__s| __s.id) } == 2));
+        assert!((bound.with(|__s| __s.id) == 2));
     }
     assert!((({ count_4() }) == 3));
     assert!(
-        (({
-            ({
-                let __idx0 = (0) as usize;
+        ((({
+            let __idx0 = (0) as usize;
+            destroyed_0.with(|rc| rc.borrow()[__idx0])
+        }) == 3)
+            && (({
+                let __idx0 = (1) as usize;
                 destroyed_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 3)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2))
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    destroyed_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 2))
+            && (({
+                let __idx0 = (2) as usize;
+                destroyed_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 thread_local!(
@@ -2606,35 +2454,29 @@ pub struct p8_extended_order_with_statics_Static {
 }
 impl p8_extended_order_with_statics_Static {
     pub fn constructor_1(this: Ptr<Self>, mut id: i32) {
-        field!(this, id).write({ id });
+        field!(this, id).write(id);
     }
 }
 impl Destructible for p8_extended_order_with_statics_Static {
     fn destroy(this: Ptr<Self>) {
         (*order_98.with(Value::clone).borrow_mut())
             [((*next_99.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            { this.with(|__s| __s.id) };
-        if ({ this.with(|__s| __s.id) } == 1) {
+            this.with(|__s| __s.id);
+        if (this.with(|__s| __s.id) == 1) {
             assert!(
-                ((({ next_99.with(|rc| *rc.borrow()) } == 4)
-                    && ({
-                        ({
-                            let __idx0 = (0) as usize;
-                            order_98.with(|rc| rc.borrow()[__idx0])
-                        })
-                    } == 4))
-                    && ({
-                        ({
-                            let __idx0 = (1) as usize;
-                            order_98.with(|rc| rc.borrow()[__idx0])
-                        })
-                    } == 3))
-                    && ({
-                        ({
-                            let __idx0 = (2) as usize;
-                            order_98.with(|rc| rc.borrow()[__idx0])
-                        })
-                    } == 2)
+                (((next_99.with(|rc| *rc.borrow()) == 4)
+                    && (({
+                        let __idx0 = (0) as usize;
+                        order_98.with(|rc| rc.borrow()[__idx0])
+                    }) == 4))
+                    && (({
+                        let __idx0 = (1) as usize;
+                        order_98.with(|rc| rc.borrow()[__idx0])
+                    }) == 3))
+                    && (({
+                        let __idx0 = (2) as usize;
+                        order_98.with(|rc| rc.borrow()[__idx0])
+                    }) == 2)
             );
         }
     }
@@ -2684,14 +2526,14 @@ thread_local!(
     };
 );
 pub fn bind_local_103() {
-    assert!(({ local_104.with(Ptr::clone).with(|__s| __s.id) } == 4));
+    assert!((local_104.with(Ptr::clone).with(|__s| __s.id) == 4));
 }
 pub fn test_105() {
     assert!(
-        ((({ { (*first_100.with(Value::clone).borrow()).id } } == 1)
-            && ({ bound_101.with(Ptr::clone).with(|__s| __s.id) } == 2))
-            && ({ { (*last_102.with(Value::clone).borrow()).id } } == 3))
-            && ({ next_99.with(|rc| *rc.borrow()) } == 0)
+        ((({ (*first_100.with(Value::clone).borrow()).id } == 1)
+            && (bound_101.with(Ptr::clone).with(|__s| __s.id) == 2))
+            && ({ (*last_102.with(Value::clone).borrow()).id } == 3))
+            && (next_99.with(|rc| *rc.borrow()) == 0)
     );
     ({ bind_local_103() });
 }

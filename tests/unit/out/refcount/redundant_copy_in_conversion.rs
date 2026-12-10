@@ -30,14 +30,12 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
             .bind_lvalue_const(),
         )
     } {
-        {
-            (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .upgrade()
-                .deref())
-            .1
-            .borrow())
-        }
+        (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .borrow())
     } else {
         0
     };
@@ -114,7 +112,7 @@ fn main_0() -> i32 {
     } else {
         1
     };
-    assert!(({ r } == 2));
+    assert!((r == 2));
     object!(values, CxxVector<u32>, |values| Constructor::constructor(
         (values.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -147,11 +145,10 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ({
-            (Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .read())
-        } == 8_u32)
+        ((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 8_u32)
     );
     assert!(Cpp17EqualityComparable::is_equal(
         (const_middle.as_pointer()).bind_lvalue_const(),

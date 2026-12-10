@@ -7,19 +7,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn square_0(mut x: i32) -> i32 {
-    return ({ x } * { x });
+    return (x * x);
 }
 pub fn twice_1(mut x: i32) -> i32 {
-    return (2 * { x });
+    return (2 * x);
 }
 pub fn call_ref_2(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-    return ({ f.call({ x }) });
+    return ({ f.call(x) });
 }
 pub fn call_deduced_3(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-    return ({ f.call({ x }) });
+    return ({ f.call(x) });
 }
 pub fn call_forwarded_4(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-    return ({ f.call({ x }) });
+    return ({ f.call(x) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -32,7 +32,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn run(this: Ptr<Self>, mut x: i32) -> i32 {
-        return ({ this.with(|__s| __s.f.clone()).call({ x }) });
+        return ({ this.with(|__s| __s.f.clone()).call(x) });
     }
 }
 pub fn main() {

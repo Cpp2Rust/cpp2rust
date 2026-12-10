@@ -7,13 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn inc_0(mut x: i32) -> i32 {
-    return ({ x } + 1);
+    return (x + 1);
 }
 pub fn dec_1(mut x: i32) -> i32 {
-    return ({ x } - 1);
+    return (x - 1);
 }
 pub fn pick_2(mut choose_inc: i32) -> FnPtr<fn(i32) -> i32> {
-    if ({ choose_inc } != 0) {
+    if (choose_inc != 0) {
         return FnPtr::<fn(i32) -> i32>::new(inc_0);
     }
     return FnPtr::<fn(i32) -> i32>::new(dec_1);

@@ -536,12 +536,16 @@ std::string ConverterRefCount::TemporaryType(clang::QualType type) {
 std::string ConverterRefCount::TemporaryValue(clang::Expr *init,
                                               clang::QualType bound_type) {
   auto type = bound_type.getNonReferenceType();
+  std::string value;
   if (type->isConstantArrayType()) {
     PushConversionKind push(*this, ConversionKind::FullRefCount);
-    return BoxValue(ConvertVarInitValue(type, init));
+    value = BoxValue(ConvertVarInitValue(type, init));
+  } else {
+    value = std::format("Rc::new(RefCell::new({}))",
+                        ConvertFreshRValue(init, type));
   }
-  return std::format("Rc::new(RefCell::new({}))",
-                     ConvertFreshRValue(init, type));
+  MarkFresh();
+  return value;
 }
 
 std::string ConverterRefCount::TemporaryPointer(std::string_view name,
@@ -1288,9 +1292,6 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   }
 
   case clang::CastKind::CK_NoOp:
-    if (expr->isPRValue() && sub_expr->isGLValue()) {
-      break;
-    }
     Convert(sub_expr);
     return false;
 

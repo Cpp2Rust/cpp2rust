@@ -20,9 +20,9 @@ pub fn print_moved_from_0(mut label: Ptr<i8>, from: Ptr<Vec<i8>>, to: Ptr<Vec<i8
         (label).clone(),
         ((*from.upgrade().deref()).len() - 1),
         ((*sub.borrow()).len() - 1),
-        ({ (elem!(from.decay(), 0).read()) } as i32),
+        ((elem!(from.decay(), 0).read()) as i32),
         ((*to.upgrade().deref()).len() - 1),
-        ({ (elem!(sub.decay(), 0).read()) } as i32),
+        ((elem!(sub.decay(), 0).read()) as i32),
         to.decay()
     );
 }

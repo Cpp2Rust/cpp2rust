@@ -12,7 +12,7 @@ pub static mut inc_1: std::cell::LazyCell<FnPtr<fn(i32) -> i32>> =
     std::cell::LazyCell::new(|| unsafe {
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             unsafe {
-                return (({ x }) + (1));
+                return ((x) + (1));
             }
         })
     });
@@ -21,15 +21,15 @@ pub static mut bump_2: std::cell::LazyCell<FnPtr<fn() -> i32>> =
         FnPtr::<fn() -> i32>::new(|| -> i32 {
             unsafe {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)).postfix_inc();
-                return { (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)) };
+                return (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0));
             }
         })
     });
 pub unsafe fn apply_3(mut f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-    return f.call({ x });
+    return f.call(x);
 }
 pub unsafe fn by_ref_4(v: *const i32) -> i32 {
-    return (({ (*v) }) * (2));
+    return ((*v) * (2));
 }
 pub static mut twice_next_5: std::cell::LazyCell<FnPtr<fn(i32) -> i32>> =
     std::cell::LazyCell::new(|| unsafe {
@@ -38,7 +38,7 @@ pub static mut twice_next_5: std::cell::LazyCell<FnPtr<fn(i32) -> i32>> =
                 return {
                     temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
                     ({
-                        temporary!(__tmp_0 = (({ x }) + (1)));
+                        temporary!(__tmp_0 = ((x) + (1)));
                         by_ref_4(&mut __tmp_0)
                     })
                 };
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut inc_1)).call(41,)) == (42)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut bump_2)).call();
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut bump_2)).call()) == (2)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)) }) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)) == (2)));
     assert!(
         ((apply_3(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut inc_1)).copy_from(),
@@ -67,10 +67,10 @@ unsafe fn main_0() -> i32 {
     assert!(((copy.call(9,)) == (10)));
     let mut fp: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
         unsafe {
-            return (({ x }) + (1));
+            return ((x) + (1));
         }
     });
-    assert!(((({ fp }).unwrap()(-1_i32,)) == (0)));
+    assert!((((fp).unwrap()(-1_i32,)) == (0)));
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut twice_next_5)).call(4,)) == (10)));
     return 0;
 }

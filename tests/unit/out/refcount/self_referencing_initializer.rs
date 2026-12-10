@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     };
     assert!(({ { (*n.borrow()).value_ptr.clone() } } == { (field_ptr!(n.as_pointer(), value)) }));
     { (*n.borrow()).value_ptr.clone() }.write(7);
-    assert!(({ { (*n.borrow()).value } } == 7));
+    assert!(({ (*n.borrow()).value } == 7));
     let arr: Value<Box<[list_head]>> = Rc::new(RefCell::new(
         (0..2)
             .map(|_| <list_head>::default())
@@ -96,14 +96,14 @@ fn main_0() -> i32 {
         value: 3,
     };
     assert!(({ { (*d.borrow()).next.clone() } } == { (d.as_pointer()) }));
-    assert!(({ { (*d.borrow()).value } } == 3));
+    assert!(({ (*d.borrow()).value } == 3));
     let called: Value<list_head> = <Value<list_head>>::default();
     *called.borrow_mut() = list_head {
         next: ({ init_0((called.as_pointer())) }),
     };
     assert!(({ { (*called.borrow()).next.clone() } } == { (called.as_pointer()) }));
     let mut size: usize = ::std::mem::size_of::<usize>();
-    assert!(({ size } == ::std::mem::size_of::<usize>()));
+    assert!((size == ::std::mem::size_of::<usize>()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

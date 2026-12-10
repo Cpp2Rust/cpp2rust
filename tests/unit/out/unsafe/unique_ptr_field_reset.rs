@@ -27,10 +27,10 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn set(this: *mut Self, mut p: *mut Data) {
-        (*this).data = if { p }.is_null() {
+        (*this).data = if p.is_null() {
             None
         } else {
-            Some(Box::from_raw({ p }))
+            Some(Box::from_raw(p))
         };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -41,13 +41,13 @@ impl Holder {
 pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn pick_holder_1(mut h: *mut Holder) -> *mut Holder {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) =
-        ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) }) * (10)) + (1));
-    return { h };
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) * (10)) + (1));
+    return h;
 }
 pub unsafe fn make_data_2(mut v: i32) -> *mut Data {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) =
-        ((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) }) * (10)) + (2));
-    return (Box::leak(Box::new(Data { v: { v } })) as *mut Data);
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) * (10)) + (2));
+    return (Box::leak(Box::new(Data { v: v })) as *mut Data);
 }
 pub fn main() {
     unsafe {
@@ -61,48 +61,44 @@ unsafe fn main_0() -> i32 {
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {
         let mut __tmp_0 = { (Box::leak(Box::new(Data { v: 3 })) as *mut Data) };
-        (*{ hp }).data = if __tmp_0.is_null() {
+        (*hp).data = if __tmp_0.is_null() {
             None
         } else {
             Some(Box::from_raw(__tmp_0))
         }
     };
     assert!(
-        (({
-            (*h.data
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-            .v
-        }) == (3))
+        (((*h
+            .data
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
+        .v) == (3))
     );
     Holder::set(
         &raw mut h,
         (Box::leak(Box::new(Data { v: 4 })) as *mut Data),
     );
     assert!(
-        (({
-            (*(*{ hp })
-                .data
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-            .v
-        }) == (4))
+        (((*(*hp)
+            .data
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
+        .v) == (4))
     );
-    (*(*{ hp })
+    (*(*hp)
         .data
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-    .v += { (*{ hp }).n };
+    .v += (*hp).n;
     assert!(
-        (({
-            (*h.data
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-            .v
-        }) == (5))
+        (((*h
+            .data
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
+        .v) == (5))
     );
     match (
-        (&mut (*pick_holder_1({ hp })).data as *mut Option<Box<Data>>),
+        (&mut (*pick_holder_1(hp)).data as *mut Option<Box<Data>>),
         { make_data_2(6) },
     ) {
         (__tmp_1, mut __tmp_2) => {
@@ -114,13 +110,12 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) }) == (12))
-            && (({
-                (*h.data
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
-                .v
-            }) == (6))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) == (12))
+            && (((*h
+                .data
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
+            .v) == (6))
     );
     return 0;
 }

@@ -12,11 +12,11 @@ pub unsafe fn conditional_log_0(
     mut fmt: *const libc::c_char,
     __args: Box<[VaArg]>,
 ) -> i32 {
-    if ({ verbose } != 0) {
+    if (verbose != 0) {
         let mut ap: *const VaArg = ::std::ptr::null();
         ap = __args.as_ptr();
         let mut result: i32 = ap.arg::<i32>();
-        return { result };
+        return result;
     }
     return -1_i32;
 }

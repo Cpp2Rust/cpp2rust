@@ -17,7 +17,7 @@ pub struct Degrees {
 }
 impl Degrees {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write({ v });
+        (&raw mut (*this).value).write(v);
     }
 }
 pub fn main() {
@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
                     Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
                 );
-                (*__lhs) = { (*__arg0) };
+                (*__lhs) = (*__arg0);
             };
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
                     Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
                 );
-                (*__lhs) = ({ (*__arg0) } as i64);
+                (*__lhs) = ((*__arg0) as i64);
             };
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
@@ -74,8 +74,8 @@ unsafe fn main_0() -> i32 {
         __out
     };
     assert!(
-        (({ (*CxxVector::element((&mut widened).bind_lvalue(), 0_usize)) }) == (1_i64))
-            && (({ (*CxxVector::element((&mut widened).bind_lvalue(), 2_usize)) }) == (3_i64))
+        ((*CxxVector::element((&mut widened).bind_lvalue(), 0_usize)) == (1_i64))
+            && ((*CxxVector::element((&mut widened).bind_lvalue(), 2_usize)) == (3_i64))
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
         temporary!(__tmp_2: Degrees = ZeroInitialization::zero_init());
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
                 );
                 (*__lhs) = {
                     let mut __v: Degrees = ZeroInitialization::zero_init();
-                    Degrees::constructor_1(&raw mut __v, { (*__arg0) });
+                    Degrees::constructor_1(&raw mut __v, (*__arg0));
                     __v
                 };
             };
@@ -113,9 +113,8 @@ unsafe fn main_0() -> i32 {
         __out
     };
     assert!(
-        (({ (*CxxVector::element((&mut constructed).bind_lvalue(), 0_usize)).value }) == (1))
-            && (({ (*CxxVector::element((&mut constructed).bind_lvalue(), 2_usize)).value })
-                == (3))
+        (((*CxxVector::element((&mut constructed).bind_lvalue(), 0_usize)).value) == (1))
+            && (((*CxxVector::element((&mut constructed).bind_lvalue(), 2_usize)).value) == (3))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, CxxVector<f64>, |floating| {
@@ -134,14 +133,14 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
                     Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
                 );
-                (*__lhs) = ({ (*__arg0) } as f64);
+                (*__lhs) = ((*__arg0) as f64);
             };
             PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
             PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
-    assert!((({ (*CxxVector::element((&mut floating).bind_lvalue(), 1_usize)) }) == (8_f64)));
+    assert!(((*CxxVector::element((&mut floating).bind_lvalue(), 1_usize)) == (8_f64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

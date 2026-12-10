@@ -43,7 +43,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({ (*q.borrow()).clone() } == { a.decay().offset((1) as isize) })
-                && ({ (*a.borrow())[(2) as usize] } == 10)
+                && ((*a.borrow())[(2) as usize] == 10)
         })
     );
     let __rhs = ({ advance_1() });
@@ -53,7 +53,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({ (*q.borrow()).clone() } == { a.decay().offset((2) as isize) })
-                && ({ (*a.borrow())[(3) as usize] } == 14)
+                && ((*a.borrow())[(3) as usize] == 14)
         })
     );
     let mut pq: Ptr<Ptr<i32>> = (q.as_pointer());
@@ -64,7 +64,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({ (*q.borrow()).clone() } == { a.decay().offset((3) as isize) })
-                && ({ (*a.borrow())[(4) as usize] } == 15)
+                && ((*a.borrow())[(4) as usize] == 15)
         })
     );
     let __rhs = ({ advance_1() });
@@ -72,14 +72,14 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({ (*q.borrow()).clone() } == { a.decay().offset((4) as isize) })
-                && ({ (*a.borrow())[(5) as usize] } == 10)
+                && ((*a.borrow())[(5) as usize] == 10)
         })
     );
     ({ by_ref_2(q.as_pointer()) });
     assert!(
         ({
             ({ (*q.borrow()).clone() } == { a.decay().offset((5) as isize) })
-                && ({ (*a.borrow())[(6) as usize] } == 17)
+                && ((*a.borrow())[(6) as usize] == 17)
         })
     );
     let s: Value<S> = Rc::new(RefCell::new(S { ptr: a.decay() }));
@@ -91,7 +91,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({ { (*s.borrow()).ptr.clone() } } == { a.decay().offset((1) as isize) })
-                && ({ (*a.borrow())[(2) as usize] } == 20)
+                && ((*a.borrow())[(2) as usize] == 20)
         })
     );
     let mut sp: Ptr<S> = (s.as_pointer());
@@ -102,13 +102,13 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({ { (*s.borrow()).ptr.clone() } } == { a.decay().offset((2) as isize) })
-                && ({ (*a.borrow())[(3) as usize] } == 24)
+                && ((*a.borrow())[(3) as usize] == 24)
         })
     );
     let mut b: Ptr<u8> = a.decay().reinterpret_cast::<u8>();
     elem!(b, 0).write(7_u8);
     elem!(b, 4).write({ (((elem!(b, 4).read()) as i32) + 1) as u8 });
-    assert!(({ ({ (*a.borrow())[(0) as usize] } == 7) && ({ (*a.borrow())[(1) as usize] } == 3) }));
+    assert!(({ ((*a.borrow())[(0) as usize] == 7) && ((*a.borrow())[(1) as usize] == 3) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

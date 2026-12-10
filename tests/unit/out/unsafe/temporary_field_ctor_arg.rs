@@ -45,7 +45,7 @@ impl H {
     pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = (values.as_ptr() as *const CxxVector<i32>);
         (&raw mut (*this).last)
-            .write({ (*CxxVector::element_const(({ values }).bind_lvalue_const(), 3_usize)) });
+            .write((*CxxVector::element_const((values).bind_lvalue_const(), 3_usize)));
     }
 }
 pub fn main() {
@@ -62,7 +62,7 @@ unsafe fn main_0() -> i32 {
             LvalueRef::bind(&(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values),
         )
     });
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ({ h.last }));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

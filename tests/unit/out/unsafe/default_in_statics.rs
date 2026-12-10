@@ -75,10 +75,10 @@ pub static mut static_foo_array_4: std::cell::LazyCell<[Foo; 2]> =
         ]
     });
 pub unsafe fn check_local_static_5() {
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut local_outer_6)).p1 }).is_null());
-    assert!(({ ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_outer_6)).fn_) }).is_none());
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut local_fn_7)) }).is_none());
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut local_p_8)) }).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut local_outer_6)).p1).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut local_outer_6)).fn_).is_none());
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut local_fn_7)).is_none());
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut local_p_8)).is_null());
 }
 static mut local_outer_6: std::cell::LazyCell<Outer> =
     std::cell::LazyCell::new(|| unsafe { <Outer>::default() });
@@ -93,82 +93,70 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut static_fn_0)) }).is_none());
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).p1 }).is_null());
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).p2 }).is_null());
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).cp }).is_null());
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).pp }).is_null());
-    assert!(({ ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).fn_) }).is_none());
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut static_fn_0)).is_none());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).p1).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).p2).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).cp).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).pp).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).fn_).is_none());
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (3)) {
+        'loop_: while ((i) < (3)) {
             'for_body: {
                 assert!(
-                    ({
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).arr
-                            [({ i }) as usize]
-                    })
-                    .is_null()
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1)).arr
+                        [(i) as usize])
+                        .is_null()
                 );
             }
             i.prefix_inc();
         }
     }
     assert!(
-        ({
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1))
-                .inner
-                .name
-        })
-        .is_null()
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_1))
+            .inner
+            .name)
+            .is_null()
     );
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (2)) {
+        'loop_: while ((i) < (2)) {
             'for_body: {
                 assert!(
-                    ({
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut static_inner_array_2))
-                            [({ i }) as usize]
-                            .name
-                    })
-                    .is_null()
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_inner_array_2))
+                        [(i) as usize]
+                        .name)
+                        .is_null()
                 );
             }
             i.prefix_inc();
         }
     }
-    assert!(({ (*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).s2 }).is_null());
-    assert!(({ ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).fn1) }).is_none());
-    assert!(({ ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).fn2) }).is_none());
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).n }) == (42)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).s2).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).fn1).is_none());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).fn2).is_none());
+    assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).n) == (42)));
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (2)) {
+        'loop_: while ((i) < (2)) {
             'for_body: {
                 assert!(
-                    ({
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_array_4))
-                            [({ i }) as usize]
-                            .s2
-                    })
-                    .is_null()
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_array_4))
+                        [(i) as usize]
+                        .s2)
+                        .is_null()
                 );
                 assert!(
-                    ({
-                        ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_array_4))
-                            [({ i }) as usize]
-                            .fn1)
-                    })
-                    .is_none()
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_array_4))
+                        [(i) as usize]
+                        .fn1)
+                        .is_none()
                 );
                 assert!(
-                    ({
-                        ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_array_4))
-                            [({ i }) as usize]
-                            .fn2)
-                    })
-                    .is_none()
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_array_4))
+                        [(i) as usize]
+                        .fn2)
+                        .is_none()
                 );
             }
             i.prefix_inc();

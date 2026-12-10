@@ -60,13 +60,13 @@ unsafe fn main_0() -> i32 {
         (buf.as_mut_ptr() as *mut ::libc::c_void),
         1_usize,
         ::std::mem::size_of::<[libc::c_char; 32]>(),
-        { f },
+        f,
     );
-    libc::fclose({ f });
-    assert!((({ n }) == (16_usize)));
+    libc::fclose(f);
+    assert!(((n) == (16_usize)));
     assert!(
-        (({ buf[(14) as usize] } as i32) == (('4' as libc::c_char) as i32))
-            && (({ buf[(15) as usize] } as i32) == (('2' as libc::c_char) as i32))
+        ((buf[(14) as usize] as i32) == (('4' as libc::c_char) as i32))
+            && ((buf[(15) as usize] as i32) == (('2' as libc::c_char) as i32))
     );
     libc::unlink(file.as_ptr());
     return 0;

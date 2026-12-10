@@ -17,7 +17,7 @@ thread_local!(
 pub struct S {}
 impl S {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
-        total_0.with(|rc| *rc.borrow_mut() += { x });
+        total_0.with(|rc| *rc.borrow_mut() += x);
     }
 }
 thread_local!(
@@ -39,7 +39,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ total_0.with(|rc| *rc.borrow()) } == 11));
+    assert!((total_0.with(|rc| *rc.borrow()) == 11));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

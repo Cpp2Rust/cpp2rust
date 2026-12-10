@@ -25,13 +25,13 @@ pub struct Graph {
 }
 impl Graph {
     pub unsafe fn push(this: *const Self, mut src: u32, mut dst: u32) {
-        (*{ (*this).adj }.offset(({ src }) as isize)) = (Box::leak(Box::new(GraphNode {
-            dst: { dst },
-            next: { (*{ (*this).adj }.offset(({ src }) as isize)) },
+        (*(*this).adj.offset((src) as isize)) = (Box::leak(Box::new(GraphNode {
+            dst: dst,
+            next: (*(*this).adj.offset((src) as isize)),
         })) as *mut GraphNode);
-        (*{ (*this).adj }.offset(({ dst }) as isize)) = (Box::leak(Box::new(GraphNode {
-            dst: { src },
-            next: { (*{ (*this).adj }.offset(({ dst }) as isize)) },
+        (*(*this).adj.offset((dst) as isize)) = (Box::leak(Box::new(GraphNode {
+            dst: src,
+            next: (*(*this).adj.offset((dst) as isize)),
         })) as *mut GraphNode);
     }
 }
@@ -50,7 +50,7 @@ impl Partial {
     }
     pub unsafe fn constructor_2(this: *mut Self, q: Pointer<i32>) {
         let mut q = (q.as_ptr() as *mut i32);
-        (&raw mut (*this).p).write({ q });
+        (&raw mut (*this).p).write(q);
     }
 }
 impl Default for Partial {
@@ -89,18 +89,18 @@ unsafe fn main_0() -> i32 {
     };
     let mut arr: [i32; 3] = [3, 1, 4];
     object!(it, Partial::constructor_2(Pointer::bind(arr.as_mut_ptr())));
-    if (({ it.p }) != (arr.as_mut_ptr())) {
+    if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
     let mut def: Partial = <Partial>::default();
-    if !(({ def.p }).is_null()) {
+    if !((def.p).is_null()) {
         return 1;
     }
     let mut s: S = S {
         i: 7,
         d: std::ptr::null_mut(),
     };
-    if (({ s.i }) != (7)) || (!(({ s.d }).is_null())) {
+    if ((s.i) != (7)) || (!((s.d).is_null())) {
         return 1;
     }
     return 0;

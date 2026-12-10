@@ -11,20 +11,20 @@ pub unsafe fn inner_0(mut count: i32, mut ap: *const VaArg) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < ({ count })) {
+        'loop_: while ((i) < (count)) {
             'for_body: {
                 total += ap.arg::<i32>();
             }
             i.postfix_inc();
         }
     }
-    return { total };
+    return total;
 }
 pub unsafe fn outer_1(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut result: i32 = inner_0({ count }, ap);
-    return { result };
+    let mut result: i32 = inner_0(count, ap);
+    return result;
 }
 pub fn main() {
     unsafe {

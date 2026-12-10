@@ -16,9 +16,9 @@ pub fn test_2() {
     let v: Value<i32> = Rc::new(RefCell::new(1));
     let cr: Ptr<i32> = v.as_pointer();
     ({ set_0((cr).clone()) });
-    assert!(({ ({ (*v.borrow()) } == 7) }));
+    assert!(({ ((*v.borrow()) == 7) }));
     ({ take_1((cr).clone()) });
-    assert!(({ ({ (*v.borrow()) } == 8) }));
+    assert!(({ ((*v.borrow()) == 8) }));
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(

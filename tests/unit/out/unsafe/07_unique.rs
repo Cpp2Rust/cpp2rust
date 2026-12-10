@@ -22,23 +22,23 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut f: Option<Box<i32>> = Some(Box::new({ 8 }));
+    let mut f: Option<Box<i32>> = Some(Box::new(8));
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });
     (*f.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 9;
     let mut f_ptr1: *mut i32 = f
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    (*{ f_ptr1 }) = 10;
+    (*f_ptr1) = 10;
     let mut f_ptr2: *mut i32 = (&mut (*f
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         as *mut i32);
-    (*{ f_ptr2 }) = 11;
+    (*f_ptr2) = 11;
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            f = (*(temporary!(__tmp_0 = Some(Box::new({ 9 }))))).take();
+            f = (*(temporary!(__tmp_0 = Some(Box::new(9))))).take();
         }
     };
     {
@@ -56,10 +56,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (({
-            (*f.as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        }) == (10))
+        ((*f.as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            == (10))
     );
     return 0;
 }

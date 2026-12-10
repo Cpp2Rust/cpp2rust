@@ -18,7 +18,7 @@ pub struct S {
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, x: LvalueRef<Const<i32>>) {
         let x = (x.as_ptr() as *const i32);
-        (&raw mut (*this).r).write({ x });
+        (&raw mut (*this).r).write(x);
     }
 }
 pub fn main() {
@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         S::constructor_1(s, LvalueRef::bind(temporary!(__tmp_0 = 5)))
     });
-    assert!((({ (*s.r) }) == (5)));
+    assert!(((*s.r) == (5)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -18,8 +18,8 @@ pub struct StructWithCtor {
 }
 impl StructWithCtor {
     pub unsafe fn constructor_1(this: *mut Self, mut x1: i32, mut x2: i32) {
-        (&raw mut (*this).x1_).write({ x1 });
-        (&raw mut (*this).x2_).write({ x2 });
+        (&raw mut (*this).x1_).write(x1);
+        (&raw mut (*this).x2_).write(x2);
         (*this).x1_.prefix_inc();
         (*this).x2_.prefix_dec();
     }
@@ -31,7 +31,7 @@ impl StructWithCtor {
     }
 }
 pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
-    return { x };
+    return x;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -43,7 +43,7 @@ pub struct Value_ {
 }
 impl Value_ {
     pub unsafe fn constructor_1(this: *mut Self, mut u: i32) {
-        (&raw mut (*this).v).write({ u });
+        (&raw mut (*this).v).write(u);
     }
 }
 #[repr(C)]
@@ -71,13 +71,13 @@ unsafe fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let mut x: i32 = 3;
     assert!(
-        ((({ (*foo_0(&mut x,)) }) == (3))
-            && (({ (*StructWithCtor::x1(&raw const struct_with_ctor,)) }) == (2)))
-            && (({ (*StructWithCtor::x2(&raw const struct_with_ctor,)) }) == (1))
+        (((*foo_0(&mut x,)) == (3))
+            && ((*StructWithCtor::x1(&raw const struct_with_ctor,)) == (2)))
+            && ((*StructWithCtor::x2(&raw const struct_with_ctor,)) == (1))
     );
     object!(p, Ptr_::constructor_1());
-    assert!((({ p.v1.v }) == (11)));
-    assert!((({ p.v2.v }) == (22)));
+    assert!(((p.v1.v) == (11)));
+    assert!(((p.v2.v) == (22)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

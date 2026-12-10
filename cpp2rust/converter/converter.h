@@ -597,8 +597,9 @@ public:
   virtual std::string ConvertFnPtrPlaceholder(clang::Expr *arg);
 
   virtual bool TypeIsCopyable(clang::QualType ty) {
-    if (ty->isPointerType() || ty->isFunctionType() || ty->isBuiltinType() ||
-        ty->isEnumeralType() || ty->isMemberDataPointerType()) {
+    if (ty->isFunctionPointerType() || ty->isFunctionType() ||
+        ty->isBuiltinType() || ty->isEnumeralType() ||
+        ty->isMemberDataPointerType()) {
       return true;
     }
     if (ty->getAsRecordDecl()) {
@@ -1446,6 +1447,7 @@ protected:
   // moved, rather than to an existing one, which must be copied.
   enum class ComputedExprType : uint8_t {
     Fresh,
+    Read,
     NotFresh,
     Unknown,
     Pending,
@@ -1453,10 +1455,14 @@ protected:
   ComputedExprType computed_expr_type_ = ComputedExprType::Unknown;
 
   bool isFresh() const {
-    return computed_expr_type_ == ComputedExprType::Fresh;
+    return computed_expr_type_ == ComputedExprType::Fresh ||
+           computed_expr_type_ == ComputedExprType::Read;
   }
 
+  bool isRead() const { return computed_expr_type_ == ComputedExprType::Read; }
+
   void MarkFresh() { computed_expr_type_ = ComputedExprType::Fresh; }
+  void MarkRead() { computed_expr_type_ = ComputedExprType::Read; }
   void MarkNotFresh() { computed_expr_type_ = ComputedExprType::NotFresh; }
   // Emits str, which evaluates to a new value.
   void EmitFresh(std::string_view str);

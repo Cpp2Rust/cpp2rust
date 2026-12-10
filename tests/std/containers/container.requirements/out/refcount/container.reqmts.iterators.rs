@@ -27,11 +27,10 @@ pub fn test_0() {
             == (CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize)))
     );
     assert!(
-        ({
-            (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .read())
-        } == 1)
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 1)
     );
 }
 pub fn test_1() {
@@ -60,11 +59,10 @@ pub fn test_1() {
     );
     PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
-        ({
-            (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .read())
-        } == 2)
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 2)
     );
 }
 pub fn test_2() {
@@ -107,7 +105,7 @@ pub fn test_2() {
     Indirection::indirection((it_a.as_pointer()).bind_lvalue_const())
         .as_pointer()
         .write(10);
-    assert!(({ (CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize).read()) } == 10));
+    assert!(((CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize).read()) == 10));
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -12,18 +12,18 @@ pub unsafe fn receiver_0(
     mut v: *mut CxxVector<i32>,
     mut calls: *mut i32,
 ) -> *mut Map<i32, (i32, CxxVector<i32>)> {
-    (*{ calls }).prefix_inc();
-    (*CxxVector::element(({ v }).bind_lvalue(), 2_usize)) = 9;
-    return { m };
+    (*calls).prefix_inc();
+    (*CxxVector::element((v).bind_lvalue(), 2_usize)) = 9;
+    return m;
 }
 pub unsafe fn hint_1(
     mut m: *mut Map<i32, (i32, CxxVector<i32>)>,
     mut v: *mut CxxVector<i32>,
     mut calls: *mut i32,
 ) -> BidirectionalIterator<(i32, CxxVector<i32>)> {
-    (*{ calls }).prefix_inc();
-    (*CxxVector::element(({ v }).bind_lvalue(), 2_usize)) = 7;
-    return (*{ m }).end();
+    (*calls).prefix_inc();
+    (*CxxVector::element((v).bind_lvalue(), 2_usize)) = 7;
+    return (*m).end();
 }
 pub fn main() {
     unsafe {
@@ -34,7 +34,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut select_receiver: i32 = 1;
-        'loop_: while (({ select_receiver }) >= (0)) {
+        'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
                 let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
                 let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
                 ));
                 let mut a: i32 = 0;
                 let mut b: i32 = 0;
-                if ({ select_receiver } != 0) {
+                if (select_receiver != 0) {
                     {
                         let mut __tmp_0 = {
                             receiver_0(
@@ -101,10 +101,10 @@ unsafe fn main_0() -> i32 {
                     &raw const (*m.get(&1).expect("out of range!")).1;
                 libc::printf(
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
-                    ({ a }),
-                    ({ b }),
-                    ({ (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) }),
-                    ({ (*CxxVector::element_const(({ inserted }).bind_lvalue_const(), 2_usize)) }),
+                    (a),
+                    (b),
+                    (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)),
+                    (*CxxVector::element_const((inserted).bind_lvalue_const(), 2_usize)),
                 );
             }
             select_receiver.prefix_dec();

@@ -25,24 +25,14 @@ pub unsafe fn test_0() {
         second: 4,
     };
     let mut p: *mut p3_arrow_star_HasTwoInts = (&mut obj as *mut p3_arrow_star_HasTwoInts);
+    assert!(((*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) == (4)));
+    (*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) = 5;
+    assert!(((obj.second) == (5)));
+    assert!(((obj.first) == (3)));
     assert!(
-        (({
-            (*({ p })
-                .wrapping_byte_offset(({ pm }).offset())
-                .cast::<i32>())
-        }) == (4))
-    );
-    (*({ p })
-        .wrapping_byte_offset(({ pm }).offset())
-        .cast::<i32>()) = 5;
-    assert!((({ obj.second }) == (5)));
-    assert!((({ obj.first }) == (3)));
-    assert!(
-        ((&mut (*({ p })
-            .wrapping_byte_offset(({ pm }).offset())
-            .cast::<i32>()) as *mut i32)
-            == (&mut (*(&mut (*{ p }) as *mut p3_arrow_star_HasTwoInts)
-                .wrapping_byte_offset(({ pm }).offset())
+        ((&mut (*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) as *mut i32)
+            == (&mut (*(&mut (*p) as *mut p3_arrow_star_HasTwoInts)
+                .wrapping_byte_offset((pm).offset())
                 .cast::<i32>()) as *mut i32))
     );
 }
@@ -64,12 +54,12 @@ pub static mut object_4: std::cell::LazyCell<p4_object_expression_sequenced_firs
     });
 pub unsafe fn select_object_5() -> *mut p4_object_expression_sequenced_first_HasValue {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) =
-        { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc()) };
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_4));
 }
 pub unsafe fn select_member_6() -> DataMemberPointer {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) =
-        { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc()) };
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
     return DataMemberPointer::from_offset(::std::mem::offset_of!(
         p4_object_expression_sequenced_first_HasValue,
         value
@@ -77,14 +67,13 @@ pub unsafe fn select_member_6() -> DataMemberPointer {
 }
 pub unsafe fn test_7() {
     assert!(
-        (({
-            (*(select_object_5())
-                .wrapping_byte_offset((select_member_6()).offset())
-                .cast::<i32>())
-        }) == (7))
+        ((*(select_object_5())
+            .wrapping_byte_offset((select_member_6()).offset())
+            .cast::<i32>())
+            == (7))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) }) == (1)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) }) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) == (2)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -106,16 +95,16 @@ pub unsafe fn test_8() {
         };
     assert!(
         ((&mut (*(&mut obj as *mut p6_data_member_of_lvalue_is_lvalue_HasTwoInts)
-            .wrapping_byte_offset(({ pm }).offset())
+            .wrapping_byte_offset((pm).offset())
             .cast::<i32>()) as *mut i32)
             == (&mut obj.second as *mut i32))
     );
     let ref_: *mut i32 = &mut (*(&mut obj as *mut p6_data_member_of_lvalue_is_lvalue_HasTwoInts)
-        .wrapping_byte_offset(({ pm }).offset())
+        .wrapping_byte_offset((pm).offset())
         .cast::<i32>());
     (*ref_) = 5;
-    assert!((({ obj.second }) == (5)));
-    assert!((({ obj.first }) == (3)));
+    assert!(((obj.second) == (5)));
+    assert!(((obj.first) == (3)));
 }
 pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -172,22 +161,22 @@ pub unsafe fn test_11() {
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(LvalueRef::bind(
             &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                .wrapping_byte_offset(({ pm }).offset())
+                .wrapping_byte_offset((pm).offset())
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) }) == (1)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0)));
     object!(
         from_xvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(RvalueRef::bind(
             &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                .wrapping_byte_offset(({ pm }).offset())
+                .wrapping_byte_offset((pm).offset())
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) }) == (1)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) }) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (1)));
 }
 pub fn main() {
     unsafe {

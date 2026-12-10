@@ -19,8 +19,8 @@ pub struct StructWithCtor {
 }
 impl StructWithCtor {
     pub fn constructor_1(this: Ptr<Self>, mut x1: i32, mut x2: i32) {
-        field!(this, x1_).write({ x1 });
-        field!(this, x2_).write({ x2 });
+        field!(this, x1_).write(x1);
+        field!(this, x2_).write(x2);
         field!(this, x1_).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -49,7 +49,7 @@ pub struct Value_ {
 }
 impl Value_ {
     pub fn constructor_1(this: Ptr<Self>, mut u: i32) {
-        field!(this, v).write({ u });
+        field!(this, v).write(u);
     }
 }
 #[derive(TypeTraits)]
@@ -79,13 +79,13 @@ fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
-        (({ (({ foo_0(x.as_pointer(),) }).read()) } == 3)
-            && ({ (({ StructWithCtor::x1(struct_with_ctor.as_pointer(),) }).read()) } == 2))
-            && ({ (({ StructWithCtor::x2(struct_with_ctor.as_pointer(),) }).read()) } == 1)
+        (((({ foo_0(x.as_pointer(),) }).read()) == 3)
+            && ((({ StructWithCtor::x1(struct_with_ctor.as_pointer(),) }).read()) == 2))
+            && ((({ StructWithCtor::x2(struct_with_ctor.as_pointer(),) }).read()) == 1)
     );
     object!(p, Ptr_::constructor_1());
-    assert!(({ { (*p.borrow()).v1.v } } == 11));
-    assert!(({ { (*p.borrow()).v2.v } } == 22));
+    assert!(({ (*p.borrow()).v1.v } == 11));
+    assert!(({ (*p.borrow()).v2.v } == 22));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

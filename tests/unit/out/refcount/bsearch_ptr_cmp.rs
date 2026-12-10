@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn int_cmp_0(mut v1: AnyPtr, mut v2: AnyPtr) -> i32 {
-    return ({ { (v1.reinterpret_cast::<i32>().read()) } } - {
-        { (v2.reinterpret_cast::<i32>().read()) }
-    });
+    return ({ (v1.reinterpret_cast::<i32>().read()) } - { (v2.reinterpret_cast::<i32>().read()) });
 }
 pub fn main() {
     __cpp2rust_init_globals();

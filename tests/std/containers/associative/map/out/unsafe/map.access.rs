@@ -13,8 +13,7 @@ pub unsafe fn test_0() {
     let mut key: i32 = 1;
     assert!((((*m.subscript(&key, || vec![0])).len() - 1) == (0_usize)));
     assert!(
-        (({ (*(*m.subscript(&key, || vec![0])).as_ptr()) } as i32)
-            == (('\0' as libc::c_char) as i32))
+        (((*(*m.subscript(&key, || vec![0])).as_ptr()) as i32) == (('\0' as libc::c_char) as i32))
     );
     assert!(((m.len()) == (1_usize)));
 }
@@ -23,7 +22,7 @@ pub unsafe fn test_1() {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     assert!((((*m.subscript_move(&mut (1), || vec![0])).len() - 1) == (0_usize)));
     assert!(
-        (({ (*(*m.subscript_move(&mut (1), || vec![0])).as_ptr()) } as i32)
+        (((*(*m.subscript_move(&mut (1), || vec![0])).as_ptr()) as i32)
             == (('\0' as libc::c_char) as i32))
     );
     assert!(((m.len()) == (1_usize)));

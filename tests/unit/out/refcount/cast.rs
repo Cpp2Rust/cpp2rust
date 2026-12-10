@@ -70,52 +70,51 @@ pub fn adjacent_arrays_0() {
     let b: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 6, 7, 8])));
     let mut ia: usize = a.decay().to_int();
     let mut ib: usize = b.decay().to_int();
-    assert!(({ ia } != { ib }));
+    assert!((ia != ib));
     assert!(
-        (((a.decay().offset((3) as isize)).to_int()).wrapping_sub({ ia })
+        (((a.decay().offset((3) as isize)).to_int()).wrapping_sub(ia)
             == (3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
     );
     assert!(
         ((a.decay().offset(2)).to_int()
-            == (({ ia } as u64).wrapping_add(
+            == ((ia as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     let mut end: Ptr<i32> = <Ptr<i32>>::from_int(
-        (({ ia } as u64).wrapping_add((::std::mem::size_of::<[i32; 4]>() as u64))) as usize,
+        ((ia as u64).wrapping_add((::std::mem::size_of::<[i32; 4]>() as u64))) as usize,
     );
     assert!(({ (end).clone() } == { a.decay().offset((4) as isize) }));
     let mut last: Ptr<i32> = end.offset(-((1) as isize));
-    assert!(({ (last.read()) } == 4));
+    assert!(((last.read()) == 4));
     elem!(end, -2_i32).write(30);
-    assert!(({ ({ (*a.borrow())[(2) as usize] } == 30) }));
+    assert!(({ ((*a.borrow())[(2) as usize] == 30) }));
     end.prefix_dec();
     end.write(40);
-    assert!(({ ({ (*a.borrow())[(3) as usize] } == 40) }));
-    let mut pb: Ptr<i32> = <Ptr<i32>>::from_int({ ib });
+    assert!(({ ((*a.borrow())[(3) as usize] == 40) }));
+    let mut pb: Ptr<i32> = <Ptr<i32>>::from_int(ib);
     elem!(pb, 3).write(80);
-    assert!(({ ({ (*b.borrow())[(3) as usize] } == 80) }));
+    assert!(({ ((*b.borrow())[(3) as usize] == 80) }));
     assert!(
-        ({
-            (<Ptr<i32>>::from_int(
-                (({ ib } as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
-            )
-            .read())
-        } == 6)
+        ((<Ptr<i32>>::from_int(
+            ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize
+        )
+        .read())
+            == 6)
     );
     let mut pa: Ptr<Box<[i32]>> = (a.as_pointer());
-    assert!(({ pa.to_int() } == { { ia } }));
-    assert!(({ (elem!((<Ptr<i32>>::from_int(pa.to_int())), 1).read()) } == 2));
+    assert!(({ pa.to_int() } == { ia }));
+    assert!(((elem!((<Ptr<i32>>::from_int(pa.to_int())), 1).read()) == 2));
 }
 pub fn compare_physical_1() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])));
     let b: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 6])));
     let mut ia: usize = a.decay().to_int();
     let mut p1: Ptr<i32> = <Ptr<i32>>::from_int(
-        (({ ia } as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
+        ((ia as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
     );
     let mut p2: Ptr<i32> = <Ptr<i32>>::from_int(
-        (({ ia } as u64)
+        ((ia as u64)
             .wrapping_add(((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)))
             as usize,
     );
@@ -128,7 +127,7 @@ pub fn compare_physical_1() {
     assert!(
         ({ (p1).clone() } == {
             <Ptr<i32>>::from_int(
-                (({ ia } as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
+                ((ia as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
             )
         })
     );
@@ -140,7 +139,7 @@ pub fn compare_physical_1() {
     assert!(
         (a.decay().offset((4) as isize)
             == <Ptr<i32>>::from_int(
-                (({ ia } as u64).wrapping_add((::std::mem::size_of::<[i32; 4]>() as u64))) as usize
+                ((ia as u64).wrapping_add((::std::mem::size_of::<[i32; 4]>() as u64))) as usize
             ))
     );
     assert!((((p2).clone() - a.decay()) as i64 == 2_i64));
@@ -235,8 +234,8 @@ pub fn over_aligned_3() {
         (0..3).map(|_| <Wide>::default()).collect::<Box<[Wide]>>(),
     ));
     let mut iw: usize = w.decay().to_int();
-    assert!((({ iw } as u64).wrapping_rem((64usize as u64)) == 0_u64));
-    assert!((((w.decay().offset(1)).to_int()).wrapping_sub({ iw }) == 64usize));
+    assert!(((iw as u64).wrapping_rem((64usize as u64)) == 0_u64));
+    assert!((((w.decay().offset(1)).to_int()).wrapping_sub(iw) == 64usize));
     let mut h: Ptr<Wide> = Ptr::alloc_array(
         (0..2_usize)
             .map(|_| <Wide>::default())
@@ -265,34 +264,31 @@ pub fn vector_capacity_4() {
     );
     assert!(
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).to_int()
-            == (({ i0 } as u64).wrapping_add(
+            == ((i0 as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     assert!(
-        ({
-            (<Ptr<i32>>::from_int(
-                (({ i0 } as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
-            )
-            .read())
-        } == 2)
+        ((<Ptr<i32>>::from_int(
+            ((i0 as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize
+        )
+        .read())
+            == 2)
     );
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 100_usize);
     let mut j0: usize = (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).to_int();
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).to_int())
-            .wrapping_sub({ j0 })
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).to_int()).wrapping_sub(j0)
             == (2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
     );
     assert!(
-        ({
-            (<Ptr<i32>>::from_int(
-                (({ j0 } as u64).wrapping_add(
-                    ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64),
-                )) as usize,
-            )
-            .read())
-        } == 3)
+        ((<Ptr<i32>>::from_int(
+            ((j0 as u64).wrapping_add(
+                ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
+            )) as usize
+        )
+        .read())
+            == 3)
     );
 }
 pub fn nested_5() {
@@ -300,18 +296,18 @@ pub fn nested_5() {
     let mut ig: usize = (g.as_pointer()).to_int();
     assert!(
         ((array_field_ptr!(g.as_pointer(), row).offset((2) as isize)).to_int()
-            == ((({ ig } as u64).wrapping_add((4_usize as u64))).wrapping_add(
+            == (((ig as u64).wrapping_add((4_usize as u64))).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     let mut pr: Ptr<i32> = <Ptr<i32>>::from_int(
-        ((({ ig } as u64).wrapping_add((4_usize as u64)))
+        (((ig as u64).wrapping_add((4_usize as u64)))
             .wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
     );
     pr.write(7);
-    assert!(({ (array_elem!(g.as_pointer(), row, 1).read()) } == 7));
+    assert!(((array_elem!(g.as_pointer(), row, 1).read()) == 7));
     assert!(({ (pr).clone() } == { (array_field_ptr!(g.as_pointer(), row).offset((1) as isize)) }));
-    let mut cell: usize = ((({ ig } as u64).wrapping_add((16_usize as u64)))
+    let mut cell: usize = (((ig as u64).wrapping_add((16_usize as u64)))
         .wrapping_add(((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64))
         as usize);
     assert!(
@@ -320,10 +316,10 @@ pub fn nested_5() {
             .decay()
             .offset(1))
         .to_int()
-            == { cell })
+            == cell)
     );
-    <Ptr<i32>>::from_int({ cell }).write(8);
-    assert!(({ ({ (*g.borrow()).cells[(1) as usize][(1) as usize] } == 8) }));
+    <Ptr<i32>>::from_int(cell).write(8);
+    assert!(({ ((*g.borrow()).cells[(1) as usize][(1) as usize] == 8) }));
     let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Box::<[_]>::from([0; 4]),
         Box::<[_]>::from([0; 4]),
@@ -332,17 +328,17 @@ pub fn nested_5() {
     let mut im: usize = m.decay().to_int();
     assert!(
         ((m.decay().offset(2).decay().offset(1)).to_int()
-            == (({ im } as u64).wrapping_add(
+            == ((im as u64).wrapping_add(
                 ((9_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     let mut pm: Ptr<i32> = <Ptr<i32>>::from_int(
-        (({ im } as u64)
+        ((im as u64)
             .wrapping_add(((5_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)))
             as usize,
     );
     pm.write(42);
-    assert!(({ ({ (*m.borrow())[(1) as usize][(1) as usize] } == 42) }));
+    assert!(({ ((*m.borrow())[(1) as usize][(1) as usize] == 42) }));
     assert!(({ (pm).clone() } == { (m.decay().offset(1).decay().offset(1)) }));
     assert!(({ (pm).clone() } < { (m.decay().offset(2).decay().offset(0)) }));
     object!(b, Bag::constructor_1());
@@ -359,7 +355,7 @@ pub fn nested_5() {
         (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)).to_int();
     assert!(
         ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 1_usize)).to_int()
-            == (({ ib } as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
+            == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     CxxVector::push_back_rvalue(
         (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
@@ -367,24 +363,23 @@ pub fn nested_5() {
     );
     assert!(
         ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 2_usize)).to_int()
-            == (({ ib } as u64).wrapping_add(
+            == ((ib as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     <Ptr<i32>>::from_int(
-        (({ ib } as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
+        ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
     )
     .write(20);
     assert!(
-        ({
-            (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 1_usize).read())
-        } == 20)
+        ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 1_usize).read())
+            == 20)
     );
     assert!(
-        (<Ptr<i32>>::from_int({ ib })
+        (<Ptr<i32>>::from_int(ib)
             == (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)))
     );
-    assert!(((b.as_pointer()).to_int() != { ib }));
+    assert!(((b.as_pointer()).to_int() != ib));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
         temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
@@ -416,7 +411,7 @@ pub fn nested_5() {
             2_usize
         ))
         .to_int()
-            == (({ iv } as u64).wrapping_add(
+            == ((iv as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
@@ -426,24 +421,23 @@ pub fn nested_5() {
             0_usize
         ))
         .to_int()
-            != { iv })
+            != iv)
     );
     <Ptr<i32>>::from_int(
-        (({ iv } as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
+        ((iv as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as usize,
     )
     .write(9);
     assert!(
-        ({
-            (CxxVector::element(
-                (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-                1_usize,
-            )
-            .read())
-        } == 9)
+        ((CxxVector::element(
+            (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+            1_usize
+        )
+        .read())
+            == 9)
     );
     assert!(
         (<Ptr<i32>>::from_int(
-            (({ iv } as u64).wrapping_add(
+            ((iv as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             )) as usize
         ) == (CxxVector::element(
@@ -457,31 +451,31 @@ pub fn struct_fields_6() {
     let mut ip: usize = (pr.as_pointer()).to_int();
     assert!(
         ((field_ptr!(pr.as_pointer(), y)).to_int()
-            == (({ ip } as u64).wrapping_add((4_usize as u64)) as usize))
+            == ((ip as u64).wrapping_add((4_usize as u64)) as usize))
     );
     let mut py: Ptr<i32> =
-        <Ptr<i32>>::from_int((({ ip } as u64).wrapping_add((4_usize as u64))) as usize);
-    assert!(({ (py.read()) } == 2));
+        <Ptr<i32>>::from_int(((ip as u64).wrapping_add((4_usize as u64))) as usize);
+    assert!(((py.read()) == 2));
     py.write(20);
-    assert!(({ { (*pr.borrow()).y } } == 20));
-    let mut pp: Ptr<Pair> = <Ptr<Pair>>::from_int({ ip });
+    assert!(({ (*pr.borrow()).y } == 20));
+    let mut pp: Ptr<Pair> = <Ptr<Pair>>::from_int(ip);
     field!(pp, x).write(10);
-    assert!(({ { (*pr.borrow()).x } } == 10));
-    assert!(({ pp.with(|__s| __s.y) } == 20));
+    assert!(({ (*pr.borrow()).x } == 10));
+    assert!((pp.with(|__s| __s.y) == 20));
     assert!(({ (pp).clone() } == { (pr.as_pointer()) }));
 }
 pub fn heap_7() {
     let mut h: Ptr<i32> = Ptr::alloc_array(Box::<[_]>::from([1, 2, 3]));
     let mut ih: usize = h.to_int();
-    elem!((<Ptr<i32>>::from_int({ ih })), 2).write(9);
-    assert!(({ (elem!(h, 2).read()) } == 9));
-    <Ptr<i32>>::from_int({ ih }).delete();
+    elem!((<Ptr<i32>>::from_int(ih)), 2).write(9);
+    assert!(((elem!(h, 2).read()) == 9));
+    <Ptr<i32>>::from_int(ih).delete();
     let mut l: Ptr<i64> =
         libcc2rs::c_malloc((2_usize).wrapping_mul((::std::mem::size_of::<i64>() as usize)))
             .reinterpret_cast::<i64>();
     elem!(l, 1).write(7_i64);
     let mut back: Ptr<i64> = <Ptr<i64>>::from_int((l.offset((1) as isize)).to_int());
-    assert!(({ (back.read()) } == 7_i64));
+    assert!(((back.read()) == 7_i64));
     libcc2rs::c_free(<AnyPtr>::from_int(
         ((back.to_int() as u64).wrapping_sub((::std::mem::size_of::<i64>() as u64))) as usize,
     ));
@@ -536,16 +530,16 @@ pub fn c_strings_8() {
     );
 }
 pub fn half_9(mut x: f64) -> f64 {
-    return ({ x } / 2_f64);
+    return (x / 2_f64);
 }
 pub fn bool_to_floating_10() {
     let mut b: bool = true;
-    let mut d: f64 = ({ b } as u8 as f64);
-    let mut f: f32 = ({ b } as u8 as f32);
-    assert!(({ d } == 1_f64) && ({ f } == 1_f32));
-    assert!(((({ b } as u8 as f64) + ({ half_9(({ b } as u8 as f64),) })) == 1.5_f64));
+    let mut d: f64 = (b as u8 as f64);
+    let mut f: f32 = (b as u8 as f32);
+    assert!((d == 1_f64) && (f == 1_f32));
+    assert!((((b as u8 as f64) + ({ half_9((b as u8 as f64),) })) == 1.5_f64));
     b = (0.5_f64 != 0.0);
-    assert!({ b });
+    assert!(b);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -553,16 +547,16 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut size: usize = 1_usize;
-    assert!(({ size } == 1_usize));
+    assert!((size == 1_usize));
     let mut ul: u64 = 5_u64;
-    let mut s1: usize = ({ ul } as usize);
-    assert!(({ s1 } == 5_usize));
+    let mut s1: usize = (ul as usize);
+    assert!((s1 == 5_usize));
     ul = (7_usize as u64);
-    assert!(({ ul } == 7_u64));
+    assert!((ul == 7_u64));
     let mut i: i32 = 2;
-    let mut e: E = (({ i }) as E);
-    assert!((({ e } as i32) == (E_C as i32)));
-    assert!((({ e } as i32) == 2));
+    let mut e: E = ((i) as E);
+    assert!(((e as i32) == (E_C as i32)));
+    assert!(((e as i32) == 2));
     ({ adjacent_arrays_0() });
     ({ compare_physical_1() });
     ({ order_physical_2() });

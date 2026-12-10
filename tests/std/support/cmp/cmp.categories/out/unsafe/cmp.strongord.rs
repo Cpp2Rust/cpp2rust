@@ -14,11 +14,11 @@ pub unsafe fn test_1() {
     let mut o: libcc2rs::StrongOrdering =
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)));
     let mut a: i32 = ((libcc2rs::is_lt(o)) as i32);
-    assert!((({ a }) == (1)));
+    assert!(((a) == (1)));
     assert!(((less_than_zero_0(o,)) == (1)));
     assert!((((libcc2rs::is_lt(o)) as i32) == (1)));
     let mut d: i64 = ((libcc2rs::is_gt(o)) as i64);
-    assert!((({ d }) == (0_i64)));
+    assert!(((d) == (0_i64)));
 }
 pub unsafe fn test_2() {
     let mut less: libcc2rs::PartialOrdering =

@@ -10,13 +10,13 @@ thread_local!(
     pub static width_0: Value<i32> = Rc::new(RefCell::new(3));
 );
 pub fn area_1(mut height: i32) -> i32 {
-    return (5 * { height });
+    return (5 * height);
 }
 pub fn area_2(mut height: i32) -> i32 {
-    return (7 * { height });
+    return (7 * height);
 }
 pub fn plain_area_3(mut height: i32) -> i32 {
-    return ({ width_0.with(|rc| *rc.borrow()) } * { height });
+    return (width_0.with(|rc| *rc.borrow()) * height);
 }
 pub fn test_4() {
     assert!((({ area_1(2,) }) == 10));

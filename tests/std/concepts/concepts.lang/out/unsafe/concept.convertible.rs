@@ -17,7 +17,7 @@ pub struct p1_convertible_to_Meters {
 }
 impl p1_convertible_to_Meters {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write({ v });
+        (&raw mut (*this).value).write(v);
     }
 }
 #[repr(C)]
@@ -30,7 +30,7 @@ pub struct p1_convertible_to_Celsius {
 }
 impl p1_convertible_to_Celsius {
     pub unsafe fn constructor_1(this: *mut Self, mut d: i32) {
-        (&raw mut (*this).degrees).write({ d });
+        (&raw mut (*this).degrees).write(d);
     }
 }
 #[repr(C)]
@@ -44,7 +44,7 @@ pub struct p1_convertible_to_Ratio {
 }
 impl p1_convertible_to_Ratio {
     pub unsafe fn to_i32(this: *const Self) -> i32 {
-        return (({ (*this).numerator }) / ({ (*this).denominator }));
+        return (((*this).numerator) / ((*this).denominator));
     }
 }
 operators!(
@@ -92,13 +92,13 @@ pub unsafe fn test_1() {
         p1_convertible_to_Meters::constructor_1(&raw mut __v, 7);
         __v
     });
-    assert!((({ meters.value }) == (7)));
+    assert!(((meters.value) == (7)));
     let mut ratio: p1_convertible_to_Ratio = p1_convertible_to_Ratio {
         numerator: 8,
         denominator: 4,
     };
     let mut value: i32 = p1_convertible_to_Ratio::to_i32(&raw const ratio);
-    assert!((({ value }) == (2)));
+    assert!(((value) == (2)));
     object!(converted, (p1_convertible_to_Meters, i32), |converted| {
         temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) = ZeroInitialization::zero_init());
         match ((temporary!(
@@ -115,7 +115,7 @@ pub unsafe fn test_1() {
                 {
                     let (__return, (__arg0,)) =
                         (&raw mut (*(converted)).0, (&raw mut (*__tmp_0).0,));
-                    p1_convertible_to_Meters::constructor_1(__return, { (*__arg0) });
+                    p1_convertible_to_Meters::constructor_1(__return, (*__arg0));
                 };
                 {
                     let (__return, (__arg0,)) =
@@ -125,37 +125,37 @@ pub unsafe fn test_1() {
             }
         }
     });
-    assert!((({ converted.0.value }) == (3)) && (({ converted.1 }) == (2)));
+    assert!(((converted.0.value) == (3)) && ((converted.1) == (2)));
 }
 pub unsafe fn test_2() {
-    let mut source: (i32, i16) = (1, ({ 2 } as i16));
+    let mut source: (i32, i16) = (1, (2 as i16));
     object!(converted, (i64, i32), |converted| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
-            __return.write(({ (*__arg0) } as i64));
+            __return.write(((*__arg0) as i64));
         };
         {
             let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
-            __return.write(({ (*__arg0) } as i32));
+            __return.write(((*__arg0) as i32));
         };
     });
-    assert!((({ converted.0 }) == (1_i64)) && (({ converted.1 }) == (2)));
+    assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     object!(flags, (bool, f64), |flags| {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_2,) => {
                 {
                     let (__return, (__arg0,)) = (&raw mut (*(flags)).0, (&raw mut (*__tmp_2).0,));
-                    __return.write(({ (*__arg0) } != 0));
+                    __return.write(((*__arg0) != 0));
                 };
                 {
                     let (__return, (__arg0,)) = (&raw mut (*(flags)).1, (&raw mut (*__tmp_2).1,));
-                    __return.write(({ (*__arg0) } as f64));
+                    __return.write(((*__arg0) as f64));
                 };
             }
         }
     });
-    assert!(({ flags.0 }) && (({ flags.1 }) == (4_f64)));
+    assert!((flags.0) && ((flags.1) == (4_f64)));
 }
 pub fn main() {
     unsafe {

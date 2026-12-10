@@ -32,24 +32,18 @@ impl LifetimeTracked {
     pub fn reset() {
         ctorCount_0.with(|rc| {
             *rc.borrow_mut() = {
-                {
-                    copyCount_1.with(|rc| {
-                        *rc.borrow_mut() = {
-                            {
-                                dtorCount_2.with(|rc| {
-                                    *rc.borrow_mut() = {
-                                        {
-                                            useCount_3.with(|rc| *rc.borrow_mut() = 0);
-                                            useCount_3.with(|rc| *rc.borrow())
-                                        }
-                                    }
-                                });
-                                dtorCount_2.with(|rc| *rc.borrow())
+                copyCount_1.with(|rc| {
+                    *rc.borrow_mut() = {
+                        dtorCount_2.with(|rc| {
+                            *rc.borrow_mut() = {
+                                useCount_3.with(|rc| *rc.borrow_mut() = 0);
+                                useCount_3.with(|rc| *rc.borrow())
                             }
-                        }
-                    });
-                    copyCount_1.with(|rc| *rc.borrow())
-                }
+                        });
+                        dtorCount_2.with(|rc| *rc.borrow())
+                    }
+                });
+                copyCount_1.with(|rc| *rc.borrow())
             }
         });
     }
@@ -96,7 +90,7 @@ pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
 }
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub fn to_i32(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.value) };
+        return this.with(|__s| __s.value);
     }
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
@@ -216,8 +210,8 @@ pub fn test_7() {
             } {
                 __v if __v == 2 => {
                     (*matching_case_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-                    assert!(({ { (*selector.borrow()).value } } == 2));
-                    assert!(({ dtorCount_6.with(|rc| *rc.borrow()) } == 0));
+                    assert!(({ (*selector.borrow()).value } == 2));
+                    assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
                     break 'switch;
                 }
                 _ => {
@@ -227,9 +221,9 @@ pub fn test_7() {
             }
         }
     };
-    assert!(({ matching_case_runs_4.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ other_case_runs_5.with(|rc| *rc.borrow()) } == 0));
-    assert!(({ dtorCount_6.with(|rc| *rc.borrow()) } == 1));
+    assert!((matching_case_runs_4.with(|rc| *rc.borrow()) == 1));
+    assert!((other_case_runs_5.with(|rc| *rc.borrow()) == 0));
+    assert!((dtorCount_6.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
     pub static matching_case_runs_8: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -244,13 +238,13 @@ pub fn test_10() {
         object!(guard, LifetimeTracked::constructor_1());
         let mut selector: i32 = 2;
         'switch: {
-            match { { selector } } {
+            match { selector } {
                 __v if __v == 2 => {
                     (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
                     ({ LifetimeTracked::use_(guard.as_pointer()) });
-                    assert!(({ { (*guard.borrow()).uses } } == 1));
-                    assert!(({ selector } == 2));
-                    assert!(({ dtorCount_2.with(|rc| *rc.borrow()) } == 0));
+                    assert!(({ (*guard.borrow()).uses } == 1));
+                    assert!((selector == 2));
+                    assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
                     break 'switch;
                 }
                 _ => {
@@ -260,16 +254,16 @@ pub fn test_10() {
             }
         }
     };
-    assert!(({ matching_case_runs_8.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ other_case_runs_9.with(|rc| *rc.borrow()) } == 0));
-    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ dtorCount_2.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ selector } == 9));
+    assert!((matching_case_runs_8.with(|rc| *rc.borrow()) == 1));
+    assert!((other_case_runs_9.with(|rc| *rc.borrow()) == 0));
+    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
+    assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
+    assert!((selector == 9));
 }
 pub fn classify_11(mut x: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { { x } } {
+        match { x } {
             __v if __v == 1 => {
                 std::hint::cold_path();
                 return -1_i32;
@@ -294,7 +288,7 @@ pub fn classify_11(mut x: i32) -> i32 {
             r += 10;
         };
     }
-    return { r };
+    return r;
 }
 pub fn test_12() {
     assert!((({ classify_11(1,) }) == -1_i32));

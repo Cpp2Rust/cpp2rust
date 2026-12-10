@@ -16,7 +16,7 @@ pub struct p2_non_const_conversion_function_Gauge {
 }
 impl p2_non_const_conversion_function_Gauge {
     pub fn to_i64(this: Ptr<Self>) -> i64 {
-        return { field!(this, value).with_mut(|__v| __v.prefix_inc().clone()) };
+        return field!(this, value).with_mut(|__v| __v.prefix_inc().clone());
     }
 }
 pub fn test_0() {
@@ -26,8 +26,8 @@ pub fn test_0() {
         }));
     let mut converted: i64 =
         ({ p2_non_const_conversion_function_Gauge::to_i64(gauge.as_pointer()) });
-    assert!(({ converted } == 21_i64));
-    assert!(({ { (*gauge.borrow()).value } } == 21_i64));
+    assert!((converted == 21_i64));
+    assert!(({ (*gauge.borrow()).value } == 21_i64));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -41,7 +41,7 @@ pub struct p2_implicit_conversion_function_Ratio {
 }
 impl p2_implicit_conversion_function_Ratio {
     pub fn to_i32(this: Ptr<Self>) -> i32 {
-        return ({ this.with(|__s| __s.numerator) } / { this.with(|__s| __s.denominator) });
+        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
 operators!(
@@ -84,7 +84,7 @@ pub fn test_1() {
             denominator: 3,
         }));
     let mut value: i32 = ({ p2_implicit_conversion_function_Ratio::to_i32(ratio.as_pointer()) });
-    assert!(({ value } == 3));
+    assert!((value == 3));
     let source: Value<(
         Value<p2_implicit_conversion_function_Ratio>,
         Value<p2_implicit_conversion_function_Ratio>,
@@ -122,8 +122,8 @@ pub fn test_1() {
     });
     assert!(
         ({
-            ({ (*(*converted.borrow()).0.borrow()) } == 4)
-                && ({ (*(*converted.borrow()).1.borrow()) } == 2_i64)
+            ((*(*converted.borrow()).0.borrow()) == 4)
+                && ((*(*converted.borrow()).1.borrow()) == 2_i64)
         })
     );
 }
@@ -137,7 +137,7 @@ pub struct p2_explicit_conversion_function_Flag {
 }
 impl p2_explicit_conversion_function_Flag {
     pub fn to_bool(this: Ptr<Self>) -> bool {
-        return ({ this.with(|__s| __s.value) } != 0);
+        return (this.with(|__s| __s.value) != 0);
     }
 }
 pub fn test_2() {
@@ -152,7 +152,7 @@ pub fn test_2() {
     assert!(({ p2_explicit_conversion_function_Flag::to_bool(on.as_pointer(),) }));
     assert!(!({ p2_explicit_conversion_function_Flag::to_bool(off.as_pointer(),) }));
     let mut cast: bool = ({ p2_explicit_conversion_function_Flag::to_bool(on.as_pointer()) });
-    assert!({ cast });
+    assert!(cast);
 }
 #[derive(
     TypeTraits,
@@ -175,14 +175,14 @@ pub struct p2_conversion_function_to_class_Celsius {
 }
 impl p2_conversion_function_to_class_Celsius {
     pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
-        field!(this, degrees).write({ d });
+        field!(this, degrees).write(d);
     }
     pub fn constructor_2(
         this: Ptr<Self>,
         other: LvalueRef<Const<p2_conversion_function_to_class_Celsius>>,
     ) {
         let other = other.as_pointer();
-        field!(this, degrees).write(({ other.with(|__s| __s.degrees) } + 100));
+        field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
     }
 }
 #[derive(TypeTraits)]
@@ -200,7 +200,7 @@ impl p2_conversion_function_to_class_Kelvin {
     ) {
         p2_conversion_function_to_class_Celsius::constructor_1(
             __return.clone(),
-            ({ this.with(|__s| __s.degrees) } - 273),
+            (this.with(|__s| __s.degrees) - 273),
         );
         return;
     }
@@ -220,7 +220,7 @@ pub fn test_3() {
             )
         })
     );
-    assert!(({ { (*celsius.borrow()).degrees } } == 27));
+    assert!(({ (*celsius.borrow()).degrees } == 27));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -243,7 +243,7 @@ pub fn test_4() {
     let ref_: Ptr<i32> =
         ({ p1_conversion_function_to_reference_Holder::to_pmuti32(holder.as_pointer()) });
     ref_.write(5);
-    assert!(({ { (*holder.borrow()).value } } == 5));
+    assert!(({ (*holder.borrow()).value } == 5));
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -23,18 +23,16 @@ impl Holder {
     }
 }
 pub unsafe fn read_val_0(mut h: *const Holder) -> i32 {
-    return {
-        (*(*{ h })
-            .val
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-    };
-}
-pub unsafe fn write_val_1(mut h: *const Holder, mut v: i32) {
-    (*(*{ h })
+    return (*(*h)
         .val
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = { v };
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32));
+}
+pub unsafe fn write_val_1(mut h: *const Holder, mut v: i32) {
+    (*(*h)
+        .val
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = v;
 }
 pub fn main() {
     unsafe {
@@ -47,7 +45,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            h.val = (*(temporary!(__tmp_0 = Some(Box::new({ 10 }))))).take();
+            h.val = (*(temporary!(__tmp_0 = Some(Box::new(10))))).take();
         }
     };
     write_val_1((&mut h as *mut Holder).cast_const(), 42);

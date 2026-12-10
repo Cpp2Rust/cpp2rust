@@ -29,15 +29,14 @@ pub unsafe fn test_0() {
         (&mut source).bind_rvalue(),
     );
     assert!(
-        (({
-            (*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
-                .0
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        }) == (1))
+        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+            .0
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            == (1))
     );
     assert!(source.0.is_none());
-    assert!((({ source.1 }) == (2)));
+    assert!(((source.1) == (2)));
 }
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
@@ -49,15 +48,14 @@ pub unsafe fn test_1() {
     });
     CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        (({
-            (*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
-                .0
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        }) == (1))
+        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+            .0
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            == (1))
     );
     assert!(source.0.is_none());
-    assert!((({ source.1 }) == (2)));
+    assert!(((source.1) == (2)));
 }
 pub fn main() {
     unsafe {

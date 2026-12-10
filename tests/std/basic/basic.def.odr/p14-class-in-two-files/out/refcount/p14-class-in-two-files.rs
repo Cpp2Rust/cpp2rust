@@ -32,24 +32,18 @@ impl LifetimeTracked {
     pub fn reset() {
         ctorCount_0.with(|rc| {
             *rc.borrow_mut() = {
-                {
-                    copyCount_1.with(|rc| {
-                        *rc.borrow_mut() = {
-                            {
-                                dtorCount_2.with(|rc| {
-                                    *rc.borrow_mut() = {
-                                        {
-                                            useCount_3.with(|rc| *rc.borrow_mut() = 0);
-                                            useCount_3.with(|rc| *rc.borrow())
-                                        }
-                                    }
-                                });
-                                dtorCount_2.with(|rc| *rc.borrow())
+                copyCount_1.with(|rc| {
+                    *rc.borrow_mut() = {
+                        dtorCount_2.with(|rc| {
+                            *rc.borrow_mut() = {
+                                useCount_3.with(|rc| *rc.borrow_mut() = 0);
+                                useCount_3.with(|rc| *rc.borrow())
                             }
-                        }
-                    });
-                    copyCount_1.with(|rc| *rc.borrow())
-                }
+                        });
+                        dtorCount_2.with(|rc| *rc.borrow())
+                    }
+                });
+                copyCount_1.with(|rc| *rc.borrow())
             }
         });
     }
@@ -87,7 +81,7 @@ pub struct AssertsDtorCountAtExit {
 }
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: Ptr<Self>) {
-        assert!(({ dtorCount_2.with(|rc| *rc.borrow()) } == { this.with(|__s| __s.expected) }));
+        assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
     }
 }
 thread_local!(
@@ -146,12 +140,12 @@ fn main_0() -> i32 {
     ({ LifetimeTracked::use_(shared_5.with(|v| v.as_pointer())) });
     ({ LifetimeTracked::use_(({ HasInlineMembers::instance() })) });
     ({ b_use_7() });
-    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 2));
-    assert!(({ { (*shared_5.with(Value::clone).borrow()).uses } } == 2));
-    assert!(({ ({ HasInlineMembers::instance() }).with(|__s| __s.uses) } == 2));
+    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
+    assert!(({ (*shared_5.with(Value::clone).borrow()).uses } == 2));
+    assert!((({ HasInlineMembers::instance() }).with(|__s| __s.uses) == 2));
     assert!(((shared_5.with(|v| v.as_pointer())) == ({ b_shared_address_8() })));
     assert!((({ HasInlineMembers::instance() }) == ({ b_instance_address_9() })));
-    assert!(({ copyCount_1.with(|rc| *rc.borrow()) } == 0));
+    assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
     return 0;
 }
 pub fn b_use_7() {

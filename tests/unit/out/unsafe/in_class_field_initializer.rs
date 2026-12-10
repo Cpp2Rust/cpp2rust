@@ -56,8 +56,8 @@ pub struct Boxed_int_ {
 }
 impl Boxed_int_ {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut t: i32) {
-        (&raw mut (*this).v).write({ x });
-        (&raw mut (*this).tag).write({ t });
+        (&raw mut (*this).v).write(x);
+        (&raw mut (*this).tag).write(t);
     }
 }
 pub fn main() {
@@ -68,15 +68,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    assert!((({ s.a }) == (1)));
-    assert!((({ s.b } as i32) == (2)));
-    assert!((({ s.c.x }) == (3)));
-    assert!((({ s.c.y }) == (4)));
-    assert!((({ s.d.x }) == (3)));
-    assert!((({ s.d.y }) == (4)));
+    assert!(((s.a) == (1)));
+    assert!(((s.b as i32) == (2)));
+    assert!(((s.c.x) == (3)));
+    assert!(((s.c.y) == (4)));
+    assert!(((s.d.x) == (3)));
+    assert!(((s.d.y) == (4)));
     object!(boxed, Boxed_int_::constructor_1(5, 9));
-    assert!((({ boxed.v }) == (5)));
-    assert!((({ boxed.tag }) == (9)));
+    assert!(((boxed.v) == (5)));
+    assert!(((boxed.tag) == (9)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

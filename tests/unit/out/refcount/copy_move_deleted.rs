@@ -18,18 +18,18 @@ pub struct NoCopy {
 }
 impl NoCopy {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write({ v });
+        field!(this, v).write(v);
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<NoCopy>) {
         let o = o.as_pointer();
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for NoCopy {
     fn move_assign(this: Ptr<Self>, o: RvalueRef<NoCopy>) -> Ptr<NoCopy> {
         let o = o.as_pointer();
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
         return (this).clone();
     }
@@ -48,14 +48,14 @@ impl PrivateCopy {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<PrivateCopy>) {
         let o = o.as_pointer();
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for PrivateCopy {
     fn move_assign(this: Ptr<Self>, o: RvalueRef<PrivateCopy>) -> Ptr<PrivateCopy> {
         let o = o.as_pointer();
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
         return (this).clone();
     }
@@ -125,25 +125,25 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
     object!(b, NoCopy::constructor_3(RvalueRef::bind(a.as_pointer())));
-    assert!(({ { (*b.borrow()).v } } == 1) && ({ { (*a.borrow()).v } } == 0));
+    assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
     assign!(a = RvalueRef(b));
-    assert!(({ { (*a.borrow()).v } } == 1) && ({ { (*b.borrow()).v } } == 0));
+    assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
-    assert!(({ { (*a.borrow()).v } } == 2));
+    assert!(({ (*a.borrow()).v } == 2));
     let p: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::default()));
     (*p.borrow_mut()).v = 3;
     object!(
         q,
         PrivateCopy::constructor_3(RvalueRef::bind(p.as_pointer()))
     );
-    assert!(({ { (*q.borrow()).v } } == 3) && ({ { (*p.borrow()).v } } == 0));
+    assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
     assign!(p = RvalueRef(q));
-    assert!(({ { (*p.borrow()).v } } == 3) && ({ { (*q.borrow()).v } } == 0));
+    assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::default()));
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
-    assert!(({ pim.with(|__s| __s.v) } == 5));
+    assert!((pim.with(|__s| __s.v) == 5));
     object!(c, Container, |c| {
         NoCopy::constructor_1(field_ptr!(c.clone(), inner), 6);
         (field_ptr!(c.clone(), tag)).write(7);
@@ -155,8 +155,8 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (({ { (*d.borrow()).inner.v } } == 6) && ({ { (*d.borrow()).tag } } == 7))
-            && ({ { (*c.borrow()).inner.v } } == 0)
+        (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
+            && ({ (*c.borrow()).inner.v } == 0)
     );
     object!(h, VecHolder::constructor_1());
     object!(h2, VecHolder, |h2| {

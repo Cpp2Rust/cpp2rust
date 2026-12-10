@@ -19,7 +19,7 @@ unsafe fn main_0() -> i32 {
     });
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (10)) {
+        'loop_: while ((i) < (10)) {
             'for_body: {
                 CxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
             }
@@ -32,12 +32,11 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let mut x: i32 =
-                { (*Indirection::indirection(({ __begin1 }).bind_lvalue_const()).as_ptr()) };
-            sum += { x };
+            let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            sum += x;
         }
     }
-    assert!((({ sum }) == (45)));
+    assert!(((sum) == (45)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

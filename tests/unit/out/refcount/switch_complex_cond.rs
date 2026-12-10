@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn switch_complex_cond_0(mut p: Ptr<i32>, mut bias: i32) -> i32 {
     'switch: {
-        match { ({ { (p.read()) } } + { { bias } }) } {
+        match { ({ (p.read()) } + { bias }) } {
             __v if __v == 0 => {
                 return 1;
             }

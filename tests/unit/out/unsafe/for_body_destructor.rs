@@ -19,12 +19,12 @@ pub struct Guard {
 }
 impl Guard {
     pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (({ (*this).digit }) != (0));
+        return (((*this).digit) != (0));
     }
 }
 impl Destructible for Guard {
     unsafe fn destroy(this: *mut Self) {
-        libc::printf(c"%d ".as_ptr() as *const libc::c_char, ({ (*this).digit }));
+        libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
     }
 }
 pub unsafe fn step_0(i: *mut i32) {
@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"normal/continue: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (2)) {
+        'loop_: while ((i) < (2)) {
             'for_body: {
                 let mut first: Guard = Guard { digit: 1 };
                 let _dtor_first = std::mem::DropGuard::new(&raw mut first, |__p| unsafe {
@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
                 let _dtor_second = std::mem::DropGuard::new(&raw mut second, |__p| unsafe {
                     Destructible::destroy(__p)
                 });
-                if (({ i }) == (0)) {
+                if ((i) == (0)) {
                     break 'for_body;
                 }
             }
@@ -61,7 +61,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\nbreak: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (2)) {
+        'loop_: while ((i) < (2)) {
             'for_body: {
                 let mut g: Guard = Guard { digit: 3 };
                 let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
@@ -75,7 +75,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\nnested for: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (1)) {
+        'loop_: while ((i) < (1)) {
             'for_body: {
                 let mut outer: Guard = Guard { digit: 4 };
                 let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
@@ -83,14 +83,14 @@ unsafe fn main_0() -> i32 {
                 });
                 {
                     let mut j: i32 = 0;
-                    'loop_: while (({ j }) < (2)) {
+                    'loop_: while ((j) < (2)) {
                         'for_body: {
                             let mut inner: Guard = Guard { digit: 5 };
                             let _dtor_inner =
                                 std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
                                     Destructible::destroy(__p)
                                 });
-                            if (({ j }) == (0)) {
+                            if ((j) == (0)) {
                                 break 'for_body;
                             }
                             break 'loop_;
@@ -106,19 +106,19 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\ninner while/do/range: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (1)) {
+        'loop_: while ((i) < (1)) {
             'for_body: {
                 let mut outer: Guard = Guard { digit: 4 };
                 let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
                     Destructible::destroy(__p)
                 });
                 let mut j: i32 = 0;
-                'loop_: while (({ (*j.prefix_inc()) }) < (3)) {
+                'loop_: while ((*j.prefix_inc()) < (3)) {
                     let mut inner: Guard = Guard { digit: 5 };
                     let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
                         Destructible::destroy(__p)
                     });
-                    if (({ j }) == (1)) {
+                    if ((j) == (1)) {
                         continue 'loop_;
                     }
                     break;
@@ -138,12 +138,12 @@ unsafe fn main_0() -> i32 {
                         values.as_mut_ptr(),
                         values.as_mut_ptr().offset((2_i64) as isize),
                     ) {
-                        let mut value: i32 = { (*{ (*__begin2) }) };
-                        let mut inner: Guard = Guard { digit: { value } };
+                        let mut value: i32 = (*(*__begin2));
+                        let mut inner: Guard = Guard { digit: value };
                         let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
                             Destructible::destroy(__p)
                         });
-                        if (({ value }) == (1)) {
+                        if ((value) == (1)) {
                             continue 'loop_;
                         }
                         break;
@@ -158,7 +158,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut i: i32 = 2;
         'loop_: loop {
-            let mut condition: Guard = Guard { digit: { i } };
+            let mut condition: Guard = Guard { digit: i };
             let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
                 Destructible::destroy(__p)
             });
@@ -170,16 +170,13 @@ unsafe fn main_0() -> i32 {
                 let _dtor_body = std::mem::DropGuard::new(&raw mut body, |__p| unsafe {
                     Destructible::destroy(__p)
                 });
-                if (({ i }) == (2)) {
+                if ((i) == (2)) {
                     break 'for_body;
                 }
             }
             {
                 i.prefix_dec();
-                libc::printf(
-                    c"inc%d ".as_ptr() as *const libc::c_char,
-                    ({ condition.digit }),
-                )
+                libc::printf(c"inc%d ".as_ptr() as *const libc::c_char, (condition.digit))
             };
         }
     }
@@ -189,7 +186,7 @@ unsafe fn main_0() -> i32 {
         let mut init: Guard = Guard { digit: 5 };
         let _dtor_init =
             std::mem::DropGuard::new(&raw mut init, |__p| unsafe { Destructible::destroy(__p) });
-        'loop_: while (({ i }) < (2)) {
+        'loop_: while ((i) < (2)) {
             'for_body: {
                 let mut body: Guard = Guard { digit: 6 };
                 let _dtor_body = std::mem::DropGuard::new(&raw mut body, |__p| unsafe {
@@ -202,9 +199,9 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\nno increment: ".as_ptr() as *const libc::c_char);
     {
         let mut j: i32 = 0;
-        'loop_: while (({ j }) < (2)) {
+        'loop_: while ((j) < (2)) {
             let mut g: Guard = Guard {
-                digit: { (*j.prefix_inc()) },
+                digit: (*j.prefix_inc()),
             };
             let _dtor_g =
                 std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });

@@ -43,7 +43,7 @@ fn main_0() -> i32 {
     assert!(true);
     assert!(!(false));
     let mut may: bool = false;
-    assert!(!({ may }));
+    assert!(!(may));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

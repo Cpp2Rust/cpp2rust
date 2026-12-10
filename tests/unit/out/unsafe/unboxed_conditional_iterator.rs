@@ -8,52 +8,52 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn median_0(mut w: i32, mut n: i32, mut nw: i32) -> i32 {
-    let mx: i32 = { if (({ w }) > ({ n })) { w } else { n } };
-    let mn: i32 = ((({ w }) + ({ n })) - ({ mx }));
-    if (({ nw }) > ({ mx })) {
-        return { mn };
-    } else if (({ nw }) < ({ mn })) {
-        return { mx };
+    let mx: i32 = if ((w) > (n)) { w } else { n };
+    let mn: i32 = (((w) + (n)) - (mx));
+    if ((nw) > (mx)) {
+        return mn;
+    } else if ((nw) < (mn)) {
+        return mx;
     }
-    return ((({ n }) + ({ w })) - ({ nw }));
+    return (((n) + (w)) - (nw));
 }
 pub unsafe fn at_least_1(mut w: i32, mut lo: i32) -> i32 {
-    let bound: i32 = { lo };
-    return { if (({ w }) > ({ bound })) { w } else { bound } };
+    let bound: i32 = lo;
+    return if ((w) > (bound)) { w } else { bound };
 }
 pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     let mut a: i32 = 1;
     let mut b: i32 = 2;
-    (*if { c } {
+    (*if c {
         (&mut a as *mut i32)
     } else {
         (&mut b as *mut i32)
-    }) = { v };
-    (*if { c } {
+    }) = v;
+    (*if c {
         (&mut a as *mut i32)
     } else {
         (&mut b as *mut i32)
     })
     .prefix_inc();
-    return ((({ a }) * (10)) + ({ b }));
+    return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
     object!(items, CxxVector<u32>, |items| Constructor::constructor(
         (items),
-        (({ len } as usize),)
+        ((len as usize),)
     ));
     {
         let mut i: u32 = 0_u32;
-        'loop_: while (({ i }) < ({ len })) {
+        'loop_: while ((i) < (len)) {
             'for_body: {
-                (*CxxVector::element((&mut items).bind_lvalue(), ({ i } as usize))) = { i };
+                (*CxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
             }
             i.prefix_inc();
         }
     }
     {
         let mut i: u32 = 0_u32;
-        'loop_: while (({ i }) < ({ len })) {
+        'loop_: while ((i) < (len)) {
             'for_body: {
                 let mut it: RandomAccessIterator<u32> = {
                     let mut __tmp_0 = { CxxVector::begin((&mut items).bind_lvalue()) };
@@ -66,7 +66,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                         Indirection::indirection((&__it).bind_lvalue_const())
                             .as_ptr()
                             .bind_lvalue_const(),
-                        (&(*{ sigma }.offset(({ i }) as isize))).bind_lvalue_const(),
+                        (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
@@ -78,7 +78,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                 ));
                 {
                     temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    (*{ code }.offset(({ i }) as isize)) = ((match ((temporary!(
+                    (*code.offset((i) as isize)) = ((match ((temporary!(
                         __tmp_3 = CxxVector::begin((&mut items).bind_lvalue())
                     )
                         as *const RandomAccessIterator<u32>),)
@@ -88,7 +88,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             Subtraction::subtraction(
                                 &raw mut __r,
                                 (&mut it).bind_lvalue_const(),
-                                ({ __tmp_2 }).bind_lvalue_const(),
+                                (__tmp_2).bind_lvalue_const(),
                             );
                             __r
                         }
@@ -110,18 +110,18 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
 pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
-        let mut it: RandomAccessIterator<i32> = CxxVector::begin(({ v }).bind_lvalue());
+        let mut it: RandomAccessIterator<i32> = CxxVector::begin((v).bind_lvalue());
         'loop_: while NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end(({ v }).bind_lvalue()))).bind_lvalue_const(),
+            (&mut (CxxVector::end((v).bind_lvalue()))).bind_lvalue_const(),
         ) {
             'for_body: {
-                s += { (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) };
+                s += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             }
             PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }
     }
-    return { s };
+    return s;
 }
 pub fn main() {
     unsafe {
@@ -141,9 +141,9 @@ unsafe fn main_0() -> i32 {
     let mut code: [u32; 4] = [0_u32; 4];
     lehmer_3((sigma.as_mut_ptr()).cast_const(), 4_u32, code.as_mut_ptr());
     assert!(
-        (((({ code[(0) as usize] }) == (2_u32)) && (({ code[(1) as usize] }) == (0_u32)))
-            && (({ code[(2) as usize] }) == (1_u32)))
-            && (({ code[(3) as usize] }) == (0_u32))
+        ((((code[(0) as usize]) == (2_u32)) && ((code[(1) as usize]) == (0_u32)))
+            && ((code[(2) as usize]) == (1_u32)))
+            && ((code[(3) as usize]) == (0_u32))
     );
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),

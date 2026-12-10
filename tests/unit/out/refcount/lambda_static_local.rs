@@ -17,7 +17,7 @@ fn main_0() -> i32 {
     let next: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return { (*(*n_1.with(Value::clone).borrow_mut()).prefix_inc()) };
+                return (*(*n_1.with(Value::clone).borrow_mut()).prefix_inc());
             }
         })));
     assert!(({ (({ (*next.borrow()).call() }) == 1) }));
@@ -28,7 +28,7 @@ fn main_0() -> i32 {
     let fresh: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return { (*(*n_1.with(Value::clone).borrow_mut()).prefix_inc()) };
+                return (*(*n_1.with(Value::clone).borrow_mut()).prefix_inc());
             }
         })));
     assert!(({ (({ (*fresh.borrow()).call() }) == 5) }));
@@ -38,11 +38,11 @@ fn main_0() -> i32 {
         {},
         |mut x: i32| -> i32 {
             (*calls_2.with(Value::clone).borrow_mut()).postfix_inc();
-            return { calls_2.with(|rc| *rc.borrow()) };
+            return calls_2.with(|rc| *rc.borrow());
         },
         |mut x: f64| -> i32 {
             (*calls_3.with(Value::clone).borrow_mut()).postfix_inc();
-            return { calls_3.with(|rc| *rc.borrow()) };
+            return calls_3.with(|rc| *rc.borrow());
         }
     )));
     assert!(({ (({ (*per_type.borrow()).spec::<fn(i32) -> i32>(0).call(1,) }) == 1) }));
@@ -52,7 +52,7 @@ fn main_0() -> i32 {
     let read: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(
         |mut _a0: i32| -> i32 {
             {
-                return { a_0.with(|rc| *rc.borrow()) };
+                return a_0.with(|rc| *rc.borrow());
             }
         },
     )));
@@ -63,7 +63,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
                 let mut p: P_4 = P_4 { x: 2, y: 3 };
-                return ({ p.x } * { p.y });
+                return (p.x * p.y);
             }
         })));
     assert!(({ (({ (*local.borrow()).call() }) == 6) }));

@@ -14,8 +14,8 @@ pub fn test_1() {
     {
         2;
     };
-    assert!(({ handler_runs_0.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ code } == 1));
+    assert!((handler_runs_0.with(|rc| *rc.borrow()) == 1));
+    assert!((code == 1));
 }
 thread_local!(
     pub static handler_runs_2: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -24,12 +24,10 @@ pub fn test_3() {
     let mut stage: i32 = 10;
     {
         let mut stage: i32 = 20;
-        {
-            stage
-        };
+        stage;
     };
-    assert!(({ handler_runs_2.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ stage } == 10));
+    assert!((handler_runs_2.with(|rc| *rc.borrow()) == 1));
+    assert!((stage == 10));
 }
 pub fn main() {
     __cpp2rust_init_globals();

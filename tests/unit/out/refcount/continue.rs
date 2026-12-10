@@ -13,8 +13,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut out: i32 = 0;
     let mut i: i32 = 0;
-    'loop_: while ({ i } < 10) {
-        if (({ i } % 2) == 0) {
+    'loop_: while (i < 10) {
+        if ((i % 2) == 0) {
             i.prefix_inc();
             continue 'loop_;
         }
@@ -23,9 +23,9 @@ fn main_0() -> i32 {
     }
     {
         let mut j: i32 = 0;
-        'loop_: while ({ j } < 10) {
+        'loop_: while (j < 10) {
             'for_body: {
-                if (({ i } % 2) == 0) {
+                if ((i % 2) == 0) {
                     break 'for_body;
                 }
                 out.prefix_inc();
@@ -35,22 +35,22 @@ fn main_0() -> i32 {
     }
     {
         let mut k1: i32 = 0;
-        'loop_: while ({ k1 } < 5) {
+        'loop_: while (k1 < 5) {
             'for_body: {
                 {
                     let mut k2: i32 = 0;
-                    'loop_: while ({ k2 } < 5) {
+                    'loop_: while (k2 < 5) {
                         'for_body: {
                             let mut k3: i32 = 0;
-                            'loop_: while ({ k3 } < 5) {
-                                if (((({ k1 } + { k2 }) + { k3 }) % 2) == 0) {
+                            'loop_: while (k3 < 5) {
+                                if ((((k1 + k2) + k3) % 2) == 0) {
                                     k3.postfix_inc();
                                     continue 'loop_;
                                 }
                                 out.prefix_inc();
                                 k3.postfix_inc();
                             }
-                            if ((({ k1 } + { k2 }) % 2) == 0) {
+                            if (((k1 + k2) % 2) == 0) {
                                 break 'for_body;
                             }
                             out.prefix_inc();
@@ -58,7 +58,7 @@ fn main_0() -> i32 {
                         k2.postfix_inc();
                     }
                 }
-                if (({ k1 } % 2) == 0) {
+                if ((k1 % 2) == 0) {
                     break 'for_body;
                 }
                 out.prefix_inc();
@@ -66,7 +66,7 @@ fn main_0() -> i32 {
             k1.postfix_inc();
         }
     }
-    assert!(({ out } == 81));
+    assert!((out == 81));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

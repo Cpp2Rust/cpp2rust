@@ -15,11 +15,11 @@ pub fn test_1() {
         std::cmp::Ord::cmp(&(1), &(2)),
     )));
     let mut a: i32 = ((libcc2rs::is_lt(({ (*o.borrow()) }))) as i32);
-    assert!(({ a } == 1));
+    assert!((a == 1));
     assert!((({ less_than_zero_0({ (*o.borrow()) },) }) == 1));
     assert!((((libcc2rs::is_lt(({ (*o.borrow()) }))) as i32) == 1));
     let mut d: i64 = ((libcc2rs::is_gt(({ (*o.borrow()) }))) as i64);
-    assert!(({ d } == 0_i64));
+    assert!((d == 0_i64));
 }
 pub fn test_2() {
     let less: Value<libcc2rs::PartialOrdering> =

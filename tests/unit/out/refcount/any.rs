@@ -19,8 +19,8 @@ pub struct Point {
 }
 impl Point {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write({ x });
-        field!(this, y).write({ y });
+        field!(this, x).write(x);
+        field!(this, y).write(y);
     }
 }
 pub fn main() {
@@ -31,7 +31,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Point::constructor_1(__v.as_pointer(), { 3 }, { 4 });
+            Point::constructor_1(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))));
     let _dtor_a =
@@ -51,8 +51,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(!((p).is_null()));
-    assert!(({ p.with(|__s| __s.x) } == 3));
-    assert!(({ p.with(|__s| __s.y) } == 4));
+    assert!((p.with(|__s| __s.x) == 3));
+    assert!((p.with(|__s| __s.y) == 4));
     assert!(
         ({
             let mut __tmp_1 = { (a.as_pointer()) };
@@ -73,7 +73,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Point::constructor_1(__v.as_pointer(), { 5 }, { 6 });
+                Point::constructor_1(__v.as_pointer(), 5, 6);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -82,46 +82,44 @@ fn main_0() -> i32 {
         (*a.borrow_mut()) = Some(__value);
         __ptr
     };
-    assert!(({ q.with(|__s| __s.x) } == 5));
+    assert!((q.with(|__s| __s.x) == 5));
     assert!(
         ({
-            {
-                let mut __tmp_3 = { (a.as_pointer()) };
-                if __tmp_3.is_null() {
-                    Ptr::null()
-                } else {
-                    __tmp_3.with(|__a: &Option<Rc<dyn std::any::Any>>| {
-                        match __a.clone().map(|__r| __r.downcast::<RefCell<Point>>()) {
-                            Some(Ok(__v)) => __v.as_pointer(),
-                            _ => Ptr::null(),
-                        }
-                    })
-                }
+            let mut __tmp_3 = { (a.as_pointer()) };
+            if __tmp_3.is_null() {
+                Ptr::null()
+            } else {
+                __tmp_3.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                    match __a.clone().map(|__r| __r.downcast::<RefCell<Point>>()) {
+                        Some(Ok(__v)) => __v.as_pointer(),
+                        _ => Ptr::null(),
+                    }
+                })
             }
-            .with(|__s| __s.y)
-        } == 6)
+        }
+        .with(|__s| __s.y)
+            == 6)
     );
     let b: Value<Option<Rc<dyn std::any::Any>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new({ 7 })))));
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(7)))));
     let _dtor_b =
         std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
-        ({
-            ({
-                let mut __tmp_4 = { (b.as_pointer()) };
-                if __tmp_4.is_null() {
-                    Ptr::null()
-                } else {
-                    __tmp_4.with(|__a: &Option<Rc<dyn std::any::Any>>| {
-                        match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
-                            Some(Ok(__v)) => __v.as_pointer(),
-                            _ => Ptr::null(),
-                        }
-                    })
-                }
+        (({
+            let mut __tmp_4 = { (b.as_pointer()) };
+            if __tmp_4.is_null() {
+                Ptr::null()
+            } else {
+                __tmp_4.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                    match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
+                        Some(Ok(__v)) => __v.as_pointer(),
+                        _ => Ptr::null(),
+                    }
+                })
             }
-            .read())
-        } == 7)
+        }
+        .read())
+            == 7)
     );
     (*b.borrow_mut()) = None;
     assert!(({ !((*b.borrow()).is_some()) }));

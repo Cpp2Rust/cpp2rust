@@ -32,12 +32,10 @@ fn main_0() -> i32 {
             CxxVector::begin((v1.as_pointer()).bind_lvalue()),
             CxxVector::end((v1.as_pointer()).bind_lvalue()),
         ) {
-            let mut x: i32 = {
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                    .as_pointer()
-                    .read())
-            };
-            sum += { (*x.prefix_inc()) };
+            let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read());
+            sum += (*x.prefix_inc());
         }
     }
     {
@@ -45,12 +43,10 @@ fn main_0() -> i32 {
             CxxVector::begin((v1.as_pointer()).bind_lvalue()),
             CxxVector::end((v1.as_pointer()).bind_lvalue()),
         ) {
-            let mut x: i32 = {
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                    .as_pointer()
-                    .read())
-            };
-            sum += { x };
+            let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read());
+            sum += x;
         }
     }
     {
@@ -72,7 +68,7 @@ fn main_0() -> i32 {
         ) {
             let x: Ptr<i32> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-            sum += { (x.read()) };
+            sum += (x.read());
         }
     }
     object!(v2, CxxVector<Ptr<i32>>, |v2| {
@@ -125,7 +121,7 @@ fn main_0() -> i32 {
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                     .as_pointer()
                     .read());
-            sum += { (p.read()) };
+            sum += (p.read());
         }
     }
     {
@@ -151,10 +147,10 @@ fn main_0() -> i32 {
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                     .as_pointer()
                     .read());
-            sum += { (p.read()) };
+            sum += (p.read());
         }
     }
-    assert!(({ sum } == 168));
+    assert!((sum == 168));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

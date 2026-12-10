@@ -44,17 +44,17 @@ thread_local!(
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {}
 pub fn test_3() {
     (*count_0.with(Value::clone).borrow_mut()).prefix_inc();
-    assert!(({ count_0.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ count_1.with(|rc| *rc.borrow()) } == 0));
-    assert!(({ count_2.with(|rc| *rc.borrow()) } == 0));
+    assert!((count_0.with(|rc| *rc.borrow()) == 1));
+    assert!((count_1.with(|rc| *rc.borrow()) == 0));
+    assert!((count_2.with(|rc| *rc.borrow()) == 0));
     count_1.with(|rc| *rc.borrow_mut() += 2);
-    assert!(({ count_0.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ count_1.with(|rc| *rc.borrow()) } == 2));
-    assert!(({ count_2.with(|rc| *rc.borrow()) } == 0));
+    assert!((count_0.with(|rc| *rc.borrow()) == 1));
+    assert!((count_1.with(|rc| *rc.borrow()) == 2));
+    assert!((count_2.with(|rc| *rc.borrow()) == 0));
     count_2.with(|rc| *rc.borrow_mut() += 3);
-    assert!(({ count_0.with(|rc| *rc.borrow()) } == 1));
-    assert!(({ count_1.with(|rc| *rc.borrow()) } == 2));
-    assert!(({ count_2.with(|rc| *rc.borrow()) } == 3));
+    assert!((count_0.with(|rc| *rc.borrow()) == 1));
+    assert!((count_1.with(|rc| *rc.borrow()) == 2));
+    assert!((count_2.with(|rc| *rc.borrow()) == 3));
 }
 pub fn main() {
     __cpp2rust_init_globals();

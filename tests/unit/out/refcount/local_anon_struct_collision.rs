@@ -10,7 +10,7 @@ pub fn first_0() -> i32 {
     let mut p: anon_1 = <anon_1>::default();
     p.x = 1;
     p.y = 2;
-    return ({ p.x } + { p.y });
+    return (p.x + p.y);
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
@@ -24,7 +24,7 @@ pub fn second_2() -> i32 {
     let mut q: anon_3 = <anon_3>::default();
     q.a = 10_i64;
     q.b = 20_i64;
-    return (({ q.a } + { q.b }) as i32);
+    return ((q.a + q.b) as i32);
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]

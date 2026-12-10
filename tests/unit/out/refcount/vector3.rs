@@ -72,12 +72,11 @@ fn main_0() -> i32 {
                     CxxVector::begin(((v2).clone()).bind_lvalue()),
                     CxxVector::end(((v2).clone()).bind_lvalue()),
                 ) {
-                    let mut i: i32 = {
+                    let mut i: i32 =
                         (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer()
-                            .read())
-                    };
-                    printf!(b"%d\n", ({ i } + 3));
+                            .read());
+                    printf!(b"%d\n", (i + 3));
                 }
             }
         }
@@ -102,12 +101,11 @@ fn main_0() -> i32 {
                     CxxVector::begin((v2.as_pointer()).bind_lvalue()),
                     CxxVector::end((v2.as_pointer()).bind_lvalue()),
                 ) {
-                    let mut i: i32 = {
+                    let mut i: i32 =
                         (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
                             .as_pointer()
-                            .read())
-                    };
-                    printf!(b"%d\n", { i });
+                            .read());
+                    printf!(b"%d\n", i);
                 }
             }
         }

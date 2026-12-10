@@ -16,14 +16,11 @@ pub struct Pair {
     pub x2: *mut i32,
 }
 pub unsafe fn mkPair_0(x1: *mut i32, x2: *mut i32) -> Pair {
-    return Pair {
-        x1: { x1 },
-        x2: { x2 },
-    };
+    return Pair { x1: x1, x2: x2 };
 }
 pub unsafe fn fill_1(arr: *mut Option<Box<[*mut i32]>>, n1: *mut i32) {
-    let mut n2: i32 = { (*n1) };
-    let mut pair: Pair = mkPair_0({ n1 }, &mut n2);
+    let mut n2: i32 = (*n1);
+    let mut pair: Pair = mkPair_0(n1, &mut n2);
     (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
@@ -37,22 +34,19 @@ pub unsafe fn any_2(arr: *mut Option<Box<[*mut i32]>>, n1: *mut i32) -> bool {
     let mut out: bool = false;
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < ({ (*n1) })) {
+        'loop_: while ((i) < (*n1)) {
             'for_body: {
-                out = ({ out })
-                    || (({
-                        (*{
-                            (*(*arr)
-                                .as_deref()
-                                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
-                                .add(({ i } as usize)))
-                        })
-                    }) == (0));
+                out = (out)
+                    || ((*(*(*arr)
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
+                        .add((i as usize))))
+                        == (0));
             }
             i.prefix_inc();
         }
     }
-    return { out };
+    return out;
 }
 pub fn main() {
     unsafe {
@@ -63,7 +57,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 2;
     let mut arr: Option<Box<[*mut i32]>> = Some(
-        (0..({ n } as usize))
+        (0..(n as usize))
             .map(|_| std::ptr::null_mut())
             .collect::<Box<[_]>>(),
     );

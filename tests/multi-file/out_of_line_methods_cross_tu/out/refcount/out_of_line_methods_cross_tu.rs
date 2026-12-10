@@ -17,7 +17,7 @@ pub struct S {
 }
 impl S {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.v) };
+        return this.with(|__s| __s.v);
     }
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible)]
@@ -63,7 +63,7 @@ pub struct Pair {
     pub second: i32,
 }
 pub fn pair_diff_0(mut p: Ptr<Pair>) -> i32 {
-    return ({ { p.with(|__s| __s.first) } } - { { p.with(|__s| __s.second) } });
+    return ({ p.with(|__s| __s.first) } - { p.with(|__s| __s.second) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -77,12 +77,12 @@ fn main_0() -> i32 {
     assert!((({ S::add(s.as_pointer(), 2,) }) == 6));
     object!(m, M::constructor_1(2));
     object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
-    assert!(({ { (*n.borrow()).v } } == 2));
+    assert!(({ (*n.borrow()).v } == 2));
     object!(c, M::constructor_3(LvalueRef::bind(n.as_pointer())));
-    assert!(({ { (*c.borrow()).v } } == 3));
+    assert!(({ (*c.borrow()).v } == 3));
     assert!((({ move_m_1(5,) }) == 5));
     object!(d, D::constructor_1());
-    assert!(({ { (*d.borrow()).n } } == 0) && (({ (*d.borrow()).p.clone() }).is_null()));
+    assert!(({ (*d.borrow()).n } == 0) && (({ (*d.borrow()).p.clone() }).is_null()));
     object!(derived, Derived::constructor_1(3));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
@@ -96,20 +96,20 @@ fn main_0() -> i32 {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
-        field!(this, v).write({ x });
+        field!(this, v).write(x);
     }
 }
 impl M {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
-        field!(this, v).write({ x });
+        field!(this, v).write(x);
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: RvalueRef<M>) {
         let _a0 = _a0.as_pointer();
-        field!(this, v).write({ { (*_a0.upgrade().deref()).v } });
+        field!(this, v).write({ (*_a0.upgrade().deref()).v });
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
         let o = o.as_pointer();
-        field!(this, v).write(({ o.with(|__s| __s.v) } + 1));
+        field!(this, v).write((o.with(|__s| __s.v) + 1));
     }
 }
 impl D {
@@ -120,7 +120,7 @@ impl D {
 }
 impl Derived {
     pub fn constructor_1(this: Ptr<Self>, mut factor: i32) {
-        field!(this, factor).write({ factor });
+        field!(this, factor).write(factor);
     }
 }
 impl S {}
@@ -129,15 +129,15 @@ impl Destructible for S {
 }
 impl S {
     pub fn set(this: Ptr<Self>, mut x: i32) {
-        field!(this, v).write({ x });
+        field!(this, v).write(x);
     }
 }
 impl S {
     pub fn add(this: Ptr<Self>, mut x: i32) -> i32 {
         {
-            field!(this, v).with_mut(|__v| *__v = *__v + { x })
+            field!(this, v).with_mut(|__v| *__v = *__v + x)
         };
-        return { this.with(|__s| __s.v) };
+        return this.with(|__s| __s.v);
     }
 }
 impl M {}
@@ -148,13 +148,13 @@ impl Destructible for D {
     fn destroy(this: Ptr<Self>) {}
 }
 pub fn move_m_1(mut x: i32) -> i32 {
-    object!(m, M::constructor_1({ x }));
+    object!(m, M::constructor_1(x));
     object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
-    return { { (*n.borrow()).v } };
+    return { (*n.borrow()).v };
 }
 impl Derived {}
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
-    return ({ { p.with(|__s| __s.first) } } + { { p.with(|__s| __s.second) } });
+    return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
 }
 impl Constructor<()> for D {
     fn constructor(this: Ptr<Self>, _: ()) {
@@ -173,7 +173,7 @@ impl Constructor<(RvalueRef<Self>,)> for M {
 }
 impl Base for Derived {
     fn apply(&mut self, mut x: i32) -> i32 {
-        return ({ { self.factor } } * { x });
+        return ({ self.factor } * x);
     }
 }
 pub fn __cpp2rust_init_globals() {}

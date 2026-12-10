@@ -21,9 +21,11 @@ pub struct Element {
 }
 impl Destructible for Element {
     fn destroy(this: Ptr<Self>) {
-        printf!(b"%ld:%ld ", { this.with(|__s| __s.id) }, {
+        printf!(
+            b"%ld:%ld ",
+            this.with(|__s| __s.id),
             this.with(|__s| __s.value)
-        });
+        );
     }
 }
 pub fn main() {

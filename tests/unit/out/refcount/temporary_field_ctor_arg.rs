@@ -48,9 +48,9 @@ pub struct H {
 impl H {
     pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = values.as_pointer();
-        field!(this, last).write({
-            (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read())
-        });
+        field!(this, last).write(
+            (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read()),
+        );
     }
 }
 pub fn main() {
@@ -69,7 +69,7 @@ fn main_0() -> i32 {
             ),
         )
     });
-    printf!(b"%d\n", { { (*h.borrow()).last } });
+    printf!(b"%d\n", { (*h.borrow()).last });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

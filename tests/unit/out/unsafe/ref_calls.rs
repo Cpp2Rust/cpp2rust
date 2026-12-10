@@ -11,7 +11,7 @@ pub unsafe fn bar_0() -> i32 {
     return 1;
 }
 pub unsafe fn foo_1(x: *mut i32) -> *mut i32 {
-    return { x };
+    return x;
 }
 pub fn main() {
     unsafe {
@@ -21,13 +21,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 5;
-    let mut y: i32 = { (*foo_1(&mut x)) };
+    let mut y: i32 = (*foo_1(&mut x));
     let z: *mut i32 = foo_1(&mut x);
-    assert!(
-        ((((({ (*foo_1(&mut x,)) }) + ({ (*foo_1(&mut y,)) })) + ({ (*foo_1({ z },)) }))
-            + (bar_0()))
-            == (16))
-    );
+    assert!((((((*foo_1(&mut x,)) + (*foo_1(&mut y,))) + (*foo_1(z,))) + (bar_0())) == (16)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

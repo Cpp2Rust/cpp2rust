@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0(mut single: *mut i32) {
     {
-        let __p = { single };
+        let __p = single;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }
@@ -24,7 +24,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: *mut i32 =
         Box::leak((0..10_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
-    foo_0({ x });
+    foo_0(x);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

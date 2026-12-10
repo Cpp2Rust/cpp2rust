@@ -16,7 +16,7 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
 }
 impl p38_insert_range_by_conversion_function_Ratio {
     pub unsafe fn to_i32(this: *const Self) -> i32 {
-        return { (*this).num };
+        return (*this).num;
     }
 }
 operators!(
@@ -75,8 +75,8 @@ pub unsafe fn test_0() {
         },
     );
     assert!(
-        (({ (*CxxVector::element((&mut longs).bind_lvalue(), 0_usize)) }) == (1_i64))
-            && (({ (*CxxVector::element((&mut longs).bind_lvalue(), 1_usize)) }) == (2_i64))
+        ((*CxxVector::element((&mut longs).bind_lvalue(), 0_usize)) == (1_i64))
+            && ((*CxxVector::element((&mut longs).bind_lvalue(), 1_usize)) == (2_i64))
     );
 }
 #[repr(C)]
@@ -88,10 +88,10 @@ pub struct p38_insert_range_best_conversion_function_Level {
 }
 impl p38_insert_range_best_conversion_function_Level {
     pub unsafe fn to_i16(this: *const Self) -> i16 {
-        return ({ (*this).raw_ } as i16);
+        return ((*this).raw_ as i16);
     }
     pub unsafe fn to_i64(this: *const Self) -> i64 {
-        return (({ (*this).raw_ } as i64) * (100_i64));
+        return (((*this).raw_ as i64) * (100_i64));
     }
 }
 pub unsafe fn test_1() {
@@ -123,8 +123,8 @@ pub unsafe fn test_1() {
         },
     );
     assert!(
-        (({ (*CxxVector::element((&mut ints).bind_lvalue(), 0_usize)) }) == (3))
-            && (({ (*CxxVector::element((&mut ints).bind_lvalue(), 1_usize)) }) == (4))
+        ((*CxxVector::element((&mut ints).bind_lvalue(), 0_usize)) == (3))
+            && ((*CxxVector::element((&mut ints).bind_lvalue(), 1_usize)) == (4))
     );
 }
 pub fn main() {

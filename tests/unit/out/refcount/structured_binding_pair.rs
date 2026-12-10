@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn make_std_pair_0(__return: Ptr<(Value<i32>, Value<bool>)>, mut x: i32) {
-    __return.write((Rc::new(RefCell::new(x)), Rc::new(RefCell::new(({ x } > 0)))));
+    __return.write((Rc::new(RefCell::new(x)), Rc::new(RefCell::new((x > 0)))));
     return;
 }
 pub fn main() {
@@ -20,8 +20,8 @@ fn main_0() -> i32 {
     }));
     let value: Ptr<i32> = ({ (*__decomp_1.borrow()).get_value::<0>().as_pointer() });
     let positive: Ptr<bool> = ({ (*__decomp_1.borrow()).get_value::<1>().as_pointer() });
-    assert!(({ (value.read()) } == 5));
-    assert!(({ (positive.read()) } as bool));
+    assert!(((value.read()) == 5));
+    assert!(((positive.read()) as bool));
     let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new(2)),
@@ -39,9 +39,9 @@ fn main_0() -> i32 {
     let a: Ptr<i32> = ({ (*__decomp_2.borrow()).get_value::<0>().as_pointer() });
     let b: Ptr<i32> = ({ (*__decomp_2.borrow()).get_value::<1>().as_pointer() });
     a.write(10);
-    assert!(({ (a.read()) } == 10));
-    assert!(({ (b.read()) } == 2));
-    assert!(({ ({ (*(*p.borrow()).0.borrow()) } == 1) }));
+    assert!(((a.read()) == 10));
+    assert!(((b.read()) == 2));
+    assert!(({ ((*(*p.borrow()).0.borrow()) == 1) }));
     let __decomp_3: Ptr<(Value<i32>, Value<i32>)> = p.as_pointer();
     let x: Ptr<i32> = ({
         (*__decomp_3.upgrade().deref())
@@ -57,8 +57,8 @@ fn main_0() -> i32 {
     {
         y.with_mut(|__v| *__v = *__v + 4)
     };
-    assert!(({ ({ (*(*p.borrow()).0.borrow()) } == 3) }));
-    assert!(({ ({ (*(*p.borrow()).1.borrow()) } == 6) }));
+    assert!(({ ((*(*p.borrow()).0.borrow()) == 3) }));
+    assert!(({ ((*(*p.borrow()).1.borrow()) == 6) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

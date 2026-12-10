@@ -47,7 +47,7 @@ fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let out: Value<Vec<i8>> = Rc::new(RefCell::new(
         match (({ receiver_0(s.as_pointer(), calls.as_pointer()) }), {
-            ({ (*calls.borrow()) } as usize)
+            ((*calls.borrow()) as usize)
         }) {
             (__tmp_0, mut __tmp_1) => __tmp_0.with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
     ));
     let _dtor_out =
         std::mem::DropGuard::new(out.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    printf!(b"receiver: %s %d\n", out.decay(), { (*calls.borrow()) });
+    printf!(b"receiver: %s %d\n", out.decay(), (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
     {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -78,7 +78,7 @@ fn main_0() -> i32 {
             });
         }
     };
-    printf!(b"temporary: %s %d\n", out.decay(), { (*calls.borrow()) });
+    printf!(b"temporary: %s %d\n", out.decay(), (*calls.borrow()));
     {
         (*out.borrow_mut()) = {
             let mut __tmp_3 = {
@@ -237,7 +237,7 @@ fn main_0() -> i32 {
                 },
             );
     };
-    printf!(b"element: %s %zu\n", out.decay(), { index });
+    printf!(b"element: %s %zu\n", out.decay(), index);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

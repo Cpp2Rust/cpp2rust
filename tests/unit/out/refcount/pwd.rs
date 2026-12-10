@@ -18,7 +18,7 @@ pub fn test_getpwuid_0() {
         }
     };
     assert!((!((pw).is_null())));
-    assert!(({ { pw.with(|__s| __s.pw_uid) } } == { nix::unistd::geteuid().as_raw() }));
+    assert!(({ pw.with(|__s| __s.pw_uid) } == { nix::unistd::geteuid().as_raw() }));
     assert!(
         (pw.with(|__s| __s.pw_name.clone())
             .to_c_string_iterator()
@@ -41,7 +41,7 @@ pub fn test_getpwuid_missing_1() {
         }
     };
     assert!(((pw).is_null()));
-    assert!(({ (libcc2rs::cpp2rust_errno().read()) } == 0));
+    assert!(((libcc2rs::cpp2rust_errno().read()) == 0));
 }
 pub fn test_getpwuid_r_2() {
     let pw: Value<libcc2rs::Passwd> = Rc::new(RefCell::new(Default::default()));
@@ -95,7 +95,7 @@ pub fn test_getpwuid_r_2() {
         } == 0)
     );
     assert!(({ ({ (*result.borrow()).clone() } == { (pw.as_pointer()) }) }));
-    assert!(({ { (*pw.borrow()).pw_uid } } == nix::unistd::geteuid().as_raw()));
+    assert!(({ (*pw.borrow()).pw_uid } == nix::unistd::geteuid().as_raw()));
     assert!(
         ({ (*pw.borrow()).pw_name.clone() }
             .to_c_string_iterator()

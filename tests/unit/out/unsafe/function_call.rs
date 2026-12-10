@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn function_0(mut y: i32, mut z: i32) -> i32 {
     let mut x: i32 = 5;
-    return ((({ x }) + ({ y })) + ({ z }));
+    return (((x) + (y)) + (z));
 }
 pub fn main() {
     unsafe {
@@ -19,7 +19,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut y: i32 = function_0(10, 1);
-    assert!((({ y }) == (16)));
+    assert!(((y) == (16)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

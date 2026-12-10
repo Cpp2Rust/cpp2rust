@@ -11,10 +11,10 @@ pub unsafe fn switch_in_loop_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < ({ n })) {
+        'loop_: while ((i) < (n)) {
             'for_body: {
                 'switch: {
-                    match { (({ i }) % (3)) } {
+                    match { ((i) % (3)) } {
                         __v if __v == 0 => {
                             r += 1;
                             break 'switch;
@@ -34,7 +34,7 @@ pub unsafe fn switch_in_loop_0(mut n: i32) -> i32 {
             i.prefix_inc();
         }
     }
-    return { r };
+    return r;
 }
 pub fn main() {
     unsafe {

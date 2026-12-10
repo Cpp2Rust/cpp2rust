@@ -26,8 +26,8 @@ pub fn test_0() {
         p1_null_distinct_from_first_member_HasTwoInts,
         second
     ) as isize);
-    assert!(({ first_pm } != { null_pm }));
-    assert!(({ second_pm } != { null_pm }));
+    assert!((first_pm != null_pm));
+    assert!((second_pm != null_pm));
 }
 pub fn main() {
     __cpp2rust_init_globals();

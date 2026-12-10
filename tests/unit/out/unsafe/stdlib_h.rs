@@ -28,14 +28,9 @@ pub unsafe fn test_realpath_1() {
         (c"/".as_ptr().cast_mut()).cast_const(),
         std::ptr::null_mut(),
     );
-    assert!((!(({ p }).is_null())));
-    assert!(
-        ((libc::strcmp(
-            ({ p }).cast_const(),
-            (c"/".as_ptr().cast_mut()).cast_const()
-        )) == (0))
-    );
-    c_free(({ p } as *mut ::libc::c_void));
+    assert!((!((p).is_null())));
+    assert!(((libc::strcmp((p).cast_const(), (c"/".as_ptr().cast_mut()).cast_const())) == (0)));
+    c_free((p as *mut ::libc::c_void));
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     assert!(
         ((libc::realpath(
@@ -44,7 +39,7 @@ pub unsafe fn test_realpath_1() {
         ))
         .is_null())
     );
-    assert!((({ (*libcc2rs::cpp2rust_errno_unsafe()) }) == (libc::ENOENT)));
+    assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ENOENT)));
 }
 pub fn main() {
     unsafe {

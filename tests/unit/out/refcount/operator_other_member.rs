@@ -13,7 +13,7 @@ use std::rc::{Rc, Weak};
 pub struct Static {}
 impl Static {
     pub fn operator_call(mut a: i32, mut b: i32) -> i32 {
-        return ({ a } * { b });
+        return (a * b);
     }
 }
 #[derive(TypeTraits)]
@@ -26,24 +26,24 @@ pub struct S {
 }
 impl S {
     pub fn operator_call_1(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.v) };
+        return this.with(|__s| __s.v);
     }
     pub fn operator_call_2(this: Ptr<Self>, mut a: i32) -> i32 {
-        return ({ this.with(|__s| __s.v) } + { a });
+        return (this.with(|__s| __s.v) + a);
     }
     pub fn operator_call_3(this: Ptr<Self>, mut a: i32, mut b: i32) -> i32 {
-        return (({ this.with(|__s| __s.v) } + { a }) + { b });
+        return ((this.with(|__s| __s.v) + a) + b);
     }
     pub fn operator_comma(this: Ptr<Self>, o: Ptr<S>) -> S {
         return S {
-            v: ({ ({ this.with(|__s| __s.v) } * 10) } + { { o.with(|__s| __s.v) } }),
+            v: ({ (this.with(|__s| __s.v) * 10) } + { o.with(|__s| __s.v) }),
         };
     }
     pub fn to_i32(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.v) };
+        return this.with(|__s| __s.v);
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
-        return ({ this.with(|__s| __s.v) } != 0);
+        return (this.with(|__s| __s.v) != 0);
     }
 }
 operators!(
@@ -78,9 +78,9 @@ fn main_0() -> i32 {
     assert!((({ S::operator_call_1(s.as_pointer(),) }) == 3));
     assert!((({ S::operator_call_2(s.as_pointer(), 1,) }) == 4));
     assert!((({ S::operator_call_3(s.as_pointer(), 1, 2,) }) == 6));
-    assert!(({ { ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }).v } } == 34));
+    assert!(({ ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }).v } == 34));
     let mut i: i32 = ({ S::to_i32(s.as_pointer()) });
-    assert!(({ i } == 3));
+    assert!((i == 3));
     assert!(((({ S::to_i32(s.as_pointer(),) }) + 1) == 4));
     if ({ S::to_bool(s.as_pointer()) }) {
         assert!(({ S::to_bool(s.as_pointer(),) }));

@@ -28,7 +28,7 @@ unsafe fn main_0() -> i32 {
             let base: *mut i32 = &mut base;
         },
         |mut x: i32| -> i32 {
-            return (({ x }) + ({ (*base) }));
+            return ((x) + (*base));
         }
     );
     assert!(((add_base.call(5,)) == (15)));
@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
             let s: *mut S = &mut s;
         },
         || -> i32 {
-            return (({ (*s).x }) + ({ (*s).y }));
+            return (((*s).x) + ((*s).y));
         }
     );
     assert!(((sum.call()) == (3)));
@@ -57,43 +57,43 @@ unsafe fn main_0() -> i32 {
     );
     bump.call();
     bump.call();
-    assert!((({ counter }) == (2)));
+    assert!(((counter) == (2)));
     let mut arr: [u16; 4] = [3_u16, 1_u16, 2_u16, 0_u16];
     let mut swap: FnPtr<fn(usize, usize)> = lambda!(
         {
             let arr: *mut [u16; 4] = &mut arr;
         },
         |mut i: usize, mut j: usize| {
-            let mut t: u16 = { (*arr)[({ j })] };
-            (*arr)[({ j })] = { (*arr)[({ i })] };
-            (*arr)[({ i })] = { t };
+            let mut t: u16 = (*arr)[(j)];
+            (*arr)[(j)] = (*arr)[(i)];
+            (*arr)[(i)] = t;
         }
     );
     swap.call(0_usize, 3_usize);
-    assert!((({ arr[(0) as usize] } as i32) == (0)));
-    assert!((({ arr[(3) as usize] } as i32) == (3)));
+    assert!(((arr[(0) as usize] as i32) == (0)));
+    assert!(((arr[(3) as usize] as i32) == (3)));
     let mut total: i32 = 0;
     let mut add: FnPtr<fn(i32)> = lambda!(
         {
             let t: *mut i32 = &mut total;
         },
         |mut x: i32| {
-            (*t) += { x };
+            (*t) += x;
         }
     );
     add.call(2);
     add.call(3);
-    assert!((({ total }) == (5)));
+    assert!(((total) == (5)));
     let mut set_y: FnPtr<fn(i32)> = lambda!(
         {
             let y: *mut i32 = &mut s.y;
         },
         |mut v: i32| {
-            (*y) = { v };
+            (*y) = v;
         }
     );
     set_y.call(9);
-    assert!((({ s.y }) == (9)));
+    assert!(((s.y) == (9)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

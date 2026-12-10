@@ -41,11 +41,9 @@ fn main_0() -> i32 {
             CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
             CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
         ) {
-            let mut e: i32 = {
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                    .as_pointer()
-                    .read())
-            };
+            let mut e: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read());
             (*s.borrow_mut()).a.postfix_inc();
         }
     }

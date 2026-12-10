@@ -14,7 +14,7 @@ use std::rc::Rc;
 pub struct Static {}
 impl Static {
     pub unsafe fn operator_call(mut a: i32, mut b: i32) -> i32 {
-        return (({ a }) * ({ b }));
+        return ((a) * (b));
     }
 }
 #[repr(C)]
@@ -26,24 +26,24 @@ pub struct S {
 }
 impl S {
     pub unsafe fn operator_call_1(this: *const Self) -> i32 {
-        return { (*this).v };
+        return (*this).v;
     }
     pub unsafe fn operator_call_2(this: *const Self, mut a: i32) -> i32 {
-        return (({ (*this).v }) + ({ a }));
+        return (((*this).v) + (a));
     }
     pub unsafe fn operator_call_3(this: *const Self, mut a: i32, mut b: i32) -> i32 {
-        return ((({ (*this).v }) + ({ a })) + ({ b }));
+        return ((((*this).v) + (a)) + (b));
     }
     pub unsafe fn operator_comma(this: *const Self, o: *const S) -> S {
         return S {
-            v: ((({ (*this).v }) * (10)) + ({ (*o).v })),
+            v: ((((*this).v) * (10)) + ((*o).v)),
         };
     }
     pub unsafe fn to_i32(this: *const Self) -> i32 {
-        return { (*this).v };
+        return (*this).v;
     }
     pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (({ (*this).v }) != (0));
+        return (((*this).v) != (0));
     }
 }
 operators!(
@@ -60,7 +60,7 @@ operators!(
         |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) <= (S::to_i32(&raw const (*__rhs),))) },
     is_greater_equal =
         |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) >= (S::to_i32(&raw const (*__rhs),))) },
-    comma = |__lhs, __rhs| -> S { S::operator_comma(&raw const (*__lhs), { __rhs },) },
+    comma = |__lhs, __rhs| -> S { S::operator_comma(&raw const (*__lhs), __rhs,) },
 );
 pub fn main() {
     unsafe {
@@ -74,9 +74,9 @@ unsafe fn main_0() -> i32 {
     assert!(((S::operator_call_1(&raw const s,)) == (3)));
     assert!(((S::operator_call_2(&raw const s, 1,)) == (4)));
     assert!(((S::operator_call_3(&raw const s, 1, 2,)) == (6)));
-    assert!((({ (S::operator_comma(&raw const s, &t,)).v }) == (34)));
+    assert!((((S::operator_comma(&raw const s, &t,)).v) == (34)));
     let mut i: i32 = S::to_i32(&raw const s);
-    assert!((({ i }) == (3)));
+    assert!(((i) == (3)));
     assert!((((S::to_i32(&raw const s,)) + (1)) == (4)));
     if S::to_bool(&raw const s) {
         assert!(S::to_bool(&raw const s,));

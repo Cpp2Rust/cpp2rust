@@ -16,85 +16,85 @@ pub struct S {
 }
 impl S {
     pub fn operator_add_1(this: Ptr<Self>, mut a: i32) -> i32 {
-        return ({ this.with(|__s| __s.v) } + { a });
+        return (this.with(|__s| __s.v) + a);
     }
     pub fn operator_add_2(this: Ptr<Self>, mut a: i32) -> i32 {
-        return (({ this.with(|__s| __s.v) } + { a }) + 1);
+        return ((this.with(|__s| __s.v) + a) + 1);
     }
     pub fn operator_add_3(this: Ptr<Self>, mut a: i32) -> i32 {
-        return (({ this.with(|__s| __s.v) } + { a }) + 2);
+        return ((this.with(|__s| __s.v) + a) + 2);
     }
     pub fn operator_sub_4(this: Ptr<Self>, mut a: i32) -> i32 {
-        return ({ this.with(|__s| __s.v) } - { a });
+        return (this.with(|__s| __s.v) - a);
     }
     pub fn operator_sub_5(this: Ptr<Self>, mut a: i32) -> i32 {
-        return (({ this.with(|__s| __s.v) } - { a }) - 1);
+        return ((this.with(|__s| __s.v) - a) - 1);
     }
     pub fn operator_mul_6(this: Ptr<Self>, mut a: i32) -> i32 {
-        return ({ this.with(|__s| __s.v) } * { a });
+        return (this.with(|__s| __s.v) * a);
     }
     pub fn operator_mul_7(this: Ptr<Self>, mut a: i32) -> i32 {
-        return (({ this.with(|__s| __s.v) } * { a }) * 2);
+        return ((this.with(|__s| __s.v) * a) * 2);
     }
     pub fn operator_index_8(this: Ptr<Self>, mut i: i32) -> i32 {
-        return ({ this.with(|__s| __s.v) } + { i });
+        return (this.with(|__s| __s.v) + i);
     }
     pub fn operator_index_9(this: Ptr<Self>, mut i: i32) -> i32 {
-        return (({ this.with(|__s| __s.v) } + { i }) + 100);
+        return ((this.with(|__s| __s.v) + i) + 100);
     }
 }
 operators!(
     S,
     i32,
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_mul_6((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_mul_6((__lhs).clone(), (__rhs.read())) }));
     },
     addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_add_2((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_add_2((__lhs).clone(), (__rhs.read())) }));
     },
     subscripting =
-        |__lhs, __rhs| -> i32 { ({ S::operator_index_9((__lhs).clone(), { (__rhs.read()) },) }) },
+        |__lhs, __rhs| -> i32 { ({ S::operator_index_9((__lhs).clone(), (__rhs.read()),) }) },
 );
 operators!(
     S,
     i32,
     multiplication = |__return, __lhs: RvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_mul_7((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_mul_7((__lhs).clone(), (__rhs.read())) }));
     },
 );
 operators!(
     S,
     i32,
     addition = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_add_1((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_add_1((__lhs).clone(), (__rhs.read())) }));
     },
 );
 operators!(
     S,
     i32,
     addition = |__return, __lhs: LvalueRef<Volatile<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_add_3((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_add_3((__lhs).clone(), (__rhs.read())) }));
     },
 );
 operators!(
     S,
     i32,
     subtraction = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_sub_4((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_sub_4((__lhs).clone(), (__rhs.read())) }));
     },
 );
 operators!(
     S,
     i32,
     subtraction = |__return, __lhs: RvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_sub_5((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_sub_5((__lhs).clone(), (__rhs.read())) }));
     },
 );
 operators!(
     S,
     i32,
     subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        ({ S::operator_index_8((__lhs).clone(), { (__rhs.read()) }) })
+        ({ S::operator_index_8((__lhs).clone(), (__rhs.read())) })
     },
 );
 pub fn main() {

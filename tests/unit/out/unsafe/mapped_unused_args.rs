@@ -8,12 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn bump_0(mut calls: *mut i32, mut delta: i32) -> i32 {
-    (*{ calls }) += { delta };
-    return { (*{ calls }) };
+    (*calls) += delta;
+    return (*calls);
 }
 pub unsafe fn pick_1(a: *mut [i32; 1], mut calls: *mut i32) -> *mut [i32; 1] {
-    (*{ calls }).prefix_inc();
-    return { a };
+    (*calls).prefix_inc();
+    return a;
 }
 pub static mut global_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut global_array_3: std::cell::LazyCell<[i32; 1]> =
@@ -28,16 +28,16 @@ pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::
     }
 });
 pub unsafe fn make_array_6(__return: *mut [i32; 3], mut calls: *mut i32) {
-    (*{ calls }).prefix_inc();
+    (*calls).prefix_inc();
     __return.write([1, 2, 3]);
     return;
 }
 pub unsafe fn tag_7(mut calls: *mut i32) -> *const libc::c_char {
-    (*{ calls }).prefix_inc();
+    (*calls).prefix_inc();
     return c"".as_ptr();
 }
 pub unsafe fn read_calls_8(mut calls: *mut i32) -> i32 {
-    return if false { 1 } else { { (*{ calls }) } };
+    return if false { 1 } else { (*calls) };
 }
 pub fn main() {
     unsafe {
@@ -46,11 +46,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut size: usize = { (*std::cell::LazyCell::force_mut(&mut *&raw mut global_size_5)) };
+    let mut size: usize = (*std::cell::LazyCell::force_mut(&mut *&raw mut global_size_5));
     libc::printf(
         c"global n=%zu calls=%d\n".as_ptr() as *const libc::c_char,
-        ({ size }),
-        ({ (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_2)) }),
+        (size),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_2)),
     );
     let mut a: [i32; 1] = std::array::from_fn::<_, 1, _>(|_| 0_i32);
     let mut calls: i32 = 0;
@@ -59,8 +59,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"array n=%zu calls=%d\n".as_ptr() as *const libc::c_char,
-        ({ n }),
-        ({ calls }),
+        (n),
+        (calls),
     );
     calls = 0;
     let mut result: i64 = {
@@ -70,8 +70,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"order value=%ld calls=%d\n".as_ptr() as *const libc::c_char,
-        ({ result }),
-        ({ calls }),
+        (result),
+        (calls),
     );
     calls = 0;
     {
@@ -86,8 +86,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"temporary n=%zu calls=%d\n".as_ptr() as *const libc::c_char,
-        ({ n }),
-        ({ calls }),
+        (n),
+        (calls),
     );
     calls = 0;
     let mut nan: f32 = {
@@ -96,8 +96,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"pointer nan=%d calls=%d\n".as_ptr() as *const libc::c_char,
-        ((({ nan }) != ({ nan })) as i32),
-        ({ calls }),
+        (((nan) != (nan)) as i32),
+        (calls),
     );
     calls = 2;
     result = {
@@ -107,8 +107,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"snapshot value=%ld state=%d\n".as_ptr() as *const libc::c_char,
-        ({ result }),
-        ({ calls }),
+        (result),
+        (calls),
     );
     calls = 0;
     result = 1_i64;
@@ -116,8 +116,8 @@ unsafe fn main_0() -> i32 {
         c"pure n=%zu value=%ld folded=%ld calls=%d\n".as_ptr() as *const libc::c_char,
         (1),
         (10_i64),
-        ({ result }),
-        ({ calls }),
+        (result),
+        (calls),
     );
     0
 }

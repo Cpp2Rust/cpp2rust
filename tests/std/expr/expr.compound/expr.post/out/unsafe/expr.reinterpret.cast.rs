@@ -11,11 +11,11 @@ pub unsafe fn test_0() {
     let mut value: i32 = 5;
     let mut ptr: *mut i32 = (&mut value as *mut i32);
     let mut ptr_ptr: *mut *mut i32 = (&mut ptr as *mut *mut i32);
-    let mut converted: *const *const i32 = ({ ptr_ptr } as *const *const i32);
-    assert!((({ converted }) == ({ ptr_ptr } as *const *const i32)));
-    assert!((({ (*{ converted }) }) == (({ ptr }).cast_const())));
+    let mut converted: *const *const i32 = (ptr_ptr as *const *const i32);
+    assert!(((converted) == (ptr_ptr as *const *const i32)));
+    assert!(((*converted) == ((ptr).cast_const())));
     value = 7;
-    assert!((({ (*{ (*{ converted }) }) }) == (7)));
+    assert!(((*(*converted)) == (7)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -34,8 +34,8 @@ pub struct p10_null_converts_to_null_HasChar {
 }
 pub unsafe fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::null();
-    let mut converted: DataMemberPointer = { pm };
-    assert!(({ converted }).is_null());
+    let mut converted: DataMemberPointer = pm;
+    assert!((converted).is_null());
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -57,9 +57,9 @@ pub unsafe fn test_2() {
         p10_2_data_member_round_trip_HasTwoInts,
         second
     ) as isize);
-    let mut back: DataMemberPointer = { converted };
+    let mut back: DataMemberPointer = converted;
     assert!(
-        (({ back })
+        ((back)
             == (DataMemberPointer::from_offset(::std::mem::offset_of!(
                 p10_2_data_member_round_trip_HasTwoInts,
                 second
@@ -71,11 +71,10 @@ pub unsafe fn test_2() {
             second: 4,
         };
     assert!(
-        (({
-            (*(&mut obj as *mut p10_2_data_member_round_trip_HasTwoInts)
-                .wrapping_byte_offset(({ back }).offset())
-                .cast::<i32>())
-        }) == (4))
+        ((*(&mut obj as *mut p10_2_data_member_round_trip_HasTwoInts)
+            .wrapping_byte_offset((back).offset())
+            .cast::<i32>())
+            == (4))
     );
 }
 pub fn main() {

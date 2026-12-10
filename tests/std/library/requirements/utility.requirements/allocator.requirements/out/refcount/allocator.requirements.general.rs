@@ -39,7 +39,7 @@ pub fn operator_eq_0(
     a: Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>,
     b: Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>,
 ) -> bool {
-    return ({ { a.with(|__s| __s.id) } } == { { b.with(|__s| __s.id) } });
+    return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
 }
 pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
@@ -60,12 +60,13 @@ pub fn test_1() {
         (m.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ({
-            (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-                (__tmp_2,) => ({ (*n.borrow_mut()).subscript_move(__tmp_2, || 0_i32) }),
+        ((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+            (__tmp_2,) => {
+                ({ (*n.borrow_mut()).subscript_move(__tmp_2, || 0_i32) })
             }
-            .read())
-        } == 2)
+        }
+        .read())
+            == 2)
     );
     assert!(({ ((*n.borrow()).len() == 1_usize) }));
 }
@@ -86,12 +87,13 @@ pub fn test_2() {
         .write(2)
     };
     assert!(
-        ({
-            (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-                (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move(__tmp_5, || 0_i32) }),
+        ((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+            (__tmp_5,) => {
+                ({ (*m.borrow_mut()).subscript_move(__tmp_5, || 0_i32) })
             }
-            .read())
-        } == 2)
+        }
+        .read())
+            == 2)
     );
     assert!(({ ((*m.borrow()).len() == 1_usize) }));
 }

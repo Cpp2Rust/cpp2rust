@@ -74,11 +74,11 @@ fn main_0() -> i32 {
         f.delete();
         __r
     };
-    assert!(({ n } == 16_usize));
+    assert!((n == 16_usize));
     assert!(
         ({
-            (({ (*buf.borrow())[(14) as usize] } as i32) == (('4' as i8) as i32))
-                && (({ (*buf.borrow())[(15) as usize] } as i32) == (('2' as i8) as i32))
+            (((*buf.borrow())[(14) as usize] as i32) == (('4' as i8) as i32))
+                && (((*buf.borrow())[(15) as usize] as i32) == (('2' as i8) as i32))
         })
     );
     match file

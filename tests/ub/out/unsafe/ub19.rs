@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0(mut array: *mut i32) {
     {
-        let __p = { array };
+        let __p = array;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -27,7 +27,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: *mut i32 = (Box::leak(Box::new(1)) as *mut i32);
-    foo_0({ x });
+    foo_0(x);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

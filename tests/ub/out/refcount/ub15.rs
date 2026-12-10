@@ -13,8 +13,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut arr: Ptr<i32> = Ptr::alloc_array((0..15_usize).map(|_| 0_i32).collect::<Box<[i32]>>());
     let mut ptr: Ptr<i32> = arr.offset((15) as isize);
-    let mut out: i32 = { (ptr.read()) };
+    let mut out: i32 = (ptr.read());
     arr.delete();
-    return { out };
+    return out;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -13,7 +13,7 @@ pub const Color_kGreen: Color = 1;
 pub const Color_kBlue: Color = 2;
 pub unsafe fn switch_enum_0(mut c: Color) -> i32 {
     'switch: {
-        match { ({ c } as i32) } {
+        match { (c as i32) } {
             __v if __v == (Color_kRed as i32) => {
                 return 10;
             }

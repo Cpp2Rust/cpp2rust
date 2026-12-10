@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn fallthrough_one_0(mut x: i32) -> i32 {
     let mut r: i32 = 0;
-    switch!(match { x } {
+    switch!(match x {
         __v if __v == 1 => {
             r += 10;
         }
@@ -22,7 +22,7 @@ pub unsafe fn fallthrough_one_0(mut x: i32) -> i32 {
             break;
         }
     });
-    return { r };
+    return r;
 }
 pub fn main() {
     unsafe {

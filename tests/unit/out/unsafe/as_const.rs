@@ -50,15 +50,15 @@ unsafe fn main_0() -> i32 {
     assert!(((g_0(&mut s,) as i32) == (Overload_kMutableOverload as i32)));
     assert!(((g_1(&s,) as i32) == (Overload_kConstOverload as i32)));
     (*S::value_ref_3(&raw mut s)) = 9;
-    assert!((({ s.v }) == (9)));
-    assert!((({ (*S::value_ref_4(&raw const s,)) }) == (9)));
+    assert!(((s.v) == (9)));
+    assert!(((*S::value_ref_4(&raw const s,)) == (9)));
     let cs: *const S = &s;
     assert!(((S::f_2(&raw const (*cs),) as i32) == (Overload_kConstOverload as i32)));
-    assert!((({ (*cs).v }) == (9)));
+    assert!((((*cs).v) == (9)));
     let mut p: *mut S = (&mut s as *mut S);
-    (*{ p }).v = 11;
-    assert!((({ s.v }) == (11)));
-    assert!(((S::f_1(&raw mut (*{ p }),) as i32) == (Overload_kMutableOverload as i32)));
+    (*p).v = 11;
+    assert!(((s.v) == (11)));
+    assert!(((S::f_1(&raw mut (*p),) as i32) == (Overload_kMutableOverload as i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

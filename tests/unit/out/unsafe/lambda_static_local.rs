@@ -17,7 +17,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut next: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_1)).prefix_inc()) };
+            return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_1)).prefix_inc());
         }
     });
     assert!(((next.call()) == (1)));
@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
     assert!(((next.call()) == (4)));
     let mut fresh: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_1)).prefix_inc()) };
+            return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_1)).prefix_inc());
         }
     });
     assert!(((fresh.call()) == (5)));
@@ -37,11 +37,11 @@ unsafe fn main_0() -> i32 {
         {},
         |mut x: i32| -> i32 {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2)).postfix_inc();
-            return { (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2)) };
+            return (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2));
         },
         |mut x: f64| -> i32 {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_3)).postfix_inc();
-            return { (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_3)) };
+            return (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_3));
         }
     );
     assert!(((per_type.spec::<fn(i32) -> i32>(0).call(1,)) == (1)));
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
     assert!(((per_type.spec::<fn(i32) -> i32>(0).call(3,)) == (3)));
     let mut read: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut _a0: i32| -> i32 {
         unsafe {
-            return { (*std::cell::LazyCell::force_mut(&mut *&raw mut a_0)) };
+            return (*std::cell::LazyCell::force_mut(&mut *&raw mut a_0));
         }
     });
     assert!(((read.call(0,)) == (0)));
@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
     let mut local: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
             let mut p: P_4 = P_4 { x: 2, y: 3 };
-            return (({ p.x }) * ({ p.y }));
+            return ((p.x) * (p.y));
         }
     });
     assert!(((local.call()) == (6)));

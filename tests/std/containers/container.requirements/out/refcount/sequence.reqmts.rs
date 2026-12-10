@@ -16,7 +16,7 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
 }
 impl p38_insert_range_by_conversion_function_Ratio {
     pub fn to_i32(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.num) };
+        return this.with(|__s| __s.num);
     }
 }
 operators!(
@@ -87,9 +87,8 @@ pub fn test_0() {
         },
     );
     assert!(
-        ({ (CxxVector::element((longs.as_pointer()).bind_lvalue(), 0_usize).read()) } == 1_i64)
-            && ({ (CxxVector::element((longs.as_pointer()).bind_lvalue(), 1_usize).read()) }
-                == 2_i64)
+        ((CxxVector::element((longs.as_pointer()).bind_lvalue(), 0_usize).read()) == 1_i64)
+            && ((CxxVector::element((longs.as_pointer()).bind_lvalue(), 1_usize).read()) == 2_i64)
     );
 }
 #[derive(TypeTraits)]
@@ -102,10 +101,10 @@ pub struct p38_insert_range_best_conversion_function_Level {
 }
 impl p38_insert_range_best_conversion_function_Level {
     pub fn to_i16(this: Ptr<Self>) -> i16 {
-        return ({ this.with(|__s| __s.raw_) } as i16);
+        return (this.with(|__s| __s.raw_) as i16);
     }
     pub fn to_i64(this: Ptr<Self>) -> i64 {
-        return (({ this.with(|__s| __s.raw_) } as i64) * 100_i64);
+        return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
 }
 pub fn test_1() {
@@ -143,8 +142,8 @@ pub fn test_1() {
         },
     );
     assert!(
-        ({ (CxxVector::element((ints.as_pointer()).bind_lvalue(), 0_usize).read()) } == 3)
-            && ({ (CxxVector::element((ints.as_pointer()).bind_lvalue(), 1_usize).read()) } == 4)
+        ((CxxVector::element((ints.as_pointer()).bind_lvalue(), 0_usize).read()) == 3)
+            && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), 1_usize).read()) == 4)
     );
 }
 pub fn main() {

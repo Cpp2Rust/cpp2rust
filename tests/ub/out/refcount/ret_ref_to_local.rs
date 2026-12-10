@@ -17,7 +17,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut bar: i32 = { (({ foo_0() }).read()) };
+    let mut bar: i32 = (({ foo_0() }).read());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

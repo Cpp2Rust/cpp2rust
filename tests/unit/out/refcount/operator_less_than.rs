@@ -18,9 +18,9 @@ pub struct Pair {
 }
 impl Pair {
     pub fn operator_lt(this: Ptr<Self>, other: Ptr<Pair>) -> bool {
-        return ({ { this.with(|__s| __s.x) } } < { { other.with(|__s| __s.x) } })
-            || (({ { this.with(|__s| __s.x) } } == { { other.with(|__s| __s.x) } })
-                && ({ { this.with(|__s| __s.y) } } < { { other.with(|__s| __s.y) } }));
+        return ({ this.with(|__s| __s.x) } < { other.with(|__s| __s.x) })
+            || (({ this.with(|__s| __s.x) } == { other.with(|__s| __s.x) })
+                && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
     }
 }
 operators!(

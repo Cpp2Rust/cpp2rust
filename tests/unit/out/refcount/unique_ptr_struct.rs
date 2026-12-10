@@ -17,7 +17,7 @@ pub struct Point {
     pub y: i32,
 }
 pub fn sum_0(mut p: Point) -> i32 {
-    return ({ p.x } + { p.y });
+    return (p.x + p.y);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -35,12 +35,11 @@ fn main_0() -> i32 {
         field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
     };
     field!(({ (*p.borrow()).as_pointer() }), y).write(
-        ({ ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x) } + {
-            ({ (*p.borrow()).as_pointer() }).with(|__s| __s.y)
-        }),
+        (({ (*p.borrow()).as_pointer() }).with(|__s| __s.x)
+            + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.y)),
     );
     let mut s: i32 = ({ sum_0({ (*({ (*p.borrow()).as_pointer() }).upgrade().deref()) }) });
-    assert!(({ s } == 30));
+    assert!((s == 30));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

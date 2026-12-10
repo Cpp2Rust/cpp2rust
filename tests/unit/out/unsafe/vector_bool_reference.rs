@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_2)
             }
         };
-        assert!(({ b }) && (({ i }) == (1)));
+        assert!((b) && ((i) == (1)));
     }
     return 0;
 }

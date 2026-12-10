@@ -8,19 +8,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn sum_0(mut args_0: i32, mut args_1: i32, mut args_2: i32) -> i32 {
-    return (({ args_0 }) + (({ args_1 }) + (({ args_2 }) + (0))));
+    return ((args_0) + ((args_1) + ((args_2) + (0))));
 }
 pub unsafe fn sum_1(mut args_0: i32, mut args_1: i32) -> i32 {
-    return (({ args_0 }) + (({ args_1 }) + (0)));
+    return ((args_0) + ((args_1) + (0)));
 }
 pub unsafe fn sum_2(mut args: i32) -> i32 {
-    return (({ args }) + (0));
+    return ((args) + (0));
 }
 pub unsafe fn first_3(mut x: i32, mut args_1: i32, mut args_2: i32) -> i32 {
-    return (({ x }) + (sum_1({ args_1 }, { args_2 })));
+    return ((x) + (sum_1(args_1, args_2)));
 }
 pub unsafe fn first_4(mut x: i32, mut args: i32) -> i32 {
-    return (({ x }) + (sum_2({ args })));
+    return ((x) + (sum_2(args)));
 }
 pub unsafe fn sizeof_pack_5() -> i32 {
     return (0 as i32);

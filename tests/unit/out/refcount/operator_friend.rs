@@ -7,8 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn operator_eq_0(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {
-    return ({ { _a0.with(|__s| __s.a) } } == { { _a1.with(|__s| __s.a) } })
-        && ({ { _a0.with(|__s| __s.b) } } == { { _a1.with(|__s| __s.b) } });
+    return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
+        && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -29,7 +29,7 @@ pub fn operator_cmp_1(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2r
     {
         let cmp: Value<libcc2rs::StrongOrdering> =
             Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                std::cmp::Ord::cmp(&({ _a0.with(|__s| __s.a) }), &({ _a1.with(|__s| __s.a) })),
+                std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
             )));
         if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
             return (*cmp.borrow_mut());
@@ -38,7 +38,7 @@ pub fn operator_cmp_1(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2r
     return (*libcc2rs::strong_ordering_equal().upgrade().deref());
 }
 pub fn operator_eq_2(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> bool {
-    return ({ { _a0.with(|__s| __s.a) } } == { { _a1.with(|__s| __s.a) } });
+    return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -68,14 +68,14 @@ operators!(
     },
 );
 pub fn operator_eq_3(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
-    return ({ { x.with(|__s| __s.a) } } == { { y.with(|__s| __s.a) } });
+    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
 pub fn operator_lt_4(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
-    return ({ { x.with(|__s| __s.a) } } < { { y.with(|__s| __s.a) } });
+    return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
 }
 pub fn operator_add_5(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
     return Inline {
-        a: ({ { x.with(|__s| __s.a) } } + { { y.with(|__s| __s.a) } }),
+        a: ({ x.with(|__s| __s.a) } + { y.with(|__s| __s.a) }),
     };
 }
 #[derive(TypeTraits)]
@@ -109,19 +109,19 @@ operators!(
     is_not_equal = |__lhs, __rhs| { ({ operator_ne_7((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn operator_eq_6(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
-    return ({ { x.with(|__s| __s.a) } } == { { y.with(|__s| __s.a) } });
+    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
 pub fn operator_ne_7(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
     return !({ operator_eq_6((x).clone(), (y).clone()) });
 }
 pub fn operator_eq_8(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
-    return ({ { x.with(|__s| __s.v) } } == { { y.with(|__s| __s.v) } });
+    return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
 }
 pub fn operator_lt_9(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
-    return ({ { x.with(|__s| __s.v) } } < { { y.with(|__s| __s.v) } });
+    return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
 }
 pub fn operator_eq_10(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_long_>) -> bool {
-    return ({ ({ x.with(|__s| __s.v) } as i64) } == { { y.with(|__s| __s.v) } });
+    return ({ (x.with(|__s| __s.v) as i64) } == { y.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -138,10 +138,10 @@ operators!(
     is_less = |__lhs, __rhs| { ({ operator_lt_9((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn operator_eq_11(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
-    return ({ { x.with(|__s| __s.v) } } == { { y.with(|__s| __s.v) } });
+    return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
 }
 pub fn operator_lt_12(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
-    return ({ { x.with(|__s| __s.v) } } < { { y.with(|__s| __s.v) } });
+    return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -158,7 +158,7 @@ operators!(
     is_less = |__lhs, __rhs| { ({ operator_lt_12((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn operator_eq_13(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
-    return ({ { _a0.with(|__s| __s.v) } } == { { _a1.with(|__s| __s.v) } });
+    return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

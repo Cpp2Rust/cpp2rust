@@ -10,35 +10,35 @@ pub fn run_0() -> i32 {
     let mut i: i32 = 0;
     let mut runs: i32 = 0;
     let mut __do_while = true;
-    'loop_: while __do_while || ({ i } < 4) {
+    'loop_: while __do_while || (i < 4) {
         __do_while = false;
         runs += 1;
         i += 1;
-        if ({ i } == 4) {
+        if (i == 4) {
             continue 'loop_;
         }
     }
-    return { runs };
+    return runs;
 }
 pub fn nested_1() -> i32 {
     let mut oi: i32 = 0;
     let mut runs: i32 = 0;
     let mut __do_while = true;
-    'loop_: while __do_while || ({ oi } < 2) {
+    'loop_: while __do_while || (oi < 2) {
         __do_while = false;
         oi += 1;
         let mut ii: i32 = 0;
         let mut __do_while = true;
-        'loop_: while __do_while || ({ ii } < 3) {
+        'loop_: while __do_while || (ii < 3) {
             __do_while = false;
             runs += 1;
             ii += 1;
-            if ({ ii } == 3) {
+            if (ii == 3) {
                 continue 'loop_;
             }
         }
     }
-    return { runs };
+    return runs;
 }
 pub fn main() {
     __cpp2rust_init_globals();

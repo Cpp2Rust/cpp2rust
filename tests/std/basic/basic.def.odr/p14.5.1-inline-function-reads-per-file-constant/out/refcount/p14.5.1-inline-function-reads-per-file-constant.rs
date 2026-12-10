@@ -10,7 +10,7 @@ thread_local!(
     pub static factor_0: Value<i32> = Rc::new(RefCell::new(3));
 );
 pub fn scaled_1(mut v: i32) -> i32 {
-    return ({ v } * { factor_0.with(|rc| *rc.borrow()) });
+    return (v * factor_0.with(|rc| *rc.borrow()));
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -30,7 +30,7 @@ pub fn b_scaled_address_3() -> FnPtr<fn(i32) -> i32> {
     return (FnPtr::<fn(i32) -> i32>::new(scaled_1));
 }
 pub fn b_scaled_4(mut v: i32) -> i32 {
-    return ({ scaled_1({ v }) });
+    return ({ scaled_1(v) });
 }
 pub fn __cpp2rust_init_globals() {
     let _ = factor_0.with(|_| ());

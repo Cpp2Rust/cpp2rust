@@ -19,10 +19,10 @@ pub struct StackArray {
 pub fn IncrementAll_0(s: Ptr<StackArray>) {
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < 3) {
+        'loop_: while (i < 3) {
             'for_body: {
                 {
-                    (array_elem!(s, arr, { i }).read()).with_mut(|__v| *__v = *__v + 1)
+                    (array_elem!(s, arr, i).read()).with_mut(|__v| *__v = *__v + 1)
                 };
             }
             i.prefix_inc();
@@ -39,7 +39,7 @@ fn main_0() -> i32 {
         arr: Box::<[_]>::from([(x.as_pointer()), (x.as_pointer()), (x.as_pointer())]),
     }));
     ({ IncrementAll_0(s.as_pointer()) });
-    assert!(({ ({ (*x.borrow()) } == 3) }));
+    assert!(({ ((*x.borrow()) == 3) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

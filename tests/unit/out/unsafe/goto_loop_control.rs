@@ -11,14 +11,14 @@ pub unsafe fn loopctl_0() -> i32 {
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < (5)) {
+        'loop_: while ((i) < (5)) {
             'for_body: {
                 goto_block!({
                     '__entry: {
-                        if (({ i }) == (1)) {
+                        if ((i) == (1)) {
                             break 'for_body;
                         }
-                        if (({ i }) == (4)) {
+                        if ((i) == (4)) {
                             break 'loop_;
                         }
                         goto!('add);
@@ -31,7 +31,7 @@ pub unsafe fn loopctl_0() -> i32 {
             i.postfix_inc();
         }
     }
-    return { sum };
+    return sum;
 }
 pub fn main() {
     unsafe {

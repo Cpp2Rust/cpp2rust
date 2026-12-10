@@ -54,35 +54,35 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut flag: Flag = Flag_FLAG_ON;
-    assert!({ flag });
+    assert!(flag);
     assert!(!(Flag_FLAG_OFF));
     flag = Flag_FLAG_OFF;
-    assert!((({ flag } as i32) == (Flag_FLAG_OFF as i32)));
-    let mut b: bool = { flag };
-    assert!((({ b } as i32) == (false as i32)));
+    assert!(((flag as i32) == (Flag_FLAG_OFF as i32)));
+    let mut b: bool = flag;
+    assert!(((b as i32) == (false as i32)));
     let mut s: Small = Small_SMALL_MAX;
-    assert!((({ s } as i32) == 255));
+    assert!(((s as i32) == 255));
     assert!((::std::mem::size_of::<Small>() == 1_usize));
     s = Small_SMALL_ZERO;
-    assert!(((({ s } as i32) + 1) == 1));
+    assert!((((s as i32) + 1) == 1));
     let mut sg: Signed = Signed_SIGNED_MIN;
-    assert!((({ sg } as i32) == -128_i32));
-    assert!((({ sg } as i32) < (Signed_SIGNED_ONE as i32)));
+    assert!(((sg as i32) == -128_i32));
+    assert!(((sg as i32) < (Signed_SIGNED_ONE as i32)));
     let mut w: Wide = Wide_WIDE_BIG;
-    assert!((({ w } as i64) == (1_i64 << 40)));
+    assert!(((w as i64) == (1_i64 << 40)));
     assert!((::std::mem::size_of::<Wide>() == 8_usize));
     assert!(((Wide_WIDE_NEG as i64) < 0_i64));
     let mut z: Sized = Sized_SIZED_B;
-    assert!((({ z } as i32) == 65535));
+    assert!(((z as i32) == 65535));
     assert!((::std::mem::size_of::<Sized>() == 2_usize));
     assert!((((Sized_SIZED_A as i32) + 1) == 2));
     let mut sc: Scoped = Scoped_NEG;
-    assert!((({ sc } as i32) == -2_i32));
+    assert!(((sc as i32) == -2_i32));
     assert!((((Scoped_POS as i8) as i32) == 2));
     let mut he: HoldsEmpty = <HoldsEmpty>::default();
-    assert!(!({ he.e }));
+    assert!(!(he.e));
     let mut ev: Empty = <Empty>::default();
-    assert!((({ ev } as i32) == ({ he.e } as i32)));
+    assert!(((ev as i32) == (he.e as i32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -34,9 +34,9 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     }));
     let _dtor_s =
         std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    assert!(({ argc } == 1));
+    assert!((argc == 1));
     assert!(({ (((*s.borrow()).len() - 1) > 0_usize) }));
-    assert!(({ (({ argc } + ((((*s.borrow()).len() - 1) > 0_usize) as i32)) == 2) }));
+    assert!(({ ((argc + ((((*s.borrow()).len() - 1) > 0_usize) as i32)) == 2) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

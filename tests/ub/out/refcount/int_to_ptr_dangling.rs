@@ -14,6 +14,6 @@ fn main_0() -> i32 {
     let mut p: Ptr<i32> = Ptr::alloc_array(Box::<[_]>::from([1, 2]));
     let mut i: usize = p.to_int();
     p.delete();
-    return { (elem!((<Ptr<i32>>::from_int({ i })), 1).read()) };
+    return (elem!((<Ptr<i32>>::from_int(i)), 1).read());
 }
 pub fn __cpp2rust_init_globals() {}

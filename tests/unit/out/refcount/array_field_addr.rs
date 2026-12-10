@@ -44,11 +44,11 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            ((({ (*out.borrow())[(0) as usize] } as i32) == 7)
-                && (({ (*out.borrow())[(3) as usize] } as i32) == 5))
+            ((((*out.borrow())[(0) as usize] as i32) == 7)
+                && (((*out.borrow())[(3) as usize] as i32) == 5))
         })
     );
-    assert!((({ s.with(|__s| __s.before) } == 1) && ({ s.with(|__s| __s.after) } == 2)));
+    assert!(((s.with(|__s| __s.before) == 1) && (s.with(|__s| __s.after) == 2)));
     libcc2rs::c_free((s).to_any());
     return 0;
 }

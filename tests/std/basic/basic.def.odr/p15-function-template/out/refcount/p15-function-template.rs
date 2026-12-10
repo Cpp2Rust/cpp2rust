@@ -32,24 +32,18 @@ impl LifetimeTracked {
     pub fn reset() {
         ctorCount_0.with(|rc| {
             *rc.borrow_mut() = {
-                {
-                    copyCount_1.with(|rc| {
-                        *rc.borrow_mut() = {
-                            {
-                                dtorCount_2.with(|rc| {
-                                    *rc.borrow_mut() = {
-                                        {
-                                            useCount_3.with(|rc| *rc.borrow_mut() = 0);
-                                            useCount_3.with(|rc| *rc.borrow())
-                                        }
-                                    }
-                                });
-                                dtorCount_2.with(|rc| *rc.borrow())
+                copyCount_1.with(|rc| {
+                    *rc.borrow_mut() = {
+                        dtorCount_2.with(|rc| {
+                            *rc.borrow_mut() = {
+                                useCount_3.with(|rc| *rc.borrow_mut() = 0);
+                                useCount_3.with(|rc| *rc.borrow())
                             }
-                        }
-                    });
-                    copyCount_1.with(|rc| *rc.borrow())
-                }
+                        });
+                        dtorCount_2.with(|rc| *rc.borrow())
+                    }
+                });
+                copyCount_1.with(|rc| *rc.borrow())
             }
         });
     }
@@ -87,17 +81,17 @@ pub struct AssertsDtorCountAtExit {
 }
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: Ptr<Self>) {
-        assert!(({ dtorCount_2.with(|rc| *rc.borrow()) } == { this.with(|__s| __s.expected) }));
+        assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
     }
 }
 pub fn count_4() -> i32 {
-    return { (*(*n_6.with(Value::clone).borrow_mut()).prefix_inc()) };
+    return (*(*n_6.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn count_7() -> i32 {
-    return { (*(*n_9.with(Value::clone).borrow_mut()).prefix_inc()) };
+    return (*(*n_9.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn count_10() -> i32 {
-    return { (*(*n_12.with(Value::clone).borrow_mut()).prefix_inc()) };
+    return (*(*n_12.with(Value::clone).borrow_mut()).prefix_inc());
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
@@ -165,17 +159,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 0));
+    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
     assert!((({ count_4() }) == 1));
     assert!((({ b_count_local_15() }) == 1));
     assert!((({ count_4() }) == 2));
     assert!((({ count_7() }) == 1));
     assert!((({ b_count_int_16() }) == 2));
     assert!((({ count_7() }) == 3));
-    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 3));
+    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 3));
     assert!((({ count_10() }) == 1));
     assert!((({ b_count_long_17() }) == 2));
-    assert!(({ ctorCount_0.with(|rc| *rc.borrow()) } == 4));
+    assert!((ctorCount_0.with(|rc| *rc.borrow()) == 4));
     return 0;
 }
 #[derive(TypeTraits)]
@@ -184,7 +178,7 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct S_14 {}
 pub fn count_18() -> i32 {
-    return { (*(*n_20.with(Value::clone).borrow_mut()).prefix_inc()) };
+    return (*(*n_20.with(Value::clone).borrow_mut()).prefix_inc());
 }
 thread_local!(
     static t_19: Value<LifetimeTracked> = {

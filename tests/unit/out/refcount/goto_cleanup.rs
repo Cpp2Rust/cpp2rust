@@ -12,7 +12,7 @@ pub fn early_0(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             ret = 0;
-            if ({ n } < 0) {
+            if (n < 0) {
                 ret = -1_i32;
                 goto!('out);
             }
@@ -20,7 +20,7 @@ pub fn early_0(mut n: i32) -> i32 {
             intentionally_const_var = 22;
         }
         'out: {
-            return (({ ret } + { intentionally_const_var }) - { intentionally_const_var });
+            return ((ret + intentionally_const_var) - intentionally_const_var);
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -32,13 +32,13 @@ pub fn from_loop_1(mut n: i32) -> i32 {
             ret = 0;
             {
                 let mut i: i32 = 0;
-                'loop_: while ({ i } < { n }) {
+                'loop_: while (i < n) {
                     'for_body: {
-                        if ({ i } == 3) {
+                        if (i == 3) {
                             ret = 7;
                             goto!('out);
                         }
-                        ret += { i };
+                        ret += i;
                     }
                     i.postfix_inc();
                 }
@@ -46,7 +46,7 @@ pub fn from_loop_1(mut n: i32) -> i32 {
             ret = 999;
         }
         'out: {
-            return { ret };
+            return ret;
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -57,7 +57,7 @@ pub fn from_switch_2(mut n: i32) -> i32 {
         '__entry: {
             ret = 0;
             'switch: {
-                match { { n } } {
+                match { n } {
                     __v if __v == 1 => {
                         ret = 10;
                         goto!('out);
@@ -71,7 +71,7 @@ pub fn from_switch_2(mut n: i32) -> i32 {
             ret = 999;
         }
         'out: {
-            return { ret };
+            return ret;
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -90,14 +90,14 @@ pub fn via_pointer_3(mut w: Ptr<wrapper>, mut fail: i32) -> i32 {
         '__entry: {
             ret = 0;
             item = w.with(|__s| __s.item.clone());
-            if ({ fail } != 0) {
+            if (fail != 0) {
                 ret = -1_i32;
                 goto!('out);
             }
-            ret = { (item.read()) };
+            ret = (item.read());
         }
         'out: {
-            return { ret };
+            return ret;
         }
     });
     panic!("ub: non-void function does not return a value")
@@ -111,17 +111,17 @@ pub fn via_arrays_4(mut fail: i32) -> i32 {
             ret = 0;
             remain = [0_u8; 4];
             name = b"wxyz\0".map(i8::from_byte);
-            if ({ fail } != 0) {
+            if (fail != 0) {
                 ret = -1_i32;
                 goto!('out);
             }
             remain[(1) as usize] = 9_u8;
-            ret = (((({ remain[(0) as usize] } as i32) + ({ remain[(1) as usize] } as i32))
-                + ((({ name[(0) as usize] } as i32) == ('w' as i32)) as i32))
-                + ((({ name[(4) as usize] } as i32) == ('\0' as i32)) as i32));
+            ret = ((((remain[(0) as usize] as i32) + (remain[(1) as usize] as i32))
+                + (((name[(0) as usize] as i32) == ('w' as i32)) as i32))
+                + (((name[(4) as usize] as i32) == ('\0' as i32)) as i32));
         }
         'out: {
-            return { ret };
+            return ret;
         }
     });
     panic!("ub: non-void function does not return a value")

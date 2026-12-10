@@ -33,7 +33,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut converted: DataMemberPointer =
         DataMemberPointer::from_offset(offset_of_field!(HasTwoInts, second) as isize);
-    return (({ converted }
+    return ((converted
         == DataMemberPointer::from_offset(offset_of_field!(AlsoHasTwoInts, second) as isize))
         as i32);
 }

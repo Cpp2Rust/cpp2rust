@@ -50,7 +50,7 @@ pub unsafe fn test_0() {
         __tmp_2
     };
     assert!(
-        (({ pm })
+        ((pm)
             == (DataMemberPointer::from_offset(::std::mem::offset_of!(
                 p2_pointer_to_data_member_bytes_round_trip_HasTwoInts,
                 second
@@ -62,11 +62,10 @@ pub unsafe fn test_0() {
             second: 4,
         };
     assert!(
-        (({
-            (*(&mut obj as *mut p2_pointer_to_data_member_bytes_round_trip_HasTwoInts)
-                .wrapping_byte_offset(({ pm }).offset())
-                .cast::<i32>())
-        }) == (4))
+        ((*(&mut obj as *mut p2_pointer_to_data_member_bytes_round_trip_HasTwoInts)
+            .wrapping_byte_offset((pm).offset())
+            .cast::<i32>())
+            == (4))
     );
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
     {
@@ -97,7 +96,7 @@ pub unsafe fn test_0() {
         }
         __tmp_6
     };
-    assert!(({ null_pm }).is_null());
+    assert!((null_pm).is_null());
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -129,18 +128,17 @@ pub unsafe fn test_1() {
         }
         __tmp_8
     };
-    assert!((({ destination }) == ({ source })));
+    assert!(((destination) == (source)));
     let mut obj: p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts =
         p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
             first: 3,
             second: 4,
         };
     assert!(
-        (({
-            (*(&mut obj as *mut p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts)
-                .wrapping_byte_offset(({ destination }).offset())
-                .cast::<i32>())
-        }) == (4))
+        ((*(&mut obj as *mut p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts)
+            .wrapping_byte_offset((destination).offset())
+            .cast::<i32>())
+            == (4))
     );
     let mut null_source: DataMemberPointer = DataMemberPointer::null();
     {
@@ -157,7 +155,7 @@ pub unsafe fn test_1() {
         }
         __tmp_10
     };
-    assert!(({ destination }).is_null());
+    assert!((destination).is_null());
 }
 pub fn main() {
     unsafe {

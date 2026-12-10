@@ -38,9 +38,9 @@ pub fn test_time_0() {
             }
         }
     };
-    assert!(({ t1 } > (1500000000 as ::libc::time_t)));
-    assert!(({ ({ (*t2.borrow()) } == { t3 }) }));
-    assert!(({ t3 } >= { t1 }));
+    assert!((t1 > (1500000000 as ::libc::time_t)));
+    assert!(({ ((*t2.borrow()) == t3) }));
+    assert!((t3 >= t1));
 }
 pub fn print_tm_1(t: ::libc::time_t) {
     let t: Value<::libc::time_t> = Rc::new(RefCell::new(t));
@@ -64,17 +64,17 @@ pub fn print_tm_1(t: ::libc::time_t) {
     );
     printf!(
         b"%d-%d-%d %d:%d:%d wday=%d yday=%d %s gmtoff=%ld isdst=%d\n",
-        { { (*tm.borrow()).tm_year } },
-        { { (*tm.borrow()).tm_mon } },
-        { { (*tm.borrow()).tm_mday } },
-        { { (*tm.borrow()).tm_hour } },
-        { { (*tm.borrow()).tm_min } },
-        { { (*tm.borrow()).tm_sec } },
-        { { (*tm.borrow()).tm_wday } },
-        { { (*tm.borrow()).tm_yday } },
+        { (*tm.borrow()).tm_year },
+        { (*tm.borrow()).tm_mon },
+        { (*tm.borrow()).tm_mday },
+        { (*tm.borrow()).tm_hour },
+        { (*tm.borrow()).tm_min },
+        { (*tm.borrow()).tm_sec },
+        { (*tm.borrow()).tm_wday },
+        { (*tm.borrow()).tm_yday },
         { (*tm.borrow()).tm_zone.clone() },
-        { { (*tm.borrow()).tm_gmtoff } },
-        { { (*tm.borrow()).tm_isdst } }
+        { (*tm.borrow()).tm_gmtoff },
+        { (*tm.borrow()).tm_isdst }
     );
 }
 pub fn test_gmtime_r_2() {
@@ -117,17 +117,17 @@ pub fn print_local_tm_3(t: ::libc::time_t) {
     );
     printf!(
         b"%d-%d-%d %d:%d:%d wday=%d yday=%d %s gmtoff=%ld isdst=%d\n",
-        { { (*tm.borrow()).tm_year } },
-        { { (*tm.borrow()).tm_mon } },
-        { { (*tm.borrow()).tm_mday } },
-        { { (*tm.borrow()).tm_hour } },
-        { { (*tm.borrow()).tm_min } },
-        { { (*tm.borrow()).tm_sec } },
-        { { (*tm.borrow()).tm_wday } },
-        { { (*tm.borrow()).tm_yday } },
+        { (*tm.borrow()).tm_year },
+        { (*tm.borrow()).tm_mon },
+        { (*tm.borrow()).tm_mday },
+        { (*tm.borrow()).tm_hour },
+        { (*tm.borrow()).tm_min },
+        { (*tm.borrow()).tm_sec },
+        { (*tm.borrow()).tm_wday },
+        { (*tm.borrow()).tm_yday },
         { (*tm.borrow()).tm_zone.clone() },
-        { { (*tm.borrow()).tm_gmtoff } },
-        { { (*tm.borrow()).tm_isdst } }
+        { (*tm.borrow()).tm_gmtoff },
+        { (*tm.borrow()).tm_isdst }
     );
 }
 pub fn test_localtime_r_4() {

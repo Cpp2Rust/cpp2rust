@@ -29,10 +29,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut pa: *const usize =
         (&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut c_0)) as *const usize);
-    assert!(((({ (*{ pa }) }).wrapping_add(1_usize)) == (6_usize)));
+    assert!((((*pa).wrapping_add(1_usize)) == (6_usize)));
     let mut G: *const usize =
         (&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut table_size_1)) as *const usize);
-    assert!((({ (*{ G }) }) >= (256_usize)));
+    assert!(((*G) >= (256_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

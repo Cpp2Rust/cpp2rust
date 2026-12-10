@@ -17,7 +17,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((({ (*(*std::cell::LazyCell::force_mut(&mut *&raw mut g_0))) }) == (5)));
+    assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut g_0))) == (5)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

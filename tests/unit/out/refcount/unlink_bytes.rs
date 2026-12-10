@@ -47,7 +47,7 @@ fn main_0() -> i32 {
             }
         } == -1_i32)
     );
-    assert!(({ (libcc2rs::cpp2rust_errno().read()) } == libc::ENOENT));
+    assert!(((libcc2rs::cpp2rust_errno().read()) == libc::ENOENT));
     fp = match CFile::open(
         &sibling.to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
@@ -95,7 +95,7 @@ fn main_0() -> i32 {
                     }
                 }
             } == 0)
-                && ({ { (*st.borrow()).st_size } } == (0 as ::libc::off_t)))
+                && ({ (*st.borrow()).st_size } == (0 as ::libc::off_t)))
         );
         assert!(
             (match Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")
@@ -130,8 +130,8 @@ fn main_0() -> i32 {
                 }
             }
         };
-        assert!(({ fd } >= 0));
-        assert!((FdRegistry::close({ fd }) == 0));
+        assert!((fd >= 0));
+        assert!((FdRegistry::close(fd) == 0));
         let mut path: Ptr<i8> = match Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")
             .with_c_os_str(|__path| ::std::fs::canonicalize(__path))
         {
@@ -214,7 +214,7 @@ fn main_0() -> i32 {
                 }
             }
         } == 0)
-            && ({ { (*st.borrow()).st_size } } == (8 as ::libc::off_t)))
+            && ({ (*st.borrow()).st_size } == (8 as ::libc::off_t)))
     );
     assert!(
         (match sibling.with_c_bytes(|__path| nix::unistd::unlink(__path)) {

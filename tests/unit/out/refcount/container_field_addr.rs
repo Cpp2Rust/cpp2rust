@@ -34,7 +34,7 @@ pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {
     );
 }
 pub fn run_1(mut h: Ptr<S>) {
-    ({ add_0((field_ptr!(h, v)), { h.with(|__s| __s.tag) }) });
+    ({ add_0((field_ptr!(h, v)), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<CxxVector<i32>> = (field_ptr!(h, v));
     CxxVector::push_back_rvalue(
         ((pv).clone()).bind_lvalue(),
@@ -46,10 +46,10 @@ pub fn run_1(mut h: Ptr<S>) {
     );
     assert!(
         ((CxxVector::size((field_ptr!(h, v)).bind_lvalue_const()) == 2_usize)
-            && ({ (CxxVector::element((field_ptr!(h, v)).bind_lvalue(), 0_usize).read()) } == 7))
-            && ({ (CxxVector::element((field_ptr!(h, v)).bind_lvalue(), 1_usize).read()) } == 1)
+            && ((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), 0_usize).read()) == 7))
+            && ((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), 1_usize).read()) == 1)
     );
-    assert!(({ h.with(|__s| __s.tag) } == 7));
+    assert!((h.with(|__s| __s.tag) == 7));
 }
 pub fn main() {
     __cpp2rust_init_globals();

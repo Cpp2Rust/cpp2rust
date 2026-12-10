@@ -23,25 +23,23 @@ impl p1_memberwise_in_declaration_order_Date {
         _a0: *const p1_memberwise_in_declaration_order_Date,
     ) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
-                std::cmp::Ord::cmp(&({ (*this).year }), &({ (*_a0).year })),
-            );
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).year), &((*_a0).year)));
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
         {
             let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
-                std::cmp::Ord::cmp(&({ (*this).month }), &({ (*_a0).month })),
+                std::cmp::Ord::cmp(&((*this).month), &((*_a0).month)),
             );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
         {
-            let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
-                std::cmp::Ord::cmp(&({ (*this).day }), &({ (*_a0).day })),
-            );
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).day), &((*_a0).day)));
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
@@ -52,45 +50,44 @@ impl p1_memberwise_in_declaration_order_Date {
         this: *const Self,
         _a0: *const p1_memberwise_in_declaration_order_Date,
     ) -> bool {
-        return (({ (*this).year }) == ({ (*_a0).year }))
-            && ((({ (*this).month }) == ({ (*_a0).month }))
-                && (({ (*this).day }) == ({ (*_a0).day })));
+        return (((*this).year) == ((*_a0).year))
+            && ((((*this).month) == ((*_a0).month)) && (((*this).day) == ((*_a0).day)));
     }
 }
 operators!(
     p1_memberwise_in_declaration_order_Date,
     is_equal = |__lhs, __rhs| {
-        p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), { __rhs })
+        p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
     },
     is_not_equal = |__lhs, __rhs| {
-        !(p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), { __rhs }))
+        !(p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs))
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(p1_memberwise_in_declaration_order_Date::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(p1_memberwise_in_declaration_order_Date::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(p1_memberwise_in_declaration_order_Date::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(p1_memberwise_in_declaration_order_Date::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), { __rhs })
+        p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
 pub unsafe fn test_0() {
@@ -166,7 +163,7 @@ impl p2_common_comparison_category_Reading {
         {
             let mut cmp: libcc2rs::PartialOrdering =
                 libcc2rs::PartialOrdering::from(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&({ (*this).sensor }), &({ (*_a0).sensor })),
+                    std::cmp::Ord::cmp(&((*this).sensor), &((*_a0).sensor)),
                 ));
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
@@ -174,7 +171,7 @@ impl p2_common_comparison_category_Reading {
         }
         {
             let mut cmp: libcc2rs::PartialOrdering = libcc2rs::PartialOrdering::from(
-                std::cmp::PartialOrd::partial_cmp(&({ (*this).value }), &({ (*_a0).value })),
+                std::cmp::PartialOrd::partial_cmp(&((*this).value), &((*_a0).value)),
             );
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
@@ -186,44 +183,43 @@ impl p2_common_comparison_category_Reading {
         this: *const Self,
         _a0: *const p2_common_comparison_category_Reading,
     ) -> bool {
-        return (({ (*this).sensor }) == ({ (*_a0).sensor }))
-            && (({ (*this).value }) == ({ (*_a0).value }));
+        return (((*this).sensor) == ((*_a0).sensor)) && (((*this).value) == ((*_a0).value));
     }
 }
 operators!(
     p2_common_comparison_category_Reading,
     is_equal = |__lhs, __rhs| {
-        p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), { __rhs })
+        p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs)
     },
     is_not_equal = |__lhs, __rhs| {
-        !(p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), { __rhs }))
+        !(p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs))
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(p2_common_comparison_category_Reading::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(p2_common_comparison_category_Reading::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(p2_common_comparison_category_Reading::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(p2_common_comparison_category_Reading::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::PartialOrdering {
-        p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), { __rhs })
+        p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
 pub unsafe fn test_1() {
@@ -268,8 +264,8 @@ impl weak_ordering_from_user_operator_Fraction {
         other: *const weak_ordering_from_user_operator_Fraction,
     ) -> libcc2rs::WeakOrdering {
         return libcc2rs::WeakOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ (*this).numerator }) * ({ (*other).denominator })),
-            &(({ (*other).numerator }) * ({ (*this).denominator })),
+            &(((*this).numerator) * ((*other).denominator)),
+            &(((*other).numerator) * ((*this).denominator)),
         )));
     }
 }
@@ -278,25 +274,25 @@ operators!(
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(weak_ordering_from_user_operator_Fraction::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(weak_ordering_from_user_operator_Fraction::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(weak_ordering_from_user_operator_Fraction::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(weak_ordering_from_user_operator_Fraction::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
 );
@@ -335,32 +331,30 @@ pub unsafe fn test_2() {
         weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const half, &two_quarters,)
     ));
     assert!(
-        (({
-            (*{
-                let __a: *const _ = &mut third;
-                let __b: *const _ = &mut half;
-                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                    __b
-                } else {
-                    __a
-                }
-            })
-            .denominator
-        }) == (2))
+        (((*{
+            let __a: *const _ = &mut third;
+            let __b: *const _ = &mut half;
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .denominator)
+            == (2))
     );
     assert!(
-        (({
-            (*{
-                let __a: *const _ = &mut third;
-                let __b: *const _ = &mut half;
-                if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                    __b
-                } else {
-                    __a
-                }
-            })
-            .denominator
-        }) == (3))
+        (((*{
+            let __a: *const _ = &mut third;
+            let __b: *const _ = &mut half;
+            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .denominator)
+            == (3))
     );
 }
 #[repr(C)]
@@ -376,14 +370,13 @@ impl partial_ordering_from_user_operator_Interval {
         this: *const Self,
         other: *const partial_ordering_from_user_operator_Interval,
     ) -> libcc2rs::PartialOrdering {
-        if (({ (*this).high }) < ({ (*other).low })) {
+        if (((*this).high) < ((*other).low)) {
             return (libcc2rs::PARTIAL_ORDERING_LESS);
         }
-        if (({ (*other).high }) < ({ (*this).low })) {
+        if (((*other).high) < ((*this).low)) {
             return (libcc2rs::PARTIAL_ORDERING_GREATER);
         }
-        if (({ (*this).low }) == ({ (*other).low })) && (({ (*this).high }) == ({ (*other).high }))
-        {
+        if (((*this).low) == ((*other).low)) && (((*this).high) == ((*other).high)) {
             return (libcc2rs::PARTIAL_ORDERING_EQUIVALENT);
         }
         return (libcc2rs::PARTIAL_ORDERING_UNORDERED);
@@ -394,25 +387,25 @@ operators!(
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const (*__lhs),
-            { __rhs },
+            __rhs,
         ))
     },
 );

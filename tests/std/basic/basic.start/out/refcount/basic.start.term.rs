@@ -19,16 +19,16 @@ pub struct Tracker {
 }
 impl Tracker {
     pub fn constructor_1(this: Ptr<Self>, mut tag: i32) {
-        field!(this, tag).write({ tag });
-        printf!(b"construct %d\n", { tag });
+        field!(this, tag).write(tag);
+        printf!(b"construct %d\n", tag);
     }
     pub fn touch(this: Ptr<Self>) {
-        printf!(b"touch %d\n", { this.with(|__s| __s.tag) });
+        printf!(b"touch %d\n", this.with(|__s| __s.tag));
     }
 }
 impl Destructible for Tracker {
     fn destroy(this: Ptr<Self>) {
-        printf!(b"destroy %d\n", { this.with(|__s| __s.tag) });
+        printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
 #[derive(TypeTraits)]
@@ -112,7 +112,7 @@ thread_local!(
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(
                 __v.as_pointer(),
-                ({ ({ local_static_during_global_init_4() }).with(|__s| __s.tag) } + 1),
+                (({ local_static_during_global_init_4() }).with(|__s| __s.tag) + 1),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
@@ -171,7 +171,7 @@ thread_local!(
                 }));
             },
             || -> i32 {
-                return { { (*captured.borrow()).tag } };
+                return { (*captured.borrow()).tag };
             }
         )));
         libcc2rs::register_static_destructor(|| {
@@ -187,9 +187,7 @@ pub fn test_14() {
     ({ run_local_static_12() });
     ({ run_local_static_12() });
     ({ Tracker::touch(({ local_static_during_global_init_4() })) });
-    printf!(b"trivial %d\n", {
-        { trivial_9.with(|rc| *rc.borrow()).value }
-    });
+    printf!(b"trivial %d\n", { trivial_9.with(|rc| *rc.borrow()).value });
     ({ Tracker::touch(member_10.with(|v| v.as_pointer())) });
     printf!(
         b"captured %d\n",

@@ -18,11 +18,11 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write({ v });
+        field!(this, v).write(v);
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<MoveOnly>) {
         let o = o.as_pointer();
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
@@ -32,7 +32,7 @@ impl MoveAssignable for MoveOnly {
         if (this == (o)) {
             return (this).clone();
         }
-        field!(this, v).write({ o.with(|__s| __s.v) });
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
         return (this).clone();
     }
@@ -49,11 +49,11 @@ impl ConstMoveAssign {
         this.write(<Self as Default>::default());
     }
     pub fn operator_assign_2(this: Ptr<Self>, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
-        field!(this, mark).write(({ o.with(|__s| __s.mark) } + 1));
+        field!(this, mark).write((o.with(|__s| __s.mark) + 1));
         return (this).clone();
     }
     pub fn operator_assign_3(this: Ptr<Self>, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
-        field!(this, mark).write(({ o.with(|__s| __s.mark) } + 10));
+        field!(this, mark).write((o.with(|__s| __s.mark) + 10));
         return (this).clone();
     }
 }
@@ -63,7 +63,7 @@ impl Default for ConstMoveAssign {
     }
 }
 pub fn make_0(__return: Ptr<MoveOnly>, mut v: i32) {
-    object!(m, MoveOnly::constructor_1({ v }));
+    object!(m, MoveOnly::constructor_1(v));
     MoveOnly::constructor_3(__return.clone(), RvalueRef::bind(m.as_pointer()));
     return;
 }
@@ -76,8 +76,8 @@ fn main_0() -> i32 {
     object!(b, MoveOnly::constructor_1(2));
     object!(c, MoveOnly::constructor_1(3));
     assign!(a = RvalueRef(b));
-    assert!(({ { (*a.borrow()).v } } == 2));
-    assert!(({ { (*b.borrow()).v } } == 0));
+    assert!(({ (*a.borrow()).v } == 2));
+    assert!(({ (*b.borrow()).v } == 0));
     {
         temporary!(__tmp_0: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
@@ -87,8 +87,7 @@ fn main_0() -> i32 {
     };
     assign!(c = RvalueRef(*assign!(a = RvalueRef(b))));
     assert!(
-        (({ { (*b.borrow()).v } } == 0) && ({ { (*a.borrow()).v } } == 0))
-            && ({ { (*c.borrow()).v } } == 3)
+        (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
     {
         temporary!(__tmp_1: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -97,7 +96,7 @@ fn main_0() -> i32 {
             assign!(a = RvalueRef(__tmp_1))
         })
     };
-    assert!(({ { (*a.borrow()).v } } == 5));
+    assert!(({ (*a.borrow()).v } == 5));
     {
         temporary!(__tmp_2: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
@@ -105,9 +104,9 @@ fn main_0() -> i32 {
             assign!(a = RvalueRef(__tmp_2))
         })
     };
-    assert!(({ { (*a.borrow()).v } } == 6));
+    assert!(({ (*a.borrow()).v } == 6));
     assign!(a = RvalueRef(a));
-    assert!(({ { (*a.borrow()).v } } == 6));
+    assert!(({ (*a.borrow()).v } == 6));
     object!(vec_, CxxVector<MoveOnly>, |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
@@ -121,17 +120,17 @@ fn main_0() -> i32 {
     object!(d, MoveOnly::constructor_1(8));
     assign!(*CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize) = RvalueRef(d));
     assert!(
-        ({ CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) } == 8)
+        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 8)
     );
-    assert!(({ { (*d.borrow()).v } } == 0));
+    assert!(({ (*d.borrow()).v } == 0));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     ConstMoveAssign::operator_assign_2(m1.as_pointer(), m.as_pointer());
     ConstMoveAssign::operator_assign_3(m2.as_pointer(), cm.as_pointer());
-    assert!(({ { (*m1.borrow()).mark } } == 1));
-    assert!(({ { (*m2.borrow()).mark } } == 10));
+    assert!(({ (*m1.borrow()).mark } == 1));
+    assert!(({ (*m2.borrow()).mark } == 10));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

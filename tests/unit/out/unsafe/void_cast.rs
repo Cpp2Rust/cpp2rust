@@ -29,7 +29,7 @@ pub static mut side_effect_counter_3: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn bump_and_return_4() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)).prefix_inc();
-    return { (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) };
+    return (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -66,40 +66,38 @@ unsafe fn main_0() -> i32 {
     let mut z: i32 = {
         7
     };
-    assert!((({ z }) == (7)));
+    assert!(((z) == (7)));
     let mut counter: i32 = 0;
     let mut w: i32 = {
         {
-            {
-                counter = 3
-            };
-            counter
-        }
+            counter = 3
+        };
+        counter
     };
-    assert!((({ w }) == (3)));
-    assert!((({ counter }) == (3)));
+    assert!(((w) == (3)));
+    assert!(((counter) == (3)));
     &(bump_and_return_4());
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) }) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (1)));
     let mut v: i32 = {
         &(bump_and_return_4());
         99
     };
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) }) == (2)));
-    assert!((({ v }) == (99)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (2)));
+    assert!(((v) == (99)));
     ();
     ();
     let mut err: i32 = 0;
     (&(err = 42));
-    assert!((({ err }) == (42)));
+    assert!(((err) == (42)));
     let mut chosen: i32 = {
         &(err = 7);
         123
     };
-    assert!((({ err }) == (7)));
-    assert!((({ chosen }) == (123)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) }) == (2)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) }) == (2)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) }) == (2)));
+    assert!(((err) == (7)));
+    assert!(((chosen) == (123)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (2)));
     let mut storage: i32 = 11;
     let mut p: *mut i32 = (&mut storage as *mut i32);
     let mut arr: [i32; 3] = [1, 2, 3];
@@ -109,17 +107,16 @@ unsafe fn main_0() -> i32 {
     unused_ref_param_1(&nt);
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     let mut g: NonCopyable = NonCopyable {
-        value: Some(Box::new({ 9 })),
+        value: Some(Box::new(9)),
     };
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
     ();
     unused_noncopyable_param_5(&g);
     assert!(
-        (({
-            (*g.value
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        }) == (9))
+        ((*g.value
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            == (9))
     );
     return 0;
 }

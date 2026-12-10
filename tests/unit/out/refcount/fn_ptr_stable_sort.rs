@@ -17,10 +17,10 @@ pub struct Item {
     pub value: i32,
 }
 pub fn Compare_0(a: Ptr<Item>, b: Ptr<Item>) -> bool {
-    return ({ { a.with(|__s| __s.key) } } < { { b.with(|__s| __s.key) } });
+    return ({ a.with(|__s| __s.key) } < { b.with(|__s| __s.key) });
 }
 pub fn CompareDesc_1(a: Ptr<Item>, b: Ptr<Item>) -> bool {
-    return ({ { a.with(|__s| __s.key) } } > { { b.with(|__s| __s.key) } });
+    return ({ a.with(|__s| __s.key) } > { b.with(|__s| __s.key) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -77,15 +77,9 @@ fn main_0() -> i32 {
         });
         reorder(__order, __at);
     };
-    assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) } == 1)
-    );
-    assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) } == 2)
-    );
-    assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) } == 3)
-    );
+    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) == 1));
+    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) == 2));
+    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) == 3));
     {
         let __first: Value<RandomAccessIterator<Item>> = Rc::new(RefCell::new(CxxVector::begin(
             (v.as_pointer()).bind_lvalue(),
@@ -121,15 +115,9 @@ fn main_0() -> i32 {
         });
         reorder(__order, __at);
     };
-    assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) } == 3)
-    );
-    assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) } == 2)
-    );
-    assert!(
-        ({ CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) } == 1)
-    );
+    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) == 3));
+    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) == 2));
+    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) == 1));
     assert!(
         ({
             (Compare_0)(

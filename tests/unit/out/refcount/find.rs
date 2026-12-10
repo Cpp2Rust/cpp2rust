@@ -16,7 +16,7 @@ pub struct P {
 }
 impl P {
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<P>) -> bool {
-        return ({ { this.with(|__s| __s.x) } } == { { o.with(|__s| __s.x) } });
+        return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
 operators!(
@@ -129,7 +129,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_8: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (({ v_result_true }) && ({ m_result_true }))
+            ((v_result_true) && (m_result_true))
                 && (Cpp17EqualityComparable::is_equal(
                     (temporary!(
                         __tmp_8,

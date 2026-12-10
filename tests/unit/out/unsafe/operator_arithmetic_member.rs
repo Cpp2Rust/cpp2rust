@@ -17,34 +17,34 @@ pub struct S {
 impl S {
     pub unsafe fn operator_add_1(this: *const Self, o: *const S) -> S {
         return S {
-            v: (({ (*this).v }) + ({ (*o).v })),
+            v: (((*this).v) + ((*o).v)),
         };
     }
     pub unsafe fn operator_sub_2(this: *const Self, o: *const S) -> S {
         return S {
-            v: (({ (*this).v }) - ({ (*o).v })),
+            v: (((*this).v) - ((*o).v)),
         };
     }
     pub unsafe fn operator_mul(this: *const Self, o: *const S) -> S {
         return S {
-            v: (({ (*this).v }) * ({ (*o).v })),
+            v: (((*this).v) * ((*o).v)),
         };
     }
     pub unsafe fn operator_div(this: *const Self, o: *const S) -> S {
         return S {
-            v: (({ (*this).v }) / ({ (*o).v })),
+            v: (((*this).v) / ((*o).v)),
         };
     }
     pub unsafe fn operator_rem(this: *const Self, o: *const S) -> S {
         return S {
-            v: (({ (*this).v }) % ({ (*o).v })),
+            v: (((*this).v) % ((*o).v)),
         };
     }
     pub unsafe fn operator_pos_6(this: *const Self) -> S {
-        return S { v: { (*this).v } };
+        return S { v: (*this).v };
     }
     pub unsafe fn operator_neg_7(this: *const Self) -> S {
-        return S { v: -{ (*this).v } };
+        return S { v: -(*this).v };
     }
     pub unsafe fn operator_inc_8(this: *mut Self) -> *mut S {
         (*this).v.prefix_inc();
@@ -86,19 +86,19 @@ operators!(
         __return.write(S::operator_post_dec_11(&raw mut (*__lhs), 0));
     },
     multiplication = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_mul(&raw const (*__lhs), { __rhs }));
+        __return.write(S::operator_mul(&raw const (*__lhs), __rhs));
     },
     division = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_div(&raw const (*__lhs), { __rhs }));
+        __return.write(S::operator_div(&raw const (*__lhs), __rhs));
     },
     remainder = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_rem(&raw const (*__lhs), { __rhs }));
+        __return.write(S::operator_rem(&raw const (*__lhs), __rhs));
     },
     addition = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_add_1(&raw const (*__lhs), { __rhs }));
+        __return.write(S::operator_add_1(&raw const (*__lhs), __rhs));
     },
     subtraction = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_sub_2(&raw const (*__lhs), { __rhs }));
+        __return.write(S::operator_sub_2(&raw const (*__lhs), __rhs));
     },
 );
 pub fn main() {
@@ -110,31 +110,29 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 7 };
     let mut b: S = S { v: 2 };
-    assert!((({ (S::operator_add_1(&raw const a, &b,)).v }) == (9)));
-    assert!((({ (S::operator_sub_2(&raw const a, &b,)).v }) == (5)));
-    assert!((({ (S::operator_mul(&raw const a, &b,)).v }) == (14)));
-    assert!((({ (S::operator_div(&raw const a, &b,)).v }) == (3)));
-    assert!((({ (S::operator_rem(&raw const a, &b,)).v }) == (1)));
-    assert!((({ (S::operator_pos_6(&raw const a,)).v }) == (7)));
-    assert!((({ (S::operator_neg_7(&raw const a,)).v }) == (-7_i32)));
-    assert!((({ (*S::operator_inc_8(&raw mut a,)).v }) == (8)));
-    assert!((({ (S::operator_post_inc_9(&raw mut a, 0,)).v }) == (8)));
-    assert!((({ a.v }) == (9)));
-    assert!((({ (*S::operator_dec_10(&raw mut a,)).v }) == (8)));
-    assert!((({ (S::operator_post_dec_11(&raw mut a, 0,)).v }) == (8)));
-    assert!((({ a.v }) == (7)));
-    assert!((({ (*S::operator_inc_8(&raw mut (*S::operator_inc_8(&raw mut a,)),)).v }) == (9)));
+    assert!((((S::operator_add_1(&raw const a, &b,)).v) == (9)));
+    assert!((((S::operator_sub_2(&raw const a, &b,)).v) == (5)));
+    assert!((((S::operator_mul(&raw const a, &b,)).v) == (14)));
+    assert!((((S::operator_div(&raw const a, &b,)).v) == (3)));
+    assert!((((S::operator_rem(&raw const a, &b,)).v) == (1)));
+    assert!((((S::operator_pos_6(&raw const a,)).v) == (7)));
+    assert!((((S::operator_neg_7(&raw const a,)).v) == (-7_i32)));
+    assert!((((*S::operator_inc_8(&raw mut a,)).v) == (8)));
+    assert!((((S::operator_post_inc_9(&raw mut a, 0,)).v) == (8)));
+    assert!(((a.v) == (9)));
+    assert!((((*S::operator_dec_10(&raw mut a,)).v) == (8)));
+    assert!((((S::operator_post_dec_11(&raw mut a, 0,)).v) == (8)));
+    assert!(((a.v) == (7)));
+    assert!((((*S::operator_inc_8(&raw mut (*S::operator_inc_8(&raw mut a,)),)).v) == (9)));
     {
         temporary!(__tmp_0: S = ZeroInitialization::zero_init());
         temporary!(__tmp_1: S = ZeroInitialization::zero_init());
         assert!(
-            (({
-                ({
-                    temporary!(__tmp_0 = S { v: 4 });
-                    S::operator_add_1(&(*(temporary!(__tmp_1 = S { v: 3 }))), &mut __tmp_0)
-                })
-                .v
-            }) == (7))
+            ((({
+                temporary!(__tmp_0 = S { v: 4 });
+                S::operator_add_1(&(*(temporary!(__tmp_1 = S { v: 3 }))), &mut __tmp_0)
+            })
+            .v) == (7))
         )
     };
     return 0;

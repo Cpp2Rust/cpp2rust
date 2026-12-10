@@ -48,6 +48,6 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    return ((({ (*a) }) == ({ (*b) })) as i32);
+    return (((*a) == (*b)) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -23,20 +23,14 @@ pub struct LifetimeTracked {
 impl LifetimeTracked {
     pub unsafe fn reset() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) = {
-            {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) = {
-                    {
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) = {
-                            {
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) = 0;
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3))
-                            }
-                        };
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2))
-                    }
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) = {
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) = {
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) = 0;
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3))
                 };
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
-            }
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2))
+            };
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -71,19 +65,18 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     unsafe fn destroy(this: *mut Self) {
         assert!(
-            (({ (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) })
-                == ({ (*this).expected }))
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == ((*this).expected))
         );
     }
 }
 pub unsafe fn count_4() -> i32 {
-    return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)).prefix_inc()) };
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)).prefix_inc());
 }
 pub unsafe fn count_7() -> i32 {
-    return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_9)).prefix_inc()) };
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_9)).prefix_inc());
 }
 pub unsafe fn count_10() -> i32 {
-    return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_12)).prefix_inc()) };
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_12)).prefix_inc());
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -144,17 +137,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) }) == (0)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)));
     assert!(((count_4()) == (1)));
     assert!(((b_count_local_15()) == (1)));
     assert!(((count_4()) == (2)));
     assert!(((count_7()) == (1)));
     assert!(((b_count_int_16()) == (2)));
     assert!(((count_7()) == (3)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) }) == (3)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (3)));
     assert!(((count_10()) == (1)));
     assert!(((b_count_long_17()) == (2)));
-    assert!((({ (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) }) == (4)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4)));
     return 0;
 }
 #[repr(C)]
@@ -163,7 +156,7 @@ unsafe fn main_0() -> i32 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_14 {}
 pub unsafe fn count_18() -> i32 {
-    return { (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)).prefix_inc()) };
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)).prefix_inc());
 }
 static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {

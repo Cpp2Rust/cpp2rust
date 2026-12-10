@@ -57,12 +57,12 @@ pub struct ordering_Key {
 }
 impl ordering_Key {
     pub unsafe fn operator_lt(this: *const Self, o: *const ordering_Key) -> bool {
-        return (({ (*this).v }) < ({ (*o).v }));
+        return (((*this).v) < ((*o).v));
     }
 }
 operators!(
     ordering_Key,
-    is_less = |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), { __rhs },) },
+    is_less = |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), __rhs,) },
 );
 pub unsafe fn test_1() {
     object!(a, CxxVector<ordering_Key>, |a| Constructor::constructor(

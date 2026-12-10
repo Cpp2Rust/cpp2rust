@@ -41,7 +41,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ { (*T1_0.with(Value::clone).borrow()).count } } == 1_usize));
+    assert!(({ (*T1_0.with(Value::clone).borrow()).count } == 1_usize));
     assert!(
         ({
             let mut __it1 = array_field_ptr!(T1_0.with(|v| v.as_pointer()), rows)
@@ -63,11 +63,11 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            (({ (*T1_0.with(Value::clone).borrow()).rows[(1) as usize][(0) as usize] } as i32)
+            (((*T1_0.with(Value::clone).borrow()).rows[(1) as usize][(0) as usize] as i32)
                 == ('\0' as i32))
         })
     );
-    assert!(({ { (*T2_1.with(Value::clone).borrow()).count } } == 2_usize));
+    assert!(({ (*T2_1.with(Value::clone).borrow()).count } == 2_usize));
     assert!(
         ({
             let mut __it1 = array_field_ptr!(T2_1.with(|v| v.as_pointer()), rows)
@@ -108,7 +108,7 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            (({ (*T2_1.with(Value::clone).borrow()).rows[(2) as usize][(0) as usize] } as i32)
+            (((*T2_1.with(Value::clone).borrow()).rows[(2) as usize][(0) as usize] as i32)
                 == ('\0' as i32))
         })
     );
@@ -179,8 +179,8 @@ fn main_0() -> i32 {
         } == 0)
     );
     let mut p: Ptr<i8> = array_field_ptr!(local.as_pointer(), rows).offset(2).decay();
-    assert!((({ (elem!(p, 0).read()) } as i32) == ('t' as i32)));
-    assert!(({ { (*local.borrow()).count } } == 3_usize));
+    assert!((((elem!(p, 0).read()) as i32) == ('t' as i32)));
+    assert!(({ (*local.borrow()).count } == 3_usize));
     let copy: Value<table> = <Value<table>>::default();
     {
         let mut __tmp_0 = { (array_field_ptr!(copy.as_pointer(), rows)).to_any() };
@@ -253,8 +253,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            ((({ (*other.borrow())[(1) as usize][(2) as usize] } as i32) == ('f' as i32))
-                && (({ (*other.borrow())[(0) as usize][(1) as usize] } as i32) == ('b' as i32)))
+            ((((*other.borrow())[(1) as usize][(2) as usize] as i32) == ('f' as i32))
+                && (((*other.borrow())[(0) as usize][(1) as usize] as i32) == ('b' as i32)))
         })
     );
     return 0;

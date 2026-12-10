@@ -17,7 +17,7 @@ pub struct Degrees {
 }
 impl Degrees {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write({ v });
+        field!(this, value).write(v);
     }
 }
 pub fn main() {
@@ -45,7 +45,7 @@ fn main_0() -> i32 {
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                             .as_pointer(),
                     );
-                    __lhs.write({ (__arg0.read()) });
+                    __lhs.write((__arg0.read()));
                 };
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -83,7 +83,7 @@ fn main_0() -> i32 {
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                             .as_pointer(),
                     );
-                    __lhs.write(({ (__arg0.read()) } as i64));
+                    __lhs.write(((__arg0.read()) as i64));
                 };
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -95,8 +95,8 @@ fn main_0() -> i32 {
         };
     };
     assert!(
-        ({ (CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize).read()) } == 1_i64)
-            && ({ (CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read()) }
+        ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize).read()) == 1_i64)
+            && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read())
                 == 3_i64)
     );
     object!(constructed, CxxVector<Degrees>, |constructed| {
@@ -133,7 +133,7 @@ fn main_0() -> i32 {
                     let __rhs = {
                         let __v: Value<Degrees> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Degrees::constructor_1(__v.as_pointer(), { (__arg0.read()) });
+                        Degrees::constructor_1(__v.as_pointer(), (__arg0.read()));
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     };
                     __lhs.write(__rhs);
@@ -148,14 +148,12 @@ fn main_0() -> i32 {
         };
     };
     assert!(
-        ({
-            CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize)
+        (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize)
+            .with(|__s| __s.value)
+            == 1)
+            && (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 2_usize)
                 .with(|__s| __s.value)
-        } == 1)
-            && ({
-                CxxVector::element((constructed.as_pointer()).bind_lvalue(), 2_usize)
-                    .with(|__s| __s.value)
-            } == 3)
+                == 3)
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(floating, CxxVector<f64>, |floating| {
@@ -187,7 +185,7 @@ fn main_0() -> i32 {
                         Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                             .as_pointer(),
                     );
-                    __lhs.write(({ (__arg0.read()) } as f64));
+                    __lhs.write(((__arg0.read()) as f64));
                 };
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -198,9 +196,7 @@ fn main_0() -> i32 {
             );
         };
     };
-    assert!(
-        ({ (CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) } == 8_f64)
-    );
+    assert!(((CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) == 8_f64));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

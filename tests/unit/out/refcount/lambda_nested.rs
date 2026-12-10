@@ -25,12 +25,10 @@ impl S {
                 let inner: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
                     {
                         let this_: Value<Ptr<S>> = Rc::new(RefCell::new((*this_.borrow()).clone()));
-                        let y: Value<i32> = Rc::new(RefCell::new({ (*y.borrow()) }));
+                        let y: Value<i32> = Rc::new(RefCell::new((*y.borrow())));
                     },
                     |mut z: i32| -> i32 {
-                        return (({ (*this_.borrow()).with(|__s| __s.v) } + { (*y.borrow()) }) + {
-                            z
-                        });
+                        return (((*this_.borrow()).with(|__s| __s.v) + (*y.borrow())) + z);
                     }
                 )));
                 return ({ (*inner.borrow()).call(1) });
@@ -54,10 +52,10 @@ fn main_0() -> i32 {
             let inner: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
                 {
                     let x: Ptr<i32> = (x).clone();
-                    let y: Value<i32> = Rc::new(RefCell::new({ (*y.borrow()) }));
+                    let y: Value<i32> = Rc::new(RefCell::new((*y.borrow())));
                 },
                 |mut z: i32| -> i32 {
-                    return (({ (x.read()) } + { (*y.borrow()) }) + { z });
+                    return (((x.read()) + (*y.borrow())) + z);
                 }
             )));
             return ({ (*inner.borrow()).call(1) });

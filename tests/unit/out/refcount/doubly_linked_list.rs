@@ -32,7 +32,7 @@ pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { idx }) {
+        'loop_: while (i < idx) {
             'for_body: {
                 curr = curr.with(|__s| __s.next.clone());
             }
@@ -45,7 +45,7 @@ pub fn FindBack_1(mut tail: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (tail).clone();
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { idx }) {
+        'loop_: while (i < idx) {
             'for_body: {
                 curr = curr.with(|__s| __s.prev.clone());
             }
@@ -65,7 +65,7 @@ pub fn Append_2(head: Ptr<Node>, new_node: Ptr<Node>) {
 pub fn Delete_3(mut head: Ptr<Node>, mut val: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     'loop_: while !((curr).is_null()) {
-        if ({ { curr.with(|__s| __s.val) } } == { { val } }) {
+        if ({ curr.with(|__s| __s.val) } == { val }) {
             let mut prev: Ptr<Node> = curr.with(|__s| __s.prev.clone());
             let mut next: Ptr<Node> = curr.with(|__s| __s.next.clone());
             if !((prev).is_null()) {
@@ -148,83 +148,76 @@ fn main_0() -> i32 {
     head = ({ Delete_3((head).clone(), 0) });
     head = ({ Delete_3((head).clone(), -2_i32) });
     let mut tail: Ptr<Node> = ({ Tail_4((head).clone()) });
-    assert!(({ ({ Find_0((head).clone(), 0,) }).with(|__s| __s.val) } == 4));
-    assert!(({ ({ Find_0((head).clone(), 1,) }).with(|__s| __s.val) } == 3));
-    assert!(({ ({ Find_0((head).clone(), 2,) }).with(|__s| __s.val) } == 2));
-    assert!(({ ({ Find_0((head).clone(), 3,) }).with(|__s| __s.val) } == 1));
-    assert!(({ ({ Find_0((head).clone(), 4,) }).with(|__s| __s.val) } == -1_i32));
+    assert!((({ Find_0((head).clone(), 0,) }).with(|__s| __s.val) == 4));
+    assert!((({ Find_0((head).clone(), 1,) }).with(|__s| __s.val) == 3));
+    assert!((({ Find_0((head).clone(), 2,) }).with(|__s| __s.val) == 2));
+    assert!((({ Find_0((head).clone(), 3,) }).with(|__s| __s.val) == 1));
+    assert!((({ Find_0((head).clone(), 4,) }).with(|__s| __s.val) == -1_i32));
     assert!(({ Find_0((head).clone(), 5,) }).is_null());
-    assert!(({ ({ FindBack_1((tail).clone(), 0,) }).with(|__s| __s.val) } == -1_i32));
-    assert!(({ ({ FindBack_1((tail).clone(), 1,) }).with(|__s| __s.val) } == 1));
-    assert!(({ ({ FindBack_1((tail).clone(), 2,) }).with(|__s| __s.val) } == 2));
-    assert!(({ ({ FindBack_1((tail).clone(), 3,) }).with(|__s| __s.val) } == 3));
-    assert!(({ ({ FindBack_1((tail).clone(), 4,) }).with(|__s| __s.val) } == 4));
+    assert!((({ FindBack_1((tail).clone(), 0,) }).with(|__s| __s.val) == -1_i32));
+    assert!((({ FindBack_1((tail).clone(), 1,) }).with(|__s| __s.val) == 1));
+    assert!((({ FindBack_1((tail).clone(), 2,) }).with(|__s| __s.val) == 2));
+    assert!((({ FindBack_1((tail).clone(), 3,) }).with(|__s| __s.val) == 3));
+    assert!((({ FindBack_1((tail).clone(), 4,) }).with(|__s| __s.val) == 4));
     assert!((({ FindBack_1((tail).clone(), 4,) }).with(|__s| __s.prev.clone())).is_null());
     assert!(
-        ({
-            ({ Find_0((head).clone(), 0) })
-                .with(|__s| __s.next.clone())
-                .with(|__s| __s.val)
-        } == 3)
+        (({ Find_0((head).clone(), 0,) })
+            .with(|__s| __s.next.clone())
+            .with(|__s| __s.val)
+            == 3)
     );
     assert!(
-        ({
-            ({ Find_0((head).clone(), 1) })
-                .with(|__s| __s.next.clone())
-                .with(|__s| __s.next.clone())
-                .with(|__s| __s.val)
-        } == 1)
+        (({ Find_0((head).clone(), 1,) })
+            .with(|__s| __s.next.clone())
+            .with(|__s| __s.next.clone())
+            .with(|__s| __s.val)
+            == 1)
     );
     assert!(
-        ({
-            ({ Find_0((head).clone(), 2) })
-                .with(|__s| __s.prev.clone())
-                .with(|__s| __s.val)
-        } == 3)
+        (({ Find_0((head).clone(), 2,) })
+            .with(|__s| __s.prev.clone())
+            .with(|__s| __s.val)
+            == 3)
     );
     assert!((({ Find_0((head).clone(), 4,) }).with(|__s| __s.next.clone())).is_null());
     assert!(
-        ({
-            ({ FindBack_1((tail).clone(), 1) })
-                .with(|__s| __s.prev.clone())
-                .with(|__s| __s.prev.clone())
-                .with(|__s| __s.val)
-        } == 3)
+        (({ FindBack_1((tail).clone(), 1,) })
+            .with(|__s| __s.prev.clone())
+            .with(|__s| __s.prev.clone())
+            .with(|__s| __s.val)
+            == 3)
     );
     field!(
         ({ Find_0((head).clone(), 0,) }).with(|__s| __s.next.clone()),
         val
     )
     .write(30);
-    assert!(({ ({ Find_0((head).clone(), 1,) }).with(|__s| __s.val) } == 30));
-    let __rhs = ({ ({ Find_0((head).clone(), 0) }).with(|__s| __s.val) } + {
-        ({ Find_0((head).clone(), 3) }).with(|__s| __s.val)
-    });
+    assert!((({ Find_0((head).clone(), 1,) }).with(|__s| __s.val) == 30));
+    let __rhs = (({ Find_0((head).clone(), 0) }).with(|__s| __s.val)
+        + ({ Find_0((head).clone(), 3) }).with(|__s| __s.val));
     field!(
         ({ Find_0((head).clone(), 1,) }).with(|__s| __s.next.clone()),
         val
     )
     .write(__rhs);
-    assert!(({ ({ Find_0((head).clone(), 2,) }).with(|__s| __s.val) } == (4 + 1)));
-    let mut sum: i32 = (((({ ({ Find_0((head).clone(), 0) }).with(|__s| __s.val) } + {
-        ({ Find_0((head).clone(), 1) }).with(|__s| __s.val)
-    }) + { ({ Find_0((head).clone(), 2) }).with(|__s| __s.val) })
-        + { ({ Find_0((head).clone(), 3) }).with(|__s| __s.val) })
-        + { ({ Find_0((head).clone(), 4) }).with(|__s| __s.val) });
-    assert!(({ sum } == ((((4 + 30) + 5) + 1) + -1_i32)));
+    assert!((({ Find_0((head).clone(), 2,) }).with(|__s| __s.val) == (4 + 1)));
+    let mut sum: i32 = ((((({ Find_0((head).clone(), 0) }).with(|__s| __s.val)
+        + ({ Find_0((head).clone(), 1) }).with(|__s| __s.val))
+        + ({ Find_0((head).clone(), 2) }).with(|__s| __s.val))
+        + ({ Find_0((head).clone(), 3) }).with(|__s| __s.val))
+        + ({ Find_0((head).clone(), 4) }).with(|__s| __s.val));
+    assert!((sum == ((((4 + 30) + 5) + 1) + -1_i32)));
     assert!(
-        (({ { ({ Find_0((head).clone(), 0,) }).with(|__s| __s.val) } } + {
-            { ({ FindBack_1((tail).clone(), 0) }).with(|__s| __s.val) }
+        (({ ({ Find_0((head).clone(), 0,) }).with(|__s| __s.val) } + {
+            ({ FindBack_1((tail).clone(), 0) }).with(|__s| __s.val)
         }) == (4 + -1_i32))
     );
     assert!(
         ({
-            {
-                ({ Find_0((head).clone(), 2) })
-                    .with(|__s| __s.next.clone())
-                    .with(|__s| __s.val)
-            }
-        } == { { ({ FindBack_1((tail).clone(), 1,) }).with(|__s| __s.val) } })
+            ({ Find_0((head).clone(), 2) })
+                .with(|__s| __s.next.clone())
+                .with(|__s| __s.val)
+        } == { ({ FindBack_1((tail).clone(), 1,) }).with(|__s| __s.val) })
     );
     assert!(
         ({ ({ Find_0((head).clone(), 0,) }).with(|__s| __s.prev.clone()) } == {

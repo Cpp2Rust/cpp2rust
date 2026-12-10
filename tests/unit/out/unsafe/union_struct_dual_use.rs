@@ -14,7 +14,7 @@ pub struct Inner {
     pub b: i32,
 }
 pub unsafe fn sum_inner_0(mut i: *mut Inner) -> i32 {
-    return (({ (*{ i }).a }) + ({ (*{ i }).b }));
+    return (((*i).a) + ((*i).b));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -50,8 +50,8 @@ unsafe fn main_0() -> i32 {
     outer.u.inner.a = 3;
     outer.u.inner.b = 4;
     assert!(((sum_inner_0((&mut outer.u.inner as *mut Inner),)) == (7)));
-    assert!(((({ outer.u.raw_[(0) as usize] } as u8) as i32) == (3)));
-    assert!(((({ outer.u.raw_[(4) as usize] } as u8) as i32) == (4)));
+    assert!((((outer.u.raw_[(0) as usize] as u8) as i32) == (3)));
+    assert!((((outer.u.raw_[(4) as usize] as u8) as i32) == (4)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

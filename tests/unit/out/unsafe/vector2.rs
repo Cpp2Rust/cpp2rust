@@ -9,40 +9,34 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) {
     let v3 = (v3.as_ptr() as *mut CxxVector<i32>);
-    CxxVector::push_back_rvalue(({ v }).bind_lvalue(), (&mut (20)).bind_rvalue());
+    CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut (20)).bind_rvalue());
     let mut x: i32 = 0_i32;
     object!(v2, CxxVector<i32>, |v2| {
         DefaultConstructible::default_constructor((v2))
     });
-    let mut v4: *mut CxxVector<i32> = ({ v3 });
+    let mut v4: *mut CxxVector<i32> = (v3);
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (0)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (1)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
-    x = { (*CxxVector::element(({ v }).bind_lvalue(), 2_usize)) };
+    x = (*CxxVector::element((v).bind_lvalue(), 2_usize));
     (*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) = 1;
-    (*CxxVector::element(
-        (if true { ({ v3 }) } else { ({ v }) }).bind_lvalue(),
-        0_usize,
-    )) = 7;
+    (*CxxVector::element((if true { (v3) } else { (v) }).bind_lvalue(), 0_usize)) = 7;
     {
-        CopyAssignable::copy_assign(
-            (&mut v2).bind_lvalue().as_ptr(),
-            ({ v }).bind_lvalue_const(),
-        );
+        CopyAssignable::copy_assign((&mut v2).bind_lvalue().as_ptr(), (v).bind_lvalue_const());
         &mut *(&mut v2).bind_lvalue().as_ptr()
     };
-    (*CxxVector::element(({ v4 }).bind_lvalue(), 1_usize)) = 13;
-    assert!((({ x }) == (6)));
-    assert!((({ (*CxxVector::front(({ v }).bind_lvalue())) }) == (4)));
-    assert!((({ (*CxxVector::element(({ v }).bind_lvalue(), 1_usize)) }) == (5)));
-    assert!((({ (*CxxVector::element(({ v }).bind_lvalue(), 2_usize)) }) == (6)));
-    assert!((({ (*CxxVector::back(({ v }).bind_lvalue())) }) == (20)));
-    assert!((({ (*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) }) == (4)));
-    assert!((({ (*CxxVector::element((&mut v2).bind_lvalue(), 1_usize)) }) == (5)));
-    assert!((({ (*CxxVector::element((&mut v2).bind_lvalue(), 2_usize)) }) == (6)));
-    assert!((({ (*CxxVector::element(({ v3 }).bind_lvalue(), 0_usize)) }) == (7)));
-    assert!((({ (*CxxVector::element(({ v3 }).bind_lvalue(), 1_usize)) }) == (13)));
-    CxxVector::push_back_rvalue(({ v }).bind_lvalue(), (&mut (20)).bind_rvalue());
+    (*CxxVector::element((v4).bind_lvalue(), 1_usize)) = 13;
+    assert!(((x) == (6)));
+    assert!(((*CxxVector::front((v).bind_lvalue())) == (4)));
+    assert!(((*CxxVector::element((v).bind_lvalue(), 1_usize)) == (5)));
+    assert!(((*CxxVector::element((v).bind_lvalue(), 2_usize)) == (6)));
+    assert!(((*CxxVector::back((v).bind_lvalue())) == (20)));
+    assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) == (4)));
+    assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (5)));
+    assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 2_usize)) == (6)));
+    assert!(((*CxxVector::element((v3).bind_lvalue(), 0_usize)) == (7)));
+    assert!(((*CxxVector::element((v3).bind_lvalue(), 1_usize)) == (13)));
+    CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut (20)).bind_rvalue());
 }
 pub fn main() {
     unsafe {

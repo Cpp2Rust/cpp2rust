@@ -16,9 +16,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut arr1: *mut i32 =
         Box::leak((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
-    (*{ arr1 }.offset((100) as isize)) = 1;
+    (*arr1.offset((100) as isize)) = 1;
     {
-        let __p = { arr1 };
+        let __p = arr1;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

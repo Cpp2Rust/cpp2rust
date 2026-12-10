@@ -16,11 +16,11 @@ pub struct Counter {
 }
 impl Counter {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.n) };
+        return this.with(|__s| __s.n);
     }
     pub fn add(this: Ptr<Self>, mut k: i32) {
         {
-            field!(this, n).with_mut(|__v| *__v = *__v + { k })
+            field!(this, n).with_mut(|__v| *__v = *__v + k)
         };
     }
     pub fn self_(this: Ptr<Self>) -> Ptr<Counter> {
@@ -28,7 +28,7 @@ impl Counter {
     }
     pub fn take(this: Ptr<Self>, mut other: Ptr<Counter>) {
         {
-            let __rhs = { other.with(|__s| __s.n) };
+            let __rhs = other.with(|__s| __s.n);
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
         };
         field!(other, n).write(0);
@@ -57,7 +57,7 @@ pub struct S {
 }
 impl S {
     pub fn bump(this: Ptr<Self>) {
-        ({ Counter::add(field_ptr!(this, c), { this.with(|__s| __s.tag) }) });
+        ({ Counter::add(field_ptr!(this, c), this.with(|__s| __s.tag)) });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
@@ -98,9 +98,9 @@ pub fn run_0(mut o: Ptr<S>) {
     );
     assert!(
         (CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)
-            && ({ (CxxVector::element((field_ptr!(o, v)).bind_lvalue(), 0_usize).read()) } == 1)
+            && ((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), 0_usize).read()) == 1)
     );
-    assert!(({ o.with(|__s| __s.tag) } == 1));
+    assert!((o.with(|__s| __s.tag) == 1));
 }
 pub fn main() {
     __cpp2rust_init_globals();

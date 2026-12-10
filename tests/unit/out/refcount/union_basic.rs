@@ -61,9 +61,9 @@ fn main_0() -> i32 {
     let u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
     let e: Value<empty> = Rc::new(RefCell::new(<empty>::default()));
     basic::i(u.as_pointer()).write(42);
-    assert!(({ (basic::i(u.as_pointer()).read()) } == 42));
+    assert!(((basic::i(u.as_pointer()).read()) == 42));
     basic::f(u.as_pointer()).write(3.14_f32);
-    assert!(({ (basic::f(u.as_pointer()).read()) } == 3.14_f32));
+    assert!(((basic::f(u.as_pointer()).read()) == 3.14_f32));
     let buf: Value<Box<[u8]>> = Rc::new(RefCell::new((0..4).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
         let mut __tmp_0 = { (buf.decay()).to_any() };
@@ -74,38 +74,38 @@ fn main_0() -> i32 {
     let mut pi: Ptr<i32> = (basic::i(ru.clone())).clone();
     let mut pf: Ptr<f32> = (basic::f(ru.clone())).clone();
     basic::i(ru.clone()).write(7);
-    assert!(({ (pi.read()) } == 7));
+    assert!(((pi.read()) == 7));
     pi.write(1065353216);
-    assert!(({ (basic::i(ru.clone()).read()) } == 1065353216));
-    assert!(({ (pf.read()) } == 1_f32));
-    assert!(({ (({ (*buf.borrow())[(3) as usize] } as i32) == 63) }));
+    assert!(((basic::i(ru.clone()).read()) == 1065353216));
+    assert!(((pf.read()) == 1_f32));
+    assert!(({ (((*buf.borrow())[(3) as usize] as i32) == 63) }));
     let braced: Value<basic> = Rc::new(RefCell::new({
         let __u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
         basic::i(__u.as_pointer()).write(5);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
-    assert!(({ (basic::i(braced.as_pointer()).read()) } == 5));
+    assert!(((basic::i(braced.as_pointer()).read()) == 5));
     let copied: Value<basic> = Rc::new(RefCell::new({
         let __u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
         basic::i(__u.as_pointer()).write(7);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
-    assert!(({ (basic::i(copied.as_pointer()).read()) } == 7));
+    assert!(((basic::i(copied.as_pointer()).read()) == 7));
     {
         let anon_0: Value<anon_0> = Rc::new(RefCell::new(<anon_0>::default()));
         anon_0::ai(anon_0.as_pointer()).write(11);
-        assert!(({ (anon_0::ai(anon_0.as_pointer()).read()) } == 11));
+        assert!(((anon_0::ai(anon_0.as_pointer()).read()) == 11));
         anon_0::ai(anon_0.as_pointer()).write(1065353216);
-        assert!(({ (anon_0::af(anon_0.as_pointer()).read()) } == 1_f32));
+        assert!(((anon_0::af(anon_0.as_pointer()).read()) == 1_f32));
     }
     let us: Value<underscores> = Rc::new(RefCell::new(<underscores>::default()));
     underscores::__(us.as_pointer()).write(5);
-    assert!(({ (underscores::__(us.as_pointer()).read()) } == 5));
+    assert!(((underscores::__(us.as_pointer()).read()) == 5));
     underscores::___(us.as_pointer()).write(2.5_f64);
-    assert!(({ (underscores::___(us.as_pointer()).read()) } == 2.5_f64));
+    assert!(((underscores::___(us.as_pointer()).read()) == 2.5_f64));
     let mut __: i32 = 1;
     let mut ___: i32 = 2;
-    assert!((({ __ } + { ___ }) == 3));
+    assert!(((__ + ___) == 3));
     return 0;
 }
 #[derive(TypeTraits)]

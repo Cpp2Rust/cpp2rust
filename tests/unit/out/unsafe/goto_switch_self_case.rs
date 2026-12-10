@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn sm_0(mut n: i32) -> i32 {
     let mut steps: i32 = 0;
-    switch!(match { n } {
+    switch!(match n {
         __v if __v == 0 => 'target: {
             steps += 1;
             break;
@@ -23,7 +23,7 @@ pub unsafe fn sm_0(mut n: i32) -> i32 {
             break;
         }
     });
-    return { steps };
+    return steps;
 }
 pub fn main() {
     unsafe {

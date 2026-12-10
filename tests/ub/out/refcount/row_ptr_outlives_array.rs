@@ -19,6 +19,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut p: Ptr<i32> = ({ second_row_0() });
-    return { (elem!(p, 0).read()) };
+    return (elem!(p, 0).read());
 }
 pub fn __cpp2rust_init_globals() {}

@@ -7,19 +7,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn inc_0(mut x: i32) -> i32 {
-    return ({ x } + 1);
+    return (x + 1);
 }
 pub fn dec_1(mut x: i32) -> i32 {
-    return ({ x } - 1);
+    return (x - 1);
 }
 pub fn identity_2(mut x: i32) -> i32 {
-    return { x };
+    return x;
 }
 pub fn pick_3(mut mode: i32) -> FnPtr<fn(i32) -> i32> {
-    return if ({ mode } > 0) {
+    return if (mode > 0) {
         FnPtr::<fn(i32) -> i32>::new(inc_0)
     } else {
-        if ({ mode } < 0) {
+        if (mode < 0) {
             FnPtr::<fn(i32) -> i32>::new(dec_1)
         } else {
             FnPtr::<fn(i32) -> i32>::new(identity_2)
@@ -32,7 +32,7 @@ pub fn apply_4(mut fn_: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     } else {
         FnPtr::<fn(i32) -> i32>::new(identity_2)
     };
-    return ({ actual.call({ x }) });
+    return ({ actual.call(x) });
 }
 pub fn main() {
     __cpp2rust_init_globals();

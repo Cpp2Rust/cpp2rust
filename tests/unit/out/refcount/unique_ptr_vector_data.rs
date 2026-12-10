@@ -27,8 +27,8 @@ fn main_0() -> i32 {
     let mut p: Ptr<u8> = CxxVector::data(({ (*v.borrow()).as_pointer() }).bind_lvalue());
     elem!(p, 2).write(1_u8);
     elem!(({ first_0(v.as_pointer(),) }), 0).write(5_u8);
-    assert!((({ (elem!(p, 0).read()) } as i32) == 5));
-    assert!((({ (elem!(({ first_0(v.as_pointer(),) }), 2).read()) } as i32) == 1));
+    assert!((((elem!(p, 0).read()) as i32) == 5));
+    assert!((((elem!(({ first_0(v.as_pointer(),) }), 2).read()) as i32) == 1));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

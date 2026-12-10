@@ -30,13 +30,13 @@ pub struct Graph {
 }
 impl Graph {
     pub fn push(this: Ptr<Self>, mut src: u32, mut dst: u32) {
-        elem!(this.with(|__s| __s.adj.clone()), { src }).write(Ptr::alloc(GraphNode {
-            dst: { dst },
-            next: (elem!(this.with(|__s| __s.adj.clone()), { src }).read()),
+        elem!(this.with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
+            dst: dst,
+            next: (elem!(this.with(|__s| __s.adj.clone()), src).read()),
         }));
-        elem!(this.with(|__s| __s.adj.clone()), { dst }).write(Ptr::alloc(GraphNode {
-            dst: { src },
-            next: (elem!(this.with(|__s| __s.adj.clone()), { dst }).read()),
+        elem!(this.with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
+            dst: src,
+            next: (elem!(this.with(|__s| __s.adj.clone()), dst).read()),
         }));
     }
 }
@@ -108,7 +108,7 @@ fn main_0() -> i32 {
         i: 7,
         d: Ptr::<Declared>::null(),
     };
-    if ({ s.i } != 7) || (!((s.d).is_null())) {
+    if (s.i != 7) || (!((s.d).is_null())) {
         return 1;
     }
     return 0;

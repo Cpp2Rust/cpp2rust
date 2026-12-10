@@ -18,8 +18,8 @@ pub struct Point {
 }
 impl Point {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write({ x });
-        (&raw mut (*this).y).write({ y });
+        (&raw mut (*this).x).write(x);
+        (&raw mut (*this).y).write(y);
     }
 }
 pub fn main() {
@@ -31,7 +31,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
         let mut __v: Point = ZeroInitialization::zero_init();
-        Point::constructor_1(&raw mut __v, { 3 }, { 4 });
+        Point::constructor_1(&raw mut __v, 3, 4);
         __v
     }));
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { Destructible::destroy(__p) });
@@ -44,9 +44,9 @@ unsafe fn main_0() -> i32 {
         Some(__v) => __v as *mut Point,
         None => std::ptr::null_mut(),
     };
-    assert!(!(({ p }).is_null()));
-    assert!((({ (*{ p }).x }) == (3)));
-    assert!((({ (*{ p }).y }) == (4)));
+    assert!(!((p).is_null()));
+    assert!((((*p).x) == (3)));
+    assert!((((*p).y) == (4)));
     assert!(
         (match (&mut a as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
@@ -61,37 +61,33 @@ unsafe fn main_0() -> i32 {
     let q: *mut Point = {
         a = Some(Box::new({
             let mut __v: Point = ZeroInitialization::zero_init();
-            Point::constructor_1(&raw mut __v, { 5 }, { 6 });
+            Point::constructor_1(&raw mut __v, 5, 6);
             __v
         }));
         a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
     };
-    assert!((({ (*q).x }) == (5)));
+    assert!((((*q).x) == (5)));
     assert!(
-        (({
-            (*match (&mut a as *mut Option<Box<dyn std::any::Any>>)
-                .as_mut()
-                .and_then(|__a| __a.as_mut())
-                .and_then(|__b| __b.downcast_mut::<Point>())
-            {
-                Some(__v) => __v as *mut Point,
-                None => std::ptr::null_mut(),
-            })
-            .y
-        }) == (6))
+        (((*match (&mut a as *mut Option<Box<dyn std::any::Any>>)
+            .as_mut()
+            .and_then(|__a| __a.as_mut())
+            .and_then(|__b| __b.downcast_mut::<Point>())
+        {
+            Some(__v) => __v as *mut Point,
+            None => std::ptr::null_mut(),
+        })
+        .y) == (6))
     );
-    let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new({ 7 }));
+    let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new(7));
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { Destructible::destroy(__p) });
     assert!(
-        (({
-            (*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
-                .as_mut()
-                .and_then(|__a| __a.as_mut())
-                .and_then(|__b| __b.downcast_mut::<i32>())
-            {
-                Some(__v) => __v as *mut i32,
-                None => std::ptr::null_mut(),
-            })
+        ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
+            .as_mut()
+            .and_then(|__a| __a.as_mut())
+            .and_then(|__b| __b.downcast_mut::<i32>())
+        {
+            Some(__v) => __v as *mut i32,
+            None => std::ptr::null_mut(),
         }) == (7))
     );
     b = None;
@@ -109,7 +105,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut n: *mut Option<Box<dyn std::any::Any>> = std::ptr::null_mut();
     assert!(
-        (match { n }
+        (match n
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<i32>())

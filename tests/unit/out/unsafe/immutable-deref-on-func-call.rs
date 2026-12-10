@@ -16,7 +16,7 @@ pub struct Item {
 }
 impl Item {
     pub unsafe fn foo(this: *mut Self, mut other: *mut Item) {
-        (*{ other }).value = 10;
+        (*other).value = 10;
     }
 }
 pub fn main() {
@@ -32,16 +32,16 @@ unsafe fn main_0() -> i32 {
             .collect::<Box<[Item]>>(),
     )
     .as_mut_ptr();
-    (*{ arr }.offset((0) as isize)).value = 1;
-    (*{ arr }.offset((1) as isize)).value = 2;
+    (*arr.offset((0) as isize)).value = 1;
+    (*arr.offset((1) as isize)).value = 2;
     ({
-        let _other: *mut Item = (&mut (*{ arr }.offset((1) as isize)) as *mut Item);
-        Item::foo(&raw mut (*{ arr }.offset((0) as isize)), _other)
+        let _other: *mut Item = (&mut (*arr.offset((1) as isize)) as *mut Item);
+        Item::foo(&raw mut (*arr.offset((0) as isize)), _other)
     });
     let mut result: i32 =
-        (({ (*{ arr }.offset((0) as isize)).value }) + ({ (*{ arr }.offset((1) as isize)).value }));
+        (((*arr.offset((0) as isize)).value) + ((*arr.offset((1) as isize)).value));
     {
-        let __p = { arr };
+        let __p = arr;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    assert!((({ result }) == (11)));
+    assert!(((result) == (11)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

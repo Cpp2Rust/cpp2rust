@@ -13,20 +13,20 @@ pub unsafe fn mixed_args_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while (({ i }) < ({ count })) {
+        'loop_: while ((i) < (count)) {
             'for_body: {
                 let mut tag: i32 = ap.arg::<i32>();
-                if (({ tag }) == (0)) {
+                if ((tag) == (0)) {
                     total += ap.arg::<i32>();
                 } else {
                     let mut ptr: *mut i32 = ap.arg::<*mut i32>();
-                    total += { (*{ ptr }) };
+                    total += (*ptr);
                 }
             }
             i.postfix_inc();
         }
     };
-    return { total };
+    return total;
 }
 pub fn main() {
     unsafe {

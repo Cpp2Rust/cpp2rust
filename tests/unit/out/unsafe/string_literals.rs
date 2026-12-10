@@ -26,10 +26,10 @@ unsafe fn main_0() -> i32 {
     let immutable_empty_arr: [libc::c_char; 1] = [0 as libc::c_char; 1];
     foo_mut_0(mutable_string_arr.as_mut_ptr());
     foo_const_1(c"world".as_ptr());
-    foo_const_1({ immutable_string });
+    foo_const_1(immutable_string);
     foo_const_1(immutable_string_arr.as_ptr());
     foo_const_1(c"".as_ptr());
-    foo_const_1({ immutable_empty });
+    foo_const_1(immutable_empty);
     foo_const_1(immutable_empty_arr.as_ptr());
     let inited_through_init_list: [libc::c_char; 21] =
         std::mem::transmute(*b"papanasi cu smantana\0");

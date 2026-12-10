@@ -32,12 +32,12 @@ pub unsafe fn test_0() {
         (2_usize,)
     ));
     assert!(
-        (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v }) == (0))
-            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).w }) == (7))
+        (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (0))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).w) == (7))
     );
     assert!(
-        (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v }) == (0))
-            && (({ (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).w }) == (7))
+        (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (0))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).w) == (7))
     );
 }
 pub fn main() {

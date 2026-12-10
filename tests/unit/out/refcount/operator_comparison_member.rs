@@ -16,25 +16,25 @@ pub struct S {
 }
 impl S {
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } == { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
     pub fn operator_ne(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } != { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
     }
     pub fn operator_lt_3(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } < { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
     pub fn operator_gt(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } > { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) });
     }
     pub fn operator_le(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } <= { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } <= { o.with(|__s| __s.v) });
     }
     pub fn operator_ge(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } >= { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } >= { o.with(|__s| __s.v) });
     }
     pub fn operator_lt_7(this: Ptr<Self>, mut o: i32) -> bool {
-        return ({ this.with(|__s| __s.v) } < { o });
+        return (this.with(|__s| __s.v) < o);
     }
 }
 operators!(
@@ -49,7 +49,7 @@ operators!(
 operators!(
     S,
     i32,
-    is_less = |__lhs, __rhs| { ({ S::operator_lt_7((__lhs).clone(), { (__rhs.read()) },) }) },
+    is_less = |__lhs, __rhs| { ({ S::operator_lt_7((__lhs).clone(), (__rhs.read()),) }) },
 );
 pub fn main() {
     __cpp2rust_init_globals();

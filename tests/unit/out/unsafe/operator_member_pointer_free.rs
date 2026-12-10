@@ -27,7 +27,7 @@ operators!(
     indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
         (LvalueRef::bind(
             &mut (*({
-                let _s: *mut S = { __lhs };
+                let _s: *mut S = __lhs;
                 operator_deref_0(_s)
             })),
         ))
@@ -37,7 +37,7 @@ operators!(
     S,
     address_of = |__lhs: LvalueRef<S>| -> *mut i32 {
         ({
-            let _s: *mut S = { __lhs };
+            let _s: *mut S = __lhs;
             operator_addr_1(_s)
         })
     },
@@ -60,27 +60,25 @@ unsafe fn main_0() -> i32 {
         inner: Inner { x: 9 },
     };
     assert!(
-        (({
-            (*({
-                let _s: *mut S = &mut s;
-                operator_deref_0(_s)
-            }))
-            .x
-        }) == (9))
+        (((*({
+            let _s: *mut S = &mut s;
+            operator_deref_0(_s)
+        }))
+        .x) == (9))
     );
     (*({
         let _s: *mut S = &mut s;
         operator_deref_0(_s)
     }))
     .x = 10;
-    assert!((({ s.inner.x }) == (10)));
+    assert!(((s.inner.x) == (10)));
     let mut p: *mut i32 = ({
         let _s: *mut S = &mut s;
         operator_addr_1(_s)
     });
-    assert!((({ (*{ p }) }) == (1)));
-    (*{ p }) = 5;
-    assert!((({ s.data[(0) as usize] }) == (5)));
+    assert!(((*p) == (1)));
+    (*p) = 5;
+    assert!(((s.data[(0) as usize]) == (5)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

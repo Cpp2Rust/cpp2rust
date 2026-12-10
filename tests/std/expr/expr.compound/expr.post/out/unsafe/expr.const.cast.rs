@@ -21,13 +21,13 @@ pub unsafe fn test_1() {
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
     (*(&raw const (*cr)).cast_mut()) = 2;
-    assert!((({ v }) == (2)));
-    take_0(({ cr }).cast_mut());
-    assert!((({ v }) == (8)));
+    assert!(((v) == (2)));
+    take_0((cr).cast_mut());
+    assert!(((v) == (8)));
     let mut pair: p4_reference_const_cast_Pair = p4_reference_const_cast_Pair { x: 1 };
     let cpair: *const p4_reference_const_cast_Pair = &pair;
     (*(&raw const (*cpair)).cast_mut()).x = 2;
-    assert!((({ pair.x }) == (2)));
+    assert!(((pair.x) == (2)));
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
         (
@@ -36,10 +36,7 @@ pub unsafe fn test_1() {
         )
     ));
     let cvec: *const CxxVector<i32> = &vec_;
-    CxxVector::push_back_rvalue(
-        (({ cvec }).cast_mut()).bind_lvalue(),
-        (&mut (2)).bind_rvalue(),
-    );
+    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut (2)).bind_rvalue());
     assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {

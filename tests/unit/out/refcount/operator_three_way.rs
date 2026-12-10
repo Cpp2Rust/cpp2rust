@@ -17,16 +17,16 @@ pub struct S {
 }
 impl S {
     pub fn operator_cmp(this: Ptr<Self>, o: Ptr<S>) -> libcc2rs::StrongOrdering {
-        if ({ { this.with(|__s| __s.v) } } < { { o.with(|__s| __s.v) } }) {
+        if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
-        if ({ { this.with(|__s| __s.v) } } > { { o.with(|__s| __s.v) } }) {
+        if ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) }) {
             return (*libcc2rs::strong_ordering_greater().upgrade().deref());
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ { this.with(|__s| __s.v) } } == { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
 operators!(

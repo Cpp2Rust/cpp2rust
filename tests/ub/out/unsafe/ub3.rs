@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn dangling_0() -> *mut i32 {
     let mut x: i32 = 1;
     let mut p: *mut i32 = (&mut x as *mut i32);
-    return { p };
+    return p;
 }
 pub fn main() {
     unsafe {
@@ -20,6 +20,6 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: *mut i32 = dangling_0();
-    return { (*{ x }) };
+    return (*x);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

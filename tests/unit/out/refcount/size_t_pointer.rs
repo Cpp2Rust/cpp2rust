@@ -15,7 +15,7 @@ pub fn parse_1(mut v: i32, mut idx: Ptr<usize>) -> i32 {
     if !(idx).is_null() {
         idx.write(3_usize);
     }
-    return { v };
+    return v;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -24,14 +24,14 @@ pub fn main() {
 fn main_0() -> i32 {
     let v2: Value<usize> = Rc::new(RefCell::new(0_usize));
     ({ out_param_0((v2.as_pointer())) });
-    assert!(({ ({ (*v2.borrow()) } == 4_usize) }));
+    assert!(({ ((*v2.borrow()) == 4_usize) }));
     let pidx: Value<usize> = Rc::new(RefCell::new(0_usize));
     assert!((({ parse_1(1, (pidx.as_pointer()),) }) == 1));
-    assert!(({ ({ (*pidx.borrow()) } == 3_usize) }));
+    assert!(({ ((*pidx.borrow()) == 3_usize) }));
     let sv: Value<usize> = Rc::new(RefCell::new(7_usize));
     let sp: Value<Ptr<usize>> = Rc::new(RefCell::new((sv.as_pointer())));
     let mut spp: Ptr<Ptr<usize>> = (sp.as_pointer());
-    assert!(({ ((spp.read()).read()) } == 7_usize));
+    assert!((((spp.read()).read()) == 7_usize));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -15,6 +15,6 @@ fn main_0() -> i32 {
     let mut y: i32 = 8;
     let mut p: Ptr<i32> = (x.as_pointer());
     elem!(p, 1).write(3);
-    return ({ (*x.borrow()) } + { y });
+    return ((*x.borrow()) + y);
 }
 pub fn __cpp2rust_init_globals() {}

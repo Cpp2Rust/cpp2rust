@@ -23,23 +23,19 @@ impl p1_defaulted_three_way_Version {
         _a0: Ptr<p1_defaulted_three_way_Version>,
     ) -> libcc2rs::StrongOrdering {
         {
-            let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                    &({ this.with(|__s| __s.major) }),
-                    &({ _a0.with(|__s| __s.major) }),
-                )),
-            ));
+            let cmp: Value<libcc2rs::StrongOrdering> =
+                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&(this.with(|__s| __s.major)), &(_a0.with(|__s| __s.major))),
+                )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
             }
         }
         {
-            let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                    &({ this.with(|__s| __s.minor) }),
-                    &({ _a0.with(|__s| __s.minor) }),
-                )),
-            ));
+            let cmp: Value<libcc2rs::StrongOrdering> =
+                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&(this.with(|__s| __s.minor)), &(_a0.with(|__s| __s.minor))),
+                )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow_mut());
             }
@@ -47,8 +43,8 @@ impl p1_defaulted_three_way_Version {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<p1_defaulted_three_way_Version>) -> bool {
-        return ({ { this.with(|__s| __s.major) } } == { { _a0.with(|__s| __s.major) } })
-            && ({ { this.with(|__s| __s.minor) } } == { { _a0.with(|__s| __s.minor) } });
+        return ({ this.with(|__s| __s.major) } == { _a0.with(|__s| __s.major) })
+            && ({ this.with(|__s| __s.minor) } == { _a0.with(|__s| __s.minor) });
     }
 }
 operators!(
@@ -163,7 +159,7 @@ pub struct p1_user_written_three_way_Money {
 }
 impl p1_user_written_three_way_Money {
     pub fn operator_eq(this: Ptr<Self>, other: Ptr<p1_user_written_three_way_Money>) -> bool {
-        return ({ { this.with(|__s| __s.cents) } } == { { other.with(|__s| __s.cents) } });
+        return ({ this.with(|__s| __s.cents) } == { other.with(|__s| __s.cents) });
     }
     pub fn operator_cmp(
         this: Ptr<Self>,
@@ -171,8 +167,8 @@ impl p1_user_written_three_way_Money {
     ) -> libcc2rs::StrongOrdering {
         (*three_way_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &({ this.with(|__s| __s.cents) }),
-            &({ other.with(|__s| __s.cents) }),
+            &(this.with(|__s| __s.cents)),
+            &(other.with(|__s| __s.cents)),
         ));
     }
 }
@@ -239,11 +235,11 @@ pub fn test_2() {
             p1_user_written_three_way_Money::operator_cmp(large.as_pointer(), small.as_pointer())
         })
     ));
-    assert!(({ three_way_calls_1.with(|rc| *rc.borrow()) } == 5));
+    assert!((three_way_calls_1.with(|rc| *rc.borrow()) == 5));
     assert!(
         ({ p1_user_written_three_way_Money::operator_eq(small.as_pointer(), small.as_pointer(),) })
     );
-    assert!(({ three_way_calls_1.with(|rc| *rc.borrow()) } == 5));
+    assert!((three_way_calls_1.with(|rc| *rc.borrow()) == 5));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -256,15 +252,15 @@ pub struct p1_weaker_category_Temperature {
 }
 impl p1_weaker_category_Temperature {
     pub fn operator_eq(this: Ptr<Self>, other: Ptr<p1_weaker_category_Temperature>) -> bool {
-        return ({ { this.with(|__s| __s.degrees) } } == { { other.with(|__s| __s.degrees) } });
+        return ({ this.with(|__s| __s.degrees) } == { other.with(|__s| __s.degrees) });
     }
     pub fn operator_cmp(
         this: Ptr<Self>,
         other: Ptr<p1_weaker_category_Temperature>,
     ) -> libcc2rs::PartialOrdering {
         return libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
-            &({ this.with(|__s| __s.degrees) }),
-            &({ other.with(|__s| __s.degrees) }),
+            &(this.with(|__s| __s.degrees)),
+            &(other.with(|__s| __s.degrees)),
         ));
     }
 }
@@ -339,8 +335,8 @@ impl p1_three_way_without_equality_Rank {
         other: Ptr<p1_three_way_without_equality_Rank>,
     ) -> libcc2rs::StrongOrdering {
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &({ this.with(|__s| __s.value) }),
-            &({ other.with(|__s| __s.value) }),
+            &(this.with(|__s| __s.value)),
+            &(other.with(|__s| __s.value)),
         ));
     }
 }

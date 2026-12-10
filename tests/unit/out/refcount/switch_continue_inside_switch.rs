@@ -10,15 +10,15 @@ pub fn continue_inside_switch_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { n }) {
+        'loop_: while (i < n) {
             'for_body: {
                 'switch: {
-                    match { { i } } {
+                    match { i } {
                         __v if __v == 0 || __v == 2 || __v == 4 => {
                             break 'for_body;
                         }
                         _ => {
-                            r += { i };
+                            r += i;
                             break 'switch;
                         }
                     }
@@ -28,7 +28,7 @@ pub fn continue_inside_switch_0(mut n: i32) -> i32 {
             i.prefix_inc();
         }
     }
-    return { r };
+    return r;
 }
 pub fn main() {
     __cpp2rust_init_globals();

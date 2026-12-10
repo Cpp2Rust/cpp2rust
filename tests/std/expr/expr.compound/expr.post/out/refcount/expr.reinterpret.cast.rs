@@ -14,7 +14,7 @@ pub fn test_0() {
     assert!(({ (converted).clone() } == { (ptr_ptr).clone() }));
     assert!(({ ({ (converted.read()) } == { (*ptr.borrow()).clone() }) }));
     (*value.borrow_mut()) = 7;
-    assert!(({ ((converted.read()).read()) } == 7));
+    assert!((((converted.read()).read()) == 7));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -36,8 +36,8 @@ pub struct p10_null_converts_to_null_HasChar {
 }
 pub fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::null();
-    let mut converted: DataMemberPointer = { pm };
-    assert!(({ converted }).is_null());
+    let mut converted: DataMemberPointer = pm;
+    assert!((converted).is_null());
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -62,9 +62,9 @@ pub fn test_2() {
         p10_2_data_member_round_trip_HasTwoInts,
         second
     ) as isize);
-    let mut back: DataMemberPointer = { converted };
+    let mut back: DataMemberPointer = converted;
     assert!(
-        ({ back }
+        (back
             == DataMemberPointer::from_offset(offset_of_field!(
                 p10_2_data_member_round_trip_HasTwoInts,
                 second
@@ -75,7 +75,7 @@ pub fn test_2() {
             first: 3,
             second: 4,
         }));
-    assert!(({ ((obj.as_pointer()).member::<i32>({ back }).read()) } == 4));
+    assert!((((obj.as_pointer()).member::<i32>(back).read()) == 4));
 }
 pub fn main() {
     __cpp2rust_init_globals();

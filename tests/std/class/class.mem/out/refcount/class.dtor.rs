@@ -26,18 +26,18 @@ pub struct p13_array_elements_in_reverse_order_Tracked {
 }
 impl p13_array_elements_in_reverse_order_Tracked {
     pub fn constructor_1(this: Ptr<Self>, mut id: i32) {
-        field!(this, id).write({ id });
+        field!(this, id).write(id);
     }
 }
 impl Destructible for p13_array_elements_in_reverse_order_Tracked {
     fn destroy(this: Ptr<Self>) {
         (*order_0.with(Value::clone).borrow_mut())
             [((*next_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            { this.with(|__s| __s.id) };
+            this.with(|__s| __s.id);
     }
 }
 pub fn id_of_2(elems: Ptr<p13_array_elements_in_reverse_order_Tracked>, mut i: i32) -> i32 {
-    return { elem!(elems, { i }).with(|__s| __s.id) };
+    return elem!(elems, i).with(|__s| __s.id);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -100,28 +100,22 @@ pub fn local_array_4() {
         };
         let _dtor_elems =
             std::mem::DropGuard::new(elems.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-        assert!(({ next_1.with(|rc| *rc.borrow()) } == 0));
+        assert!((next_1.with(|rc| *rc.borrow()) == 0));
     }
-    assert!(({ next_1.with(|rc| *rc.borrow()) } == 3));
+    assert!((next_1.with(|rc| *rc.borrow()) == 3));
     assert!(
-        (({
-            ({
-                let __idx0 = (0) as usize;
+        ((({
+            let __idx0 = (0) as usize;
+            order_0.with(|rc| rc.borrow()[__idx0])
+        }) == 3)
+            && (({
+                let __idx0 = (1) as usize;
                 order_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 3)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    order_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2))
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    order_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 2))
+            && (({
+                let __idx0 = (2) as usize;
+                order_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn nested_local_array_5() {
@@ -157,34 +151,26 @@ pub fn nested_local_array_5() {
         };
         let _dtor_elems =
             std::mem::DropGuard::new(elems.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-        assert!(({ next_1.with(|rc| *rc.borrow()) } == 0));
+        assert!((next_1.with(|rc| *rc.borrow()) == 0));
     }
-    assert!(({ next_1.with(|rc| *rc.borrow()) } == 4));
+    assert!((next_1.with(|rc| *rc.borrow()) == 4));
     assert!(
-        ((({
-            ({
-                let __idx0 = (0) as usize;
+        (((({
+            let __idx0 = (0) as usize;
+            order_0.with(|rc| rc.borrow()[__idx0])
+        }) == 4)
+            && (({
+                let __idx0 = (1) as usize;
                 order_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 4)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    order_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3))
-            && ({
-                ({
-                    let __idx0 = (2) as usize;
-                    order_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 2))
-            && ({
-                ({
-                    let __idx0 = (3) as usize;
-                    order_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 3))
+            && (({
+                let __idx0 = (2) as usize;
+                order_0.with(|rc| rc.borrow()[__idx0])
+            }) == 2))
+            && (({
+                let __idx0 = (3) as usize;
+                order_0.with(|rc| rc.borrow()[__idx0])
+            }) == 1)
     );
 }
 pub fn member_array_6() {
@@ -194,22 +180,18 @@ pub fn member_array_6() {
             holder,
             p13_array_elements_in_reverse_order_Holder::constructor_1()
         );
-        assert!(({ next_1.with(|rc| *rc.borrow()) } == 0));
+        assert!((next_1.with(|rc| *rc.borrow()) == 0));
     }
-    assert!(({ next_1.with(|rc| *rc.borrow()) } == 2));
+    assert!((next_1.with(|rc| *rc.borrow()) == 2));
     assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
+        (({
+            let __idx0 = (0) as usize;
+            order_0.with(|rc| rc.borrow()[__idx0])
+        }) == 2)
+            && (({
+                let __idx0 = (1) as usize;
                 order_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 2)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    order_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 1)
     );
 }
 pub fn array_temporary_7() {
@@ -230,23 +212,19 @@ pub fn array_temporary_7() {
                 });
                 id_of_2(__tmp_0.decay(), 1)
             }) == 2)
-                && ({ next_1.with(|rc| *rc.borrow()) } == 0)
+                && (next_1.with(|rc| *rc.borrow()) == 0)
         )
     };
-    assert!(({ next_1.with(|rc| *rc.borrow()) } == 2));
+    assert!((next_1.with(|rc| *rc.borrow()) == 2));
     assert!(
-        ({
-            ({
-                let __idx0 = (0) as usize;
+        (({
+            let __idx0 = (0) as usize;
+            order_0.with(|rc| rc.borrow()[__idx0])
+        }) == 2)
+            && (({
+                let __idx0 = (1) as usize;
                 order_0.with(|rc| rc.borrow()[__idx0])
-            })
-        } == 2)
-            && ({
-                ({
-                    let __idx0 = (1) as usize;
-                    order_0.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 1)
+            }) == 1)
     );
 }
 pub fn test_8() {
@@ -272,26 +250,20 @@ thread_local!(
 pub struct p14_1_static_array_Checker {}
 impl Destructible for p14_1_static_array_Checker {
     fn destroy(this: Ptr<Self>) {
-        assert!(({ next_10.with(|rc| *rc.borrow()) } == 3));
+        assert!((next_10.with(|rc| *rc.borrow()) == 3));
         assert!(
-            (({
-                ({
-                    let __idx0 = (0) as usize;
+            ((({
+                let __idx0 = (0) as usize;
+                order_9.with(|rc| rc.borrow()[__idx0])
+            }) == 3)
+                && (({
+                    let __idx0 = (1) as usize;
                     order_9.with(|rc| rc.borrow()[__idx0])
-                })
-            } == 3)
-                && ({
-                    ({
-                        let __idx0 = (1) as usize;
-                        order_9.with(|rc| rc.borrow()[__idx0])
-                    })
-                } == 2))
-                && ({
-                    ({
-                        let __idx0 = (2) as usize;
-                        order_9.with(|rc| rc.borrow()[__idx0])
-                    })
-                } == 1)
+                }) == 2))
+                && (({
+                    let __idx0 = (2) as usize;
+                    order_9.with(|rc| rc.borrow()[__idx0])
+                }) == 1)
         );
     }
 }
@@ -308,14 +280,14 @@ pub struct p14_1_static_array_Tracked {
 }
 impl p14_1_static_array_Tracked {
     pub fn constructor_1(this: Ptr<Self>, mut id: i32) {
-        field!(this, id).write({ id });
+        field!(this, id).write(id);
     }
 }
 impl Destructible for p14_1_static_array_Tracked {
     fn destroy(this: Ptr<Self>) {
         (*order_9.with(Value::clone).borrow_mut())
             [((*next_10.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            { this.with(|__s| __s.id) };
+            this.with(|__s| __s.id);
     }
 }
 thread_local!(
@@ -349,8 +321,8 @@ thread_local!(
 );
 pub fn test_13() {
     assert!(
-        ({ { (*elems_12.with(Value::clone).borrow())[(2) as usize].id } } == 3)
-            && ({ next_10.with(|rc| *rc.borrow()) } == 0)
+        ({ (*elems_12.with(Value::clone).borrow())[(2) as usize].id } == 3)
+            && (next_10.with(|rc| *rc.borrow()) == 0)
     );
 }
 pub fn main() {

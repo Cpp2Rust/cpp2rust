@@ -18,10 +18,10 @@ pub struct Handler {
     pub cb: FnPtr<fn(i32) -> i32>,
 }
 pub fn double_it_0(mut x: i32) -> i32 {
-    return ({ x } * 2);
+    return (x * 2);
 }
 pub fn negate_1(mut x: i32) -> i32 {
-    return -{ x };
+    return -x;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -30,13 +30,13 @@ pub fn negate_1(mut x: i32) -> i32 {
 pub struct S {}
 impl S {
     pub fn pick_1(mut x: i32) -> i32 {
-        return ({ x } + 1);
+        return (x + 1);
     }
     pub fn pick_2(mut x: i64) -> i32 {
-        return (({ x } as i32) + 2);
+        return ((x as i32) + 2);
     }
     pub fn solo(mut x: i32) -> i32 {
-        return ({ x } + 3);
+        return (x + 3);
     }
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
@@ -49,15 +49,15 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub fn constructor_1(this: Ptr<Self>, mut data: i32) {
-        field!(this, data_).write({ data });
+        field!(this, data_).write(data);
     }
     pub fn constructor_2(this: Ptr<Self>, x: RvalueRef<MoveOnly>) {
         let x = x.as_pointer();
-        field!(this, data_).write({ x.with(|__s| __s.data_) });
+        field!(this, data_).write(x.with(|__s| __s.data_));
         field!(x, data_).write(0);
     }
     pub fn get(this: Ptr<Self>) -> i32 {
-        return { this.with(|__s| __s.data_) };
+        return this.with(|__s| __s.data_);
     }
 }
 pub fn make_move_only_2(__return: Ptr<MoveOnly>) {

@@ -14,21 +14,21 @@ pub fn matalloc_0(
 ) {
     let m: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-            (0..({ n } as usize)).map(|_| None).collect::<Box<[_]>>(),
+            (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
         )))));
     let _dtor_m =
         std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { n }) {
+        'loop_: while (i < n) {
             'for_body: {
                 {
                     temporary!(__tmp_2: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (
-                        ({ (*m.borrow()).decay().offset(({ i } as usize)) }),
+                        ({ (*m.borrow()).decay().offset((i as usize)) }),
                         temporary!(
                             __tmp_2 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                                (0..({ p } as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+                                (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
                             )))))
                         ),
                     ) {
@@ -40,16 +40,16 @@ pub fn matalloc_0(
                 };
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ({ j } < { p }) {
+                    'loop_: while (j < p) {
                         'for_body: {
                             ({
-                                (*({ (*m.borrow()).decay().offset(({ i } as usize)) })
+                                (*({ (*m.borrow()).decay().offset((i as usize)) })
                                     .upgrade()
                                     .deref())
                                 .decay()
-                                .offset(({ j } as usize))
+                                .offset((j as usize))
                             })
-                            .write({ e });
+                            .write(e);
                         }
                         j.prefix_inc();
                     }
@@ -73,60 +73,55 @@ pub fn matmul_1(
     let m1 = m1.as_pointer();
     let m2 = m2.as_pointer();
     object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| ({
-        matalloc_0(m3.clone(), { n1 }, { p2 }, 0)
+        matalloc_0(m3.clone(), n1, p2, 0)
     }));
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { n1 }) {
+        'loop_: while (i < n1) {
             'for_body: {
                 {
                     let mut j: i32 = 0;
                     let mut sum: i32 = 0;
-                    'loop_: while ({ j } < { p2 }) {
+                    'loop_: while (j < p2) {
                         'for_body: {
                             {
                                 let mut k: i32 = 0;
-                                'loop_: while ({ k } < { p1 }) {
+                                'loop_: while (k < p1) {
                                     'for_body: {
-                                        sum += ({
-                                            (({
-                                                (*({
-                                                    (*m1.upgrade().deref())
-                                                        .decay()
-                                                        .offset(({ i } as usize))
-                                                })
-                                                .upgrade()
-                                                .deref())
-                                                .decay()
-                                                .offset(({ k } as usize))
+                                        sum += ((({
+                                            (*({
+                                                (*m1.upgrade().deref()).decay().offset((i as usize))
                                             })
-                                            .read())
-                                        } * {
-                                            (({
+                                            .upgrade()
+                                            .deref())
+                                            .decay()
+                                            .offset((k as usize))
+                                        })
+                                        .read())
+                                            * (({
                                                 (*({
                                                     (*m2.upgrade().deref())
                                                         .decay()
-                                                        .offset(({ k } as usize))
+                                                        .offset((k as usize))
                                                 })
                                                 .upgrade()
                                                 .deref())
                                                 .decay()
-                                                .offset(({ j } as usize))
+                                                .offset((j as usize))
                                             })
-                                            .read())
-                                        });
+                                            .read()));
                                     }
                                     k.prefix_inc();
                                 }
                             }
                             ({
-                                (*({ (*m3.borrow()).decay().offset(({ i } as usize)) })
+                                (*({ (*m3.borrow()).decay().offset((i as usize)) })
                                     .upgrade()
                                     .deref())
                                 .decay()
-                                .offset(({ j } as usize))
+                                .offset((j as usize))
                             })
-                            .write({ sum });
+                            .write(sum);
                         }
                         j.prefix_inc();
                     }
@@ -146,10 +141,10 @@ fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
     object!(m1, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m1| ({
-        matalloc_0(m1.clone(), { n }, { p }, 1)
+        matalloc_0(m1.clone(), n, p, 1)
     }));
     object!(m2, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m2| ({
-        matalloc_0(m2.clone(), { p }, { n }, 2)
+        matalloc_0(m2.clone(), p, n, 2)
     }));
     object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| {
         temporary!(__tmp_3: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -160,25 +155,24 @@ fn main_0() -> i32 {
             matmul_1(
                 m3.clone(),
                 ParameterObject::bind(__tmp_3.as_pointer()),
-                { n },
-                { p },
+                n,
+                p,
                 ParameterObject::bind(__tmp_4.as_pointer()),
-                { p },
-                { n },
+                p,
+                n,
             )
         })
     });
     assert!(
-        ({
-            (({
-                (*({ (*m3.borrow()).decay().offset(0_usize) })
-                    .upgrade()
-                    .deref())
-                .decay()
-                .offset(0_usize)
-            })
-            .read())
-        } == 20)
+        ((({
+            (*({ (*m3.borrow()).decay().offset(0_usize) })
+                .upgrade()
+                .deref())
+            .decay()
+            .offset(0_usize)
+        })
+        .read())
+            == 20)
     );
     return 0;
 }

@@ -19,7 +19,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
         Destructible::destroy(__p.clone());
         __p.delete();
     };
-    return { n };
+    return n;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -53,9 +53,9 @@ fn main_0() -> i32 {
     ));
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
-        ((({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) } + {
-            (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read())
-        }) + { (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) })
+        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read())
+            + (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()))
+            + (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()))
             == 15)
     );
     temporary!(__tmp_2: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));

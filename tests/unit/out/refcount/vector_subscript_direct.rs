@@ -18,7 +18,7 @@ pub struct Point {
 }
 impl Point {
     pub fn sum(this: Ptr<Self>) -> i32 {
-        return ({ this.with(|__s| __s.x) } + { this.with(|__s| __s.y) });
+        return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
     }
 }
 #[derive(TypeTraits)]
@@ -53,15 +53,14 @@ pub fn sum_ref_1(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ { i } } < { CxxVector::size(((v).clone()).bind_lvalue_const()) }) {
+        'loop_: while ({ i } < { CxxVector::size(((v).clone()).bind_lvalue_const()) }) {
             'for_body: {
-                s +=
-                    { (CxxVector::element_const(((v).clone()).bind_lvalue_const(), { i }).read()) };
+                s += (CxxVector::element_const(((v).clone()).bind_lvalue_const(), i).read());
             }
             i.prefix_inc();
         }
     }
-    return { s };
+    return s;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -78,43 +77,39 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).write(10);
-    assert!(({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) } == 10));
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 10));
     {
         CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with_mut(|__v| *__v = *__v + 5)
     };
     CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with_mut(|__v| __v.postfix_inc());
     assert!(
-        ({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) } == 7)
-            && ({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) } == 4)
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) == 7)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) == 4)
     );
-    let __rhs = { (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) };
+    let __rhs = (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read());
     CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).write(__rhs);
-    assert!(({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) } == 7));
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 7));
     CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).write(0);
     assert!(
-        ({
-            (CxxVector::element(
-                (v.as_pointer()).bind_lvalue(),
-                (({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) })
-                    as usize),
-            )
-            .read())
-        } == 7)
+        ((CxxVector::element(
+            (v.as_pointer()).bind_lvalue(),
+            ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) as usize)
+        )
+        .read())
+            == 7)
     );
     let mut i: i32 = 0;
     CxxVector::element((v.as_pointer()).bind_lvalue(), (i.postfix_inc() as usize)).write(3);
     assert!(
-        ({ i } == 1)
-            && ({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) } == 3)
+        (i == 1) && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 3)
     );
     assert!(
-        ({
-            (CxxVector::element(
-                (v.as_pointer()).bind_lvalue(),
-                (({ push_and_index_0(v.as_pointer()) }) as usize),
-            )
-            .read())
-        } == 42)
+        ((CxxVector::element(
+            (v.as_pointer()).bind_lvalue(),
+            (({ push_and_index_0(v.as_pointer(),) }) as usize)
+        )
+        .read())
+            == 42)
     );
     CxxVector::element(
         (v.as_pointer()).bind_lvalue(),
@@ -123,11 +118,11 @@ fn main_0() -> i32 {
     .write(5);
     assert!(
         (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
-            && ({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 4_usize).read()) } == 5)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 4_usize).read()) == 5)
     );
     let mut p: Ptr<i32> = (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize));
     p.write(9);
-    assert!(({ (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) } == 9));
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) == 9));
     assert!((({ sum_ref_1(v.as_pointer(),) }) == ((((3 + 0) + 9) + 42) + 5)));
     object!(h, Holder::constructor_1());
     CxxVector::resize((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 2_usize);
@@ -142,9 +137,8 @@ fn main_0() -> i32 {
     )
     .write(5);
     assert!(
-        ({
-            (CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 1_usize).read())
-        } == 6)
+        ((CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 1_usize).read())
+            == 6)
     );
     assert!(
         (({
@@ -155,23 +149,20 @@ fn main_0() -> i32 {
         }) == 6)
     );
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let __rhs =
-        ({ (CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), 1_usize).read()) } + 1);
+    let __rhs = ((CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), 1_usize).read()) + 1);
     CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), 0_usize).write(__rhs);
-    let __rhs = { (CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), 0_usize).read()) };
+    let __rhs = (CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), 0_usize).read());
     field!(
         CxxVector::element((field_ptr!(hp, points)).bind_lvalue(), 0_usize),
         x
     )
     .write(__rhs);
     assert!(
-        ({
-            (CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 0_usize).read())
-        } == 7)
-            && ({
-                CxxVector::element((field_ptr!(h.as_pointer(), points)).bind_lvalue(), 0_usize)
-                    .with(|__s| __s.x)
-            } == 7)
+        ((CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 0_usize).read())
+            == 7)
+            && (CxxVector::element((field_ptr!(h.as_pointer(), points)).bind_lvalue(), 0_usize)
+                .with(|__s| __s.x)
+                == 7)
     );
     let mut q: Point =
         (*CxxVector::element((field_ptr!(h.as_pointer(), points)).bind_lvalue(), 0_usize)
@@ -179,10 +170,9 @@ fn main_0() -> i32 {
             .deref());
     q.x = 0;
     assert!(
-        ({
-            CxxVector::element((field_ptr!(h.as_pointer(), points)).bind_lvalue(), 0_usize)
-                .with(|__s| __s.x)
-        } == 7)
+        (CxxVector::element((field_ptr!(h.as_pointer(), points)).bind_lvalue(), 0_usize)
+            .with(|__s| __s.x)
+            == 7)
     );
     object!(grid, CxxVector<CxxVector<i32>>, |grid| {
         DefaultConstructible::default_constructor((grid.clone()))
@@ -227,40 +217,34 @@ fn main_0() -> i32 {
     )
     .write(8);
     assert!(
-        ({
-            (CxxVector::element(
-                (CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-                2_usize,
-            )
-            .read())
-        } == 8)
-            && ({
-                (CxxVector::element(
-                    (CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
-                    2_usize,
-                )
-                .read())
-            } == 0)
-    );
-    let __rhs = {
-        (CxxVector::element(
+        ((CxxVector::element(
             (CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-            2_usize,
+            2_usize
         )
         .read())
-    };
+            == 8)
+            && ((CxxVector::element(
+                (CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
+                2_usize
+            )
+            .read())
+                == 0)
+    );
+    let __rhs = (CxxVector::element(
+        (CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+        2_usize,
+    )
+    .read());
     CxxVector::element(
         (CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
         1_usize,
     )
     .write(__rhs);
-    let __rhs = {
-        (CxxVector::element(
-            (CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
-            1_usize,
-        )
-        .read())
-    };
+    let __rhs = (CxxVector::element(
+        (CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
+        1_usize,
+    )
+    .read());
     {
         CxxVector::element(
             (CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
@@ -269,24 +253,22 @@ fn main_0() -> i32 {
         .with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        ({
-            (CxxVector::element(
-                (CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
-                1_usize,
+        ((CxxVector::element(
+            (CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
+            1_usize
+        )
+        .read())
+            == 8)
+            && ((CxxVector::element(
+                (CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+                0_usize
             )
             .read())
-        } == 8)
-            && ({
-                (CxxVector::element(
-                    (CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-                    0_usize,
-                )
-                .read())
-            } == 8)
+                == 8)
     );
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([4, 5, 6])));
-    (*a.borrow_mut())[1_usize] = ({ { (*a.borrow())[0_usize] } } + { { (*a.borrow())[2_usize] } });
-    assert!(({ { (*a.borrow())[1_usize] } } == 10));
+    (*a.borrow_mut())[1_usize] = ({ (*a.borrow())[0_usize] } + { (*a.borrow())[2_usize] });
+    assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

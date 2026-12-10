@@ -34,7 +34,7 @@ fn main_0() -> i32 {
             LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(5)))),
         )
     });
-    assert!(({ ({ (*s.borrow()).r.clone() }.read()) } == 5));
+    assert!((({ (*s.borrow()).r.clone() }.read()) == 5));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

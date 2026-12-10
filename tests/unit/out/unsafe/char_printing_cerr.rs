@@ -29,11 +29,11 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_str =
         std::mem::DropGuard::new(&raw mut str, |__p| unsafe { Destructible::destroy(__p) });
-    write!((*libcc2rs::cerr_unsafe()), "{:} a", { i },);
+    write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) } as u8] as &[u8]),
-            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) } as u8] as &[u8]),
+            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
+            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -55,13 +55,13 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((*libcc2rs::cerr_unsafe()), "{:x}.\n", { i },);
+    write!((*libcc2rs::cerr_unsafe()), "{:x}.\n", i,);
     write!((*libcc2rs::cerr_unsafe()), "Hello, World!\n",);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) } as u8] as &[u8]),
+            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[{ (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) } as u8] as &[u8]),
+            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),

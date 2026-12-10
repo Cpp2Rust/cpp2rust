@@ -31,15 +31,14 @@ fn main_0() -> i32 {
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut elem: i32 = {
+            let mut elem: i32 =
                 (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
                     .as_pointer()
-                    .read())
-            };
-            sum += { elem };
+                    .read());
+            sum += elem;
         }
     }
-    assert!(({ sum } == 3));
+    assert!((sum == 3));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

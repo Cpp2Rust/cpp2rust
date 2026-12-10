@@ -48,7 +48,7 @@ pub fn wide_1(
     mut a21: i32,
     mut a22: i32,
 ) -> i32 {
-    return ({ a1 } + { a22 });
+    return (a1 + a22);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -180,7 +180,7 @@ fn main_0() -> i32 {
          mut a18: i32|
          -> i32 {
             {
-                return ({ a1 } * { a18 });
+                return (a1 * a18);
             }
         },
     )));

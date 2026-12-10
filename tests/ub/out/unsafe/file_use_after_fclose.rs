@@ -18,9 +18,9 @@ unsafe fn main_0() -> i32 {
         (c"/tmp/cpp2rust_uafc_test.tmp".as_ptr().cast_mut()).cast_const(),
         (c"wb".as_ptr().cast_mut()).cast_const(),
     );
-    assert!(!({ fp }).is_null());
-    libc::fclose({ fp });
-    return if ((libc::fputc(('x' as i32), { fp })) == ('x' as i32)) {
+    assert!(!(fp).is_null());
+    libc::fclose(fp);
+    return if ((libc::fputc(('x' as i32), fp)) == ('x' as i32)) {
         1
     } else {
         0

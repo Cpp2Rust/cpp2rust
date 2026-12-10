@@ -27,7 +27,7 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         let mut bound: i32 = 0;
-        'loop_: while ({ bound } < 2) {
+        'loop_: while (bound < 2) {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
                     temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
@@ -55,7 +55,7 @@ fn main_0() -> i32 {
                 });
                 CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
                 let calls: Value<i32> = Rc::new(RefCell::new(0));
-                if ({ bound } != 0) {
+                if (bound != 0) {
                     let mut receiver: Ptr<CxxVector<CxxVector<i32>>> =
                         ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) });
                     {
@@ -84,7 +84,7 @@ fn main_0() -> i32 {
                                     .offset((3) as isize),
                                     |__dst, __src| {
                                         let (__return, (__arg0,)) = (__dst, (__src,));
-                                        __return.write({ (__arg0.read()) });
+                                        __return.write((__arg0.read()));
                                     },
                                 );
                             };
@@ -125,7 +125,7 @@ fn main_0() -> i32 {
                                     .offset((3) as isize),
                                     |__dst, __src| {
                                         let (__return, (__arg0,)) = (__dst, (__src,));
-                                        __return.write({ (__arg0.read()) });
+                                        __return.write((__arg0.read()));
                                     },
                                 );
                             };
@@ -140,23 +140,19 @@ fn main_0() -> i32 {
                 }
                 printf!(
                     b"source=%d inserted=%d calls=%d\n",
-                    {
-                        (CxxVector::element(
-                            (CxxVector::element((rows.as_pointer()).bind_lvalue(), 0_usize))
-                                .bind_lvalue(),
-                            2_usize,
-                        )
-                        .read())
-                    },
-                    {
-                        (CxxVector::element(
-                            (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize))
-                                .bind_lvalue(),
-                            2_usize,
-                        )
-                        .read())
-                    },
-                    { (*calls.borrow()) }
+                    (CxxVector::element(
+                        (CxxVector::element((rows.as_pointer()).bind_lvalue(), 0_usize))
+                            .bind_lvalue(),
+                        2_usize
+                    )
+                    .read()),
+                    (CxxVector::element(
+                        (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize))
+                            .bind_lvalue(),
+                        2_usize
+                    )
+                    .read()),
+                    (*calls.borrow())
                 );
             }
             bound.prefix_inc();

@@ -14,39 +14,39 @@ thread_local!(
 );
 pub fn scaled_2(mut amount: i32) -> i32 {
     (*scaled_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-    return ({ amount } * 10);
+    return (amount * 10);
 }
 pub fn total_3(mut base: i32) -> i32 {
-    return { base };
+    return base;
 }
 pub fn test_4() {
     rate_1.with(|rc| *rc.borrow_mut() = 2);
     {
         let mut rate: i32 = 3;
-        assert!((({ total_3(({ scaled_2({ rate_1.with(|rc| *rc.borrow()) },) }),) }) == 20));
-        assert!(({ scaled_calls_0.with(|rc| *rc.borrow()) } == 1));
-        assert!(({ rate } == 3));
+        assert!((({ total_3(({ scaled_2(rate_1.with(|rc| *rc.borrow()),) }),) }) == 20));
+        assert!((scaled_calls_0.with(|rc| *rc.borrow()) == 1));
+        assert!((rate == 3));
     }
     assert!((({ total_3(5,) }) == 5));
-    assert!(({ scaled_calls_0.with(|rc| *rc.borrow()) } == 1));
+    assert!((scaled_calls_0.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
     pub static next_ticket_calls_5: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn next_ticket_6() -> i32 {
-    return ({ (*(*next_ticket_calls_5.with(Value::clone).borrow_mut()).prefix_inc()) } * 100);
+    return ((*(*next_ticket_calls_5.with(Value::clone).borrow_mut()).prefix_inc()) * 100);
 }
 pub fn issue_7(mut ticket: i32) -> i32 {
-    return { ticket };
+    return ticket;
 }
 pub fn test_8() {
-    assert!(({ next_ticket_calls_5.with(|rc| *rc.borrow()) } == 0));
+    assert!((next_ticket_calls_5.with(|rc| *rc.borrow()) == 0));
     assert!((({ issue_7(({ next_ticket_6() }),) }) == 100));
-    assert!(({ next_ticket_calls_5.with(|rc| *rc.borrow()) } == 1));
+    assert!((next_ticket_calls_5.with(|rc| *rc.borrow()) == 1));
     assert!((({ issue_7(7,) }) == 7));
-    assert!(({ next_ticket_calls_5.with(|rc| *rc.borrow()) } == 1));
+    assert!((next_ticket_calls_5.with(|rc| *rc.borrow()) == 1));
     assert!((({ issue_7(({ next_ticket_6() }),) }) == 200));
-    assert!(({ next_ticket_calls_5.with(|rc| *rc.borrow()) } == 2));
+    assert!((next_ticket_calls_5.with(|rc| *rc.borrow()) == 2));
 }
 thread_local!(
     pub static step_9: Value<i32> = Rc::new(RefCell::new(100));
@@ -66,9 +66,9 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
 impl p9_static_member_hides_namespace_variable_HasStaticStep {
     pub fn advance(this: Ptr<Self>, mut amount: i32) -> i32 {
         {
-            field!(this, total).with_mut(|__v| *__v = *__v + { amount })
+            field!(this, total).with_mut(|__v| *__v = *__v + amount)
         };
-        return { this.with(|__s| __s.total) };
+        return this.with(|__s| __s.total);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -85,17 +85,19 @@ pub fn test_11() {
     );
     assert!(
         (({
-            p9_static_member_hides_namespace_variable_HasStaticStep::advance(object.as_pointer(), {
-                step_10.with(|rc| *rc.borrow())
-            })
+            p9_static_member_hides_namespace_variable_HasStaticStep::advance(
+                object.as_pointer(),
+                step_10.with(|rc| *rc.borrow()),
+            )
         }) == 5)
     );
     step_10.with(|rc| *rc.borrow_mut() = 6);
     assert!(
         (({
-            p9_static_member_hides_namespace_variable_HasStaticStep::advance(object.as_pointer(), {
-                step_10.with(|rc| *rc.borrow())
-            })
+            p9_static_member_hides_namespace_variable_HasStaticStep::advance(
+                object.as_pointer(),
+                step_10.with(|rc| *rc.borrow()),
+            )
         }) == 11)
     );
     assert!(
@@ -103,16 +105,16 @@ pub fn test_11() {
             p9_static_member_hides_namespace_variable_HasStaticStep::advance(object.as_pointer(), 2)
         }) == 13)
     );
-    assert!(({ step_9.with(|rc| *rc.borrow()) } == 100));
+    assert!((step_9.with(|rc| *rc.borrow()) == 100));
 }
 thread_local!(
     pub static defaults_evaluated_12: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn count_default_13() -> i32 {
-    return { (*(*defaults_evaluated_12.with(Value::clone).borrow_mut()).prefix_inc()) };
+    return (*(*defaults_evaluated_12.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
-    return (({ first } * 100) + { second });
+    return ((first * 100) + second);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -125,7 +127,7 @@ pub struct p9_evaluated_each_time_called_Widget {
 }
 impl p9_evaluated_each_time_called_Widget {
     pub fn constructor_1(this: Ptr<Self>, mut id: i32) {
-        field!(this, id).write({ id });
+        field!(this, id).write(id);
     }
 }
 impl Constructor<()> for p9_evaluated_each_time_called_Widget {
@@ -149,16 +151,16 @@ pub struct p9_evaluated_each_time_called_Account {
 }
 impl p9_evaluated_each_time_called_Account {
     fn twice(mut value: i32) -> i32 {
-        return (2 * { value });
+        return (2 * value);
     }
     pub fn deposit(this: Ptr<Self>, mut amount: i32) -> i32 {
         {
-            field!(this, balance).with_mut(|__v| *__v = *__v + { amount })
+            field!(this, balance).with_mut(|__v| *__v = *__v + amount)
         };
-        return { this.with(|__s| __s.balance) };
+        return this.with(|__s| __s.balance);
     }
     pub fn set_base(mut value: i32) {
-        base_15.with(|rc| *rc.borrow_mut() = { value });
+        base_15.with(|rc| *rc.borrow_mut() = value);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -174,11 +176,11 @@ pub fn test_17() {
     assert!((({ combine_14(1, ({ count_default_13() }),) }) == 101));
     assert!((({ combine_14(2, ({ count_default_13() }),) }) == 202));
     assert!((({ combine_14(3, 9,) }) == 309));
-    assert!(({ defaults_evaluated_12.with(|rc| *rc.borrow()) } == 2));
+    assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 2));
     let mut first: i32 = 0;
-    assert!((({ combine_14({ (*first.prefix_inc()) }, ({ count_default_13() }),) }) == 103));
-    assert!(({ first } == 1));
-    assert!(({ defaults_evaluated_12.with(|rc| *rc.borrow()) } == 3));
+    assert!((({ combine_14((*first.prefix_inc()), ({ count_default_13() }),) }) == 103));
+    assert!((first == 1));
+    assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
     object!(
         a,
         p9_evaluated_each_time_called_Widget::constructor_1(({ count_default_13() }))
@@ -188,10 +190,10 @@ pub fn test_17() {
         c,
         p9_evaluated_each_time_called_Widget::constructor_1(({ count_default_13() }))
     );
-    assert!(({ { (*a.borrow()).id } } == 4));
-    assert!(({ { (*b.borrow()).id } } == 40));
-    assert!(({ { (*c.borrow()).id } } == 5));
-    assert!(({ defaults_evaluated_12.with(|rc| *rc.borrow()) } == 5));
+    assert!(({ (*a.borrow()).id } == 4));
+    assert!(({ (*b.borrow()).id } == 40));
+    assert!(({ (*c.borrow()).id } == 5));
+    assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 5));
     let account: Value<p9_evaluated_each_time_called_Account> = Rc::new(RefCell::new(
         <p9_evaluated_each_time_called_Account>::default(),
     ));
@@ -200,9 +202,7 @@ pub fn test_17() {
             p9_evaluated_each_time_called_Account::deposit(
                 account.as_pointer(),
                 (({
-                    p9_evaluated_each_time_called_Account::twice({
-                        base_15.with(|rc| *rc.borrow())
-                    })
+                    p9_evaluated_each_time_called_Account::twice(base_15.with(|rc| *rc.borrow()))
                 }) + (anon_16_kBonus as i32)),
             )
         }) == 25)
@@ -213,9 +213,7 @@ pub fn test_17() {
             p9_evaluated_each_time_called_Account::deposit(
                 account.as_pointer(),
                 (({
-                    p9_evaluated_each_time_called_Account::twice({
-                        base_15.with(|rc| *rc.borrow())
-                    })
+                    p9_evaluated_each_time_called_Account::twice(base_15.with(|rc| *rc.borrow()))
                 }) + (anon_16_kBonus as i32)),
             )
         }) == 32)
@@ -223,7 +221,7 @@ pub fn test_17() {
     assert!((({ p9_evaluated_each_time_called_Account::deposit(account.as_pointer(), 3,) }) == 35));
 }
 pub fn add_18(mut a: i32, mut b: i32) -> i32 {
-    return ({ a } + { b });
+    return (a + b);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -232,11 +230,11 @@ pub fn add_18(mut a: i32, mut b: i32) -> i32 {
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {
     pub fn times(mut a: i32, mut b: i32) -> i32 {
-        return ({ a } * { b });
+        return (a * b);
     }
 }
 pub fn descending_19(a: Ptr<i32>, b: Ptr<i32>) -> bool {
-    return ({ { (a.read()) } } > { { (b.read()) } });
+    return ({ (a.read()) } > { (b.read()) });
 }
 pub fn test_20() {
     let mut p: FnPtr<fn(i32, i32) -> i32> = FnPtr::<fn(i32, i32) -> i32>::new(add_18);
@@ -294,13 +292,11 @@ pub fn test_20() {
         });
         reorder(__order, __at);
     };
-    assert!(({ (CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).read()) } == 5));
-    assert!(({ (CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).read()) } == 4));
-    assert!(({ (CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize).read()) } == 3));
-    assert!(({ (CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).read()) } == 1));
-    assert!(
-        ({ (CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).read()) } == -1_i32)
-    );
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).read()) == 5));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).read()) == 4));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize).read()) == 3));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).read()) == 1));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).read()) == -1_i32));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

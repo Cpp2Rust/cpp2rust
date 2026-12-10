@@ -53,7 +53,7 @@ fn main_0() -> i32 {
         (__tmp_0).clone()
     };
     field!(s, n).write(5);
-    assert!(({ s.with(|__s| __s.n) } == 5));
+    assert!((s.with(|__s| __s.n) == 5));
     assert!(
         ({
             let mut __it1 = array_field_ptr!(s, name).to_c_string_iterator();
@@ -80,18 +80,18 @@ fn main_0() -> i32 {
     field!(array_elem!(t, a, 1), w).write(20);
     field!(t, n).write(3);
     assert!(
-        (({ array_elem!(t, a, 0).with(|__s| __s.id) } == 10)
-            && ({ array_elem!(t, a, 1).with(|__s| __s.w) } == 20))
+        ((array_elem!(t, a, 0).with(|__s| __s.id) == 10)
+            && (array_elem!(t, a, 1).with(|__s| __s.w) == 20))
     );
     let mut tail: Ptr<E> = (t.offset((1) as isize)).reinterpret_cast::<E>();
     assert!(({ (tail).clone() } == { (array_field_ptr!(t, a).offset((1) as isize)) }));
     field!(elem!(tail, 0), id).write(30);
     field!(t, cap).write(4);
     assert!(
-        (({ array_elem!(t, a, 1).with(|__s| __s.id) } == 30)
-            && ({ array_elem!(t, a, 1).with(|__s| __s.w) } == 20))
+        ((array_elem!(t, a, 1).with(|__s| __s.id) == 30)
+            && (array_elem!(t, a, 1).with(|__s| __s.w) == 20))
     );
-    assert!((({ t.with(|__s| __s.n) } == 3) && ({ t.with(|__s| __s.cap) } == 4)));
+    assert!(((t.with(|__s| __s.n) == 3) && (t.with(|__s| __s.cap) == 4)));
     libcc2rs::c_free((t).to_any());
     return 0;
 }

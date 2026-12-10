@@ -28,9 +28,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut pa: Ptr<usize> = (c_0.with(|v| v.as_pointer()));
-    assert!((({ (pa.read()) }).wrapping_add(1_usize) == 6_usize));
+    assert!(((pa.read()).wrapping_add(1_usize) == 6_usize));
     let mut G: Ptr<usize> = (table_size_1.with(|v| v.as_pointer()));
-    assert!(({ (G.read()) } >= 256_usize));
+    assert!(((G.read()) >= 256_usize));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

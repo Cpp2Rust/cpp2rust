@@ -19,13 +19,13 @@ unsafe fn main_0() -> i32 {
     (*a.subscript_move(&mut (1), || 0_i32)) = 10;
     object!(b, Map<i32, (i32, i32)> , |b| CopyConstructible::copy_constructor((b), (&raw const *& mut a ).bind_lvalue_const()) );
     (*b.subscript_move(&mut (1), || 0_i32)) = 20;
-    assert!((({ (*a.subscript_move(&mut (1), || 0_i32)) }) == (10)));
+    assert!(((*a.subscript_move(&mut (1), || 0_i32)) == (10)));
     let mut x: Map<i32, (i32, i32)> = Map::new();
     let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
     (*x.subscript_move(&mut (2), || 0_i32)) = 3;
     object!(y, Map<i32, (i32, i32)> , |y| CopyConstructible::copy_constructor((y), (&raw const *& mut x ).bind_lvalue_const()) );
     (*y.subscript_move(&mut (2), || 0_i32)) = 4;
-    assert!((({ (*x.subscript_move(&mut (2), || 0_i32)) }) == (3)));
+    assert!(((*x.subscript_move(&mut (2), || 0_i32)) == (3)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

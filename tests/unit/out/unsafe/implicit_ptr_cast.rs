@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn write_ulong_0(mut p: *mut u64) {
-    (*{ p }) = 42_u64;
+    (*p) = 42_u64;
 }
 pub fn main() {
     unsafe {
@@ -19,7 +19,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: usize = 0_usize;
     write_ulong_0(((&mut x as *mut usize) as *mut usize).cast::<u64>());
-    assert!((({ x }) == (42_usize)));
+    assert!(((x) == (42_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

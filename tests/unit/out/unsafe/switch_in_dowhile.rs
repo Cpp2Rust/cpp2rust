@@ -11,10 +11,10 @@ pub unsafe fn switch_in_dowhile_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     let mut i: i32 = 0;
     let mut __do_while = true;
-    'loop_: while __do_while || (({ i }) < ({ n })) {
+    'loop_: while __do_while || ((i) < (n)) {
         __do_while = false;
         'switch: {
-            match { { i } } {
+            match { i } {
                 __v if __v == 0 => {
                     r += 1;
                     break 'switch;
@@ -31,7 +31,7 @@ pub unsafe fn switch_in_dowhile_0(mut n: i32) -> i32 {
         };
         i.prefix_inc();
     }
-    return { r };
+    return r;
 }
 pub fn main() {
     unsafe {

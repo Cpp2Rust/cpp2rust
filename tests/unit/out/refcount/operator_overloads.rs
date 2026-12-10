@@ -16,37 +16,33 @@ pub struct S {
 }
 impl S {
     pub fn operator_eq_1(this: Ptr<Self>, mut o: i32) -> i32 {
-        return if ({ this.with(|__s| __s.v) } == { o }) {
-            1
-        } else {
-            0
-        };
+        return if (this.with(|__s| __s.v) == o) { 1 } else { 0 };
     }
     pub fn operator_eq_2(this: Ptr<Self>, mut o: i64) -> i32 {
-        return if (({ this.with(|__s| __s.v) } as i64) == { o }) {
+        return if ((this.with(|__s| __s.v) as i64) == o) {
             2
         } else {
             0
         };
     }
     pub fn operator_eq_3(this: Ptr<Self>, mut o: f64) -> i32 {
-        return if (({ this.with(|__s| __s.v) } as f64) == { o }) {
+        return if ((this.with(|__s| __s.v) as f64) == o) {
             3
         } else {
             0
         };
     }
     pub fn operator_add(this: Ptr<Self>, o: Ptr<S>) -> i32 {
-        return ({ { this.with(|__s| __s.v) } } + { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) });
     }
     pub fn operator_sub(this: Ptr<Self>, mut o: S) -> i32 {
-        return ({ this.with(|__s| __s.v) } - { o.v });
+        return (this.with(|__s| __s.v) - o.v);
     }
     pub fn operator_mul_6(this: Ptr<Self>, o: Ptr<S>) -> i32 {
-        return ({ { this.with(|__s| __s.v) } } * { { o.with(|__s| __s.v) } });
+        return ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) });
     }
     pub fn operator_mul_7(this: Ptr<Self>, mut o: i32) -> i32 {
-        return (({ this.with(|__s| __s.v) } * { o }) + 1);
+        return ((this.with(|__s| __s.v) * o) + 1);
     }
 }
 operators!(
@@ -77,95 +73,90 @@ operators!(
     S,
     i32,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_eq_1((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) }));
     },
-    is_equal =
-        |__lhs, __rhs| { (({ S::operator_eq_1((__lhs).clone(), { (__rhs.read()) },) }) != 0) },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_1((__lhs).clone(), (__rhs.read()),) }) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_mul_7((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_mul_7((__lhs).clone(), (__rhs.read())) }));
     },
     division = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ operator_div_2({ (*__lhs.upgrade().deref()) }, { (__rhs.read()) }) }));
+        __return.write(({ operator_div_2({ (*__lhs.upgrade().deref()) }, (__rhs.read())) }));
     },
     remainder = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ operator_rem_3((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ operator_rem_3((__lhs).clone(), (__rhs.read())) }));
     },
 );
 operators!(
     i32,
     S,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ operator_eq_4({ (__lhs.read()) }, { (*__rhs.upgrade().deref()) }) }));
+        __return.write(({ operator_eq_4((__lhs.read()), { (*__rhs.upgrade().deref()) }) }));
     },
     is_equal = |__lhs, __rhs| {
-        (({ operator_eq_4({ (__lhs.read()) }, { (*__rhs.upgrade().deref()) }) }) != 0)
+        (({ operator_eq_4((__lhs.read()), { (*__rhs.upgrade().deref()) }) }) != 0)
     },
 );
 operators!(
     S,
     i64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_eq_2((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) }));
     },
-    is_equal =
-        |__lhs, __rhs| { (({ S::operator_eq_2((__lhs).clone(), { (__rhs.read()) },) }) != 0) },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_2((__lhs).clone(), (__rhs.read()),) }) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_mul_7((__lhs).clone(), ({ (__rhs.read()) } as i32)) }));
+        __return.write(({ S::operator_mul_7((__lhs).clone(), ((__rhs.read()) as i32)) }));
     },
     division = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({ operator_div_2({ (*__lhs.upgrade().deref()) }, ({ (__rhs.read()) } as i32)) }),
-        );
+        __return
+            .write(({ operator_div_2({ (*__lhs.upgrade().deref()) }, ((__rhs.read()) as i32)) }));
     },
     remainder = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ operator_rem_3((__lhs).clone(), ({ (__rhs.read()) } as i32)) }));
+        __return.write(({ operator_rem_3((__lhs).clone(), ((__rhs.read()) as i32)) }));
     },
 );
 operators!(
     i64,
     S,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ operator_eq_5({ (__lhs.read()) }, (__rhs).clone()) }));
+        __return.write(({ operator_eq_5((__lhs.read()), (__rhs).clone()) }));
     },
-    is_equal = |__lhs, __rhs| { (({ operator_eq_5({ (__lhs.read()) }, (__rhs).clone(),) }) != 0) },
+    is_equal = |__lhs, __rhs| { (({ operator_eq_5((__lhs.read()), (__rhs).clone(),) }) != 0) },
 );
 operators!(
     S,
     f64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_eq_3((__lhs).clone(), { (__rhs.read()) }) }));
+        __return.write(({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) }));
     },
-    is_equal =
-        |__lhs, __rhs| { (({ S::operator_eq_3((__lhs).clone(), { (__rhs.read()) },) }) != 0) },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_3((__lhs).clone(), (__rhs.read()),) }) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_mul_7((__lhs).clone(), ({ (__rhs.read()) } as i32)) }));
+        __return.write(({ S::operator_mul_7((__lhs).clone(), ((__rhs.read()) as i32)) }));
     },
     division = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({ operator_div_2({ (*__lhs.upgrade().deref()) }, ({ (__rhs.read()) } as i32)) }),
-        );
+        __return
+            .write(({ operator_div_2({ (*__lhs.upgrade().deref()) }, ((__rhs.read()) as i32)) }));
     },
     remainder = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ operator_rem_3((__lhs).clone(), ({ (__rhs.read()) } as i32)) }));
+        __return.write(({ operator_rem_3((__lhs).clone(), ((__rhs.read()) as i32)) }));
     },
 );
 pub fn operator_div_0(a: Ptr<S>, b: Ptr<S>) -> i32 {
-    return ({ { a.with(|__s| __s.v) } } / { { b.with(|__s| __s.v) } });
+    return ({ a.with(|__s| __s.v) } / { b.with(|__s| __s.v) });
 }
 pub fn operator_div_2(mut a: S, mut b: i32) -> i32 {
-    return (({ a.v } / { b }) + 1);
+    return ((a.v / b) + 1);
 }
 pub fn operator_rem_1(mut a: S, mut b: S) -> i32 {
-    return ({ a.v } % { b.v });
+    return (a.v % b.v);
 }
 pub fn operator_rem_3(a: Ptr<S>, mut b: i32) -> i32 {
-    return (({ { a.with(|__s| __s.v) } } % { { b } }) + 1);
+    return (({ a.with(|__s| __s.v) } % { b }) + 1);
 }
 pub fn operator_eq_4(mut a: i32, mut b: S) -> i32 {
-    return if ({ a } == { b.v }) { 4 } else { 0 };
+    return if (a == b.v) { 4 } else { 0 };
 }
 pub fn operator_eq_5(mut a: i64, b: Ptr<S>) -> i32 {
-    return if ({ { a } } == { ({ b.with(|__s| __s.v) } as i64) }) {
+    return if ({ a } == { (b.with(|__s| __s.v) as i64) }) {
         5
     } else {
         0

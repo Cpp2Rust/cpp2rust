@@ -61,8 +61,8 @@ pub unsafe fn make_0(__return: *mut Outer) {
     return;
 }
 pub unsafe fn two_1(a: *const CxxVector<i32>, b: *const CxxVector<i32>) -> i32 {
-    return (({ (*CxxVector::element_const(({ a }).bind_lvalue_const(), 0_usize)) })
-        + ({ (*CxxVector::element_const(({ b }).bind_lvalue_const(), 2_usize)) }));
+    return ((*CxxVector::element_const((a).bind_lvalue_const(), 0_usize))
+        + (*CxxVector::element_const((b).bind_lvalue_const(), 2_usize)));
 }
 pub fn main() {
     unsafe {

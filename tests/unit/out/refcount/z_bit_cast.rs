@@ -23,8 +23,8 @@ fn main_0() -> i32 {
     assert!(({ (ptr).clone() } == { (a1.decay()).to_any() }));
     assert!(
         ({
-            ({ { (elem!((ptr.reinterpret_cast::<u32>()), 0).read()) } } == {
-                { (*a1.borrow())[(0) as usize] }
+            ({ (elem!((ptr.reinterpret_cast::<u32>()), 0).read()) } == {
+                (*a1.borrow())[(0) as usize]
             })
         })
     );

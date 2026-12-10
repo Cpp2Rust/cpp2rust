@@ -19,12 +19,12 @@ unsafe fn main_0() -> i32 {
     let mut c: i32 = 3;
     let mut by_value: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let a: i32 = { a };
-            let b: i32 = { b };
-            let c: i32 = { c };
+            let a: i32 = a;
+            let b: i32 = b;
+            let c: i32 = c;
         },
         |mut x: i32| -> i32 {
-            return (((({ a }) + ({ b })) + ({ c })) + ({ x }));
+            return ((((a) + (b)) + (c)) + (x));
         }
     );
     assert!(((by_value.call(10,)) == (16)));
@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
             let c: *mut i32 = &mut c;
         },
         |mut x: i32| -> i32 {
-            return (((({ (*a) }) + ({ (*b) })) + ({ (*c) })) + ({ x }));
+            return ((((*a) + (*b)) + (*c)) + (x));
         }
     );
     assert!(((by_ref.call(10,)) == (115)));
@@ -46,16 +46,16 @@ unsafe fn main_0() -> i32 {
     let mut mixed: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let c: *mut i32 = &mut c;
-            let a: i32 = { a };
-            let b: i32 = { b };
+            let a: i32 = a;
+            let b: i32 = b;
         },
         |mut x: i32| -> i32 {
-            (*c) += { x };
-            return ((({ a }) + ({ b })) + ({ (*c) }));
+            (*c) += x;
+            return (((a) + (b)) + (*c));
         }
     );
     assert!(((mixed.call(1,)) == (((100) + (200)) + (4))));
-    assert!((({ c }) == (4)));
+    assert!(((c) == (4)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

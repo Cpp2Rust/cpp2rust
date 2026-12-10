@@ -15,7 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n: u32 = 17_u32;
-    let mut d: u32 = { n };
+    let mut d: u32 = n;
     assert!(((d) == (17_u32)));
     let mut name: *const libc::c_char = c"dir/file.txt".as_ptr();
     let mut p: Vec<libc::c_char> = {

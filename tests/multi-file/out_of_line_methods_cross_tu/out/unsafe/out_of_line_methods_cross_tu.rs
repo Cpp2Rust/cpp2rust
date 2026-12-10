@@ -17,7 +17,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn get(this: *const Self) -> i32 {
-        return { (*this).v };
+        return (*this).v;
     }
 }
 #[repr(C)]
@@ -56,7 +56,7 @@ pub struct Pair {
     pub second: i32,
 }
 pub unsafe fn pair_diff_0(mut p: *const Pair) -> i32 {
-    return (({ (*{ p }).first }) - ({ (*{ p }).second }));
+    return (((*p).first) - ((*p).second));
 }
 pub fn main() {
     unsafe {
@@ -72,15 +72,15 @@ unsafe fn main_0() -> i32 {
     assert!(((S::add(&raw mut s, 2,)) == (6)));
     object!(m, M::constructor_1(2));
     object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
-    assert!((({ n.v }) == (2)));
+    assert!(((n.v) == (2)));
     object!(c, M::constructor_3(LvalueRef::bind(&n)));
-    assert!((({ c.v }) == (3)));
+    assert!(((c.v) == (3)));
     assert!(((move_m_1(5,)) == (5)));
     object!(d, D::constructor_1());
-    assert!((({ d.n }) == (0)) && (({ d.p }).is_null()));
+    assert!(((d.n) == (0)) && ((d.p).is_null()));
     object!(derived, Derived::constructor_1(3));
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
-    assert!((((*{ base }).apply(5,)) == (15)));
+    assert!((((*base).apply(5,)) == (15)));
     let mut pair: Pair = Pair {
         first: 7,
         second: 3,
@@ -91,20 +91,20 @@ unsafe fn main_0() -> i32 {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
-        (&raw mut (*this).v).write({ x });
+        (&raw mut (*this).v).write(x);
     }
 }
 impl M {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
-        (&raw mut (*this).v).write({ x });
+        (&raw mut (*this).v).write(x);
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<M>) {
         let _a0 = (_a0.as_ptr() as *mut M);
-        (&raw mut (*this).v).write({ (*_a0).v });
+        (&raw mut (*this).v).write((*_a0).v);
     }
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<M>>) {
         let o = (o.as_ptr() as *const M);
-        (&raw mut (*this).v).write((({ (*o).v }) + (1)));
+        (&raw mut (*this).v).write((((*o).v) + (1)));
     }
 }
 impl D {
@@ -115,7 +115,7 @@ impl D {
 }
 impl Derived {
     pub unsafe fn constructor_1(this: *mut Self, mut factor: i32) {
-        (&raw mut (*this).factor).write({ factor });
+        (&raw mut (*this).factor).write(factor);
     }
 }
 impl S {}
@@ -124,13 +124,13 @@ impl Destructible for S {
 }
 impl S {
     pub unsafe fn set(this: *mut Self, mut x: i32) {
-        (*this).v = { x };
+        (*this).v = x;
     }
 }
 impl S {
     pub unsafe fn add(this: *mut Self, mut x: i32) -> i32 {
-        (*this).v += { x };
-        return { (*this).v };
+        (*this).v += x;
+        return (*this).v;
     }
 }
 impl M {}
@@ -141,13 +141,13 @@ impl Destructible for D {
     unsafe fn destroy(this: *mut Self) {}
 }
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
-    object!(m, M::constructor_1({ x }));
+    object!(m, M::constructor_1(x));
     object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
-    return { n.v };
+    return n.v;
 }
 impl Derived {}
 pub unsafe fn pair_sum_2(mut p: *const Pair) -> i32 {
-    return (({ (*{ p }).first }) + ({ (*{ p }).second }));
+    return (((*p).first) + ((*p).second));
 }
 impl Constructor<()> for D {
     unsafe fn constructor(this: *mut Self, _: ()) {
@@ -166,7 +166,7 @@ impl Constructor<(RvalueRef<Self>,)> for M {
 }
 unsafe impl Base for Derived {
     unsafe fn apply(&mut self, x: i32) -> i32 {
-        return (({ self.factor }) * ({ x }));
+        return ((self.factor) * (x));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

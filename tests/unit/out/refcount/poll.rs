@@ -30,7 +30,7 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(
-        (match FdRegistry::with_fd(({ { (*fds.borrow())[(1) as usize] } }), |__fd| {
+        (match FdRegistry::with_fd(({ (*fds.borrow())[(1) as usize] }), |__fd| {
             (Ptr::<i8>::from_string_literal(b"x"))
                 .to_any()
                 .reinterpret_cast::<u8>()
@@ -48,7 +48,7 @@ fn main_0() -> i32 {
             .map(|_| Default::default())
             .collect::<Box<[libcc2rs::Pollfd]>>(),
     ));
-    (*pfd.borrow_mut())[(0) as usize].fd = { (*fds.borrow())[(0) as usize] };
+    (*pfd.borrow_mut())[(0) as usize].fd = (*fds.borrow())[(0) as usize];
     (*pfd.borrow_mut())[(0) as usize].events = 1_i16;
     (*pfd.borrow_mut())[(0) as usize].revents = 0_i16;
     (*pfd.borrow_mut())[(1) as usize].fd = -1_i32;
@@ -100,13 +100,13 @@ fn main_0() -> i32 {
             })
         } == 1)
     );
-    assert!(((({ { (*pfd.borrow())[(0) as usize].revents } } as i32) & 1) != 0));
-    assert!((({ { (*pfd.borrow())[(1) as usize].revents } } as i32) == 0));
+    assert!(((({ (*pfd.borrow())[(0) as usize].revents } as i32) & 1) != 0));
+    assert!((({ (*pfd.borrow())[(1) as usize].revents } as i32) == 0));
     let ch: Value<i8> = Rc::new(RefCell::new(0_i8));
     assert!(
         ({
             let mut __tmp_2 = { (ch.as_pointer()).to_any() };
-            match FdRegistry::with_fd(({ { (*fds.borrow())[(0) as usize] } }), |__fd| {
+            match FdRegistry::with_fd(({ (*fds.borrow())[(0) as usize] }), |__fd| {
                 __tmp_2
                     .reinterpret_cast::<u8>()
                     .with_slice_mut(1_usize, |__buf| nix::unistd::read(__fd, __buf))
@@ -119,8 +119,8 @@ fn main_0() -> i32 {
             }
         } == 1_isize)
     );
-    assert!((FdRegistry::close(({ { (*fds.borrow())[(0) as usize] } })) == 0));
-    assert!((FdRegistry::close(({ { (*fds.borrow())[(1) as usize] } })) == 0));
+    assert!((FdRegistry::close(({ (*fds.borrow())[(0) as usize] })) == 0));
+    assert!((FdRegistry::close(({ (*fds.borrow())[(1) as usize] })) == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

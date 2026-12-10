@@ -9,10 +9,10 @@ use std::rc::{Rc, Weak};
 pub fn test_0() {
     let twice: Value<FnPtr<Generic>> =
         Rc::new(RefCell::new(lambda!(Generic, {}, |mut x: i32| -> i32 {
-            return ({ x } * 2);
+            return (x * 2);
         })));
     let mut n: i32 = 4;
-    assert!(({ n } == 4));
+    assert!((n == 4));
     assert!(({ (({ (*twice.borrow()).spec::<fn(i32) -> i32>(0).call(3,) }) == 6) }));
 }
 pub fn main() {

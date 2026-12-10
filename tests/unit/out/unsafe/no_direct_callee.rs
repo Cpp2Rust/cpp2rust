@@ -11,7 +11,7 @@ pub unsafe fn test1_0() -> bool {
     return false;
 }
 pub unsafe fn test_1(mut fn_: Option<unsafe fn() -> bool>) -> i32 {
-    if !(({ fn_ }).unwrap()()) {
+    if !((fn_).unwrap()()) {
         return 1;
     }
     return 0;

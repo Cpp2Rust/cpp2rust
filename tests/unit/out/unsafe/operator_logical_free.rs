@@ -18,31 +18,31 @@ operators!(
     S,
     logical_not = |__lhs| -> bool {
         ({
-            let _a: *const S = { __lhs };
+            let _a: *const S = __lhs;
             operator_not_0(_a)
         })
     },
     logical_and = |__lhs, __rhs| -> bool {
         ({
-            let _a: *const S = { __lhs };
-            operator_and_1(_a, { __rhs })
+            let _a: *const S = __lhs;
+            operator_and_1(_a, __rhs)
         })
     },
     logical_or = |__lhs, __rhs| -> bool {
         ({
-            let _a: *const S = { __lhs };
-            operator_or_2(_a, { __rhs })
+            let _a: *const S = __lhs;
+            operator_or_2(_a, __rhs)
         })
     },
 );
 pub unsafe fn operator_not_0(a: *const S) -> bool {
-    return (({ (*a).v }) == (0));
+    return (((*a).v) == (0));
 }
 pub unsafe fn operator_and_1(a: *const S, b: *const S) -> bool {
-    return (({ (*a).v }) != (0)) && (({ (*b).v }) != (0));
+    return (((*a).v) != (0)) && (((*b).v) != (0));
 }
 pub unsafe fn operator_or_2(a: *const S, b: *const S) -> bool {
-    return (({ (*a).v }) != (0)) || (({ (*b).v }) != (0));
+    return (((*a).v) != (0)) || (((*b).v) != (0));
 }
 pub fn main() {
     unsafe {

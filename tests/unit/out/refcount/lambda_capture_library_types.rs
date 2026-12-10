@@ -50,11 +50,11 @@ fn main_0() -> i32 {
     let p: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let u: Value<Option<Value<i32>>> =
-                Rc::new(RefCell::new(Some(Rc::new(RefCell::new({ 5 })))));
+                Rc::new(RefCell::new(Some(Rc::new(RefCell::new(5)))));
         },
         || -> i32 {
             return if !({ (*u.borrow()).as_pointer() }).is_null() {
-                { (({ (*u.borrow()).as_pointer() }).read()) }
+                (({ (*u.borrow()).as_pointer() }).read())
             } else {
                 0
             };
@@ -70,10 +70,10 @@ fn main_0() -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(0));
     let inner: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let n: Value<i32> = Rc::new(RefCell::new({ (*n.borrow()) }));
+            let n: Value<i32> = Rc::new(RefCell::new((*n.borrow())));
         },
         || -> i32 {
-            return { (*(*n.borrow_mut()).prefix_inc()) };
+            return (*(*n.borrow_mut()).prefix_inc());
         }
     )));
     let outer: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(

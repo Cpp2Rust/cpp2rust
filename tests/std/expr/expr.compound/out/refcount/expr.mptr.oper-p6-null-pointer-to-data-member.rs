@@ -26,6 +26,6 @@ fn main_0() -> i32 {
         first: 3,
         second: 4,
     }));
-    return { ((obj.as_pointer()).member::<i32>({ pm }).read()) };
+    return ((obj.as_pointer()).member::<i32>(pm).read());
 }
 pub fn __cpp2rust_init_globals() {}

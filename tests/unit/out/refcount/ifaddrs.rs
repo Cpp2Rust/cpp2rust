@@ -45,10 +45,9 @@ fn main_0() -> i32 {
             if ((ifa.with(|__s| __s.ifa_addr.clone())).is_null()) {
                 break 'for_body;
             }
-            if (({
-                ifa.with(|__s| __s.ifa_addr.clone())
-                    .with(|__s| __s.sa_family)
-            } as i32)
+            if ((ifa
+                .with(|__s| __s.ifa_addr.clone())
+                .with(|__s| __s.sa_family) as i32)
                 != libc::AF_INET)
             {
                 break 'for_body;
@@ -64,7 +63,7 @@ fn main_0() -> i32 {
                 == 0)
             {
                 found_loopback = 1;
-                assert!(({ ifa.with(|__s| __s.ifa_flags) } != 0_u32));
+                assert!((ifa.with(|__s| __s.ifa_flags) != 0_u32));
                 assert!((!((ifa.with(|__s| __s.ifa_netmask.clone())).is_null())));
                 let mut mask: Ptr<libcc2rs::SockaddrIn> =
                     ifa.with(|__s| __s.ifa_netmask.clone())
@@ -93,7 +92,7 @@ fn main_0() -> i32 {
         }
         ifa = ifa.with(|__s| __s.ifa_next.clone());
     }
-    assert!(({ found_loopback } != 0));
+    assert!((found_loopback != 0));
     {
         let mut __cur = ({ (*list.borrow()).clone() });
         while !__cur.is_null() {

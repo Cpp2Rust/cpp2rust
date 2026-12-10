@@ -62,9 +62,9 @@ impl Default for p2_reference_does_not_instantiate_Holder {
 pub fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =
         <p2_reference_does_not_instantiate_Holder>::default();
-    assert!(({ holder.member.value } == 1));
+    assert!((holder.member.value == 1));
     holder.member.value = 3;
-    assert!(({ holder.member.value } == 3));
+    assert!((holder.member.value == 3));
 }
 pub fn main() {
     __cpp2rust_init_globals();

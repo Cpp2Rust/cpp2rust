@@ -17,25 +17,25 @@ pub struct node_t {
     pub value: i32,
 }
 pub unsafe fn find_0(mut node: *mut node_t, mut value: i32) -> *mut node_t {
-    if (({ value }) < ({ (*{ node }).value })) && (!(({ (*{ node }).left }).is_null())) {
-        return find_0({ (*{ node }).left }, { value });
-    } else if (({ value }) > ({ (*{ node }).value })) && (!(({ (*{ node }).right }).is_null())) {
-        return find_0({ (*{ node }).right }, { value });
-    } else if (({ value }) == ({ (*{ node }).value })) {
-        return { node };
+    if ((value) < ((*node).value)) && (!(((*node).left).is_null())) {
+        return find_0((*node).left, value);
+    } else if ((value) > ((*node).value)) && (!(((*node).right).is_null())) {
+        return find_0((*node).right, value);
+    } else if ((value) == ((*node).value)) {
+        return node;
     }
     return std::ptr::null_mut();
 }
 pub unsafe fn insert_1(mut node: *mut node_t, mut new_node: *mut node_t) -> *mut node_t {
-    if ({ node }).is_null() {
-        return { new_node };
+    if (node).is_null() {
+        return new_node;
     }
-    if (({ (*{ new_node }).value }) < ({ (*{ node }).value })) {
-        (*{ node }).left = insert_1({ (*{ node }).left }, { new_node });
-    } else if (({ (*{ new_node }).value }) > ({ (*{ node }).value })) {
-        (*{ node }).right = insert_1({ (*{ node }).right }, { new_node });
+    if (((*new_node).value) < ((*node).value)) {
+        (*node).left = insert_1((*node).left, new_node);
+    } else if (((*new_node).value) > ((*node).value)) {
+        (*node).right = insert_1((*node).right, new_node);
     }
-    return { node };
+    return node;
 }
 pub fn main() {
     unsafe {
@@ -83,36 +83,35 @@ unsafe fn main_0() -> i32 {
         v as *const node_t as *mut node_t
     })) as *mut node_t);
     ptr1 = insert_1(
-        { ptr1 },
+        ptr1,
         (&mut (*n1.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );
     ptr1 = insert_1(
-        { ptr1 },
+        ptr1,
         (&mut (*n2.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );
     ptr1 = insert_1(
-        { ptr1 },
+        ptr1,
         (&mut (*n3.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );
     ptr1 = insert_1(
-        { ptr1 },
+        ptr1,
         (&mut (*n4.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );
     assert!(
-        (((((({ (*find_0({ ptr1 }, 0,)).value }) == (0))
-            && (({ (*find_0({ ptr1 }, 1,)).value }) == (1)))
-            && (({ (*find_0({ ptr1 }, 2,)).value }) == (2)))
-            && (({ (*find_0({ ptr1 }, 3,)).value }) == (3)))
-            && (({ (*find_0({ ptr1 }, 4,)).value }) == (4)))
-            && ((find_0({ ptr1 }, 5,)).is_null())
+        (((((((*find_0(ptr1, 0,)).value) == (0)) && (((*find_0(ptr1, 1,)).value) == (1)))
+            && (((*find_0(ptr1, 2,)).value) == (2)))
+            && (((*find_0(ptr1, 3,)).value) == (3)))
+            && (((*find_0(ptr1, 4,)).value) == (4)))
+            && ((find_0(ptr1, 5,)).is_null())
     );
     return 0;
 }

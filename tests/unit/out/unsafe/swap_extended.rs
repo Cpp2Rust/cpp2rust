@@ -8,17 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn identity_0(mut x: i32) -> i32 {
-    return { x };
+    return x;
 }
 pub unsafe fn swap_by_ptr_1(mut a: *mut i32, mut b: *mut i32) {
-    let mut tmp: i32 = { (*{ a }) };
-    (*{ a }) = { (*{ b }) };
-    (*{ b }) = { tmp };
+    let mut tmp: i32 = (*a);
+    (*a) = (*b);
+    (*b) = tmp;
 }
 pub unsafe fn swap_by_ref_2(a: *mut i32, b: *mut i32) {
-    let mut tmp: i32 = { (*a) };
-    (*a) = { (*b) };
-    (*b) = { tmp };
+    let mut tmp: i32 = (*a);
+    (*a) = (*b);
+    (*b) = tmp;
 }
 pub fn main() {
     unsafe {
@@ -28,13 +28,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", { x },);
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", x,);
     let mut a: i32 = 1;
-    let mut b: i32 = identity_0({ a });
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", { b },);
+    let mut b: i32 = identity_0(a);
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", b,);
     let mut c: i32 = 2;
     let mut p: *mut i32 = (&mut c as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", { (*{ p }) },);
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*p),);
     let mut d: i32 = 3;
     let mut e: i32 = 4;
     swap_by_ptr_1((&mut d as *mut i32), (&mut e as *mut i32));
@@ -42,9 +42,9 @@ unsafe fn main_0() -> i32 {
     let mut g: i32 = 5;
     swap_by_ref_2(&mut f, &mut g);
     let mut h: *mut i32 = (Box::leak(Box::new(6)) as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", { (*{ h }) },);
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*h),);
     {
-        let __p = { h };
+        let __p = h;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(__p))
         }
@@ -53,11 +53,11 @@ unsafe fn main_0() -> i32 {
     write!(
         (*libcc2rs::cout_unsafe()),
         "{:} {:}\n",
-        { (*{ i }.offset((0) as isize)) },
-        { (*{ i }.offset((1) as isize)) },
+        (*i.offset((0) as isize)),
+        (*i.offset((1) as isize)),
     );
     {
-        let __p = { i };
+        let __p = i;
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -87,14 +87,14 @@ unsafe fn main_0() -> i32 {
     let mut k: *mut i32 = j
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", { (*{ k }) },);
-    let mut l: Option<Box<i32>> = Some(Box::new({ 11 }));
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
+    let mut l: Option<Box<i32>> = Some(Box::new(11));
     let _dtor_l = std::mem::DropGuard::new(&raw mut l, |__p| unsafe { Destructible::destroy(__p) });
     let mut m: *mut i32 = l
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", { (*{ m }) },);
-    assert!((({ c }) == (2)));
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*m),);
+    assert!(((c) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}
