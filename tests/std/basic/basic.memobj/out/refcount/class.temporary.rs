@@ -493,23 +493,31 @@ pub fn test_22() {
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, Pointer<Const<i8 >>)]
-#[byte_size(32)]
+#[byte_size(24)]
 pub struct p4_pointer_into_argument_temporary_Text {
     #[offset(0)]
-    #[byte_size(32)]
-    pub chars: Vec<i8>,
+    #[byte_size(24)]
+    pub chars: CxxVector<i8>,
 }
 impl p4_pointer_into_argument_temporary_Text {
     pub fn constructor_1(this: Ptr<Self>, chars: Pointer<Const<i8>>) {
         let mut chars = chars.as_pointer();
-        field!(this, chars).write({
-            let mut __bytes = chars.to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
+        {
+            DefaultConstructible::default_constructor((field_ptr!(this, chars)));
+            CxxVector::insert_iterators(
+                (field_ptr!(this, chars)).bind_lvalue(),
+                CxxVector::end((field_ptr!(this, chars)).bind_lvalue()),
+                (chars).clone(),
+                chars.offset((6) as isize),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    __return.write((__arg0.read()));
+                },
+            );
+        };
     }
     pub fn data(this: Ptr<Self>) -> Ptr<i8> {
-        return field_ref!(this, chars).decay();
+        return CxxVector::data_const((field_ptr!(this, chars)).bind_lvalue_const());
     }
 }
 pub fn data_of_23(text: Ptr<p4_pointer_into_argument_temporary_Text>) -> Ptr<i8> {
