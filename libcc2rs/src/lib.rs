@@ -50,14 +50,16 @@ pub use capture::{
 mod constructor;
 pub use constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Copyable,
-    CopyableUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17MoveInsertable,
-    Cpp17MoveInsertableUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
-    DefaultInitializable, DefaultInitializableUnsafe, Movable, MovableUnsafe, MoveAssignable,
-    MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
-    TriviallyCopyAssignable, TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible,
-    TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
-    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable,
-    TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
+    CopyableUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17Erasable,
+    Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, DefaultConstructible,
+    DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Movable,
+    MovableUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe, Swappable, SwappableUnsafe, TriviallyCopyAssignable,
+    TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible, TriviallyCopyConstructibleUnsafe,
+    TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
+    TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable, TriviallyMoveAssignableUnsafe,
+    TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe, ValueInitialization,
+    ValueInitializationUnsafe,
 };
 
 mod type_traits;
@@ -197,6 +199,7 @@ pub mod unsafe_model {
     pub use crate::CopyableUnsafe as Copyable;
     pub use crate::Cpp17CopyInsertableUnsafe as Cpp17CopyInsertable;
     pub use crate::Cpp17EqualityComparableUnsafe as Cpp17EqualityComparable;
+    pub use crate::Cpp17ErasableUnsafe as Cpp17Erasable;
     pub use crate::Cpp17MoveInsertableUnsafe as Cpp17MoveInsertable;
     pub use crate::CppBidirectionalIteratorUnsafe as CppBidirectionalIterator;
     pub use crate::CppForwardIteratorUnsafe as CppForwardIterator;
@@ -271,6 +274,7 @@ pub mod unsafe_model {
     pub use crate::TriviallyMoveConstructibleUnsafe as TriviallyMoveConstructible;
     pub use crate::UnaryMinusUnsafe as UnaryMinus;
     pub use crate::UnaryPlusUnsafe as UnaryPlus;
+    pub use crate::ValueInitializationUnsafe as ValueInitialization;
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
     pub use crate::assign_unsafe as assign;
