@@ -1,8 +1,6 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::cell::RefCell;
-
 use std::rc::Rc;
 
 use crate::{
@@ -803,17 +801,17 @@ crate::operators_unsafe!(
     },
 );
 
-pub struct Iterator<I: Destructible + ByteRepr, S: Destructible + ByteRepr = I> {
-    begin: Value<I>,
-    end: Value<S>,
+pub struct Iterator<I: ByteRepr, S: ByteRepr = I> {
+    begin: LvalueRef<I>,
+    end: LvalueRef<Const<S>>,
     started: bool,
 }
 
-impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Iterator<I, S> {
-    pub fn new(begin: I, end: S) -> Self {
+impl<I: ByteRepr, S: ByteRepr> Iterator<I, S> {
+    pub fn new(begin: LvalueRef<I>, end: LvalueRef<Const<S>>) -> Self {
         Self {
-            begin: Rc::new(RefCell::new(begin)),
-            end: Rc::new(RefCell::new(end)),
+            begin,
+            end,
             started: false,
         }
     }
@@ -821,42 +819,33 @@ impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Iterator<I, S> {
 
 impl<I, S> std::iter::Iterator for Iterator<I, S>
 where
-    I: Destructible + PrefixIncrement + crate::NotEqualComparable<S>,
-    S: Destructible + ByteRepr,
+    I: PrefixIncrement + crate::NotEqualComparable<S> + ByteRepr,
+    S: ByteRepr,
 {
-    type Item = Ptr<I>;
+    type Item = ();
 
-    fn next(&mut self) -> Option<Ptr<I>> {
-        let begin = crate::AsPointer::<I>::as_pointer(&self.begin);
+    fn next(&mut self) -> Option<()> {
         if std::mem::replace(&mut self.started, true) {
-            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(begin.clone()));
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(self.begin.as_pointer()));
         }
-        let end = crate::AsPointer::<S>::as_pointer(&self.end);
         if !crate::NotEqualComparable::is_not_equal(
-            LvalueRef::<Const<I>>::bind(begin.clone()),
-            LvalueRef::<Const<S>>::bind(end),
+            LvalueRef::<Const<I>>::bind(self.begin.as_pointer()),
+            LvalueRef::<Const<S>>::bind(self.end.as_pointer()),
         ) {
             return None;
         }
-        Some(begin)
+        Some(())
     }
 }
 
-impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Drop for Iterator<I, S> {
-    fn drop(&mut self) {
-        Destructible::destroy(crate::AsPointer::<S>::as_pointer(&self.end));
-        Destructible::destroy(crate::AsPointer::<I>::as_pointer(&self.begin));
-    }
-}
-
-pub struct IteratorUnsafe<I: DestructibleUnsafe, S: DestructibleUnsafe = I> {
-    begin: I,
-    end: S,
+pub struct IteratorUnsafe<I, S = I> {
+    begin: LvalueRefUnsafe<I>,
+    end: LvalueRefUnsafe<Const<S>>,
     started: bool,
 }
 
-impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
-    pub fn new(begin: I, end: S) -> Self {
+impl<I, S> IteratorUnsafe<I, S> {
+    pub fn new(begin: LvalueRefUnsafe<I>, end: LvalueRefUnsafe<Const<S>>) -> Self {
         Self {
             begin,
             end,
@@ -867,34 +856,24 @@ impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
 
 impl<I, S> std::iter::Iterator for IteratorUnsafe<I, S>
 where
-    I: DestructibleUnsafe + PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
-    S: DestructibleUnsafe + crate::ZeroInitializationUnsafe,
+    I: PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
+    S: crate::ZeroInitializationUnsafe,
 {
-    type Item = *mut I;
+    type Item = ();
 
-    fn next(&mut self) -> Option<*mut I> {
-        let begin = &raw mut self.begin;
+    fn next(&mut self) -> Option<()> {
         unsafe {
             if std::mem::replace(&mut self.started, true) {
-                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(begin));
+                PrefixIncrementUnsafe::prefix_increment(self.begin);
             }
             if !crate::NotEqualComparableUnsafe::is_not_equal(
-                LvalueRefUnsafe::<Const<I>>::bind(begin),
-                LvalueRefUnsafe::<Const<S>>::bind(&raw const self.end),
+                LvalueRefUnsafe::<Const<I>>::bind(self.begin.as_ptr()),
+                self.end,
             ) {
                 return None;
             }
         }
-        Some(begin)
-    }
-}
-
-impl<I: DestructibleUnsafe, S: DestructibleUnsafe> Drop for IteratorUnsafe<I, S> {
-    fn drop(&mut self) {
-        unsafe {
-            DestructibleUnsafe::destroy(&raw mut self.end);
-            DestructibleUnsafe::destroy(&raw mut self.begin);
-        }
+        Some(())
     }
 }
 

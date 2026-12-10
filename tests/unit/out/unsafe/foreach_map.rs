@@ -31,38 +31,34 @@ unsafe fn main_0() -> i32 {
     }
     let mut sum: f64 = 0_f64;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.begin());
-                __v
-            },
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.end());
-                __v
-            },
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let i: *const (i32, f64) =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             sum += (*i).1;
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.begin());
-                __v
-            },
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.end());
-                __v
-            },
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
-                (__begin1).bind_lvalue_const()
+                (&mut __begin1).bind_lvalue_const()
             )
             .as_ptr() as *const (i32, f64)),)
             {
@@ -84,20 +80,18 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((sum) == (7475_f64)));
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.begin());
-                __v
-            },
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.end());
-                __v
-            },
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
-                (__begin1).bind_lvalue_const()
+                (&mut __begin1).bind_lvalue_const()
             )
             .as_ptr() as *const (i32, f64)),)
             {
@@ -119,20 +113,18 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.begin());
-                __v
-            },
-            {
-                let mut __v: BidirectionalIterator<(i32, f64)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.end());
-                __v
-            },
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let i: *const (i32, f64) =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             assert!((((*i).1) != (-1_i32 as f64)));
         }
     }

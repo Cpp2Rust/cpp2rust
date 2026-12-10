@@ -70,22 +70,22 @@ pub unsafe fn test_1() {
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)));
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
-                    ZeroInitialization::zero_init();
-                (&raw mut __v).write(CxxVector::begin((&mut v).bind_lvalue()));
-                __v
-            },
-            {
-                let mut __v: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
-                    ZeroInitialization::zero_init();
-                (&raw mut __v).write(CxxVector::end((&mut v).bind_lvalue()));
-                __v
-            },
+        object!(
+            __begin1,
+            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
+            |__begin1| (__begin1).write(CxxVector::begin((&mut v).bind_lvalue()))
+        );
+        object!(
+            __end1,
+            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
+            |__end1| (__end1).write(CxxVector::end((&mut v).bind_lvalue()))
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let f: *const p18_copy_insertable_only_Fixed =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             assert!((((*f).v) == (1)));
         }
     }

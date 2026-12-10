@@ -319,20 +319,18 @@ unsafe fn main_0() -> i32 {
     assert!(((m2.len()) == (CxxVector::size((&mut indexes).bind_lvalue_const()))));
     let mut last: i32 = -1_i32;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: BidirectionalIterator<(i32, bool)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m2.begin());
-                __v
-            },
-            {
-                let mut __v: BidirectionalIterator<(i32, bool)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m2.end());
-                __v
-            },
+        object!(__begin1, (BidirectionalIterator<(i32, bool)>), |__begin1| {
+            (__begin1).write(m2.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, bool)>), |__end1| {
+            (__end1).write(m2.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let pair: *mut (i32, bool) =
-                &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             assert!((((*pair).0) > (last)));
             assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
             last = (*pair).0;

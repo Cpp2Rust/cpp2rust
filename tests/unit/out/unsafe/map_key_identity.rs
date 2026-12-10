@@ -156,20 +156,20 @@ unsafe fn main_0() -> i32 {
         != 0;
     let mut distinct_count: usize = 0_usize;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(distinct.begin());
-                __v
-            },
-            {
-                let mut __v: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(distinct.end());
-                __v
-            },
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Key, Mapped)>),
+            |__begin1| (__begin1).write(distinct.begin())
+        );
+        object!(__end1, (BidirectionalIterator<(Key, Mapped)>), |__end1| {
+            (__end1).write(distinct.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let entry: *const (Key, Mapped) =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             if ((distinct_count) == (0_usize)) {
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (1)) && (((*entry).1.value) == (11))) as i32))
@@ -276,22 +276,20 @@ unsafe fn main_0() -> i32 {
             != 0;
         let mut equivalent_count: usize = 0_usize;
         {
-            'loop_: for __begin2 in Iterator::new(
-                {
-                    let mut __v: BidirectionalIterator<(Key, Mapped)> =
-                        ZeroInitialization::zero_init();
-                    (&raw mut __v).write(equivalent.begin());
-                    __v
-                },
-                {
-                    let mut __v: BidirectionalIterator<(Key, Mapped)> =
-                        ZeroInitialization::zero_init();
-                    (&raw mut __v).write(equivalent.end());
-                    __v
-                },
+            object!(
+                __begin2,
+                (BidirectionalIterator<(Key, Mapped)>),
+                |__begin2| (__begin2).write(equivalent.begin())
+            );
+            object!(__end2, (BidirectionalIterator<(Key, Mapped)>), |__end2| {
+                (__end2).write(equivalent.end())
+            });
+            'loop_: for _ in Iterator::new(
+                (&mut __begin2).bind_lvalue(),
+                (&mut __end2).bind_lvalue_const(),
             ) {
                 let entry: *const (Key, Mapped) =
-                    &(*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
+                    &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (3)) && (((*entry).1.value) == (31))) as i32))
                     != 0;

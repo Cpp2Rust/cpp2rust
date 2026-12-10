@@ -168,10 +168,14 @@ pub fn test_7() {
     let mut steps: i32 = 0;
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in
-            Iterator::new(values.decay(), values.decay().offset((3_i64) as isize))
-        {
-            let mut values: i32 = ((__begin1.read()).read());
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
+        let __end1: Value<Ptr<i32>> =
+            Rc::new(RefCell::new(values.decay().offset((3_i64) as isize)));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut values: i32 = ((*__begin1.borrow()).read());
             values *= 2;
             steps.prefix_inc();
             sum += values;

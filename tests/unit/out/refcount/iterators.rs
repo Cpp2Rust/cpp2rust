@@ -19,63 +19,51 @@ fn main_0() -> i32 {
     let _dtor_x =
         std::mem::DropGuard::new(x.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay().to_last()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1
+            .clone())
+        .write(RandomAccessIterator::Vec(x.decay())));
+        object!(__end1, (RandomAccessIterator<i8>), |__end1| (__end1
+            .clone())
+        .write(RandomAccessIterator::Vec(x.decay().to_last())));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let c: Ptr<i8> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
             c.with_mut(|__v| {
                 __v.prefix_inc();
             });
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay().to_last()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1
+            .clone())
+        .write(RandomAccessIterator::Vec(x.decay())));
+        object!(__end1, (RandomAccessIterator<i8>), |__end1| (__end1
+            .clone())
+        .write(RandomAccessIterator::Vec(x.decay().to_last())));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let c: Ptr<i8> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
             printf!(b"%c\n", ((c.read()) as i32));
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i8>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(RandomAccessIterator::Vec(x.decay().to_last()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1
+            .clone())
+        .write(RandomAccessIterator::Vec(x.decay())));
+        object!(__end1, (RandomAccessIterator<i8>), |__end1| (__end1
+            .clone())
+        .write(RandomAccessIterator::Vec(x.decay().to_last())));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut c: i8 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+            let mut c: i8 = (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
                 .as_pointer()
                 .read());
             printf!(b"%c\n", (c as i32));
@@ -93,22 +81,18 @@ fn main_0() -> i32 {
         ((Rc::new(RefCell::new(Ptr::alloc(3)))).as_pointer()).bind_rvalue(),
     );
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<Ptr<i32>>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<Ptr<i32>>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(__begin1, (RandomAccessIterator<Ptr<i32>>), |__begin1| {
+            (__begin1.clone()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
+        });
+        object!(__end1, (RandomAccessIterator<Ptr<i32>>), |__end1| (__end1
+            .clone())
+        .write(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
                     .as_pointer()
                     .read());
             printf!(b"%d\n", (p.read()));

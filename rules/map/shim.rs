@@ -363,12 +363,6 @@ impl<K: LessThanComparable + 'static, V: 'static> Map<K, Entry<K, V>> {
     }
 }
 
-impl<K: 'static, T: ByteRepr> Map<K, T> {
-    pub fn range(map: Ptr<Self>) -> crate::Iterator<BidirectionalIterator<T>> {
-        map.with(|map| crate::Iterator::new(map.begin(), map.end()))
-    }
-}
-
 pub struct MapNodeUnsafe<T> {
     value: Option<T>,
     prev: *mut MapNodeUnsafe<T>,
@@ -543,12 +537,6 @@ impl<K, T> MapUnsafe<K, T> {
 
     pub fn end(&self) -> BidirectionalIteratorUnsafe<T> {
         BidirectionalIteratorUnsafe::Map(self.header_ptr())
-    }
-
-    /// # Safety
-    /// `map` must point to a live map.
-    pub unsafe fn range(map: *const Self) -> crate::IteratorUnsafe<BidirectionalIteratorUnsafe<T>> {
-        unsafe { crate::IteratorUnsafe::new((*map).begin(), (*map).end()) }
     }
 }
 

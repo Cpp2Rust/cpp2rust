@@ -323,28 +323,28 @@ fn main_0() -> i32 {
     };
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<BidirectionalIterator<(Value<Key>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    m.as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<BidirectionalIterator<(Value<Key>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    m.as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Value<Key>, Value<i32>)>),
+            |__begin1| (__begin1.clone()).write(
+                m.as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
+            )
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(Value<Key>, Value<i32>)>),
+            |__end1| (__end1.clone()).write(
+                m.as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end())
+            )
+        );
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let entry: Ptr<(Value<Key>, Value<i32>)> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
             sum += ({ { (*(*entry.upgrade().deref()).0.borrow()).k } } * {
                 (*(*entry.upgrade().deref()).1.borrow())
             });

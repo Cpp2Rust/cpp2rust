@@ -24,19 +24,16 @@ pub struct Pair {
 pub unsafe fn total_2(v: *const CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(CxxVector::begin_const((v).bind_lvalue_const()));
-                __v
-            },
-            {
-                let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(CxxVector::end_const((v).bind_lvalue_const()));
-                __v
-            },
+        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
+            .write(CxxVector::begin_const((v).bind_lvalue_const())));
+        object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1)
+            .write(CxxVector::end_const((v).bind_lvalue_const())));
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            let mut x: i32 =
+                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             s += x;
         }
     }

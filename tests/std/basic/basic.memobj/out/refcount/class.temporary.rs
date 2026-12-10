@@ -348,11 +348,17 @@ pub fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i32 {
     let list = list.as_pointer();
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in Iterator::new(
-            CxxInitializerList::begin(((list).clone()).bind_lvalue_const()),
-            CxxInitializerList::end(((list).clone()).bind_lvalue_const()),
+        let __begin1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::begin(
+            ((list).clone()).bind_lvalue_const(),
+        )));
+        let __end1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::end(
+            ((list).clone()).bind_lvalue_const(),
+        )));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let tracked: Ptr<Tracked> = (__begin1.read());
+            let tracked: Ptr<Tracked> = (*__begin1.borrow()).clone();
             sum += tracked.with(|__s| __s.id);
         }
     }
@@ -2227,9 +2233,13 @@ pub fn test_88() {
             }),
             values
         );
-        'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
-        {
-            let mut value: i32 = ((__begin1.read()).read());
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new((__range1).clone()));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.offset((2_i64) as isize)));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut value: i32 = ((*__begin1.borrow()).read());
             assert!((({ count_4() }) == 0));
             sum += value;
         }
@@ -2280,9 +2290,13 @@ pub fn test_90() {
             });
             values_in_89(__tmp_125.as_pointer())
         });
-        'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
-        {
-            let mut value: i32 = ((__begin1.read()).read());
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new((__range1).clone()));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.offset((2_i64) as isize)));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut value: i32 = ((*__begin1.borrow()).read());
             assert!((({ count_4() }) == 0));
             sum += value;
         }
@@ -2305,11 +2319,17 @@ pub fn test_91() {
                 2
             )))
         );
-        'loop_: for __begin1 in Iterator::new(
-            CxxInitializerList::begin(((__range1).clone()).bind_lvalue_const()),
-            CxxInitializerList::end(((__range1).clone()).bind_lvalue_const()),
+        let __begin1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::begin(
+            ((__range1).clone()).bind_lvalue_const(),
+        )));
+        let __end1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::end(
+            ((__range1).clone()).bind_lvalue_const(),
+        )));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let tracked: Ptr<Tracked> = (__begin1.read());
+            let tracked: Ptr<Tracked> = (*__begin1.borrow()).clone();
             assert!((({ count_4() }) == 0));
             sum += tracked.with(|__s| __s.id);
         }
@@ -2352,9 +2372,13 @@ pub fn test_94() {
                 values_of_92(ParameterObject::bind(__tmp_128.as_pointer()))
             })
         };
-        'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
-        {
-            let mut value: i32 = ((__begin1.read()).read());
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new((__range1).clone()));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.offset((2_i64) as isize)));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut value: i32 = ((*__begin1.borrow()).read());
             assert!((({ count_4() }) == 1));
             sum += value;
         }

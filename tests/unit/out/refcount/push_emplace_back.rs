@@ -539,22 +539,18 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
 }
 pub fn push_addresses_19(mut dest: Ptr<CxxVector<Ptr<Chunk>>>, chunks: Ptr<CxxVector<Chunk>>) {
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<Chunk>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::begin(((chunks).clone()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<Chunk>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::end(((chunks).clone()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
+            (__begin1.clone()).write(CxxVector::begin(((chunks).clone()).bind_lvalue()))
+        });
+        object!(__end1, (RandomAccessIterator<Chunk>), |__end1| (__end1
+            .clone())
+        .write(CxxVector::end(((chunks).clone()).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let chunk: Ptr<Chunk> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
             CxxVector::push_back_rvalue(
                 ((dest).clone()).bind_lvalue(),
                 ((Rc::new(RefCell::new((chunk).clone()))).as_pointer()).bind_rvalue(),

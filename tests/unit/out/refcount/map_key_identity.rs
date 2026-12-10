@@ -190,30 +190,30 @@ fn main_0() -> i32 {
     };
     let mut distinct_count: usize = 0_usize;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    distinct
-                        .as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    distinct
-                        .as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
+            |__begin1| (__begin1.clone()).write(
+                distinct
+                    .as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin())
+            )
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
+            |__end1| (__end1.clone()).write(
+                distinct
+                    .as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
+            )
+        );
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
             if (distinct_count == 0_usize) {
                 ok = {
                     ((ok as i32)
@@ -370,30 +370,31 @@ fn main_0() -> i32 {
         };
         let mut equivalent_count: usize = 0_usize;
         {
-            'loop_: for __begin2 in Iterator::new(
-                {
-                    let __v: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(
-                        equivalent
-                            .as_pointer()
-                            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                },
-                {
-                    let __v: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(
-                        equivalent
-                            .as_pointer()
-                            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                },
+            object!(
+                __begin2,
+                (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
+                |__begin2| (__begin2.clone()).write(
+                    equivalent
+                        .as_pointer()
+                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin())
+                )
+            );
+            object!(
+                __end2,
+                (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
+                |__end2| (__end2.clone()).write(
+                    equivalent
+                        .as_pointer()
+                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
+                )
+            );
+            'loop_: for _ in Iterator::new(
+                (__begin2.as_pointer()).bind_lvalue(),
+                (__end2.as_pointer()).bind_lvalue_const(),
             ) {
                 let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                    Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
+                    Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
+                        .as_pointer();
                 ok = {
                     ((ok as i32)
                         & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)

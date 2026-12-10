@@ -56,21 +56,32 @@ fn main_0() -> i32 {
     ];
     let mut cases: usize = 0_usize;
     {
-        'loop_: for __begin1 in
-            Iterator::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
-        {
-            let mut length: usize = ((__begin1.read()).read());
+        let __begin1: Value<Ptr<usize>> = Rc::new(RefCell::new(lengths.decay()));
+        let __end1: Value<Ptr<usize>> =
+            Rc::new(RefCell::new(lengths.decay().offset((10_i64) as isize)));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut length: usize = ((*__begin1.borrow()).read());
             {
-                'loop_: for __begin2 in
-                    Iterator::new(counts.decay(), counts.decay().offset((6_i64) as isize))
-                {
-                    let mut count: usize = ((__begin2.read()).read());
+                let __begin2: Value<Ptr<usize>> = Rc::new(RefCell::new(counts.decay()));
+                let __end2: Value<Ptr<usize>> =
+                    Rc::new(RefCell::new(counts.decay().offset((6_i64) as isize)));
+                'loop_: for _ in Iterator::new(
+                    (__begin2.as_pointer()).bind_lvalue(),
+                    (__end2.as_pointer()).bind_lvalue_const(),
+                ) {
+                    let mut count: usize = ((*__begin2.borrow()).read());
                     {
-                        'loop_: for __begin3 in Iterator::new(
-                            characters.decay(),
-                            characters.decay().offset((20_i64) as isize),
+                        let __begin3: Value<Ptr<i8>> = Rc::new(RefCell::new(characters.decay()));
+                        let __end3: Value<Ptr<i8>> =
+                            Rc::new(RefCell::new(characters.decay().offset((20_i64) as isize)));
+                        'loop_: for _ in Iterator::new(
+                            (__begin3.as_pointer()).bind_lvalue(),
+                            (__end3.as_pointer()).bind_lvalue_const(),
                         ) {
-                            let mut character: i8 = ((__begin3.read()).read());
+                            let mut character: i8 = ((*__begin3.borrow()).read());
                             {
                                 let mut shrink: i32 = 0;
                                 'loop_: while (shrink < 2) {

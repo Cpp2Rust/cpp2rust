@@ -27,22 +27,18 @@ fn main_0() -> i32 {
     );
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let __v: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
+        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1
+            .clone())
+        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
+        object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1
+            .clone())
+        .write(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut elem: i32 =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
                     .as_pointer()
                     .read());
             sum += elem;

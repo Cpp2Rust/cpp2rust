@@ -200,20 +200,18 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & ((((m.len()) == (2_usize)) && ((n.len()) == (5_usize))) as i32)) != 0;
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in Iterator::new(
-            {
-                let mut __v: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.begin());
-                __v
-            },
-            {
-                let mut __v: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(m.end());
-                __v
-            },
+        object!(__begin1, (BidirectionalIterator<(Key, i32)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(Key, i32)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let entry: *const (Key, i32) =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             sum += (((*entry).0.k) * ((*entry).1));
         }
     }

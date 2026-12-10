@@ -330,11 +330,13 @@ pub unsafe fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i
     let list = (list.as_ptr() as *mut CxxInitializerList<Tracked>);
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in Iterator::new(
-            CxxInitializerList::begin((list).bind_lvalue_const()),
-            CxxInitializerList::end((list).bind_lvalue_const()),
+        let mut __begin1: *const Tracked = CxxInitializerList::begin((list).bind_lvalue_const());
+        let mut __end1: *const Tracked = CxxInitializerList::end((list).bind_lvalue_const());
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let tracked: *const Tracked = &(*(*__begin1));
+            let tracked: *const Tracked = &(*__begin1);
             sum += (*tracked).id;
         }
     }
@@ -2062,11 +2064,13 @@ pub unsafe fn test_88() {
             }))),
         ))
         .values;
-        'loop_: for __begin1 in Iterator::new(
-            (*__range1).as_ptr(),
-            (*__range1).as_ptr().offset((2_i64) as isize),
+        let mut __begin1: *const i32 = (*__range1).as_ptr();
+        let mut __end1: *const i32 = (*__range1).as_ptr().offset((2_i64) as isize);
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut value: i32 = (*(*__begin1));
+            let mut value: i32 = (*__begin1);
             assert!(((count_4()) == (0)));
             sum += value;
         }
@@ -2112,11 +2116,13 @@ pub unsafe fn test_90() {
             });
             values_in_89(&mut __tmp_125)
         });
-        'loop_: for __begin1 in Iterator::new(
-            (*__range1).as_ptr(),
-            (*__range1).as_ptr().offset((2_i64) as isize),
+        let mut __begin1: *const i32 = (*__range1).as_ptr();
+        let mut __end1: *const i32 = (*__range1).as_ptr().offset((2_i64) as isize);
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut value: i32 = (*(*__begin1));
+            let mut value: i32 = (*__begin1);
             assert!(((count_4()) == (0)));
             sum += value;
         }
@@ -2138,11 +2144,14 @@ pub unsafe fn test_91() {
                 2
             )
         );
-        'loop_: for __begin1 in Iterator::new(
-            CxxInitializerList::begin((__range1).bind_lvalue_const()),
-            CxxInitializerList::end((__range1).bind_lvalue_const()),
+        let mut __begin1: *const Tracked =
+            CxxInitializerList::begin((__range1).bind_lvalue_const());
+        let mut __end1: *const Tracked = CxxInitializerList::end((__range1).bind_lvalue_const());
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let tracked: *const Tracked = &(*(*__begin1));
+            let tracked: *const Tracked = &(*__begin1);
             assert!(((count_4()) == (0)));
             sum += (*tracked).id;
         }
@@ -2185,11 +2194,13 @@ pub unsafe fn test_94() {
                 values_of_92(ParameterObject::bind(&mut __tmp_128))
             })
         };
-        'loop_: for __begin1 in Iterator::new(
-            (*__range1).as_ptr(),
-            (*__range1).as_ptr().offset((2_i64) as isize),
+        let mut __begin1: *const i32 = (*__range1).as_ptr();
+        let mut __end1: *const i32 = (*__range1).as_ptr().offset((2_i64) as isize);
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut value: i32 = (*(*__begin1));
+            let mut value: i32 = (*__begin1);
             assert!(((count_4()) == (1)));
             sum += value;
         }
