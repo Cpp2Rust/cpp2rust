@@ -94,7 +94,6 @@ fn main_0() -> i32 {
                     )
                 })
             )
-            .as_pointer()
             .decay()
         )
     };

@@ -62,7 +62,7 @@ pub fn test_1() {
             (values.clone()),
             (
                 2_usize,
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(7))).as_pointer()).bind_lvalue_const(),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(7)))).bind_lvalue_const(),
             ),
         )
     });

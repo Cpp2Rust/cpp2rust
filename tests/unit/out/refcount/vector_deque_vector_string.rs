@@ -47,8 +47,7 @@ fn main_0() -> i32 {
                     __bytes.push(0);
                     __bytes
                 }))
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -62,8 +61,7 @@ fn main_0() -> i32 {
                     __bytes.push(0);
                     __bytes
                 }))
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -79,8 +77,7 @@ fn main_0() -> i32 {
                     __bytes.push(0);
                     __bytes
                 }))
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -129,8 +126,7 @@ fn main_0() -> i32 {
                     r.push(0);
                     r
                 }))
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -214,8 +210,7 @@ fn main_0() -> i32 {
                     __bytes.push(0);
                     __bytes
                 }))
-            )
-            .as_pointer(),
+            ),
         ) {
             (__tmp_13, __tmp_15) => __tmp_13.with_mut(|__b0| {
                 (*__b0) = __tmp_15.with_mut(|__v| std::mem::replace(__v, vec![0]));

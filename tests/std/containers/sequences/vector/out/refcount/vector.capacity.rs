@@ -78,8 +78,7 @@ pub fn test_1() {
                     .decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -104,9 +103,8 @@ pub fn test_1() {
         CxxVector::resize_value(
             (v.as_pointer()).bind_lvalue(),
             2_usize,
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 })))
-                .as_pointer())
-            .bind_lvalue_const(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }))))
+                .bind_lvalue_const(),
         )
     };
     assert!(

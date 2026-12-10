@@ -34,7 +34,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<D >);
         D::operator_call(
-            temporary!(__tmp_0 = Rc::new(RefCell::new(<D>::default()))).as_pointer(),
+            temporary!(__tmp_0 = Rc::new(RefCell::new(<D>::default()))),
             Ptr::alloc(<A>::default()),
         )
     };

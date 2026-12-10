@@ -151,7 +151,7 @@ fn main_0() -> i32 {
             (vec_.clone()),
             (
                 3_usize,
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const(),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_lvalue_const(),
             ),
         )
     });
@@ -172,7 +172,7 @@ fn main_0() -> i32 {
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
         temporary!(__tmp_2: Value<i32 >);
-        (match (temporary!(__tmp_2 = Rc::new(RefCell::new(2))).as_pointer(),) {
+        (match (temporary!(__tmp_2 = Rc::new(RefCell::new(2))),) {
             (__tmp_1,) => {
                 if LessThanComparable::is_less(
                     (__tmp_1).clone().clone().bind_lvalue_const(),
@@ -193,7 +193,7 @@ fn main_0() -> i32 {
             (by_ref.clone()),
             (
                 2_usize,
-                (temporary!(__tmp_3 = Rc::new(RefCell::new(3))).as_pointer()).bind_lvalue_const(),
+                (temporary!(__tmp_3 = Rc::new(RefCell::new(3)))).bind_lvalue_const(),
             ),
         )
     });
@@ -204,7 +204,7 @@ fn main_0() -> i32 {
             (elem_ptr.clone()),
             (
                 2_usize,
-                (temporary!(__tmp_4 = Rc::new(RefCell::new(0))).as_pointer()).bind_lvalue_const(),
+                (temporary!(__tmp_4 = Rc::new(RefCell::new(0)))).bind_lvalue_const(),
             ),
         )
     });
@@ -221,7 +221,7 @@ fn main_0() -> i32 {
             (data.clone()),
             (
                 2_usize,
-                (temporary!(__tmp_5 = Rc::new(RefCell::new(0))).as_pointer()).bind_lvalue_const(),
+                (temporary!(__tmp_5 = Rc::new(RefCell::new(0)))).bind_lvalue_const(),
             ),
         )
     });

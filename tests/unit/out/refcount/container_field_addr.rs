@@ -44,8 +44,7 @@ pub fn run_1(mut h: Ptr<S>) {
                 __tmp_0 = Rc::new(RefCell::new(
                     ((CxxVector::size(((pv).clone()).bind_lvalue_const())) as i32)
                 ))
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };

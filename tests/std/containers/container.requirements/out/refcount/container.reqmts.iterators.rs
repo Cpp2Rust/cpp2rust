@@ -17,8 +17,7 @@ pub fn test_0() {
                     temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -50,8 +49,7 @@ pub fn test_1() {
                     temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -88,8 +86,7 @@ pub fn test_2() {
                     temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -103,8 +100,7 @@ pub fn test_2() {
                     temporary!(__tmp_7 = Rc::new(RefCell::new(Box::new([3,])))).decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

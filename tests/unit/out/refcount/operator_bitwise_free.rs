@@ -80,7 +80,6 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<S >);
         assert!(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(({ operator_bitnot_0(a.as_pointer(),) }))))
-                .as_pointer()
                 .with(|__s| __s.v)
                 == !12_u32)
         )
@@ -93,7 +92,6 @@ fn main_0() -> i32 {
                     ({ operator_bitand_1(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 8_u32)
         )
@@ -106,7 +104,6 @@ fn main_0() -> i32 {
                     ({ operator_bitor_3(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 14_u32)
         )
@@ -119,7 +116,6 @@ fn main_0() -> i32 {
                     ({ operator_bitxor_2(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 6_u32)
         )
@@ -128,7 +124,6 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<S >);
         assert!(
             (temporary!(__tmp_4 = Rc::new(RefCell::new(({ operator_shl_4(a.as_pointer(), 2,) }))))
-                .as_pointer()
                 .with(|__s| __s.v)
                 == 48_u32)
         )
@@ -137,7 +132,6 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<S >);
         assert!(
             (temporary!(__tmp_5 = Rc::new(RefCell::new(({ operator_shr_5(a.as_pointer(), 2,) }))))
-                .as_pointer()
                 .with(|__s| __s.v)
                 == 3_u32)
         )

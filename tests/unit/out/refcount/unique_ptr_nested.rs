@@ -57,17 +57,13 @@ fn main_0() -> i32 {
     let mut a: Option<Value<i32>> = {
         temporary!(__tmp_0: Value<i32 >);
         Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(100)))
-                .as_pointer()
-                .read()),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(100))).read()),
         )))
     };
     let mut b: Option<Value<i32>> = {
         temporary!(__tmp_1: Value<i32 >);
         Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(0)))
-                .as_pointer()
-                .read()),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(0))).read()),
         )))
     };
     b.as_pointer().write((a.as_pointer().read()));

@@ -148,7 +148,6 @@ pub fn as_weak_3(mut lhs: i32, mut rhs: i32) -> libcc2rs::WeakOrdering {
                     std::cmp::Ord::cmp(&(lhs), &(rhs))
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref()),
         )
@@ -163,7 +162,6 @@ pub fn as_partial_4(mut lhs: i32, mut rhs: i32) -> libcc2rs::PartialOrdering {
                     std::cmp::Ord::cmp(&(lhs), &(rhs))
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref()),
         )

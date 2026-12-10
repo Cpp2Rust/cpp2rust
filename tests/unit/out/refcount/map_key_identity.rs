@@ -116,8 +116,7 @@ fn main_0() -> i32 {
                                 __m.find(&distinct_a.as_pointer())
                             }
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -135,8 +134,7 @@ fn main_0() -> i32 {
                                 __m.find(&distinct_b.as_pointer())
                             }
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -154,8 +152,7 @@ fn main_0() -> i32 {
                                 .as_pointer()
                                 .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
                         ))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -277,8 +274,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(equivalent.as_pointer().with(
                                     |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()
                                 )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -297,8 +293,7 @@ fn main_0() -> i32 {
                                     __m.find(&equivalent_a.as_pointer())
                                 }
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -316,8 +311,7 @@ fn main_0() -> i32 {
                                     __m.find(&equivalent_b.as_pointer())
                                 }
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -401,8 +395,7 @@ fn main_0() -> i32 {
                                     __m.find(&equivalent_a.as_pointer())
                                 }
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -487,8 +480,7 @@ fn main_0() -> i32 {
                                 __m.find(&matching_b.as_pointer())
                             }
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -537,8 +529,7 @@ fn main_0() -> i32 {
                                 __m.find(&matching_a.as_pointer())
                             }
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0

@@ -175,18 +175,14 @@ pub fn test_6() {
     {
         temporary!(__tmp_0: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(__tmp_0, ({ pick_4(__tmp_0.as_pointer(), true,) }))
-                .as_pointer()
-                .with(|__s| __s.value)
+            (temporary!(__tmp_0, ({ pick_4(__tmp_0.as_pointer(), true,) })).with(|__s| __s.value)
                 == 1)
         )
     };
     {
         temporary!(__tmp_1: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(__tmp_1, ({ pick_4(__tmp_1.as_pointer(), false,) }))
-                .as_pointer()
-                .with(|__s| __s.value)
+            (temporary!(__tmp_1, ({ pick_4(__tmp_1.as_pointer(), false,) })).with(|__s| __s.value)
                 == 2)
         )
     };
@@ -197,7 +193,6 @@ pub fn test_6() {
                 __tmp_2,
                 p7_1_class_prvalue_operands_Holder::constructor_1(__tmp_2.as_pointer(), true)
             )
-            .as_pointer()
             .with(|__s| __s.held.value)
                 == 3)
         )
@@ -209,7 +204,6 @@ pub fn test_6() {
                 __tmp_3,
                 p7_1_class_prvalue_operands_Holder::constructor_1(__tmp_3.as_pointer(), false)
             )
-            .as_pointer()
             .with(|__s| __s.held.value)
                 == 4)
         )
@@ -241,7 +235,6 @@ pub fn test_6() {
                     p7_1_class_prvalue_operands_S::constructor_1(__tmp_5.as_pointer(), 19);
                 }
             )
-            .as_pointer()
             .with(|__s| __s.value)
                 == 18)
         )

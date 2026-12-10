@@ -22,8 +22,7 @@ fn main_0() -> i32 {
                         .decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

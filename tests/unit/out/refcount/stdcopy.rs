@@ -62,8 +62,7 @@ fn main_0() -> i32 {
             (widened.clone()),
             (
                 3_usize,
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(0_i64))).as_pointer())
-                    .bind_lvalue_const(),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(0_i64)))).bind_lvalue_const(),
             ),
         )
     });
@@ -109,7 +108,7 @@ fn main_0() -> i32 {
             (constructed.clone()),
             (
                 3_usize,
-                (temporary!(__tmp_1, Degrees::constructor_1(__tmp_1.as_pointer(), 0)).as_pointer())
+                (temporary!(__tmp_1, Degrees::constructor_1(__tmp_1.as_pointer(), 0)))
                     .bind_lvalue_const(),
             ),
         )
@@ -166,8 +165,7 @@ fn main_0() -> i32 {
             (floating.clone()),
             (
                 2_usize,
-                (temporary!(__tmp_2 = Rc::new(RefCell::new(0_f64))).as_pointer())
-                    .bind_lvalue_const(),
+                (temporary!(__tmp_2 = Rc::new(RefCell::new(0_f64)))).bind_lvalue_const(),
             ),
         )
     });

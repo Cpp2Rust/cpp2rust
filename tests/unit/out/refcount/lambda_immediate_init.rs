@@ -41,7 +41,6 @@ impl Default for S {
                                     }
                                 })))
                         )
-                        .as_pointer()
                         .upgrade()
                         .deref())
                         .call()
@@ -74,7 +73,6 @@ thread_local!(
                             }
                         })))
                     )
-                    .as_pointer()
                     .upgrade()
                     .deref())
                     .call()
@@ -107,7 +105,6 @@ fn main_0() -> i32 {
                                     }
                                 })))
                         )
-                        .as_pointer()
                         .upgrade()
                         .deref())
                         .call()
@@ -136,7 +133,6 @@ fn main_0() -> i32 {
                     }
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .call()

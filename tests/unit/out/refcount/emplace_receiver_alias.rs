@@ -40,16 +40,14 @@ fn main_0() -> i32 {
                                     .decay(),
                                     3
                                 )))
-                            )
-                            .as_pointer())
+                            ))
                             .bind_parameter_object(),),
                         );
                     })
                     .decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -75,7 +73,6 @@ fn main_0() -> i32 {
                                     .bind_lvalue()
                             )))
                         )
-                        .as_pointer()
                         .read())
                         .clone(),
                         (temporary!(
@@ -87,7 +84,6 @@ fn main_0() -> i32 {
                                 .offset((3) as isize)
                             ))
                         )
-                        .as_pointer()
                         .read())
                         .clone(),
                         |__dst, __src| {

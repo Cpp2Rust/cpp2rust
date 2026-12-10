@@ -179,8 +179,7 @@ pub fn test_3() {
                     .decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -189,7 +188,7 @@ pub fn test_3() {
         RandomAccessIterator<p1_different_types_Meters>,
         |found| {
             temporary!(__tmp_7: Value<i32 >);
-            match (temporary!(__tmp_7 = Rc::new(RefCell::new(2))).as_pointer(),) {
+            match (temporary!(__tmp_7 = Rc::new(RefCell::new(2))),) {
                 (__tmp_6,) => {
                     let __it: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(
                         RefCell::new(CxxVector::begin((lengths.as_pointer()).bind_lvalue())),
@@ -224,8 +223,7 @@ pub fn test_3() {
                 __tmp_8 = Rc::new(RefCell::new(CxxVector::end(
                     (lengths.as_pointer()).bind_lvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -242,7 +240,7 @@ pub fn test_3() {
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_9,
-                match (temporary!(__tmp_11 = Rc::new(RefCell::new(7))).as_pointer(),) {
+                match (temporary!(__tmp_11 = Rc::new(RefCell::new(7))),) {
                     (__tmp_10,) => {
                         {
                             let __it: Value<RandomAccessIterator<p1_different_types_Meters>> =
@@ -271,15 +269,13 @@ pub fn test_3() {
                         }
                     }
                 }
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_12 = Rc::new(RefCell::new(CxxVector::end(
                     (lengths.as_pointer()).bind_lvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };

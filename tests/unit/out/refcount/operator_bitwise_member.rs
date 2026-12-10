@@ -84,7 +84,6 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_0 = Rc::new(RefCell::new(({ S::operator_bitnot(a.as_pointer(),) })))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == !12_u32)
         )
@@ -97,7 +96,6 @@ fn main_0() -> i32 {
                     ({ S::operator_bitand(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 8_u32)
         )
@@ -110,7 +108,6 @@ fn main_0() -> i32 {
                     ({ S::operator_bitor(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 14_u32)
         )
@@ -123,7 +120,6 @@ fn main_0() -> i32 {
                     ({ S::operator_bitxor(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 6_u32)
         )
@@ -134,7 +130,6 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_4 = Rc::new(RefCell::new(({ S::operator_shl(a.as_pointer(), 2,) })))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 48_u32)
         )
@@ -145,7 +140,6 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_5 = Rc::new(RefCell::new(({ S::operator_shr(a.as_pointer(), 2,) })))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 3_u32)
         )

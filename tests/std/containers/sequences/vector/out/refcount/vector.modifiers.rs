@@ -54,8 +54,7 @@ pub fn test_0() {
             (temporary!(
                 __tmp_0,
                 p2_push_back_nothrow_move_Element::constructor_1(__tmp_0.as_pointer(), 1)
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -66,8 +65,7 @@ pub fn test_0() {
             (temporary!(
                 __tmp_1,
                 p2_push_back_nothrow_move_Element::constructor_1(__tmp_1.as_pointer(), 2)
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -137,8 +135,7 @@ pub fn test_1() {
             (temporary!(
                 __tmp_2,
                 p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_2.as_pointer(), 1)
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -149,8 +146,7 @@ pub fn test_1() {
             (temporary!(
                 __tmp_3,
                 p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_3.as_pointer(), 2)
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -209,8 +205,7 @@ pub fn test_2() {
                     __tmp_4.as_pointer(),
                     1
                 )
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -224,8 +219,7 @@ pub fn test_2() {
                     __tmp_5.as_pointer(),
                     2
                 )
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };

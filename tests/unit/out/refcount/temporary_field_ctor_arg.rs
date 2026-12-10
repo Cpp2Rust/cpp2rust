@@ -36,8 +36,7 @@ pub fn make_0(__return: Ptr<Outer>) {
                             .decay(),
                         4
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             );
         }
@@ -70,7 +69,7 @@ fn main_0() -> i32 {
         H::constructor_1(
             h.clone(),
             LvalueRef::bind(
-                (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })).as_pointer() {
+                (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
                     __tmp_2 => field_ptr!(__tmp_2, values),
                 }),
             ),

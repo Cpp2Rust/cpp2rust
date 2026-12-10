@@ -119,9 +119,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         NonCopyable {
             value: Some(Rc::new(RefCell::new(
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(9)))
-                    .as_pointer()
-                    .read()),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(9))).read()),
             ))),
         }
     }));

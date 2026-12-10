@@ -112,8 +112,7 @@ pub fn test_1() {
                     Rc::new(RefCell::new(6)),
                     Rc::new(RefCell::new(7))
                 )))
-            )
-            .as_pointer(),)
+            ),)
             {
                 (__tmp_0,) => {
                     {
@@ -173,8 +172,7 @@ pub fn test_2() {
                     Rc::new(RefCell::new(5)),
                     Rc::new(RefCell::new(6))
                 )))
-            )
-            .as_pointer(),)
+            ),)
             {
                 (__tmp_2,) => {
                     {

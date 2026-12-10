@@ -69,7 +69,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v1.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_rvalue(),
         )
     };
     assert!(!(CxxVector::empty((v1.as_pointer()).bind_lvalue_const())));
@@ -91,21 +91,21 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(1)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(2)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_3 = Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_3 = Rc::new(RefCell::new(3)))).bind_rvalue(),
         )
     };
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -120,8 +120,7 @@ fn main_0() -> i32 {
                     __tmp_4 = Rc::new(RefCell::new(CxxVector::begin(
                         (v2.as_pointer()).bind_lvalue()
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -144,13 +143,12 @@ fn main_0() -> i32 {
                         __tmp_5 = Rc::new(RefCell::new(CxxVector::begin(
                             (v2.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
-            (temporary!(__tmp_6 = Rc::new(RefCell::new(100))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_6 = Rc::new(RefCell::new(100)))).bind_rvalue(),
         )
     };
     {
@@ -189,13 +187,11 @@ fn main_0() -> i32 {
                                 __tmp_9 = Rc::new(RefCell::new(CxxVector::begin(
                                     (v2.as_pointer()).bind_lvalue()
                                 )))
-                            )
-                            .as_pointer())
+                            ))
                             .bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
                         )
-                    })
-                    .as_pointer())
+                    }))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -221,14 +217,13 @@ fn main_0() -> i32 {
                         __tmp_10 = Rc::new(RefCell::new(CxxVector::end(
                             (v2.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             2_usize,
-            (temporary!(__tmp_11 = Rc::new(RefCell::new(9))).as_pointer()).bind_lvalue_const(),
+            (temporary!(__tmp_11 = Rc::new(RefCell::new(9)))).bind_lvalue_const(),
         )
     };
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 6_usize));
@@ -254,13 +249,11 @@ fn main_0() -> i32 {
                                 __tmp_13 = Rc::new(RefCell::new(CxxVector::begin(
                                     (v2.as_pointer()).bind_lvalue()
                                 )))
-                            )
-                            .as_pointer())
+                            ))
                             .bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
                         )
-                    })
-                    .as_pointer())
+                    }))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -270,8 +263,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_15 = Rc::new(RefCell::new(Box::new([11, 12, 13,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),
         )
     };
@@ -292,8 +284,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_17 = Rc::new(RefCell::new(Box::new([21, 22,])))).decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -310,8 +301,7 @@ fn main_0() -> i32 {
                         __tmp_18 = Rc::new(RefCell::new(CxxVector::begin(
                             (v2.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -339,8 +329,7 @@ fn main_0() -> i32 {
                     __tmp_19 = Rc::new(RefCell::new(CxxVector::begin(
                         (v2.as_pointer()).bind_lvalue()
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -357,8 +346,7 @@ fn main_0() -> i32 {
                     __tmp_20 = Rc::new(RefCell::new(CxxVector::begin(
                         (v2.as_pointer()).bind_lvalue()
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -384,13 +372,11 @@ fn main_0() -> i32 {
                                         __tmp_22 = Rc::new(RefCell::new(CxxVector::begin(
                                             (v2.as_pointer()).bind_lvalue()
                                         )))
-                                    )
-                                    .as_pointer())
+                                    ))
                                     .bind_lvalue_const(),
                                     __n.as_pointer().bind_lvalue_const(),
                                 )
-                            })
-                            .as_pointer())
+                            }))
                             .bind_lvalue_const(),
                         );
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -413,7 +399,7 @@ fn main_0() -> i32 {
             (v3.clone()),
             (
                 100_usize,
-                (temporary!(__tmp_23 = Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const(),
+                (temporary!(__tmp_23 = Rc::new(RefCell::new(1)))).bind_lvalue_const(),
             ),
         )
     });
@@ -470,8 +456,7 @@ fn main_0() -> i32 {
             (v6.clone()),
             (
                 s2,
-                (temporary!(__tmp_24 = Rc::new(RefCell::new(2_f64))).as_pointer())
-                    .bind_lvalue_const(),
+                (temporary!(__tmp_24 = Rc::new(RefCell::new(2_f64)))).bind_lvalue_const(),
             ),
         )
     });
@@ -595,8 +580,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_25: Value<Ptr< Ptr< S > > >);
         CxxVector::push_back_rvalue(
             (v8.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_25 = Rc::new(RefCell::new((pa.as_pointer())))).as_pointer())
-                .bind_rvalue(),
+            (temporary!(__tmp_25 = Rc::new(RefCell::new((pa.as_pointer()))))).bind_rvalue(),
         )
     };
     assert!(
@@ -612,8 +596,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_26: Value<Ptr< Ptr< Ptr< S > > > >);
         CxxVector::push_back_rvalue(
             (v9.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_26 = Rc::new(RefCell::new((ppa.as_pointer())))).as_pointer())
-                .bind_rvalue(),
+            (temporary!(__tmp_26 = Rc::new(RefCell::new((ppa.as_pointer()))))).bind_rvalue(),
         )
     };
     field!(
@@ -632,8 +615,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_28 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -647,8 +629,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_30 = Rc::new(RefCell::new(Box::new([4,])))).decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -667,21 +648,21 @@ fn main_0() -> i32 {
         temporary!(__tmp_31: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(foo.as_pointer(), a)).bind_lvalue(),
-            (temporary!(__tmp_31 = Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_31 = Rc::new(RefCell::new(5)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_32: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(foo.as_pointer(), b)).bind_lvalue(),
-            (temporary!(__tmp_32 = Rc::new(RefCell::new(6))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_32 = Rc::new(RefCell::new(6)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_33: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(foo.as_pointer(), b)).bind_lvalue(),
-            (temporary!(__tmp_33 = Rc::new(RefCell::new(7))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_33 = Rc::new(RefCell::new(7)))).bind_rvalue(),
         )
     };
     Swappable::swap(
@@ -744,8 +725,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_35 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -769,8 +749,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_37 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -802,8 +781,7 @@ fn main_0() -> i32 {
                     .decay(),
                     8
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -817,8 +795,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_41 = Rc::new(RefCell::new(Box::new([0,])))).decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -841,18 +818,16 @@ fn main_0() -> i32 {
                                 __tmp_43 = Rc::new(RefCell::new(CxxVector::begin(
                                     (v16.as_pointer()).bind_lvalue()
                                 )))
-                            )
-                            .as_pointer())
+                            ))
                             .bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
                         )
-                    })
-                    .as_pointer())
+                    }))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
-            (temporary!(__tmp_44 = Rc::new(RefCell::new(7))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_44 = Rc::new(RefCell::new(7)))).bind_rvalue(),
         )
     }));
     {
@@ -874,8 +849,7 @@ fn main_0() -> i32 {
                         __tmp_45 = Rc::new(RefCell::new(CxxVector::begin(
                             (v16.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -906,8 +880,7 @@ fn main_0() -> i32 {
                             .decay(),
                         2
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         });
@@ -929,13 +902,11 @@ fn main_0() -> i32 {
                                     __tmp_49 = Rc::new(RefCell::new(CxxVector::begin(
                                         (longs.as_pointer()).bind_lvalue()
                                     )))
-                                )
-                                .as_pointer())
+                                ))
                                 .bind_lvalue_const(),
                                 __n.as_pointer().bind_lvalue_const(),
                             )
-                        })
-                        .as_pointer())
+                        }))
                         .bind_lvalue_const(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -969,8 +940,7 @@ fn main_0() -> i32 {
                         temporary!(__tmp_51 = Rc::new(RefCell::new(Box::new([4, 5,])))).decay(),
                         2
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         });
@@ -987,8 +957,7 @@ fn main_0() -> i32 {
                             __tmp_52 = Rc::new(RefCell::new(CxxVector::end(
                                 (longs.as_pointer()).bind_lvalue()
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1022,8 +991,7 @@ fn main_0() -> i32 {
                             __tmp_53 = Rc::new(RefCell::new(CxxVector::begin(
                                 (doubles.as_pointer()).bind_lvalue()
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1057,8 +1025,7 @@ fn main_0() -> i32 {
                             __tmp_54 = Rc::new(RefCell::new(CxxVector::begin(
                                 (wrapped.as_pointer()).bind_lvalue()
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1087,8 +1054,7 @@ fn main_0() -> i32 {
                         temporary!(__tmp_56 = Rc::new(RefCell::new(Box::new([7,])))).decay(),
                         1
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         });
@@ -1105,8 +1071,7 @@ fn main_0() -> i32 {
                             __tmp_57 = Rc::new(RefCell::new(CxxVector::begin(
                                 (same.as_pointer()).bind_lvalue()
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()

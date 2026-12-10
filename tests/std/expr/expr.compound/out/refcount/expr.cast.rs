@@ -29,8 +29,7 @@ pub fn test_2() {
                     temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1,])))).decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -39,7 +38,7 @@ pub fn test_2() {
         temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             ((cvec).clone()).bind_lvalue(),
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(2)))).bind_rvalue(),
         )
     };
     assert!((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 2_usize));

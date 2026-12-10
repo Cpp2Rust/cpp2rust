@@ -58,8 +58,7 @@ pub fn make_0(__return: Ptr<Outer>) {
                         temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                         3
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             );
             {
@@ -71,8 +70,7 @@ pub fn make_0(__return: Ptr<Outer>) {
                                 .decay(),
                             3
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_parameter_object(),),
                 );
             };
@@ -97,10 +95,10 @@ fn main_0() -> i32 {
             b"%d\n",
             ({
                 two_1(
-                    (match temporary!(__tmp_5, ({ make_0(__tmp_5.as_pointer(),) })).as_pointer() {
+                    (match temporary!(__tmp_5, ({ make_0(__tmp_5.as_pointer(),) })) {
                         __tmp_4 => field_ptr!(__tmp_4, values),
                     }),
-                    (match temporary!(__tmp_7, ({ make_0(__tmp_7.as_pointer(),) })).as_pointer() {
+                    (match temporary!(__tmp_7, ({ make_0(__tmp_7.as_pointer(),) })) {
                         __tmp_6 => field_ptr!(field_ptr!(__tmp_6, inner), values),
                     }),
                 )

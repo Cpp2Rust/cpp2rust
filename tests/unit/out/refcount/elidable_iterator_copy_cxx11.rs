@@ -18,19 +18,19 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(4)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(7))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(7)))).bind_rvalue(),
         )
     };
     object!(it, RandomAccessIterator<i32>, |it| {
         temporary!(__tmp_3: Value<i32 >);
-        match (temporary!(__tmp_3 = Rc::new(RefCell::new(7))).as_pointer(),) {
+        match (temporary!(__tmp_3 = Rc::new(RefCell::new(7))),) {
             (__tmp_2,) => {
                 let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
                     CxxVector::begin((v.as_pointer()).bind_lvalue()),
@@ -58,8 +58,7 @@ fn main_0() -> i32 {
             (it.as_pointer()).bind_lvalue_const(),
             (temporary!(
                 __tmp_4 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };

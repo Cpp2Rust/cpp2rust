@@ -120,7 +120,6 @@ pub fn implicit_8(t_0: i32, t_1: i32) -> i32 {
                     }
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .call()

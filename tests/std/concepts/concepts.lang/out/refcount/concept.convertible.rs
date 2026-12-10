@@ -126,8 +126,7 @@ pub fn test_1() {
                         })
                     ))
                 )))
-            )
-            .as_pointer(),)
+            ),)
             {
                 (__tmp_0,) => {
                     {
@@ -161,9 +160,7 @@ pub fn test_2() {
         (
             Rc::new(RefCell::new(1)),
             Rc::new(RefCell::new(
-                ((temporary!(__tmp_2 = Rc::new(RefCell::new(2)))
-                    .as_pointer()
-                    .read()) as i16),
+                ((temporary!(__tmp_2 = Rc::new(RefCell::new(2))).read()) as i16),
             )),
         )
     }));
@@ -196,8 +193,7 @@ pub fn test_2() {
                 Rc::new(RefCell::new(3)),
                 Rc::new(RefCell::new(4))
             )))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_3,) => {
                 {

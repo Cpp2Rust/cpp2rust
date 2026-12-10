@@ -65,7 +65,6 @@ fn main_0() -> i32 {
                 __tmp_2,
                 ({ temporary_1(__tmp_2.as_pointer(), calls.as_pointer(),) })
             )
-            .as_pointer()
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
                     [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
@@ -139,7 +138,6 @@ fn main_0() -> i32 {
                             __bytes
                         }))
                     )
-                    .as_pointer()
                     .with(|__s: &Vec<i8>| {
                         let mut __tmp1 = __s[1_usize
                             ..::std::cmp::min(1_usize + 3_usize, __s.len().saturating_sub(1))]
@@ -149,7 +147,6 @@ fn main_0() -> i32 {
                     })
                 ))
             )
-            .as_pointer()
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
                     [1_usize..::std::cmp::min(1_usize + 1_usize, __s.len().saturating_sub(1))]
@@ -221,8 +218,7 @@ fn main_0() -> i32 {
                     .decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

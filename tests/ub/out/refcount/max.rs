@@ -15,8 +15,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         temporary!(__tmp_3: Value<i32 >);
         match (
-            temporary!(__tmp_1 = Rc::new(RefCell::new(1))).as_pointer(),
-            temporary!(__tmp_3 = Rc::new(RefCell::new(2))).as_pointer(),
+            temporary!(__tmp_1 = Rc::new(RefCell::new(1))),
+            temporary!(__tmp_3 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_0, __tmp_2) => {
                 if LessThanComparable::is_less(
@@ -34,8 +34,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<i32 >);
         temporary!(__tmp_7: Value<i32 >);
         match (
-            temporary!(__tmp_5 = Rc::new(RefCell::new(1))).as_pointer(),
-            temporary!(__tmp_7 = Rc::new(RefCell::new(2))).as_pointer(),
+            temporary!(__tmp_5 = Rc::new(RefCell::new(1))),
+            temporary!(__tmp_7 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_4, __tmp_6) => {
                 if LessThanComparable::is_less(

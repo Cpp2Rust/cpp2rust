@@ -185,9 +185,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_0 = Rc::new(RefCell::new(2)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_0 = Rc::new(RefCell::new(2))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -205,9 +203,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_1 = Rc::new(RefCell::new(7)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_1 = Rc::new(RefCell::new(7))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -225,9 +221,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_2 = Rc::new(RefCell::new(1)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_2 = Rc::new(RefCell::new(1))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -245,9 +239,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_3 = Rc::new(RefCell::new(8)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_3 = Rc::new(RefCell::new(8))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -408,8 +400,7 @@ fn main_0() -> i32 {
                             __tmp_4 = Rc::new(RefCell::new(CxxVector::begin(
                                 (vec_.as_pointer()).bind_lvalue()
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const(),
                         __n.as_pointer().bind_lvalue_const(),
                     )
@@ -470,9 +461,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_6 = Rc::new(RefCell::new(1)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_6 = Rc::new(RefCell::new(1))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -490,9 +479,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_7 = Rc::new(RefCell::new(2)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_7 = Rc::new(RefCell::new(2))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -510,9 +497,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_8 = Rc::new(RefCell::new(3)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_8 = Rc::new(RefCell::new(3))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -564,9 +549,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_9 = Rc::new(RefCell::new(4)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_9 = Rc::new(RefCell::new(4))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -588,9 +571,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_10 = Rc::new(RefCell::new(5)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_10 = Rc::new(RefCell::new(5))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -612,9 +593,7 @@ fn main_0() -> i32 {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(
                     __v.as_pointer(),
-                    (temporary!(__tmp_11 = Rc::new(RefCell::new(6)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_11 = Rc::new(RefCell::new(6))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -708,8 +687,7 @@ fn main_0() -> i32 {
                     (__tmp_12.as_pointer()),
                     __it.as_pointer().bind_rvalue(),
                 );
-            })
-            .as_pointer())
+            }))
             .bind_lvalue_const(),
             (temporary!(__tmp_13, {
                 let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
@@ -719,13 +697,11 @@ fn main_0() -> i32 {
                         __tmp_14 = Rc::new(RefCell::new(CxxVector::begin(
                             (bag_vec.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                     __n.as_pointer().bind_lvalue_const(),
                 )
-            })
-            .as_pointer())
+            }))
             .bind_lvalue_const()
         ))
     };
@@ -776,8 +752,7 @@ fn main_0() -> i32 {
                     (__tmp_15.as_pointer()),
                     __best.as_pointer().bind_rvalue(),
                 );
-            })
-            .as_pointer())
+            }))
             .bind_lvalue_const(),
             (temporary!(__tmp_16, {
                 let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
@@ -787,13 +762,11 @@ fn main_0() -> i32 {
                         __tmp_17 = Rc::new(RefCell::new(CxxVector::begin(
                             (bag_vec.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                     __n.as_pointer().bind_lvalue_const(),
                 )
-            })
-            .as_pointer())
+            }))
             .bind_lvalue_const()
         ))
     };
@@ -845,8 +818,7 @@ fn main_0() -> i32 {
                             __m.find(&bags.decay().offset(2))
                         }
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const()
             )
             .as_pointer()
@@ -865,8 +837,7 @@ fn main_0() -> i32 {
                 __tmp_21 = Rc::new(RefCell::new(bag_map.as_pointer().with(
                     |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1))
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_22 = Rc::new(RefCell::new(
@@ -874,8 +845,7 @@ fn main_0() -> i32 {
                         .as_pointer()
                         .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.end())
                 ))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -890,9 +860,7 @@ fn main_0() -> i32 {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 MoveOnly::constructor_1(
                     __v.as_pointer(),
-                    (temporary!(__tmp_23 = Rc::new(RefCell::new(3)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_23 = Rc::new(RefCell::new(3))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -910,9 +878,7 @@ fn main_0() -> i32 {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 MoveOnly::constructor_1(
                     __v.as_pointer(),
-                    (temporary!(__tmp_24 = Rc::new(RefCell::new(1)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_24 = Rc::new(RefCell::new(1))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
@@ -930,9 +896,7 @@ fn main_0() -> i32 {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 MoveOnly::constructor_1(
                     __v.as_pointer(),
-                    (temporary!(__tmp_25 = Rc::new(RefCell::new(2)))
-                        .as_pointer()
-                        .read()),
+                    (temporary!(__tmp_25 = Rc::new(RefCell::new(2))).read()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));

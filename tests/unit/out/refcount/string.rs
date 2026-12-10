@@ -431,7 +431,6 @@ fn main_0() -> i32 {
                 __tmp_3,
                 ({ counted_string_0(__tmp_3.as_pointer(), receiver_calls.as_pointer(),) })
             )
-            .as_pointer()
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
                     [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
@@ -477,9 +476,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<Vec<i8> >);
         printf!(
             b"copy: %s\n",
-            temporary!(__tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone())))
-                .as_pointer()
-                .decay()
+            temporary!(__tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone()))).decay()
         )
     };
     let targets: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(Box::new([
@@ -663,8 +660,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_13,) => {
                 Ptr::<i8>::from_string_literal(b"-42").with_c_str(|__s| {
@@ -686,8 +682,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_15,) => {
                 Ptr::<i8>::from_string_literal(b"-9223372036854775808").with_c_str(|__s| {
@@ -709,8 +704,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_17,) => {
                 Ptr::<i8>::from_string_literal(b"1099511627776").with_c_str(|__s| {
@@ -732,8 +726,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_19,) => {
                 Ptr::<i8>::from_string_literal(b"4294967295").with_c_str(|__s| {
@@ -755,8 +748,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_21,) => {
                 Ptr::<i8>::from_string_literal(b"18446744073709551615").with_c_str(|__s| {
@@ -778,8 +770,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_23,) => {
                 Ptr::<i8>::from_string_literal(b"0").with_c_str(|__s| {
@@ -800,8 +791,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_25,) => {
                 Ptr::<i8>::from_string_literal(b"1.500000").with_c_str(|__s| {
@@ -822,8 +812,7 @@ fn main_0() -> i32 {
                     .chain([0])
                     .collect::<Vec<_>>()
             ))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_27,) => {
                 Ptr::<i8>::from_string_literal(b"-0.250000").with_c_str(|__s| {
@@ -859,8 +848,7 @@ fn main_0() -> i32 {
                         .chain([0])
                         .collect::<Vec<_>>()
                 ))
-            )
-            .as_pointer(),)
+            ),)
             {
                 (__tmp_29,) => {
                     Ptr::<i8>::from_string_literal(b"-5").with_c_str(|__s| {
@@ -878,8 +866,7 @@ fn main_0() -> i32 {
                         .chain([0])
                         .collect::<Vec<_>>()
                 ))
-            )
-            .as_pointer(),)
+            ),)
             {
                 (__tmp_31,) => {
                     Ptr::<i8>::from_string_literal(b"15").with_c_str(|__s| {

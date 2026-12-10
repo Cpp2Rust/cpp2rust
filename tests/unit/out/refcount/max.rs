@@ -122,8 +122,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         temporary!(__tmp_3: Value<i32 >);
         (match (
-            temporary!(__tmp_1 = Rc::new(RefCell::new(30))).as_pointer(),
-            temporary!(__tmp_3 = Rc::new(RefCell::new(40))).as_pointer(),
+            temporary!(__tmp_1 = Rc::new(RefCell::new(30))),
+            temporary!(__tmp_3 = Rc::new(RefCell::new(40))),
         ) {
             (__tmp_0, __tmp_2) => {
                 if LessThanComparable::is_less(
@@ -216,8 +216,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_15: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (
-                temporary!(__tmp_9, ({ make_5(__tmp_9.as_pointer(), 1,) })).as_pointer(),
-                temporary!(__tmp_11, ({ make_5(__tmp_11.as_pointer(), 2,) })).as_pointer(),
+                temporary!(__tmp_9, ({ make_5(__tmp_9.as_pointer(), 1,) })),
+                temporary!(__tmp_11, ({ make_5(__tmp_11.as_pointer(), 2,) })),
             ) {
                 (__tmp_8, __tmp_10) => {
                     if LessThanComparable::is_less(
@@ -233,8 +233,8 @@ fn main_0() -> i32 {
             .with(|__s| __s.n)
                 == 2)
                 && (match (
-                    temporary!(__tmp_13, ({ make_5(__tmp_13.as_pointer(), 1,) })).as_pointer(),
-                    temporary!(__tmp_15, ({ make_5(__tmp_15.as_pointer(), 2,) })).as_pointer(),
+                    temporary!(__tmp_13, ({ make_5(__tmp_13.as_pointer(), 1,) })),
+                    temporary!(__tmp_15, ({ make_5(__tmp_15.as_pointer(), 2,) })),
                 ) {
                     (__tmp_12, __tmp_14) => {
                         if LessThanComparable::is_less(
@@ -264,8 +264,7 @@ fn main_0() -> i32 {
                         temporary!(__tmp_18 = Rc::new(RefCell::new((largest as u64))));
                         (match (temporary!(
                             __tmp_17 = Rc::new(RefCell::new((({ size_of_2(i,) }) as u64)))
-                        )
-                        .as_pointer(),)
+                        ),)
                         {
                             (__tmp_16,) => {
                                 if LessThanComparable::is_less(

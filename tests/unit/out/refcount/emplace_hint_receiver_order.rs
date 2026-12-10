@@ -50,8 +50,7 @@ fn main_0() -> i32 {
                                     .decay(),
                                 3
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_parameter_object(),),
                     )
                 });
@@ -83,8 +82,7 @@ fn main_0() -> i32 {
                                                     )
                                                 })
                                             ))
-                                        )
-                                        .as_pointer())
+                                        ))
                                         .bind_lvalue_const(),
                                     );
                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -121,8 +119,7 @@ fn main_0() -> i32 {
                                                     )
                                                 })
                                             ))
-                                        )
-                                        .as_pointer())
+                                        ))
                                         .bind_lvalue_const(),
                                     );
                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -142,7 +139,7 @@ fn main_0() -> i32 {
                 let inserted: Ptr<CxxVector<i32>> = {
                     temporary!(__tmp_9: Value<i32 >);
                     (*m.borrow())
-                        .get(&temporary!(__tmp_9 = Rc::new(RefCell::new(1))).as_pointer())
+                        .get(&temporary!(__tmp_9 = Rc::new(RefCell::new(1))))
                         .expect("out of range!")
                         .borrow()
                         .1

@@ -21,8 +21,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3, 4,])))).decay(),
                     4
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -43,8 +42,7 @@ fn main_0() -> i32 {
                         (__tmp_2.as_pointer()),
                         (it.as_pointer()).bind_lvalue()
                     )
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -80,16 +78,14 @@ fn main_0() -> i32 {
                                     (__tmp_4.as_pointer()),
                                     (it2.as_pointer()).bind_lvalue()
                                 )
-                            )
-                            .as_pointer())
+                            ))
                             .bind_lvalue_const(),
                         );
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     },
-                    (temporary!(__tmp_5 = Rc::new(RefCell::new(9))).as_pointer()).bind_rvalue()
+                    (temporary!(__tmp_5 = Rc::new(RefCell::new(9)))).bind_rvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -123,8 +119,7 @@ fn main_0() -> i32 {
                         .decay(),
                     4
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

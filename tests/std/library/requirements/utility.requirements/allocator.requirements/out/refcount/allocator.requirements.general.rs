@@ -46,7 +46,7 @@ pub fn test_1() {
     let n: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
         temporary!(__tmp_1: Value<i32 >);
-        match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))).as_pointer(),) {
+        match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))),) {
             (__tmp_0,) => ({ (*m.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
         }
         .write(2)
@@ -58,7 +58,7 @@ pub fn test_1() {
     {
         temporary!(__tmp_3: Value<i32 >);
         assert!(
-            ((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))).as_pointer(),) {
+            ((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))),) {
                 (__tmp_2,) => {
                     ({ (*n.borrow_mut()).subscript_move(__tmp_2, || 0_i32) })
                 }
@@ -78,7 +78,7 @@ pub fn test_2() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
         temporary!(__tmp_5: Value<i32 >);
-        match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))).as_pointer(),) {
+        match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))),) {
             (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
         }
         .write(2)
@@ -86,7 +86,7 @@ pub fn test_2() {
     {
         temporary!(__tmp_7: Value<i32 >);
         assert!(
-            ((match (temporary!(__tmp_7 = Rc::new(RefCell::new(1))).as_pointer(),) {
+            ((match (temporary!(__tmp_7 = Rc::new(RefCell::new(1))),) {
                 (__tmp_6,) => {
                     ({ (*m.borrow_mut()).subscript_move(__tmp_6, || 0_i32) })
                 }

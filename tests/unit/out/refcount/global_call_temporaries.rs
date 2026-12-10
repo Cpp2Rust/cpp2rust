@@ -308,8 +308,8 @@ thread_local!(
             (({
                 temporary!(
                     __tmp_15 = Rc::new(RefCell::new(Box::new([(match (
-                        temporary!(__tmp_17 = Rc::new(RefCell::new(7))).as_pointer(),
-                        temporary!(__tmp_19 = Rc::new(RefCell::new(8))).as_pointer(),
+                        temporary!(__tmp_17 = Rc::new(RefCell::new(7))),
+                        temporary!(__tmp_19 = Rc::new(RefCell::new(8))),
                     ) {
                         (__tmp_16, __tmp_18) => {
                             if LessThanComparable::is_less(
@@ -329,8 +329,8 @@ thread_local!(
                 temporary!(
                     __tmp_20 = Rc::new(RefCell::new(Item {
                         value: (match (
-                            temporary!(__tmp_22 = Rc::new(RefCell::new(9))).as_pointer(),
-                            temporary!(__tmp_24 = Rc::new(RefCell::new(10))).as_pointer(),
+                            temporary!(__tmp_22 = Rc::new(RefCell::new(9))),
+                            temporary!(__tmp_24 = Rc::new(RefCell::new(10))),
                         ) {
                             (__tmp_21, __tmp_23) => {
                                 if LessThanComparable::is_less(

@@ -40,8 +40,7 @@ fn main_0() -> i32 {
                         .decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -105,7 +104,6 @@ fn main_0() -> i32 {
                         )
                     })
                 )
-                .as_pointer()
                 .upgrade()
                 .deref())
                 .split_last()
@@ -131,7 +129,6 @@ fn main_0() -> i32 {
                     )
                 })
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .split_last()

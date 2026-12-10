@@ -21,8 +21,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([true,])))).decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -36,7 +35,6 @@ fn main_0() -> i32 {
                     0_usize
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .read())
@@ -56,7 +54,6 @@ fn main_0() -> i32 {
                     0_usize
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .read())
@@ -80,7 +77,6 @@ fn main_0() -> i32 {
                     0_usize
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .read()
@@ -93,8 +89,7 @@ fn main_0() -> i32 {
                 (v1.as_pointer()).bind_lvalue(),
                 0_usize
             )))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_5,) => {
                 ({
@@ -115,7 +110,6 @@ fn main_0() -> i32 {
                     0_usize
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .read())
@@ -135,8 +129,7 @@ fn main_0() -> i32 {
                         .decay(),
                         3
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         });
@@ -148,8 +141,7 @@ fn main_0() -> i32 {
                     (v.as_pointer()).bind_lvalue(),
                     (i.postfix_inc() as usize)
                 )))
-            )
-            .as_pointer(),)
+            ),)
             {
                 (__tmp_10,) => {
                     ({

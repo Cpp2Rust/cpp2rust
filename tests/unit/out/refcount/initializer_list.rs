@@ -47,8 +47,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5, 6,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

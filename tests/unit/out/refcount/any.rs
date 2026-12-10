@@ -35,12 +35,8 @@ fn main_0() -> i32 {
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(
                 __v.as_pointer(),
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(3)))
-                    .as_pointer()
-                    .read()),
-                (temporary!(__tmp_1 = Rc::new(RefCell::new(4)))
-                    .as_pointer()
-                    .read()),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(3))).read()),
+                (temporary!(__tmp_1 = Rc::new(RefCell::new(4))).read()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))
@@ -87,12 +83,8 @@ fn main_0() -> i32 {
                     let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Point::constructor_1(
                         __v.as_pointer(),
-                        (temporary!(__tmp_4 = Rc::new(RefCell::new(5)))
-                            .as_pointer()
-                            .read()),
-                        (temporary!(__tmp_5 = Rc::new(RefCell::new(6)))
-                            .as_pointer()
-                            .read()),
+                        (temporary!(__tmp_4 = Rc::new(RefCell::new(5))).read()),
+                        (temporary!(__tmp_5 = Rc::new(RefCell::new(6))).read()),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
@@ -124,9 +116,7 @@ fn main_0() -> i32 {
     let b: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
         temporary!(__tmp_8: Value<i32 >);
         Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_8 = Rc::new(RefCell::new(7)))
-                .as_pointer()
-                .read()),
+            (temporary!(__tmp_8 = Rc::new(RefCell::new(7))).read()),
         )))
     }));
     assert!(

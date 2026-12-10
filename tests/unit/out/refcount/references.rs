@@ -57,20 +57,20 @@ pub fn note_3(mut v: i32) {
 pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     temporary!(__tmp_0: Value<Pair >);
     let field: Ptr<i32> = field_ptr!(
-        temporary!(__tmp_0 = Rc::new(RefCell::new(({ make_pair_1() })))).as_pointer(),
+        temporary!(__tmp_0 = Rc::new(RefCell::new(({ make_pair_1() })))),
         y
     );
     temporary!(__tmp_1: Value<Nested >);
     let nested: Ptr<i32> = field_ptr!(
         field_ptr!(
-            temporary!(__tmp_1 = Rc::new(RefCell::new(({ make_nested_2() })))).as_pointer(),
+            temporary!(__tmp_1 = Rc::new(RefCell::new(({ make_nested_2() })))),
             p
         ),
         x
     );
     temporary!(__tmp_2: Value<Pair >);
     let element: Ptr<i32> = array_field_ptr!(
-        temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_pair_1() })))).as_pointer(),
+        temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_pair_1() })))),
         arr
     )
     .offset((1) as isize);
@@ -79,26 +79,23 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
         temporary!(__tmp_4: Value<Pair >);
         temporary!(
             __tmp_3 = Rc::new(RefCell::new(if c {
-                temporary!(__tmp_4 = Rc::new(RefCell::new(({ make_pair_1() }))))
-                    .as_pointer()
-                    .with(|__s| __s.x)
+                temporary!(__tmp_4 = Rc::new(RefCell::new(({ make_pair_1() })))).with(|__s| __s.x)
             } else {
                 v
             }))
         )
-        .as_pointer()
     };
     temporary!(__tmp_5: Value<Pair >);
     let comma: Ptr<i32> = {
         ({ note_3(10) });
         field_ptr!(
-            temporary!(__tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })))).as_pointer(),
+            temporary!(__tmp_5 = Rc::new(RefCell::new(({ make_pair_1() })))),
             x
         )
     };
     temporary!(__tmp_6: Value<Pair >);
     let rvalue: Ptr<i32> = field_ptr!(
-        temporary!(__tmp_6 = Rc::new(RefCell::new(({ make_pair_1() })))).as_pointer(),
+        temporary!(__tmp_6 = Rc::new(RefCell::new(({ make_pair_1() })))),
         y
     );
     assert!(((field.read()) == 2));

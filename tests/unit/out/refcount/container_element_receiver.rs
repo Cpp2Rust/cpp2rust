@@ -50,8 +50,7 @@ pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
                     __tmp_0 = Rc::new(RefCell::new(CxxVector::end_const(
                         ((v).clone()).bind_lvalue_const()
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const(),
             )
         } {
@@ -82,8 +81,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_2 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -99,8 +97,7 @@ fn main_0() -> i32 {
                         temporary!(__tmp_4 = Rc::new(RefCell::new(Box::new([4, 5,])))).decay(),
                         2
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             );
         }
@@ -127,13 +124,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<i32 >);
         temporary!(__tmp_7: Value<i32 >);
         CxxVector::push_back_rvalue(
-            (match (temporary!(__tmp_6 = Rc::new(RefCell::new(1))).as_pointer(),) {
+            (match (temporary!(__tmp_6 = Rc::new(RefCell::new(1))),) {
                 (__tmp_5,) => {
                     ({ (*m.borrow_mut()).subscript_move(__tmp_5, || CxxVector::zero_init()) })
                 }
             })
             .bind_lvalue(),
-            (temporary!(__tmp_7 = Rc::new(RefCell::new(8))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_7 = Rc::new(RefCell::new(8)))).bind_rvalue(),
         )
     };
     {
@@ -143,7 +140,7 @@ fn main_0() -> i32 {
             ((Indirection::indirection(
                 (temporary!(
                     __tmp_8 = Rc::new(RefCell::new(CxxVector::begin(
-                        (match (temporary!(__tmp_10 = Rc::new(RefCell::new(1))).as_pointer(),) {
+                        (match (temporary!(__tmp_10 = Rc::new(RefCell::new(1))),) {
                             (__tmp_9,) => {
                                 ({
                                     (*m.borrow_mut())
@@ -153,8 +150,7 @@ fn main_0() -> i32 {
                         })
                         .bind_lvalue()
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const()
             )
             .as_pointer()

@@ -10,9 +10,7 @@ pub fn change_0(p: Ptr<Option<Value<i32>>>) {
     let mut q: Option<Value<i32>> = {
         temporary!(__tmp_0: Value<i32 >);
         Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(7)))
-                .as_pointer()
-                .read()),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(7))).read()),
         )))
     };
     p.with_mut(|__b0| {
@@ -27,9 +25,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: Value<i32 >);
         Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(5)))
-                .as_pointer()
-                .read()),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(5))).read()),
         )))
     }));
     ({ change_0(a.as_pointer()) });

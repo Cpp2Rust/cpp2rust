@@ -29,8 +29,7 @@ pub fn second_row_0() -> Ptr<i32> {
                                     .decay(),
                                     3
                                 )))
-                            )
-                            .as_pointer())
+                            ))
                             .bind_parameter_object(),),
                         );
                         Constructor::constructor(
@@ -43,16 +42,14 @@ pub fn second_row_0() -> Ptr<i32> {
                                     .decay(),
                                     3
                                 )))
-                            )
-                            .as_pointer())
+                            ))
                             .bind_parameter_object(),),
                         );
                     })
                     .decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

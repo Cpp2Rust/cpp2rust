@@ -70,7 +70,6 @@ pub fn test_1() {
                     std::cmp::Ord::cmp(&(1), &(2))
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
         )))

@@ -15,7 +15,7 @@ fn main_0() -> i32 {
     let mut r: Ptr<i32> = <Ptr<i32>>::default();
     goto_block!({
         '__entry: {
-            r = temporary!(__tmp_0 = Rc::new(RefCell::new(5))).as_pointer();
+            r = temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
             goto!('body);
         }
         'body: {

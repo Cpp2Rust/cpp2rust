@@ -29,8 +29,7 @@ pub fn test_0() {
                         __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
                             (pairs.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

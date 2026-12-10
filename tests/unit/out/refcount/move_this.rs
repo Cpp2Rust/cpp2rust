@@ -76,7 +76,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             Chain::take(
-                temporary!(__tmp_0, Chain::constructor_1(__tmp_0.as_pointer(), 10)).as_pointer(),
+                temporary!(__tmp_0, Chain::constructor_1(__tmp_0.as_pointer(), 10)),
                 c.clone(),
             )
         })

@@ -73,8 +73,7 @@ fn main_0() -> i32 {
                     (temporary!(
                         __tmp_0 =
                             Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -94,8 +93,7 @@ fn main_0() -> i32 {
                     (temporary!(
                         __tmp_1 =
                             Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

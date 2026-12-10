@@ -106,8 +106,7 @@ fn main_0() -> i32 {
         n = match (temporary!(
             __tmp_5,
             ({ make_array_6(__tmp_5.as_pointer(), (calls.as_pointer()),) })
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_4,) => 3,
         }

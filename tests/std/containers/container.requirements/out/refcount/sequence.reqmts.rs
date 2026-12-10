@@ -74,8 +74,7 @@ pub fn test_0() {
                         __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
                             (longs.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -134,8 +133,7 @@ pub fn test_1() {
                         __tmp_1 = Rc::new(RefCell::new(CxxVector::end(
                             (ints.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer())
+                    ))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

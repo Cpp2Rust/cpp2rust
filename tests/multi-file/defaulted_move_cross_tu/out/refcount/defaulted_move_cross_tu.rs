@@ -81,8 +81,7 @@ fn main_0() -> i32 {
                         temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
                         2
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             );
         }
@@ -117,8 +116,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
                         temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1,])))).decay(),
                         1
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             );
         }

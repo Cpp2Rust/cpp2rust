@@ -130,13 +130,11 @@ fn main_0() -> i32 {
                         }
                     )))
                 )
-                .as_pointer()
                 .upgrade()
                 .deref())
                 .call(__tmp_0.as_pointer())
             })
         )
-        .as_pointer()
         .with(|__s| __s.copies)
     };
     assert!((returned == 2));

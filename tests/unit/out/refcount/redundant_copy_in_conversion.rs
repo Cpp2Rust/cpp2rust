@@ -26,8 +26,7 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
                     (__tmp_0.as_pointer()),
                     (it.as_pointer()).bind_lvalue_const()
                 )
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const(),
         )
     } {
@@ -49,7 +48,7 @@ fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
         temporary!(__tmp_2: Value<i32 >);
-        match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))).as_pointer(),) {
+        match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
             (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move(__tmp_1, || 0_i32) }),
         }
         .write(1)
@@ -60,7 +59,7 @@ fn main_0() -> i32 {
     ));
     let it0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new({
         temporary!(__tmp_4: Value<i32 >);
-        match (temporary!(__tmp_4 = Rc::new(RefCell::new(0))).as_pointer(),) {
+        match (temporary!(__tmp_4 = Rc::new(RefCell::new(0))),) {
             (__tmp_3,) => m
                 .as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&(__tmp_3).clone())),
@@ -84,8 +83,7 @@ fn main_0() -> i32 {
                     (__tmp_5.as_pointer()),
                     (end.as_pointer()).bind_lvalue_const()
                 )
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const(),
         )
     } {
@@ -124,8 +122,7 @@ fn main_0() -> i32 {
                         .decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -139,8 +136,7 @@ fn main_0() -> i32 {
                     __tmp_8 = Rc::new(RefCell::new(CxxVector::begin(
                         (values.as_pointer()).bind_lvalue()
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),
             )

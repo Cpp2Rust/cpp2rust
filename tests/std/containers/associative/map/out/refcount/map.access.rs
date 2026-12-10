@@ -32,7 +32,7 @@ pub fn test_1() {
     {
         temporary!(__tmp_1: Value<i32 >);
         assert!(
-            (((*match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))).as_pointer(),) {
+            (((*match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))),) {
                 (__tmp_0,) => {
                     ({ (*m.borrow_mut()).subscript_move(__tmp_0, || vec![0]) })
                 }
@@ -47,7 +47,7 @@ pub fn test_1() {
     {
         temporary!(__tmp_3: Value<i32 >);
         assert!(
-            (((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))).as_pointer(),) {
+            (((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))),) {
                 (__tmp_2,) => {
                     ({ (*m.borrow_mut()).subscript_move(__tmp_2, || vec![0]) })
                 }

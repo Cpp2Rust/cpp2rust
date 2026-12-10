@@ -47,7 +47,7 @@ pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             ((v).clone()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(42))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(42)))).bind_rvalue(),
         )
     };
     return (((CxxVector::size(((v).clone()).bind_lvalue_const())) as i32) - 1);
@@ -80,8 +80,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_2 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -140,8 +139,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<Point >);
         CxxVector::push_back_rvalue(
             (field_ptr!(h.as_pointer(), points)).bind_lvalue(),
-            (temporary!(__tmp_3 = Rc::new(RefCell::new(Point { x: 1, y: 2 }))).as_pointer())
-                .bind_rvalue(),
+            (temporary!(__tmp_3 = Rc::new(RefCell::new(Point { x: 1, y: 2 })))).bind_rvalue(),
         )
     };
     field!(
@@ -201,12 +199,10 @@ fn main_0() -> i32 {
                     (__tmp_4.as_pointer()),
                     (
                         3_usize,
-                        (temporary!(__tmp_5 = Rc::new(RefCell::new(0))).as_pointer())
-                            .bind_lvalue_const()
+                        (temporary!(__tmp_5 = Rc::new(RefCell::new(0)))).bind_lvalue_const()
                     )
                 )
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };
@@ -221,12 +217,10 @@ fn main_0() -> i32 {
                     (__tmp_6.as_pointer()),
                     (
                         3_usize,
-                        (temporary!(__tmp_7 = Rc::new(RefCell::new(0))).as_pointer())
-                            .bind_lvalue_const()
+                        (temporary!(__tmp_7 = Rc::new(RefCell::new(0)))).bind_lvalue_const()
                     )
                 )
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };

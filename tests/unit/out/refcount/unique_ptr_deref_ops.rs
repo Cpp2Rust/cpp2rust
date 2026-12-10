@@ -14,9 +14,7 @@ fn main_0() -> i32 {
     let mut p: Option<Value<i32>> = {
         temporary!(__tmp_0: Value<i32 >);
         Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(10)))
-                .as_pointer()
-                .read()),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(10))).read()),
         )))
     };
     {
@@ -31,9 +29,7 @@ fn main_0() -> i32 {
     let mut q: Option<Value<i32>> = {
         temporary!(__tmp_1: Value<i32 >);
         Some(Rc::new(RefCell::new(
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(1)))
-                .as_pointer()
-                .read()),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(1))).read()),
         )))
     };
     let mut sum: i32 = ((p.as_pointer().read()) + (q.as_pointer().read()));

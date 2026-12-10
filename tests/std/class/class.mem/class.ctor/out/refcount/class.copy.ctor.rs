@@ -74,8 +74,7 @@ pub fn test_3() {
                     temporary!(__tmp_2 = Rc::new(RefCell::new(Box::new([7, 8,])))).decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -276,7 +275,7 @@ pub fn test_6() {
     assert!(({ (*grid_copy.borrow()).grid[(1) as usize][(0) as usize].value } == 105));
     {
         temporary!(__tmp_3: Value<p14_array_member_copied_elementwise_WithArray > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( array_elem!(temporary!(__tmp_3, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_3.as_pointer(), LvalueRef::bind(source .as_pointer() )) ).as_pointer() , items, 1 ) .with(|__s| __s . value ) == 102 ) )
+        assert!(( array_elem!(temporary!(__tmp_3, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_3.as_pointer(), LvalueRef::bind(source .as_pointer() )) ) , items, 1 ) .with(|__s| __s . value ) == 102 ) )
     };
     assert!((copies_4.with(|rc| *rc.borrow()) == 8));
 }

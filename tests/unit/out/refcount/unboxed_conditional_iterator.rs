@@ -88,8 +88,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
                                 (items.as_pointer()).bind_lvalue()
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_lvalue_const()
                     ))
                 };
@@ -99,8 +98,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         __tmp_2 = Rc::new(RefCell::new(CxxVector::begin(
                             (items.as_pointer()).bind_lvalue()
                         )))
-                    )
-                    .as_pointer(),)
+                    ),)
                     {
                         (__tmp_1,) => {
                             let __r: Value<isize> = Rc::new(RefCell::new(0));
@@ -139,8 +137,7 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
                 (it.as_pointer()).bind_lvalue_const(),
                 (temporary!(
                     __tmp_3 = Rc::new(RefCell::new(CxxVector::end(((v).clone()).bind_lvalue())))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const(),
             )
         } {
@@ -188,8 +185,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                     3
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

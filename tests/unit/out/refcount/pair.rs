@@ -15,9 +15,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         (
             Rc::new(RefCell::new(
-                ((temporary!(__tmp_0 = Rc::new(RefCell::new(1)))
-                    .as_pointer()
-                    .read()) as f64),
+                ((temporary!(__tmp_0 = Rc::new(RefCell::new(1))).read()) as f64),
             )),
             Rc::new(RefCell::new(2)),
         )
@@ -28,9 +26,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         (
             Rc::new(RefCell::new(
-                ((temporary!(__tmp_1 = Rc::new(RefCell::new(3)))
-                    .as_pointer()
-                    .read()) as f64),
+                ((temporary!(__tmp_1 = Rc::new(RefCell::new(3))).read()) as f64),
             )),
             Rc::new(RefCell::new(4)),
         )
@@ -44,8 +40,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(5)),
                 Rc::new(RefCell::new(6))
             )))
-        )
-        .as_pointer(),)
+        ),)
         {
             (__tmp_2,) => {
                 {
@@ -83,8 +78,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
                     Rc::new(RefCell::new(n))
                 )))
-            )
-            .as_pointer(),
+            ),
         ) {
             (__tmp_4, __tmp_5) => {
                 {
@@ -182,14 +176,10 @@ fn main_0() -> i32 {
         temporary!(__tmp_8: Value<i32 >);
         (
             Rc::new(RefCell::new(
-                ((temporary!(__tmp_7 = Rc::new(RefCell::new(1)))
-                    .as_pointer()
-                    .read()) as i64),
+                ((temporary!(__tmp_7 = Rc::new(RefCell::new(1))).read()) as i64),
             )),
             Rc::new(RefCell::new(
-                ((temporary!(__tmp_8 = Rc::new(RefCell::new(2)))
-                    .as_pointer()
-                    .read()) as i64),
+                ((temporary!(__tmp_8 = Rc::new(RefCell::new(2))).read()) as i64),
             )),
         )
     }));

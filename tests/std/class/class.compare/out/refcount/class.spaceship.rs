@@ -235,7 +235,6 @@ impl p2_common_comparison_category_Reading {
                             )
                         )))
                     )
-                    .as_pointer()
                     .upgrade()
                     .deref()),
                 )
@@ -384,7 +383,6 @@ impl weak_ordering_from_user_operator_Fraction {
                         )
                     )))
                 )
-                .as_pointer()
                 .upgrade()
                 .deref()),
             )

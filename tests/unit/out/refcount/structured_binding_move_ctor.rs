@@ -118,8 +118,7 @@ fn main_0() -> i32 {
                         temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
                         3
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             );
             Constructor::constructor(
@@ -129,8 +128,7 @@ fn main_0() -> i32 {
                         temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5,])))).decay(),
                         2
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             );
         }

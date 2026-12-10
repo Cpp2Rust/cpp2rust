@@ -21,8 +21,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([true,])))).decay(),
                     1
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -35,7 +34,6 @@ fn main_0() -> i32 {
                     0_usize
                 )))
             )
-            .as_pointer()
             .upgrade()
             .deref())
             .read()

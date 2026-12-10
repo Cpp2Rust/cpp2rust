@@ -18,70 +18,70 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_0 = Rc::new(RefCell::new(10))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(10)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(1)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(9))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(9)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_3 = Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_3 = Rc::new(RefCell::new(2)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_4: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_4 = Rc::new(RefCell::new(8))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_4 = Rc::new(RefCell::new(8)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_5: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_5 = Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_5 = Rc::new(RefCell::new(3)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_6: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_6 = Rc::new(RefCell::new(7))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_6 = Rc::new(RefCell::new(7)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_7: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_7 = Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_7 = Rc::new(RefCell::new(4)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_8: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_8 = Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_8 = Rc::new(RefCell::new(5)))).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_9: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_9 = Rc::new(RefCell::new(6))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_9 = Rc::new(RefCell::new(6)))).bind_rvalue(),
         )
     };
     {

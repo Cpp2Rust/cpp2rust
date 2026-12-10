@@ -126,7 +126,6 @@ fn main_0() -> i32 {
                     ({ S::operator_add_1(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 9)
         )
@@ -139,7 +138,6 @@ fn main_0() -> i32 {
                     ({ S::operator_sub_2(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 5)
         )
@@ -152,7 +150,6 @@ fn main_0() -> i32 {
                     ({ S::operator_mul(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 14)
         )
@@ -165,7 +162,6 @@ fn main_0() -> i32 {
                     ({ S::operator_div(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 3)
         )
@@ -178,7 +174,6 @@ fn main_0() -> i32 {
                     ({ S::operator_rem(a.as_pointer(), b.as_pointer(),) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 1)
         )
@@ -187,7 +182,6 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<S >);
         assert!(
             (temporary!(__tmp_5 = Rc::new(RefCell::new(({ S::operator_pos_6(a.as_pointer(),) }))))
-                .as_pointer()
                 .with(|__s| __s.v)
                 == 7)
         )
@@ -196,7 +190,6 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<S >);
         assert!(
             (temporary!(__tmp_6 = Rc::new(RefCell::new(({ S::operator_neg_7(a.as_pointer(),) }))))
-                .as_pointer()
                 .with(|__s| __s.v)
                 == -7_i32)
         )
@@ -210,7 +203,6 @@ fn main_0() -> i32 {
                     ({ S::operator_post_inc_9(a.as_pointer(), 0,) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 8)
         )
@@ -225,7 +217,6 @@ fn main_0() -> i32 {
                     ({ S::operator_post_dec_11(a.as_pointer(), 0,) })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 8)
         )
@@ -245,13 +236,12 @@ fn main_0() -> i32 {
                     ({
                         temporary!(__tmp_10 = Rc::new(RefCell::new(S { v: 4 })));
                         S::operator_add_1(
-                            temporary!(__tmp_11 = Rc::new(RefCell::new(S { v: 3 }))).as_pointer(),
+                            temporary!(__tmp_11 = Rc::new(RefCell::new(S { v: 3 }))),
                             __tmp_10.as_pointer(),
                         )
                     })
                 ))
             )
-            .as_pointer()
             .with(|__s| __s.v)
                 == 7)
         )

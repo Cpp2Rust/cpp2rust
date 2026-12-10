@@ -300,8 +300,7 @@ pub fn test_20() {
                         .decay(),
                     5
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });

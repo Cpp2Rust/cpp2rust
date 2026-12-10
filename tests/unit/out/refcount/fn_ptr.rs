@@ -100,15 +100,11 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<FnPtr<fn(bool ,) -> u64 > >);
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh.clone(),
-            LvalueRef::bind(
-                temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(
-                        (FnPtr::<fn(bool) -> usize>::new(identity_hash_6))
-                            .cast::<fn(bool) -> u64>()
-                    ))
-                )
-                .as_pointer(),
-            ),
+            LvalueRef::bind(temporary!(
+                __tmp_0 = Rc::new(RefCell::new(
+                    (FnPtr::<fn(bool) -> usize>::new(identity_hash_6)).cast::<fn(bool) -> u64>()
+                ))
+            )),
         )
     });
     assert!((({ { (*hh.borrow()).h.clone() }.call(true,) }) == 1_u64));
@@ -167,8 +163,7 @@ fn main_0() -> i32 {
                                     .decay(),
                                 2
                             )))
-                        )
-                        .as_pointer())
+                        ))
                         .bind_parameter_object(),)
                     )
                 );

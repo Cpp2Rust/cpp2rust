@@ -51,8 +51,7 @@ pub fn test_0() {
                         .decay(),
                         5
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         }
@@ -67,8 +66,7 @@ pub fn test_0() {
                     match (temporary!(
                         __tmp_4 =
                             Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 7 }))
-                    )
-                    .as_pointer(),)
+                    ),)
                     {
                         (__tmp_3,) => {
                             {
@@ -102,8 +100,7 @@ pub fn test_0() {
                             }
                         }
                     }
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const()
             )
             .as_pointer()
@@ -120,8 +117,7 @@ pub fn test_0() {
                 __tmp_5,
                 match (temporary!(
                     __tmp_7 = Rc::new(RefCell::new(table28_equal_operator_Ticket { number: 5 }))
-                )
-                .as_pointer(),)
+                ),)
                 {
                     (__tmp_6,) => {
                         {
@@ -151,15 +147,13 @@ pub fn test_0() {
                         }
                     }
                 }
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_8 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -242,8 +236,7 @@ pub fn test_0() {
                 __tmp_9 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -256,8 +249,7 @@ pub fn test_0() {
                 __tmp_10 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -349,19 +341,16 @@ operators!(
         {
             temporary!(__tmp_11: Value<table28_result_convertible_to_bool_Truth >);
             ({
-                table28_result_convertible_to_bool_Truth::to_bool(
-                    temporary!(
-                        __tmp_11 = Rc::new(RefCell::new(
-                            ({
-                                table28_result_convertible_to_bool_Ticket::operator_eq(
-                                    (__lhs).clone(),
-                                    (__rhs).clone(),
-                                )
-                            })
-                        ))
-                    )
-                    .as_pointer(),
-                )
+                table28_result_convertible_to_bool_Truth::to_bool(temporary!(
+                    __tmp_11 = Rc::new(RefCell::new(
+                        ({
+                            table28_result_convertible_to_bool_Ticket::operator_eq(
+                                (__lhs).clone(),
+                                (__rhs).clone(),
+                            )
+                        })
+                    ))
+                ))
             })
         }
     },
@@ -401,19 +390,16 @@ operators!(
         {
             temporary!(__tmp_12: Value<table28_result_convertible_to_bool_Truth >);
             ({
-                table28_result_convertible_to_bool_Truth::to_bool(
-                    temporary!(
-                        __tmp_12 = Rc::new(RefCell::new(
-                            ({
-                                table28_result_convertible_to_bool_Badge::operator_eq(
-                                    (__lhs).clone(),
-                                    (__rhs).clone(),
-                                )
-                            })
-                        ))
-                    )
-                    .as_pointer(),
-                )
+                table28_result_convertible_to_bool_Truth::to_bool(temporary!(
+                    __tmp_12 = Rc::new(RefCell::new(
+                        ({
+                            table28_result_convertible_to_bool_Badge::operator_eq(
+                                (__lhs).clone(),
+                                (__rhs).clone(),
+                            )
+                        })
+                    ))
+                ))
             })
         }
     },
@@ -439,8 +425,7 @@ pub fn test_1() {
                         .decay(),
                         3
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         }
@@ -457,8 +442,7 @@ pub fn test_1() {
                             Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket {
                                 number: 9,
                             }))
-                    )
-                    .as_pointer(),)
+                    ),)
                     {
                         (__tmp_16,) => {
                             {
@@ -492,8 +476,7 @@ pub fn test_1() {
                             }
                         }
                     }
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const()
             )
             .as_pointer()
@@ -512,8 +495,7 @@ pub fn test_1() {
                     __tmp_20 = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket {
                         number: 5,
                     }))
-                )
-                .as_pointer(),)
+                ),)
                 {
                     (__tmp_19,) => {
                         {
@@ -545,15 +527,13 @@ pub fn test_1() {
                         }
                     }
                 }
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_21 = Rc::new(RefCell::new(CxxVector::end(
                     (tickets.as_pointer()).bind_lvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -577,8 +557,7 @@ pub fn test_1() {
                         .decay(),
                         3
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         }
@@ -590,7 +569,7 @@ pub fn test_1() {
             (Indirection::indirection(
                 (temporary!(
                     __tmp_24,
-                    match (temporary!(__tmp_26 = Rc::new(RefCell::new(2))).as_pointer(),) {
+                    match (temporary!(__tmp_26 = Rc::new(RefCell::new(2))),) {
                         (__tmp_25,) => {
                             {
                                 let __it: Value<
@@ -623,8 +602,7 @@ pub fn test_1() {
                             }
                         }
                     }
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const()
             )
             .as_pointer()
@@ -639,7 +617,7 @@ pub fn test_1() {
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_27,
-                match (temporary!(__tmp_29 = Rc::new(RefCell::new(8))).as_pointer(),) {
+                match (temporary!(__tmp_29 = Rc::new(RefCell::new(8))),) {
                     (__tmp_28,) => {
                         {
                             let __it: Value<
@@ -670,15 +648,13 @@ pub fn test_1() {
                         }
                     }
                 }
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_30 = Rc::new(RefCell::new(CxxVector::end(
                     (badges.as_pointer()).bind_lvalue()
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -772,8 +748,7 @@ pub fn test_3() {
                         .decay(),
                         3
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         }
@@ -875,8 +850,7 @@ pub fn test_3() {
                         (__tmp_33.as_pointer()),
                         __best.as_pointer().bind_rvalue(),
                     );
-                })
-                .as_pointer())
+                }))
                 .bind_lvalue_const()
             )
             .as_pointer()
@@ -913,8 +887,7 @@ pub fn test_3() {
                             (Value<table29_member_operator_Version>, Value<i32>),
                         >| __m.begin()
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_lvalue_const()
             )
             .as_pointer()
@@ -1107,14 +1080,12 @@ pub fn test_5() {
                     __tmp_40 = Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
                         grams: 3,
                     }))
-                )
-                .as_pointer(),
+                ),
                 temporary!(
                     __tmp_42 = Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
                         grams: 5,
                     }))
-                )
-                .as_pointer(),
+                ),
             ) {
                 (__tmp_39, __tmp_41) => {
                     if LessThanComparable::is_less(
@@ -1140,14 +1111,12 @@ pub fn test_5() {
                     __tmp_44 = Rc::new(RefCell::new(table29_other_operator_shapes_Height {
                         millimeters: 30,
                     }))
-                )
-                .as_pointer(),
+                ),
                 temporary!(
                     __tmp_46 = Rc::new(RefCell::new(table29_other_operator_shapes_Height {
                         millimeters: 50,
                     }))
-                )
-                .as_pointer(),
+                ),
             ) {
                 (__tmp_43, __tmp_45) => {
                     if LessThanComparable::is_less(
@@ -1173,14 +1142,12 @@ pub fn test_5() {
                     __tmp_48 = Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
                         millimeters: 7,
                     }))
-                )
-                .as_pointer(),
+                ),
                 temporary!(
                     __tmp_50 = Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
                         millimeters: 4,
                     }))
-                )
-                .as_pointer(),
+                ),
             ) {
                 (__tmp_47, __tmp_49) => {
                     if LessThanComparable::is_less(
@@ -1206,14 +1173,12 @@ pub fn test_5() {
                     __tmp_52 = Rc::new(RefCell::new(table29_other_operator_shapes_Length {
                         meters: 2,
                     }))
-                )
-                .as_pointer(),
+                ),
                 temporary!(
                     __tmp_54 = Rc::new(RefCell::new(table29_other_operator_shapes_Length {
                         meters: 9,
                     }))
-                )
-                .as_pointer(),
+                ),
             ) {
                 (__tmp_51, __tmp_53) => {
                     if LessThanComparable::is_less(
@@ -1318,19 +1283,16 @@ operators!(
         {
             temporary!(__tmp_55: Value<table29_result_convertible_to_bool_Truth >);
             ({
-                table29_result_convertible_to_bool_Truth::to_bool(
-                    temporary!(
-                        __tmp_55 = Rc::new(RefCell::new(
-                            ({
-                                table29_result_convertible_to_bool_Priority::operator_lt(
-                                    (__lhs).clone(),
-                                    (__rhs).clone(),
-                                )
-                            })
-                        ))
-                    )
-                    .as_pointer(),
-                )
+                table29_result_convertible_to_bool_Truth::to_bool(temporary!(
+                    __tmp_55 = Rc::new(RefCell::new(
+                        ({
+                            table29_result_convertible_to_bool_Priority::operator_lt(
+                                (__lhs).clone(),
+                                (__rhs).clone(),
+                            )
+                        })
+                    ))
+                ))
             })
         }
     },
@@ -1345,14 +1307,12 @@ pub fn test_6() {
                     __tmp_57 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
                         level: 2,
                     }))
-                )
-                .as_pointer(),
+                ),
                 temporary!(
                     __tmp_59 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
                         level: 6,
                     }))
-                )
-                .as_pointer(),
+                ),
             ) {
                 (__tmp_56, __tmp_58) => {
                     if LessThanComparable::is_less(
@@ -1378,14 +1338,12 @@ pub fn test_6() {
                     __tmp_61 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
                         level: 2,
                     }))
-                )
-                .as_pointer(),
+                ),
                 temporary!(
                     __tmp_63 = Rc::new(RefCell::new(table29_result_convertible_to_bool_Priority {
                         level: 6,
                     }))
-                )
-                .as_pointer(),
+                ),
             ) {
                 (__tmp_60, __tmp_62) => {
                     if LessThanComparable::is_less(
@@ -1422,8 +1380,7 @@ pub fn test_6() {
                         .decay(),
                         3
                     )))
-                )
-                .as_pointer())
+                ))
                 .bind_parameter_object(),),
             )
         }
@@ -1523,8 +1480,7 @@ pub fn test_6() {
                         (__tmp_66.as_pointer()),
                         __best.as_pointer().bind_rvalue(),
                     );
-                })
-                .as_pointer())
+                }))
                 .bind_lvalue_const()
             )
             .as_pointer()

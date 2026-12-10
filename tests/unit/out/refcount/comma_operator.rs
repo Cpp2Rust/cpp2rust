@@ -101,8 +101,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
                     2
                 )))
-            )
-            .as_pointer())
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -122,7 +121,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_2 = Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(3)))).bind_rvalue(),
         )
     };
     assert!((a == 5));

@@ -68,9 +68,8 @@ impl Outer {
             temporary!(__tmp_0: Value<i32 >);
             CxxVector::push_back_rvalue(
                 (field_ptr!(this, v)).bind_lvalue(),
-                (temporary!(__tmp_0 = Rc::new(RefCell::new((k + this.with(|__s| __s.x)))))
-                    .as_pointer())
-                .bind_rvalue(),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new((k + this.with(|__s| __s.x))))))
+                    .bind_rvalue(),
             )
         };
     }

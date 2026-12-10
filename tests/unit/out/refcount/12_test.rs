@@ -21,8 +21,7 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_0,
                 Constructor::constructor((__tmp_0.as_pointer()), (10_usize,))
-            )
-            .as_pointer())
+            ))
             .bind_rvalue(),
         )
     };

@@ -82,7 +82,6 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Point >);
         assert!(
             (temporary!(__tmp_0 = Rc::new(RefCell::new(({ Box_Point_::get(p.as_pointer(),) }))))
-                .as_pointer()
                 .with(|__s| __s.x)
                 == 4)
         )
@@ -98,7 +97,6 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_1 = Rc::new(RefCell::new(({ Deduced_Point_::get(dp.as_pointer(),) })))
             )
-            .as_pointer()
             .with(|__s| __s.x)
                 == 6)
         )

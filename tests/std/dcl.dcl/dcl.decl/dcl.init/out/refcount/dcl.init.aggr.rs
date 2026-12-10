@@ -214,7 +214,6 @@ pub fn test_4() {
                     10,
                 );
             })
-            .as_pointer()
             .with(|__s| __s.second.value)
                 == 10)
         )

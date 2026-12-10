@@ -441,7 +441,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
-            (temporary!(__tmp_1 = Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(5)))).bind_rvalue(),
         )
     };
     assign!(e2 = e1);
