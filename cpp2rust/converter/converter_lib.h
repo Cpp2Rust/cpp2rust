@@ -336,6 +336,11 @@ struct RecordOperators {
 const RecordOperators &GetRecordOperators(clang::Sema &sema,
                                           const clang::CXXRecordDecl *decl);
 
+// [cmp.concept]: whether operators model three_way_comparable, that is, all
+// relational comparisons exist and <=> yields a comparison category.
+bool ModelsThreeWayComparable(clang::ASTContext &ctx,
+                              const Operators &operators);
+
 // The expression that build builds, as at the end of the translation unit,
 // with the templates that it uses instantiated; null if it is ill-formed.
 clang::Expr *BuildInTranslationUnit(

@@ -197,6 +197,7 @@ operators!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, bool)]
 #[byte_size(1)]
@@ -322,7 +323,9 @@ pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(TypeTraits)]
+#[is_three_way_comparable]
+#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, bool)]

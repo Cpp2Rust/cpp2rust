@@ -13,13 +13,16 @@ use crate::{
     Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable,
     Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe, CppRange,
     CxxInitializerList, CxxInitializerListUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
-    Indirection, IndirectionUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveIfNoexceptType,
-    MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
-    ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe, Ptr, RandomAccessIterator,
-    RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
-    ValueInitialization, ValueInitializationUnsafe, ZeroInitialization, ZeroInitializationUnsafe,
-    copy_constructed_unsafe, move_if_noexcept, move_if_noexcept_unsafe, record_from_repr,
+    Indirection, IndirectionUnsafe, IsThreeWayComparable, LessThanComparable,
+    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
+    ParameterObject, ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe, Ptr,
+    RandomAccessIterator, RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe, StrongOrdering,
+    Swappable, SwappableUnsafe, SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe,
+    SynthThreeWayUnsafe, ThreeWayComparable, ThreeWayComparableUnsafe, Value, ValueInitialization,
+    ValueInitializationUnsafe, ZeroInitialization, ZeroInitializationUnsafe,
+    copy_constructed_unsafe, is_neq, move_if_noexcept, move_if_noexcept_unsafe, record_from_repr,
+    synth_three_way, synth_three_way_unsafe,
 };
 
 // std::allocator<T> in the refcount model.
@@ -347,6 +350,10 @@ impl<T, A> crate::IsCopyConstructible for CxxVector<T, A> {
     type Type = crate::TrueType;
 }
 
+impl<T, A> crate::IsThreeWayComparable for CxxVector<T, A> {
+    type Type = crate::TrueType;
+}
+
 impl<T> crate::IsNothrowMoveConstructible for CxxStdAllocator<T> {
     type Type = crate::TrueType;
 }
@@ -514,7 +521,45 @@ crate::operators!(
         }
         m < n
     },
+    is_greater = |a, b| Self::is_less(LvalueRef::bind(b), LvalueRef::bind(a)),
+    is_less_equal = |a, b| !Self::is_less(LvalueRef::bind(b), LvalueRef::bind(a)),
+    is_greater_equal = |a, b| !Self::is_less(LvalueRef::bind(a), LvalueRef::bind(b)),
 );
+
+impl<T: IsThreeWayComparable + ByteRepr + 'static, A: 'static> CxxVector<T, A>
+where
+    T::Type: SynthThreeWay<T>,
+{
+    // [container.opt.reqmts]/4: a <=> b is lexicographical_compare_three_way
+    // over the elements with synth-three-way.
+    pub fn compare_three_way(
+        a: LvalueRef<Const<Self>>,
+        b: LvalueRef<Const<Self>>,
+    ) -> SynthThreeWayResult<T> {
+        let (x, m) = Self::live(a);
+        let (y, n) = Self::live(b);
+        for i in 0..m.min(n) {
+            let order =
+                synth_three_way::<T>(LvalueRef::bind(x.offset(i)), LvalueRef::bind(y.offset(i)));
+            if is_neq(order) {
+                return order;
+            }
+        }
+        StrongOrdering::from(m.cmp(&n)).into()
+    }
+}
+
+impl<T, A: 'static> ThreeWayComparable for CxxVector<T, A>
+where
+    T: Cpp17EqualityComparable + LessThanComparable + IsThreeWayComparable + 'static,
+    T::Type: SynthThreeWay<T>,
+{
+    type Category = SynthThreeWayResult<T>;
+
+    fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::Category {
+        Self::compare_three_way(a, b)
+    }
+}
 
 impl<T: 'static, A: 'static> FnPtrArg for CxxVector<T, A> {
     #[inline]
@@ -1130,6 +1175,10 @@ impl<T, A> crate::IsCopyConstructible for CxxVectorUnsafe<T, A> {
     type Type = crate::TrueType;
 }
 
+impl<T, A> crate::IsThreeWayComparable for CxxVectorUnsafe<T, A> {
+    type Type = crate::TrueType;
+}
+
 impl<T> crate::IsNothrowMoveConstructible for CxxStdAllocatorUnsafe<T> {
     type Type = crate::TrueType;
 }
@@ -1323,7 +1372,58 @@ crate::operators_unsafe!(
         }
         m < n
     },
+    is_greater = |a, b| unsafe {
+        Self::is_less(LvalueRefUnsafe::bind(b), LvalueRefUnsafe::bind(a))
+    },
+    is_less_equal = |a, b| unsafe {
+        !Self::is_less(LvalueRefUnsafe::bind(b), LvalueRefUnsafe::bind(a))
+    },
+    is_greater_equal = |a, b| unsafe {
+        !Self::is_less(LvalueRefUnsafe::bind(a), LvalueRefUnsafe::bind(b))
+    },
 );
+
+impl<T: IsThreeWayComparable, A> CxxVectorUnsafe<T, A>
+where
+    T::Type: SynthThreeWayUnsafe<T>,
+{
+    /// # Safety
+    /// `a` and `b` must refer to live vectors.
+    pub unsafe fn compare_three_way(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) -> SynthThreeWayResultUnsafe<T> {
+        unsafe {
+            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
+            let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
+            for i in 0..m.min(n) {
+                let order = synth_three_way_unsafe::<T>(
+                    LvalueRefUnsafe::bind(x.add(i)),
+                    LvalueRefUnsafe::bind(y.add(i)),
+                );
+                if is_neq(order) {
+                    return order;
+                }
+            }
+            StrongOrdering::from(m.cmp(&n)).into()
+        }
+    }
+}
+
+impl<T, A> ThreeWayComparableUnsafe for CxxVectorUnsafe<T, A>
+where
+    T: Cpp17EqualityComparableUnsafe + LessThanComparableUnsafe + IsThreeWayComparable,
+    T::Type: SynthThreeWayUnsafe<T>,
+{
+    type Category = SynthThreeWayResultUnsafe<T>;
+
+    unsafe fn three_way(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) -> Self::Category {
+        unsafe { Self::compare_three_way(a, b) }
+    }
+}
 
 impl<T, A> CppRange for CxxVectorUnsafe<T, A> {
     type Iter = RandomAccessIteratorUnsafe<T>;
