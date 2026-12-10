@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static balance_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(50));
+        let __static: Value<i32> = Rc::new(RefCell::new(50));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(balance_0.with(Value::clone).as_pointer())
         });
@@ -64,7 +64,7 @@ pub fn test_1() {
 }
 thread_local!(
     pub static initial_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(100));
+        let __static: Value<i32> = Rc::new(RefCell::new(100));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(initial_2.with(Value::clone).as_pointer())
         });
@@ -92,7 +92,7 @@ impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 }
 thread_local!(
     pub static initial_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(6));
+        let __static: Value<i32> = Rc::new(RefCell::new(6));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(initial_3.with(Value::clone).as_pointer())
         });
@@ -101,7 +101,7 @@ thread_local!(
 );
 thread_local!(
     pub static total_4: Value<i32> = {
-        let __static = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
+        let __static: Value<i32> = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(total_4.with(Value::clone).as_pointer())
         });

@@ -16,7 +16,7 @@ pub struct S {
 }
 pub static mut s_0: std::cell::LazyCell<*mut S> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = std::ptr::null_mut();
+        let __static: *mut S = std::ptr::null_mut();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut s_0))
         });
@@ -26,7 +26,7 @@ pub static mut s_0: std::cell::LazyCell<*mut S> = std::cell::LazyCell::new(|| un
 pub static mut file_1: std::cell::LazyCell<*mut ::libc::FILE> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = std::ptr::null_mut();
+            let __static: *mut ::libc::FILE = std::ptr::null_mut();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut file_1))
             });
@@ -35,7 +35,7 @@ pub static mut file_1: std::cell::LazyCell<*mut ::libc::FILE> =
     });
 pub static mut size_2: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_usize;
+        let __static: usize = 0_usize;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut size_2))
         });

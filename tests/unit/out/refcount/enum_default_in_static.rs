@@ -20,7 +20,7 @@ pub struct Config {
 }
 thread_local!(
     pub static config_0: Value<Config> = {
-        let __static = <Value<Config>>::default();
+        let __static: Value<Config> = <Value<Config>>::default();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(config_0.with(Value::clone).as_pointer())
         });

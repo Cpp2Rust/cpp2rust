@@ -1092,7 +1092,7 @@ pub fn test_captured_alias_21() {
 }
 thread_local!(
     pub static global_22: Value<i32> = {
-        let __static = Rc::new(RefCell::new(10));
+        let __static: Value<i32> = Rc::new(RefCell::new(10));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_22.with(Value::clone).as_pointer())
         });
@@ -1124,7 +1124,7 @@ pub struct GlobalRecord {
 }
 thread_local!(
     pub static global_record_25: Value<GlobalRecord> = {
-        let __static = Rc::new(RefCell::new(GlobalRecord {
+        let __static: Value<GlobalRecord> = Rc::new(RefCell::new(GlobalRecord {
             inner: GlobalRecord_Inner { value: 10 },
         }));
         libcc2rs::register_static_destructor(|| {
@@ -1138,7 +1138,7 @@ pub fn observe_record_26(mut assigned: i32) -> i32 {
 }
 thread_local!(
     pub static targets_27: Value<Box<[i32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([10, 20])));
+        let __static: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 20])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(targets_27.with(Value::clone).as_pointer())
         });
@@ -1147,7 +1147,7 @@ thread_local!(
 );
 thread_local!(
     pub static cursor_28: Value<Ptr<i32>> = {
-        let __static = Rc::new(RefCell::new(targets_27.with(|v| v.decay())));
+        let __static: Value<Ptr<i32>> = Rc::new(RefCell::new(targets_27.with(|v| v.decay())));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(cursor_28.with(Value::clone).as_pointer())
         });
@@ -1387,7 +1387,7 @@ pub fn test_borrows_29() {
 }
 thread_local!(
     static promoted_30: Value<i16> = {
-        let __static = Rc::new(RefCell::new(10_i16));
+        let __static: Value<i16> = Rc::new(RefCell::new(10_i16));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(promoted_30.with(Value::clone).as_pointer())
         });
@@ -1396,7 +1396,7 @@ thread_local!(
 );
 thread_local!(
     static flag_31: Value<bool> = {
-        let __static = Rc::new(RefCell::new(false));
+        let __static: Value<bool> = Rc::new(RefCell::new(false));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(flag_31.with(Value::clone).as_pointer())
         });
@@ -1422,7 +1422,7 @@ pub struct Link_33 {
 }
 thread_local!(
     pub static selected_values_34: Value<Box<[u32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        let __static: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(selected_values_34.with(Value::clone).as_pointer())
         });
@@ -1469,7 +1469,7 @@ pub fn test_binding_35() {
 }
 thread_local!(
     pub static initializer_target_37: Value<u32> = {
-        let __static = Rc::new(RefCell::new(10_u32));
+        let __static: Value<u32> = Rc::new(RefCell::new(10_u32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(initializer_target_37.with(Value::clone).as_pointer())
         });
@@ -1482,7 +1482,7 @@ pub fn mutate_initializer_38() -> u32 {
 }
 thread_local!(
     pub static initializer_result_39: Value<u32> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<u32> = Rc::new(RefCell::new(
             ({
                 let __tmp_104 = ({ mutate_initializer_38() });
                 {
@@ -1674,7 +1674,7 @@ pub fn test_boxed_array_43() {
 }
 thread_local!(
     static saved_42: Value<Box<[u32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        let __static: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(saved_42.with(Value::clone).as_pointer())
         });
@@ -1683,7 +1683,7 @@ thread_local!(
 );
 thread_local!(
     static saved_44: Value<Box<[i16]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
+        let __static: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(saved_44.with(Value::clone).as_pointer())
         });
@@ -1692,7 +1692,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_array_45: Value<Box<[u32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+        let __static: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_array_45.with(Value::clone).as_pointer())
         });
@@ -1701,7 +1701,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_rows_46: Value<Box<[Box<[u32]>]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Box<[u32]>]>> = Rc::new(RefCell::new(Box::new([
             Box::new([0_u32, 10_u32]),
             Box::new([20_u32, 30_u32]),
         ])));
@@ -1725,7 +1725,7 @@ pub struct IndexedMember {
 }
 thread_local!(
     pub static global_members_47: Value<Box<[IndexedMember]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
             IndexedMember {
                 key: 0,
                 value: 10_u32,
@@ -2059,7 +2059,7 @@ pub fn test_static_members_50() {
 }
 thread_local!(
     static a_51: Value<Box<[IndexedMember]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
             IndexedMember {
                 key: 0,
                 value: 10_u32,
@@ -2079,7 +2079,7 @@ thread_local!(
 );
 thread_local!(
     pub static scoped_values_52: Value<Box<[u32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
+        let __static: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(scoped_values_52.with(Value::clone).as_pointer())
         });
@@ -2088,7 +2088,7 @@ thread_local!(
 );
 thread_local!(
     pub static scoped_pointers_53: Value<Box<[Ptr<u32>]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::new([
             scoped_values_52.with(|v| v.decay())
         ])));
         libcc2rs::register_static_destructor(|| {
@@ -2108,7 +2108,7 @@ pub struct PointerSelector {
 }
 thread_local!(
     pub static scoped_record_54: Value<PointerSelector> = {
-        let __static = Rc::new(RefCell::new(PointerSelector {
+        let __static: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
             ptr: scoped_values_52.with(|v| v.decay()),
         }));
         libcc2rs::register_static_destructor(|| {
@@ -2194,7 +2194,7 @@ pub fn test_scoped_pointer_selectors_55() {
 }
 thread_local!(
     static saved_56: Value<Box<[Ptr<u32>]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Ptr<u32>]>> = Rc::new(RefCell::new(Box::new([
             scoped_values_52.with(|v| v.decay())
         ])));
         libcc2rs::register_static_destructor(|| {
@@ -2205,7 +2205,7 @@ thread_local!(
 );
 thread_local!(
     static saved_record_57: Value<PointerSelector> = {
-        let __static = Rc::new(RefCell::new(PointerSelector {
+        let __static: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
             ptr: scoped_values_52.with(|v| v.decay()),
         }));
         libcc2rs::register_static_destructor(|| {

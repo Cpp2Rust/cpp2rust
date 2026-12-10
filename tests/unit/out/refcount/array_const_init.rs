@@ -22,7 +22,7 @@ pub struct S {
 }
 thread_local!(
     pub static s_0: Value<S> = {
-        let __static = Rc::new(RefCell::new(S {
+        let __static: Value<S> = Rc::new(RefCell::new(S {
             head: 5,
             tail: Box::new([0; 3]),
             buf: Box::new([0; 4]),
@@ -43,7 +43,7 @@ pub struct P {
 }
 thread_local!(
     pub static g_1: Value<Box<[i32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([0_i32; 5])));
+        let __static: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0_i32; 5])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(g_1.with(Value::clone).as_pointer())
         });
@@ -52,7 +52,7 @@ thread_local!(
 );
 thread_local!(
     pub static k_2: Value<Box<[i32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([
             3, 0, 4, 0_i32, 0_i32, 0_i32, 0_i32, 0_i32,
         ])));
         libcc2rs::register_static_destructor(|| {
@@ -63,7 +63,7 @@ thread_local!(
 );
 thread_local!(
     pub static counter_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(counter_3.with(Value::clone).as_pointer())
         });

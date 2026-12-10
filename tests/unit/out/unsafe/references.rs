@@ -25,7 +25,7 @@ pub struct Nested {
 }
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))
         });
@@ -48,11 +48,11 @@ pub unsafe fn note_3(mut v: i32) {
 }
 pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     temporary!(__tmp_0: Pair );
-    let field: *const i32 = &(*temporary!(__tmp_0 = make_pair_1())).y;
+    let field: *const i32 = &(*(temporary!(__tmp_0 = make_pair_1()))).y;
     temporary!(__tmp_1: Nested );
-    let nested: *const i32 = &(*temporary!(__tmp_1 = make_nested_2())).p.x;
+    let nested: *const i32 = &(*(temporary!(__tmp_1 = make_nested_2()))).p.x;
     temporary!(__tmp_2: Pair );
-    let element: *const i32 = &(*temporary!(__tmp_2 = make_pair_1())).arr[(1) as usize];
+    let element: *const i32 = &(*(temporary!(__tmp_2 = make_pair_1()))).arr[(1) as usize];
     temporary!(__tmp_3: i32 );
     let chosen: *const i32 = {
         temporary!(__tmp_4: Pair );
@@ -70,7 +70,7 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
         &mut (*temporary!(__tmp_5 = make_pair_1())).x
     }));
     temporary!(__tmp_6: Pair );
-    let rvalue: *const i32 = &(*temporary!(__tmp_6 = make_pair_1())).y;
+    let rvalue: *const i32 = &(*(temporary!(__tmp_6 = make_pair_1()))).y;
     assert!(((*field) == (2)));
     assert!(((*nested) == (1)));
     assert!(((*element) == (4)));
@@ -82,7 +82,7 @@ pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
 }
 static mut __tmp_7: std::cell::LazyCell<Pair> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = make_pair_1();
+        let __static: Pair = make_pair_1();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7))
         });
@@ -90,11 +90,11 @@ static mut __tmp_7: std::cell::LazyCell<Pair> = std::cell::LazyCell::new(|| unsa
     }
 });
 static mut once_5: std::cell::LazyCell<*const i32> = std::cell::LazyCell::new(|| unsafe {
-    &(*std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7)).arr[(0) as usize]
+    &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_7))).arr[(0) as usize]
 });
 static mut __tmp_8: std::cell::LazyCell<Pair> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = make_pair_1();
+        let __static: Pair = make_pair_1();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_8))
         });
@@ -103,7 +103,7 @@ static mut __tmp_8: std::cell::LazyCell<Pair> = std::cell::LazyCell::new(|| unsa
 });
 pub static mut global_field_6: std::cell::LazyCell<*const i32> =
     std::cell::LazyCell::new(|| unsafe {
-        &(*std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_8)).x
+        &(*(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_8))).x
     });
 pub fn main() {
     unsafe {

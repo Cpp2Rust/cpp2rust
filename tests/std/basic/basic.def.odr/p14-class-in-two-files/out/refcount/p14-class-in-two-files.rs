@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static ctorCount_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ctorCount_0.with(Value::clone).as_pointer())
         });
@@ -17,7 +17,7 @@ thread_local!(
 );
 thread_local!(
     pub static copyCount_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copyCount_1.with(Value::clone).as_pointer())
         });
@@ -26,7 +26,7 @@ thread_local!(
 );
 thread_local!(
     pub static dtorCount_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(dtorCount_2.with(Value::clone).as_pointer())
         });
@@ -35,7 +35,7 @@ thread_local!(
 );
 thread_local!(
     pub static useCount_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(useCount_3.with(Value::clone).as_pointer())
         });
@@ -110,7 +110,8 @@ impl Destructible for AssertsDtorCountAtExit {
 }
 thread_local!(
     pub static check_4: Value<AssertsDtorCountAtExit> = {
-        let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 2 }));
+        let __static: Value<AssertsDtorCountAtExit> =
+            Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 2 }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(check_4.with(Value::clone).as_pointer())
         });
@@ -119,7 +120,7 @@ thread_local!(
 );
 thread_local!(
     pub static shared_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());
@@ -143,7 +144,7 @@ impl HasInlineMembers {
 }
 thread_local!(
     static local_6: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());

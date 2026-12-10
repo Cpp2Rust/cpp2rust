@@ -18,7 +18,7 @@ pub struct Vtable {
 }
 pub static mut storage_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut storage_0))
         });

@@ -79,11 +79,16 @@ fn main_0() -> i32 {
     assert!((({ S::operator_call_2(s.as_pointer(), 1,) }) == 4));
     assert!((({ S::operator_call_3(s.as_pointer(), 1, 2,) }) == 6));
     {
-        temporary!(__tmp_0: S );
+        temporary!(__tmp_0: Value<S >);
         assert!(
-            ({
-                (*temporary!(__tmp_0 = ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }))).v
-            } == 34)
+            (temporary!(
+                __tmp_0 = Rc::new(RefCell::new(
+                    ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
+                == 34)
         )
     };
     let mut i: i32 = ({ S::to_i32(s.as_pointer()) });

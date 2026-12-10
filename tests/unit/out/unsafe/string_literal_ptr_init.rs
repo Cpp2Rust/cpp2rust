@@ -19,7 +19,7 @@ pub unsafe fn probe_two_0() -> i32 {
 }
 pub static mut table_1: std::cell::LazyCell<[label; 2]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [
+        let __static: [label; 2] = [
             label {
                 name: ((c"first").as_ptr().cast_mut()).cast_const(),
                 probe: None,

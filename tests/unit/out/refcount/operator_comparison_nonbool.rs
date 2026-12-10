@@ -393,7 +393,7 @@ operators!(
 );
 thread_local!(
     pub static ref_true_8: Value<RefBool> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<RefBool> = Rc::new(RefCell::new({
             let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             RefBool::constructor_1(__v.as_pointer(), true);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -478,12 +478,16 @@ fn main_0() -> i32 {
     let n: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     assert!((({ Mixed::operator_eq(m.as_pointer(), n.as_pointer(),) }) == 9));
     {
-        temporary!(__tmp_2: Result );
+        temporary!(__tmp_2: Value<Result >);
         assert!(
-            ({
-                (*temporary!(__tmp_2 = ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) })))
-                    .r
-            } == 0)
+            (temporary!(
+                __tmp_2 = Rc::new(RefCell::new(
+                    ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.r)
+                == 0)
         )
     };
     let ms: Value<Box<[Mixed]>> = Rc::new(RefCell::new(Box::new([

@@ -32,7 +32,7 @@ pub fn func_7(mut x1: f64, mut x2: i32, mut x3: f64) -> i32 {
 }
 thread_local!(
     pub static half_8: Value<i32> = {
-        let __static = Rc::new(RefCell::new((1 / 2)));
+        let __static: Value<i32> = Rc::new(RefCell::new((1 / 2)));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(half_8.with(Value::clone).as_pointer())
         });
@@ -41,7 +41,7 @@ thread_local!(
 );
 thread_local!(
     pub static half_9: Value<f64> = {
-        let __static = Rc::new(RefCell::new((1_f64 / 2_f64)));
+        let __static: Value<f64> = Rc::new(RefCell::new((1_f64 / 2_f64)));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(half_9.with(Value::clone).as_pointer())
         });
@@ -50,7 +50,7 @@ thread_local!(
 );
 thread_local!(
     pub static half_10: Value<Ptr<i32>> = {
-        let __static = Rc::new(RefCell::new(Ptr::<i32>::null()));
+        let __static: Value<Ptr<i32>> = Rc::new(RefCell::new(Ptr::<i32>::null()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(half_10.with(Value::clone).as_pointer())
         });

@@ -12,18 +12,26 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let p1: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: Value<i32 >);
         (
-            Rc::new(RefCell::new(((*temporary!(__tmp_0 = 1)) as f64))),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_0 = Rc::new(RefCell::new(1)))
+                    .as_pointer()
+                    .read()) as f64),
+            )),
             Rc::new(RefCell::new(2)),
         )
     }));
     assert!(({ ((*(*p1.borrow()).0.borrow()) == 1_f64) }));
     assert!(({ ((*(*p1.borrow()).1.borrow()) == 2) }));
     let p2: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_1: Value<i32 >);
         (
-            Rc::new(RefCell::new(((*temporary!(__tmp_1 = 3)) as f64))),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_1 = Rc::new(RefCell::new(3)))
+                    .as_pointer()
+                    .read()) as f64),
+            )),
             Rc::new(RefCell::new(4)),
         )
     }));
@@ -170,11 +178,19 @@ fn main_0() -> i32 {
     assert!(({ ((*(*d.borrow()).0.borrow()) == 3) }));
     assert!(({ ((*(*s.borrow()).0.borrow()) == 5) }));
     let w: Value<(Value<i64>, Value<i64>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_7: i32 );
-        temporary!(__tmp_8: i32 );
+        temporary!(__tmp_7: Value<i32 >);
+        temporary!(__tmp_8: Value<i32 >);
         (
-            Rc::new(RefCell::new(((*temporary!(__tmp_7 = 1)) as i64))),
-            Rc::new(RefCell::new(((*temporary!(__tmp_8 = 2)) as i64))),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_7 = Rc::new(RefCell::new(1)))
+                    .as_pointer()
+                    .read()) as i64),
+            )),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_8 = Rc::new(RefCell::new(2)))
+                    .as_pointer()
+                    .read()) as i64),
+            )),
         )
     }));
     let narrow: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((

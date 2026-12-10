@@ -36,12 +36,18 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     {
-        temporary!(__tmp_1: i32 );
-        temporary!(__tmp_0: Option<Value<i32>> );
+        temporary!(__tmp_1: Value<i32 >);
+        temporary!(__tmp_0: Value<Option<Value<i32>> >);
         {
-            (*h.borrow_mut()).val =
-                (*temporary!(__tmp_0 = Some(Rc::new(RefCell::new((*temporary!(__tmp_1 = 10)))))))
-                    .take();
+            (*h.borrow_mut()).val = (temporary!(
+                __tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+                    (temporary!(__tmp_1 = Rc::new(RefCell::new(10)))
+                        .as_pointer()
+                        .read())
+                )))))
+            )
+            .as_pointer())
+            .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
     ({ write_val_1((h.as_pointer()), 42) });

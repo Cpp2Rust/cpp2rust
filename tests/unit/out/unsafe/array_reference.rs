@@ -79,7 +79,7 @@ pub unsafe fn total_len_13(names: *mut [*const libc::c_char; 2]) -> i32 {
 pub static mut kTable_14: std::cell::LazyCell<[[i32; 3]; 2]> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = [[1, 2, 3], [4, 5, 6]];
+            let __static: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut kTable_14))
             });

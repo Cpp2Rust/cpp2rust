@@ -69,7 +69,7 @@ pub fn test_1() {
 }
 thread_local!(
     pub static pm_2: Value<DataMemberPointer> = {
-        let __static = Rc::new(RefCell::new(DataMemberPointer::null()));
+        let __static: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(pm_2.with(Value::clone).as_pointer())
         });

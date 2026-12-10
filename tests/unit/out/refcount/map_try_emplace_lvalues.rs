@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static made_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(made_0.with(Value::clone).as_pointer())
         });
@@ -17,7 +17,7 @@ thread_local!(
 );
 thread_local!(
     pub static visits_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(visits_1.with(Value::clone).as_pointer())
         });
@@ -66,7 +66,7 @@ pub fn place_3(n: Ptr<i32>) -> Ptr<i32> {
 }
 thread_local!(
     pub static temporary_calls_4: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(temporary_calls_4.with(Value::clone).as_pointer())
         });
@@ -197,7 +197,7 @@ impl Default for Held {
 }
 thread_local!(
     pub static global_values_7: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
-        let __static = Rc::new(RefCell::new(Map::new()));
+        let __static: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_values_7.with(Value::clone).as_pointer())
         });
@@ -206,7 +206,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_key_8: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_key_8.with(Value::clone).as_pointer())
         });
@@ -215,7 +215,7 @@ thread_local!(
 );
 thread_local!(
     pub static conditional_key_9: Value<i32> = {
-        let __static = Rc::new(RefCell::new(1));
+        let __static: Value<i32> = Rc::new(RefCell::new(1));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(conditional_key_9.with(Value::clone).as_pointer())
         });
@@ -224,7 +224,7 @@ thread_local!(
 );
 thread_local!(
     pub static owned_key_10: Value<i32> = {
-        let __static = Rc::new(RefCell::new(2));
+        let __static: Value<i32> = Rc::new(RefCell::new(2));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(owned_key_10.with(Value::clone).as_pointer())
         });
@@ -233,7 +233,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_a_11: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_a_11.with(Value::clone).as_pointer())
         });
@@ -242,7 +242,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_b_12: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_b_12.with(Value::clone).as_pointer())
         });
@@ -251,7 +251,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_choose_13: Value<bool> = {
-        let __static = Rc::new(RefCell::new(false));
+        let __static: Value<bool> = Rc::new(RefCell::new(false));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_choose_13.with(Value::clone).as_pointer())
         });
@@ -263,7 +263,10 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<(
+            Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
+            Value<bool>,
+        )> = Rc::new(RefCell::new({
             temporary!(__tmp_2: Value<Temporary >);
             match (
                 (match temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() }))))
@@ -303,7 +306,10 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<(
+            Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
+            Value<bool>,
+        )> = Rc::new(RefCell::new(
             match (if global_choose_13.with(|rc| *rc.borrow()) {
                 ({
                     let __tmp_4 = global_a_11.with(|v| v.as_pointer());
@@ -353,17 +359,23 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = {
-        let __static = Rc::new(RefCell::new({
-            temporary!(__tmp_7: Option<Value<Temporary>> );
+        let __static: Value<(
+            Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
+            Value<bool>,
+        )> = Rc::new(RefCell::new({
+            temporary!(__tmp_7: Value<Option<Value<Temporary>> >);
             match (field_ptr!(
                 (*temporary!(
-                    __tmp_7 = Some(Rc::new(RefCell::new({
+                    __tmp_7 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                         let __v: Value<Temporary> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         Temporary::constructor_1(__v.as_pointer());
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    })))
-                ))
+                    })))))
+                )
+                .as_pointer()
+                .upgrade()
+                .deref())
                 .as_pointer(),
                 n
             ),)
@@ -2145,16 +2157,19 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_126: Option<Value<Temporary>> );
+                    temporary!(__tmp_126: Value<Option<Value<Temporary>> >);
                     match (field_ptr!(
                         (*temporary!(
-                            __tmp_126 = Some(Rc::new(RefCell::new({
+                            __tmp_126 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Temporary::constructor_1(__v.as_pointer());
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))
-                        ))
+                            })))))
+                        )
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
                         .as_pointer(),
                         n
                     ),)
@@ -2180,17 +2195,20 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_128: Option<Value<Nested>> );
+                    temporary!(__tmp_128: Value<Option<Value<Nested>> >);
                     match (field_ptr!(
                         field_ptr!(
                             (*temporary!(
-                                __tmp_128 = Some(Rc::new(RefCell::new({
+                                __tmp_128 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                                     let __v: Value<Nested> =
                                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                     Nested::constructor_1(__v.as_pointer());
                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                })))
-                            ))
+                                })))))
+                            )
+                            .as_pointer()
+                            .upgrade()
+                            .deref())
                             .as_pointer(),
                             inner
                         ),
@@ -2218,16 +2236,19 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_130: Option<Value<Temporary>> );
+                    temporary!(__tmp_130: Value<Option<Value<Temporary>> >);
                     match (array_field_ptr!(
                         (*temporary!(
-                            __tmp_130 = Some(Rc::new(RefCell::new({
+                            __tmp_130 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Temporary::constructor_1(__v.as_pointer());
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))
-                        ))
+                            })))))
+                        )
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
                         .as_pointer(),
                         data
                     )
@@ -2254,16 +2275,19 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_132: Option<Value<Temporary>> );
+                    temporary!(__tmp_132: Value<Option<Value<Temporary>> >);
                     match (field_ptr!(
                         (*temporary!(
-                            __tmp_132 = Some(Rc::new(RefCell::new({
+                            __tmp_132 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Temporary::constructor_1(__v.as_pointer());
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))
-                        ))
+                            })))))
+                        )
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
                         .as_pointer(),
                         n
                     ),)
@@ -2289,16 +2313,19 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_134: Option<Value<Temporary>> );
+                    temporary!(__tmp_134: Value<Option<Value<Temporary>> >);
                     match (field_ptr!(
                         ((*temporary!(
-                            __tmp_134 = Some(Rc::new(RefCell::new({
+                            __tmp_134 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Temporary::constructor_1(__v.as_pointer());
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))
-                        ))
+                            })))))
+                        )
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
                         .as_pointer()),
                         n
                     ),)
@@ -2324,16 +2351,21 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_136: Option<Value<Option<Value<Temporary>>>> );
+                    temporary!(__tmp_136: Value<Option<Value<Option<Value<Temporary>>>> >);
                     match (field_ptr!(
                         ((*(*temporary!(
-                            __tmp_136 = Some(Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                                let __v: Value<Temporary> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Temporary::constructor_1(__v.as_pointer());
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            }))))))
-                        ))
+                            __tmp_136 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Some(
+                                Rc::new(RefCell::new({
+                                    let __v: Value<Temporary> =
+                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                    Temporary::constructor_1(__v.as_pointer());
+                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                }))
+                            ))))))
+                        )
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -2429,36 +2461,52 @@ fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_138: Option<Value<Temporary>> );
-                                temporary!(__tmp_139: Option<Value<Temporary>> );
+                                temporary!(__tmp_138: Value<Option<Value<Temporary>> >);
+                                temporary!(__tmp_139: Value<Option<Value<Temporary>> >);
                                 {
                                     match (if (choose != 0) {
                                         (field_ptr!(
                                             (*temporary!(
-                                                __tmp_138 = Some(Rc::new(RefCell::new({
-                                                    let __v: Value<Temporary> =
-                                                        Rc::new(RefCell::new(
-                                                            ZeroInitialization::zero_init(),
-                                                        ));
-                                                    Temporary::constructor_1(__v.as_pointer());
-                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                                })))
-                                            ))
+                                                __tmp_138 = Rc::new(RefCell::new(Some(Rc::new(
+                                                    RefCell::new({
+                                                        let __v: Value<Temporary> =
+                                                            Rc::new(RefCell::new(
+                                                                ZeroInitialization::zero_init(),
+                                                            ));
+                                                        Temporary::constructor_1(__v.as_pointer());
+                                                        Rc::try_unwrap(__v)
+                                                            .ok()
+                                                            .unwrap()
+                                                            .into_inner()
+                                                    })
+                                                ))))
+                                            )
+                                            .as_pointer()
+                                            .upgrade()
+                                            .deref())
                                             .as_pointer(),
                                             n
                                         ))
                                     } else {
                                         (array_field_ptr!(
                                             (*temporary!(
-                                                __tmp_139 = Some(Rc::new(RefCell::new({
-                                                    let __v: Value<Temporary> =
-                                                        Rc::new(RefCell::new(
-                                                            ZeroInitialization::zero_init(),
-                                                        ));
-                                                    Temporary::constructor_1(__v.as_pointer());
-                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                                })))
-                                            ))
+                                                __tmp_139 = Rc::new(RefCell::new(Some(Rc::new(
+                                                    RefCell::new({
+                                                        let __v: Value<Temporary> =
+                                                            Rc::new(RefCell::new(
+                                                                ZeroInitialization::zero_init(),
+                                                            ));
+                                                        Temporary::constructor_1(__v.as_pointer());
+                                                        Rc::try_unwrap(__v)
+                                                            .ok()
+                                                            .unwrap()
+                                                            .into_inner()
+                                                    })
+                                                ))))
+                                            )
+                                            .as_pointer()
+                                            .upgrade()
+                                            .deref())
                                             .as_pointer(),
                                             data
                                         )

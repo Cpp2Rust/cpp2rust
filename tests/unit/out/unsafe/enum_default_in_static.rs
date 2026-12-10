@@ -19,7 +19,7 @@ pub struct Config {
 }
 pub static mut config_0: std::cell::LazyCell<Config> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = <Config>::default();
+        let __static: Config = <Config>::default();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut config_0))
         });

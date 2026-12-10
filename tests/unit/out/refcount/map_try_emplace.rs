@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static calls_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(calls_0.with(Value::clone).as_pointer())
         });
@@ -17,7 +17,7 @@ thread_local!(
 );
 thread_local!(
     pub static made_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(made_1.with(Value::clone).as_pointer())
         });
@@ -26,7 +26,7 @@ thread_local!(
 );
 thread_local!(
     pub static copies_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copies_2.with(Value::clone).as_pointer())
         });
@@ -35,7 +35,7 @@ thread_local!(
 );
 thread_local!(
     pub static moves_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(moves_3.with(Value::clone).as_pointer())
         });
@@ -117,7 +117,7 @@ pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {
 }
 thread_local!(
     pub static global_map_6: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
-        let __static = Rc::new(RefCell::new(Map::new()));
+        let __static: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_map_6.with(Value::clone).as_pointer())
         });
@@ -126,7 +126,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_key_7: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_key_7.with(Value::clone).as_pointer())
         });
@@ -135,7 +135,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_counter_8: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_counter_8.with(Value::clone).as_pointer())
         });
@@ -144,7 +144,7 @@ thread_local!(
 );
 thread_local!(
     pub static seed_9: Value<i32> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<i32> = Rc::new(RefCell::new({
             ({
                 (*global_map_6.with(Value::clone).borrow_mut())
                     .subscript(global_key_7.with(|v| v.as_pointer()), || 0_i32)
@@ -163,7 +163,10 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<(
+            Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
+            Value<bool>,
+        )> = Rc::new(RefCell::new(
             match ({
                 let __tmp_1 = global_counter_8.with(|v| v.as_pointer());
                 __tmp_1.with_mut(|__v| {

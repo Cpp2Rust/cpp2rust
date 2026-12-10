@@ -25,7 +25,7 @@ pub struct Outer {
 }
 thread_local!(
     pub static alpha_0: Value<Inner> = {
-        let __static = Rc::new(RefCell::new(Inner { value: 1 }));
+        let __static: Value<Inner> = Rc::new(RefCell::new(Inner { value: 1 }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(alpha_0.with(Value::clone).as_pointer())
         });
@@ -34,7 +34,7 @@ thread_local!(
 );
 thread_local!(
     pub static beta_1: Value<Inner> = {
-        let __static = Rc::new(RefCell::new(Inner { value: 2 }));
+        let __static: Value<Inner> = Rc::new(RefCell::new(Inner { value: 2 }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(beta_1.with(Value::clone).as_pointer())
         });
@@ -43,7 +43,7 @@ thread_local!(
 );
 thread_local!(
     pub static shared_2: Value<Inner> = {
-        let __static = Rc::new(RefCell::new(Inner { value: 42 }));
+        let __static: Value<Inner> = Rc::new(RefCell::new(Inner { value: 42 }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(shared_2.with(Value::clone).as_pointer())
         });
@@ -52,7 +52,7 @@ thread_local!(
 );
 thread_local!(
     pub static items_3: Value<Box<[Ptr<Inner>]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::new([
             (alpha_0.with(|v| v.as_pointer())),
             (beta_1.with(|v| v.as_pointer())),
         ])));
@@ -64,7 +64,7 @@ thread_local!(
 );
 thread_local!(
     pub static obj_4: Value<Outer> = {
-        let __static = Rc::new(RefCell::new(Outer {
+        let __static: Value<Outer> = Rc::new(RefCell::new(Outer {
             p: (shared_2.with(|v| v.as_pointer())),
         }));
         libcc2rs::register_static_destructor(|| {
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static cache_5: Value<Box<[Ptr<Inner>]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Ptr<Inner>]>> = Rc::new(RefCell::new(Box::new([
             (alpha_0.with(|v| v.as_pointer())),
             (beta_1.with(|v| v.as_pointer())),
         ])));

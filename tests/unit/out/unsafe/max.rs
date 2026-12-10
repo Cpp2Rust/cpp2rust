@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))
         });
@@ -18,7 +18,7 @@ pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 });
 pub static mut xs_1: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [1, 2];
+        let __static: [i32; 2] = [1, 2];
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))
         });

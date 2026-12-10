@@ -706,10 +706,14 @@ fn main_0() -> i32 {
     > = Rc::new(RefCell::new(Map::new()));
     assert!(({ ((*other_map.borrow()).len() == 0_usize) }));
     let key0: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_84: i32 );
+        temporary!(__tmp_84: Value<i32 >);
         (
             Rc::new(RefCell::new(1)),
-            Rc::new(RefCell::new(((*temporary!(__tmp_84 = 1)) as i64))),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_84 = Rc::new(RefCell::new(1)))
+                    .as_pointer()
+                    .read()) as i64),
+            )),
         )
     }));
     let mut value: f64 = 2_f64;

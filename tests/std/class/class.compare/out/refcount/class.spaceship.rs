@@ -225,14 +225,19 @@ impl p2_common_comparison_category_Reading {
     ) -> libcc2rs::PartialOrdering {
         {
             let cmp: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new({
-                temporary!(__tmp_0: libcc2rs::StrongOrdering );
+                temporary!(__tmp_0: Value<libcc2rs::StrongOrdering >);
                 libcc2rs::PartialOrdering::from(
                     (*temporary!(
-                        __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                            &(this.with(|__s| __s.sensor)),
-                            &(_a0.with(|__s| __s.sensor))
-                        ))
-                    )),
+                        __tmp_0 = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                            std::cmp::Ord::cmp(
+                                &(this.with(|__s| __s.sensor)),
+                                &(_a0.with(|__s| __s.sensor))
+                            )
+                        )))
+                    )
+                    .as_pointer()
+                    .upgrade()
+                    .deref()),
                 )
             }));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
@@ -365,18 +370,23 @@ impl weak_ordering_from_user_operator_Fraction {
         other: Ptr<weak_ordering_from_user_operator_Fraction>,
     ) -> libcc2rs::WeakOrdering {
         return {
-            temporary!(__tmp_1: libcc2rs::StrongOrdering );
+            temporary!(__tmp_1: Value<libcc2rs::StrongOrdering >);
             libcc2rs::WeakOrdering::from(
                 (*temporary!(
-                    __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                        &({ this.with(|__s| __s.numerator) } * {
-                            other.with(|__s| __s.denominator)
-                        }),
-                        &({ other.with(|__s| __s.numerator) } * {
-                            this.with(|__s| __s.denominator)
-                        })
-                    ))
-                )),
+                    __tmp_1 = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                        std::cmp::Ord::cmp(
+                            &({ this.with(|__s| __s.numerator) } * {
+                                other.with(|__s| __s.denominator)
+                            }),
+                            &({ other.with(|__s| __s.numerator) } * {
+                                this.with(|__s| __s.denominator)
+                            })
+                        )
+                    )))
+                )
+                .as_pointer()
+                .upgrade()
+                .deref()),
             )
         };
     }

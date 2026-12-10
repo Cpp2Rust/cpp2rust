@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static destroyed_0: Value<Box<[i32]>> = {
-        let __static = Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
+        let __static: Value<Box<[i32]>> =
+            Rc::new(RefCell::new((0..16).map(|_| 0_i32).collect::<Box<[i32]>>()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(destroyed_0.with(Value::clone).as_pointer())
         });
@@ -17,7 +18,7 @@ thread_local!(
 );
 thread_local!(
     pub static destructions_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(destructions_1.with(Value::clone).as_pointer())
         });
@@ -26,7 +27,7 @@ thread_local!(
 );
 thread_local!(
     pub static constructions_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(constructions_2.with(Value::clone).as_pointer())
         });
@@ -1376,7 +1377,7 @@ pub fn test_57() {
 }
 thread_local!(
     static alive_56: Value<bool> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<bool> = Rc::new(RefCell::new({
             temporary!(__tmp_72: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (({
                 temporary!(__tmp_72, Tracked::constructor_1(__tmp_72.as_pointer(), 1));
@@ -1392,7 +1393,7 @@ thread_local!(
 );
 thread_local!(
     pub static alive_58: Value<bool> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<bool> = Rc::new(RefCell::new({
             temporary!(__tmp_73: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (({
                 temporary!(__tmp_73, Tracked::constructor_1(__tmp_73.as_pointer(), 1));
@@ -1408,7 +1409,7 @@ thread_local!(
 );
 thread_local!(
     pub static seen_59: Value<i32> = {
-        let __static = Rc::new(RefCell::new(({ count_4() })));
+        let __static: Value<i32> = Rc::new(RefCell::new(({ count_4() })));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(seen_59.with(Value::clone).as_pointer())
         });
@@ -2437,7 +2438,7 @@ pub fn test_94() {
 }
 thread_local!(
     static values_93: Value<Box<[i32]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([2, 3])));
+        let __static: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 3])));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(values_93.with(Value::clone).as_pointer())
         });
@@ -2533,7 +2534,8 @@ pub fn test_97() {
 }
 thread_local!(
     pub static order_98: Value<Box<[i32]>> = {
-        let __static = Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
+        let __static: Value<Box<[i32]>> =
+            Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(order_98.with(Value::clone).as_pointer())
         });
@@ -2542,7 +2544,7 @@ thread_local!(
 );
 thread_local!(
     pub static next_99: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(next_99.with(Value::clone).as_pointer())
         });
@@ -2591,7 +2593,7 @@ impl Destructible for p8_extended_order_with_statics_Static {
 }
 thread_local!(
     pub static first_100: Value<p8_extended_order_with_statics_Static> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p8_extended_order_with_statics_Static::constructor_1(__v.as_pointer(), 1);
@@ -2605,7 +2607,7 @@ thread_local!(
 );
 thread_local!(
     static __tmp_133: Value<p8_extended_order_with_statics_Static> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p8_extended_order_with_statics_Static::constructor_1(__v.as_pointer(), 2);
@@ -2621,7 +2623,7 @@ thread_local!(
 );
 thread_local!(
     pub static last_102: Value<p8_extended_order_with_statics_Static> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p8_extended_order_with_statics_Static::constructor_1(__v.as_pointer(), 3);
@@ -2647,7 +2649,7 @@ pub fn test_105() {
 }
 thread_local!(
     static __tmp_134: Value<p8_extended_order_with_statics_Static> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
             let __v: Value<p8_extended_order_with_statics_Static> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p8_extended_order_with_statics_Static::constructor_1(__v.as_pointer(), 4);

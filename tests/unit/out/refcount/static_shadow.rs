@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static value_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(5));
+        let __static: Value<i32> = Rc::new(RefCell::new(5));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(value_0.with(Value::clone).as_pointer())
         });

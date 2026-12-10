@@ -242,12 +242,12 @@ operators!(
         {
             temporary!(__tmp_0: MyBool );
             MyBool::to_bool(
-                &(*temporary!(
+                &(*(temporary!(
                     __tmp_0 = ({
                         let _a: Boolish = (*__lhs);
                         operator_eq_6(_a, (*__rhs))
                     })
-                )),
+                ))),
             )
         }
     },
@@ -263,12 +263,12 @@ operators!(
         {
             temporary!(__tmp_1: MyBool );
             MyBool::to_bool(
-                &(*temporary!(
+                &(*(temporary!(
                     __tmp_1 = ({
                         let _a: Boolish = (*__lhs);
                         operator_lt_7(_a, (*__rhs))
                     })
-                )),
+                ))),
             )
         }
     },
@@ -340,7 +340,7 @@ operators!(
 );
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: RefBool = {
             let mut __v: RefBool = ZeroInitialization::zero_init();
             RefBool::constructor_1(&raw mut __v, true);
             __v
@@ -524,24 +524,24 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_5: MyBool );
         assert!(MyBool::to_bool(
-            &(*temporary!(
+            &(*(temporary!(
                 __tmp_5 = ({
                     let _a: Boolish = b1;
                     operator_eq_6(_a, Boolish { v: 1 })
                 })
-            )),
+            ))),
         ))
     };
     {
         temporary!(__tmp_6: MyBool );
         assert!(
             !(MyBool::to_bool(
-                &(*temporary!(
+                &(*(temporary!(
                     __tmp_6 = ({
                         let _a: Boolish = b2;
                         operator_lt_7(_a, b1)
                     })
-                )),
+                ))),
             ))
         )
     };

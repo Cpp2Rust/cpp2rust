@@ -37,20 +37,25 @@ fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
     {
-        temporary!(__tmp_0: S );
+        temporary!(__tmp_0: Value<S >);
         assert!(
-            ({
-                (*temporary!(__tmp_0 = ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }))).v
-            } == 34)
+            (temporary!(
+                __tmp_0 = Rc::new(RefCell::new(
+                    ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
+                == 34)
         )
     };
     {
         temporary!(__tmp_2: Value<S >);
-        temporary!(__tmp_1: S );
+        temporary!(__tmp_1: Value<S >);
         assert!(
-            ({
-                (*temporary!(
-                    __tmp_1 = ({
+            (temporary!(
+                __tmp_1 = Rc::new(RefCell::new(
+                    ({
                         temporary!(
                             __tmp_2 = Rc::new(RefCell::new(
                                 ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) })
@@ -59,8 +64,10 @@ fn main_0() -> i32 {
                         operator_comma_0(__tmp_2.as_pointer(), s.as_pointer())
                     })
                 ))
-                .v
-            } == 343)
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
+                == 343)
         )
     };
     assert!((({ operator_literal__k_1(2_u64,) }) == 2000_i64));

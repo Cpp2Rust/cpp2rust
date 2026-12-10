@@ -20,7 +20,7 @@ pub fn pick_1(a: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) -> Ptr<Box<[i32]>> {
 }
 thread_local!(
     pub static global_calls_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_calls_2.with(Value::clone).as_pointer())
         });
@@ -29,11 +29,12 @@ thread_local!(
 );
 thread_local!(
     pub static global_array_3: Value<Box<[i32]>> = {
-        let __static = Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
-            _,
-            1,
-            _,
-        >(|_| 0_i32))));
+        let __static: Value<Box<[i32]>> =
+            Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
+                _,
+                1,
+                _,
+            >(|_| 0_i32))));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_array_3.with(Value::clone).as_pointer())
         });
@@ -46,7 +47,7 @@ pub fn global_pick_4() -> Ptr<Box<[i32]>> {
 }
 thread_local!(
     pub static global_size_5: Value<usize> = {
-        let __static = Rc::new(RefCell::new(match (({ global_pick_4() }),) {
+        let __static: Value<usize> = Rc::new(RefCell::new(match (({ global_pick_4() }),) {
             (__tmp_0,) => 1,
         }));
         libcc2rs::register_static_destructor(|| {

@@ -30,7 +30,7 @@ pub struct pair_t {
 }
 thread_local!(
     pub static global_node_0: Value<Ptr<node>> = {
-        let __static = Rc::new(RefCell::new(Ptr::<node>::null()));
+        let __static: Value<Ptr<node>> = Rc::new(RefCell::new(Ptr::<node>::null()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_node_0.with(Value::clone).as_pointer())
         });

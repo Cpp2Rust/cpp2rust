@@ -102,7 +102,7 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static s_8: Value<bool> = {
-        let __static = Rc::new(RefCell::new(true));
+        let __static: Value<bool> = Rc::new(RefCell::new(true));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(s_8.with(Value::clone).as_pointer())
         });

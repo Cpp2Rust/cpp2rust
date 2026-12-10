@@ -17,7 +17,7 @@ pub struct p2_6_pointer_to_member_argument_HasTwoInts {
 }
 pub static mut count_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut count_0))
         });
@@ -32,7 +32,7 @@ pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_me
 {}
 pub static mut count_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut count_1))
         });
@@ -47,7 +47,7 @@ pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_me
 {}
 pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut count_2))
         });

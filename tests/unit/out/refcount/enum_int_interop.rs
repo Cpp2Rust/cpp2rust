@@ -34,7 +34,7 @@ pub struct Entry {
 }
 thread_local!(
     pub static global_color_0: Value<Color> = {
-        let __static = Rc::new(RefCell::new(Color_GREEN));
+        let __static: Value<Color> = Rc::new(RefCell::new(Color_GREEN));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_color_0.with(Value::clone).as_pointer())
         });
@@ -43,7 +43,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_opt_1: Value<Option> = {
-        let __static = Rc::new(RefCell::new(Option_OPT_B));
+        let __static: Value<Option> = Rc::new(RefCell::new(Option_OPT_B));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_opt_1.with(Value::clone).as_pointer())
         });
@@ -52,7 +52,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_tag_2: Value<Tag> = {
-        let __static = Rc::new(RefCell::new(Tag_TAG_TWO));
+        let __static: Value<Tag> = Rc::new(RefCell::new(Tag_TAG_TWO));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_tag_2.with(Value::clone).as_pointer())
         });
@@ -61,7 +61,7 @@ thread_local!(
 );
 thread_local!(
     pub static entries_3: Value<Box<[Entry]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
             Entry {
                 name: Ptr::<i8>::from_string_literal(b"first"),
                 color: Color_RED,

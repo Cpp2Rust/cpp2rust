@@ -33,7 +33,7 @@ impl Constructor<()> for Bar {
 }
 thread_local!(
     pub static counter_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(counter_2.with(Value::clone).as_pointer())
         });
@@ -51,7 +51,7 @@ pub fn by_ref_5(b: Ptr<Bar>) -> i32 {
 }
 thread_local!(
     pub static global_bar_6: Value<Bar> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Bar> = Rc::new(RefCell::new({
             let __v: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Bar::constructor_1(__v.as_pointer(), 9);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

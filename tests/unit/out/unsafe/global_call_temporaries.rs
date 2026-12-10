@@ -12,7 +12,7 @@ pub unsafe fn read_0(value: *const i32) -> i32 {
 }
 pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: i32 = {
             temporary!(__tmp_0: i32 );
             temporary!(__tmp_1: i32 );
             read_0({
@@ -38,7 +38,7 @@ pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 });
 pub static mut x_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut x_2))
         });
@@ -47,7 +47,7 @@ pub static mut x_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
 });
 pub static mut y_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut y_3))
         });
@@ -56,7 +56,7 @@ pub static mut y_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
 });
 pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: i32 = {
             temporary!(__tmp_2: i32 );
             temporary!(__tmp_3: i32 );
             ({
@@ -87,7 +87,7 @@ pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 });
 pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: i32 = {
             temporary!(__tmp_4: i32 );
             temporary!(__tmp_5: i32 );
             ({
@@ -118,7 +118,7 @@ pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 });
 pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: i32 = {
             temporary!(__tmp_6: i32 );
             ({
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = ({
@@ -152,7 +152,7 @@ pub unsafe fn read_record_8(value: *const Item) -> i32 {
 pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: i32 = {
                 temporary!(__tmp_8: i32 );
                 temporary!(__tmp_9: i32 );
                 temporary!(__tmp_7: [ i32 ; 1] );
@@ -213,7 +213,7 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
     });
 pub static mut left_10: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 3_u64;
+        let __static: u64 = 3_u64;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut left_10))
         });
@@ -222,7 +222,7 @@ pub static mut left_10: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| u
 });
 pub static mut right_11: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 7_usize;
+        let __static: usize = 7_usize;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut right_11))
         });
@@ -234,7 +234,7 @@ pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
         {
             temporary!(__tmp_13: u64 );
             {
-                let __static = (({
+                let __static: usize = (({
                     temporary!(
                         __tmp_13 =
                             ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64)
@@ -269,7 +269,7 @@ static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| un
     {
         temporary!(__tmp_14: u64 );
         {
-            let __static = (({
+            let __static: usize = (({
                 temporary!(
                     __tmp_14 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64)
                 );
@@ -311,7 +311,7 @@ unsafe fn main_0() -> i32 {
 }
 static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: i32 = {
             temporary!(__tmp_16: i32 );
             temporary!(__tmp_17: i32 );
             temporary!(__tmp_15: [ i32 ; 1] );

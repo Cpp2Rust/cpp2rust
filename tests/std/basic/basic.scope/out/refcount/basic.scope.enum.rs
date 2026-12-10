@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static first_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(100));
+        let __static: Value<i32> = Rc::new(RefCell::new(100));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(first_0.with(Value::clone).as_pointer())
         });
@@ -36,7 +36,7 @@ pub const p1_scoped_enumerator_does_not_hide_outer_name_Power_on:
     p1_scoped_enumerator_does_not_hide_outer_name_Power = 8;
 thread_local!(
     pub static off_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(40));
+        let __static: Value<i32> = Rc::new(RefCell::new(40));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(off_2.with(Value::clone).as_pointer())
         });

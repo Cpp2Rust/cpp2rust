@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut greater_calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut greater_calls_0,
@@ -20,7 +20,7 @@ pub static mut greater_calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::
 });
 pub static mut less_equal_calls_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut less_equal_calls_1,
@@ -32,7 +32,7 @@ pub static mut less_equal_calls_1: std::cell::LazyCell<i32> = std::cell::LazyCel
 pub static mut greater_equal_calls_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = 0;
+            let __static: i32 = 0;
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut greater_equal_calls_2,
@@ -229,7 +229,7 @@ pub unsafe fn test_4() {
 }
 pub static mut greater_calls_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut greater_calls_5,

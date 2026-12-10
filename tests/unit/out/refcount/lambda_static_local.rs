@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static a_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(a_0.with(Value::clone).as_pointer())
         });
@@ -77,7 +77,7 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static n_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(n_1.with(Value::clone).as_pointer())
         });
@@ -86,7 +86,7 @@ thread_local!(
 );
 thread_local!(
     static calls_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(calls_2.with(Value::clone).as_pointer())
         });
@@ -95,7 +95,7 @@ thread_local!(
 );
 thread_local!(
     static calls_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(calls_3.with(Value::clone).as_pointer())
         });

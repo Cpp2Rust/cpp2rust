@@ -94,11 +94,11 @@ unsafe fn main_0() -> i32 {
     assert!(((Static::operator_call(6, 7,)) == (42)));
     {
         temporary!(__tmp_1: S );
-        assert!(((S::operator_call_1(&(*temporary!(__tmp_1 = S { v: 5 })),)) == (5)))
+        assert!(((S::operator_call_1(&(*(temporary!(__tmp_1 = S { v: 5 }))),)) == (5)))
     };
     {
         temporary!(__tmp_2: S );
-        assert!(((S::operator_call_3(&(*temporary!(__tmp_2 = S { v: 5 })), 1, 1,)) == (7)))
+        assert!(((S::operator_call_3(&(*(temporary!(__tmp_2 = S { v: 5 }))), 1, 1,)) == (7)))
     };
     return 0;
 }

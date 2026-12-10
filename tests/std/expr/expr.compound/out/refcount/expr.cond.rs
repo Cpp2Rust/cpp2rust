@@ -49,7 +49,7 @@ pub fn test_1() {
 }
 thread_local!(
     pub static constructed_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(constructed_2.with(Value::clone).as_pointer())
         });

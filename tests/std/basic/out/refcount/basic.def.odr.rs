@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static copyCount_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copyCount_0.with(Value::clone).as_pointer())
         });
@@ -48,7 +48,7 @@ impl HasConstexprCtor {
 }
 thread_local!(
     pub static ctorCount_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ctorCount_1.with(Value::clone).as_pointer())
         });
@@ -57,7 +57,7 @@ thread_local!(
 );
 thread_local!(
     pub static copyCount_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copyCount_2.with(Value::clone).as_pointer())
         });
@@ -66,7 +66,7 @@ thread_local!(
 );
 thread_local!(
     pub static dtorCount_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(dtorCount_3.with(Value::clone).as_pointer())
         });
@@ -75,7 +75,7 @@ thread_local!(
 );
 thread_local!(
     pub static useCount_4: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(useCount_4.with(Value::clone).as_pointer())
         });
@@ -221,7 +221,7 @@ pub fn test_7() {
 }
 thread_local!(
     pub static left_8: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(left_8.with(Value::clone).as_pointer())
         });
@@ -256,7 +256,7 @@ pub fn test_9() {
 }
 thread_local!(
     pub static derived_calls_10: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(derived_calls_10.with(Value::clone).as_pointer())
         });
@@ -287,7 +287,7 @@ pub fn test_11() {
 }
 thread_local!(
     pub static global_12: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());
@@ -385,7 +385,7 @@ pub fn test_17() {
 }
 thread_local!(
     pub static copies_18: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copies_18.with(Value::clone).as_pointer())
         });
@@ -582,7 +582,7 @@ pub fn test_23() {
 }
 thread_local!(
     pub static noisy_calls_24: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(noisy_calls_24.with(Value::clone).as_pointer())
         });
@@ -608,7 +608,7 @@ pub fn test_26() {
 }
 thread_local!(
     pub static t_ctors_27: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_ctors_27.with(Value::clone).as_pointer())
         });
@@ -640,7 +640,7 @@ pub fn test_28() {
 }
 thread_local!(
     pub static ctor_calls_29: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ctor_calls_29.with(Value::clone).as_pointer())
         });
@@ -677,7 +677,7 @@ pub fn test_31() {
 }
 thread_local!(
     pub static m_ctors_32: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(m_ctors_32.with(Value::clone).as_pointer())
         });
@@ -725,7 +725,7 @@ pub fn test_33() {
 }
 thread_local!(
     pub static else_runs_34: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(else_runs_34.with(Value::clone).as_pointer())
         });
@@ -746,7 +746,7 @@ pub fn test_36() {
 }
 thread_local!(
     pub static else_runs_37: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(else_runs_37.with(Value::clone).as_pointer())
         });
@@ -773,7 +773,7 @@ pub fn test_40() {
 }
 thread_local!(
     pub static else_runs_41: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(else_runs_41.with(Value::clone).as_pointer())
         });
@@ -794,7 +794,7 @@ pub fn test_44() {
 }
 thread_local!(
     pub static g_calls_45: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(g_calls_45.with(Value::clone).as_pointer())
         });
@@ -811,9 +811,10 @@ pub fn test_47() {
 }
 thread_local!(
     pub static x1_48: Value<Ptr<p13_pointer_to_incomplete_class_X>> = {
-        let __static = Rc::new(RefCell::new(
-            Ptr::<p13_pointer_to_incomplete_class_X>::null(),
-        ));
+        let __static: Value<Ptr<p13_pointer_to_incomplete_class_X>> = Rc::new(RefCell::new(Ptr::<
+            p13_pointer_to_incomplete_class_X,
+        >::null(
+        )));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(x1_48.with(Value::clone).as_pointer())
         });
@@ -822,9 +823,10 @@ thread_local!(
 );
 thread_local!(
     pub static x2_49: Value<Ptr<p13_pointer_to_incomplete_class_X>> = {
-        let __static = Rc::new(RefCell::new(
-            Ptr::<p13_pointer_to_incomplete_class_X>::null(),
-        ));
+        let __static: Value<Ptr<p13_pointer_to_incomplete_class_X>> = Rc::new(RefCell::new(Ptr::<
+            p13_pointer_to_incomplete_class_X,
+        >::null(
+        )));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(x2_49.with(Value::clone).as_pointer())
         });

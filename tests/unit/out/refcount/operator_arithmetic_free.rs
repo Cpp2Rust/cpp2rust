@@ -141,67 +141,135 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     {
-        temporary!(__tmp_0: S );
+        temporary!(__tmp_0: Value<S >);
         assert!(
-            ({ (*temporary!(__tmp_0 = ({ operator_add_9(a.as_pointer(), b.as_pointer(),) }))).v }
+            (temporary!(
+                __tmp_0 = Rc::new(RefCell::new(
+                    ({ operator_add_9(a.as_pointer(), b.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
                 == 9)
         )
     };
     {
-        temporary!(__tmp_1: S );
+        temporary!(__tmp_1: Value<S >);
         assert!(
-            ({ (*temporary!(__tmp_1 = ({ operator_sub_10(a.as_pointer(), b.as_pointer(),) }))).v }
+            (temporary!(
+                __tmp_1 = Rc::new(RefCell::new(
+                    ({ operator_sub_10(a.as_pointer(), b.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
                 == 5)
         )
     };
     {
-        temporary!(__tmp_2: S );
+        temporary!(__tmp_2: Value<S >);
         assert!(
-            ({ (*temporary!(__tmp_2 = ({ operator_mul_6(a.as_pointer(), b.as_pointer(),) }))).v }
+            (temporary!(
+                __tmp_2 = Rc::new(RefCell::new(
+                    ({ operator_mul_6(a.as_pointer(), b.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
                 == 14)
         )
     };
     {
-        temporary!(__tmp_3: S );
+        temporary!(__tmp_3: Value<S >);
         assert!(
-            ({ (*temporary!(__tmp_3 = ({ operator_div_7(a.as_pointer(), b.as_pointer(),) }))).v }
+            (temporary!(
+                __tmp_3 = Rc::new(RefCell::new(
+                    ({ operator_div_7(a.as_pointer(), b.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
                 == 3)
         )
     };
     {
-        temporary!(__tmp_4: S );
+        temporary!(__tmp_4: Value<S >);
         assert!(
-            ({ (*temporary!(__tmp_4 = ({ operator_rem_8(a.as_pointer(), b.as_pointer(),) }))).v }
+            (temporary!(
+                __tmp_4 = Rc::new(RefCell::new(
+                    ({ operator_rem_8(a.as_pointer(), b.as_pointer(),) })
+                ))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
                 == 1)
         )
     };
     {
-        temporary!(__tmp_5: S );
-        assert!(({ (*temporary!(__tmp_5 = ({ operator_pos_0(a.as_pointer(),) }))).v } == 7))
+        temporary!(__tmp_5: Value<S >);
+        assert!(
+            (temporary!(__tmp_5 = Rc::new(RefCell::new(({ operator_pos_0(a.as_pointer(),) }))))
+                .as_pointer()
+                .with(|__s| __s.v)
+                == 7)
+        )
     };
     {
-        temporary!(__tmp_6: S );
-        assert!(({ (*temporary!(__tmp_6 = ({ operator_neg_1(a.as_pointer(),) }))).v } == -7_i32))
+        temporary!(__tmp_6: Value<S >);
+        assert!(
+            (temporary!(__tmp_6 = Rc::new(RefCell::new(({ operator_neg_1(a.as_pointer(),) }))))
+                .as_pointer()
+                .with(|__s| __s.v)
+                == -7_i32)
+        )
     };
     assert!((({ operator_inc_2(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
     {
-        temporary!(__tmp_7: S );
-        assert!(({ (*temporary!(__tmp_7 = ({ operator_post_inc_3(a.as_pointer(), 0,) }))).v } == 8))
+        temporary!(__tmp_7: Value<S >);
+        assert!(
+            (temporary!(
+                __tmp_7 = Rc::new(RefCell::new(({ operator_post_inc_3(a.as_pointer(), 0,) })))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
+                == 8)
+        )
     };
     assert!(({ (*a.borrow()).v } == 9));
     assert!((({ operator_dec_4(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
     {
-        temporary!(__tmp_8: S );
-        assert!(({ (*temporary!(__tmp_8 = ({ operator_post_dec_5(a.as_pointer(), 0,) }))).v } == 8))
+        temporary!(__tmp_8: Value<S >);
+        assert!(
+            (temporary!(
+                __tmp_8 = Rc::new(RefCell::new(({ operator_post_dec_5(a.as_pointer(), 0,) })))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
+                == 8)
+        )
     };
     assert!(({ (*a.borrow()).v } == 7));
     {
-        temporary!(__tmp_9: S );
-        assert!(({ (*temporary!(__tmp_9 = ({ operator_add_11(a.as_pointer(), 1,) }))).v } == 8))
+        temporary!(__tmp_9: Value<S >);
+        assert!(
+            (temporary!(
+                __tmp_9 = Rc::new(RefCell::new(({ operator_add_11(a.as_pointer(), 1,) })))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
+                == 8)
+        )
     };
     {
-        temporary!(__tmp_10: S );
-        assert!(({ (*temporary!(__tmp_10 = ({ operator_add_12(1, a.as_pointer(),) }))).v } == 8))
+        temporary!(__tmp_10: Value<S >);
+        assert!(
+            (temporary!(
+                __tmp_10 = Rc::new(RefCell::new(({ operator_add_12(1, a.as_pointer(),) })))
+            )
+            .as_pointer()
+            .with(|__s| __s.v)
+                == 8)
+        )
     };
     return 0;
 }

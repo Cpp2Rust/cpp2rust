@@ -45,7 +45,7 @@ pub struct p4_object_expression_sequenced_first_HasValue {
 }
 pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1))
         });
@@ -54,7 +54,7 @@ pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 });
 pub static mut object_stamp_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut object_stamp_2,
@@ -65,7 +65,7 @@ pub static mut object_stamp_2: std::cell::LazyCell<i32> = std::cell::LazyCell::n
 });
 pub static mut member_stamp_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut member_stamp_3,
@@ -77,7 +77,8 @@ pub static mut member_stamp_3: std::cell::LazyCell<i32> = std::cell::LazyCell::n
 pub static mut object_4: std::cell::LazyCell<p4_object_expression_sequenced_first_HasValue> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = p4_object_expression_sequenced_first_HasValue { value: 7 };
+            let __static: p4_object_expression_sequenced_first_HasValue =
+                p4_object_expression_sequenced_first_HasValue { value: 7 };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut object_4))
             });
@@ -140,7 +141,7 @@ pub unsafe fn test_8() {
 }
 pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9))
         });
@@ -149,7 +150,7 @@ pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 });
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10))
         });

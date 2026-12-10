@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
 static mut items_4: std::cell::LazyCell<[*mut libc::c_char; 3]> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = [
+            let __static: [*mut libc::c_char; 3] = [
                 c"a".as_ptr().cast_mut(),
                 c"b".as_ptr().cast_mut(),
                 c"c".as_ptr().cast_mut(),

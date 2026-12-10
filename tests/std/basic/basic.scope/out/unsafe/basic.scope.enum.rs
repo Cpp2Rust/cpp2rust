@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut first_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 100;
+        let __static: i32 = 100;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut first_0))
         });
@@ -37,7 +37,7 @@ pub const p1_scoped_enumerator_does_not_hide_outer_name_Power_on:
     p1_scoped_enumerator_does_not_hide_outer_name_Power = 8;
 pub static mut off_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 40;
+        let __static: i32 = 40;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut off_2))
         });

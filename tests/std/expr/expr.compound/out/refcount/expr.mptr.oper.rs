@@ -40,7 +40,7 @@ pub struct p4_object_expression_sequenced_first_HasValue {
 }
 thread_local!(
     pub static sequence_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(sequence_1.with(Value::clone).as_pointer())
         });
@@ -49,7 +49,7 @@ thread_local!(
 );
 thread_local!(
     pub static object_stamp_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(object_stamp_2.with(Value::clone).as_pointer())
         });
@@ -58,7 +58,7 @@ thread_local!(
 );
 thread_local!(
     pub static member_stamp_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(member_stamp_3.with(Value::clone).as_pointer())
         });
@@ -67,7 +67,7 @@ thread_local!(
 );
 thread_local!(
     pub static object_4: Value<p4_object_expression_sequenced_first_HasValue> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<p4_object_expression_sequenced_first_HasValue> = Rc::new(RefCell::new(
             p4_object_expression_sequenced_first_HasValue { value: 7 },
         ));
         libcc2rs::register_static_destructor(|| {
@@ -130,7 +130,7 @@ pub fn test_8() {
 }
 thread_local!(
     pub static copyCount_9: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copyCount_9.with(Value::clone).as_pointer())
         });
@@ -139,7 +139,7 @@ thread_local!(
 );
 thread_local!(
     pub static moveCount_10: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(moveCount_10.with(Value::clone).as_pointer())
         });

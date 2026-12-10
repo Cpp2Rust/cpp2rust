@@ -43,7 +43,7 @@ pub fn sum_1(mut a: Val, mut b: Val) -> i32 {
 }
 thread_local!(
     pub static stored_2: Value<Ptr<i32>> = {
-        let __static = Rc::new(RefCell::new(Ptr::<i32>::null()));
+        let __static: Value<Ptr<i32>> = Rc::new(RefCell::new(Ptr::<i32>::null()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(stored_2.with(Value::clone).as_pointer())
         });

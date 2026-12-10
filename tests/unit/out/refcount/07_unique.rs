@@ -18,8 +18,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut f: Option<Value<i32>> = {
-        temporary!(__tmp_0: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 8)))))
+        temporary!(__tmp_0: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(8)))
+                .as_pointer()
+                .read()),
+        )))
     };
     f.as_pointer().write(9);
     let mut f_ptr1: Ptr<i32> = f.as_pointer();
@@ -27,11 +31,18 @@ fn main_0() -> i32 {
     let mut f_ptr2: Ptr<i32> = (f.as_pointer());
     f_ptr2.write(11);
     {
-        temporary!(__tmp_2: i32 );
-        temporary!(__tmp_1: Option<Value<i32>> );
+        temporary!(__tmp_2: Value<i32 >);
+        temporary!(__tmp_1: Value<Option<Value<i32>> >);
         {
-            f = (*temporary!(__tmp_1 = Some(Rc::new(RefCell::new((*temporary!(__tmp_2 = 9)))))))
-                .take();
+            f = (temporary!(
+                __tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+                    (temporary!(__tmp_2 = Rc::new(RefCell::new(9)))
+                        .as_pointer()
+                        .read())
+                )))))
+            )
+            .as_pointer())
+            .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
     {

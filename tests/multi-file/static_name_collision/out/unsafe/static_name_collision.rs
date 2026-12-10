@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub static mut same_name_different_type_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = 1;
+            let __static: i32 = 1;
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut same_name_different_type_0,
@@ -22,7 +22,7 @@ pub static mut same_name_different_type_0: std::cell::LazyCell<i32> =
 pub static mut same_name_same_type_1: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = 5;
+            let __static: i32 = 5;
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut same_name_same_type_1,
@@ -53,7 +53,7 @@ unsafe fn main_0() -> i32 {
 pub static mut same_name_different_type_6: std::cell::LazyCell<f32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = 1_f32;
+            let __static: f32 = 1_f32;
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut same_name_different_type_6,
@@ -65,7 +65,7 @@ pub static mut same_name_different_type_6: std::cell::LazyCell<f32> =
 pub static mut same_name_same_type_7: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = 6;
+            let __static: i32 = 6;
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut same_name_same_type_7,

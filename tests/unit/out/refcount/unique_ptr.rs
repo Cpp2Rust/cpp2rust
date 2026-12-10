@@ -52,12 +52,20 @@ impl Pair {
 }
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     let mut x1: Option<Value<i32>> = {
-        temporary!(__tmp_0: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 0)))))
+        temporary!(__tmp_0: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(0)))
+                .as_pointer()
+                .read()),
+        )))
     };
     let mut x2: Option<Value<i32>> = {
-        temporary!(__tmp_1: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_1 = 0)))))
+        temporary!(__tmp_1: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(0)))
+                .as_pointer()
+                .read()),
+        )))
     };
     x2.as_pointer().write(1);
     {
@@ -79,12 +87,20 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     let mut x3: Option<Value<i32>> = {
-        temporary!(__tmp_3: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_3 = 10)))))
+        temporary!(__tmp_3: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_3 = Rc::new(RefCell::new(10)))
+                .as_pointer()
+                .read()),
+        )))
     };
     let mut x4: Option<Value<i32>> = {
-        temporary!(__tmp_4: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_4 = 20)))))
+        temporary!(__tmp_4: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_4 = Rc::new(RefCell::new(20)))
+                .as_pointer()
+                .read()),
+        )))
     };
     x3.as_pointer()
         .write(((x3.as_pointer().read()) + (x4.as_pointer().read())));
@@ -239,8 +255,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut x: Option<Value<i32>> = {
-        temporary!(__tmp_5: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_5 = 0)))))
+        temporary!(__tmp_5: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_5 = Rc::new(RefCell::new(0)))
+                .as_pointer()
+                .read()),
+        )))
     };
     let safe_ptr: Value<Option<Value<SafePointer>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(SafePointer {

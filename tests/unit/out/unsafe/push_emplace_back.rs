@@ -454,7 +454,7 @@ pub unsafe fn emplace_plain_15(mut v: *mut CxxVector<Plain>) {
 pub static mut all_counted_16: std::cell::LazyCell<*mut CxxVector<Counted>> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = std::ptr::null_mut();
+            let __static: *mut CxxVector<Counted> = std::ptr::null_mut();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut all_counted_16,

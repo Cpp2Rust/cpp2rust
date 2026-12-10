@@ -13,7 +13,7 @@ pub fn foo_0() -> i32 {
 }
 thread_local!(
     static static_i_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(static_i_1.with(Value::clone).as_pointer())
         });
@@ -22,7 +22,7 @@ thread_local!(
 );
 thread_local!(
     static static_f_2: Value<f32> = {
-        let __static = Rc::new(RefCell::new(0_f32));
+        let __static: Value<f32> = Rc::new(RefCell::new(0_f32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(static_f_2.with(Value::clone).as_pointer())
         });
@@ -31,7 +31,7 @@ thread_local!(
 );
 thread_local!(
     static static_b_3: Value<bool> = {
-        let __static = Rc::new(RefCell::new(false));
+        let __static: Value<bool> = Rc::new(RefCell::new(false));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(static_b_3.with(Value::clone).as_pointer())
         });
@@ -40,7 +40,7 @@ thread_local!(
 );
 thread_local!(
     static kX1_4: Value<i32> = {
-        let __static = Rc::new(RefCell::new(1));
+        let __static: Value<i32> = Rc::new(RefCell::new(1));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(kX1_4.with(Value::clone).as_pointer())
         });
@@ -49,7 +49,7 @@ thread_local!(
 );
 thread_local!(
     static kX2_5: Value<i32> = {
-        let __static = Rc::new(RefCell::new(2));
+        let __static: Value<i32> = Rc::new(RefCell::new(2));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(kX2_5.with(Value::clone).as_pointer())
         });
@@ -68,7 +68,7 @@ pub fn from_local_class_6() -> i32 {
 }
 thread_local!(
     static x_7: Value<i32> = {
-        let __static = Rc::new(RefCell::new(3));
+        let __static: Value<i32> = Rc::new(RefCell::new(3));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(x_7.with(Value::clone).as_pointer())
         });

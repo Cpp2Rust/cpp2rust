@@ -266,12 +266,12 @@ operators!(
         {
             temporary!(__tmp_17: table28_result_convertible_to_bool_Truth );
             table28_result_convertible_to_bool_Truth::to_bool(
-                &(*temporary!(
+                &(*(temporary!(
                     __tmp_17 = table28_result_convertible_to_bool_Ticket::operator_eq(
                         &raw const (*__lhs),
                         __rhs,
                     )
-                )),
+                ))),
             )
         }
     },
@@ -306,12 +306,12 @@ operators!(
         {
             temporary!(__tmp_18: table28_result_convertible_to_bool_Truth );
             table28_result_convertible_to_bool_Truth::to_bool(
-                &(*temporary!(
+                &(*(temporary!(
                     __tmp_18 = table28_result_convertible_to_bool_Badge::operator_eq(
                         &raw const (*__lhs),
                         __rhs,
                     )
-                )),
+                ))),
             )
         }
     },
@@ -521,7 +521,7 @@ pub unsafe fn test_1() {
 }
 pub static mut less_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2))
         });
@@ -1033,12 +1033,12 @@ operators!(
         {
             temporary!(__tmp_60: table29_result_convertible_to_bool_Truth );
             table29_result_convertible_to_bool_Truth::to_bool(
-                &(*temporary!(
+                &(*(temporary!(
                     __tmp_60 = table29_result_convertible_to_bool_Priority::operator_lt(
                         &raw const (*__lhs),
                         __rhs,
                     )
-                )),
+                ))),
             )
         }
     },

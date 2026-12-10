@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut scaled_calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut scaled_calls_0,
@@ -20,7 +20,7 @@ pub static mut scaled_calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::n
 });
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 1;
+        let __static: i32 = 1;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut rate_1))
         });
@@ -52,7 +52,7 @@ pub unsafe fn test_4() {
 pub static mut next_ticket_calls_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = 0_i32;
+            let __static: i32 = 0_i32;
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut next_ticket_calls_5,
@@ -79,7 +79,7 @@ pub unsafe fn test_8() {
 }
 pub static mut step_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 100;
+        let __static: i32 = 100;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut step_9))
         });
@@ -88,7 +88,7 @@ pub static mut step_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 });
 pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 4;
+        let __static: i32 = 4;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut step_10))
         });
@@ -142,7 +142,7 @@ pub unsafe fn test_11() {
 pub static mut defaults_evaluated_12: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = 0_i32;
+            let __static: i32 = 0_i32;
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut defaults_evaluated_12,
@@ -177,7 +177,7 @@ impl Constructor<()> for p9_evaluated_each_time_called_Widget {
 }
 static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 10;
+        let __static: i32 = 10;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut base_15))
         });

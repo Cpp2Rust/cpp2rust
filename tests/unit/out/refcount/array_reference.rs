@@ -89,7 +89,7 @@ pub fn total_len_13(names: Ptr<Ptr<i8>>) -> i32 {
 }
 thread_local!(
     pub static kTable_14: Value<Box<[Box<[i32]>]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::new([
             Box::new([1, 2, 3]),
             Box::new([4, 5, 6]),
         ])));

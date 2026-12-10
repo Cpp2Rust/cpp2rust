@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub static mut g_cursor_0: std::cell::LazyCell<*mut *mut i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = std::ptr::null_mut();
+            let __static: *mut *mut i32 = std::ptr::null_mut();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_cursor_0))
             });

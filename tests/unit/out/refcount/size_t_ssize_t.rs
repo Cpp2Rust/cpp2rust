@@ -165,11 +165,19 @@ pub fn size_t_in_rules_3() {
     ));
     assert!(({ ((*m2.borrow()).len() == 2_usize) }));
     let p: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_8: i32 );
-        temporary!(__tmp_9: i32 );
+        temporary!(__tmp_8: Value<i32 >);
+        temporary!(__tmp_9: Value<i32 >);
         (
-            Rc::new(RefCell::new(((*temporary!(__tmp_8 = 1)) as u64))),
-            Rc::new(RefCell::new(((*temporary!(__tmp_9 = 2)) as u64))),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_8 = Rc::new(RefCell::new(1)))
+                    .as_pointer()
+                    .read()) as u64),
+            )),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_9 = Rc::new(RefCell::new(2)))
+                    .as_pointer()
+                    .read()) as u64),
+            )),
         )
     }));
     assert!(((({ (*p.borrow()).get_value::<0>().as_pointer() }).read()) == 1_u64));

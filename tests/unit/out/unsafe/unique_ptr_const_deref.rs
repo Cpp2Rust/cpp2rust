@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 );
         temporary!(__tmp_0: Option<Box<i32>> );
         {
-            h.val = (*temporary!(__tmp_0 = Some(Box::new((*temporary!(__tmp_1 = 10)))))).take();
+            h.val = (*(temporary!(__tmp_0 = Some(Box::new((*temporary!(__tmp_1 = 10))))))).take();
         }
     };
     write_val_1((&mut h as *mut Holder).cast_const(), 42);

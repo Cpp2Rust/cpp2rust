@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
 static mut expected_0: std::cell::LazyCell<[libc::c_char; 41]> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = [
+            let __static: [libc::c_char; 41] = [
                 (7 as libc::c_char),
                 (8 as libc::c_char),
                 (9 as libc::c_char),

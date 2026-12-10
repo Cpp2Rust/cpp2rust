@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
 }
 static mut s_8: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = true;
+        let __static: bool = true;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut s_8))
         });

@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copies_0.with(Value::clone).as_pointer())
         });
@@ -350,7 +350,7 @@ pub fn test_4() {
 }
 thread_local!(
     pub static copies_5: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copies_5.with(Value::clone).as_pointer())
         });
@@ -558,7 +558,7 @@ pub fn test_7() {
 }
 thread_local!(
     pub static copies_8: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copies_8.with(Value::clone).as_pointer())
         });

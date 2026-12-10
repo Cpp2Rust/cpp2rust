@@ -28,7 +28,7 @@ pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
     pub static side_effect_counter_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(side_effect_counter_3.with(Value::clone).as_pointer())
         });
@@ -116,9 +116,13 @@ fn main_0() -> i32 {
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: i32 );
+        temporary!(__tmp_0: Value<i32 >);
         NonCopyable {
-            value: Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 9))))),
+            value: Some(Rc::new(RefCell::new(
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(9)))
+                    .as_pointer()
+                    .read()),
+            ))),
         }
     }));
     ();

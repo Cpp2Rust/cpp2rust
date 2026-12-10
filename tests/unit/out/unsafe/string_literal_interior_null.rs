@@ -23,7 +23,7 @@ pub unsafe fn sum_bytes_0(mut buf: *const libc::c_char, mut len: u32) -> i32 {
 pub static mut g_packet_1: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = (&[
+            let __static: *const libc::c_char = (&[
                 (1 as libc::c_char),
                 (0 as libc::c_char),
                 (0 as libc::c_char),

@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static g_0: Value<CxxVector<u8>> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Constructor::constructor((__v.as_pointer()), (3_usize,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

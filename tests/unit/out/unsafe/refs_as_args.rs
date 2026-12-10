@@ -30,7 +30,7 @@ pub unsafe fn sum_1(mut a: Val, mut b: Val) -> i32 {
 }
 pub static mut stored_2: std::cell::LazyCell<*mut i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = std::ptr::null_mut();
+        let __static: *mut i32 = std::ptr::null_mut();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut stored_2))
         });

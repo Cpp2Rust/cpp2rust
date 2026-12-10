@@ -72,8 +72,8 @@ fn main_0() -> i32 {
                     let mut receiver: Ptr<CxxVector<CxxVector<i32>>> =
                         ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) });
                     {
-                        temporary!(__tmp_4: Ptr< i32 > );
-                        temporary!(__tmp_5: Ptr< i32 > );
+                        temporary!(__tmp_4: Value<Ptr< i32 > >);
+                        temporary!(__tmp_5: Value<Ptr< i32 > >);
                         {
                             let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
                                 let __v: Value<CxxVector<i32>> =
@@ -83,26 +83,32 @@ fn main_0() -> i32 {
                                     CxxVector::insert_iterators(
                                         (__v.as_pointer()).bind_lvalue(),
                                         CxxVector::end((__v.as_pointer()).bind_lvalue()),
-                                        (*temporary!(
-                                            __tmp_4 = CxxVector::data(
+                                        (temporary!(
+                                            __tmp_4 = Rc::new(RefCell::new(CxxVector::data(
                                                 (CxxVector::element(
                                                     (rows.as_pointer()).bind_lvalue(),
                                                     0_usize
                                                 ))
                                                 .bind_lvalue()
-                                            )
-                                        ))
+                                            )))
+                                        )
+                                        .as_pointer()
+                                        .read())
                                         .clone(),
-                                        (*temporary!(
-                                            __tmp_5 = CxxVector::data(
-                                                (CxxVector::element(
-                                                    (rows.as_pointer()).bind_lvalue(),
-                                                    0_usize
-                                                ))
-                                                .bind_lvalue()
-                                            )
-                                            .offset((3) as isize)
-                                        ))
+                                        (temporary!(
+                                            __tmp_5 = Rc::new(RefCell::new(
+                                                CxxVector::data(
+                                                    (CxxVector::element(
+                                                        (rows.as_pointer()).bind_lvalue(),
+                                                        0_usize
+                                                    ))
+                                                    .bind_lvalue()
+                                                )
+                                                .offset((3) as isize)
+                                            ))
+                                        )
+                                        .as_pointer()
+                                        .read())
                                         .clone(),
                                         |__dst, __src| {
                                             let (__return, (__arg0,)) = (__dst, (__src,));
@@ -121,8 +127,8 @@ fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        temporary!(__tmp_7: Ptr< i32 > );
-                        temporary!(__tmp_8: Ptr< i32 > );
+                        temporary!(__tmp_7: Value<Ptr< i32 > >);
+                        temporary!(__tmp_8: Value<Ptr< i32 > >);
                         {
                             let mut __tmp_6 =
                                 { ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) }) };
@@ -134,26 +140,32 @@ fn main_0() -> i32 {
                                     CxxVector::insert_iterators(
                                         (__v.as_pointer()).bind_lvalue(),
                                         CxxVector::end((__v.as_pointer()).bind_lvalue()),
-                                        (*temporary!(
-                                            __tmp_7 = CxxVector::data(
+                                        (temporary!(
+                                            __tmp_7 = Rc::new(RefCell::new(CxxVector::data(
                                                 (CxxVector::element(
                                                     (rows.as_pointer()).bind_lvalue(),
                                                     0_usize
                                                 ))
                                                 .bind_lvalue()
-                                            )
-                                        ))
+                                            )))
+                                        )
+                                        .as_pointer()
+                                        .read())
                                         .clone(),
-                                        (*temporary!(
-                                            __tmp_8 = CxxVector::data(
-                                                (CxxVector::element(
-                                                    (rows.as_pointer()).bind_lvalue(),
-                                                    0_usize
-                                                ))
-                                                .bind_lvalue()
-                                            )
-                                            .offset((3) as isize)
-                                        ))
+                                        (temporary!(
+                                            __tmp_8 = Rc::new(RefCell::new(
+                                                CxxVector::data(
+                                                    (CxxVector::element(
+                                                        (rows.as_pointer()).bind_lvalue(),
+                                                        0_usize
+                                                    ))
+                                                    .bind_lvalue()
+                                                )
+                                                .offset((3) as isize)
+                                            ))
+                                        )
+                                        .as_pointer()
+                                        .read())
                                         .clone(),
                                         |__dst, __src| {
                                             let (__return, (__arg0,)) = (__dst, (__src,));

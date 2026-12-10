@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: i32 );
         temporary!(__tmp_1: Option<Box<i32>> );
         {
-            f = (*temporary!(__tmp_1 = Some(Box::new((*temporary!(__tmp_2 = 9)))))).take();
+            f = (*(temporary!(__tmp_1 = Some(Box::new((*temporary!(__tmp_2 = 9))))))).take();
         }
     };
     {

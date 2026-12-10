@@ -16,7 +16,7 @@ pub struct S {
 }
 thread_local!(
     pub static s_0: Value<Ptr<S>> = {
-        let __static = Rc::new(RefCell::new(Ptr::<S>::null()));
+        let __static: Value<Ptr<S>> = Rc::new(RefCell::new(Ptr::<S>::null()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(s_0.with(Value::clone).as_pointer())
         });
@@ -25,7 +25,7 @@ thread_local!(
 );
 thread_local!(
     pub static file_1: Value<Ptr<CFile>> = {
-        let __static = Rc::new(RefCell::new(Ptr::null()));
+        let __static: Value<Ptr<CFile>> = Rc::new(RefCell::new(Ptr::null()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(file_1.with(Value::clone).as_pointer())
         });
@@ -34,7 +34,7 @@ thread_local!(
 );
 thread_local!(
     pub static size_2: Value<usize> = {
-        let __static = Rc::new(RefCell::new(0_usize));
+        let __static: Value<usize> = Rc::new(RefCell::new(0_usize));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(size_2.with(Value::clone).as_pointer())
         });

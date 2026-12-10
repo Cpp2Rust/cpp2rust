@@ -11,7 +11,7 @@ pub const E_A: E = 0;
 pub const E_B: E = 1;
 thread_local!(
     pub static global_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new((((E_A as i32) != (E_B as i32)) as i32)));
+        let __static: Value<i32> = Rc::new(RefCell::new((((E_A as i32) != (E_B as i32)) as i32)));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_0.with(Value::clone).as_pointer())
         });

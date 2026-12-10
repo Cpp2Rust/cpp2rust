@@ -142,7 +142,7 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static items_4: Value<Box<[Ptr<i8>]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
             Ptr::<i8>::from_string_literal(b"a"),
             Ptr::<i8>::from_string_literal(b"b"),
             Ptr::<i8>::from_string_literal(b"c"),

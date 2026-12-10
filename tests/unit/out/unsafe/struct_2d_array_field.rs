@@ -15,7 +15,7 @@ pub struct table {
 }
 pub static mut T1_0: std::cell::LazyCell<table> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = table {
+        let __static: table = table {
             rows: [std::mem::transmute(*b"alpha\0\0\0\0\0"), [0; 10], [0; 10]],
             count: 1_usize,
         };
@@ -27,7 +27,7 @@ pub static mut T1_0: std::cell::LazyCell<table> = std::cell::LazyCell::new(|| un
 });
 pub static mut T2_1: std::cell::LazyCell<table> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = table {
+        let __static: table = table {
             rows: [
                 std::mem::transmute(*b"alpha\0\0\0\0\0"),
                 std::mem::transmute(*b"beta\0\0\0\0\0\0"),

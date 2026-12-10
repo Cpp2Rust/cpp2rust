@@ -17,7 +17,7 @@ pub struct Entry {
 }
 pub static mut single_entry_0: std::cell::LazyCell<Entry> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = Entry {
+        let __static: Entry = Entry {
             name: c"alone".as_ptr(),
             p: std::ptr::null_mut(),
         };
@@ -31,7 +31,7 @@ pub static mut single_entry_0: std::cell::LazyCell<Entry> = std::cell::LazyCell:
 });
 pub static mut entries_1: std::cell::LazyCell<[Entry; 2]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [
+        let __static: [Entry; 2] = [
             Entry {
                 name: c"first".as_ptr(),
                 p: std::ptr::null_mut(),
@@ -50,7 +50,7 @@ pub static mut entries_1: std::cell::LazyCell<[Entry; 2]> = std::cell::LazyCell:
 pub static mut arr_of_pointers_2: std::cell::LazyCell<[*mut libc::c_char; 3]> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = [
+            let __static: [*mut libc::c_char; 3] = [
                 std::ptr::null_mut(),
                 std::ptr::null_mut(),
                 std::ptr::null_mut(),

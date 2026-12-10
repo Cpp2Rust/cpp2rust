@@ -37,7 +37,7 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static expected_0: Value<Box<[i8]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
             7_i8,
             8_i8,
             9_i8,

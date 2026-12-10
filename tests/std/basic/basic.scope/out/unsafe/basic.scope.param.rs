@@ -42,7 +42,7 @@ pub unsafe fn test_0() {
 }
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 3;
+        let __static: i32 = 3;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut rate_1))
         });

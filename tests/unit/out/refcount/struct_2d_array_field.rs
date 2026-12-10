@@ -18,7 +18,7 @@ pub struct table {
 }
 thread_local!(
     pub static T1_0: Value<table> = {
-        let __static = Rc::new(RefCell::new(table {
+        let __static: Value<table> = Rc::new(RefCell::new(table {
             rows: Box::new([
                 i8::array_from_literal(b"alpha\0\0\0\0\0"),
                 Box::new([0; 10]),
@@ -34,7 +34,7 @@ thread_local!(
 );
 thread_local!(
     pub static T2_1: Value<table> = {
-        let __static = Rc::new(RefCell::new(table {
+        let __static: Value<table> = Rc::new(RefCell::new(table {
             rows: Box::new([
                 i8::array_from_literal(b"alpha\0\0\0\0\0"),
                 i8::array_from_literal(b"beta\0\0\0\0\0\0"),

@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static total_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(total_0.with(Value::clone).as_pointer())
         });
@@ -28,7 +28,7 @@ impl S {
 }
 thread_local!(
     pub static a_1: Value<S> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<S> = Rc::new(RefCell::new({
             let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             S::constructor_1(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -41,7 +41,7 @@ thread_local!(
 );
 thread_local!(
     pub static b_2: Value<S> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<S> = Rc::new(RefCell::new({
             let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             S::constructor_1(__v.as_pointer(), 10);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

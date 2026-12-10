@@ -12,7 +12,7 @@ pub unsafe fn next_0() -> i32 {
 }
 static mut counter_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut counter_1))
         });
@@ -24,7 +24,7 @@ pub unsafe fn marker_2(mut tag: u8) -> u8 {
 }
 pub static mut signature_3: std::cell::LazyCell<[u8; 3]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [marker_2(1_u8), 4_u8, (('B' as libc::c_char) as u8)];
+        let __static: [u8; 3] = [marker_2(1_u8), 4_u8, (('B' as libc::c_char) as u8)];
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut signature_3))
         });
@@ -33,7 +33,7 @@ pub static mut signature_3: std::cell::LazyCell<[u8; 3]> = std::cell::LazyCell::
 });
 pub static mut single_4: std::cell::LazyCell<u8> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = marker_2(2_u8);
+        let __static: u8 = marker_2(2_u8);
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut single_4))
         });
@@ -42,7 +42,7 @@ pub static mut single_4: std::cell::LazyCell<u8> = std::cell::LazyCell::new(|| u
 });
 pub static mut from_call_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = next_0();
+        let __static: i32 = next_0();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5))
         });
@@ -51,7 +51,7 @@ pub static mut from_call_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 });
 pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = ((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) + (1));
+        let __static: i32 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) + (1));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut depends_on_call_6,
@@ -84,7 +84,7 @@ impl Default for Ctor {
 }
 pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = <Ctor>::default();
+        let __static: Ctor = <Ctor>::default();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut default_ctor_7,
@@ -95,7 +95,7 @@ pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::
 });
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: Ctor = {
             let mut __v: Ctor = ZeroInitialization::zero_init();
             Ctor::constructor_2(&raw mut __v, 7);
             __v
@@ -109,7 +109,7 @@ pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(
 pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = std::slice::from_raw_parts(
+            let __static: Vec<libc::c_char> = std::slice::from_raw_parts(
                 c"abc".as_ptr(),
                 (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
             )
@@ -122,7 +122,7 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
     });
 pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: Ctor = {
             let mut __v: Ctor = ZeroInitialization::zero_init();
             Ctor::constructor_2(&raw mut __v, 5);
             __v
@@ -142,7 +142,7 @@ pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell
 pub struct Holder {}
 pub static mut member_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = next_0();
+        let __static: i32 = next_0();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut member_10))
         });
@@ -155,7 +155,7 @@ pub unsafe fn local_static_12() -> i32 {
 }
 static mut once_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = next_0();
+        let __static: i32 = next_0();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut once_13))
         });
@@ -164,7 +164,7 @@ static mut once_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
 });
 static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: Ctor = {
             let mut __v: Ctor = ZeroInitialization::zero_init();
             Ctor::constructor_2(&raw mut __v, 3);
             __v
@@ -198,7 +198,7 @@ impl Default for Singleton {
 }
 static mut s_15: std::cell::LazyCell<Singleton> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = <Singleton>::default();
+        let __static: Singleton = <Singleton>::default();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut s_15))
         });

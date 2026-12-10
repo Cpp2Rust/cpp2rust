@@ -79,8 +79,13 @@ fn main_0() -> i32 {
         val: Point { x: 4 },
     }));
     {
-        temporary!(__tmp_0: Point );
-        assert!(({ (*temporary!(__tmp_0 = ({ Box_Point_::get(p.as_pointer(),) }))).x } == 4))
+        temporary!(__tmp_0: Value<Point >);
+        assert!(
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(({ Box_Point_::get(p.as_pointer(),) }))))
+                .as_pointer()
+                .with(|__s| __s.x)
+                == 4)
+        )
     };
     let d: Value<Deduced_int_> = Rc::new(RefCell::new(Deduced_int_ { val: 5 }));
     assert!((({ Deduced_int_::twice(d.as_pointer(),) }) == 10));
@@ -88,8 +93,15 @@ fn main_0() -> i32 {
         val: Point { x: 6 },
     }));
     {
-        temporary!(__tmp_1: Point );
-        assert!(({ (*temporary!(__tmp_1 = ({ Deduced_Point_::get(dp.as_pointer(),) }))).x } == 6))
+        temporary!(__tmp_1: Value<Point >);
+        assert!(
+            (temporary!(
+                __tmp_1 = Rc::new(RefCell::new(({ Deduced_Point_::get(dp.as_pointer(),) })))
+            )
+            .as_pointer()
+            .with(|__s| __s.x)
+                == 6)
+        )
     };
     return 0;
 }

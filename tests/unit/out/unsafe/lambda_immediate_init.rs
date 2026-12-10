@@ -47,7 +47,7 @@ impl Default for S {
 }
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: i32 = {
             temporary!(__tmp_1: FnPtr<fn() -> i32 > );
             (*temporary!(
                 __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {

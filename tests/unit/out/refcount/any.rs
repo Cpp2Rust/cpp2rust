@@ -29,14 +29,18 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: i32 );
-        temporary!(__tmp_1: i32 );
+        temporary!(__tmp_0: Value<i32 >);
+        temporary!(__tmp_1: Value<i32 >);
         Some(Rc::new(RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(
                 __v.as_pointer(),
-                (*temporary!(__tmp_0 = 3)),
-                (*temporary!(__tmp_1 = 4)),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(3)))
+                    .as_pointer()
+                    .read()),
+                (temporary!(__tmp_1 = Rc::new(RefCell::new(4)))
+                    .as_pointer()
+                    .read()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))
@@ -75,16 +79,20 @@ fn main_0() -> i32 {
         .is_null()
     );
     let q: Ptr<Point> = {
-        temporary!(__tmp_4: i32 );
-        temporary!(__tmp_5: i32 );
+        temporary!(__tmp_4: Value<i32 >);
+        temporary!(__tmp_5: Value<i32 >);
         {
             let mut __tmp_6 = {
                 {
                     let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Point::constructor_1(
                         __v.as_pointer(),
-                        (*temporary!(__tmp_4 = 5)),
-                        (*temporary!(__tmp_5 = 6)),
+                        (temporary!(__tmp_4 = Rc::new(RefCell::new(5)))
+                            .as_pointer()
+                            .read()),
+                        (temporary!(__tmp_5 = Rc::new(RefCell::new(6)))
+                            .as_pointer()
+                            .read()),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
@@ -114,8 +122,12 @@ fn main_0() -> i32 {
             == 6)
     );
     let b: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_8: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_8 = 7)))))
+        temporary!(__tmp_8: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_8 = Rc::new(RefCell::new(7)))
+                .as_pointer()
+                .read()),
+        )))
     }));
     assert!(
         (({

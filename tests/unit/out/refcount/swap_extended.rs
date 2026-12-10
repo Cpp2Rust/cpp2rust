@@ -67,8 +67,12 @@ fn main_0() -> i32 {
     let mut k: Ptr<i32> = j.as_pointer();
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
     let mut l: Option<Value<i32>> = {
-        temporary!(__tmp_0: i32 );
-        Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 11)))))
+        temporary!(__tmp_0: Value<i32 >);
+        Some(Rc::new(RefCell::new(
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(11)))
+                .as_pointer()
+                .read()),
+        )))
     };
     let mut m: Ptr<i32> = l.as_pointer();
     write!(libcc2rs::cout(), "{:}\n", (m.read()),);

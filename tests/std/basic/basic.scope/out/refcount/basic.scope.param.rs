@@ -44,7 +44,7 @@ pub fn test_0() {
 }
 thread_local!(
     pub static rate_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(3));
+        let __static: Value<i32> = Rc::new(RefCell::new(3));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(rate_1.with(Value::clone).as_pointer())
         });

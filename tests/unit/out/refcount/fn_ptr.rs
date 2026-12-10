@@ -45,7 +45,7 @@ impl HashHolder_unsigned_long__ptr__bool__ {
 }
 thread_local!(
     pub static total_7: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(total_7.with(Value::clone).as_pointer())
         });

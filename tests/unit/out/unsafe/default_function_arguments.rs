@@ -33,7 +33,7 @@ impl Constructor<()> for Bar {
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut counter_2))
         });
@@ -51,7 +51,7 @@ pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
 }
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: Bar = {
             let mut __v: Bar = ZeroInitialization::zero_init();
             Bar::constructor_1(&raw mut __v, 9);
             __v

@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static scaled_calls_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(scaled_calls_0.with(Value::clone).as_pointer())
         });
@@ -17,7 +17,7 @@ thread_local!(
 );
 thread_local!(
     pub static rate_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(1));
+        let __static: Value<i32> = Rc::new(RefCell::new(1));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(rate_1.with(Value::clone).as_pointer())
         });
@@ -44,7 +44,7 @@ pub fn test_4() {
 }
 thread_local!(
     pub static next_ticket_calls_5: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(next_ticket_calls_5.with(Value::clone).as_pointer())
         });
@@ -68,7 +68,7 @@ pub fn test_8() {
 }
 thread_local!(
     pub static step_9: Value<i32> = {
-        let __static = Rc::new(RefCell::new(100));
+        let __static: Value<i32> = Rc::new(RefCell::new(100));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(step_9.with(Value::clone).as_pointer())
         });
@@ -77,7 +77,7 @@ thread_local!(
 );
 thread_local!(
     pub static step_10: Value<i32> = {
-        let __static = Rc::new(RefCell::new(4));
+        let __static: Value<i32> = Rc::new(RefCell::new(4));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(step_10.with(Value::clone).as_pointer())
         });
@@ -139,7 +139,7 @@ pub fn test_11() {
 }
 thread_local!(
     pub static defaults_evaluated_12: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(defaults_evaluated_12.with(Value::clone).as_pointer())
         });
@@ -173,7 +173,7 @@ impl Constructor<()> for p9_evaluated_each_time_called_Widget {
 }
 thread_local!(
     static base_15: Value<i32> = {
-        let __static = Rc::new(RefCell::new(10));
+        let __static: Value<i32> = Rc::new(RefCell::new(10));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(base_15.with(Value::clone).as_pointer())
         });

@@ -23,7 +23,7 @@ pub struct Outer {
 }
 pub static mut alpha_0: std::cell::LazyCell<Inner> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = Inner { value: 1 };
+        let __static: Inner = Inner { value: 1 };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut alpha_0))
         });
@@ -32,7 +32,7 @@ pub static mut alpha_0: std::cell::LazyCell<Inner> = std::cell::LazyCell::new(||
 });
 pub static mut beta_1: std::cell::LazyCell<Inner> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = Inner { value: 2 };
+        let __static: Inner = Inner { value: 2 };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut beta_1))
         });
@@ -41,7 +41,7 @@ pub static mut beta_1: std::cell::LazyCell<Inner> = std::cell::LazyCell::new(|| 
 });
 pub static mut shared_2: std::cell::LazyCell<Inner> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = Inner { value: 42 };
+        let __static: Inner = Inner { value: 42 };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut shared_2))
         });
@@ -51,7 +51,7 @@ pub static mut shared_2: std::cell::LazyCell<Inner> = std::cell::LazyCell::new(|
 pub static mut items_3: std::cell::LazyCell<[*mut Inner; 2]> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = [
+            let __static: [*mut Inner; 2] = [
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alpha_0)) as *mut Inner),
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut beta_1)) as *mut Inner),
             ];
@@ -63,7 +63,7 @@ pub static mut items_3: std::cell::LazyCell<[*mut Inner; 2]> =
     });
 pub static mut obj_4: std::cell::LazyCell<Outer> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = Outer {
+        let __static: Outer = Outer {
             p: (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_2)) as *mut Inner),
         };
         libcc2rs::register_static_destructor(|| {
@@ -96,7 +96,7 @@ unsafe fn main_0() -> i32 {
 }
 static mut cache_5: std::cell::LazyCell<[*mut Inner; 2]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [
+        let __static: [*mut Inner; 2] = [
             (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alpha_0)) as *mut Inner),
             (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut beta_1)) as *mut Inner),
         ];

@@ -35,7 +35,8 @@ pub struct p6_2_zero_initialized_padding_HoldsPadded {
 pub static mut static_padded_0: std::cell::LazyCell<p6_2_zero_initialized_padding_Padded> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = <p6_2_zero_initialized_padding_Padded>::default();
+            let __static: p6_2_zero_initialized_padding_Padded =
+                <p6_2_zero_initialized_padding_Padded>::default();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut static_padded_0,
@@ -47,7 +48,8 @@ pub static mut static_padded_0: std::cell::LazyCell<p6_2_zero_initialized_paddin
 pub static mut static_tail_padded_1: std::cell::LazyCell<p6_2_zero_initialized_padding_TailPadded> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = <p6_2_zero_initialized_padding_TailPadded>::default();
+            let __static: p6_2_zero_initialized_padding_TailPadded =
+                <p6_2_zero_initialized_padding_TailPadded>::default();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut static_tail_padded_1,
@@ -60,7 +62,8 @@ pub static mut static_holds_padded_2: std::cell::LazyCell<
     p6_2_zero_initialized_padding_HoldsPadded,
 > = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = <p6_2_zero_initialized_padding_HoldsPadded>::default();
+        let __static: p6_2_zero_initialized_padding_HoldsPadded =
+            <p6_2_zero_initialized_padding_HoldsPadded>::default();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut static_holds_padded_2,
@@ -73,7 +76,8 @@ pub static mut static_padded_array_3: std::cell::LazyCell<
     [p6_2_zero_initialized_padding_Padded; 2],
 > = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [<p6_2_zero_initialized_padding_Padded>::default(); 2];
+        let __static: [p6_2_zero_initialized_padding_Padded; 2] =
+            [<p6_2_zero_initialized_padding_Padded>::default(); 2];
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut static_padded_array_3,

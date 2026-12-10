@@ -41,7 +41,7 @@ pub struct p6_2_zero_initialized_padding_HoldsPadded {
 }
 thread_local!(
     pub static static_padded_0: Value<p6_2_zero_initialized_padding_Padded> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(RefCell::new(
             <p6_2_zero_initialized_padding_Padded>::default(),
         ));
         libcc2rs::register_static_destructor(|| {
@@ -52,7 +52,7 @@ thread_local!(
 );
 thread_local!(
     pub static static_tail_padded_1: Value<p6_2_zero_initialized_padding_TailPadded> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<p6_2_zero_initialized_padding_TailPadded> = Rc::new(RefCell::new(
             <p6_2_zero_initialized_padding_TailPadded>::default(),
         ));
         libcc2rs::register_static_destructor(|| {
@@ -63,7 +63,7 @@ thread_local!(
 );
 thread_local!(
     pub static static_holds_padded_2: Value<p6_2_zero_initialized_padding_HoldsPadded> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<p6_2_zero_initialized_padding_HoldsPadded> = Rc::new(RefCell::new(
             <p6_2_zero_initialized_padding_HoldsPadded>::default(),
         ));
         libcc2rs::register_static_destructor(|| {
@@ -74,7 +74,7 @@ thread_local!(
 );
 thread_local!(
     pub static static_padded_array_3: Value<Box<[p6_2_zero_initialized_padding_Padded]>> = {
-        let __static = Rc::new(RefCell::new(
+        let __static: Value<Box<[p6_2_zero_initialized_padding_Padded]>> = Rc::new(RefCell::new(
             (0..2)
                 .map(|_| <p6_2_zero_initialized_padding_Padded>::default())
                 .collect::<Box<[p6_2_zero_initialized_padding_Padded]>>(),

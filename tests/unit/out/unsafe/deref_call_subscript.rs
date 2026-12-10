@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: CxxVector<u8> = {
             let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
             Constructor::constructor((&raw mut __v), (3_usize,));
             __v

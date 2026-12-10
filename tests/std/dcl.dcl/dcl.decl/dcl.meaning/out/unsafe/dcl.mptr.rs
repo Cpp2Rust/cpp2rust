@@ -88,7 +88,7 @@ pub unsafe fn test_1() {
 }
 pub static mut pm_2: std::cell::LazyCell<DataMemberPointer> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = DataMemberPointer::null();
+        let __static: DataMemberPointer = DataMemberPointer::null();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut pm_2))
         });

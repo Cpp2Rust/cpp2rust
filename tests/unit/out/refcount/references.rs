@@ -31,7 +31,7 @@ pub struct Nested {
 }
 thread_local!(
     pub static calls_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(calls_0.with(Value::clone).as_pointer())
         });
@@ -76,10 +76,12 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
     .offset((1) as isize);
     temporary!(__tmp_3: Value<i32 >);
     let chosen: Ptr<i32> = {
-        temporary!(__tmp_4: Pair );
+        temporary!(__tmp_4: Value<Pair >);
         temporary!(
             __tmp_3 = Rc::new(RefCell::new(if c {
-                { (*temporary!(__tmp_4 = ({ make_pair_1() }))).x }
+                temporary!(__tmp_4 = Rc::new(RefCell::new(({ make_pair_1() }))))
+                    .as_pointer()
+                    .with(|__s| __s.x)
             } else {
                 v
             }))
@@ -110,7 +112,7 @@ pub fn extended_temporaries_4(mut c: bool, mut v: i32) {
 }
 thread_local!(
     static __tmp_7: Value<Pair> = {
-        let __static = Rc::new(RefCell::new(({ make_pair_1() })));
+        let __static: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(__tmp_7.with(Value::clone).as_pointer())
         });
@@ -121,7 +123,7 @@ thread_local!(
 );
 thread_local!(
     static __tmp_8: Value<Pair> = {
-        let __static = Rc::new(RefCell::new(({ make_pair_1() })));
+        let __static: Value<Pair> = Rc::new(RefCell::new(({ make_pair_1() })));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(__tmp_8.with(Value::clone).as_pointer())
         });

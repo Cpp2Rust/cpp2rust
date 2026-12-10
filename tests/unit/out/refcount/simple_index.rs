@@ -27,10 +27,18 @@ fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_2: Ptr<bool> );
+        temporary!(__tmp_2: Value<Ptr<bool> >);
         assert!(
-            (*temporary!(__tmp_2 = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)))
-                .read()
+            (*temporary!(
+                __tmp_2 = Rc::new(RefCell::new(CxxVector::element(
+                    (v.as_pointer()).bind_lvalue(),
+                    0_usize
+                )))
+            )
+            .as_pointer()
+            .upgrade()
+            .deref())
+            .read()
         )
     };
     let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);

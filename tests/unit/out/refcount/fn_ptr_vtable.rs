@@ -23,7 +23,7 @@ pub struct Vtable {
 }
 thread_local!(
     pub static storage_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0_i32));
+        let __static: Value<i32> = Rc::new(RefCell::new(0_i32));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(storage_0.with(Value::clone).as_pointer())
         });

@@ -157,10 +157,14 @@ pub fn test_1() {
 }
 pub fn test_2() {
     let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new({
-        temporary!(__tmp_2: i32 );
+        temporary!(__tmp_2: Value<i32 >);
         (
             Rc::new(RefCell::new(1)),
-            Rc::new(RefCell::new(((*temporary!(__tmp_2 = 2)) as i16))),
+            Rc::new(RefCell::new(
+                ((temporary!(__tmp_2 = Rc::new(RefCell::new(2)))
+                    .as_pointer()
+                    .read()) as i16),
+            )),
         )
     }));
     object!(converted, (Value<i64>, Value<i32>), |converted| {

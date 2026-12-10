@@ -33,7 +33,7 @@ pub unsafe fn func_7(mut x1: f64, mut x2: i32, mut x3: f64) -> i32 {
 }
 pub static mut half_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = ((1) / (2));
+        let __static: i32 = ((1) / (2));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut half_8))
         });
@@ -42,7 +42,7 @@ pub static mut half_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 });
 pub static mut half_9: std::cell::LazyCell<f64> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = ((1_f64) / (2_f64));
+        let __static: f64 = ((1_f64) / (2_f64));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut half_9))
         });
@@ -51,7 +51,7 @@ pub static mut half_9: std::cell::LazyCell<f64> = std::cell::LazyCell::new(|| un
 });
 pub static mut half_10: std::cell::LazyCell<*mut i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = std::ptr::null_mut();
+        let __static: *mut i32 = std::ptr::null_mut();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut half_10))
         });

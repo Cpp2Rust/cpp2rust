@@ -44,7 +44,7 @@ impl Default for Counted {
 }
 thread_local!(
     pub static drops_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(drops_0.with(Value::clone).as_pointer())
         });
@@ -103,13 +103,13 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
-        temporary!(__tmp_1: FnPtr<fn(Ptr< Counted > ,)> );
+        temporary!(__tmp_1: Value<FnPtr<fn(Ptr< Counted > ,)> >);
         temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(
             __tmp_0,
             ({
                 (*temporary!(
-                    __tmp_1 = lambda!(
+                    __tmp_1 = Rc::new(RefCell::new(lambda!(
                         {
                             let c: Value<Counted> = Rc::new(RefCell::new({
                                 let __v: Value<Counted> =
@@ -128,8 +128,11 @@ fn main_0() -> i32 {
                             );
                             return;
                         }
-                    )
-                ))
+                    )))
+                )
+                .as_pointer()
+                .upgrade()
+                .deref())
                 .call(__tmp_0.as_pointer())
             })
         )

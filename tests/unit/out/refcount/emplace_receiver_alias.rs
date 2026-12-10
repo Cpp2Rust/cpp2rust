@@ -57,8 +57,8 @@ fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut alias: Ptr<CxxVector<CxxVector<i32>>> = (rows.as_pointer());
     {
-        temporary!(__tmp_5: Ptr< i32 > );
-        temporary!(__tmp_6: Ptr< i32 > );
+        temporary!(__tmp_5: Value<Ptr< i32 > >);
+        temporary!(__tmp_6: Value<Ptr< i32 > >);
         {
             let mut __tmp_4 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
             let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
@@ -69,20 +69,26 @@ fn main_0() -> i32 {
                     CxxVector::insert_iterators(
                         (__v.as_pointer()).bind_lvalue(),
                         CxxVector::end((__v.as_pointer()).bind_lvalue()),
-                        (*temporary!(
-                            __tmp_5 = CxxVector::data(
+                        (temporary!(
+                            __tmp_5 = Rc::new(RefCell::new(CxxVector::data(
                                 (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
                                     .bind_lvalue()
-                            )
-                        ))
+                            )))
+                        )
+                        .as_pointer()
+                        .read())
                         .clone(),
-                        (*temporary!(
-                            __tmp_6 = CxxVector::data(
-                                (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
-                                    .bind_lvalue()
-                            )
-                            .offset((3) as isize)
-                        ))
+                        (temporary!(
+                            __tmp_6 = Rc::new(RefCell::new(
+                                CxxVector::data(
+                                    (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
+                                        .bind_lvalue()
+                                )
+                                .offset((3) as isize)
+                            ))
+                        )
+                        .as_pointer()
+                        .read())
                         .clone(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));

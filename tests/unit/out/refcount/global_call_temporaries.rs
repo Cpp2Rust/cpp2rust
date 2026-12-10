@@ -11,7 +11,7 @@ pub fn read_0(value: Ptr<i32>) -> i32 {
 }
 thread_local!(
     pub static selected_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_0: Value<i32 >);
             temporary!(__tmp_1: Value<i32 >);
             ({
@@ -39,7 +39,7 @@ thread_local!(
 );
 thread_local!(
     pub static x_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(x_2.with(Value::clone).as_pointer())
         });
@@ -48,7 +48,7 @@ thread_local!(
 );
 thread_local!(
     pub static y_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(y_3.with(Value::clone).as_pointer())
         });
@@ -57,7 +57,7 @@ thread_local!(
 );
 thread_local!(
     pub static assigned_4: Value<i32> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_2: Value<i32 >);
             temporary!(__tmp_3: Value<i32 >);
             ({
@@ -88,7 +88,7 @@ thread_local!(
 );
 thread_local!(
     pub static accumulated_5: Value<i32> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_4: Value<i32 >);
             temporary!(__tmp_5: Value<i32 >);
             ({
@@ -119,7 +119,7 @@ thread_local!(
 );
 thread_local!(
     pub static call_assigned_6: Value<i32> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_6: Value<i32 >);
             ({
                 let __rhs = ({
@@ -155,7 +155,7 @@ pub fn read_record_8(value: Ptr<Item>) -> i32 {
 }
 thread_local!(
     pub static aggregate_selected_9: Value<i32> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_8: Value<i32 >);
             temporary!(__tmp_9: Value<i32 >);
             temporary!(__tmp_7: Value<Box<[ i32 ]> > );
@@ -208,7 +208,7 @@ thread_local!(
 );
 thread_local!(
     pub static left_10: Value<u64> = {
-        let __static = Rc::new(RefCell::new(3_u64));
+        let __static: Value<u64> = Rc::new(RefCell::new(3_u64));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(left_10.with(Value::clone).as_pointer())
         });
@@ -217,7 +217,7 @@ thread_local!(
 );
 thread_local!(
     pub static right_11: Value<usize> = {
-        let __static = Rc::new(RefCell::new(7_usize));
+        let __static: Value<usize> = Rc::new(RefCell::new(7_usize));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(right_11.with(Value::clone).as_pointer())
         });
@@ -228,7 +228,7 @@ thread_local!(
     pub static mapped_selected_12: Value<usize> = {
         temporary!(__tmp_13: Value<u64 >);
         {
-            let __static = Rc::new(RefCell::new(
+            let __static: Value<usize> = Rc::new(RefCell::new(
                 (({
                     temporary!(
                         __tmp_13 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
@@ -258,7 +258,7 @@ thread_local!(
     static value_14: Value<usize> = {
         temporary!(__tmp_14: Value<u64 >);
         {
-            let __static = Rc::new(RefCell::new(
+            let __static: Value<usize> = Rc::new(RefCell::new(
                 (({
                     temporary!(
                         __tmp_14 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
@@ -298,7 +298,7 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static aggregate_static_15: Value<i32> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<i32> = Rc::new(RefCell::new({
             temporary!(__tmp_17: Value<i32 >);
             temporary!(__tmp_19: Value<i32 >);
             temporary!(__tmp_15: Value<Box<[ i32 ]> > );

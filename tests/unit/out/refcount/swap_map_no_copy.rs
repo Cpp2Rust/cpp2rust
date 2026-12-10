@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copies_0.with(Value::clone).as_pointer())
         });
@@ -132,7 +132,7 @@ impl Default for Arrays {
 }
 thread_local!(
     pub static copy_only_copies_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copy_only_copies_1.with(Value::clone).as_pointer())
         });
@@ -141,7 +141,7 @@ thread_local!(
 );
 thread_local!(
     pub static copy_only_dtors_2: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(copy_only_dtors_2.with(Value::clone).as_pointer())
         });
@@ -203,7 +203,7 @@ pub struct CopyOnlyPair {
 impl CopyOnlyPair {}
 thread_local!(
     pub static moves_3: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(moves_3.with(Value::clone).as_pointer())
         });
@@ -212,7 +212,7 @@ thread_local!(
 );
 thread_local!(
     pub static move_assigns_4: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(move_assigns_4.with(Value::clone).as_pointer())
         });
@@ -221,7 +221,7 @@ thread_local!(
 );
 thread_local!(
     pub static moved_dtors_5: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(moved_dtors_5.with(Value::clone).as_pointer())
         });
@@ -518,11 +518,16 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
-        temporary!(__tmp_23: i32 );
+        temporary!(__tmp_23: Value<i32 >);
         {
             let __init: Value<Tracked> = Rc::new(RefCell::new({
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), (*temporary!(__tmp_23 = 4)));
+                Tracked::constructor_2(
+                    __v.as_pointer(),
+                    (temporary!(__tmp_23 = Rc::new(RefCell::new(4)))
+                        .as_pointer()
+                        .read()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             object!(@guard __init);
@@ -533,11 +538,16 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_24: i32 );
+        temporary!(__tmp_24: Value<i32 >);
         {
             let __init: Value<Tracked> = Rc::new(RefCell::new({
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), (*temporary!(__tmp_24 = 5)));
+                Tracked::constructor_2(
+                    __v.as_pointer(),
+                    (temporary!(__tmp_24 = Rc::new(RefCell::new(5)))
+                        .as_pointer()
+                        .read()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             object!(@guard __init);
@@ -626,11 +636,16 @@ fn main_0() -> i32 {
         Constructor::constructor((grid.clone()), (2_usize,))
     });
     {
-        temporary!(__tmp_25: i32 );
+        temporary!(__tmp_25: Value<i32 >);
         {
             let __init: Value<Tracked> = Rc::new(RefCell::new({
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), (*temporary!(__tmp_25 = 1)));
+                Tracked::constructor_2(
+                    __v.as_pointer(),
+                    (temporary!(__tmp_25 = Rc::new(RefCell::new(1)))
+                        .as_pointer()
+                        .read()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             object!(@guard __init);
@@ -641,11 +656,16 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_26: i32 );
+        temporary!(__tmp_26: Value<i32 >);
         {
             let __init: Value<Tracked> = Rc::new(RefCell::new({
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), (*temporary!(__tmp_26 = 2)));
+                Tracked::constructor_2(
+                    __v.as_pointer(),
+                    (temporary!(__tmp_26 = Rc::new(RefCell::new(2)))
+                        .as_pointer()
+                        .read()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             object!(@guard __init);
@@ -656,11 +676,16 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_27: i32 );
+        temporary!(__tmp_27: Value<i32 >);
         {
             let __init: Value<Tracked> = Rc::new(RefCell::new({
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), (*temporary!(__tmp_27 = 3)));
+                Tracked::constructor_2(
+                    __v.as_pointer(),
+                    (temporary!(__tmp_27 = Rc::new(RefCell::new(3)))
+                        .as_pointer()
+                        .read()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             object!(@guard __init);
@@ -871,15 +896,23 @@ fn main_0() -> i32 {
     assert!(({ swapped_once_6() }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let o1: Value<Owner> = Rc::new(RefCell::new({
-        temporary!(__tmp_38: i32 );
+        temporary!(__tmp_38: Value<i32 >);
         Owner {
-            p: Some(Rc::new(RefCell::new((*temporary!(__tmp_38 = 1))))),
+            p: Some(Rc::new(RefCell::new(
+                (temporary!(__tmp_38 = Rc::new(RefCell::new(1)))
+                    .as_pointer()
+                    .read()),
+            ))),
         }
     }));
     let o2: Value<Owner> = Rc::new(RefCell::new({
-        temporary!(__tmp_39: i32 );
+        temporary!(__tmp_39: Value<i32 >);
         Owner {
-            p: Some(Rc::new(RefCell::new((*temporary!(__tmp_39 = 2))))),
+            p: Some(Rc::new(RefCell::new(
+                (temporary!(__tmp_39 = Rc::new(RefCell::new(2)))
+                    .as_pointer()
+                    .read()),
+            ))),
         }
     }));
     Swappable::swap(

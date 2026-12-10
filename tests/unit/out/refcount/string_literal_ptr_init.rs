@@ -23,7 +23,7 @@ pub fn probe_two_0() -> i32 {
 }
 thread_local!(
     pub static table_1: Value<Box<[label]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[label]>> = Rc::new(RefCell::new(Box::new([
             label {
                 name: Ptr::<i8>::from_string_literal(b"first"),
                 probe: FnPtr::<fn() -> i32>::null(),

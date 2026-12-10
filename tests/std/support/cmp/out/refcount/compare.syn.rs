@@ -63,9 +63,16 @@ pub fn test_1() {
         ({ (*libcc2rs::weak_ordering_greater().upgrade().deref()) })
     )));
     {
-        temporary!(__tmp_0: libcc2rs::StrongOrdering );
+        temporary!(__tmp_0: Value<libcc2rs::StrongOrdering >);
         assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
-            (*temporary!(__tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))))
+            (*temporary!(
+                __tmp_0 = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&(1), &(2))
+                )))
+            )
+            .as_pointer()
+            .upgrade()
+            .deref())
         )))
     };
 }

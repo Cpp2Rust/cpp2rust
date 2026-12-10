@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut destroyed_0: std::cell::LazyCell<[i32; 16]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [0_i32; 16];
+        let __static: [i32; 16] = [0_i32; 16];
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
         });
@@ -18,7 +18,7 @@ pub static mut destroyed_0: std::cell::LazyCell<[i32; 16]> = std::cell::LazyCell
 });
 pub static mut destructions_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut destructions_1,
@@ -29,7 +29,7 @@ pub static mut destructions_1: std::cell::LazyCell<i32> = std::cell::LazyCell::n
 });
 pub static mut constructions_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut constructions_2,
@@ -1318,7 +1318,7 @@ pub unsafe fn test_57() {
 }
 static mut alive_56: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: bool = {
             temporary!(__tmp_72: Tracked  = ZeroInitialization::zero_init());
             (({
                 temporary!(__tmp_72, Tracked::constructor_1(&raw mut __tmp_72, 1));
@@ -1334,7 +1334,7 @@ static mut alive_56: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| uns
 });
 pub static mut alive_58: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: bool = {
             temporary!(__tmp_73: Tracked  = ZeroInitialization::zero_init());
             (({
                 temporary!(__tmp_73, Tracked::constructor_1(&raw mut __tmp_73, 1));
@@ -1350,7 +1350,7 @@ pub static mut alive_58: std::cell::LazyCell<bool> = std::cell::LazyCell::new(||
 });
 pub static mut seen_59: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = count_4();
+        let __static: i32 = count_4();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut seen_59))
         });
@@ -2236,7 +2236,7 @@ pub unsafe fn test_94() {
 }
 static mut values_93: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [2, 3];
+        let __static: [i32; 2] = [2, 3];
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut values_93))
         });
@@ -2315,7 +2315,7 @@ pub unsafe fn test_97() {
 }
 pub static mut order_98: std::cell::LazyCell<[i32; 4]> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = [0_i32; 4];
+        let __static: [i32; 4] = [0_i32; 4];
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut order_98))
         });
@@ -2324,7 +2324,7 @@ pub static mut order_98: std::cell::LazyCell<[i32; 4]> = std::cell::LazyCell::ne
 });
 pub static mut next_99: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0_i32;
+        let __static: i32 = 0_i32;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut next_99))
         });
@@ -2369,7 +2369,7 @@ impl Destructible for p8_extended_order_with_statics_Static {
 pub static mut first_100: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
                     ZeroInitialization::zero_init();
                 p8_extended_order_with_statics_Static::constructor_1(&raw mut __v, 1);
@@ -2384,7 +2384,7 @@ pub static mut first_100: std::cell::LazyCell<p8_extended_order_with_statics_Sta
 static mut __tmp_133: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
                     ZeroInitialization::zero_init();
                 p8_extended_order_with_statics_Static::constructor_1(&raw mut __v, 2);
@@ -2403,7 +2403,7 @@ pub static mut bound_101: std::cell::LazyCell<*const p8_extended_order_with_stat
 pub static mut last_102: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
                     ZeroInitialization::zero_init();
                 p8_extended_order_with_statics_Static::constructor_1(&raw mut __v, 3);
@@ -2430,7 +2430,7 @@ pub unsafe fn test_105() {
 static mut __tmp_134: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: p8_extended_order_with_statics_Static = {
                 let mut __v: p8_extended_order_with_statics_Static =
                     ZeroInitialization::zero_init();
                 p8_extended_order_with_statics_Static::constructor_1(&raw mut __v, 4);

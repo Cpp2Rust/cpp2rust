@@ -11,7 +11,7 @@ pub fn next_0() -> i32 {
 }
 thread_local!(
     static counter_1: Value<i32> = {
-        let __static = Rc::new(RefCell::new(0));
+        let __static: Value<i32> = Rc::new(RefCell::new(0));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(counter_1.with(Value::clone).as_pointer())
         });
@@ -23,7 +23,7 @@ pub fn marker_2(mut tag: u8) -> u8 {
 }
 thread_local!(
     pub static signature_3: Value<Box<[u8]>> = {
-        let __static = Rc::new(RefCell::new(Box::new([
+        let __static: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
             ({ marker_2(1_u8) }),
             4_u8,
             (('B' as i8) as u8),
@@ -36,7 +36,7 @@ thread_local!(
 );
 thread_local!(
     pub static single_4: Value<u8> = {
-        let __static = Rc::new(RefCell::new(({ marker_2(2_u8) })));
+        let __static: Value<u8> = Rc::new(RefCell::new(({ marker_2(2_u8) })));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(single_4.with(Value::clone).as_pointer())
         });
@@ -45,7 +45,7 @@ thread_local!(
 );
 thread_local!(
     pub static from_call_5: Value<i32> = {
-        let __static = Rc::new(RefCell::new(({ next_0() })));
+        let __static: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(from_call_5.with(Value::clone).as_pointer())
         });
@@ -54,7 +54,7 @@ thread_local!(
 );
 thread_local!(
     pub static depends_on_call_6: Value<i32> = {
-        let __static = Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
+        let __static: Value<i32> = Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(depends_on_call_6.with(Value::clone).as_pointer())
         });
@@ -86,7 +86,7 @@ impl Default for Ctor {
 }
 thread_local!(
     pub static default_ctor_7: Value<Ctor> = {
-        let __static = Rc::new(RefCell::new(<Ctor>::default()));
+        let __static: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::default()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(default_ctor_7.with(Value::clone).as_pointer())
         });
@@ -95,7 +95,7 @@ thread_local!(
 );
 thread_local!(
     pub static arg_ctor_8: Value<Ctor> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Ctor> = Rc::new(RefCell::new({
             let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Ctor::constructor_2(__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -108,7 +108,7 @@ thread_local!(
 );
 thread_local!(
     pub static str_9: Value<Vec<i8>> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
             __bytes.push(0);
             __bytes
@@ -121,7 +121,7 @@ thread_local!(
 );
 thread_local!(
     pub static inline_member_11: Value<Ctor> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Ctor> = Rc::new(RefCell::new({
             let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Ctor::constructor_2(__v.as_pointer(), 5);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -139,7 +139,7 @@ thread_local!(
 pub struct Holder {}
 thread_local!(
     pub static member_10: Value<i32> = {
-        let __static = Rc::new(RefCell::new(({ next_0() })));
+        let __static: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(member_10.with(Value::clone).as_pointer())
         });
@@ -151,7 +151,7 @@ pub fn local_static_12() -> i32 {
 }
 thread_local!(
     static once_13: Value<i32> = {
-        let __static = Rc::new(RefCell::new(({ next_0() })));
+        let __static: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(once_13.with(Value::clone).as_pointer())
         });
@@ -160,7 +160,7 @@ thread_local!(
 );
 thread_local!(
     static local_ctor_14: Value<Ctor> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Ctor> = Rc::new(RefCell::new({
             let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Ctor::constructor_2(__v.as_pointer(), 3);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -195,7 +195,7 @@ impl Default for Singleton {
 }
 thread_local!(
     static s_15: Value<Singleton> = {
-        let __static = Rc::new(RefCell::new(<Singleton>::default()));
+        let __static: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::default()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(s_15.with(Value::clone).as_pointer())
         });

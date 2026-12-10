@@ -159,7 +159,7 @@ unsafe fn main_0() -> i32 {
             (((*temporary!(
                 __tmp_9 = ({
                     temporary!(__tmp_10 = S { v: 4 });
-                    S::operator_add_1(&(*temporary!(__tmp_11 = S { v: 3 })), &mut __tmp_10)
+                    S::operator_add_1(&(*(temporary!(__tmp_11 = S { v: 3 }))), &mut __tmp_10)
                 })
             ))
             .v) == (7))

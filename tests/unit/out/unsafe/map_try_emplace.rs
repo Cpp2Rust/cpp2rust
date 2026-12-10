@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))
         });
@@ -18,7 +18,7 @@ pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 });
 pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut made_1))
         });
@@ -27,7 +27,7 @@ pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 });
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
         });
@@ -36,7 +36,7 @@ pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut moves_3))
         });
@@ -115,7 +115,7 @@ pub unsafe fn reference_5(counter: *mut i32) -> *mut i32 {
 pub static mut global_map_6: std::cell::LazyCell<Map<i32, (i32, i32)>> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = Map::new();
+            let __static: Map<i32, (i32, i32)> = Map::new();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6))
             });
@@ -124,7 +124,7 @@ pub static mut global_map_6: std::cell::LazyCell<Map<i32, (i32, i32)>> =
     });
 pub static mut global_key_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7))
         });
@@ -133,7 +133,7 @@ pub static mut global_key_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new
 });
 pub static mut global_counter_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = 0;
+        let __static: i32 = 0;
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut global_counter_8,
@@ -144,7 +144,7 @@ pub static mut global_counter_8: std::cell::LazyCell<i32> = std::cell::LazyCell:
 });
 pub static mut seed_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: i32 = {
             (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6)).subscript(
                 &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
                 || 0_i32,
@@ -160,12 +160,13 @@ pub static mut seed_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub static mut global_hit_10: std::cell::LazyCell<(BidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = match (({
+            let __static: (BidirectionalIterator<(i32, i32)>, bool) = match (({
                 let __tmp_1 =
                     &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_8));
                 (*__tmp_1).prefix_inc();
                 __tmp_1
-            } as *mut i32),)
+            }
+                as *mut i32),)
             {
                 (__tmp_0,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6))
                     .try_emplace(

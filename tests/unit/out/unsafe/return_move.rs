@@ -26,7 +26,7 @@ pub struct pair_t {
 pub static mut global_node_0: std::cell::LazyCell<*mut node> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = std::ptr::null_mut();
+            let __static: *mut node = std::ptr::null_mut();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0))
             });
