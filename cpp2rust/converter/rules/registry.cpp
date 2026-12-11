@@ -629,8 +629,9 @@ std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
   for (unsigned i = 0; i < all_args.size(); ++i) {
     auto *copy =
         clang::dyn_cast<clang::CXXConstructExpr>(all_args[i]->IgnoreImplicit());
-    if (copy && copy->getConstructor()->isCopyOrMoveConstructor() &&
-        GetParamReferenceMarker(ctx, expr, i)) {
+    auto marker = GetParamReferenceMarker(ctx, expr, i);
+    if (copy && copy->getConstructor()->isCopyOrMoveConstructor() && marker &&
+        *marker != TranslationRule::ReferenceMarker::kParameterObject) {
       all_args[i] = copy->getArg(0);
     }
   }
