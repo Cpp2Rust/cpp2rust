@@ -330,10 +330,17 @@ pub unsafe fn test_6() {
         let mut i: i32 = 0;
         'loop_: while ((i) < (5)) {
             'for_body: {
-                CxxVector::push_back_rvalue(
-                    (&mut v).bind_lvalue(),
-                    (temporary!(p5_erase_range_counts_Element::constructor_1(i))).bind_rvalue(),
-                );
+                {
+                    temporary!(__tmp_6: p5_erase_range_counts_Element = ZeroInitialization::zero_init());
+                    CxxVector::push_back_rvalue(
+                        (&mut v).bind_lvalue(),
+                        (temporary!(
+                            __tmp_6,
+                            p5_erase_range_counts_Element::constructor_1(&raw mut __tmp_6, i)
+                        ))
+                        .bind_rvalue(),
+                    )
+                };
             }
             i.prefix_inc();
         }
@@ -341,10 +348,8 @@ pub unsafe fn test_6() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) = 0;
     {
-        let mut __tmp_7: RandomAccessIterator<p5_erase_range_counts_Element> =
-            ZeroInitialization::zero_init();
-        let mut __tmp_8: RandomAccessIterator<p5_erase_range_counts_Element> =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_7: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
         CxxVector::erase_range(
             (&mut v).bind_lvalue(),
             {
@@ -352,14 +357,14 @@ pub unsafe fn test_6() {
                     ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
+                    (temporary!(
+                        __tmp_7,
                         Addition::addition(
                             (&raw mut __tmp_7),
-                            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
-                            (&1_isize).bind_lvalue_const(),
-                        );
-                        &mut __tmp_7
-                    })
+                            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
+                            (&1_isize).bind_lvalue_const()
+                        )
+                    ))
                     .bind_lvalue_const(),
                 );
                 __v
@@ -369,14 +374,14 @@ pub unsafe fn test_6() {
                     ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
+                    (temporary!(
+                        __tmp_8,
                         Addition::addition(
                             (&raw mut __tmp_8),
-                            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
-                            (&3_isize).bind_lvalue_const(),
-                        );
-                        &mut __tmp_8
-                    })
+                            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
+                            (&3_isize).bind_lvalue_const()
+                        )
+                    ))
                     .bind_lvalue_const(),
                 );
                 __v

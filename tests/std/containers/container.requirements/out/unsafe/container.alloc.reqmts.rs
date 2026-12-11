@@ -375,36 +375,45 @@ pub unsafe fn test_14() {
 }
 pub unsafe fn test_15() {
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
-        let mut __tmp_16: Alloc_int_ = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: Alloc_int_ = ZeroInitialization::zero_init());
         Constructor::constructor(
             (u),
-            (({
-                Alloc_int_::constructor_2(&raw mut __tmp_16, 7);
-                &mut __tmp_16
-            })
-            .bind_lvalue_const(),),
+            (
+                (temporary!(__tmp_3, Alloc_int_::constructor_2(&raw mut __tmp_3, 7)))
+                    .bind_lvalue_const(),
+            ),
         )
     });
     {
-        let mut __tmp_17: Alloc_int_ = ZeroInitialization::zero_init();
+        temporary!(__tmp_4: Alloc_int_ = ZeroInitialization::zero_init());
         assert!(
-            (((*{
+            (((*temporary!(
+                __tmp_4,
                 CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_17),
-                    CxxVector::get_allocator((&mut u).bind_lvalue_const()),
-                );
-                &mut __tmp_17
-            })
+                    (&raw mut __tmp_4),
+                    CxxVector::get_allocator((&mut u).bind_lvalue_const())
+                )
+            ))
             .id) == (7))
         )
     };
-    assert!(operator_eq_3(
-        temporary!(Alloc_int_, |__this| CopyConstructible::copy_constructor(
-            (__this),
-            CxxVector::get_allocator((&mut u).bind_lvalue_const())
-        )),
-        temporary!(Alloc_int_::constructor_2(7)),
-    ));
+    {
+        temporary!(__tmp_5: Alloc_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: Alloc_int_ = ZeroInitialization::zero_init());
+        assert!(
+            ({
+                temporary!(
+                    __tmp_5,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_5),
+                        CxxVector::get_allocator((&mut u).bind_lvalue_const())
+                    )
+                );
+                temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
+                operator_eq_3(&mut __tmp_5, &mut __tmp_6)
+            })
+        )
+    };
 }
 pub fn main() {
     unsafe {

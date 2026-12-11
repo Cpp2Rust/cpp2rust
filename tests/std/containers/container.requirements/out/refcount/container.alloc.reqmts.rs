@@ -399,42 +399,46 @@ pub fn test_14() {
 }
 pub fn test_15() {
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
-        let __tmp_16: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_3: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (u.clone()),
-            (({
-                Alloc_int_::constructor_2(__tmp_16.as_pointer(), 7);
-                __tmp_16.as_pointer()
-            })
-            .bind_lvalue_const(),),
+            (
+                (temporary!(__tmp_3, Alloc_int_::constructor_2(__tmp_3.as_pointer(), 7)))
+                    .bind_lvalue_const(),
+            ),
         )
     });
     {
-        let __tmp_17: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_4: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ({
+            (temporary!(
+                __tmp_4,
                 CopyConstructible::copy_constructor(
-                    (__tmp_17.as_pointer()),
-                    CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const()),
-                );
-                __tmp_17.as_pointer()
-            }
+                    (__tmp_4.as_pointer()),
+                    CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const())
+                )
+            )
             .with(|__s| __s.id)
                 == 7)
         )
     };
-    assert!(
-        ({
-            let _a: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (_a.as_pointer()),
-                CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const()),
-            );
-            let _b: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Alloc_int_::constructor_2(_b.as_pointer(), 7);
-            operator_eq_3(_a.as_pointer(), _b.as_pointer())
-        })
-    );
+    {
+        temporary!(__tmp_5: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                temporary!(
+                    __tmp_5,
+                    CopyConstructible::copy_constructor(
+                        (__tmp_5.as_pointer()),
+                        CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const())
+                    )
+                );
+                temporary!(__tmp_6, Alloc_int_::constructor_2(__tmp_6.as_pointer(), 7));
+                operator_eq_3(__tmp_5.as_pointer(), __tmp_6.as_pointer())
+            })
+        )
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

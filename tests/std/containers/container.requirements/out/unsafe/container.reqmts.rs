@@ -244,50 +244,67 @@ pub unsafe fn test_11() {
 pub unsafe fn test_12() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
-    ));
-    assert!(
-        ((*Indirection::indirection(
-            (&mut { CxxVector::begin_const((&mut v).bind_lvalue_const()) }).bind_lvalue_const()
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-        .as_ptr())
-            == (1))
-    );
-    assert!(Cpp17EqualityComparable::is_equal(
-        (temporary!(RandomAccessIterator<i32>, |__this| Addition::addition(
-            (__this),
-            (&mut { CxxVector::begin_const((&mut v).bind_lvalue_const()) }).bind_lvalue_const(),
-            (&2_isize).bind_lvalue_const()
-        )))
-        .bind_lvalue_const(),
-        (&mut { CxxVector::end_const((&mut v).bind_lvalue_const()) }).bind_lvalue_const()
     ));
+    {
+        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        assert!(
+            ((*Indirection::indirection(
+                (temporary!(__tmp_0 = CxxVector::begin_const((&mut v).bind_lvalue_const())))
+                    .bind_lvalue_const()
+            )
+            .as_ptr())
+                == (1))
+        )
+    };
+    {
+        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(
+                __tmp_1,
+                Addition::addition(
+                    (&raw mut __tmp_1),
+                    (&mut (CxxVector::begin_const((&mut v).bind_lvalue_const())))
+                        .bind_lvalue_const(),
+                    (&2_isize).bind_lvalue_const()
+                )
+            ))
+            .bind_lvalue_const(),
+            (&mut (CxxVector::end_const((&mut v).bind_lvalue_const()))).bind_lvalue_const()
+        ))
+    };
     object!(empty, (CxxVector<i32>), |empty| {
         DefaultConstructible::default_constructor((empty))
     });
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut { CxxVector::begin_const((&mut empty).bind_lvalue_const()) }).bind_lvalue_const(),
-        (&mut { CxxVector::end_const((&mut empty).bind_lvalue_const()) }).bind_lvalue_const()
+        (&mut (CxxVector::begin_const((&mut empty).bind_lvalue_const()))).bind_lvalue_const(),
+        (&mut (CxxVector::end_const((&mut empty).bind_lvalue_const()))).bind_lvalue_const()
     ));
 }
 pub unsafe fn test_13() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
+        )
     ));
     assert!(
         ((CxxVector::max_size((&mut v).bind_lvalue_const()))
             >= (CxxVector::size((&mut v).bind_lvalue_const())))
     );
     {
-        let mut __tmp_19: CxxVector<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
             ((CxxVector::max_size((&mut v).bind_lvalue_const()))
                 == (CxxVector::max_size(
-                    ({
-                        DefaultConstructible::default_constructor((&raw mut __tmp_19));
-                        &mut __tmp_19
-                    })
+                    (temporary!(
+                        __tmp_2,
+                        DefaultConstructible::default_constructor((&raw mut __tmp_2))
+                    ))
                     .bind_lvalue_const()
                 )))
         )
