@@ -7,7 +7,8 @@ unsafe fn t1<T1: ZeroInitialization>() -> T1 {
     ZeroInitialization::zero_init()
 }
 
-unsafe fn t2<T1: AllocatorTraits<SizeType: ZeroInitialization>>() -> <T1 as AllocatorTraits>::SizeType {
+unsafe fn t2<T1: AllocatorTraits<SizeType: ZeroInitialization>>()
+-> <T1 as AllocatorTraits>::SizeType {
     ZeroInitialization::zero_init()
 }
 

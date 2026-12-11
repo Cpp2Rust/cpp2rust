@@ -214,10 +214,7 @@ where
 pub trait SelectOnContainerCopyConstructionUnsafe<A: Cpp17AllocatorUnsafe> {
     /// # Safety
     /// `__return` is storage for an allocator, and `a` refers to a live one.
-    unsafe fn select_on_container_copy_construction(
-        __return: *mut A,
-        a: LvalueRefUnsafe<Const<A>>,
-    );
+    unsafe fn select_on_container_copy_construction(__return: *mut A, a: LvalueRefUnsafe<Const<A>>);
 }
 
 impl<A: Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe>
@@ -276,7 +273,11 @@ pub trait AllocatorTraits: ByteRepr + Sized {
 
     fn deallocate(a: LvalueRef<Self>, p: Pointer<Self::ValueType>, n: Self::SizeType);
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(a: LvalueRef<Self>, p: Pointer<C>, args: Args);
+    fn construct<C: Constructor<Args> + ByteRepr, Args>(
+        a: LvalueRef<Self>,
+        p: Pointer<C>,
+        args: Args,
+    );
 
     fn destroy<C: Destructible + ByteRepr>(a: LvalueRef<Self>, p: Pointer<C>);
 
@@ -325,7 +326,11 @@ where
         <A as Cpp17Allocator>::deallocate(a, p, n)
     }
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(_: LvalueRef<Self>, p: Pointer<C>, args: Args) {
+    fn construct<C: Constructor<Args> + ByteRepr, Args>(
+        _: LvalueRef<Self>,
+        p: Pointer<C>,
+        args: Args,
+    ) {
         C::constructor(p.as_pointer(), args)
     }
 
@@ -353,7 +358,10 @@ pub trait AllocatorTraitsUnsafe: Sized {
 
     /// # Safety
     /// `a` must refer to a live allocator.
-    unsafe fn allocate(a: LvalueRefUnsafe<Self>, n: Self::SizeType) -> PointerUnsafe<Self::ValueType>;
+    unsafe fn allocate(
+        a: LvalueRefUnsafe<Self>,
+        n: Self::SizeType,
+    ) -> PointerUnsafe<Self::ValueType>;
 
     /// # Safety
     /// `a` must refer to a live allocator.
@@ -373,7 +381,11 @@ pub trait AllocatorTraitsUnsafe: Sized {
     /// # Safety
     /// `p` must come from `allocate(n)` of an allocator equal to `a`, and its objects must
     /// be destroyed.
-    unsafe fn deallocate(a: LvalueRefUnsafe<Self>, p: PointerUnsafe<Self::ValueType>, n: Self::SizeType);
+    unsafe fn deallocate(
+        a: LvalueRefUnsafe<Self>,
+        p: PointerUnsafe<Self::ValueType>,
+        n: Self::SizeType,
+    );
 
     /// # Safety
     /// `p` is storage for a `C`, and `args` refer to live objects.
@@ -416,7 +428,10 @@ where
     type PropagateOnContainerSwap = A::PropagateOnContainerSwap;
     type IsAlwaysEqual = A::IsAlwaysEqual;
 
-    unsafe fn allocate(a: LvalueRefUnsafe<Self>, n: Self::SizeType) -> PointerUnsafe<Self::ValueType> {
+    unsafe fn allocate(
+        a: LvalueRefUnsafe<Self>,
+        n: Self::SizeType,
+    ) -> PointerUnsafe<Self::ValueType> {
         unsafe { <A as Cpp17AllocatorUnsafe>::allocate(a, n) }
     }
 
@@ -438,7 +453,11 @@ where
         }
     }
 
-    unsafe fn deallocate(a: LvalueRefUnsafe<Self>, p: PointerUnsafe<Self::ValueType>, n: Self::SizeType) {
+    unsafe fn deallocate(
+        a: LvalueRefUnsafe<Self>,
+        p: PointerUnsafe<Self::ValueType>,
+        n: Self::SizeType,
+    ) {
         unsafe { <A as Cpp17AllocatorUnsafe>::deallocate(a, p, n) }
     }
 
@@ -466,7 +485,9 @@ where
         a: LvalueRefUnsafe<Const<Self>>,
     ) {
         unsafe {
-            <A::HasSelectOnContainerCopyConstruction as SelectOnContainerCopyConstructionUnsafe<A>>::select_on_container_copy_construction(__return, a)
+            <A::HasSelectOnContainerCopyConstruction as SelectOnContainerCopyConstructionUnsafe<
+                A,
+            >>::select_on_container_copy_construction(__return, a)
         }
     }
 }

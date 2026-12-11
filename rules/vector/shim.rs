@@ -7,25 +7,24 @@ use std::rc::Rc;
 use crate::{
     AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, BindTo, BindToUnsafe, ByteRepr,
     Const, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
-    CopyConstructibleUnsafe, Cpp17CopyInsertable,
-    Cpp17CopyInsertableUnsafe,
+    CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
     Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe,
-    CppRange, CxxAllocator, CxxAllocatorUnsafe, CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible,
-    DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, Disjunction, FalseType, FnPtrArg,
-    ForwardIteratorCategory, Indirection, IndirectionUnsafe, InputIteratorTag,
-    IsThreeWayComparable, IteratorTraits, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
-    ParameterObjectUnsafe, Pointer, PointerUnsafe, PrefixIncrement, PrefixIncrementUnsafe,
-    PropagateCopyAssignment, PropagateCopyAssignmentUnsafe, PropagateMoveAssignment,
-    PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe, Ptr, RandomAccessIterator,
-    RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe, StrongOrdering, Swappable,
-    SwappableUnsafe, SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe,
-    SynthThreeWayUnsafe, ThreeWayComparable, ThreeWayComparableUnsafe, TrueType, Value,
-    ValueInitialization, ValueInitializationUnsafe, ZeroInitialization, ZeroInitializationUnsafe,
-    copy_constructed_unsafe, is_neq, move_if_noexcept, move_if_noexcept_unsafe, record_from_repr,
-    synth_three_way, synth_three_way_unsafe,
+    CppRange, CxxAllocator, CxxAllocatorUnsafe, CxxInitializerList, CxxInitializerListUnsafe,
+    DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
+    Disjunction, FalseType, FnPtrArg, ForwardIteratorCategory, Indirection, IndirectionUnsafe,
+    InputIteratorTag, IsThreeWayComparable, IteratorTraits, LessThanComparable,
+    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
+    ParameterObject, ParameterObjectUnsafe, Pointer, PointerUnsafe, PrefixIncrement,
+    PrefixIncrementUnsafe, PropagateCopyAssignment, PropagateCopyAssignmentUnsafe,
+    PropagateMoveAssignment, PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe,
+    Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe,
+    StrongOrdering, Swappable, SwappableUnsafe, SynthThreeWay, SynthThreeWayResult,
+    SynthThreeWayResultUnsafe, SynthThreeWayUnsafe, ThreeWayComparable, ThreeWayComparableUnsafe,
+    TrueType, Value, ValueInitialization, ValueInitializationUnsafe, ZeroInitialization,
+    ZeroInitializationUnsafe, copy_constructed_unsafe, is_neq, move_if_noexcept,
+    move_if_noexcept_unsafe, record_from_repr, synth_three_way, synth_three_way_unsafe,
 };
 
 // std::vector<T, A> in the refcount model. The elements are in an array of
@@ -626,8 +625,10 @@ impl<T: 'static, A: CopyConstructible> Constructor<(LvalueRef<Const<A>>,)> for C
     }
 }
 
-impl<T: ValueInitialization, A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible>
-    CxxVector<T, A>
+impl<
+    T: ValueInitialization,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible,
+> CxxVector<T, A>
 {
     // [vector.cons]/4
     pub fn constructor_count_allocator(this: Ptr<Self>, n: usize, alloc: LvalueRef<Const<A>>) {

@@ -22,4 +22,6 @@ macro_rules! impl_numeric_limits {
     )*};
 }
 
-impl_numeric_limits!(u8, i8, u16, i16, u32, i32, u64, i64, u128, i128, usize, isize);
+impl_numeric_limits!(
+    u8, i8, u16, i16, u32, i32, u64, i64, u128, i128, usize, isize
+);

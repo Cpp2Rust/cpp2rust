@@ -21,7 +21,6 @@ impl<T> ZeroInitialization for CxxAllocator<T> {
     }
 }
 
-
 impl<T> crate::IsNothrowMoveConstructible for CxxAllocator<T> {
     type Type = crate::TrueType;
 }
@@ -105,7 +104,6 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     }
 }
 
-
 // std::allocator<T> in the unsafe model.
 pub struct CxxAllocatorUnsafe<T>(PhantomData<T>);
 
@@ -114,7 +112,6 @@ impl<T> ZeroInitializationUnsafe for CxxAllocatorUnsafe<T> {
         Self(PhantomData)
     }
 }
-
 
 impl<T> crate::IsNothrowMoveConstructible for CxxAllocatorUnsafe<T> {
     type Type = crate::TrueType;
@@ -208,7 +205,6 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     }
 }
 
-
 fn allocate<T: ZeroInitialization>(n: usize) -> Ptr<T> {
     if n == 0 {
         return Ptr::null();
@@ -221,7 +217,6 @@ fn free<T>(start: Ptr<T>) {
         start.delete();
     }
 }
-
 
 fn allocate_unsafe<T>(n: usize) -> *mut T {
     if n == 0 {

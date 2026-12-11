@@ -26,8 +26,9 @@ void test() {
 }
 } // namespace p8_max_size_default
 
-// N4950 [allocator.traits.members]/9: select_on_container_copy_construction(rhs)
-// is rhs.select_on_container_copy_construction() if that expression is
+// N4950 [allocator.traits.members]/9:
+// select_on_container_copy_construction(rhs) is
+// rhs.select_on_container_copy_construction() if that expression is
 // well-formed; otherwise, rhs.
 namespace p9_select_on_container_copy_construction_default {
 template <class T> struct Alloc {
