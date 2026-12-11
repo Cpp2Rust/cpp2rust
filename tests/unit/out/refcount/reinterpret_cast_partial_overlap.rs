@@ -11,7 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([67305985_u32, 134678021_u32])));
+    let arr: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        67305985_u32,
+        134678021_u32,
+    ])));
     let mut bytes: Ptr<u8> = arr.decay().reinterpret_cast::<u8>();
     assert!((((elem!(bytes, 3).read()) as i32) == 4));
     assert!((((elem!(bytes, 4).read()) as i32) == 5));

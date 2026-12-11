@@ -36,16 +36,14 @@ pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {
 pub fn run_1(mut h: Ptr<S>) {
     ({ add_0((field_ptr!(h, v)), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<CxxVector<i32>> = (field_ptr!(h, v));
-    match (Rc::new(RefCell::new(
-        ((CxxVector::size(((pv).clone()).bind_lvalue_const())) as i32),
-    ))
-    .as_pointer(),)
-    {
-        (__tmp_0,) => CxxVector::push_back_rvalue(
-            ((pv).clone()).bind_lvalue(),
-            ((__tmp_0).clone()).bind_rvalue(),
-        ),
-    };
+    CxxVector::push_back_rvalue(
+        ((pv).clone()).bind_lvalue(),
+        ((Rc::new(RefCell::new(
+            ((CxxVector::size(((pv).clone()).bind_lvalue_const())) as i32),
+        )))
+        .as_pointer())
+        .bind_rvalue(),
+    );
     assert!(
         ((CxxVector::size((field_ptr!(h, v)).bind_lvalue_const()) == 2_usize)
             && ((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), 0_usize).read()) == 7))
@@ -68,7 +66,11 @@ fn main_0() -> i32 {
     };
     field!(heap, tag).write(7);
     ({ run_1((heap).clone()) });
-    heap.delete();
+    {
+        let __p = heap;
+        Destructible::destroy(__p.clone());
+        __p.delete();
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

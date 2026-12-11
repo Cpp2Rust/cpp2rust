@@ -164,14 +164,18 @@ pub fn test_6() {
     );
 }
 pub fn test_7() {
-    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 5, 9])));
+    let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 5, 9])));
     let mut steps: i32 = 0;
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(values.decay(), values.decay().offset((3_i64) as isize)) {
-        let mut values: i32 = ((__begin1.read()).read());
-        values *= 2;
-        steps.prefix_inc();
-        sum += values;
+    {
+        'loop_: for __begin1 in
+            Iterator::new(values.decay(), values.decay().offset((3_i64) as isize))
+        {
+            let mut values: i32 = ((__begin1.read()).read());
+            values *= 2;
+            steps.prefix_inc();
+            sum += values;
+        }
     }
     assert!((steps == 3));
     assert!((sum == 32));

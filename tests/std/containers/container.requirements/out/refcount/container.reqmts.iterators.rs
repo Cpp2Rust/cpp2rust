@@ -9,10 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn test_0() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (src.as_pointer()).bind_lvalue(),
@@ -34,10 +36,12 @@ pub fn test_0() {
 pub fn test_1() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     object!(dst, (CxxVector<i32>), |dst| {
         DefaultConstructible::default_constructor((dst.clone()))
@@ -64,17 +68,21 @@ pub fn test_1() {
 pub fn test_2() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([3,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([3,])))).decay(),
+            1
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let it_a: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (a.as_pointer()).bind_lvalue(),

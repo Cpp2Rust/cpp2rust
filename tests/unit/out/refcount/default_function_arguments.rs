@@ -86,13 +86,9 @@ fn main_0() -> i32 {
     object!(b, Bar::constructor_1(1));
     assert!(({ (*b.borrow()).v } == 1));
     {
-        let __tmp_0: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ({
-                Bar::constructor_1(__tmp_0.as_pointer(), 2);
-                __tmp_0.as_pointer()
-            }
-            .with(|__s| __s.v)
+            (temporary!(__tmp_0, Bar::constructor_1(__tmp_0.as_pointer(), 2)).with(|__s| __s.v)
                 == 2)
         )
     };
@@ -110,38 +106,47 @@ fn main_0() -> i32 {
     assert!((counter_2.with(|rc| *rc.borrow()) == 0));
     assert!((({ lazy_4(({ next_3() }),) }) == 1));
     assert!((counter_2.with(|rc| *rc.borrow()) == 1));
-    assert!(
-        (({
-            let _b: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bar::constructor_1(_b.as_pointer(), 7);
-            by_ref_5(_b.as_pointer())
-        }) == 7)
-    );
-    assert!(
-        (({
-            let _b: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bar::constructor_1(_b.as_pointer(), 3);
-            by_ref_5(_b.as_pointer())
-        }) == 3)
-    );
+    {
+        temporary!(__tmp_2: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(__tmp_2, Bar::constructor_1(__tmp_2.as_pointer(), 7));
+                by_ref_5(__tmp_2.as_pointer())
+            }) == 7)
+        )
+    };
+    {
+        temporary!(__tmp_3: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(__tmp_3, Bar::constructor_1(__tmp_3.as_pointer(), 3));
+                by_ref_5(__tmp_3.as_pointer())
+            }) == 3)
+        )
+    };
     assert!((({ by_global_ref_7(global_bar_6.with(|v| v.as_pointer()),) }) == 9));
-    assert!(
-        (({
-            let _b: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bar::constructor_1(_b.as_pointer(), 4);
-            by_global_ref_7(_b.as_pointer())
-        }) == 4)
-    );
+    {
+        temporary!(__tmp_4: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(__tmp_4, Bar::constructor_1(__tmp_4.as_pointer(), 4));
+                by_global_ref_7(__tmp_4.as_pointer())
+            }) == 4)
+        )
+    };
     object!(h, Holder_int_::constructor_1(4));
     assert!(({ (*h.borrow()).v } == 4));
     assert!((({ shifted_8(3, -1_i32,) }) == 2));
     assert!((({ shifted_8(3, 4,) }) == 7));
-    assert!(
-        (({
-            let _r: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([4, 5, 6])));
-            first_9(_r.decay())
-        }) == 4)
-    );
+    {
+        temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        assert!(
+            (({
+                temporary!(__tmp_5 = Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6,]))));
+                first_9(__tmp_5.decay())
+            }) == 4)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

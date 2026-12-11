@@ -11,7 +11,7 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[constructor(constructor_3, RvalueRef<Tracked >)]
@@ -59,7 +59,7 @@ impl Holder {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1_1, LvalueRef<Tracked >)]
@@ -98,17 +98,29 @@ unsafe fn main_0() -> i32 {
     object!(lvalue, Tracked::constructor_1(7));
     assert!(((forward_once_2(&mut lvalue,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((lvalue.v) == (7)));
-    assert!(
-        ((forward_once_3(temporary!(Tracked::constructor_1(8)),) as i32)
-            == (Overload_kRvalueOverload as i32))
-    );
+    {
+        temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
+        assert!(
+            ((({
+                temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 8));
+                forward_once_3(&mut __tmp_0)
+            }) as i32)
+                == (Overload_kRvalueOverload as i32))
+        )
+    };
     object!(relayed, Tracked::constructor_1(9));
     assert!(((forward_twice_4(&mut relayed,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((relayed.v) == (9)));
-    assert!(
-        ((forward_twice_5(temporary!(Tracked::constructor_1(10)),) as i32)
-            == (Overload_kRvalueOverload as i32))
-    );
+    {
+        temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
+        assert!(
+            ((({
+                temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 10));
+                forward_twice_5(&mut __tmp_1)
+            }) as i32)
+                == (Overload_kRvalueOverload as i32))
+        )
+    };
     object!(kept, Tracked::constructor_1(11));
     object!(from_lvalue, (Holder), |from_lvalue| forward_into_ctor_6(
         from_lvalue,
@@ -118,11 +130,13 @@ unsafe fn main_0() -> i32 {
     assert!(((from_lvalue.t.copies) == (1)));
     assert!(((from_lvalue.t.moves) == (0)));
     assert!(((kept.v) == (11)));
-    object!(from_rvalue, (Holder), |from_rvalue| ({
-        let mut _x: Tracked = ZeroInitialization::zero_init();
-        Tracked::constructor_1(&raw mut _x, 12);
-        forward_into_ctor_7(from_rvalue, &mut _x)
-    }));
+    object!(from_rvalue, (Holder), |from_rvalue| {
+        temporary!(__tmp_2: Tracked = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_2, Tracked::constructor_1(&raw mut __tmp_2, 12));
+            forward_into_ctor_7(from_rvalue, &mut __tmp_2)
+        })
+    });
     assert!(((from_rvalue.t.v) == (12)));
     assert!(((from_rvalue.t.copies) == (0)));
     assert!(((from_rvalue.t.moves) == (1)));

@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 5])));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     let mut p0: Ptr<i32> = (a.decay().offset(0));
     let mut p1: Ptr<i32> = (a.decay().offset(4));
     assert!((((p1).clone() - (p0).clone()) as i64 == 4_i64));

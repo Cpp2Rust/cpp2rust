@@ -13,10 +13,12 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let mut idx: usize = CxxVector::size((v.as_pointer()).bind_lvalue_const());
     let mut p: Ptr<i32> = (CxxVector::at((v.as_pointer()).bind_lvalue(), idx));

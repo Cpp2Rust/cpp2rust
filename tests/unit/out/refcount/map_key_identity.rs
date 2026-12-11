@@ -64,6 +64,9 @@ fn main_0() -> i32 {
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_distinct = std::mem::DropGuard::new(distinct.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     let a: Ptr<Mapped> = ({
         (*distinct.borrow_mut())
             .subscript(distinct_a.as_pointer(), || <Mapped>::default_constructed())
@@ -100,46 +103,44 @@ fn main_0() -> i32 {
     };
     ok = {
         ((ok as i32)
-            & ((match (Rc::new(RefCell::new(distinct.as_pointer().with(
-                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_a.as_pointer()),
-            )))
-            .as_pointer(),)
-            {
-                (__tmp_0,) => Cpp17EqualityComparable::is_equal(
-                    (a_it.as_pointer()).bind_lvalue_const(),
-                    ((__tmp_0).clone()).bind_lvalue_const(),
-                ),
-            }) as i32))
+            & ((Cpp17EqualityComparable::is_equal(
+                (a_it.as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(distinct.as_pointer().with(
+                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                        __m.find(&distinct_a.as_pointer())
+                    },
+                ))))
+                .as_pointer())
+                .bind_lvalue_const(),
+            )) as i32))
             != 0
     };
     ok = {
         ((ok as i32)
-            & ((match (Rc::new(RefCell::new(distinct.as_pointer().with(
-                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_b.as_pointer()),
-            )))
-            .as_pointer(),)
-            {
-                (__tmp_1,) => Cpp17EqualityComparable::is_equal(
-                    (b_it.as_pointer()).bind_lvalue_const(),
-                    ((__tmp_1).clone()).bind_lvalue_const(),
-                ),
-            }) as i32))
+            & ((Cpp17EqualityComparable::is_equal(
+                (b_it.as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(distinct.as_pointer().with(
+                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                        __m.find(&distinct_b.as_pointer())
+                    },
+                ))))
+                .as_pointer())
+                .bind_lvalue_const(),
+            )) as i32))
             != 0
     };
     ok = {
         ((ok as i32)
-            & ((match (Rc::new(RefCell::new(
-                distinct
-                    .as_pointer()
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-            ))
-            .as_pointer(),)
-            {
-                (__tmp_2,) => NotEqualComparable::is_not_equal(
-                    (b_it.as_pointer()).bind_lvalue_const(),
-                    ((__tmp_2).clone()).bind_lvalue_const(),
-                ),
-            }) as i32))
+            & ((NotEqualComparable::is_not_equal(
+                (b_it.as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(
+                    distinct
+                        .as_pointer()
+                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+                )))
+                .as_pointer())
+                .bind_lvalue_const(),
+            )) as i32))
             != 0
     };
     ok = {
@@ -167,34 +168,36 @@ fn main_0() -> i32 {
             != 0
     };
     let mut distinct_count: usize = 0_usize;
-    'loop_: for __begin1 in Iterator::new(
-        distinct
-            .as_pointer()
-            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
-        distinct
-            .as_pointer()
-            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-    ) {
-        let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        if (distinct_count == 0_usize) {
-            ok = {
-                ((ok as i32)
-                    & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 1)
-                        && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 11))
-                        as i32))
-                    != 0
-            };
-        } else if (distinct_count == 1_usize) {
-            ok = {
-                ((ok as i32)
-                    & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 2)
-                        && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 22))
-                        as i32))
-                    != 0
-            };
+    {
+        'loop_: for __begin1 in Iterator::new(
+            distinct
+                .as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
+            distinct
+                .as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+        ) {
+            let entry: Ptr<(Value<Key>, Value<Mapped>)> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            if (distinct_count == 0_usize) {
+                ok = {
+                    ((ok as i32)
+                        & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 1)
+                            && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 11))
+                            as i32))
+                        != 0
+                };
+            } else if (distinct_count == 1_usize) {
+                ok = {
+                    ((ok as i32)
+                        & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 2)
+                            && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 22))
+                            as i32))
+                        != 0
+                };
+            }
+            distinct_count.prefix_inc();
         }
-        distinct_count.prefix_inc();
     }
     ok = { ((ok as i32) & ((distinct_count == 2_usize) as i32)) != 0 };
     let equivalent_a: Value<Key> = Rc::new(RefCell::new(Key {
@@ -212,6 +215,9 @@ fn main_0() -> i32 {
     };
     let equivalent: Value<Map<Key, (Value<Key>, Value<Mapped>)>> =
         Rc::new(RefCell::new(Map::new()));
+    let _dtor_equivalent = std::mem::DropGuard::new(equivalent.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     let mut before_equivalent: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let first: Ptr<Mapped> = ({
         (*equivalent.borrow_mut()).subscript(equivalent_a.as_pointer(), || {
@@ -247,51 +253,45 @@ fn main_0() -> i32 {
     if reused {
         ok = {
             ((ok as i32)
-                & ((match (Rc::new(RefCell::new(
-                    equivalent
-                        .as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-                ))
-                .as_pointer(),)
-                {
-                    (__tmp_3,) => NotEqualComparable::is_not_equal(
-                        (first_it.as_pointer()).bind_lvalue_const(),
-                        ((__tmp_3).clone()).bind_lvalue_const(),
-                    ),
-                }) as i32))
+                & ((NotEqualComparable::is_not_equal(
+                    (first_it.as_pointer()).bind_lvalue_const(),
+                    ((Rc::new(RefCell::new(
+                        equivalent
+                            .as_pointer()
+                            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+                    )))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                )) as i32))
                 != 0
         };
         ok = { ((ok as i32) & (({ (first).clone() } == { (second).clone() }) as i32)) != 0 };
         ok = {
             ((ok as i32)
-                & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
-                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                        __m.find(&equivalent_a.as_pointer())
-                    },
-                )))
-                .as_pointer(),)
-                {
-                    (__tmp_4,) => Cpp17EqualityComparable::is_equal(
-                        (first_it.as_pointer()).bind_lvalue_const(),
-                        ((__tmp_4).clone()).bind_lvalue_const(),
-                    ),
-                }) as i32))
+                & ((Cpp17EqualityComparable::is_equal(
+                    (first_it.as_pointer()).bind_lvalue_const(),
+                    ((Rc::new(RefCell::new(equivalent.as_pointer().with(
+                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                            __m.find(&equivalent_a.as_pointer())
+                        },
+                    ))))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                )) as i32))
                 != 0
         };
         ok = {
             ((ok as i32)
-                & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
-                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                        __m.find(&equivalent_b.as_pointer())
-                    },
-                )))
-                .as_pointer(),)
-                {
-                    (__tmp_5,) => Cpp17EqualityComparable::is_equal(
-                        (first_it.as_pointer()).bind_lvalue_const(),
-                        ((__tmp_5).clone()).bind_lvalue_const(),
-                    ),
-                }) as i32))
+                & ((Cpp17EqualityComparable::is_equal(
+                    (first_it.as_pointer()).bind_lvalue_const(),
+                    ((Rc::new(RefCell::new(equivalent.as_pointer().with(
+                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                            __m.find(&equivalent_b.as_pointer())
+                        },
+                    ))))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                )) as i32))
                 != 0
         };
         ok = {
@@ -316,24 +316,26 @@ fn main_0() -> i32 {
                 != 0
         };
         let mut equivalent_count: usize = 0_usize;
-        'loop_: for __begin2 in Iterator::new(
-            equivalent
-                .as_pointer()
-                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
-            equivalent
-                .as_pointer()
-                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-        ) {
-            let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
-            ok = {
-                ((ok as i32)
-                    & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)
-                        && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 31))
-                        as i32))
-                    != 0
-            };
-            equivalent_count.prefix_inc();
+        {
+            'loop_: for __begin2 in Iterator::new(
+                equivalent
+                    .as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
+                equivalent
+                    .as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+            ) {
+                let entry: Ptr<(Value<Key>, Value<Mapped>)> =
+                    Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
+                ok = {
+                    ((ok as i32)
+                        & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)
+                            && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 31))
+                            as i32))
+                        != 0
+                };
+                equivalent_count.prefix_inc();
+            }
         }
         ok = { ((ok as i32) & ((equivalent_count == 1_usize) as i32)) != 0 };
     }
@@ -360,18 +362,16 @@ fn main_0() -> i32 {
     if reused {
         ok = {
             ((ok as i32)
-                & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
-                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                        __m.find(&equivalent_a.as_pointer())
-                    },
-                )))
-                .as_pointer(),)
-                {
-                    (__tmp_6,) => Cpp17EqualityComparable::is_equal(
-                        (first_it.as_pointer()).bind_lvalue_const(),
-                        ((__tmp_6).clone()).bind_lvalue_const(),
-                    ),
-                }) as i32))
+                & ((Cpp17EqualityComparable::is_equal(
+                    (first_it.as_pointer()).bind_lvalue_const(),
+                    ((Rc::new(RefCell::new(equivalent.as_pointer().with(
+                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                            __m.find(&equivalent_a.as_pointer())
+                        },
+                    ))))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                )) as i32))
                 != 0
         };
         ok = {
@@ -409,6 +409,9 @@ fn main_0() -> i32 {
     }));
     let mut before_matching: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let matching: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_matching = std::mem::DropGuard::new(matching.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     let matched: Ptr<Mapped> = ({
         (*matching.borrow_mut())
             .subscript(matching_a.as_pointer(), || <Mapped>::default_constructed())
@@ -443,16 +446,16 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (({ (matched).clone() } == { (matched_again).clone() }) as i32)) != 0 };
     ok = {
         ((ok as i32)
-            & ((match (Rc::new(RefCell::new(matching.as_pointer().with(
-                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_b.as_pointer()),
-            )))
-            .as_pointer(),)
-            {
-                (__tmp_7,) => Cpp17EqualityComparable::is_equal(
-                    (matched_it.as_pointer()).bind_lvalue_const(),
-                    ((__tmp_7).clone()).bind_lvalue_const(),
-                ),
-            }) as i32))
+            & ((Cpp17EqualityComparable::is_equal(
+                (matched_it.as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(matching.as_pointer().with(
+                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                        __m.find(&matching_b.as_pointer())
+                    },
+                ))))
+                .as_pointer())
+                .bind_lvalue_const(),
+            )) as i32))
             != 0
     };
     ok = {
@@ -488,16 +491,16 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (((*matching.borrow()).len() == 2_usize) as i32)) != 0 };
     ok = {
         ((ok as i32)
-            & ((match (Rc::new(RefCell::new(matching.as_pointer().with(
-                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_a.as_pointer()),
-            )))
-            .as_pointer(),)
-            {
-                (__tmp_8,) => Cpp17EqualityComparable::is_equal(
-                    (matched_it.as_pointer()).bind_lvalue_const(),
-                    ((__tmp_8).clone()).bind_lvalue_const(),
-                ),
-            }) as i32))
+            & ((Cpp17EqualityComparable::is_equal(
+                (matched_it.as_pointer()).bind_lvalue_const(),
+                ((Rc::new(RefCell::new(matching.as_pointer().with(
+                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                        __m.find(&matching_a.as_pointer())
+                    },
+                ))))
+                .as_pointer())
+                .bind_lvalue_const(),
+            )) as i32))
             != 0
     };
     ok = {

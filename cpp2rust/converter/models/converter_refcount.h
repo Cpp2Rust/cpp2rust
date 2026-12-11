@@ -83,6 +83,10 @@ public:
   std::string CreatePlacementStorage(clang::QualType type,
                                      std::string_view name = "__v") override;
 
+  std::string PlacementStorageType(clang::QualType type) override;
+
+  std::string PlacementStorageValue(clang::QualType type) override;
+
   std::string GetZeroStorageValue(clang::QualType type);
 
   std::string
@@ -166,7 +170,10 @@ public:
   std::string ConvertFnPtrPlaceholder(clang::Expr *arg) override;
 
   // FnPtr does not implement Copy
-  bool FunctionPointerImplementsCopy() const override { return false; }
+  bool TypeIsCopyable(clang::QualType ty) override {
+    return !ty->isFunctionPointerType() && !ty->isFunctionType() &&
+           Converter::TypeIsCopyable(ty);
+  }
 
   bool VisitStringLiteral(clang::StringLiteral *expr) override;
 
@@ -422,14 +429,20 @@ private:
 
   std::string DestroyMembers(const clang::CXXRecordDecl *decl) override;
 
-  void EmitScopedDestructor(const clang::VarDecl *decl) override;
+  std::string DestructorGuard(std::string_view name) override;
 
-  std::string StaticDestructorCall(const clang::VarDecl *decl) override;
+  std::string StaticDestructorCall(std::string_view name) override;
 
-  std::pair<std::string, std::string>
-  MaterializeTemp(const std::string &binding_name, clang::QualType param_type,
-                  clang::Expr *expr,
-                  std::string *declarations = nullptr) override;
+  std::string TemporaryType(clang::QualType type) override;
+
+  std::string TemporaryValue(clang::Expr *init,
+                             clang::QualType bound_type) override;
+
+  std::string TemporaryReferencePointer(std::string pointer,
+                                        clang::QualType type) override;
+
+  std::string TemporaryPointer(std::string_view name, clang::QualType type,
+                               bool is_static) override;
 
   void ConvertConstructedValue(clang::QualType type,
                                clang::CXXConstructExpr *ctor) override;
@@ -547,10 +560,6 @@ private:
   // The method that makes a pointer to an object of the given type, which is
   // one to its elements if they are what ConvertObject wants.
   std::string AsPointerMethod(clang::QualType type);
-
-  std::string ConvertTemporaryPointer(
-      clang::Expr *expr,
-      std::optional<clang::QualType> implicit_convert_to) override;
 
   std::string
   ConvertFresh(clang::Expr *expr,

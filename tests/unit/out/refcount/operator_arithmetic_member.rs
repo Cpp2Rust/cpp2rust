@@ -135,18 +135,22 @@ fn main_0() -> i32 {
         (({ S::operator_inc_8(({ S::operator_inc_8(a.as_pointer(),) }),) }).with(|__s| (__s).v)
             == 9)
     );
-    assert!(
-        ({
+    {
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
             ({
-                let _o: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-                S::operator_add_1(
-                    Rc::new(RefCell::new(S { v: 3 })).as_pointer(),
-                    _o.as_pointer(),
-                )
-            })
-            .v
-        } == 7)
-    );
+                ({
+                    temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 4 })));
+                    S::operator_add_1(
+                        temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 3 }))),
+                        __tmp_0.as_pointer(),
+                    )
+                })
+                .v
+            } == 7)
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

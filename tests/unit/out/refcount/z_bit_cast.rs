@@ -13,7 +13,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
+    let a1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u32, 2_u32, 3_u32])));
     ({ decay_cast_0(a1.decay()) });
     ({ decay_cast_0((a1.decay().offset(0))) });
     ({ bit_cast_1((a1.decay()).to_any()) });

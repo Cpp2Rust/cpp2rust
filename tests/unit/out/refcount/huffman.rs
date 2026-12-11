@@ -237,22 +237,26 @@ impl MinHeap {
     }
 }
 pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) {
-    let mut minHeap: Option<Value<MinHeap>> = Some(Rc::new(RefCell::new(MinHeap {
-        size: 0,
-        capacity: capacity,
-        arr: Some(Rc::new(RefCell::new(
-            (0..(capacity as usize))
-                .map(|_| Ptr::<MinHeapNode>::null())
-                .collect::<Box<[_]>>(),
-        ))),
-        next: 0,
-        alloc: Some(Rc::new(RefCell::new(
-            (0..10000_usize)
-                .map(|_| <MinHeapNode>::default())
-                .collect::<Box<[_]>>(),
-        ))),
-    })));
-    __return.write(minHeap.take());
+    let minHeap: Value<Option<Value<MinHeap>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(MinHeap {
+            size: 0,
+            capacity: capacity,
+            arr: Some(Rc::new(RefCell::new(
+                (0..(capacity as usize))
+                    .map(|_| Ptr::<MinHeapNode>::null())
+                    .collect::<Box<[_]>>(),
+            ))),
+            next: 0,
+            alloc: Some(Rc::new(RefCell::new(
+                (0..10000_usize)
+                    .map(|_| <MinHeapNode>::default())
+                    .collect::<Box<[_]>>(),
+            ))),
+        })))));
+    let _dtor_minHeap = std::mem::DropGuard::new(minHeap.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
+    __return.write((*minHeap.borrow_mut()).take());
     return;
 }
 pub fn Huffman_2(
@@ -393,9 +397,13 @@ pub fn HuffmanCodes_5(
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
+    let _dtor_arr =
+        std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let out: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
+    let _dtor_out =
+        std::mem::DropGuard::new(out.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut top: i32 = 0;
     let next: Value<i32> = Rc::new(RefCell::new(0));
     ({
@@ -428,9 +436,13 @@ fn main_0() -> i32 {
     let data: Value<Option<Value<Box<[i8]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(size as usize)).map(|_| 0_i8).collect::<Box<[_]>>(),
     )))));
+    let _dtor_data =
+        std::mem::DropGuard::new(data.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let freq: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
         RefCell::new((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
     ))));
+    let _dtor_freq =
+        std::mem::DropGuard::new(freq.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < size) {

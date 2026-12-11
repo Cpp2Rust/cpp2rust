@@ -29,7 +29,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(vec_, (CxxVector<u8>), |vec_| Constructor::constructor(
         (vec_),
-        ((&mut { CxxInitializerList::new([195_u8, 167_u8,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([195_u8, 167_u8,]) as *const u8), 2)))
+                .bind_parameter_object(),
+        )
     ));
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -37,6 +40,8 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"foo.".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_str =
+        std::mem::DropGuard::new(&raw mut str, |__p| unsafe { Destructible::destroy(__p) });
     write!((*libcc2rs::cout_unsafe()), "{:} a", i,);
     (*libcc2rs::cout_unsafe()).write_all(
         &([
@@ -75,37 +80,31 @@ unsafe fn main_0() -> i32 {
         .concat()),
     );
     {
-        let mut __tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
             &([
-                (&(*{
-                    make_1(&raw mut __tmp_1, c"once".as_ptr());
-                    &mut __tmp_1
-                })
-                .split_last()
-                .unwrap()
-                .1
-                .iter()
-                .map(|&c| c as u8)
-                .collect::<Vec<u8>>() as &[u8]),
+                (&(*temporary!(__tmp_1, make_1(&raw mut __tmp_1, c"once".as_ptr(),)))
+                    .split_last()
+                    .unwrap()
+                    .1
+                    .iter()
+                    .map(|&c| c as u8)
+                    .collect::<Vec<u8>>() as &[u8]),
                 (&[('\n' as libc::c_char) as u8] as &[u8]),
             ]
             .concat()),
         );
     };
     {
-        let mut __tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*libcc2rs::cout_unsafe()).write_all(
-            &(*{
-                make_1(&raw mut __tmp_2, c"alone".as_ptr());
-                &mut __tmp_2
-            })
-            .split_last()
-            .unwrap()
-            .1
-            .iter()
-            .map(|&c| c as u8)
-            .collect::<Vec<u8>>(),
+            &(*temporary!(__tmp_2, make_1(&raw mut __tmp_2, c"alone".as_ptr(),)))
+                .split_last()
+                .unwrap()
+                .1
+                .iter()
+                .map(|&c| c as u8)
+                .collect::<Vec<u8>>(),
         );
     };
     write!((*libcc2rs::cout_unsafe()), "\n",);

@@ -9,12 +9,16 @@ fn t2() -> ::std::fs::File {
     ::std::fs::File::open("").unwrap()
 }
 
-fn t3<T1>() -> ::std::fs::File {
-    ::std::fs::File::open("").unwrap()
+fn t3<T1>() -> *mut ::std::fs::File {
+    ::std::ptr::null_mut()
 }
 
 fn t4() -> ::std::fs::File {
     ::std::fs::File::open("").unwrap()
+}
+
+fn t5() -> *mut ::std::fs::File {
+    ::std::ptr::null_mut()
 }
 
 unsafe fn f1(a0: *const libc::c_char) -> ::std::fs::File {
@@ -25,14 +29,16 @@ unsafe fn f1(a0: *const libc::c_char) -> ::std::fs::File {
     .unwrap()
 }
 
-fn f2(a0: ::std::fs::File) -> ::std::fs::File {
-    a0.try_clone().unwrap()
-}
-fn f3(a0: &mut ::std::fs::File) -> &mut ::std::fs::File {
+fn f2(a0: *mut ::std::fs::File) -> *mut ::std::fs::File {
     a0
 }
-fn f4(a0: ::std::fs::File) -> ::std::fs::File {
+
+fn f3(a0: *mut ::std::fs::File) -> *mut ::std::fs::File {
     a0
+}
+
+fn f4(a0: *const ::std::fs::File) -> *mut ::std::fs::File {
+    (a0 as *mut ::std::fs::File)
 }
 unsafe fn f5(a0: *const libc::c_char) -> ::std::fs::File {
     use ::std::os::unix::ffi::OsStrExt;
@@ -46,10 +52,10 @@ fn f6(a0: ::std::fs::File) -> ::std::fs::File {
     a0.try_clone().unwrap()
 }
 
-fn f7(a0: ::std::fs::File) -> ::std::fs::File {
-    a0.try_clone().unwrap()
+fn f7(a0: *mut ::std::fs::File) -> *mut ::std::fs::File {
+    a0
 }
 
-fn f8(a0: ::std::fs::File) -> ::std::fs::File {
+fn f8(a0: *mut ::std::fs::File) -> *mut ::std::fs::File {
     a0
 }

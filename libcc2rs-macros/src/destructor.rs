@@ -11,22 +11,9 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let mut destroyed = Vec::new();
     if let syn::Data::Struct(data) = &input.data {
-        for (field, member) in data.fields.iter().zip(data.fields.members()) {
-            if field.attrs.iter().any(|a| a.path().is_ident("destroy")) {
-                destroyed.push(member);
-            }
-        }
+        destroyed.extend(data.fields.members());
     }
     destroyed.reverse();
-    // With no field to destroy, the destructor does nothing.
-    let trivial = destroyed.is_empty().then(|| {
-        let tr = if is_unsafe {
-            quote!(::libcc2rs::TriviallyDestructibleUnsafe)
-        } else {
-            quote!(::libcc2rs::TriviallyDestructible)
-        };
-        quote!(impl #impl_generics #tr for #name #ty_generics #where_clause {})
-    });
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
@@ -49,5 +36,17 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
             }
         }
     };
-    quote!(#destroy #trivial).into()
+    destroy.into()
+}
+
+pub fn expand_trivially_destructible(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    let tr = if is_unsafe {
+        quote!(::libcc2rs::TriviallyDestructibleUnsafe)
+    } else {
+        quote!(::libcc2rs::TriviallyDestructible)
+    };
+    quote!(impl #impl_generics #tr for #name #ty_generics #where_clause {}).into()
 }

@@ -39,12 +39,17 @@ fn main_0() -> i32 {
             'for_body: {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
+                let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                });
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v.clone()),
-                    (
-                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
-                            .bind_parameter_object(),
-                    )
+                    (((Rc::new(RefCell::new(CxxInitializerList::new(
+                        (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+                        3
+                    ))))
+                    .as_pointer())
+                    .bind_parameter_object(),)
                 ));
                 let a: Value<i32> = Rc::new(RefCell::new(0));
                 let b: Value<i32> = Rc::new(RefCell::new(0));
@@ -60,7 +65,7 @@ fn main_0() -> i32 {
                                 > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 CopyConstructible::copy_constructor(
                                     (__v.as_pointer()),
-                                    (Rc::new(RefCell::new(
+                                    ((Rc::new(RefCell::new(
                                         ({
                                             hint_1(
                                                 (m.as_pointer()),
@@ -68,7 +73,7 @@ fn main_0() -> i32 {
                                                 (b.as_pointer()),
                                             )
                                         }),
-                                    ))
+                                    )))
                                     .as_pointer())
                                     .bind_lvalue_const(),
                                 );
@@ -93,7 +98,7 @@ fn main_0() -> i32 {
                                 > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 CopyConstructible::copy_constructor(
                                     (__v.as_pointer()),
-                                    (Rc::new(RefCell::new(
+                                    ((Rc::new(RefCell::new(
                                         ({
                                             hint_1(
                                                 (m.as_pointer()),
@@ -101,7 +106,7 @@ fn main_0() -> i32 {
                                                 (b.as_pointer()),
                                             )
                                         }),
-                                    ))
+                                    )))
                                     .as_pointer())
                                     .bind_lvalue_const(),
                                 );
@@ -118,15 +123,12 @@ fn main_0() -> i32 {
                         Map::emplace(m.as_pointer(), &__tmp_4.0.as_pointer(), || __tmp_4).0
                     };
                 }
-                let inserted: Ptr<CxxVector<i32>> = ({
-                    let __tmp_5: Value<i32> = Rc::new(RefCell::new(1));
-                    (*m.borrow())
-                        .get(&__tmp_5.as_pointer())
-                        .expect("out of range!")
-                        .borrow()
-                        .1
-                        .as_pointer()
-                });
+                let inserted: Ptr<CxxVector<i32>> = (*m.borrow())
+                    .get(&(Rc::new(RefCell::new(1))).as_pointer())
+                    .expect("out of range!")
+                    .borrow()
+                    .1
+                    .as_pointer();
                 printf!(
                     b"receiver=%d hint=%d source=%d inserted=%d\n",
                     (*a.borrow()),

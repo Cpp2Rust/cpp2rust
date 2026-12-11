@@ -58,12 +58,18 @@ fn main_0() -> i32 {
             }
         } > 0) as i32)
     );
-    let mut s: Vec<i8> = {
+    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"\xfe!").to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
-    printf!(b"%d %d\n", (s[0_usize] as i32), (s[1_usize] as i32));
+    }));
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    printf!(
+        b"%d %d\n",
+        ({ (*s.borrow())[0_usize] } as i32),
+        ({ (*s.borrow())[1_usize] } as i32)
+    );
     let mut sum: i8 = (((c as i32) + (c as i32)) as i8);
     printf!(b"%d\n", (sum as i32));
     return 0;

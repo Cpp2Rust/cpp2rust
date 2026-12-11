@@ -22,10 +22,13 @@ pub unsafe fn test_2() {
     assert!(((v) == (8)));
     object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_),
-        ((&mut { CxxInitializerList::new([1,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))
+                .bind_parameter_object(),
+        )
     ));
     let cvec: *const CxxVector<i32> = &vec_;
-    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
+    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut (2)).bind_rvalue());
     assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {

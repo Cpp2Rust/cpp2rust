@@ -36,7 +36,7 @@ pub fn convert_with_rhs_1() {
     (*x.borrow_mut()) = { ((*x.borrow()) + 1) };
     let mut y: i32 = 0;
     y = (y + 1);
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
     (*arr.borrow_mut())[(y) as usize] = (y + 1);
     (*arr.borrow_mut())[(*x.borrow()) as usize] = ((*x.borrow()) + 1);
     (*arr.borrow_mut())[(*x.borrow()) as usize] = { ((*arr.borrow())[(y) as usize] + 1) };

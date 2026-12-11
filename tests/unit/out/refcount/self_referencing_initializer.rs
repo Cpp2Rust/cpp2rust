@@ -80,7 +80,7 @@ fn main_0() -> i32 {
             .map(|_| <list_head>::default())
             .collect::<Box<[list_head]>>(),
     ));
-    *arr.borrow_mut() = Box::new([
+    *arr.borrow_mut() = Box::<[_]>::from([
         list_head {
             next: (arr.decay().offset(1)),
         },

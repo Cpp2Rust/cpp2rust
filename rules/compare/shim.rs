@@ -35,6 +35,13 @@ macro_rules! comparison_category {
                 Self(0)
             }
         }
+
+        impl crate::ZeroInitializationUnsafe for $name {
+            #[inline]
+            unsafe fn zero_init() -> Self {
+                Self(0)
+            }
+        }
     };
 }
 

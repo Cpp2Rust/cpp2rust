@@ -80,7 +80,7 @@ pub unsafe fn count_10() -> i32 {
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: LifetimeTracked = {
             let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
             LifetimeTracked::constructor_1(&raw mut __v);
             __v
@@ -94,7 +94,7 @@ static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(
 static mut n_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut t_8: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: LifetimeTracked = {
             let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
             LifetimeTracked::constructor_1(&raw mut __v);
             __v
@@ -108,7 +108,7 @@ static mut t_8: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(
 static mut n_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut t_11: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: LifetimeTracked = {
             let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
             LifetimeTracked::constructor_1(&raw mut __v);
             __v
@@ -123,7 +123,7 @@ static mut n_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
 pub static mut check_13: std::cell::LazyCell<AssertsDtorCountAtExit> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = AssertsDtorCountAtExit { expected: 4 };
+            let __static: AssertsDtorCountAtExit = AssertsDtorCountAtExit { expected: 4 };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut check_13))
             });
@@ -160,7 +160,7 @@ pub unsafe fn count_18() -> i32 {
 }
 static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: LifetimeTracked = {
             let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
             LifetimeTracked::constructor_1(&raw mut __v);
             __v

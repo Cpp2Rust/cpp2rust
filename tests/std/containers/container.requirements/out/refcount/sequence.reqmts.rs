@@ -54,7 +54,7 @@ operators!(
 );
 pub fn test_0() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
-        Rc::new(RefCell::new(Box::new([
+        Rc::new(RefCell::new(Box::<[_]>::from([
             p38_insert_range_by_conversion_function_Ratio { num: 1 },
             p38_insert_range_by_conversion_function_Ratio { num: 2 },
         ])));
@@ -68,9 +68,9 @@ pub fn test_0() {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CopyConstructible::copy_constructor(
                 (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end(
+                ((Rc::new(RefCell::new(CxxVector::end(
                     (longs.as_pointer()).bind_lvalue(),
-                )))
+                ))))
                 .as_pointer())
                 .bind_lvalue_const(),
             );
@@ -109,7 +109,7 @@ impl p38_insert_range_best_conversion_function_Level {
 }
 pub fn test_1() {
     let levels: Value<Box<[p38_insert_range_best_conversion_function_Level]>> =
-        Rc::new(RefCell::new(Box::new([
+        Rc::new(RefCell::new(Box::<[_]>::from([
             p38_insert_range_best_conversion_function_Level { raw_: 3 },
             p38_insert_range_best_conversion_function_Level { raw_: 4 },
         ])));
@@ -123,9 +123,9 @@ pub fn test_1() {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CopyConstructible::copy_constructor(
                 (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end(
+                ((Rc::new(RefCell::new(CxxVector::end(
                     (ints.as_pointer()).bind_lvalue(),
-                )))
+                ))))
                 .as_pointer())
                 .bind_lvalue_const(),
             );

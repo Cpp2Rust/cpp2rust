@@ -62,6 +62,24 @@ impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
 
 impl<T: FnSig> TriviallyDestructibleUnsafe for FnPtr<T> {}
 
+macro_rules! impl_destructible_unsafe_fn {
+    ($($arg:ident),*) => {
+        impl<R, $($arg),*> DestructibleUnsafe for Option<unsafe fn($($arg),*) -> R> {
+            unsafe fn destroy(_this: *mut Self) {}
+        }
+    };
+}
+
+impl_destructible_unsafe_fn!();
+impl_destructible_unsafe_fn!(A0);
+impl_destructible_unsafe_fn!(A0, A1);
+impl_destructible_unsafe_fn!(A0, A1, A2);
+impl_destructible_unsafe_fn!(A0, A1, A2, A3);
+impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4);
+impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5);
+impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6);
+impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6, A7);
+
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
     fn destroy(this: Ptr<Self>) {
         let elems = this.decay();

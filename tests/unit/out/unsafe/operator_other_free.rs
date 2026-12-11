@@ -50,17 +50,22 @@ unsafe fn main_0() -> i32 {
         })
         .v) == (34))
     );
-    assert!(
-        ((({
-            let mut _a: S = ({
-                let _a: *const S = &s;
-                operator_comma_0(_a, &t)
-            });
-            let _b: *const S = &s;
-            operator_comma_0(&mut _a, _b)
-        })
-        .v) == (343))
-    );
+    {
+        temporary!(__tmp_0: S = ZeroInitialization::zero_init());
+        assert!(
+            ((({
+                temporary!(
+                    __tmp_0 = ({
+                        let _a: *const S = &s;
+                        operator_comma_0(_a, &t)
+                    })
+                );
+                let _b: *const S = &s;
+                operator_comma_0(&mut __tmp_0, _b)
+            })
+            .v) == (343))
+        )
+    };
     assert!(((operator_literal__k_1(2_u64,)) == (2000_i64)));
     assert!(((operator_literal__half_2(3_f64,)) == (1.5_f64)));
     assert!(((operator_literal__k_1(4_u64,)) == (4000_i64)));

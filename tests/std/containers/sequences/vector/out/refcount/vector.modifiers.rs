@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_nothrow_move_Element >)]
@@ -48,32 +48,26 @@ pub fn test_0() {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        let __tmp_1: Value<p2_push_back_nothrow_move_Element> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            p2_push_back_nothrow_move_Element::constructor_1(__tmp_1.as_pointer(), 1);
-            __tmp_1.as_pointer()
-        },)
-        {
-            (__tmp_0,) => CxxVector::push_back_rvalue(
-                (v.as_pointer()).bind_lvalue(),
-                ((__tmp_0).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_0: Value<p2_push_back_nothrow_move_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_0,
+                p2_push_back_nothrow_move_Element::constructor_1(__tmp_0.as_pointer(), 1)
+            ))
+            .bind_rvalue(),
+        )
     };
     {
-        let __tmp_3: Value<p2_push_back_nothrow_move_Element> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            p2_push_back_nothrow_move_Element::constructor_1(__tmp_3.as_pointer(), 2);
-            __tmp_3.as_pointer()
-        },)
-        {
-            (__tmp_2,) => CxxVector::push_back_rvalue(
-                (v.as_pointer()).bind_lvalue(),
-                ((__tmp_2).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_1: Value<p2_push_back_nothrow_move_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_1,
+                p2_push_back_nothrow_move_Element::constructor_1(__tmp_1.as_pointer(), 2)
+            ))
+            .bind_rvalue(),
+        )
     };
     assert!(
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) == 1)
@@ -90,7 +84,7 @@ pub fn test_0() {
                 == 0)
     );
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_copyable_Element >)]
@@ -135,32 +129,26 @@ pub fn test_1() {
         |v| DefaultConstructible::default_constructor((v.clone()))
     );
     {
-        let __tmp_5: Value<p2_push_back_throwing_move_copyable_Element> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_5.as_pointer(), 1);
-            __tmp_5.as_pointer()
-        },)
-        {
-            (__tmp_4,) => CxxVector::push_back_rvalue(
-                (v.as_pointer()).bind_lvalue(),
-                ((__tmp_4).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_2: Value<p2_push_back_throwing_move_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_2,
+                p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_2.as_pointer(), 1)
+            ))
+            .bind_rvalue(),
+        )
     };
     {
-        let __tmp_7: Value<p2_push_back_throwing_move_copyable_Element> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_7.as_pointer(), 2);
-            __tmp_7.as_pointer()
-        },)
-        {
-            (__tmp_6,) => CxxVector::push_back_rvalue(
-                (v.as_pointer()).bind_lvalue(),
-                ((__tmp_6).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_3: Value<p2_push_back_throwing_move_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_3,
+                p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_3.as_pointer(), 2)
+            ))
+            .bind_rvalue(),
+        )
     };
     assert!(
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) == 1)
@@ -177,7 +165,7 @@ pub fn test_1() {
                 == 0)
     );
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
 #[byte_size(8)]
@@ -208,35 +196,32 @@ pub fn test_2() {
         |v| DefaultConstructible::default_constructor((v.clone()))
     );
     {
-        let __tmp_9: Value<p2_push_back_throwing_move_not_copyable_Element> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            p2_push_back_throwing_move_not_copyable_Element::constructor_1(__tmp_9.as_pointer(), 1);
-            __tmp_9.as_pointer()
-        },)
-        {
-            (__tmp_8,) => CxxVector::push_back_rvalue(
-                (v.as_pointer()).bind_lvalue(),
-                ((__tmp_8).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_4: Value<p2_push_back_throwing_move_not_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_4,
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(
+                    __tmp_4.as_pointer(),
+                    1
+                )
+            ))
+            .bind_rvalue(),
+        )
     };
     {
-        let __tmp_11: Value<p2_push_back_throwing_move_not_copyable_Element> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            p2_push_back_throwing_move_not_copyable_Element::constructor_1(
-                __tmp_11.as_pointer(),
-                2,
-            );
-            __tmp_11.as_pointer()
-        },)
-        {
-            (__tmp_10,) => CxxVector::push_back_rvalue(
-                (v.as_pointer()).bind_lvalue(),
-                ((__tmp_10).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_5: Value<p2_push_back_throwing_move_not_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_5,
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(
+                    __tmp_5.as_pointer(),
+                    2
+                )
+            ))
+            .bind_rvalue(),
+        )
     };
     assert!(
         (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.value) == 1)
@@ -249,7 +234,7 @@ pub fn test_2() {
                 == 1)
     );
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_vector_of_vectors_Element >)]

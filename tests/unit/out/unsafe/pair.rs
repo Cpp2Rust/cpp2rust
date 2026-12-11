@@ -20,24 +20,21 @@ unsafe fn main_0() -> i32 {
     let mut p2: (f64, i32) = ((3 as f64), 4);
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
-    object!(
-        p3,
-        ((f64, i32)),
-        |p3| match ((&mut { (5, 6) } as *mut (i32, i32)),) {
+    object!(p3, ((f64, i32)), |p3| {
+        temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_1 = (5, 6)) as *mut (i32, i32)),) {
             (__tmp_0,) => {
                 {
-                    {
-                        let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw mut (*__tmp_0).0,));
-                        __return.write(((*__arg0) as f64));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (&raw mut (*(p3)).1, (&raw mut (*__tmp_0).1,));
-                        __return.write((*__arg0));
-                    };
-                }
+                    let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw mut (*__tmp_0).0,));
+                    __return.write(((*__arg0) as f64));
+                };
+                {
+                    let (__return, (__arg0,)) = (&raw mut (*(p3)).1, (&raw mut (*__tmp_0).1,));
+                    __return.write((*__arg0));
+                };
             }
         }
-    );
+    });
     assert!(((p3.0) == (5_f64)));
     assert!(((p3.1) == (6)));
     let arr: [i32; 2] = [1, 2];
@@ -47,20 +44,24 @@ unsafe fn main_0() -> i32 {
         (CxxVector<(*const i32, u64)>),
         |const_ptr_pairs| Constructor::constructor((const_ptr_pairs), (1_usize,))
     );
-    match (
-        (&mut *CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
-            as *mut (*const i32, u64)),
-        (&mut { (arr.as_ptr().offset((1) as isize), n) } as *mut (*const i32, u32)),
-    ) {
-        (__tmp_1, __tmp_2) => {
-            {
-                let (__lhs, __arg0) = (&raw mut (*__tmp_1).0, &raw mut (*__tmp_2).0);
-                (*__lhs) = (*__arg0);
-            };
-            {
-                let (__lhs, __arg0) = (&raw mut (*__tmp_1).1, &raw mut (*__tmp_2).1);
-                (*__lhs) = ((*__arg0) as u64);
-            };
+    {
+        temporary!(__tmp_4: (*const i32, u32) = ZeroInitialization::zero_init());
+        match (
+            (&mut *CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
+                as *mut (*const i32, u64)),
+            (temporary!(__tmp_4 = (arr.as_ptr().offset((1) as isize), n))
+                as *mut (*const i32, u32)),
+        ) {
+            (__tmp_2, __tmp_3) => {
+                {
+                    let (__lhs, __arg0) = (&raw mut (*__tmp_2).0, &raw mut (*__tmp_3).0);
+                    (*__lhs) = (*__arg0);
+                };
+                {
+                    let (__lhs, __arg0) = (&raw mut (*__tmp_2).1, &raw mut (*__tmp_3).1);
+                    (*__lhs) = ((*__arg0) as u64);
+                };
+            }
         }
     };
     assert!(

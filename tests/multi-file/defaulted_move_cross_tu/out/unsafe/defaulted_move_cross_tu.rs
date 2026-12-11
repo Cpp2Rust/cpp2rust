@@ -62,7 +62,10 @@ unsafe fn main_0() -> i32 {
     object!(t, (T), |t| {
         Constructor::constructor(
             (&raw mut (*t).v),
-            ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1, 2]) as *const i32), 2)))
+                    .bind_parameter_object(),
+            ),
         );
     });
     assert!(((T::size(&raw const t,)) == (2)));
@@ -83,7 +86,10 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object!(t, (T), |t| {
         Constructor::constructor(
             (&raw mut (*t).v),
-            ((&mut { CxxInitializerList::new([1]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1]) as *const i32), 1)))
+                    .bind_parameter_object(),
+            ),
         );
     });
     object!(u, (T), |u| <T as MoveConstructible>::move_constructor(

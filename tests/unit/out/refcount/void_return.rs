@@ -81,10 +81,12 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 3, 0, 2, 8, 7,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 3, 0, 2, 8, 7,])))).decay(),
+            6
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     ({
         f1_0(
@@ -92,7 +94,7 @@ fn main_0() -> i32 {
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         )
     });
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     ({ f1_1(a.decay(), a.decay().offset((2) as isize)) });
     return 0;
 }
