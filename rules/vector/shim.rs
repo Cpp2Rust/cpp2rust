@@ -238,7 +238,7 @@ impl<
 
     pub fn insert(
         this: LvalueRef<Self>,
-        pos: RandomAccessIterator<T>,
+        pos: ParameterObject<RandomAccessIterator<T>>,
         value: LvalueRef<Const<T>>,
     ) -> RandomAccessIterator<T>
     where
@@ -249,7 +249,7 @@ impl<
 
     pub fn insert_rvalue(
         this: LvalueRef<Self>,
-        pos: RandomAccessIterator<T>,
+        pos: ParameterObject<RandomAccessIterator<T>>,
         value: RvalueRef<T>,
     ) -> RandomAccessIterator<T>
     where
@@ -263,16 +263,16 @@ impl<
     // TODO: construct the elements through A::construct.
     pub fn insert_iterators<I: CppInputIterator<U> + IteratorTraits, U: ByteRepr>(
         this: LvalueRef<Self>,
-        pos: RandomAccessIterator<T>,
-        first: I,
-        last: I,
+        pos: ParameterObject<RandomAccessIterator<T>>,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
         construct: impl FnMut(Ptr<T>, Ptr<U>),
     ) -> RandomAccessIterator<T>
     where
         I::IteratorCategory: RangeInsertion<T, A, I, U>,
     {
         let this = this.as_pointer();
-        let p = pos.index();
+        let p = pos.as_pointer().with(RandomAccessIterator::index);
         <I::IteratorCategory as RangeInsertion<T, A, I, U>>::insert(
             LvalueRef::bind(this.clone()),
             p,
@@ -285,7 +285,7 @@ impl<
 
     pub fn insert_fill(
         this: LvalueRef<Self>,
-        pos: RandomAccessIterator<T>,
+        pos: ParameterObject<RandomAccessIterator<T>>,
         n: usize,
         value: LvalueRef<Const<T>>,
     ) -> RandomAccessIterator<T>
@@ -293,7 +293,7 @@ impl<
         T: Cpp17CopyInsertable<A> + MoveAssignable,
     {
         let this = this.as_pointer();
-        let p = pos.index();
+        let p = pos.as_pointer().with(RandomAccessIterator::index);
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         Self::insert_with(LvalueRef::bind(this.clone()), p, n, |dst| {
             construct_at(
@@ -307,14 +307,14 @@ impl<
 
     pub fn insert_list(
         this: LvalueRef<Self>,
-        pos: RandomAccessIterator<T>,
+        pos: ParameterObject<RandomAccessIterator<T>>,
         list: ParameterObject<CxxInitializerList<T>>,
     ) -> RandomAccessIterator<T>
     where
         T: Cpp17CopyInsertable<A> + MoveAssignable,
     {
         let this = this.as_pointer();
-        let p = pos.index();
+        let p = pos.as_pointer().with(RandomAccessIterator::index);
         let list = list.as_pointer();
         let (from, n) = (
             CxxInitializerList::begin(LvalueRef::bind(list.clone())),
@@ -333,12 +333,15 @@ impl<
         RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
     }
 
-    pub fn erase(this: LvalueRef<Self>, pos: RandomAccessIterator<T>) -> RandomAccessIterator<T>
+    pub fn erase(
+        this: LvalueRef<Self>,
+        pos: ParameterObject<RandomAccessIterator<T>>,
+    ) -> RandomAccessIterator<T>
     where
         T: MoveAssignable,
     {
         let this = this.as_pointer();
-        let p = pos.index();
+        let p = pos.as_pointer().with(RandomAccessIterator::index);
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in p + 1..len {
@@ -372,14 +375,15 @@ impl<
     // [sequence.reqmts]/51-52, [vector.modifiers]/5
     pub fn erase_range(
         this: LvalueRef<Self>,
-        first: RandomAccessIterator<T>,
-        last: RandomAccessIterator<T>,
+        first: ParameterObject<RandomAccessIterator<T>>,
+        last: ParameterObject<RandomAccessIterator<T>>,
     ) -> RandomAccessIterator<T>
     where
         T: MoveAssignable,
     {
         let this = this.as_pointer();
-        let (f, l) = (first.index(), last.index());
+        let f = first.as_pointer().with(RandomAccessIterator::index);
+        let l = last.as_pointer().with(RandomAccessIterator::index);
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in l..len {
             T::move_assign(start.offset(f + i - l), RvalueRef::bind(start.offset(i)));
@@ -1045,14 +1049,14 @@ impl<
 
     fn insert_one<R>(
         this: LvalueRef<Self>,
-        pos: RandomAccessIterator<T>,
+        pos: ParameterObject<RandomAccessIterator<T>>,
         value: R,
     ) -> RandomAccessIterator<T>
     where
         T: Constructor<(R,)> + MoveAssignable + Cpp17MoveInsertable<A>,
     {
         let this = this.as_pointer();
-        let p = pos.index();
+        let p = pos.as_pointer().with(RandomAccessIterator::index);
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let mut value = Some(value);
         Self::insert_with(LvalueRef::bind(this.clone()), p, 1, |dst| {
@@ -1440,7 +1444,7 @@ impl<
     /// live object.
     pub unsafe fn insert(
         this: LvalueRefUnsafe<Self>,
-        pos: RandomAccessIteratorUnsafe<T>,
+        pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
         value: LvalueRefUnsafe<Const<T>>,
     ) -> RandomAccessIteratorUnsafe<T>
     where
@@ -1454,7 +1458,7 @@ impl<
     /// object.
     pub unsafe fn insert_rvalue(
         this: LvalueRefUnsafe<Self>,
-        pos: RandomAccessIteratorUnsafe<T>,
+        pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
         value: RvalueRefUnsafe<T>,
     ) -> RandomAccessIteratorUnsafe<T>
     where
@@ -1469,9 +1473,9 @@ impl<
     // TODO: construct the elements through A::construct.
     pub unsafe fn insert_iterators<I: CppInputIteratorUnsafe<U> + IteratorTraits, U>(
         this: LvalueRefUnsafe<Self>,
-        pos: RandomAccessIteratorUnsafe<T>,
-        first: I,
-        last: I,
+        pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
         construct: impl FnMut(*mut T, *mut U),
     ) -> RandomAccessIteratorUnsafe<T>
     where
@@ -1479,7 +1483,7 @@ impl<
     {
         let this = this.as_ptr();
         unsafe {
-            let p = Self::position(LvalueRefUnsafe::bind(this), &pos);
+            let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
             <I::IteratorCategory as RangeInsertionUnsafe<T, A, I, U>>::insert(
                 LvalueRefUnsafe::bind(this),
                 p,
@@ -1496,7 +1500,7 @@ impl<
     /// live object.
     pub unsafe fn insert_fill(
         this: LvalueRefUnsafe<Self>,
-        pos: RandomAccessIteratorUnsafe<T>,
+        pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
         n: usize,
         value: LvalueRefUnsafe<Const<T>>,
     ) -> RandomAccessIteratorUnsafe<T>
@@ -1505,7 +1509,7 @@ impl<
     {
         let this = this.as_ptr();
         unsafe {
-            let p = Self::position(LvalueRefUnsafe::bind(this), &pos);
+            let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
             let alloc = &raw mut (*this).alloc;
             Self::insert_with(LvalueRefUnsafe::bind(this), p, n, |dst| {
                 construct_at_unsafe(
@@ -1523,7 +1527,7 @@ impl<
     /// list.
     pub unsafe fn insert_list(
         this: LvalueRefUnsafe<Self>,
-        pos: RandomAccessIteratorUnsafe<T>,
+        pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
         list: ParameterObjectUnsafe<CxxInitializerListUnsafe<T>>,
     ) -> RandomAccessIteratorUnsafe<T>
     where
@@ -1531,7 +1535,7 @@ impl<
     {
         let this = this.as_ptr();
         unsafe {
-            let p = Self::position(LvalueRefUnsafe::bind(this), &pos);
+            let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
             let list = list.as_ptr();
             let (from, n) = (
                 CxxInitializerListUnsafe::<T>::begin(LvalueRefUnsafe::bind(list)),
@@ -1555,14 +1559,14 @@ impl<
     /// `this` points to a live vector, and `pos` to one of its elements.
     pub unsafe fn erase(
         this: LvalueRefUnsafe<Self>,
-        pos: RandomAccessIteratorUnsafe<T>,
+        pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
     ) -> RandomAccessIteratorUnsafe<T>
     where
         T: MoveAssignableUnsafe,
     {
         let this = this.as_ptr();
         unsafe {
-            let p = Self::position(LvalueRefUnsafe::bind(this), &pos);
+            let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
             let (start, len) = ((*this).start, (*this).len);
             for i in p + 1..len {
                 T::move_assign(start.add(i - 1), RvalueRefUnsafe::bind(start.add(i)));
@@ -1609,16 +1613,16 @@ impl<
     /// its elements.
     pub unsafe fn erase_range(
         this: LvalueRefUnsafe<Self>,
-        first: RandomAccessIteratorUnsafe<T>,
-        last: RandomAccessIteratorUnsafe<T>,
+        first: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
+        last: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
     ) -> RandomAccessIteratorUnsafe<T>
     where
         T: MoveAssignableUnsafe,
     {
         let this = this.as_ptr();
         unsafe {
-            let f = Self::position(LvalueRefUnsafe::bind(this), &first);
-            let l = Self::position(LvalueRefUnsafe::bind(this), &last);
+            let f = Self::position(LvalueRefUnsafe::bind(this), &*first.as_ptr());
+            let l = Self::position(LvalueRefUnsafe::bind(this), &*last.as_ptr());
             let (start, len) = ((*this).start, (*this).len);
             for i in l..len {
                 T::move_assign(start.add(f + i - l), RvalueRefUnsafe::bind(start.add(i)));
@@ -2448,7 +2452,7 @@ impl<
 
     unsafe fn insert_one<R>(
         this: LvalueRefUnsafe<Self>,
-        pos: RandomAccessIteratorUnsafe<T>,
+        pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
         value: R,
     ) -> RandomAccessIteratorUnsafe<T>
     where
@@ -2456,7 +2460,7 @@ impl<
     {
         let this = this.as_ptr();
         unsafe {
-            let p = Self::position(LvalueRefUnsafe::bind(this), &pos);
+            let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
             let alloc = &raw mut (*this).alloc;
             let mut value = Some(value);
             Self::insert_with(LvalueRefUnsafe::bind(this), p, 1, |dst| {
@@ -2575,8 +2579,8 @@ pub trait RangeInsertion<T: 'static, A: 'static, I, U> {
     fn insert(
         this: LvalueRef<CxxVector<T, A>>,
         pos: usize,
-        first: I,
-        last: I,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
         construct: impl FnMut(Ptr<T>, Ptr<U>),
     );
 }
@@ -2591,24 +2595,24 @@ impl<
     fn insert(
         this: LvalueRef<CxxVector<T, A>>,
         pos: usize,
-        first: I,
-        last: I,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
         mut construct: impl FnMut(Ptr<T>, Ptr<U>),
     ) {
         let this = this.as_pointer();
         let (_, old_len, _) = CxxVector::<T, A>::raw(LvalueRef::bind(this.clone()));
-        let it: Value<I> = Rc::new(RefCell::new(first));
-        let last: Value<I> = Rc::new(RefCell::new(last));
+        let it = first.as_pointer();
+        let last = last.as_pointer();
         while <I as NotEqualComparable>::is_not_equal(
-            LvalueRef::bind(it.as_pointer()),
-            LvalueRef::bind(last.as_pointer()),
+            LvalueRef::bind(it.clone()),
+            LvalueRef::bind(last.clone()),
         ) {
             let from =
-                Indirection::indirection(LvalueRef::<Const<I>>::bind(it.as_pointer())).as_pointer();
+                Indirection::indirection(LvalueRef::<Const<I>>::bind(it.clone())).as_pointer();
             CxxVector::<T, A>::append_with(LvalueRef::bind(this.clone()), 1, |dst| {
                 construct(dst, from.clone())
             });
-            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.clone()));
         }
         let (start, len, _) = CxxVector::<T, A>::raw(LvalueRef::bind(this.clone()));
         let n = len - old_len;
@@ -2640,21 +2644,21 @@ impl<
     fn insert(
         this: LvalueRef<CxxVector<T, A>>,
         pos: usize,
-        first: I,
-        last: I,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
         mut construct: impl FnMut(Ptr<T>, Ptr<U>),
     ) {
-        let it: Value<I> = Rc::new(RefCell::new(first));
-        let last: Value<I> = Rc::new(RefCell::new(last));
+        let it = first.as_pointer();
+        let last = last.as_pointer();
         let mut from = Vec::new();
         while <I as NotEqualComparable>::is_not_equal(
-            LvalueRef::bind(it.as_pointer()),
-            LvalueRef::bind(last.as_pointer()),
+            LvalueRef::bind(it.clone()),
+            LvalueRef::bind(last.clone()),
         ) {
             from.push(
-                Indirection::indirection(LvalueRef::<Const<I>>::bind(it.as_pointer())).as_pointer(),
+                Indirection::indirection(LvalueRef::<Const<I>>::bind(it.clone())).as_pointer(),
             );
-            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.clone()));
         }
         let mut from = from.into_iter();
         CxxVector::<T, A>::insert_with(this, pos, from.len(), |dst| {
@@ -2670,8 +2674,8 @@ pub trait RangeInsertionUnsafe<T, A, I, U> {
     unsafe fn insert(
         this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
         pos: usize,
-        first: I,
-        last: I,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
         construct: impl FnMut(*mut T, *mut U),
     );
 }
@@ -2689,26 +2693,25 @@ impl<
     unsafe fn insert(
         this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
         pos: usize,
-        first: I,
-        last: I,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
         mut construct: impl FnMut(*mut T, *mut U),
     ) {
         let this = this.as_ptr();
         unsafe {
             let old_len = (*this).len;
-            let mut it = first;
+            let it = first.as_ptr();
+            let last = last.as_ptr();
             while <I as NotEqualComparableUnsafe>::is_not_equal(
-                LvalueRefUnsafe::bind(&raw const it),
-                LvalueRefUnsafe::bind(&raw const last),
+                LvalueRefUnsafe::bind(it),
+                LvalueRefUnsafe::bind(last),
             ) {
-                let from = IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(
-                    &raw const it,
-                ))
-                .as_ptr();
+                let from =
+                    IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(it)).as_ptr();
                 CxxVectorUnsafe::<T, A>::append_with(LvalueRefUnsafe::bind(this), 1, |dst| {
                     construct(dst, from)
                 });
-                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
+                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(it));
             }
             let n = (*this).len - old_len;
             if pos == old_len || n == 0 {
@@ -2743,24 +2746,22 @@ impl<
     unsafe fn insert(
         this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
         pos: usize,
-        first: I,
-        last: I,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
         mut construct: impl FnMut(*mut T, *mut U),
     ) {
         unsafe {
-            let mut it = first;
+            let it = first.as_ptr();
+            let last = last.as_ptr();
             let mut from = Vec::new();
             while <I as NotEqualComparableUnsafe>::is_not_equal(
-                LvalueRefUnsafe::bind(&raw const it),
-                LvalueRefUnsafe::bind(&raw const last),
+                LvalueRefUnsafe::bind(it),
+                LvalueRefUnsafe::bind(last),
             ) {
                 from.push(
-                    IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(
-                        &raw const it,
-                    ))
-                    .as_ptr(),
+                    IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(it)).as_ptr(),
                 );
-                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
+                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(it));
             }
             let mut from = from.into_iter();
             CxxVectorUnsafe::<T, A>::insert_with(this, pos, from.len(), |dst| {

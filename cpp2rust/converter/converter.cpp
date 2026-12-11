@@ -1903,14 +1903,19 @@ bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   PushBrace scope(*this);
   Convert(stmt->getInit());
   Convert(stmt->getRangeStmt());
-  auto *begin =
-      clang::cast<clang::VarDecl>(stmt->getBeginStmt()->getSingleDecl());
-  auto *end = clang::cast<clang::VarDecl>(stmt->getEndStmt()->getSingleDecl());
-  auto name = GetNamedDeclAsString(begin);
+  Convert(stmt->getBeginStmt());
+  Convert(stmt->getEndStmt());
+  auto bind = [&](clang::DeclStmt *decl_stmt, std::string_view method) {
+    auto *var = clang::cast<clang::VarDecl>(decl_stmt->getSingleDecl());
+    auto *ref =
+        clang::DeclRefExpr::Create(ctx_, {}, {}, var, false, var->getLocation(),
+                                   var->getType(), clang::VK_LValue);
+    return std::format("({}).{}()", ConvertFreshPointer(ref), method);
+  };
   StrCat("'loop_:");
-  StrCat(keyword::kFor, name, keyword::kIn, "Iterator::new(",
-         ConvertFreshRValue(begin->getInit()), token::kComma,
-         ConvertFreshRValue(end->getInit()), ')');
+  StrCat(keyword::kFor, "_", keyword::kIn, "Iterator::new(",
+         bind(stmt->getBeginStmt(), "bind_lvalue"), token::kComma,
+         bind(stmt->getEndStmt(), "bind_lvalue_const"), ')');
   {
     PushBrace brace(*this);
     ScopedValue no_inc(continue_for_, false);

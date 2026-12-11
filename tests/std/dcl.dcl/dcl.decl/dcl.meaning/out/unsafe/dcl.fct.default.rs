@@ -231,35 +231,52 @@ pub unsafe fn test_20() {
         )
     ));
     {
-        let mut __tmp_0 = { CxxVector::begin((&mut values).bind_lvalue()) };
-        let mut __n: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __n,
-            (&CxxVector::end((&mut values).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const(),
-        );
-        let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __at(__x) as *const _;
-            let __b = __at(__y) as *const _;
-            if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__a, __b) {
-                std::cmp::Ordering::Less
-            } else if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__b, __a) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
+        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        {
+            let __first = (temporary!(
+                __tmp_0,
+                (&raw mut __tmp_0).write(CxxVector::begin((&mut values).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = (temporary!(
+                __tmp_1,
+                (&raw mut __tmp_1).write(CxxVector::end((&mut values).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let mut __n: isize = 0;
+            Subtraction::subtraction(
+                &raw mut __n,
+                __last.bind_lvalue_const(),
+                __first.bind_lvalue_const(),
+            );
+            let __at = |__i: isize| -> *mut i32 {
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| {
+                let __a = __at(__x) as *const _;
+                let __b = __at(__y) as *const _;
+                if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__a, __b) {
+                    std::cmp::Ordering::Less
+                } else if (descending_19 as unsafe fn(*const i32, *const i32) -> bool)
+                    .call(__b, __a)
+                {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            });
+            let __values: Vec<_> = __order
+                .iter()
+                .map(|&__i| std::ptr::read(__at(__i)))
+                .collect();
+            for (__i, __v) in (0..__n).zip(__values) {
+                std::ptr::write(__at(__i), __v);
             }
-        });
-        let __values: Vec<_> = __order
-            .iter()
-            .map(|&__i| std::ptr::read(__at(__i)))
-            .collect();
-        for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) == (5)));
@@ -268,24 +285,24 @@ pub unsafe fn test_20() {
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 3_usize)) == (1)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 4_usize)) == (-1_i32)));
     {
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         assert!(
             ({
-                temporary!(__tmp_1 = 1);
-                temporary!(__tmp_2 = 0);
-                descending_19(&mut __tmp_1, &mut __tmp_2)
+                temporary!(__tmp_2 = 1);
+                temporary!(__tmp_3 = 0);
+                descending_19(&mut __tmp_2, &mut __tmp_3)
             })
         )
     };
     {
-        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         assert!(
             !({
-                temporary!(__tmp_3 = -1_i32);
-                temporary!(__tmp_4 = 0);
-                descending_19(&mut __tmp_3, &mut __tmp_4)
+                temporary!(__tmp_4 = -1_i32);
+                temporary!(__tmp_5 = 0);
+                descending_19(&mut __tmp_4, &mut __tmp_5)
             })
         )
     };

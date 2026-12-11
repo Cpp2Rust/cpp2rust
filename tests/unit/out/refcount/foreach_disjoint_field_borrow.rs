@@ -37,13 +37,24 @@ fn main_0() -> i32 {
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
     {
-        'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
-            CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
+        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1
+            .clone())
+        .write(CxxVector::begin(
+            (field_ptr!(s.as_pointer(), v)).bind_lvalue()
+        )));
+        object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1
+            .clone())
+        .write(CxxVector::end(
+            (field_ptr!(s.as_pointer(), v)).bind_lvalue()
+        )));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut e: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                .as_pointer()
-                .read());
+            let mut e: i32 =
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .read());
             (*s.borrow_mut()).a.postfix_inc();
         }
     }

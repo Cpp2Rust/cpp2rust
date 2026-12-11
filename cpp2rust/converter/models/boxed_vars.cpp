@@ -132,9 +132,11 @@ public:
       : ctx_(ctx), address_taken_(vars), range_iterators_(iterators) {}
 
   bool VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
-    if (auto *begin = stmt->getBeginStmt()) {
-      range_iterators_.insert(
-          clang::cast<clang::VarDecl>(begin->getSingleDecl()));
+    for (auto *iterator : {stmt->getBeginStmt(), stmt->getEndStmt()}) {
+      if (iterator) {
+        range_iterators_.insert(
+            clang::cast<clang::VarDecl>(iterator->getSingleDecl()));
+      }
     }
     AddDiscardedUse(stmt->getBody());
     return true;
@@ -510,8 +512,8 @@ BoxedVars::BoxedVars(clang::ASTContext &ctx) : ctx_(ctx) {
 }
 
 bool BoxedVars::contains(const clang::VarDecl *decl) const {
-  return !range_iterators_.contains(decl) &&
-         (!CanUnbox(ctx_, decl) || address_taken_.contains(decl));
+  return range_iterators_.contains(decl) || !CanUnbox(ctx_, decl) ||
+         address_taken_.contains(decl);
 }
 
 namespace {

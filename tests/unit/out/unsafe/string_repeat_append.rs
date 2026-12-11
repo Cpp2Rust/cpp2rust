@@ -58,21 +58,30 @@ unsafe fn main_0() -> i32 {
     ];
     let mut cases: usize = 0_usize;
     {
-        'loop_: for __begin1 in
-            Iterator::new(lengths.as_ptr(), lengths.as_ptr().offset((10_i64) as isize))
-        {
-            let mut length: usize = (*(*__begin1));
+        let mut __begin1: *const usize = lengths.as_ptr();
+        let mut __end1: *const usize = lengths.as_ptr().offset((10_i64) as isize);
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let mut length: usize = (*__begin1);
             {
-                'loop_: for __begin2 in
-                    Iterator::new(counts.as_ptr(), counts.as_ptr().offset((6_i64) as isize))
-                {
-                    let mut count: usize = (*(*__begin2));
+                let mut __begin2: *const usize = counts.as_ptr();
+                let mut __end2: *const usize = counts.as_ptr().offset((6_i64) as isize);
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin2).bind_lvalue(),
+                    (&mut __end2).bind_lvalue_const(),
+                ) {
+                    let mut count: usize = (*__begin2);
                     {
-                        'loop_: for __begin3 in Iterator::new(
-                            characters.as_ptr(),
-                            characters.as_ptr().offset((20_i64) as isize),
+                        let mut __begin3: *const libc::c_char = characters.as_ptr();
+                        let mut __end3: *const libc::c_char =
+                            characters.as_ptr().offset((20_i64) as isize);
+                        'loop_: for _ in Iterator::new(
+                            (&mut __begin3).bind_lvalue(),
+                            (&mut __end3).bind_lvalue_const(),
                         ) {
-                            let mut character: libc::c_char = (*(*__begin3));
+                            let mut character: libc::c_char = (*__begin3);
                             {
                                 let mut shrink: i32 = 0;
                                 'loop_: while ((shrink) < (2)) {
