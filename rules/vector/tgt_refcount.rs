@@ -13,10 +13,6 @@ fn t11<T1>() -> CxxVector<T1> {
     CxxVector::zero_init()
 }
 
-fn t17<T1>() -> CxxAllocator<T1> {
-    CxxAllocator::zero_init()
-}
-
 fn t6<T1>() -> Ptr<bool> {
     Ptr::null()
 }

@@ -19,10 +19,6 @@ unsafe fn t11<T1>() -> CxxVector<T1> {
     ZeroInitialization::zero_init()
 }
 
-unsafe fn t17<T1>() -> CxxAllocator<T1> {
-    ZeroInitialization::zero_init()
-}
-
 fn t6<T1>() -> *mut bool {
     ::std::ptr::null_mut()
 }
