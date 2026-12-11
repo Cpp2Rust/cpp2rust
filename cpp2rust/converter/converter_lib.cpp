@@ -3682,9 +3682,8 @@ clang::Expr *IgnoreTransparentUnion(clang::Expr *expr) {
   return init->getInit(0);
 }
 
-bool IsSizeType(clang::ASTContext &ctx, clang::QualType type) {
-  auto rust_type = Mapper::Map(ctx, type);
-  return rust_type == "usize" || rust_type == "isize";
+bool IsTypedefMappedType(clang::ASTContext &ctx, clang::QualType type) {
+  return Mapper::Map(ctx, type) != Mapper::Map(ctx, type.getCanonicalType());
 }
 
 std::optional<clang::QualType> GetOperandImplicitConversionTarget(
@@ -3692,7 +3691,8 @@ std::optional<clang::QualType> GetOperandImplicitConversionTarget(
     const clang::Expr *operand, const clang::Expr *sibling) {
   if (op->isComparisonOp()) {
     if (NeedsImplicitScalarCast(ctx, operand->getType(), sibling->getType()) &&
-        IsSizeType(ctx, sibling->getType())) {
+        IsTypedefMappedType(ctx, sibling->getType()) &&
+        !IsTypedefMappedType(ctx, operand->getType())) {
       return sibling->getType();
     }
     return std::nullopt;

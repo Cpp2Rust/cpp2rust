@@ -743,7 +743,7 @@ GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
 // The value that a transparent union argument is initialized with, or expr.
 clang::Expr *IgnoreTransparentUnion(clang::Expr *expr);
 
-bool IsSizeType(clang::ASTContext &ctx, clang::QualType type);
+bool IsTypedefMappedType(clang::ASTContext &ctx, clang::QualType type);
 
 std::optional<clang::QualType> GetOperandImplicitConversionTarget(
     clang::ASTContext &ctx, const clang::BinaryOperator *op,
