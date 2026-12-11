@@ -27,8 +27,9 @@ pub fn test_0() {
     let mut n: <p8_max_size_default_Alloc_int_ as AllocatorTraits>::SizeType =
         <p8_max_size_default_Alloc_int_>::max_size((a.as_pointer()).bind_lvalue_const());
     assert!(
-        (n == ((18446744073709551615_u64) as u64)
-            .wrapping_div((::std::mem::size_of::<i32>() as u64)))
+        (n == (((18446744073709551615_u64) as u64)
+            .wrapping_div((::std::mem::size_of::<i32>() as u64))
+            as <p8_max_size_default_Alloc_int_ as AllocatorTraits>::SizeType))
     );
 }
 #[derive(TypeTraits)]

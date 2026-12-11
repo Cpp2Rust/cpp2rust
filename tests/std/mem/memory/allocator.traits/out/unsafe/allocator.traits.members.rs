@@ -28,7 +28,8 @@ pub unsafe fn test_0() {
         <p8_max_size_default_Alloc_int_>::max_size((&mut a).bind_lvalue_const());
     assert!(
         ((n) == (((18446744073709551615_u64) as u64)
-            .wrapping_div((::std::mem::size_of::<i32>() as u64))))
+            .wrapping_div((::std::mem::size_of::<i32>() as u64))
+            as <p8_max_size_default_Alloc_int_ as AllocatorTraits>::SizeType))
     );
 }
 #[repr(C)]
