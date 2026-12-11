@@ -3384,6 +3384,36 @@ bool IsCpp17Allocator(const clang::CXXRecordDecl *decl) {
          HasDefinedMemberFunction(decl, "deallocate");
 }
 
+void InstantiateAllocatorMembers(clang::Sema &sema,
+                                 clang::CXXRecordDecl *decl) {
+  auto &idents = sema.getASTContext().Idents;
+  if (!clang::isa<clang::ClassTemplateSpecializationDecl>(decl) ||
+      !GetMemberTypedef(decl, "value_type") ||
+      decl->lookup(&idents.get("allocate")).empty() ||
+      decl->lookup(&idents.get("deallocate")).empty()) {
+    return;
+  }
+  TranslationUnitScope tu_scope(sema);
+  for (auto *name : {"allocate", "deallocate"}) {
+    for (auto *found : decl->lookup(&idents.get(name))) {
+      auto *method = clang::dyn_cast<clang::CXXMethodDecl>(found);
+      if (!method || method->isDefined()) {
+        continue;
+      }
+      auto *pattern = method->getTemplateInstantiationPattern();
+      if (!pattern || !pattern->isDefined()) {
+        continue;
+      }
+      clang::DiagnosticErrorTrap errors(sema.getDiagnostics());
+      clang::Sema::GlobalEagerInstantiationScope instantiations(
+          sema, /*Enabled=*/true, /*AtEndOfTU=*/false);
+      sema.InstantiateFunctionDefinition(decl->getLocation(), method);
+      instantiations.perform();
+      assert(!errors.hasErrorOccurred() && method->isDefined());
+    }
+  }
+}
+
 clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
                                        llvm::StringRef name) {
   auto *member = GetMemberTypedef(decl, name);

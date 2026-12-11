@@ -13,7 +13,9 @@ use std::rc::{Rc, Weak};
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Cpp17Allocator)]
+#[value_type((Value<i32>, Value<i32>) )]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
@@ -23,6 +25,12 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
 impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
+    }
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
+        return ({ CxxAllocator::zero_init().allocate(n) });
+    }
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<(Value<i32>, Value<i32>)>, mut n: usize) {
+        ({ CxxAllocator::zero_init().deallocate((p).clone(), n) });
     }
 }
 operators!(
@@ -65,9 +73,19 @@ pub fn test_1() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
+#[value_type((Value<i32>, Value<i32>) )]
+#[is_always_equal]
 #[byte_size(1)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
+impl p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
+        return ({ CxxAllocator::zero_init().allocate(n) });
+    }
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<(Value<i32>, Value<i32>)>, mut n: usize) {
+        ({ CxxAllocator::zero_init().deallocate((p).clone(), n) });
+    }
+}
 pub fn test_2() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {

@@ -15,7 +15,9 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_con
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Cpp17Allocator)]
+#[value_type((i32, i32) )]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
@@ -23,6 +25,12 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
 impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
+    }
+    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut (i32, i32) {
+        return ZeroInitialization::zero_init().allocate(n);
+    }
+    pub unsafe fn deallocate(this: *mut Self, mut p: *mut (i32, i32), mut n: usize) {
+        ZeroInitialization::zero_init().deallocate(p, n);
     }
 }
 operators!(
@@ -79,8 +87,18 @@ pub unsafe fn test_1() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
+#[value_type((i32, i32) )]
+#[is_always_equal]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
+impl p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
+    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut (i32, i32) {
+        return ZeroInitialization::zero_init().allocate(n);
+    }
+    pub unsafe fn deallocate(this: *mut Self, mut p: *mut (i32, i32), mut n: usize) {
+        ZeroInitialization::zero_init().deallocate(p, n);
+    }
+}
 pub unsafe fn test_2() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     {

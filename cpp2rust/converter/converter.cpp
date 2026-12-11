@@ -1289,6 +1289,7 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
 
   if (!decl->isUnion()) {
     DefineImplicitMembers(*sema_, decl);
+    InstantiateAllocatorMembers(*sema_, decl);
   }
   EmitRustStructOrUnion(decl);
   return false;

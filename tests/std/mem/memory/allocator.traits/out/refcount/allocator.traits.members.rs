@@ -8,9 +8,19 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
+#[value_type(i32)]
+#[is_always_equal]
 #[byte_size(1)]
 pub struct p8_max_size_default_Alloc_int_ {}
+impl p8_max_size_default_Alloc_int_ {
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
+        return ({ <std_allocator_int_>::default().allocate(n) });
+    }
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
+        ({ <std_allocator_int_>::default().deallocate((p).clone(), n) });
+    }
+}
 pub fn test_0() {
     let a: Value<p8_max_size_default_Alloc_int_> =
         Rc::new(RefCell::new(<p8_max_size_default_Alloc_int_>::default()));
@@ -23,7 +33,9 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Cpp17Allocator)]
+#[value_type(i32)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[byte_size(4)]
@@ -37,6 +49,12 @@ impl p9_select_on_container_copy_construction_default_Alloc_int_ {
     }
     pub fn constructor_2(this: Ptr<Self>, mut id: i32) {
         field!(this, id).write(id);
+    }
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
+        return ({ <std_allocator_int_>::default().allocate(n) });
+    }
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
+        ({ <std_allocator_int_>::default().deallocate((p).clone(), n) });
     }
 }
 impl Default for p9_select_on_container_copy_construction_default_Alloc_int_ {

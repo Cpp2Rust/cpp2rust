@@ -8,22 +8,20 @@
 // expression is well-formed; otherwise, numeric_limits<size_type>::max() /
 // sizeof(value_type).
 namespace p8_max_size_default {
-struct Alloc {
-  using value_type = int;
+template <class T> struct Alloc {
+  using value_type = T;
 
   Alloc() = default;
 
-  int *allocate(std::size_t n) { return std::allocator<int>().allocate(n); }
+  T *allocate(std::size_t n) { return std::allocator<T>().allocate(n); }
 
-  void deallocate(int *p, std::size_t n) {
-    std::allocator<int>().deallocate(p, n);
-  }
+  void deallocate(T *p, std::size_t n) { std::allocator<T>().deallocate(p, n); }
 };
 
 void test() {
-  Alloc a;
-  std::allocator_traits<Alloc>::size_type n =
-      std::allocator_traits<Alloc>::max_size(a);
+  Alloc<int> a;
+  std::allocator_traits<Alloc<int>>::size_type n =
+      std::allocator_traits<Alloc<int>>::max_size(a);
   assert(n == SIZE_MAX / sizeof(int));
 }
 } // namespace p8_max_size_default
@@ -32,8 +30,8 @@ void test() {
 // is rhs.select_on_container_copy_construction() if that expression is
 // well-formed; otherwise, rhs.
 namespace p9_select_on_container_copy_construction_default {
-struct Alloc {
-  using value_type = int;
+template <class T> struct Alloc {
+  using value_type = T;
 
   int id = 0;
 
@@ -41,17 +39,15 @@ struct Alloc {
 
   explicit Alloc(int id) : id(id) {}
 
-  int *allocate(std::size_t n) { return std::allocator<int>().allocate(n); }
+  T *allocate(std::size_t n) { return std::allocator<T>().allocate(n); }
 
-  void deallocate(int *p, std::size_t n) {
-    std::allocator<int>().deallocate(p, n);
-  }
+  void deallocate(T *p, std::size_t n) { std::allocator<T>().deallocate(p, n); }
 };
 
 void test() {
-  Alloc a(7);
-  Alloc b =
-      std::allocator_traits<Alloc>::select_on_container_copy_construction(
+  Alloc<int> a(7);
+  Alloc<int> b =
+      std::allocator_traits<Alloc<int>>::select_on_container_copy_construction(
           a);
   assert(b.id == 7);
 }

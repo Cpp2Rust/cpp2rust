@@ -710,6 +710,8 @@ bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
 
 bool IsCpp17Allocator(const clang::CXXRecordDecl *decl);
 
+void InstantiateAllocatorMembers(clang::Sema &sema, clang::CXXRecordDecl *decl);
+
 clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
                                        llvm::StringRef name);
 
