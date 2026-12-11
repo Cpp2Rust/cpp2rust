@@ -325,6 +325,106 @@ pub fn test_11() {
         }) == 2)
     );
 }
+pub fn test_12() {
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+        (v.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
+    assert!(
+        ((Indirection::indirection(
+            (Rc::new(RefCell::new(CxxVector::begin_const(
+                (v.as_pointer()).bind_lvalue_const()
+            )))
+            .as_pointer())
+            .bind_lvalue_const()
+        )
+        .as_pointer()
+        .read())
+            == 1)
+    );
+    {
+        let __tmp_16: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(match (
+            {
+                {
+                    let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
+                    Addition::addition(
+                        (__tmp_16.as_pointer()),
+                        (Rc::new(RefCell::new(CxxVector::begin_const(
+                            (v.as_pointer()).bind_lvalue_const(),
+                        )))
+                        .as_pointer())
+                        .bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                };
+                __tmp_16.as_pointer()
+            },
+            Rc::new(RefCell::new(CxxVector::end_const(
+                (v.as_pointer()).bind_lvalue_const()
+            )))
+            .as_pointer(),
+        ) {
+            (__tmp_15, __tmp_17) => {
+                Cpp17EqualityComparable::is_equal(
+                    ((__tmp_15).clone()).bind_lvalue_const(),
+                    ((__tmp_17).clone()).bind_lvalue_const(),
+                )
+            }
+        })
+    };
+    object!(empty, (CxxVector<i32>), |empty| {
+        DefaultConstructible::default_constructor((empty.clone()))
+    });
+    assert!(match (
+        Rc::new(RefCell::new(CxxVector::begin_const(
+            (empty.as_pointer()).bind_lvalue_const()
+        )))
+        .as_pointer(),
+        Rc::new(RefCell::new(CxxVector::end_const(
+            (empty.as_pointer()).bind_lvalue_const()
+        )))
+        .as_pointer(),
+    ) {
+        (__tmp_18, __tmp_19) => {
+            Cpp17EqualityComparable::is_equal(
+                ((__tmp_18).clone()).bind_lvalue_const(),
+                ((__tmp_19).clone()).bind_lvalue_const(),
+            )
+        }
+    });
+}
+pub fn test_13() {
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+        (v.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
+    assert!(
+        (CxxVector::max_size((v.as_pointer()).bind_lvalue_const())
+            >= CxxVector::size((v.as_pointer()).bind_lvalue_const()))
+    );
+    {
+        let __tmp_20: Value<CxxVector<i32>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
+            (CxxVector::max_size((v.as_pointer()).bind_lvalue_const())
+                == CxxVector::max_size(
+                    ({
+                        DefaultConstructible::default_constructor((__tmp_20.as_pointer()));
+                        __tmp_20.as_pointer()
+                    })
+                    .bind_lvalue_const()
+                ))
+        )
+    };
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -336,6 +436,8 @@ fn main_0() -> i32 {
     ({ test_9() });
     ({ test_10() });
     ({ test_11() });
+    ({ test_12() });
+    ({ test_13() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

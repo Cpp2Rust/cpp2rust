@@ -397,6 +397,45 @@ pub fn test_14() {
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     assert!((empty_allocations_12.with(|rc| *rc.borrow()) == 2));
 }
+pub fn test_15() {
+    object!(u, (CxxVector<i32, Alloc_int_>), |u| {
+        let __tmp_16: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Constructor::constructor(
+            (u.clone()),
+            (({
+                Alloc_int_::constructor_2(__tmp_16.as_pointer(), 7);
+                __tmp_16.as_pointer()
+            })
+            .bind_lvalue_const(),),
+        )
+    });
+    {
+        let __tmp_17: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
+            ({
+                CopyConstructible::copy_constructor(
+                    (__tmp_17.as_pointer()),
+                    CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const()),
+                );
+                __tmp_17.as_pointer()
+            }
+            .with(|__s| __s.id)
+                == 7)
+        )
+    };
+    assert!(
+        ({
+            let _a: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (_a.as_pointer()),
+                CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const()),
+            );
+            let _b: Value<Alloc_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Alloc_int_::constructor_2(_b.as_pointer(), 7);
+            operator_eq_3(_a.as_pointer(), _b.as_pointer())
+        })
+    );
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -409,6 +448,7 @@ fn main_0() -> i32 {
     ({ test_8() });
     ({ test_11() });
     ({ test_14() });
+    ({ test_15() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {
