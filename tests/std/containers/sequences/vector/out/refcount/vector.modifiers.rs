@@ -303,6 +303,145 @@ pub fn test_3() {
             == 1)
     );
 }
+thread_local!(
+    pub static destructions_4: Value<i32> = Rc::new(RefCell::new(0));
+);
+thread_local!(
+    pub static assignments_5: Value<i32> = Rc::new(RefCell::new(0));
+);
+#[derive(
+    TypeTraits,
+    CppRecord,
+    DefaultConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    Constructors,
+)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<p5_erase_range_counts_Element >>)]
+#[byte_size(4)]
+pub struct p5_erase_range_counts_Element {
+    #[offset(0)]
+    pub value: i32,
+}
+impl p5_erase_range_counts_Element {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
+        field!(this, value).write(value);
+    }
+    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p5_erase_range_counts_Element>>) {
+        let other = other.as_pointer();
+        field!(this, value).write(other.with(|__s| __s.value));
+    }
+}
+impl CopyAssignable for p5_erase_range_counts_Element {
+    fn copy_assign(
+        this: Ptr<Self>,
+        other: LvalueRef<Const<p5_erase_range_counts_Element>>,
+    ) -> Ptr<p5_erase_range_counts_Element> {
+        let other = other.as_pointer();
+        field!(this, value).write(other.with(|__s| __s.value));
+        (*assignments_5.with(Value::clone).borrow_mut()).prefix_inc();
+        return (this).clone();
+    }
+}
+impl Destructible for p5_erase_range_counts_Element {
+    fn destroy(this: Ptr<Self>) {
+        (*destructions_4.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+pub fn test_6() {
+    object!(v, (CxxVector<p5_erase_range_counts_Element>), |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 5_usize);
+    {
+        let mut i: i32 = 0;
+        'loop_: while (i < 5) {
+            'for_body: {
+                {
+                    temporary!(__tmp_6: Value<p5_erase_range_counts_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    CxxVector::push_back_rvalue(
+                        (v.as_pointer()).bind_lvalue(),
+                        (temporary!(
+                            __tmp_6,
+                            p5_erase_range_counts_Element::constructor_1(__tmp_6.as_pointer(), i)
+                        ))
+                        .bind_rvalue(),
+                    )
+                };
+            }
+            i.prefix_inc();
+        }
+    }
+    destructions_4.with(|rc| *rc.borrow_mut() = 0);
+    assignments_5.with(|rc| *rc.borrow_mut() = 0);
+    {
+        temporary!(__tmp_8: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::erase_range(
+            (v.as_pointer()).bind_lvalue(),
+            {
+                let __v: Value<RandomAccessIterator<p5_erase_range_counts_Element>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CopyConstructible::copy_constructor(
+                    (__v.as_pointer()),
+                    (temporary!(__tmp_7, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+                        Addition::addition(
+                            (__tmp_7.as_pointer()),
+                            (temporary!(
+                                __tmp_8 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (v.as_pointer()).bind_lvalue()
+                                )))
+                            ))
+                            .bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    }))
+                    .bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            {
+                let __v: Value<RandomAccessIterator<p5_erase_range_counts_Element>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CopyConstructible::copy_constructor(
+                    (__v.as_pointer()),
+                    (temporary!(__tmp_9, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
+                        Addition::addition(
+                            (__tmp_9.as_pointer()),
+                            (temporary!(
+                                __tmp_10 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (v.as_pointer()).bind_lvalue()
+                                )))
+                            ))
+                            .bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    }))
+                    .bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+        )
+    };
+    assert!((destructions_4.with(|rc| *rc.borrow()) == 2));
+    assert!((assignments_5.with(|rc| *rc.borrow()) == 2));
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize)
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)
+                .with(|__s| __s.value)
+                == 0))
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.value)
+                == 3))
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.value)
+                == 4)
+    );
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -312,6 +451,10 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     ({ test_3() });
+    ({ test_6() });
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = destructions_4.with(|_| ());
+    let _ = assignments_5.with(|_| ());
+}

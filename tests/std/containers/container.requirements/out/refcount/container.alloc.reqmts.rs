@@ -397,6 +397,49 @@ pub fn test_14() {
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     assert!((empty_allocations_12.with(|rc| *rc.borrow()) == 2));
 }
+pub fn test_15() {
+    object!(u, (CxxVector<i32, Alloc_int_>), |u| {
+        temporary!(__tmp_3: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Constructor::constructor(
+            (u.clone()),
+            (
+                (temporary!(__tmp_3, Alloc_int_::constructor_2(__tmp_3.as_pointer(), 7)))
+                    .bind_lvalue_const(),
+            ),
+        )
+    });
+    {
+        temporary!(__tmp_4: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (temporary!(
+                __tmp_4,
+                CopyConstructible::copy_constructor(
+                    (__tmp_4.as_pointer()),
+                    CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const())
+                )
+            )
+            .with(|__s| __s.id)
+                == 7)
+        )
+    };
+    {
+        temporary!(__tmp_5: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                temporary!(
+                    __tmp_5,
+                    CopyConstructible::copy_constructor(
+                        (__tmp_5.as_pointer()),
+                        CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const())
+                    )
+                );
+                temporary!(__tmp_6, Alloc_int_::constructor_2(__tmp_6.as_pointer(), 7));
+                operator_eq_3(__tmp_5.as_pointer(), __tmp_6.as_pointer())
+            })
+        )
+    };
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -409,6 +452,7 @@ fn main_0() -> i32 {
     ({ test_8() });
     ({ test_11() });
     ({ test_14() });
+    ({ test_15() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

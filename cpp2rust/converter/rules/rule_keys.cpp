@@ -189,6 +189,10 @@ std::optional<ExprKey> GetExprKey(clang::ASTContext &ctx,
     return getConstructorKey(getParent(construct->getTypeAsWritten()));
   }
   if (auto call = llvm::dyn_cast<clang::CallExpr>(expr)) {
+    if (auto member = llvm::dyn_cast<clang::MemberExpr>(
+            call->getCallee()->IgnoreParenImpCasts())) {
+      return GetDeclKey(GetFoundMemberDecl(member));
+    }
     if (auto callee = call->getDirectCallee()) {
       return GetDeclKey(callee);
     }
@@ -217,7 +221,7 @@ std::optional<ExprKey> GetExprKey(clang::ASTContext &ctx,
                                                        sm, ctx.getLangOpts());
       return Unqualified{clang::DeclarationName(&ctx.Idents.get(macro))};
     }
-    return GetDeclKey(member->getMemberDecl());
+    return GetDeclKey(GetFoundMemberDecl(member));
   }
   if (auto ref = llvm::dyn_cast<clang::DeclRefExpr>(expr)) {
     return GetDeclKey(ref->getDecl());

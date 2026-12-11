@@ -33,8 +33,86 @@ void test() {
 }
 } // namespace p38_insert_range_best_conversion_function
 
+// N4950 [sequence.reqmts]/16-19: a = il assigns the range of il into a and
+// returns *this.
+namespace p18_assign_initializer_list {
+void test() {
+  std::vector<int> v = {1, 2, 3};
+  assert((v = {4, 5}).size() == 2);
+  assert(v[0] == 4 && v[1] == 5);
+  v = {6, 7, 8, 9};
+  assert(v.size() == 4 && v[0] == 6 && v[3] == 9);
+}
+} // namespace p18_assign_initializer_list
+
+// N4950 [sequence.reqmts]/51-52: a.erase(q1, q2) erases the elements in
+// [q1, q2) and returns an iterator to the element q2 pointed to.
+namespace p52_erase_range {
+void test() {
+  std::vector<int> v = {1, 2, 3, 4, 5};
+  std::vector<int>::iterator it = v.erase(v.begin() + 1, v.begin() + 3);
+  assert(it == v.begin() + 1 && *it == 4);
+  assert(v.size() == 3 && v[0] == 1 && v[1] == 4 && v[2] == 5);
+  assert(v.erase(v.begin(), v.begin()) == v.begin() && v.size() == 3);
+  assert(v.erase(v.begin() + 1, v.end()) == v.end() && v.size() == 1);
+}
+} // namespace p52_erase_range
+
+// N4950 [sequence.reqmts]/64: a.assign(il) is a.assign(il.begin(), il.end()).
+namespace p64_assign_initializer_list {
+void test() {
+  std::vector<int> v = {1, 2, 3};
+  v.assign({4, 5});
+  assert(v.size() == 2 && v[0] == 4 && v[1] == 5);
+  v.assign({6, 7, 8, 9});
+  assert(v.size() == 4 && v[0] == 6 && v[3] == 9);
+}
+} // namespace p64_assign_initializer_list
+
+// N4950 [sequence.reqmts]/65-67: a.assign(n, t) replaces the elements of a with
+// n copies of t; T needs to be only Cpp17CopyInsertable and
+// Cpp17CopyAssignable.
+namespace p67_assign_fill {
+struct Element {
+  int value;
+  Element(int value) : value(value) {}
+  Element(const Element &other) : value(other.value) {}
+  Element &operator=(const Element &other) {
+    value = other.value;
+    return *this;
+  }
+};
+
+void test() {
+  std::vector<Element> v;
+  v.push_back(Element(1));
+  v.push_back(Element(2));
+  v.assign(3, Element(7));
+  assert(v.size() == 3 && v[0].value == 7 && v[2].value == 7);
+  v.assign(1, Element(8));
+  assert(v.size() == 1 && v[0].value == 8);
+  v.assign(5, Element(9));
+  assert(v.size() == 5 && v[0].value == 9 && v[4].value == 9);
+}
+} // namespace p67_assign_fill
+
+// N4950 [sequence.reqmts]/70-71: a.front() returns a const_reference to
+// *a.begin() for a constant a.
+namespace p71_front_const {
+void test() {
+  const std::vector<int> v = {4, 5};
+  const int &first = v.front();
+  assert(first == 4 && v.front() == v[0]);
+}
+} // namespace p71_front_const
+
 int main() {
   p38_insert_range_by_conversion_function::test();
   p38_insert_range_best_conversion_function::test();
+  p18_assign_initializer_list::test();
+  p52_erase_range::test();
+  p64_assign_initializer_list::test();
+  p67_assign_fill::test();
+  p71_front_const::test();
   return 0;
 }

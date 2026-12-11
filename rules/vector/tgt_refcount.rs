@@ -618,7 +618,85 @@ fn f144<
     );
 }
 
-fn f145<
+fn f145<T1: 'static, T2: 'static>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> RandomAccessIterator<T1> {
+    CxxVector::begin_const(a0)
+}
+
+fn f146<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
+    CxxVector::front_const(a0)
+}
+
+fn f147<T1: 'static, T2: Cpp17Allocator<SizeType = usize>>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> usize {
+    CxxVector::max_size(a0)
+}
+
+fn f148<T1: 'static, T2: CopyConstructible + ByteRepr>(
+    ret: Ptr<T2>,
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+) {
+    CopyConstructible::copy_constructor(ret, CxxVector::get_allocator(a0))
+}
+
+fn f149<
+    T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
+    a2: RandomAccessIterator<T1>,
+) -> RandomAccessIterator<T1> {
+    CxxVector::erase_range(a0, a1, a2)
+}
+
+fn f150<
+    T1: MoveAssignable + Cpp17Erasable<T2> + Cpp17EqualityComparable<T3> + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+    T3: ByteRepr,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: LvalueRef<Const<T3>>,
+) -> usize {
+    CxxVector::erase_value(a0, a1)
+}
+
+fn f151<
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: usize,
+    a2: LvalueRef<Const<T1>>,
+) {
+    CxxVector::assign_fill(a0, a1, a2)
+}
+
+fn f152<
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<CxxInitializerList<T1>>,
+) {
+    CxxVector::assign_list(a0, a1)
+}
+
+fn f153<
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<CxxInitializerList<T1>>,
+) -> Ptr<CxxVector<T1, T2>> {
+    let __this = a0.as_pointer();
+    CxxVector::assign_list(LvalueRef::bind(__this.clone()), a1);
+    __this
+}
+
+fn f154<
     T1: Cpp17Erasable<T2> + ByteRepr,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + Destructible,
 >(

@@ -373,6 +373,48 @@ pub unsafe fn test_14() {
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)) == (2)));
 }
+pub unsafe fn test_15() {
+    object!(u, (CxxVector<i32, Alloc_int_>), |u| {
+        temporary!(__tmp_3: Alloc_int_ = ZeroInitialization::zero_init());
+        Constructor::constructor(
+            (u),
+            (
+                (temporary!(__tmp_3, Alloc_int_::constructor_2(&raw mut __tmp_3, 7)))
+                    .bind_lvalue_const(),
+            ),
+        )
+    });
+    {
+        temporary!(__tmp_4: Alloc_int_ = ZeroInitialization::zero_init());
+        assert!(
+            (((*temporary!(
+                __tmp_4,
+                CopyConstructible::copy_constructor(
+                    (&raw mut __tmp_4),
+                    CxxVector::get_allocator((&mut u).bind_lvalue_const())
+                )
+            ))
+            .id) == (7))
+        )
+    };
+    {
+        temporary!(__tmp_5: Alloc_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: Alloc_int_ = ZeroInitialization::zero_init());
+        assert!(
+            ({
+                temporary!(
+                    __tmp_5,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_5),
+                        CxxVector::get_allocator((&mut u).bind_lvalue_const())
+                    )
+                );
+                temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
+                operator_eq_3(&mut __tmp_5, &mut __tmp_6)
+            })
+        )
+    };
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -387,6 +429,7 @@ unsafe fn main_0() -> i32 {
     test_8();
     test_11();
     test_14();
+    test_15();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
