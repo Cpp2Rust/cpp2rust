@@ -9,19 +9,18 @@ use std::rc::{Rc, Weak};
 pub fn test_0() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 1, 3, 1,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 1, 3, 1,])))).decay(),
+            5
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     assert!(
-        (({
-            let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-            CxxVector::erase_value(
-                (v.as_pointer()).bind_lvalue(),
-                (__tmp_0.as_pointer()).bind_lvalue_const(),
-            )
-        }) == 3_usize)
+        (CxxVector::erase_value(
+            (v.as_pointer()).bind_lvalue(),
+            ((Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const()
+        ) == 3_usize)
     );
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
@@ -29,13 +28,10 @@ pub fn test_0() {
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) == 3)
     );
     assert!(
-        (({
-            let __tmp_1: Value<i32> = Rc::new(RefCell::new(4));
-            CxxVector::erase_value(
-                (v.as_pointer()).bind_lvalue(),
-                (__tmp_1.as_pointer()).bind_lvalue_const(),
-            )
-        }) == 0_usize)
+        (CxxVector::erase_value(
+            (v.as_pointer()).bind_lvalue(),
+            ((Rc::new(RefCell::new(4))).as_pointer()).bind_lvalue_const()
+        ) == 0_usize)
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
 }
@@ -67,37 +63,38 @@ pub fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
         Constructor::constructor(
             (v.clone()),
-            ((Rc::new(RefCell::new(CxxInitializerList::new([
-                p1_erase_records_Item {
-                    key: 1,
-                    payload: 10,
-                },
-                p1_erase_records_Item {
-                    key: 2,
-                    payload: 20,
-                },
-                p1_erase_records_Item {
-                    key: 1,
-                    payload: 30,
-                },
-                p1_erase_records_Item {
-                    key: 3,
-                    payload: 40,
-                },
-            ])))
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([
+                    p1_erase_records_Item {
+                        key: 1,
+                        payload: 10,
+                    },
+                    p1_erase_records_Item {
+                        key: 2,
+                        payload: 20,
+                    },
+                    p1_erase_records_Item {
+                        key: 1,
+                        payload: 30,
+                    },
+                    p1_erase_records_Item {
+                        key: 3,
+                        payload: 40,
+                    },
+                ]))))
+                .decay(),
+                4,
+            ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
     assert!(
-        (({
-            let __tmp_2: Value<p1_erase_records_Item> =
-                Rc::new(RefCell::new(p1_erase_records_Item { key: 1, payload: 0 }));
-            CxxVector::erase_value(
-                (v.as_pointer()).bind_lvalue(),
-                (__tmp_2.as_pointer()).bind_lvalue_const(),
-            )
-        }) == 2_usize)
+        (CxxVector::erase_value(
+            (v.as_pointer()).bind_lvalue(),
+            ((Rc::new(RefCell::new(p1_erase_records_Item { key: 1, payload: 0 }))).as_pointer())
+                .bind_lvalue_const()
+        ) == 2_usize)
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(

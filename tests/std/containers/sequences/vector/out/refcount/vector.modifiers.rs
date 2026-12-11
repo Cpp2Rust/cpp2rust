@@ -360,18 +360,15 @@ pub fn test_6() {
         'loop_: while (i < 5) {
             'for_body: {
                 {
-                    let __tmp_13: Value<p5_erase_range_counts_Element> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    match ({
-                        p5_erase_range_counts_Element::constructor_1(__tmp_13.as_pointer(), i);
-                        __tmp_13.as_pointer()
-                    },)
-                    {
-                        (__tmp_12,) => CxxVector::push_back_rvalue(
-                            (v.as_pointer()).bind_lvalue(),
-                            ((__tmp_12).clone()).bind_rvalue(),
-                        ),
-                    }
+                    temporary!(__tmp_6: Value<p5_erase_range_counts_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    CxxVector::push_back_rvalue(
+                        (v.as_pointer()).bind_lvalue(),
+                        (temporary!(
+                            __tmp_6,
+                            p5_erase_range_counts_Element::constructor_1(__tmp_6.as_pointer(), i)
+                        ))
+                        .bind_rvalue(),
+                    )
                 };
             }
             i.prefix_inc();
@@ -380,10 +377,10 @@ pub fn test_6() {
     destructions_4.with(|rc| *rc.borrow_mut() = 0);
     assignments_5.with(|rc| *rc.borrow_mut() = 0);
     {
-        let __tmp_14: Value<RandomAccessIterator<p5_erase_range_counts_Element>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_15: Value<RandomAccessIterator<p5_erase_range_counts_Element>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_8: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::erase_range(
             (v.as_pointer()).bind_lvalue(),
             {
@@ -391,21 +388,19 @@ pub fn test_6() {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
-                    ({
-                        {
-                            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
-                            Addition::addition(
-                                (__tmp_14.as_pointer()),
-                                (Rc::new(RefCell::new(CxxVector::begin(
-                                    (v.as_pointer()).bind_lvalue(),
+                    (temporary!(__tmp_7, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+                        Addition::addition(
+                            (__tmp_7.as_pointer()),
+                            (temporary!(
+                                __tmp_8 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (v.as_pointer()).bind_lvalue()
                                 )))
-                                .as_pointer())
-                                .bind_lvalue_const(),
-                                __n.as_pointer().bind_lvalue_const(),
-                            )
-                        };
-                        __tmp_14.as_pointer()
-                    })
+                            ))
+                            .bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    }))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -415,21 +410,19 @@ pub fn test_6() {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
-                    ({
-                        {
-                            let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
-                            Addition::addition(
-                                (__tmp_15.as_pointer()),
-                                (Rc::new(RefCell::new(CxxVector::begin(
-                                    (v.as_pointer()).bind_lvalue(),
+                    (temporary!(__tmp_9, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
+                        Addition::addition(
+                            (__tmp_9.as_pointer()),
+                            (temporary!(
+                                __tmp_10 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (v.as_pointer()).bind_lvalue()
                                 )))
-                                .as_pointer())
-                                .bind_lvalue_const(),
-                                __n.as_pointer().bind_lvalue_const(),
-                            )
-                        };
-                        __tmp_15.as_pointer()
-                    })
+                            ))
+                            .bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    }))
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
