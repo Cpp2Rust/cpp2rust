@@ -383,3 +383,8 @@ std::vector<T1, T2> &f153(std::vector<T1, T2> &a0,
                           std::initializer_list<T1> a1) {
   return a0 = a1;
 }
+
+template <typename T1, typename T2 = std::allocator<T1>>
+void f154(std::vector<T1, T2> &a0) {
+  return a0.~vector();
+}

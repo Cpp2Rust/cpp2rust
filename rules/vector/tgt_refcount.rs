@@ -691,3 +691,12 @@ fn f153<
     CxxVector::assign_list(LvalueRef::bind(__this.clone()), a1);
     __this
 }
+
+fn f154<
+    T1: Cpp17Erasable<T2> + ByteRepr,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + Destructible,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+) {
+    Destructible::destroy(a0.as_pointer())
+}

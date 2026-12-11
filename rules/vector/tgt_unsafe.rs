@@ -705,3 +705,12 @@ unsafe fn f153<
     CxxVector::assign_list(LvalueRef::<CxxVector<T1, T2>>::bind(__this), a1);
     &mut *__this
 }
+
+unsafe fn f154<
+    T1: Cpp17Erasable<T2> + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + Destructible,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+) {
+    Destructible::destroy(a0.as_ptr())
+}

@@ -612,13 +612,6 @@ bool ImplementsRecordTrait(const clang::RecordDecl *decl,
 
 bool TypeNeedsDestruction(clang::QualType type);
 
-bool HasFieldsNeedingDestruction(const clang::CXXRecordDecl *decl);
-
-// Whether an object of decl has a destructor to run. Such a type has no
-// Default: it is constructed by its default constructor, through
-// DefaultConstructible.
-bool RecordNeedsDestruction(const clang::RecordDecl *decl);
-
 // The fields of decl that need destruction, in the order they are destroyed.
 std::vector<const clang::FieldDecl *>
 FieldsToDestroy(const clang::CXXRecordDecl *decl);
