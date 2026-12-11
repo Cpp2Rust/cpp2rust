@@ -142,7 +142,7 @@ where
     }
 }
 
-pub trait SelectOnContainerCopyConstruction<A> {
+pub trait SelectOnContainerCopyConstruction<A: Cpp17Allocator> {
     fn select_on_container_copy_construction(__return: Ptr<A>, a: LvalueRef<Const<A>>);
 }
 
@@ -154,7 +154,7 @@ impl<A: Cpp17AllocatorSelectOnContainerCopyConstruction> SelectOnContainerCopyCo
     }
 }
 
-impl<A: CopyConstructible> SelectOnContainerCopyConstruction<A> for FalseType {
+impl<A: Cpp17Allocator + CopyConstructible> SelectOnContainerCopyConstruction<A> for FalseType {
     fn select_on_container_copy_construction(__return: Ptr<A>, a: LvalueRef<Const<A>>) {
         A::copy_constructor(__return, a)
     }
@@ -211,7 +211,7 @@ where
     }
 }
 
-pub trait SelectOnContainerCopyConstructionUnsafe<A> {
+pub trait SelectOnContainerCopyConstructionUnsafe<A: Cpp17AllocatorUnsafe> {
     /// # Safety
     /// `__return` is storage for an allocator, and `a` refers to a live one.
     unsafe fn select_on_container_copy_construction(
@@ -231,7 +231,9 @@ impl<A: Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe>
     }
 }
 
-impl<A: CopyConstructibleUnsafe> SelectOnContainerCopyConstructionUnsafe<A> for FalseType {
+impl<A: Cpp17AllocatorUnsafe + CopyConstructibleUnsafe> SelectOnContainerCopyConstructionUnsafe<A>
+    for FalseType
+{
     unsafe fn select_on_container_copy_construction(
         __return: *mut A,
         a: LvalueRefUnsafe<Const<A>>,
