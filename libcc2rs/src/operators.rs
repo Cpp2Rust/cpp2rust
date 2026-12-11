@@ -67,6 +67,12 @@ unary_operator!(
     PostfixDecrement, PostfixDecrementUnsafe, postfix_decrement, PostfixDecrementResult, mut, slot;
 );
 
+// The type of *it, which the converter resolves as C++ does in the bounds of
+// rules.
+pub type IndirectionResult<I> = <I as Indirection>::IndirectionResult;
+
+pub type IndirectionResultUnsafe<I> = <I as IndirectionUnsafe>::IndirectionResult;
+
 macro_rules! binary_operator {
     ($($name:ident, $name_unsafe:ident, $method:ident, $result:ident, $lhs:ident, $kind:ident;)*) => {$(
         binary_operator!(@trait $kind $name, $name_unsafe, $method, $result, $lhs);

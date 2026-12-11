@@ -45,7 +45,7 @@ unsafe fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
     T3: ZeroInitialization,
-    T4: AssignableFrom<LvalueRef<T3>>,
+    T4: AssignableFrom<IndirectionResult<T1>>,
 >(
     ret: *mut T2,
     a0: ParameterObject<T1>,

@@ -20,6 +20,47 @@ impl Degrees {
         (&raw mut (*this).value).write(v);
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct Counter {
+    pub hits: i32,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
+pub struct Tally {
+    pub seen: i32,
+    pub mutated: bool,
+}
+impl Tally {
+    pub unsafe fn operator_assign_1(this: *mut Self, c: *mut Counter) -> *mut Tally {
+        (*this).seen = (*c).hits.postfix_inc();
+        (*this).mutated = true;
+        return &mut (*this);
+    }
+    pub unsafe fn operator_assign_2(this: *mut Self, c: *const Counter) -> *mut Tally {
+        (*this).seen = (*c).hits;
+        (*this).mutated = false;
+        return &mut (*this);
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Tally {
+    fn default() -> Self {
+        unsafe {
+            Tally {
+                seen: 0,
+                mutated: false,
+            }
+        }
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -205,6 +246,95 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(((*CxxVector::element((&mut floating).bind_lvalue(), 1_usize)) == (8_f64)));
+    let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
+    object!(tallies, (CxxVector<Tally>), |tallies| {
+        Constructor::constructor((tallies), (2_usize,))
+    });
+    {
+        temporary!(__tmp_13: *mut Counter = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: *mut Counter = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
+        {
+            let mut __v: RandomAccessIterator<Tally> = ZeroInitialization::zero_init();
+            {
+                let __first = (temporary!(__tmp_13 = counters.as_mut_ptr()))
+                    .bind_parameter_object()
+                    .as_ptr();
+                let __last = (temporary!(__tmp_14 = counters.as_mut_ptr().offset((2) as isize)))
+                    .bind_parameter_object()
+                    .as_ptr();
+                let __out = (temporary!(
+                    __tmp_15,
+                    (&raw mut __tmp_15).write(CxxVector::begin((&mut tallies).bind_lvalue()))
+                ))
+                .bind_parameter_object()
+                .as_ptr();
+                while NotEqualComparable::is_not_equal(
+                    __first.bind_lvalue_const(),
+                    __last.bind_lvalue_const(),
+                ) {
+                    {
+                        let (__lhs, __arg0) = (
+                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                        );
+                        Tally::operator_assign_1(&raw mut (*__lhs), __arg0);
+                    };
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
+                }
+                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+            };
+        }
+    };
+    assert!(
+        (((*CxxVector::element((&mut tallies).bind_lvalue(), 0_usize)).mutated)
+            && (((*CxxVector::element((&mut tallies).bind_lvalue(), 1_usize)).seen) == (2)))
+            && ((counters[(1) as usize].hits) == (3))
+    );
+    let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
+    {
+        temporary!(__tmp_16: *const Counter = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: *const Counter = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
+        {
+            let mut __v: RandomAccessIterator<Tally> = ZeroInitialization::zero_init();
+            {
+                let __first = (temporary!(__tmp_16 = const_counters))
+                    .bind_parameter_object()
+                    .as_ptr();
+                let __last = (temporary!(__tmp_17 = const_counters.offset((2) as isize)))
+                    .bind_parameter_object()
+                    .as_ptr();
+                let __out = (temporary!(
+                    __tmp_18,
+                    (&raw mut __tmp_18).write(CxxVector::begin((&mut tallies).bind_lvalue()))
+                ))
+                .bind_parameter_object()
+                .as_ptr();
+                while NotEqualComparable::is_not_equal(
+                    __first.bind_lvalue_const(),
+                    __last.bind_lvalue_const(),
+                ) {
+                    {
+                        let (__lhs, __arg0) = (
+                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                        );
+                        Tally::operator_assign_2(&raw mut (*__lhs), __arg0);
+                    };
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
+                }
+                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+            };
+        }
+    };
+    assert!(
+        ((!((*CxxVector::element((&mut tallies).bind_lvalue(), 0_usize)).mutated))
+            && (((*CxxVector::element((&mut tallies).bind_lvalue(), 1_usize)).seen) == (3)))
+            && ((counters[(1) as usize].hits) == (3))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

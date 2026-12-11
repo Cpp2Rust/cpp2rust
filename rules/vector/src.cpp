@@ -12,8 +12,6 @@
 template <typename T1, typename T2 = std::allocator<T1>>
 using t5 = std::vector<T1, T2>;
 
-template <typename T1> using t17 = std::allocator<T1>;
-
 template <typename T1, typename T2 = std::allocator<T1>>
 using t9 = typename std::vector<T1, T2>::size_type;
 
@@ -384,4 +382,9 @@ template <typename T1, typename T2 = std::allocator<T1>>
 std::vector<T1, T2> &f153(std::vector<T1, T2> &a0,
                           std::initializer_list<T1> a1) {
   return a0 = a1;
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+void f154(std::vector<T1, T2> &a0) {
+  return a0.~vector();
 }

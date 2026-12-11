@@ -10,7 +10,11 @@
 #include <clang/AST/Mangle.h>
 #include <clang/AST/StmtCXX.h>
 #include <clang/AST/Type.h>
+#if __has_include(<clang/Basic/BuiltinTraits.h>)
+#include <clang/Basic/BuiltinTraits.h>
+#else
 #include <clang/Basic/TypeTraits.h>
+#endif
 #include <clang/Sema/Ownership.h>
 #include <llvm/ADT/APSInt.h>
 #include <llvm/ADT/STLFunctionalExtras.h>
@@ -612,13 +616,6 @@ bool ImplementsRecordTrait(const clang::RecordDecl *decl,
 
 bool TypeNeedsDestruction(clang::QualType type);
 
-bool HasFieldsNeedingDestruction(const clang::CXXRecordDecl *decl);
-
-// Whether an object of decl has a destructor to run. Such a type has no
-// Default: it is constructed by its default constructor, through
-// DefaultConstructible.
-bool RecordNeedsDestruction(const clang::RecordDecl *decl);
-
 // The fields of decl that need destruction, in the order they are destroyed.
 std::vector<const clang::FieldDecl *>
 FieldsToDestroy(const clang::CXXRecordDecl *decl);
@@ -713,6 +710,8 @@ bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
 
 bool IsCpp17Allocator(const clang::CXXRecordDecl *decl);
 
+void InstantiateAllocatorMembers(clang::Sema &sema, clang::CXXRecordDecl *decl);
+
 clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
                                        llvm::StringRef name);
 
@@ -744,7 +743,7 @@ GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
 // The value that a transparent union argument is initialized with, or expr.
 clang::Expr *IgnoreTransparentUnion(clang::Expr *expr);
 
-bool IsSizeType(clang::ASTContext &ctx, clang::QualType type);
+bool IsTypedefMappedType(clang::ASTContext &ctx, clang::QualType type);
 
 std::optional<clang::QualType> GetOperandImplicitConversionTarget(
     clang::ASTContext &ctx, const clang::BinaryOperator *op,

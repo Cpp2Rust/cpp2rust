@@ -676,8 +676,7 @@ bool ConverterRefCount::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
       !HasDefaultedCopyConstructor(decl)) {
     return false;
   }
-  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      cxx && RecordNeedsDestruction(cxx)) {
+  if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
     return false;
   }
   return llvm::all_of(decl->fields(), [&](const clang::FieldDecl *field) {

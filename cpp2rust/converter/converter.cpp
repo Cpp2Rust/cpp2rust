@@ -958,8 +958,7 @@ bool Converter::RecordDerivesCopy(clang::QualType type) {
 }
 
 bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) {
-  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      cxx && RecordNeedsDestruction(cxx)) {
+  if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
     return false;
   }
   for (auto f : decl->fields()) {
@@ -1324,6 +1323,7 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
 
   if (!decl->isUnion()) {
     DefineImplicitMembers(*sema_, decl);
+    InstantiateAllocatorMembers(*sema_, decl);
   }
   EmitRustStructOrUnion(decl);
   return false;
@@ -2291,7 +2291,8 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
   // p->~T() is a no-op when T has nothing to destruct
   if (auto *dtor = clang::dyn_cast_or_null<clang::CXXDestructorDecl>(
           expr->getCalleeDecl());
-      dtor && !RecordNeedsDestruction(dtor->getParent())) {
+      dtor &&
+      !TypeNeedsDestruction(ctx_.getCanonicalTagType(dtor->getParent()))) {
     MarkFresh();
     return true;
   }
@@ -7658,12 +7659,14 @@ std::string Converter::ConvertGenericCall(
     std::vector<clang::VarDecl *> vars;
     std::vector<clang::Expr *> operands;
     for (auto item : items) {
-      bool is_lvalue = item.consume_front("LvalueRef<");
+      // IndirectionResult<Tn> is the type of *it for an lvalue it of type Tn.
+      bool is_indirection = item.consume_front("IndirectionResult<");
+      bool is_lvalue = is_indirection || item.consume_front("LvalueRef<");
       if (!is_lvalue && !item.consume_front("RvalueRef<")) {
         llvm::report_fatal_error(llvm::Twine("not a reference marker: ") +
                                  item);
       }
-      bool is_const = item.consume_front("Const<");
+      bool is_const = !is_indirection && item.consume_front("Const<");
       unsigned n = 0;
       if (!item.consume_front("T") || item.consumeInteger(10, n) ||
           item != (is_const ? ">>" : ">")) {
@@ -7673,6 +7676,18 @@ std::string Converter::ConvertGenericCall(
       auto object = generic_type(n);
       if (is_const) {
         object.addConst();
+      }
+      if (is_indirection) {
+        auto *it = variable("__it", ctx_.getLValueReferenceType(object));
+        auto *deref = BuildInTranslationUnit(sema, [&](clang::Scope *scope) {
+          return sema.BuildUnaryOp(scope, loc, clang::UO_Deref, refer(it));
+        });
+        if (!deref || deref->isPRValue()) {
+          llvm::report_fatal_error(llvm::Twine("*it is not a reference for ") +
+                                   object.getAsString());
+        }
+        is_lvalue = deref->isLValue();
+        object = deref->getType();
       }
       auto reference = sema.BuildReferenceType(object, is_lvalue, loc, {});
       auto *var = variable(std::format("__arg{}", vars.size()), reference);
