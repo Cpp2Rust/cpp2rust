@@ -7,9 +7,10 @@ use std::mem::MaybeUninit;
 use std::rc::Rc;
 
 use crate::{
-    ArgRepr, AsPointer, BindTo, BindToUnsafe, ByteRepr, Const, Constructor, ConstructorUnsafe,
-    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    Cpp17Allocator, Cpp17AllocatorUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
+    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, BindTo, BindToUnsafe, ByteRepr,
+    Const, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    CopyConstructibleUnsafe, Cpp17Allocator, Cpp17AllocatorUnsafe, Cpp17CopyInsertable,
+    Cpp17CopyInsertableUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
     Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe,
     CppRange, CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible,
@@ -122,7 +123,7 @@ impl<T: 'static, A: 'static> CxxVector<T, A> {
 
 impl<
     T: Cpp17Erasable<A> + ZeroInitialization + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize>,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>,
 > CxxVector<T, A>
 {
     pub fn clear(this: LvalueRef<Self>) {
@@ -367,7 +368,7 @@ impl<T: 'static, A: ByteRepr> CxxVector<T, A> {
     }
 }
 
-impl<T: 'static, A: Cpp17Allocator<SizeType = usize>> CxxVector<T, A> {
+impl<T: 'static, A: AllocatorTraits<SizeType = usize>> CxxVector<T, A> {
     // [container.reqmts]/57
     pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
         let alloc = this.as_pointer().with(|v| v.alloc.as_pointer());
@@ -377,7 +378,7 @@ impl<T: 'static, A: Cpp17Allocator<SizeType = usize>> CxxVector<T, A> {
 
 impl<
     T: Cpp17Erasable<A> + ZeroInitialization + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize>,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>,
 > CxxVector<T, A>
 {
     // [sequence.reqmts]/51-52, [vector.modifiers]/5
@@ -571,6 +572,9 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     type PropagateOnContainerMoveAssignment = crate::TrueType;
     type PropagateOnContainerSwap = crate::FalseType;
     type IsAlwaysEqual = crate::TrueType;
+    type HasAllocateHint = crate::FalseType;
+    type HasMaxSize = crate::FalseType;
+    type HasSelectOnContainerCopyConstruction = crate::FalseType;
 
     fn allocate(_: LvalueRef<Self>, n: usize) -> Pointer<T> {
         Pointer::bind(allocate(n))
@@ -579,17 +583,13 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     fn deallocate(_: LvalueRef<Self>, p: Pointer<T>, _: usize) {
         free(p.as_pointer());
     }
-
-    fn max_size(_: LvalueRef<Const<Self>>) -> usize {
-        usize::MAX / size_of::<T>().max(1)
-    }
 }
 
 // TODO: remove, once records and copies of library objects use
 // CopyConstructible instead of Clone.
 impl<
     T: CopyConstructible + ZeroInitialization,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + CopyConstructible + ZeroInitialization,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible + ZeroInitialization,
 > Clone for CxxVector<T, A>
 {
     fn clone(&self) -> Self {
@@ -628,7 +628,7 @@ impl<T, A: ZeroInitialization> ZeroInitialization for CxxVector<T, A> {
 
 impl<
     T: Cpp17Erasable<A> + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + Destructible,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + Destructible,
 > Destructible for CxxVector<T, A>
 {
     fn destroy(this: Ptr<Self>) {
@@ -649,7 +649,7 @@ impl<T: 'static, A: DefaultConstructible + 'static> Constructor<()> for CxxVecto
 
 impl<
     T: ValueInitialization,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + DefaultConstructible,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + DefaultConstructible,
 > Constructor<(usize,)> for CxxVector<T, A>
 {
     fn constructor(this: Ptr<Self>, (n,): (usize,)) {
@@ -660,7 +660,7 @@ impl<
 
 impl<
     T: CopyConstructible,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + DefaultConstructible,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + DefaultConstructible,
 > Constructor<(usize, LvalueRef<Const<T>>)> for CxxVector<T, A>
 {
     fn constructor(this: Ptr<Self>, (n, value): (usize, LvalueRef<Const<T>>)) {
@@ -673,7 +673,7 @@ impl<
 
 impl<
     T: CopyConstructible,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + DefaultConstructible,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + DefaultConstructible,
 > Constructor<(ParameterObject<CxxInitializerList<T>>,)> for CxxVector<T, A>
 {
     fn constructor(this: Ptr<Self>, (list,): (ParameterObject<CxxInitializerList<T>>,)) {
@@ -687,7 +687,7 @@ impl<
     }
 }
 
-impl<T: CopyConstructible, A: Cpp17Allocator<ValueType = T, SizeType = usize> + CopyConstructible>
+impl<T: CopyConstructible, A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible>
     Constructor<(LvalueRef<Const<Self>>,)> for CxxVector<T, A>
 {
     fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
@@ -720,7 +720,7 @@ impl<T: 'static, A: CopyConstructible> Constructor<(LvalueRef<Const<A>>,)> for C
     }
 }
 
-impl<T: ValueInitialization, A: Cpp17Allocator<ValueType = T, SizeType = usize> + CopyConstructible>
+impl<T: ValueInitialization, A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible>
     CxxVector<T, A>
 {
     // [vector.cons]/4
@@ -733,7 +733,7 @@ impl<T: ValueInitialization, A: Cpp17Allocator<ValueType = T, SizeType = usize> 
 // [vector.cons]/7
 impl<
     T: Cpp17CopyInsertable<A>,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + CopyConstructible,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible,
 > Constructor<(usize, LvalueRef<Const<T>>, LvalueRef<Const<A>>)> for CxxVector<T, A>
 {
     fn constructor(
@@ -747,7 +747,7 @@ impl<
     }
 }
 
-impl<T: CopyConstructible, A: Cpp17Allocator<ValueType = T, SizeType = usize> + CopyConstructible>
+impl<T: CopyConstructible, A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible>
     Constructor<(ParameterObject<CxxInitializerList<T>>, LvalueRef<Const<A>>)> for CxxVector<T, A>
 {
     fn constructor(
@@ -767,7 +767,7 @@ impl<T: CopyConstructible, A: Cpp17Allocator<ValueType = T, SizeType = usize> + 
 // [container.alloc.reqmts]/13-14
 impl<
     T: Cpp17CopyInsertable<A>,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + CopyConstructible,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible,
 > Constructor<(LvalueRef<Const<Self>>, LvalueRef<Const<A>>)> for CxxVector<T, A>
 {
     fn constructor(this: Ptr<Self>, (src, alloc): (LvalueRef<Const<Self>>, LvalueRef<Const<A>>)) {
@@ -780,7 +780,7 @@ impl<
 
 // [container.alloc.reqmts]/18-20: X u(rv, m) takes the storage of rv if m ==
 // rv.get_allocator(), and move constructs its elements otherwise.
-impl<T: ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize> + CopyConstructible>
+impl<T: ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize> + CopyConstructible>
     Constructor<(RvalueRef<Self>, LvalueRef<Const<A>>)> for CxxVector<T, A>
 where
     A::IsAlwaysEqual: MoveConstructStorage<T, A>,
@@ -796,7 +796,7 @@ pub trait MoveConstructStorage<T, A> {
     fn move_construct(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>);
 }
 
-impl<T: ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize>> MoveConstructStorage<T, A>
+impl<T: ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>> MoveConstructStorage<T, A>
     for TrueType
 {
     fn move_construct(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>) {
@@ -807,7 +807,7 @@ impl<T: ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize>> MoveConstr
 
 impl<
     T: Cpp17MoveInsertable<A> + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + Cpp17EqualityComparable,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + Cpp17EqualityComparable,
 > MoveConstructStorage<T, A> for FalseType
 {
     fn move_construct(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>) {
@@ -827,7 +827,7 @@ impl<
 // [container.reqmts]/64.2: a = rv moves the allocator of rv into a if
 // propagate_on_container_move_assignment is true, and takes the storage of rv
 // if the allocators are then equal; otherwise it move assigns the elements.
-impl<T: Cpp17Erasable<A> + ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize>>
+impl<T: Cpp17Erasable<A> + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>>
     MoveAssignable for CxxVector<T, A>
 where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
@@ -845,7 +845,7 @@ pub trait MoveAssignStorage<T, A> {
     fn move_assign(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>);
 }
 
-impl<T: Destructible + ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize>>
+impl<T: Destructible + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>>
     MoveAssignStorage<T, A> for TrueType
 where
     A::PropagateOnContainerMoveAssignment: PropagateMoveAssignment<A>,
@@ -857,7 +857,7 @@ where
 
 impl<
     T: Destructible + ZeroInitialization + MoveAssignable + Cpp17MoveInsertable<A> + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize> + Cpp17EqualityComparable,
+    A: AllocatorTraits<ValueType = T, SizeType = usize> + Cpp17EqualityComparable,
 > MoveAssignStorage<T, A> for FalseType
 {
     fn move_assign(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>) {
@@ -875,7 +875,7 @@ impl<
 // [container.reqmts]/64.1: a = t frees the storage of a with its allocator and
 // copies the allocator of t into a if propagate_on_container_copy_assignment
 // is true.
-impl<T: CopyConstructible + Cpp17Erasable<A>, A: Cpp17Allocator<ValueType = T, SizeType = usize>>
+impl<T: CopyConstructible + Cpp17Erasable<A>, A: AllocatorTraits<ValueType = T, SizeType = usize>>
     CopyAssignable for CxxVector<T, A>
 where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
@@ -902,7 +902,7 @@ where
 
 // [container.reqmts]/64.3, /65: swap exchanges the allocators too if
 // propagate_on_container_swap is true.
-impl<T: 'static, A: Cpp17Allocator> Swappable for CxxVector<T, A>
+impl<T: 'static, A: AllocatorTraits> Swappable for CxxVector<T, A>
 where
     A::PropagateOnContainerSwap: PropagateSwap<A>,
 {
@@ -1039,7 +1039,7 @@ impl<T: 'static, A: 'static> CxxVector<T, A> {
     }
 }
 
-impl<T: Destructible + ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize>>
+impl<T: Destructible + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>>
     CxxVector<T, A>
 {
     fn steal<P: PropagateMoveAssignment<A>>(this: Ptr<Self>, src: Ptr<Self>) {
@@ -1056,7 +1056,7 @@ impl<T: Destructible + ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usi
     }
 }
 
-impl<T: ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize>> CxxVector<T, A> {
+impl<T: ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>> CxxVector<T, A> {
     fn construct_n<Args>(this: Ptr<Self>, n: usize, mut args: impl FnMut(usize) -> Args)
     where
         T: Constructor<Args>,
@@ -1070,7 +1070,7 @@ impl<T: ByteRepr, A: Cpp17Allocator<ValueType = T, SizeType = usize>> CxxVector<
     }
 }
 
-impl<T: CopyConstructible, A: Cpp17Allocator<ValueType = T, SizeType = usize>> CxxVector<T, A> {
+impl<T: CopyConstructible, A: AllocatorTraits<ValueType = T, SizeType = usize>> CxxVector<T, A> {
     // A copy of the elements of src, in storage from alloc.
     fn copied(alloc: Ptr<A>, src: LvalueRef<Const<Self>>) -> (Ptr<T>, usize) {
         let src = src.as_pointer();
@@ -1089,7 +1089,7 @@ impl<T: CopyConstructible, A: Cpp17Allocator<ValueType = T, SizeType = usize>> C
 
 impl<
     T: Cpp17Erasable<A> + ZeroInitialization + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize>,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>,
 > CxxVector<T, A>
 {
     fn truncate(this: LvalueRef<Self>, n: usize) {
@@ -1384,7 +1384,7 @@ impl<T, A> CxxVectorUnsafe<T, A> {
 
 impl<
     T: Cpp17ErasableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > CxxVectorUnsafe<T, A>
 {
     /// # Safety
@@ -1687,7 +1687,7 @@ impl<T, A: ZeroInitializationUnsafe> ZeroInitializationUnsafe for CxxVectorUnsaf
     }
 }
 
-impl<T, A: Cpp17AllocatorUnsafe<SizeType = usize>> CxxVectorUnsafe<T, A> {
+impl<T, A: AllocatorTraitsUnsafe<SizeType = usize>> CxxVectorUnsafe<T, A> {
     // [container.reqmts]/57
     /// # Safety
     /// `this` points to a live vector.
@@ -1702,7 +1702,7 @@ impl<T, A: Cpp17AllocatorUnsafe<SizeType = usize>> CxxVectorUnsafe<T, A> {
 
 impl<
     T: Cpp17ErasableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > CxxVectorUnsafe<T, A>
 {
     // [sequence.reqmts]/51-52, [vector.modifiers]/5
@@ -1934,6 +1934,9 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     type PropagateOnContainerMoveAssignment = crate::TrueType;
     type PropagateOnContainerSwap = crate::FalseType;
     type IsAlwaysEqual = crate::TrueType;
+    type HasAllocateHint = crate::FalseType;
+    type HasMaxSize = crate::FalseType;
+    type HasSelectOnContainerCopyConstruction = crate::FalseType;
 
     unsafe fn allocate(_: LvalueRefUnsafe<Self>, n: usize) -> PointerUnsafe<T> {
         PointerUnsafe::bind(allocate_unsafe(n))
@@ -1942,17 +1945,13 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     unsafe fn deallocate(_: LvalueRefUnsafe<Self>, p: PointerUnsafe<T>, n: usize) {
         unsafe { free_unsafe(p.as_ptr(), n) }
     }
-
-    unsafe fn max_size(_: LvalueRefUnsafe<Const<Self>>) -> usize {
-        usize::MAX / size_of::<T>().max(1)
-    }
 }
 
 // TODO: remove, once records and copies of library objects use
 // CopyConstructible instead of Clone.
 impl<
     T: CopyConstructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>
         + CopyConstructibleUnsafe
         + ZeroInitializationUnsafe,
 > Clone for CxxVectorUnsafe<T, A>
@@ -1985,7 +1984,7 @@ impl<
 
 impl<
     T: Cpp17ErasableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + DestructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + DestructibleUnsafe,
 > DestructibleUnsafe for CxxVectorUnsafe<T, A>
 {
     unsafe fn destroy(this: *mut Self) {
@@ -2010,7 +2009,7 @@ impl<T, A: DefaultConstructibleUnsafe> ConstructorUnsafe<()> for CxxVectorUnsafe
 
 impl<
     T: ValueInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + DefaultConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + DefaultConstructibleUnsafe,
 > ConstructorUnsafe<(usize,)> for CxxVectorUnsafe<T, A>
 {
     unsafe fn constructor(this: *mut Self, (n,): (usize,)) {
@@ -2023,7 +2022,7 @@ impl<
 
 impl<
     T: CopyConstructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + DefaultConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + DefaultConstructibleUnsafe,
 > ConstructorUnsafe<(usize, LvalueRefUnsafe<Const<T>>)> for CxxVectorUnsafe<T, A>
 {
     unsafe fn constructor(this: *mut Self, (n, value): (usize, LvalueRefUnsafe<Const<T>>)) {
@@ -2038,7 +2037,7 @@ impl<
 
 impl<
     T: CopyConstructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + DefaultConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + DefaultConstructibleUnsafe,
 > ConstructorUnsafe<(ParameterObjectUnsafe<CxxInitializerListUnsafe<T>>,)>
     for CxxVectorUnsafe<T, A>
 {
@@ -2062,7 +2061,7 @@ impl<
 
 impl<
     T: CopyConstructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
 > ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CxxVectorUnsafe<T, A>
 {
     unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
@@ -2107,7 +2106,7 @@ impl<T, A: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<A>>
 
 impl<
     T: ValueInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
 > CxxVectorUnsafe<T, A>
 {
     // [vector.cons]/4
@@ -2128,7 +2127,7 @@ impl<
 // [vector.cons]/7
 impl<
     T: Cpp17CopyInsertableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
 > ConstructorUnsafe<(usize, LvalueRefUnsafe<Const<T>>, LvalueRefUnsafe<Const<A>>)>
     for CxxVectorUnsafe<T, A>
 {
@@ -2147,7 +2146,7 @@ impl<
 
 impl<
     T: CopyConstructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
 >
     ConstructorUnsafe<(
         ParameterObjectUnsafe<CxxInitializerListUnsafe<T>>,
@@ -2178,7 +2177,7 @@ impl<
 // [container.alloc.reqmts]/13-14
 impl<
     T: Cpp17CopyInsertableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
 > ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>, LvalueRefUnsafe<Const<A>>)>
     for CxxVectorUnsafe<T, A>
 {
@@ -2199,7 +2198,7 @@ impl<
 // rv.get_allocator(), and move constructs its elements otherwise.
 impl<
     T: ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + CopyConstructibleUnsafe,
 > ConstructorUnsafe<(RvalueRefUnsafe<Self>, LvalueRefUnsafe<Const<A>>)> for CxxVectorUnsafe<T, A>
 where
     A::IsAlwaysEqual: MoveConstructStorageUnsafe<T, A>,
@@ -2225,7 +2224,7 @@ pub trait MoveConstructStorageUnsafe<T, A> {
     unsafe fn move_construct(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>);
 }
 
-impl<T: ZeroInitializationUnsafe, A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>>
+impl<T: ZeroInitializationUnsafe, A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>>
     MoveConstructStorageUnsafe<T, A> for TrueType
 {
     unsafe fn move_construct(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>) {
@@ -2238,7 +2237,7 @@ impl<T: ZeroInitializationUnsafe, A: Cpp17AllocatorUnsafe<ValueType = T, SizeTyp
 
 impl<
     T: Cpp17MoveInsertableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + Cpp17EqualityComparableUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + Cpp17EqualityComparableUnsafe,
 > MoveConstructStorageUnsafe<T, A> for FalseType
 {
     unsafe fn move_construct(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>) {
@@ -2264,7 +2263,7 @@ impl<
 // if the allocators are then equal; otherwise it move assigns the elements.
 impl<
     T: Cpp17ErasableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > MoveAssignableUnsafe for CxxVectorUnsafe<T, A>
 where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>:
@@ -2287,7 +2286,7 @@ pub trait MoveAssignStorageUnsafe<T, A> {
 
 impl<
     T: DestructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > MoveAssignStorageUnsafe<T, A> for TrueType
 where
     A::PropagateOnContainerMoveAssignment: PropagateMoveAssignmentUnsafe<A>,
@@ -2302,7 +2301,7 @@ impl<
         + ZeroInitializationUnsafe
         + MoveAssignableUnsafe
         + Cpp17MoveInsertableUnsafe<A>,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize> + Cpp17EqualityComparableUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + Cpp17EqualityComparableUnsafe,
 > MoveAssignStorageUnsafe<T, A> for FalseType
 {
     unsafe fn move_assign(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>) {
@@ -2324,7 +2323,7 @@ impl<
 // is true.
 impl<
     T: CopyConstructibleUnsafe + Cpp17ErasableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > CopyAssignableUnsafe for CxxVectorUnsafe<T, A>
 where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>:
@@ -2354,7 +2353,7 @@ where
 
 // [container.reqmts]/64.3, /65: swap exchanges the allocators too if
 // propagate_on_container_swap is true.
-impl<T, A: Cpp17AllocatorUnsafe> SwappableUnsafe for CxxVectorUnsafe<T, A>
+impl<T, A: AllocatorTraitsUnsafe> SwappableUnsafe for CxxVectorUnsafe<T, A>
 where
     A::PropagateOnContainerSwap: PropagateSwapUnsafe<A>,
 {
@@ -2517,7 +2516,7 @@ impl<T, A> CxxVectorUnsafe<T, A> {
 
 impl<
     T: DestructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > CxxVectorUnsafe<T, A>
 {
     /// # Safety
@@ -2563,7 +2562,7 @@ impl<
     }
 }
 
-impl<T: ZeroInitializationUnsafe, A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>>
+impl<T: ZeroInitializationUnsafe, A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>>
     CxxVectorUnsafe<T, A>
 {
     /// # Safety
@@ -2587,7 +2586,7 @@ impl<T: ZeroInitializationUnsafe, A: Cpp17AllocatorUnsafe<ValueType = T, SizeTyp
 
 impl<
     T: CopyConstructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > CxxVectorUnsafe<T, A>
 {
     // A copy of the elements of src, in storage from alloc.
@@ -2611,7 +2610,7 @@ impl<
 
 impl<
     T: Cpp17ErasableUnsafe<A> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
 > CxxVectorUnsafe<T, A>
 {
     unsafe fn truncate(this: LvalueRefUnsafe<Self>, n: usize) {
@@ -2778,7 +2777,7 @@ pub trait RangeInsertion<T: 'static, A: 'static, I, U> {
 
 impl<
     T: Cpp17MoveInsertable<A> + MoveAssignable + Destructible + ZeroInitialization + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize>,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>,
     I: CppInputIterator<U>,
     U: ByteRepr,
 > RangeInsertion<T, A, I, U> for InputIteratorTag
@@ -2827,7 +2826,7 @@ impl<
 impl<
     C: ForwardIteratorCategory,
     T: Cpp17MoveInsertable<A> + MoveAssignable + Destructible + ZeroInitialization + ByteRepr,
-    A: Cpp17Allocator<ValueType = T, SizeType = usize>,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>,
     I: CppInputIterator<U>,
     U: ByteRepr,
 > RangeInsertion<T, A, I, U> for C
@@ -2876,7 +2875,7 @@ impl<
         + MoveAssignableUnsafe
         + DestructibleUnsafe
         + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
     I: CppInputIteratorUnsafe<U>,
     U,
 > RangeInsertionUnsafe<T, A, I, U> for InputIteratorTag
@@ -2930,7 +2929,7 @@ impl<
         + MoveAssignableUnsafe
         + DestructibleUnsafe
         + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
     I: CppInputIteratorUnsafe<U>,
     U,
 > RangeInsertionUnsafe<T, A, I, U> for C
@@ -2985,7 +2984,7 @@ fn free<T>(start: Ptr<T>) {
 
 // Storage for n objects from the allocator that alloc points to; null if n is
 // 0.
-fn allocate_with<A: Cpp17Allocator<SizeType = usize>>(
+fn allocate_with<A: AllocatorTraits<SizeType = usize>>(
     alloc: Ptr<A>,
     n: usize,
 ) -> Ptr<A::ValueType> {
@@ -2997,7 +2996,7 @@ fn allocate_with<A: Cpp17Allocator<SizeType = usize>>(
 
 // Frees the storage for n objects at start, which allocate_with(alloc, n)
 // returned.
-fn deallocate_with<A: Cpp17Allocator<SizeType = usize>>(
+fn deallocate_with<A: AllocatorTraits<SizeType = usize>>(
     alloc: Ptr<A>,
     start: Ptr<A::ValueType>,
     n: usize,
@@ -3007,7 +3006,7 @@ fn deallocate_with<A: Cpp17Allocator<SizeType = usize>>(
     }
 }
 
-fn construct_at<T: Constructor<Args> + ByteRepr, A: Cpp17Allocator, Args>(
+fn construct_at<T: Constructor<Args> + ByteRepr, A: AllocatorTraits, Args>(
     alloc: Ptr<A>,
     p: Ptr<T>,
     args: Args,
@@ -3015,13 +3014,13 @@ fn construct_at<T: Constructor<Args> + ByteRepr, A: Cpp17Allocator, Args>(
     A::construct::<T, Args>(LvalueRef::bind(alloc), Pointer::<T>::bind(p), args)
 }
 
-fn destroy_with<T: Destructible + ByteRepr, A: Cpp17Allocator>(alloc: Ptr<A>, p: Ptr<T>) {
-    <A as Cpp17Allocator>::destroy::<T>(LvalueRef::bind(alloc), Pointer::<T>::bind(p))
+fn destroy_with<T: Destructible + ByteRepr, A: AllocatorTraits>(alloc: Ptr<A>, p: Ptr<T>) {
+    <A as AllocatorTraits>::destroy::<T>(LvalueRef::bind(alloc), Pointer::<T>::bind(p))
 }
 
 // Destroys the object that p points to, which leaves its storage zero
 // initialized.
-fn destroy_at<T: Destructible + ZeroInitialization + ByteRepr, A: Cpp17Allocator>(
+fn destroy_at<T: Destructible + ZeroInitialization + ByteRepr, A: AllocatorTraits>(
     alloc: Ptr<A>,
     p: Ptr<T>,
 ) {
@@ -3030,7 +3029,7 @@ fn destroy_at<T: Destructible + ZeroInitialization + ByteRepr, A: Cpp17Allocator
 }
 
 // Destroys the n objects at start, whose storage is about to be freed.
-fn destroy_range<T: Destructible + ByteRepr, A: Cpp17Allocator>(
+fn destroy_range<T: Destructible + ByteRepr, A: AllocatorTraits>(
     alloc: Ptr<A>,
     start: Ptr<T>,
     n: usize,
@@ -3042,7 +3041,7 @@ fn destroy_range<T: Destructible + ByteRepr, A: Cpp17Allocator>(
 
 // Moves the n objects at from, whose storage is about to be freed, to the
 // storage at to.
-fn relocate<T: Cpp17MoveInsertable<A> + Destructible, A: Cpp17Allocator>(
+fn relocate<T: Cpp17MoveInsertable<A> + Destructible, A: AllocatorTraits>(
     alloc: Ptr<A>,
     from: Ptr<T>,
     to: Ptr<T>,
@@ -3088,7 +3087,7 @@ unsafe fn free_unsafe<T>(start: *mut T, cap: usize) {
 // 0.
 /// # Safety
 /// `alloc` points to a live allocator.
-unsafe fn allocate_with_unsafe<A: Cpp17AllocatorUnsafe<SizeType = usize>>(
+unsafe fn allocate_with_unsafe<A: AllocatorTraitsUnsafe<SizeType = usize>>(
     alloc: *mut A,
     n: usize,
 ) -> *mut A::ValueType {
@@ -3102,7 +3101,7 @@ unsafe fn allocate_with_unsafe<A: Cpp17AllocatorUnsafe<SizeType = usize>>(
 // n) returned.
 /// # Safety
 /// `alloc` points to a live allocator, and none of the objects is alive.
-unsafe fn deallocate_with_unsafe<A: Cpp17AllocatorUnsafe<SizeType = usize>>(
+unsafe fn deallocate_with_unsafe<A: AllocatorTraitsUnsafe<SizeType = usize>>(
     alloc: *mut A,
     start: *mut A::ValueType,
     n: usize,
@@ -3125,7 +3124,7 @@ unsafe fn prepare_unsafe<T: ZeroInitializationUnsafe>(p: *mut T) {
 /// `args` refer to live objects.
 unsafe fn construct_at_unsafe<
     T: ConstructorUnsafe<Args> + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe,
+    A: AllocatorTraitsUnsafe,
     Args,
 >(
     alloc: *mut A,
@@ -3146,13 +3145,13 @@ unsafe fn construct_at_unsafe<
 /// storage is left uninitialized.
 unsafe fn destroy_at_unsafe<
     T: DestructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe,
+    A: AllocatorTraitsUnsafe,
 >(
     alloc: *mut A,
     p: *mut T,
 ) {
     unsafe {
-        <A as Cpp17AllocatorUnsafe>::destroy::<T>(
+        <A as AllocatorTraitsUnsafe>::destroy::<T>(
             LvalueRefUnsafe::bind(alloc),
             PointerUnsafe::<T>::bind(p),
         );
@@ -3165,7 +3164,7 @@ unsafe fn destroy_at_unsafe<
 /// `n` is 0.
 unsafe fn destroy_range_unsafe<
     T: DestructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe,
+    A: AllocatorTraitsUnsafe,
 >(
     alloc: *mut A,
     start: *mut T,
@@ -3181,7 +3180,7 @@ unsafe fn destroy_range_unsafe<
 /// to storage for `n` objects.
 unsafe fn relocate_unsafe<
     T: Cpp17MoveInsertableUnsafe<A> + DestructibleUnsafe + ZeroInitializationUnsafe,
-    A: Cpp17AllocatorUnsafe,
+    A: AllocatorTraitsUnsafe,
 >(
     alloc: *mut A,
     from: *mut T,
