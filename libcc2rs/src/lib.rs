@@ -229,6 +229,7 @@ pub mod unsafe_model {
     pub use crate::EqualityComparableWithUnsafe as EqualityComparableWith;
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
     pub use crate::GreaterThanComparableUnsafe as GreaterThanComparable;
+    pub use crate::IndirectionResultUnsafe as IndirectionResult;
     pub use crate::IndirectionUnsafe as Indirection;
     pub use crate::IteratorUnsafe as Iterator;
     pub use crate::LeftShiftAssignmentUnsafe as LeftShiftAssignment;

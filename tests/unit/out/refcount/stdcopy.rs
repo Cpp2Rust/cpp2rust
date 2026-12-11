@@ -20,6 +20,51 @@ impl Degrees {
         field!(this, value).write(v);
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(4)]
+pub struct Counter {
+    #[offset(0)]
+    pub hits: i32,
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
+#[byte_size(8)]
+pub struct Tally {
+    #[offset(0)]
+    pub seen: i32,
+    #[offset(4)]
+    pub mutated: bool,
+}
+impl Tally {
+    pub fn operator_assign_1(this: Ptr<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+        let __rhs = field!(c, hits).with_mut(|__v| __v.postfix_inc());
+        field!(this, seen).write(__rhs);
+        field!(this, mutated).write(true);
+        return (this).clone();
+    }
+    pub fn operator_assign_2(this: Ptr<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+        field!(this, seen).write(c.with(|__s| __s.hits));
+        field!(this, mutated).write(false);
+        return (this).clone();
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Tally {
+    fn default() -> Self {
+        {
+            Tally {
+                seen: 0,
+                mutated: false,
+            }
+        }
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -199,6 +244,94 @@ fn main_0() -> i32 {
         };
     };
     assert!(((CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) == 8_f64));
+    let counters: Value<Box<[Counter]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Counter { hits: 1 },
+        Counter { hits: 2 },
+    ])));
+    object!(tallies, (CxxVector<Tally>), |tallies| {
+        Constructor::constructor((tallies.clone()), (2_usize,))
+    });
+    {
+        let __v: Value<RandomAccessIterator<Tally>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            let __first: Value<Ptr<Counter>> = Rc::new(RefCell::new(counters.decay()));
+            let __last: Value<Ptr<Counter>> =
+                Rc::new(RefCell::new(counters.decay().offset((2) as isize)));
+            let __out: Value<RandomAccessIterator<Tally>> = Rc::new(RefCell::new(
+                CxxVector::begin((tallies.as_pointer()).bind_lvalue()),
+            ));
+            while NotEqualComparable::is_not_equal(
+                __first.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                    );
+                    Tally::operator_assign_1((__lhs).clone(), (__arg0).clone());
+                };
+                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+            }
+            MoveConstructible::move_constructor(
+                (__v.as_pointer()),
+                __out.as_pointer().bind_rvalue(),
+            );
+        };
+    };
+    assert!(
+        ((CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize)
+            .with(|__s| __s.mutated))
+            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize)
+                .with(|__s| __s.seen)
+                == 2))
+            && ({ (*counters.borrow())[(1) as usize].hits } == 3)
+    );
+    let mut const_counters: Ptr<Counter> = counters.decay();
+    {
+        let __v: Value<RandomAccessIterator<Tally>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            let __first: Value<Ptr<Counter>> = Rc::new(RefCell::new((const_counters).clone()));
+            let __last: Value<Ptr<Counter>> =
+                Rc::new(RefCell::new(const_counters.offset((2) as isize)));
+            let __out: Value<RandomAccessIterator<Tally>> = Rc::new(RefCell::new(
+                CxxVector::begin((tallies.as_pointer()).bind_lvalue()),
+            ));
+            while NotEqualComparable::is_not_equal(
+                __first.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const())
+                            .as_pointer(),
+                    );
+                    Tally::operator_assign_2((__lhs).clone(), (__arg0).clone());
+                };
+                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+            }
+            MoveConstructible::move_constructor(
+                (__v.as_pointer()),
+                __out.as_pointer().bind_rvalue(),
+            );
+        };
+    };
+    assert!(
+        ((!(CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize)
+            .with(|__s| __s.mutated)))
+            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize)
+                .with(|__s| __s.seen)
+                == 3))
+            && ({ (*counters.borrow())[(1) as usize].hits } == 3)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

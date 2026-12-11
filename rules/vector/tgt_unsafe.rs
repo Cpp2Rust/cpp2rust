@@ -217,7 +217,7 @@ unsafe fn f91<
 }
 
 unsafe fn f92<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -270,7 +270,7 @@ unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
 }
 
 unsafe fn f101<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -606,7 +606,7 @@ unsafe fn f143<
 }
 
 unsafe fn f144<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible

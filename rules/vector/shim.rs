@@ -1472,7 +1472,7 @@ impl<
         pos: RandomAccessIteratorUnsafe<T>,
         first: I,
         last: I,
-        construct: impl FnMut(*mut T, *const U),
+        construct: impl FnMut(*mut T, *mut U),
     ) -> RandomAccessIteratorUnsafe<T>
     where
         I::IteratorCategory: RangeInsertionUnsafe<T, A, I, U>,
@@ -2672,7 +2672,7 @@ pub trait RangeInsertionUnsafe<T, A, I, U> {
         pos: usize,
         first: I,
         last: I,
-        construct: impl FnMut(*mut T, *const U),
+        construct: impl FnMut(*mut T, *mut U),
     );
 }
 
@@ -2691,7 +2691,7 @@ impl<
         pos: usize,
         first: I,
         last: I,
-        mut construct: impl FnMut(*mut T, *const U),
+        mut construct: impl FnMut(*mut T, *mut U),
     ) {
         let this = this.as_ptr();
         unsafe {
@@ -2745,7 +2745,7 @@ impl<
         pos: usize,
         first: I,
         last: I,
-        mut construct: impl FnMut(*mut T, *const U),
+        mut construct: impl FnMut(*mut T, *mut U),
     ) {
         unsafe {
             let mut it = first;
@@ -2758,8 +2758,7 @@ impl<
                     IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(
                         &raw const it,
                     ))
-                    .as_ptr()
-                    .cast_const(),
+                    .as_ptr(),
                 );
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
             }

@@ -53,6 +53,56 @@ operators!(
         ((Reading::to_i64(&raw const (*__lhs))) >= (Reading::to_i64(&raw const (*__rhs))))
     },
 );
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct Counter {
+    pub hits: i32,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1, LvalueRef<Counter >)]
+#[constructor(constructor_2, LvalueRef<Const<Counter >>)]
+pub struct Observer {
+    pub seen: i32,
+    pub mutated: bool,
+}
+impl Observer {
+    pub unsafe fn constructor_1(this: *mut Self, c: LvalueRef<Counter>) {
+        let c = (c.as_ptr() as *mut Counter);
+        (&raw mut (*this).seen).write((*c).hits.postfix_inc());
+        (&raw mut (*this).mutated).write(true);
+    }
+    pub unsafe fn constructor_2(this: *mut Self, c: LvalueRef<Const<Counter>>) {
+        let c = (c.as_ptr() as *const Counter);
+        (&raw mut (*this).seen).write((*c).hits);
+        (&raw mut (*this).mutated).write(false);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
+pub struct Entry {
+    pub key: i32,
+    pub mutated: bool,
+}
+impl Entry {
+    pub unsafe fn constructor_1(this: *mut Self, e: LvalueRef<(i32, i32)>) {
+        let e = (e.as_ptr() as *mut (i32, i32));
+        (&raw mut (*this).key).write((*e).0);
+        (&raw mut (*this).mutated).write(true);
+        (*e).1.postfix_inc();
+    }
+    pub unsafe fn constructor_2(this: *mut Self, e: LvalueRef<Const<(i32, i32)>>) {
+        let e = (e.as_ptr() as *const (i32, i32));
+        (&raw mut (*this).key).write((*e).0);
+        (&raw mut (*this).mutated).write(false);
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -280,6 +330,101 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((*CxxVector::element((&mut v8).bind_lvalue(), 0_usize)) == (40_i64))
             && ((*CxxVector::element((&mut v8).bind_lvalue(), 1_usize)) == (50_i64))
+    );
+    let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
+    object!(v9, (CxxVector<Observer>), |v9| {
+        Constructor::constructor((v9), ());
+        CxxVector::<Observer, CxxAllocator<Observer>>::insert_iterators(
+            (v9).bind_lvalue(),
+            CxxVector::<Observer, CxxAllocator<Observer>>::end((v9).bind_lvalue()),
+            counters.as_mut_ptr(),
+            counters.as_mut_ptr().offset((2) as isize),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                Observer::constructor_1(__return, LvalueRef::bind(__arg0));
+            },
+        );
+    });
+    assert!(
+        (((*CxxVector::element((&mut v9).bind_lvalue(), 0_usize)).mutated)
+            && (((*CxxVector::element((&mut v9).bind_lvalue(), 1_usize)).seen) == (2)))
+            && ((counters[(1) as usize].hits) == (3))
+    );
+    let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
+    object!(v10, (CxxVector<Observer>), |v10| {
+        Constructor::constructor((v10), ());
+        CxxVector::<Observer, CxxAllocator<Observer>>::insert_iterators(
+            (v10).bind_lvalue(),
+            CxxVector::<Observer, CxxAllocator<Observer>>::end((v10).bind_lvalue()),
+            const_counters,
+            const_counters.offset((2) as isize),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                Observer::constructor_2(__return, LvalueRef::bind(__arg0));
+            },
+        );
+    });
+    assert!(
+        ((!((*CxxVector::element((&mut v10).bind_lvalue(), 0_usize)).mutated))
+            && (((*CxxVector::element((&mut v10).bind_lvalue(), 1_usize)).seen) == (3)))
+            && ((counters[(1) as usize].hits) == (3))
+    );
+    CxxVector::insert_iterators(
+        (&mut v10).bind_lvalue(),
+        {
+            let mut __v: RandomAccessIterator<Observer> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut (CxxVector::begin((&mut v10).bind_lvalue()))).bind_lvalue_const(),
+            );
+            __v
+        },
+        counters.as_mut_ptr(),
+        counters.as_mut_ptr().offset((1) as isize),
+        |__dst, __src| {
+            let (__return, (__arg0,)) = (__dst, (__src,));
+            Observer::constructor_1(__return, LvalueRef::bind(__arg0));
+        },
+    );
+    assert!(
+        ((*CxxVector::element((&mut v10).bind_lvalue(), 0_usize)).mutated)
+            && ((counters[(0) as usize].hits) == (3))
+    );
+    object!(v11, (CxxVector<Entry>), |v11| {
+        Constructor::constructor((v11), ());
+        CxxVector::<Entry, CxxAllocator<Entry>>::insert_iterators(
+            (v11).bind_lvalue(),
+            CxxVector::<Entry, CxxAllocator<Entry>>::end((v11).bind_lvalue()),
+            m.begin(),
+            m.end(),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                Entry::constructor_1(__return, LvalueRef::bind(__arg0));
+            },
+        );
+    });
+    assert!(
+        (((*CxxVector::element((&mut v11).bind_lvalue(), 0_usize)).mutated)
+            && (((*CxxVector::element((&mut v11).bind_lvalue(), 2_usize)).key) == (3)))
+            && ((*m.subscript_move(&mut (3), || 0_i32)) == (31))
+    );
+    let cm: *const Map<i32, (i32, i32)> = &m;
+    object!(v12, (CxxVector<Entry>), |v12| {
+        Constructor::constructor((v12), ());
+        CxxVector::<Entry, CxxAllocator<Entry>>::insert_iterators(
+            (v12).bind_lvalue(),
+            CxxVector::<Entry, CxxAllocator<Entry>>::end((v12).bind_lvalue()),
+            (*cm).begin(),
+            (*cm).end(),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                Entry::constructor_2(__return, LvalueRef::bind(__arg0));
+            },
+        );
+    });
+    assert!(
+        (!((*CxxVector::element((&mut v12).bind_lvalue(), 0_usize)).mutated))
+            && ((*m.subscript_move(&mut (3), || 0_i32)) == (31))
     );
     return 0;
 }

@@ -203,7 +203,7 @@ fn f91<
 }
 
 fn f92<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -261,7 +261,7 @@ fn f99<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr
 }
 
 fn f101<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -587,7 +587,7 @@ fn f143<
 }
 
 fn f144<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible
