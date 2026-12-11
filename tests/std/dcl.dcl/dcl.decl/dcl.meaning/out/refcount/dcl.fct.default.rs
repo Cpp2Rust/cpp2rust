@@ -249,10 +249,12 @@ pub fn test_20() {
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([3, -1_i32, 4, 1, 5,])))).decay(),
+            5
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     {
         let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
@@ -295,20 +297,28 @@ pub fn test_20() {
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize).read()) == 3));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).read()) == 1));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).read()) == -1_i32));
-    assert!(
-        ({
-            let _a: Value<i32> = Rc::new(RefCell::new(1));
-            let _b: Value<i32> = Rc::new(RefCell::new(0));
-            descending_19(_a.as_pointer(), _b.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _a: Value<i32> = Rc::new(RefCell::new(-1_i32));
-            let _b: Value<i32> = Rc::new(RefCell::new(0));
-            descending_19(_a.as_pointer(), _b.as_pointer())
-        })
-    );
+    {
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(0)));
+                descending_19(__tmp_0.as_pointer(), __tmp_1.as_pointer())
+            })
+        )
+    };
+    {
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            !({
+                temporary!(__tmp_2 = Rc::new(RefCell::new(-1_i32)));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
+                descending_19(__tmp_2.as_pointer(), __tmp_3.as_pointer())
+            })
+        )
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

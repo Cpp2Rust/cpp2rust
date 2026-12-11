@@ -16,15 +16,18 @@ use std::rc::Rc;
 pub struct p8_max_size_default_Alloc_int_ {}
 impl p8_max_size_default_Alloc_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
-        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
-            n,
-        )
-        .as_ptr();
+        return {
+            temporary!(__tmp_0: CxxAllocator<i32> = ZeroInitialization::zero_init());
+            <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+                (temporary!(__tmp_0 = CxxAllocator::zero_init())).bind_lvalue(),
+                n,
+            )
+            .as_ptr()
+        };
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
         <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            (&mut (CxxAllocator::zero_init())).bind_lvalue(),
             Pointer::bind(p),
             n,
         );
@@ -58,15 +61,18 @@ impl p9_select_on_container_copy_construction_default_Alloc_int_ {
         (&raw mut (*this).id).write(id);
     }
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
-        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
-            n,
-        )
-        .as_ptr();
+        return {
+            temporary!(__tmp_1: CxxAllocator<i32> = ZeroInitialization::zero_init());
+            <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+                (temporary!(__tmp_1 = CxxAllocator::zero_init())).bind_lvalue(),
+                n,
+            )
+            .as_ptr()
+        };
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
         <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            (&mut (CxxAllocator::zero_init())).bind_lvalue(),
             Pointer::bind(p),
             n,
         );

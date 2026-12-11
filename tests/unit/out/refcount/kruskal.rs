@@ -264,6 +264,8 @@ pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
         ))),
         n: graph.with(|__s| __s.V),
     }));
+    let _dtor_set =
+        std::mem::DropGuard::new(set.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ DisjointSet::makeSet(set.as_pointer()) });
     let mut total_weight: f64 = 0_f64;
     {
@@ -313,6 +315,8 @@ fn main_0() -> i32 {
         V: V,
         E: E,
     }));
+    let _dtor_graph =
+        std::mem::DropGuard::new(graph.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     { (*graph.borrow()).edges.clone() }
         .decay()
         .offset(0_usize)

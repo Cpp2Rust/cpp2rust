@@ -9,6 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(n: *mut Option<Box<i32>>) {
     let mut m: Option<Box<i32>> = Some(Box::new(20));
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         (*n) = m.take();
     };
@@ -21,6 +22,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n: Option<Box<i32>> = Some(Box::new(10));
+    let _dtor_n = std::mem::DropGuard::new(&raw mut n, |__p| unsafe { Destructible::destroy(__p) });
     change_0(&mut n);
     assert!(
         ((*n.as_deref()
@@ -28,6 +30,8 @@ unsafe fn main_0() -> i32 {
             == (20))
     );
     let mut empty: Option<Box<i32>> = None;
+    let _dtor_empty =
+        std::mem::DropGuard::new(&raw mut empty, |__p| unsafe { Destructible::destroy(__p) });
     assert!(empty.is_none());
     assert!(n.is_some());
     return 0;

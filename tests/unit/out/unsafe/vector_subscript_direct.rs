@@ -38,7 +38,7 @@ impl Holder {
     }
 }
 pub unsafe fn push_and_index_0(v: *mut CxxVector<i32>) -> i32 {
-    CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 42).bind_rvalue());
+    CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut (42)).bind_rvalue());
     return (((CxxVector::size((v).bind_lvalue_const())) as i32) - (1));
 }
 pub unsafe fn sum_ref_1(v: *const CxxVector<i32>) -> i32 {
@@ -63,7 +63,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
+        )
     ));
     (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) = 10;
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (10)));
@@ -104,7 +107,7 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) = 6;
     CxxVector::push_back_rvalue(
         (&mut h.points).bind_lvalue(),
-        (&mut { Point { x: 1, y: 2 } }).bind_rvalue(),
+        (&mut (Point { x: 1, y: 2 })).bind_rvalue(),
     );
     (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).y = 5;
     assert!(((*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) == (6)));
@@ -127,22 +130,34 @@ unsafe fn main_0() -> i32 {
     object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
         DefaultConstructible::default_constructor((grid))
     });
-    CxxVector::push_back_rvalue(
-        (&mut grid).bind_lvalue(),
-        (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
-            (__this),
-            (3_usize, (&mut 0).bind_lvalue_const())
-        )))
-        .bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut grid).bind_lvalue(),
-        (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
-            (__this),
-            (3_usize, (&mut 0).bind_lvalue_const())
-        )))
-        .bind_rvalue(),
-    );
+    {
+        temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut grid).bind_lvalue(),
+            (temporary!(
+                __tmp_0,
+                Constructor::constructor(
+                    (&raw mut __tmp_0),
+                    (3_usize, (&mut (0)).bind_lvalue_const())
+                )
+            ))
+            .bind_rvalue(),
+        )
+    };
+    {
+        temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut grid).bind_lvalue(),
+            (temporary!(
+                __tmp_1,
+                Constructor::constructor(
+                    (&raw mut __tmp_1),
+                    (3_usize, (&mut (0)).bind_lvalue_const())
+                )
+            ))
+            .bind_rvalue(),
+        )
+    };
     (*CxxVector::element(
         (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
         2_usize,

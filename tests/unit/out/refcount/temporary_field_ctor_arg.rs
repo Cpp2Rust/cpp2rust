@@ -27,10 +27,12 @@ pub fn make_0(__return: Ptr<Outer>) {
     {
         Constructor::constructor(
             (field_ptr!(__return.clone(), values)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])))).decay(),
+                4,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
         );
     };
     return;
@@ -57,14 +59,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(h, (H), |h| {
-        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         H::constructor_1(
             h.clone(),
             LvalueRef::bind(
-                (match {
-                    ({ make_0(__tmp_1.as_pointer()) });
-                    __tmp_1.as_pointer()
-                } {
+                (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
                     __tmp_0 => field_ptr!(__tmp_0, values),
                 }),
             ),

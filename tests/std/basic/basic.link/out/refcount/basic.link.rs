@@ -450,7 +450,7 @@ impl Default for Entry_71 {
     }
 }
 thread_local!(
-    pub static table_57: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    pub static table_57: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
 );
 pub fn table_sum_in_b_59() -> i32 {
     return ((({

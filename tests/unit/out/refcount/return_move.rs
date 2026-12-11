@@ -87,13 +87,10 @@ pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
     object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
+    );
     MoveConstructible::move_constructor((__return.clone()), (v.as_pointer()).bind_rvalue());
     return;
 }
@@ -140,18 +137,20 @@ fn main_0() -> i32 {
     let mut r: pair_t = ({ ret_struct_ref_11(q.as_pointer()) });
     assert!((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));
     {
-        let __tmp_1: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (CxxVector::size(
-                ({
+                (temporary!(
+                    __tmp_0,
                     ({
-                        let _v: Value<CxxVector<i32>> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({ ret_vec_local_13(_v.as_pointer()) });
-                        ret_vec_12(__tmp_1.as_pointer(), ParameterObject::bind(_v.as_pointer()))
-                    });
-                    __tmp_1.as_pointer()
-                })
+                        temporary!(__tmp_1, ({ ret_vec_local_13(__tmp_1.as_pointer(),) }));
+                        ret_vec_12(
+                            __tmp_0.as_pointer(),
+                            ParameterObject::bind(__tmp_1.as_pointer()),
+                        )
+                    })
+                ))
                 .bind_lvalue_const()
             ) == 1_usize)
         )

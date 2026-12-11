@@ -18,7 +18,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let string: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    let string: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('h' as i8),
         ('e' as i8),
         ('l' as i8),

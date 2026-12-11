@@ -8,8 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0() -> *const i32 {
-    let mut __tmp_0: i32 = 5;
-    return &mut __tmp_0;
+    return {
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0 = 5)
+    };
 }
 pub fn main() {
     unsafe {

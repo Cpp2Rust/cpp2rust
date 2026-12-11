@@ -42,24 +42,30 @@ pub fn fft_3(
     a: Ptr<Option<Value<Box<[Complex]>>>>,
     mut N: i32,
 ) {
-    let mut y: Option<Value<Box<[Complex]>>> = Some(Rc::new(RefCell::new(
-        (0..(N as usize))
-            .map(|_| <Complex>::default())
-            .collect::<Box<[_]>>(),
-    )));
+    let y: Value<Option<Value<Box<[Complex]>>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+            (0..(N as usize))
+                .map(|_| <Complex>::default())
+                .collect::<Box<[_]>>(),
+        )))));
+    let _dtor_y =
+        std::mem::DropGuard::new(y.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     if (N == 1) {
-        y.decay().offset(0_usize).write(Complex {
+        ({ (*y.borrow()).decay().offset(0_usize) }).write(Complex {
             re: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.re),
             img: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.img),
         });
-        __return.write(y.take());
+        __return.write((*y.borrow_mut()).take());
         return;
     }
-    let mut w: Option<Value<Box<[Complex]>>> = Some(Rc::new(RefCell::new(
-        (0..(N as usize))
-            .map(|_| <Complex>::default())
-            .collect::<Box<[_]>>(),
-    )));
+    let w: Value<Option<Value<Box<[Complex]>>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+            (0..(N as usize))
+                .map(|_| <Complex>::default())
+                .collect::<Box<[_]>>(),
+        )))));
+    let _dtor_w =
+        std::mem::DropGuard::new(w.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -70,7 +76,7 @@ pub fn fft_3(
                     re: alpha.cos(),
                     img: alpha.sin(),
                 };
-                w.decay().offset((i as usize)).write(__rhs);
+                ({ (*w.borrow()).decay().offset((i as usize)) }).write(__rhs);
             }
             i.postfix_inc();
         }
@@ -81,12 +87,16 @@ pub fn fft_3(
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
         )))));
+    let _dtor_A0 =
+        std::mem::DropGuard::new(A0.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let A1: Value<Option<Value<Box<[Complex]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..((N / 2) as usize))
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
         )))));
+    let _dtor_A1 =
+        std::mem::DropGuard::new(A1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < (N / 2)) {
@@ -133,15 +143,22 @@ pub fn fft_3(
                                 .deref())
                         },
                         ({
-                            Product_0({ (*w.decay().offset((k as usize)).upgrade().deref()) }, {
-                                (*({ (*y1.borrow()).decay().offset((k as usize)) })
-                                    .upgrade()
-                                    .deref())
-                            })
+                            Product_0(
+                                {
+                                    (*({ (*w.borrow()).decay().offset((k as usize)) })
+                                        .upgrade()
+                                        .deref())
+                                },
+                                {
+                                    (*({ (*y1.borrow()).decay().offset((k as usize)) })
+                                        .upgrade()
+                                        .deref())
+                                },
+                            )
                         }),
                     )
                 });
-                y.decay().offset((k as usize)).write(Complex {
+                ({ (*y.borrow()).decay().offset((k as usize)) }).write(Complex {
                     re: yk.re,
                     img: yk.img,
                 });
@@ -156,7 +173,11 @@ pub fn fft_3(
                             Neg_2(
                                 ({
                                     Product_0(
-                                        { (*w.decay().offset((k as usize)).upgrade().deref()) },
+                                        {
+                                            (*({ (*w.borrow()).decay().offset((k as usize)) })
+                                                .upgrade()
+                                                .deref())
+                                        },
                                         {
                                             (*({ (*y1.borrow()).decay().offset((k as usize)) })
                                                 .upgrade()
@@ -168,7 +189,7 @@ pub fn fft_3(
                         }),
                     )
                 });
-                y.decay().offset(((k + (N / 2)) as usize)).write(Complex {
+                ({ (*y.borrow()).decay().offset(((k + (N / 2)) as usize)) }).write(Complex {
                     re: yk_n2.re,
                     img: yk_n2.img,
                 });
@@ -176,7 +197,7 @@ pub fn fft_3(
             k.postfix_inc();
         }
     }
-    __return.write(y.take());
+    __return.write((*y.borrow_mut()).take());
     return;
 }
 pub fn main() {
@@ -191,6 +212,8 @@ fn main_0() -> i32 {
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
         )))));
+    let _dtor_a =
+        std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -206,22 +229,26 @@ fn main_0() -> i32 {
     object!(b, (Option<Value<Box<[Complex]>>>), |b| ({
         fft_3(b.clone(), a.as_pointer(), N)
     }));
-    let mut reals: Option<Value<Box<[i32]>>> = Some(Rc::new(RefCell::new(
-        (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    )));
-    let mut imgs: Option<Value<Box<[i32]>>> = Some(Rc::new(RefCell::new(
-        (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    )));
+    let reals: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
+        RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
+    ))));
+    let _dtor_reals =
+        std::mem::DropGuard::new(reals.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let imgs: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
+        RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
+    ))));
+    let _dtor_imgs =
+        std::mem::DropGuard::new(imgs.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                reals.decay().offset((i as usize)).write(
+                ({ (*reals.borrow()).decay().offset((i as usize)) }).write(
                     ((({ (*b.borrow()).decay().offset((i as usize)) })
                         .with(|__s| __s.re)
                         .round()) as i32),
                 );
-                imgs.decay().offset((i as usize)).write(
+                ({ (*imgs.borrow()).decay().offset((i as usize)) }).write(
                     ((({ (*b.borrow()).decay().offset((i as usize)) })
                         .with(|__s| __s.img)
                         .round()) as i32),
@@ -231,14 +258,14 @@ fn main_0() -> i32 {
         }
     }
     assert!(
-        ((((((((reals.decay().offset(0_usize).read()) == 10)
-            && ((imgs.decay().offset(0_usize).read()) == 0))
-            && ((reals.decay().offset(1_usize).read()) == -2_i32))
-            && ((imgs.decay().offset(1_usize).read()) == 2))
-            && ((reals.decay().offset(2_usize).read()) == -2_i32))
-            && ((imgs.decay().offset(2_usize).read()) == 0))
-            && ((reals.decay().offset(3_usize).read()) == -2_i32))
-            && ((imgs.decay().offset(3_usize).read()) == -2_i32)
+        ((((((((({ (*reals.borrow()).decay().offset(0_usize) }).read()) == 10)
+            && ((({ (*imgs.borrow()).decay().offset(0_usize) }).read()) == 0))
+            && ((({ (*reals.borrow()).decay().offset(1_usize) }).read()) == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset(1_usize) }).read()) == 2))
+            && ((({ (*reals.borrow()).decay().offset(2_usize) }).read()) == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset(2_usize) }).read()) == 0))
+            && ((({ (*reals.borrow()).decay().offset(3_usize) }).read()) == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset(3_usize) }).read()) == -2_i32)
     );
     let mut l: i64 = -5000000000_i64;
     let mut ll: i64 = -6000000000_i64;

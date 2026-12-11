@@ -43,14 +43,20 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    let mut c: libc::c_char = take_0(&mut {
-        Box::leak(
-            (0..4_usize)
-                .map(|_| (0 as libc::c_char))
-                .collect::<Box<[libc::c_char]>>(),
-        )
-        .as_mut_ptr()
-    });
+    let mut c: libc::c_char = {
+        temporary!(__tmp_0: *mut libc::c_char = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_0 = Box::leak(
+                    (0..4_usize)
+                        .map(|_| (0 as libc::c_char))
+                        .collect::<Box<[libc::c_char]>>()
+                )
+                .as_mut_ptr()
+            );
+            take_0(&mut __tmp_0)
+        })
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

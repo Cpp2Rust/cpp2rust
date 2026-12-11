@@ -21,7 +21,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
-        (4_usize, (&mut 1).bind_lvalue_const())
+        (4_usize, (&mut (1)).bind_lvalue_const())
     ));
     object!(items, (CxxVector<u32>), |items| Constructor::constructor(
         (items),

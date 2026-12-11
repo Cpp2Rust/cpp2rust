@@ -9,9 +9,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
-        Constructor::constructor((&raw mut __v), (3_usize,));
-        __v
+        let __static: CxxVector<u8> = {
+            let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
+            Constructor::constructor((&raw mut __v), (3_usize,));
+            __v
+        };
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_0))
+        });
+        __static
     }
 });
 pub unsafe fn get_1() -> *mut CxxVector<u8> {
@@ -30,6 +36,7 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor((__p), (3_usize,));
         __p
     }));
+    let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe { Destructible::destroy(__p) });
     (*CxxVector::element(
         (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const CxxVector<u8> as *mut CxxVector<u8>

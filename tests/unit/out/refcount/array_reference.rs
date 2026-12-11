@@ -88,9 +88,9 @@ pub fn total_len_13(names: Ptr<Ptr<i8>>) -> i32 {
     return (({ len5_1((elem!(names, 0).read())) }) + ({ len5_1((elem!(names, 1).read())) }));
 }
 thread_local!(
-    pub static kTable_14: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([1, 2, 3]),
-        Box::new([4, 5, 6]),
+    pub static kTable_14: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Box::<[_]>::from([1, 2, 3]),
+        Box::<[_]>::from([4, 5, 6]),
     ])));
 );
 pub fn main() {
@@ -101,14 +101,17 @@ fn main_0() -> i32 {
     assert!((({ len_0(Ptr::<i8>::from_string_literal(b"beta"),) }) == 4));
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"abcd\0")));
     assert!((({ len_0(buf.decay(),) }) == 4));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     assert!((({ sum_2(arr.decay(),) }) == 6));
-    assert!(
-        (({
-            let _a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-            sum_2(_a.decay())
-        }) == 6)
-    );
+    {
+        temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        assert!(
+            (({
+                temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))));
+                sum_2(__tmp_0.decay())
+            }) == 6)
+        )
+    };
     ({ fill_3(arr.decay(), 7) });
     assert!((({ sum_2(arr.decay(),) }) == 21));
     assert!((({ sum_twice_4(arr.decay(),) }) == 42));
@@ -123,7 +126,7 @@ fn main_0() -> i32 {
             == (('b' as i8) as i32))
     );
     assert!((({ len_0(({ pick_10(buf.decay(),) }),) }) == 4));
-    let pts: Value<Box<[Point]>> = Rc::new(RefCell::new(Box::new([
+    let pts: Value<Box<[Point]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Point { x: 1, y: 2 },
         Point { x: 3, y: 4 },
     ])));
@@ -135,14 +138,14 @@ fn main_0() -> i32 {
     assert!((({ sum_decayed_6(arr.decay(),) }) == ({ sum_2(arr.decay(),) })));
     ({ bump_decayed_8(arr.decay()) });
     assert!(({ ((*arr.borrow())[(0) as usize] == 3) }));
-    let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
+    let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"ab"),
         Ptr::<i8>::from_string_literal(b"cde"),
     ])));
     assert!((({ total_len_13(names.decay(),) }) == 5));
-    let rows: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([1, 2, 3]),
-        Box::new([4, 5, 6]),
+    let rows: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Box::<[_]>::from([1, 2, 3]),
+        Box::<[_]>::from([4, 5, 6]),
     ])));
     let mut p: Ptr<Box<[i32]>> = rows.decay();
     p.prefix_inc();
@@ -181,7 +184,7 @@ fn main_0() -> i32 {
             as i64
             == 2_i64)
     );
-    let key: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 4, 5, 6])));
+    let key: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 4, 5, 6])));
     assert!(
         ((key.decay().offset(1)).to_any().memcmp(
             &(kTable_14.with(|v| v.decay()).offset(1).decay()).to_any(),

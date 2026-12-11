@@ -13,7 +13,9 @@ pub unsafe trait Animal {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Dog {}
 impl Dog {
@@ -22,7 +24,9 @@ impl Dog {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Cat {}
 impl Cat {

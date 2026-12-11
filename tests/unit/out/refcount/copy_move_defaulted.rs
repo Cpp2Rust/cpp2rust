@@ -45,7 +45,7 @@ impl Explicit {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
         field!(this, inner).write(Inner { x: (v * 10) });
-        field!(this, arr).write(Box::new([v, (v + 1)]));
+        field!(this, arr).write(Box::<[_]>::from([v, (v + 1)]));
     }
 }
 impl Destructible for Explicit {
@@ -73,6 +73,7 @@ pub struct Implicit {
     CppRecord,
     VaArg,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     CopyConstructible,
     Swappable,
@@ -106,7 +107,7 @@ impl MoveAssignable for DefaultCopyUserMove {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -168,7 +169,7 @@ impl Buffer {
         );
         DefaultConstructible::default_constructor((field_ptr!(this, rows)));
         field!(this, n).write((*n.borrow()));
-        field!(this, arr).write(Box::new([(*n.borrow()), ((*n.borrow()) + 1)]));
+        field!(this, arr).write(Box::<[_]>::from([(*n.borrow()), ((*n.borrow()) + 1)]));
         CxxVector::push_back(
             (field_ptr!(this, rows)).bind_lvalue(),
             (field_ptr!(this, data)).bind_lvalue_const(),
@@ -234,7 +235,6 @@ pub struct Holder {
     pub inner: Inner,
     #[offset(4)]
     #[byte_size(16)]
-    #[destroy]
     pub e: Explicit,
     #[offset(24)]
     #[byte_size(8)]
@@ -253,7 +253,7 @@ pub fn same_0(a: Ptr<Explicit>, b: Ptr<Explicit>) -> bool {
         && ({ (array_elem!(a, arr, 0).read()) } == { (array_elem!(b, arr, 0).read()) }))
         && ({ (array_elem!(a, arr, 1).read()) } == { (array_elem!(b, arr, 1).read()) });
 }
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct SeesThis {
@@ -308,7 +308,7 @@ impl HasSeesThis {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<Counted_int_ >)]
 #[byte_size(8)]
@@ -360,7 +360,7 @@ impl HasCounted {
         DefaultConstructible::default_constructor((field_ptr!(this, w)));
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<CtorSeesThis >>)]
@@ -424,7 +424,7 @@ impl HasCtorSeesThis {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -444,7 +444,14 @@ impl InitsCtorSeesThis {
     }
 }
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
@@ -559,7 +566,7 @@ fn main_0() -> i32 {
     let mut i: Implicit = Implicit {
         v: 5,
         inner: Inner { x: 50 },
-        arr: Box::new([5, 6]),
+        arr: Box::<[_]>::from([5, 6]),
     };
     let mut j: Implicit = (i).clone();
     let mut k: Implicit = (i).clone();
@@ -568,7 +575,7 @@ fn main_0() -> i32 {
     let mut l: Implicit = Implicit {
         v: 0,
         inner: Inner { x: 0 },
-        arr: Box::new([0, 0]),
+        arr: Box::<[_]>::from([0, 0]),
     };
     l = (j).clone();
     assert!(((l.v == 5) && (l.inner.x == 50)) && (l.arr[(0) as usize] == 5));
@@ -580,17 +587,11 @@ fn main_0() -> i32 {
         (b.as_pointer()).bind_lvalue_const(),
     );
     {
-        let __tmp_1: Value<Explicit> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        match ({
-            Explicit::constructor_1(__tmp_1.as_pointer(), 9);
-            __tmp_1.as_pointer()
-        },)
-        {
-            (__tmp_0,) => CxxVector::push_back_rvalue(
-                (vec_.as_pointer()).bind_lvalue(),
-                ((__tmp_0).clone()).bind_rvalue(),
-            ),
-        }
+        temporary!(__tmp_0: Value<Explicit > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (vec_.as_pointer()).bind_lvalue(),
+            (temporary!(__tmp_0, Explicit::constructor_1(__tmp_0.as_pointer(), 9))).bind_rvalue(),
+        )
     };
     assert!(
         (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
@@ -706,13 +707,10 @@ fn main_0() -> i32 {
             ))
     );
     object!(o1, Owner::constructor_1());
-    ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(5));
-        CxxVector::push_back_rvalue(
-            (field_ptr!(o1.as_pointer(), data)).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (field_ptr!(o1.as_pointer(), data)).bind_lvalue(),
+        ((Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
+    );
     (*o1.borrow_mut()).n = 5;
     array_elem!(o1.as_pointer(), arr, 0).write(5);
     array_elem!(o1.as_pointer(), arr, 1).write(6);
@@ -748,13 +746,17 @@ fn main_0() -> i32 {
     object!(c1, (Copyable), |c1| {
         Constructor::constructor(
             (field_ptr!(c1.clone(), data)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay(),
+                2,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
         );
     });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
+    let _dtor_c2 =
+        std::mem::DropGuard::new(c2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     object!(c3, (Copyable), |c3| {
         <Copyable as MoveConstructible>::move_constructor(
             c3.clone(),
@@ -884,13 +886,10 @@ fn main_0() -> i32 {
         object!(a2, OutOfLineAssign::constructor_1());
         object!(a3, OutOfLineAssign::constructor_1());
         (*a1.borrow_mut()).v = 3;
-        ({
-            let __tmp_3: Value<i32> = Rc::new(RefCell::new(4));
-            CxxVector::push_back_rvalue(
-                (field_ptr!(a1.as_pointer(), w)).bind_lvalue(),
-                (__tmp_3.as_pointer()).bind_rvalue(),
-            )
-        });
+        CxxVector::push_back_rvalue(
+            (field_ptr!(a1.as_pointer(), w)).bind_lvalue(),
+            ((Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
+        );
         assign!(a2 = a1);
         assert!(
             (({ (*a2.borrow()).v } == 3)

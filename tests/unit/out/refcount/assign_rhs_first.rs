@@ -35,7 +35,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 5, 6, 7, 8])));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5, 6, 7, 8])));
     let q: Value<Ptr<i32>> = Rc::new(RefCell::new(a.decay()));
     g_cursor_0.with(|rc| *rc.borrow_mut() = (q.as_pointer()));
     let __rhs = ({ advance_1() });

@@ -61,7 +61,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let buf: Value<Box<[u8]>> = Rc::new(RefCell::new((0..64).map(|_| 0_u8).collect::<Box<[u8]>>()));
-    let p: Value<Box<[packed]>> = Rc::new(RefCell::new(Box::new([
+    let p: Value<Box<[packed]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         packed {
             a: 1,
             b: 2_i8,
@@ -99,7 +99,7 @@ fn main_0() -> i32 {
             && (({ (*p2.borrow())[(1) as usize].c } as i32) == 7))
             && (({ (*p2.borrow())[(1) as usize].d } as i32) == 8))
     );
-    let r: Value<Box<[reordered]>> = Rc::new(RefCell::new(Box::new([
+    let r: Value<Box<[reordered]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         reordered {
             a: 1_i8,
             b: 2,
@@ -134,7 +134,7 @@ fn main_0() -> i32 {
             && ({ (*r2.borrow())[(1) as usize].b } == 5))
             && (({ (*r2.borrow())[(1) as usize].c } as i32) == 6))
     );
-    let n: Value<Box<[nested]>> = Rc::new(RefCell::new(Box::new([
+    let n: Value<Box<[nested]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         nested {
             t: tail {
                 a: 1_i8,
@@ -173,7 +173,7 @@ fn main_0() -> i32 {
             && ({ (*n2.borrow())[(1) as usize].t.b } == 5.5_f64))
             && (({ (*n2.borrow())[(1) as usize].c } as i32) == 6))
     );
-    let a: Value<Box<[array]>> = Rc::new(RefCell::new(Box::new([
+    let a: Value<Box<[array]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         array {
             name: i8::array_from_literal(b"ab\0"),
             x: 1,

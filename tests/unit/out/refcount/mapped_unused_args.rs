@@ -85,11 +85,11 @@ fn main_0() -> i32 {
     printf!(b"order value=%ld calls=%d\n", result, (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
     {
-        let __tmp_5: Value<Box<[i32]>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        n = match ({
-            ({ make_array_6(__tmp_5.as_pointer(), (calls.as_pointer())) });
-            __tmp_5.as_pointer()
-        },)
+        temporary!(__tmp_5: Value<Box<[i32]> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        n = match (temporary!(
+            __tmp_5,
+            ({ make_array_6(__tmp_5.as_pointer(), (calls.as_pointer()),) })
+        ),)
         {
             (__tmp_4,) => 3,
         }

@@ -31,20 +31,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
-    let s: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
+    let s: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('a' as i8),
         ('b' as i8),
         ('c' as i8),
         ('\0' as i8),
     ])));
     assert!(((({ deref_0(a.decay(),) }) + ({ strlen_1(s.decay(),) })) == 4));
-    let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([1, 2, 3]),
-        Box::new([4, 5, 6]),
+    let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Box::<[_]>::from([1, 2, 3]),
+        Box::<[_]>::from([4, 5, 6]),
     ])));
     let r: Value<Row> = Rc::new(RefCell::new(Row {
-        a: Box::new([7, 8, 9]),
+        a: Box::<[_]>::from([7, 8, 9]),
     }));
     let mut row: Ptr<Box<[i32]>> = (m.decay().offset(1));
     let mut field: Ptr<Box<[i32]>> = (field_ptr!(r.as_pointer(), a));

@@ -23,8 +23,8 @@ pub struct S {
 thread_local!(
     pub static s_0: Value<S> = Rc::new(RefCell::new(S {
         head: 5,
-        tail: Box::new([0; 3]),
-        buf: Box::new([0; 4]),
+        tail: Box::<[_]>::from([0; 3]),
+        buf: Box::<[_]>::from([0; 4]),
     }));
 );
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
@@ -36,10 +36,10 @@ pub struct P {
     pub y: i32,
 }
 thread_local!(
-    pub static g_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0_i32; 5])));
+    pub static g_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i32; 5])));
 );
 thread_local!(
-    pub static k_2: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([
+    pub static k_2: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         3, 0, 4, 0_i32, 0_i32, 0_i32, 0_i32, 0_i32,
     ])));
 );

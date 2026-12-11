@@ -59,7 +59,15 @@ pub unsafe fn take_5(value: *mut i32) -> i32 {
 pub unsafe fn test_6() {
     let mut x: i32 = 4;
     assert!(((take_5(&mut x,)) == (4)));
-    assert!(((take_5(&mut 11,)) == (11)));
+    {
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_0 = 11);
+                take_5(&mut __tmp_0)
+            }) == (11))
+        )
+    };
 }
 pub fn main() {
     unsafe {

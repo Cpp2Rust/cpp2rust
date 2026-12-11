@@ -147,65 +147,88 @@ fn main_0() -> i32 {
     assert!((({ S::plain_5(s.as_pointer(), 1_i64,) }) == 102));
     let y: Value<i32> = Rc::new(RefCell::new(1));
     assert!((({ S::take_6(s.as_pointer(), y.as_pointer(),) }) == 102));
-    assert!(
-        (({
-            let _x: Value<i32> = Rc::new(RefCell::new(5));
-            S::take_7(s.as_pointer(), _x.as_pointer())
-        }) == 107)
-    );
-    assert!(
-        (({
-            let _p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(1)),
-                Rc::new(RefCell::new(2)),
-            )));
-            S::pick_8(s.as_pointer(), ParameterObject::bind(_p.as_pointer()))
-        }) == 101)
-    );
-    assert!(
-        (({
-            let _p: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(1)),
-                Rc::new(RefCell::new(2_i64)),
-            )));
-            S::pick_9(s.as_pointer(), ParameterObject::bind(_p.as_pointer()))
-        }) == 102)
-    );
+    {
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
+                S::take_7(s.as_pointer(), __tmp_0.as_pointer())
+            }) == 107)
+        )
+    };
+    {
+        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(
+                    __tmp_1 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2))
+                    )))
+                );
+                S::pick_8(s.as_pointer(), ParameterObject::bind(__tmp_1.as_pointer()))
+            }) == 101)
+        )
+    };
+    {
+        temporary!(__tmp_2: Value<(Value<i32>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(
+                    __tmp_2 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2_i64))
+                    )))
+                );
+                S::pick_9(s.as_pointer(), ParameterObject::bind(__tmp_2.as_pointer()))
+            }) == 102)
+        )
+    };
     assert!((({ S::apply_10(s.as_pointer(), FnPtr::<fn(Ptr<i32>)>::new(inc_0), 1,) }) == 102));
     assert!((({ S::apply_11(s.as_pointer(), FnPtr::<fn(Ptr<i32>, i32)>::new(add_1), 1,) }) == 111));
     assert!((({ S::apply_12(s.as_pointer(), FnPtr::<fn(i32) -> i32>::new(twice_2), 3,) }) == 106));
     let c: Value<i32> = Rc::new(RefCell::new(3));
-    assert!(
-        (({
-            let _p: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(1)),
-                Rc::new(RefCell::new(2_i64)),
-            )));
-            S::combine_13(
-                s.as_pointer(),
-                _p.as_pointer(),
-                FnPtr::<fn(i32) -> i32>::new(twice_2),
-                (c.as_pointer()),
-                4_u64,
-            )
-        }) == 112)
-    );
+    {
+        temporary!(__tmp_3: Value<(Value<i32>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(
+                    __tmp_3 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2_i64))
+                    )))
+                );
+                S::combine_13(
+                    s.as_pointer(),
+                    __tmp_3.as_pointer(),
+                    FnPtr::<fn(i32) -> i32>::new(twice_2),
+                    (c.as_pointer()),
+                    4_u64,
+                )
+            }) == 112)
+        )
+    };
     let z: Value<i32> = Rc::new(RefCell::new(1));
-    assert!(
-        (({
-            let _p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(1)),
-                Rc::new(RefCell::new(2)),
-            )));
-            S::combine_14(
-                s.as_pointer(),
-                _p.as_pointer(),
-                FnPtr::<fn(Ptr<i32>, i32)>::new(add_1),
-                (z.as_pointer()),
-                5_u64,
-            )
-        }) == 107)
-    );
+    {
+        temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(
+                    __tmp_4 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2))
+                    )))
+                );
+                S::combine_14(
+                    s.as_pointer(),
+                    __tmp_4.as_pointer(),
+                    FnPtr::<fn(Ptr<i32>, i32)>::new(add_1),
+                    (z.as_pointer()),
+                    5_u64,
+                )
+            }) == 107)
+        )
+    };
     assert!(({ ((*z.borrow()) == 6) }));
     let a: Value<Access_S_> = Rc::new(RefCell::new(<Access_S_>::default()));
     let mut cs: Ptr<S> = (s.as_pointer());

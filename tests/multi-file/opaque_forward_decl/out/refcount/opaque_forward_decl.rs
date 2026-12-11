@@ -30,7 +30,17 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn touch_0(mut c: Ptr<container>) {}
-#[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible)]
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
 #[byte_size(1)]
 pub struct opaque;
 pub fn __cpp2rust_init_globals() {}

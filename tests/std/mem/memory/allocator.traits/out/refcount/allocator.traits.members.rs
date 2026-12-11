@@ -15,15 +15,19 @@ use std::rc::{Rc, Weak};
 pub struct p8_max_size_default_Alloc_int_ {}
 impl p8_max_size_default_Alloc_int_ {
     pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
-        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
-            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
-            n,
-        )
-        .as_pointer();
+        return {
+            temporary!(__tmp_0: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(CxxAllocator::zero_init()))))
+                    .bind_lvalue(),
+                n,
+            )
+            .as_pointer()
+        };
     }
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
         <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
-            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
+            ((Rc::new(RefCell::new(CxxAllocator::zero_init()))).as_pointer()).bind_lvalue(),
             Pointer::bind((p).clone()),
             n,
         );
@@ -59,15 +63,19 @@ impl p9_select_on_container_copy_construction_default_Alloc_int_ {
         field!(this, id).write(id);
     }
     pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
-        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
-            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
-            n,
-        )
-        .as_pointer();
+        return {
+            temporary!(__tmp_1: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+                (temporary!(__tmp_1 = Rc::new(RefCell::new(CxxAllocator::zero_init()))))
+                    .bind_lvalue(),
+                n,
+            )
+            .as_pointer()
+        };
     }
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
         <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
-            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
+            ((Rc::new(RefCell::new(CxxAllocator::zero_init()))).as_pointer()).bind_lvalue(),
             Pointer::bind((p).clone()),
             n,
         );

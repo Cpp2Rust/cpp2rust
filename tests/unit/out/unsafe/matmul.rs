@@ -15,21 +15,26 @@ pub unsafe fn matalloc_0(
 ) {
     let mut m: Option<Box<[Option<Box<[i32]>>]>> =
         Some((0..(n as usize)).map(|_| None).collect::<Box<[_]>>());
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (n)) {
             'for_body: {
-                match (
-                    (m.as_deref()
-                        .map_or(::std::ptr::null_mut(), |s| {
-                            s.as_ptr() as *mut Option<Box<[i32]>>
-                        })
-                        .add((i as usize)) as *mut Option<Box<[i32]>>),
-                    (&mut { Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>()) }
-                        as *mut Option<Box<[i32]>>),
-                ) {
-                    (__tmp_0, __tmp_1) => {
-                        (*__tmp_0) = (*__tmp_1).take();
+                {
+                    temporary!(__tmp_2: Option<Box<[i32]>> = ZeroInitialization::zero_init());
+                    match (
+                        (m.as_deref()
+                            .map_or(::std::ptr::null_mut(), |s| {
+                                s.as_ptr() as *mut Option<Box<[i32]>>
+                            })
+                            .add((i as usize)) as *mut Option<Box<[i32]>>),
+                        (temporary!(
+                            __tmp_2 = Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
+                        ) as *mut Option<Box<[i32]>>),
+                    ) {
+                        (__tmp_0, __tmp_1) => {
+                            (*__tmp_0) = (*__tmp_1).take();
+                        }
                     }
                 };
                 {
@@ -142,23 +147,27 @@ unsafe fn main_0() -> i32 {
     object!(m2, (Option<Box<[Option<Box<[i32]>>]>>), |m2| matalloc_0(
         m2, p, n, 2,
     ));
-    object!(m3, (Option<Box<[Option<Box<[i32]>>]>>), |m3| ({
-        let mut _m1: Option<Box<[Option<Box<[i32]>>]>> = m1.take();
-        let _n1: i32 = n;
-        let _p1: i32 = p;
-        let mut _m2: Option<Box<[Option<Box<[i32]>>]>> = m2.take();
-        let _n2: i32 = p;
-        let _p2: i32 = n;
-        matmul_1(
-            m3,
-            ParameterObject::bind(&mut _m1),
-            _n1,
-            _p1,
-            ParameterObject::bind(&mut _m2),
-            _n2,
-            _p2,
-        )
-    }));
+    object!(m3, (Option<Box<[Option<Box<[i32]>>]>>), |m3| {
+        temporary!(__tmp_3: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_3 = m1.take());
+            let _n1: i32 = n;
+            let _p1: i32 = p;
+            temporary!(__tmp_4 = m2.take());
+            let _n2: i32 = p;
+            let _p2: i32 = n;
+            matmul_1(
+                m3,
+                ParameterObject::bind(&mut __tmp_3),
+                _n1,
+                _p1,
+                ParameterObject::bind(&mut __tmp_4),
+                _n2,
+                _p2,
+            )
+        })
+    });
     assert!(
         ((*(*m3
             .as_deref()

@@ -37,14 +37,13 @@ fn main_0() -> i32 {
     for __tmp_0 in 0..3 {
         NonCopy::constructor_1(arr.as_pointer().decay().offset(__tmp_0));
     }
+    let _dtor_arr =
+        std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*arr.borrow_mut())[(0) as usize].tag = 7;
-    ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(42));
-        CxxVector::push_back_rvalue(
-            (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
+        ((Rc::new(RefCell::new(42))).as_pointer()).bind_rvalue(),
+    );
     assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));
     assert!(
         (CxxVector::size((field_ptr!(arr.decay().offset(1), data)).bind_lvalue_const()) == 1_usize)

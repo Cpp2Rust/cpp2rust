@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr2: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 2])));
+    let arr2: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 2])));
     (*arr2.borrow_mut())[(0) as usize] = 3;
     (*arr2.borrow_mut())[(1) as usize] = 4;
     let mut arr2_ptr: Ptr<i32> = arr2.decay();

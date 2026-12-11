@@ -10,10 +10,13 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([1, 2, 1, 3, 1,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 1, 3, 1,]) as *const i32), 5)))
+                .bind_parameter_object(),
+        )
     ));
     assert!(
-        ((CxxVector::erase_value((&mut v).bind_lvalue(), (&mut 1).bind_lvalue_const()))
+        ((CxxVector::erase_value((&mut v).bind_lvalue(), (&mut (1)).bind_lvalue_const()))
             == (3_usize))
     );
     assert!(
@@ -22,7 +25,7 @@ pub unsafe fn test_0() {
             && ((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (3))
     );
     assert!(
-        ((CxxVector::erase_value((&mut v).bind_lvalue(), (&mut 4).bind_lvalue_const()))
+        ((CxxVector::erase_value((&mut v).bind_lvalue(), (&mut (4)).bind_lvalue_const()))
             == (0_usize))
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
@@ -50,8 +53,8 @@ pub unsafe fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
         Constructor::constructor(
             (v),
-            ((&mut {
-                CxxInitializerList::new([
+            ((&mut (CxxInitializerList::new(
+                (&mut ([
                     p1_erase_records_Item {
                         key: 1,
                         payload: 10,
@@ -68,15 +71,16 @@ pub unsafe fn test_1() {
                         key: 3,
                         payload: 40,
                     },
-                ])
-            })
+                ]) as *const p1_erase_records_Item),
+                4,
+            )))
                 .bind_parameter_object(),),
         )
     });
     assert!(
         ((CxxVector::erase_value(
             (&mut v).bind_lvalue(),
-            (&mut { p1_erase_records_Item { key: 1, payload: 0 } }).bind_lvalue_const()
+            (&mut (p1_erase_records_Item { key: 1, payload: 0 })).bind_lvalue_const()
         )) == (2_usize))
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));

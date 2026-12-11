@@ -27,15 +27,18 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut (i32, i32) {
-        return <CxxAllocator<(i32, i32)> as Cpp17Allocator>::allocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
-            n,
-        )
-        .as_ptr();
+        return {
+            temporary!(__tmp_0: CxxAllocator<(i32, i32)> = ZeroInitialization::zero_init());
+            <CxxAllocator<(i32, i32)> as Cpp17Allocator>::allocate(
+                (temporary!(__tmp_0 = CxxAllocator::zero_init())).bind_lvalue(),
+                n,
+            )
+            .as_ptr()
+        };
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut (i32, i32), mut n: usize) {
         <CxxAllocator<(i32, i32)> as Cpp17Allocator>::deallocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            (&mut (CxxAllocator::zero_init())).bind_lvalue(),
             Pointer::bind(p),
             n,
         );
@@ -69,27 +72,15 @@ pub unsafe fn operator_eq_0(
 }
 pub unsafe fn test_1() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     let mut n: Map<i32, (i32, i32)> = Map::new();
-    {
-        let mut __tmp_0: i32;
-        (*{
-            __tmp_0 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_0, || 0_i32))
-        }) = 2
-    };
+    let _dtor_n = std::mem::DropGuard::new(&raw mut n, |__p| unsafe { Destructible::destroy(__p) });
+    (*m.subscript_move(&mut (1), || 0_i32)) = 2;
     {
         MoveAssignable::move_assign((&mut n).bind_lvalue().as_ptr(), (&mut m).bind_rvalue());
         &mut *(&mut n).bind_lvalue().as_ptr()
     };
-    {
-        let mut __tmp_1: i32;
-        assert!(
-            ((*{
-                __tmp_1 = 1;
-                &raw mut (*n.subscript_move(&mut __tmp_1, || 0_i32))
-            }) == (2))
-        )
-    };
+    assert!(((*n.subscript_move(&mut (1), || 0_i32)) == (2)));
     assert!(((n.len()) == (1_usize)));
 }
 #[repr(C)]
@@ -101,15 +92,18 @@ pub unsafe fn test_1() {
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 impl p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut (i32, i32) {
-        return <CxxAllocator<(i32, i32)> as Cpp17Allocator>::allocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
-            n,
-        )
-        .as_ptr();
+        return {
+            temporary!(__tmp_1: CxxAllocator<(i32, i32)> = ZeroInitialization::zero_init());
+            <CxxAllocator<(i32, i32)> as Cpp17Allocator>::allocate(
+                (temporary!(__tmp_1 = CxxAllocator::zero_init())).bind_lvalue(),
+                n,
+            )
+            .as_ptr()
+        };
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut (i32, i32), mut n: usize) {
         <CxxAllocator<(i32, i32)> as Cpp17Allocator>::deallocate(
-            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            (&mut (CxxAllocator::zero_init())).bind_lvalue(),
             Pointer::bind(p),
             n,
         );
@@ -117,22 +111,9 @@ impl p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
 }
 pub unsafe fn test_2() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
-    {
-        let mut __tmp_2: i32;
-        (*{
-            __tmp_2 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_2, || 0_i32))
-        }) = 2
-    };
-    {
-        let mut __tmp_3: i32;
-        assert!(
-            ((*{
-                __tmp_3 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_3, || 0_i32))
-            }) == (2))
-        )
-    };
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    (*m.subscript_move(&mut (1), || 0_i32)) = 2;
+    assert!(((*m.subscript_move(&mut (1), || 0_i32)) == (2)));
     assert!(((m.len()) == (1_usize)));
 }
 pub fn main() {

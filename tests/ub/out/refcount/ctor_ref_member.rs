@@ -28,8 +28,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, (S), |s| {
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        S::constructor_1(s.clone(), LvalueRef::bind(__tmp_0.as_pointer()))
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        S::constructor_1(
+            s.clone(),
+            LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(5)))),
+        )
     });
     assert!((({ (*s.borrow()).r.clone() }.read()) == 5));
     return 0;

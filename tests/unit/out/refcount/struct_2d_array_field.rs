@@ -18,20 +18,20 @@ pub struct table {
 }
 thread_local!(
     pub static T1_0: Value<table> = Rc::new(RefCell::new(table {
-        rows: Box::new([
+        rows: Box::<[_]>::from([
             i8::array_from_literal(b"alpha\0\0\0\0\0"),
-            Box::new([0; 10]),
-            Box::new([0; 10]),
+            Box::<[_]>::from([0; 10]),
+            Box::<[_]>::from([0; 10]),
         ]),
         count: 1_usize,
     }));
 );
 thread_local!(
     pub static T2_1: Value<table> = Rc::new(RefCell::new(table {
-        rows: Box::new([
+        rows: Box::<[_]>::from([
             i8::array_from_literal(b"alpha\0\0\0\0\0"),
             i8::array_from_literal(b"beta\0\0\0\0\0\0"),
-            Box::new([0; 10]),
+            Box::<[_]>::from([0; 10]),
         ]),
         count: 2_usize,
     }));
@@ -113,7 +113,7 @@ fn main_0() -> i32 {
         })
     );
     let local: Value<table> = Rc::new(RefCell::new(table {
-        rows: Box::new([
+        rows: Box::<[_]>::from([
             i8::array_from_literal(b"one\0\0\0\0\0\0\0"),
             i8::array_from_literal(b"two\0\0\0\0\0\0\0"),
             i8::array_from_literal(b"three\0\0\0\0\0"),
@@ -226,13 +226,13 @@ fn main_0() -> i32 {
                 }
             } == 0))
     );
-    let grid: Value<Box<[Box<[i8]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([
+    let grid: Value<Box<[Box<[i8]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Box::<[_]>::from([
             (('a' as i32) as i8),
             (('b' as i32) as i8),
             (('c' as i32) as i8),
         ]),
-        Box::new([
+        Box::<[_]>::from([
             (('d' as i32) as i8),
             (('e' as i32) as i8),
             (('f' as i32) as i8),

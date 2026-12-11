@@ -39,6 +39,9 @@ bool IsFlatVec(clang::QualType type) {
 // is called with a pointer to them.
 bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
   auto type = GetConvertedVarType(decl);
+  if (TypeNeedsDestruction(type)) {
+    return false;
+  }
   if (IsFlatVec(type)) {
     // Strings are flat Vecs.
   } else if (type->isConstantArrayType()) {
@@ -46,9 +49,8 @@ bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
       return false;
     }
   } else if (type->isStructureOrClassType()) {
-    if ((!IsUserDefinedDecl(type->getAsRecordDecl()) && !IsUniquePtr(type) &&
-         !RuleRegistry::MapsToRefcountPointer(ctx, type)) ||
-        TypeNeedsDestruction(type)) {
+    if (!IsUserDefinedDecl(type->getAsRecordDecl()) && !IsUniquePtr(type) &&
+        !RuleRegistry::MapsToRefcountPointer(ctx, type)) {
       return false;
     }
   } else if (!type->isScalarType()) {

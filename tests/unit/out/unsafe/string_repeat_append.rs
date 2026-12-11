@@ -57,75 +57,98 @@ unsafe fn main_0() -> i32 {
         (-1_i32 as libc::c_char),
     ];
     let mut cases: usize = 0_usize;
-    'loop_: for __begin1 in
-        Iterator::new(lengths.as_ptr(), lengths.as_ptr().offset((10_i64) as isize))
     {
-        let mut length: usize = (*(*__begin1));
-        'loop_: for __begin2 in
-            Iterator::new(counts.as_ptr(), counts.as_ptr().offset((6_i64) as isize))
+        'loop_: for __begin1 in
+            Iterator::new(lengths.as_ptr(), lengths.as_ptr().offset((10_i64) as isize))
         {
-            let mut count: usize = (*(*__begin2));
-            'loop_: for __begin3 in Iterator::new(
-                characters.as_ptr(),
-                characters.as_ptr().offset((20_i64) as isize),
-            ) {
-                let mut character: libc::c_char = (*(*__begin3));
+            let mut length: usize = (*(*__begin1));
+            {
+                'loop_: for __begin2 in
+                    Iterator::new(counts.as_ptr(), counts.as_ptr().offset((6_i64) as isize))
                 {
-                    let mut shrink: i32 = 0;
-                    'loop_: while ((shrink) < (2)) {
-                        'for_body: {
-                            let mut s: Vec<libc::c_char> =
-                                vec![('x' as libc::c_char); (length) as usize]
-                                    .iter()
-                                    .cloned()
-                                    .chain(std::iter::once(0))
-                                    .collect();
+                    let mut count: usize = (*(*__begin2));
+                    {
+                        'loop_: for __begin3 in Iterator::new(
+                            characters.as_ptr(),
+                            characters.as_ptr().offset((20_i64) as isize),
+                        ) {
+                            let mut character: libc::c_char = (*(*__begin3));
                             {
-                                let mut i: usize = 0_usize;
-                                'loop_: while ((i) < (length)) {
+                                let mut shrink: i32 = 0;
+                                'loop_: while ((shrink) < (2)) {
                                     'for_body: {
-                                        s[(i)] = initial[((i).wrapping_rem(
-                                            (::std::mem::size_of::<[libc::c_char; 5]>() as usize),
-                                        ))];
-                                    }
-                                    i.prefix_inc();
-                                }
-                            }
-                            if (shrink != 0) {
-                                s.shrink_to_fit();
-                            }
-                            {
-                                s.splice(
-                                    s.len() - 1..s.len() - 1,
-                                    ::std::vec::from_elem(character, count as usize),
-                                );
-                            };
-                            assert!(((s.len() - 1) == ((length).wrapping_add(count))));
-                            let mut data: *const libc::c_char = (s.as_mut_ptr()).cast_const();
-                            {
-                                let mut i: usize = 0_usize;
-                                'loop_: while ((i) < ((length).wrapping_add(count))) {
-                                    'for_body: {
+                                        let mut s: Vec<libc::c_char> =
+                                            vec![('x' as libc::c_char); (length) as usize]
+                                                .iter()
+                                                .cloned()
+                                                .chain(std::iter::once(0))
+                                                .collect();
+                                        let _dtor_s =
+                                            std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
+                                                Destructible::destroy(__p)
+                                            });
+                                        {
+                                            let mut i: usize = 0_usize;
+                                            'loop_: while ((i) < (length)) {
+                                                'for_body: {
+                                                    s[(i)] =
+                                                        initial
+                                                            [((i).wrapping_rem(
+                                                                (::std::mem::size_of::<
+                                                                    [libc::c_char; 5],
+                                                                >(
+                                                                )
+                                                                    as usize),
+                                                            ))];
+                                                }
+                                                i.prefix_inc();
+                                            }
+                                        }
+                                        if (shrink != 0) {
+                                            s.shrink_to_fit();
+                                        }
+                                        {
+                                            s.splice(
+                                                s.len() - 1..s.len() - 1,
+                                                ::std::vec::from_elem(character, count as usize),
+                                            );
+                                        };
+                                        assert!(((s.len() - 1) == ((length).wrapping_add(count))));
+                                        let mut data: *const libc::c_char =
+                                            (s.as_mut_ptr()).cast_const();
+                                        {
+                                            let mut i: usize = 0_usize;
+                                            'loop_: while ((i) < ((length).wrapping_add(count))) {
+                                                'for_body: {
+                                                    assert!(
+                                                        (((*data.offset((i) as isize)) as i32)
+                                                            == ((if ((i) < (length)) {
+                                                                initial[((i).wrapping_rem(
+                                                                    (::std::mem::size_of::<
+                                                                        [libc::c_char; 5],
+                                                                    >(
+                                                                    )
+                                                                        as usize),
+                                                                ))]
+                                                            } else {
+                                                                character
+                                                            })
+                                                                as i32))
+                                                    );
+                                                }
+                                                i.prefix_inc();
+                                            }
+                                        }
                                         assert!(
-                                            (((*data.offset((i) as isize)) as i32)
-                                                == ((if ((i) < (length)) {
-                                                    initial[((i).wrapping_rem(
-                                                        (::std::mem::size_of::<[libc::c_char; 5]>()
-                                                            as usize),
-                                                    ))]
-                                                } else {
-                                                    character
-                                                })
-                                                    as i32))
+                                            (((*data.offset((s.len() - 1) as isize)) as i32)
+                                                == (0))
                                         );
+                                        cases.prefix_inc();
                                     }
-                                    i.prefix_inc();
+                                    shrink.prefix_inc();
                                 }
                             }
-                            assert!((((*data.offset((s.len() - 1) as isize)) as i32) == (0)));
-                            cases.prefix_inc();
                         }
-                        shrink.prefix_inc();
                     }
                 }
             }
@@ -136,6 +159,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_unboxed = std::mem::DropGuard::new(&raw mut unboxed, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     {
         unboxed.splice(
             unboxed.len() - 1..unboxed.len() - 1,
@@ -156,6 +182,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"c".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_indirect = std::mem::DropGuard::new(&raw mut indirect, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     append_to_reference_0(&mut indirect);
     assert!(
         indirect == {
@@ -187,6 +216,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_chained = std::mem::DropGuard::new(&raw mut chained, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     {
         {
             chained.splice(

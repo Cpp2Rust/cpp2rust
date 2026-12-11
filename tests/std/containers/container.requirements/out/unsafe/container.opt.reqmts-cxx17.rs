@@ -10,15 +10,24 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
+        )
     ));
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
+        )
     ));
     object!(c, (CxxVector<i32>), |c| Constructor::constructor(
         (c),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
+        )
     ));
     assert!(
         (Cpp17EqualityComparable::is_equal(
@@ -58,27 +67,30 @@ operators!(
 pub unsafe fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a),
-        (
-            (&mut { CxxInitializerList::new([ordering_Key { v: 1 }, ordering_Key { v: 2 },]) })
-                .bind_parameter_object(),
-        )
+        ((&mut (CxxInitializerList::new(
+            (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 2 },]) as *const ordering_Key),
+            2
+        )))
+            .bind_parameter_object(),)
     ));
     object!(b, (CxxVector<ordering_Key>), |b| Constructor::constructor(
         (b),
-        (
-            (&mut { CxxInitializerList::new([ordering_Key { v: 1 }, ordering_Key { v: 3 },]) })
-                .bind_parameter_object(),
-        )
+        ((&mut (CxxInitializerList::new(
+            (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 3 },]) as *const ordering_Key),
+            2
+        )))
+            .bind_parameter_object(),)
     ));
     object!(c, (CxxVector<ordering_Key>), |c| Constructor::constructor(
         (c),
-        ((&mut {
-            CxxInitializerList::new([
+        ((&mut (CxxInitializerList::new(
+            (&mut ([
                 ordering_Key { v: 1 },
                 ordering_Key { v: 2 },
                 ordering_Key { v: 0 },
-            ])
-        })
+            ]) as *const ordering_Key),
+            3
+        )))
             .bind_parameter_object(),)
     ));
     assert!(
@@ -130,14 +142,20 @@ pub unsafe fn test_2() {
     object!(a, (CxxVector<f64>), |a| Constructor::constructor(
         (a),
         (
-            (&mut { CxxInitializerList::new([((f32::NAN) as f64), 1_f64,]) })
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 1_f64,]) as *const f64),
+                2
+            )))
                 .bind_parameter_object(),
         )
     ));
     object!(b, (CxxVector<f64>), |b| Constructor::constructor(
         (b),
         (
-            (&mut { CxxInitializerList::new([((f32::NAN) as f64), 2_f64,]) })
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 2_f64,]) as *const f64),
+                2
+            )))
                 .bind_parameter_object(),
         )
     ));

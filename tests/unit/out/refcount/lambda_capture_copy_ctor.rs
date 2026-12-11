@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]
@@ -97,8 +97,9 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
-        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        {
+        temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(
+            __tmp_0,
             ({
                 lambda!(
                     {
@@ -118,9 +119,8 @@ fn main_0() -> i32 {
                     }
                 )
                 .call(__tmp_0.as_pointer())
-            });
-            __tmp_0.as_pointer()
-        }
+            })
+        )
         .with(|__s| __s.copies)
     };
     assert!((returned == 2));

@@ -16,7 +16,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
+        )
     ));
     let mut p: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     let r: *const i32 = &(*CxxVector::element((&mut v).bind_lvalue(), 1_usize));

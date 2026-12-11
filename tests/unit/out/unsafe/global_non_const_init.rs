@@ -56,11 +56,17 @@ pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(
 });
 pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
     std::cell::LazyCell::new(|| unsafe {
-        std::slice::from_raw_parts(
-            c"abc".as_ptr(),
-            (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
-        )
-        .to_vec()
+        {
+            let __static: Vec<libc::c_char> = std::slice::from_raw_parts(
+                c"abc".as_ptr(),
+                (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
+            )
+            .to_vec();
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut str_9))
+            });
+            __static
+        }
     });
 pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
