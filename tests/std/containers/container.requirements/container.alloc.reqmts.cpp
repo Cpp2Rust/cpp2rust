@@ -193,6 +193,15 @@ void test() {
 }
 } // namespace p91_move_assignment_empty_allocator
 
+// N4950 [container.alloc.reqmts]/6, /11: X u(m) has u.get_allocator() == m.
+namespace p11_get_allocator {
+void test() {
+  std::vector<int, Alloc<int>> u(Alloc<int>(7));
+  assert(u.get_allocator().id == 7);
+  assert(u.get_allocator() == Alloc<int>(7));
+}
+} // namespace p11_get_allocator
+
 int main() {
   p14_copy_with_allocator::test();
   p20_move_with_equal_allocator::test();
@@ -201,5 +210,6 @@ int main() {
   p27_move_assignment_equal_allocators::test();
   p90_move_assignment_always_equal::test();
   p91_move_assignment_empty_allocator::test();
+  p11_get_allocator::test();
   return 0;
 }

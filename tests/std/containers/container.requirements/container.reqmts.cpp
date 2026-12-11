@@ -165,6 +165,28 @@ void test() {
 }
 } // namespace p64_move_assignment_propagates
 
+// N4950 [container.reqmts]/33-34: b.cbegin() returns
+// const_cast<X const&>(b).begin().
+namespace p34_cbegin {
+void test() {
+  std::vector<int> v = {1, 2};
+  assert(*v.cbegin() == 1);
+  assert(v.cbegin() + 2 == v.cend());
+  std::vector<int> empty;
+  assert(empty.cbegin() == empty.cend());
+}
+} // namespace p34_cbegin
+
+// N4950 [container.reqmts]/56-57: c.max_size() returns the size of the largest
+// possible container.
+namespace p57_max_size {
+void test() {
+  std::vector<int> v = {1, 2};
+  assert(v.max_size() >= v.size());
+  assert(v.max_size() == std::vector<int>().max_size());
+}
+} // namespace p57_max_size
+
 int main() {
   p64_memory_from_allocator::test();
   p64_copy_constructor_allocator::test();
@@ -172,5 +194,7 @@ int main() {
   p64_copy_assignment_propagates::test();
   p64_copy_assignment_keeps_allocator::test();
   p64_move_assignment_propagates::test();
+  p34_cbegin::test();
+  p57_max_size::test();
   return 0;
 }

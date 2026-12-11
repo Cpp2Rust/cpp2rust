@@ -341,3 +341,47 @@ template <typename T1, typename T2 = std::allocator<T1>, typename T3>
 std::vector<T1, T2> f144(T3 a0, T3 a1, const T2 &a2) {
   return std::vector<T1, T2>(a0, a1, a2);
 }
+
+template <typename T1, typename T2 = std::allocator<T1>>
+typename std::vector<T1, T2>::const_iterator
+f145(const std::vector<T1, T2> &a0) {
+  return a0.cbegin();
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+const T1 &f146(const std::vector<T1, T2> &a0) {
+  return a0.front();
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+std::size_t f147(const std::vector<T1, T2> &a0) {
+  return a0.max_size();
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+T2 f148(const std::vector<T1, T2> &a0) {
+  return a0.get_allocator();
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+typename std::vector<T1, T2>::iterator
+f149(std::vector<T1, T2> &a0, typename std::vector<T1, T2>::const_iterator a1,
+     typename std::vector<T1, T2>::const_iterator a2) {
+  return a0.erase(a1, a2);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+void f151(std::vector<T1, T2> &a0, std::size_t a1, const T1 &a2) {
+  return a0.assign(a1, a2);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+void f152(std::vector<T1, T2> &a0, std::initializer_list<T1> a1) {
+  return a0.assign(a1);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+std::vector<T1, T2> &f153(std::vector<T1, T2> &a0,
+                          std::initializer_list<T1> a1) {
+  return a0 = a1;
+}

@@ -649,3 +649,81 @@ unsafe fn f144<
         |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
+
+unsafe fn f145<T1, T2>(
+    ret: *mut RandomAccessIterator<T1>,
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+) {
+    ret.write(CxxVector::begin_const(a0))
+}
+
+unsafe fn f146<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
+    &*CxxVector::front_const(a0)
+}
+
+unsafe fn f147<T1, T2: Cpp17Allocator<SizeType = usize>>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> usize {
+    CxxVector::max_size(a0)
+}
+
+unsafe fn f148<T1, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<CxxVector<T1, T2>>>) {
+    CopyConstructible::copy_constructor(ret, CxxVector::get_allocator(a0))
+}
+
+unsafe fn f149<
+    T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    ret: *mut RandomAccessIterator<T1>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+    a2: ParameterObject<RandomAccessIterator<T1>>,
+) {
+    ret.write(CxxVector::erase_range(a0, a1, a2))
+}
+
+unsafe fn f150<
+    T1: MoveAssignable + Cpp17Erasable<T2> + Cpp17EqualityComparable<T3> + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+    T3: ZeroInitialization,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: LvalueRef<Const<T3>>,
+) -> usize {
+    CxxVector::erase_value(a0, a1)
+}
+
+unsafe fn f151<
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: usize,
+    a2: LvalueRef<Const<T1>>,
+) {
+    CxxVector::assign_fill(a0, a1, a2)
+}
+
+unsafe fn f152<
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<CxxInitializerList<T1>>,
+) {
+    CxxVector::assign_list(a0, a1)
+}
+
+unsafe fn f153<
+    'a,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<CxxInitializerList<T1>>,
+) -> &'a mut CxxVector<T1, T2> {
+    let __this = a0.as_ptr();
+    CxxVector::assign_list(LvalueRef::<CxxVector<T1, T2>>::bind(__this), a1);
+    &mut *__this
+}

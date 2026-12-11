@@ -90,10 +90,46 @@ void test() {
 }
 } // namespace p2_push_back_vector_of_vectors
 
+// N4950 [vector.modifiers]/5: erase(first, last) calls the destructor of T as
+// many times as elements are erased, and the assignment operator of T as many
+// times as elements follow the erased ones.
+namespace p5_erase_range_counts {
+int destructions = 0;
+int assignments = 0;
+
+struct Element {
+  int value;
+  Element(int value) : value(value) {}
+  Element(const Element &other) : value(other.value) {}
+  Element &operator=(const Element &other) {
+    value = other.value;
+    ++assignments;
+    return *this;
+  }
+  ~Element() { ++destructions; }
+};
+
+void test() {
+  std::vector<Element> v;
+  v.reserve(5);
+  for (int i = 0; i < 5; ++i) {
+    v.push_back(Element(i));
+  }
+  destructions = 0;
+  assignments = 0;
+  v.erase(v.begin() + 1, v.begin() + 3);
+  assert(destructions == 2);
+  assert(assignments == 2);
+  assert(v.size() == 3 && v[0].value == 0 && v[1].value == 3 &&
+         v[2].value == 4);
+}
+} // namespace p5_erase_range_counts
+
 int main() {
   p2_push_back_nothrow_move::test();
   p2_push_back_throwing_move_copyable::test();
   p2_push_back_throwing_move_not_copyable::test();
   p2_push_back_vector_of_vectors::test();
+  p5_erase_range_counts::test();
   return 0;
 }
