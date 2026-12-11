@@ -1,7 +1,7 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++23
 #include <cassert>
 #include <cstddef>
-#include <cstdint>
+#include <limits>
 #include <memory>
 
 // N4950 [allocator.traits.members]/8: max_size(a) is a.max_size() if that
@@ -22,7 +22,7 @@ void test() {
   Alloc<int> a;
   std::allocator_traits<Alloc<int>>::size_type n =
       std::allocator_traits<Alloc<int>>::max_size(a);
-  assert(n == SIZE_MAX / sizeof(int));
+  assert(n == std::numeric_limits<std::size_t>::max() / sizeof(int));
 }
 } // namespace p8_max_size_default
 
