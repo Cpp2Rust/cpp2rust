@@ -99,8 +99,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let data: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0, 0, 0])));
-    let in_: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
+    let data: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 0, 0, 0])));
+    let in_: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])));
     let cookie: Value<Cookie> = Rc::new(RefCell::new(<Cookie>::default()));
     (*cookie.borrow_mut()).x = 2;
     (*cookie.borrow_mut()).data = data.decay();

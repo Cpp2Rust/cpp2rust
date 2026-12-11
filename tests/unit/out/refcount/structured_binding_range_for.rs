@@ -22,7 +22,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[Pair]>> = Rc::new(RefCell::new(Box::new([
+    let arr: Value<Box<[Pair]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Pair {
             first: 1,
             second: 2,
@@ -36,26 +36,33 @@ fn main_0() -> i32 {
             second: 6,
         },
     ])));
-    'loop_: for __begin1 in Iterator::new(arr.decay(), arr.decay().offset((3_i64) as isize)) {
-        let __decomp_0: Ptr<Pair> = (__begin1.read());
-        {
-            let __rhs = __decomp_0.with(|__s| __s.second);
-            field!(__decomp_0, first).with_mut(|__v| *__v = *__v + __rhs)
-        };
+    {
+        'loop_: for __begin1 in Iterator::new(arr.decay(), arr.decay().offset((3_i64) as isize)) {
+            let __decomp_0: Ptr<Pair> = (__begin1.read());
+            {
+                let __rhs = __decomp_0.with(|__s| __s.second);
+                field!(__decomp_0, first).with_mut(|__v| *__v = *__v + __rhs)
+            };
+        }
     }
     assert!(({ (*arr.borrow())[(0) as usize].first } == 3));
     assert!(({ (*arr.borrow())[(2) as usize].first } == 11));
-    'loop_: for __begin1 in Iterator::new(arr.decay(), arr.decay().offset((3_i64) as isize)) {
-        let __decomp_1: Value<Pair> = Rc::new(RefCell::new((*(__begin1.read()).upgrade().deref())));
-        (*__decomp_1.borrow_mut()).first = 0;
-        (*__decomp_1.borrow_mut()).second = 0;
+    {
+        'loop_: for __begin1 in Iterator::new(arr.decay(), arr.decay().offset((3_i64) as isize)) {
+            let __decomp_1: Value<Pair> =
+                Rc::new(RefCell::new((*(__begin1.read()).upgrade().deref())));
+            (*__decomp_1.borrow_mut()).first = 0;
+            (*__decomp_1.borrow_mut()).second = 0;
+        }
     }
     assert!(({ (*arr.borrow())[(1) as usize].first } == 7));
     assert!(({ (*arr.borrow())[(1) as usize].second } == 4));
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(arr.decay(), arr.decay().offset((3_i64) as isize)) {
-        let __decomp_2: Ptr<Pair> = (__begin1.read());
-        sum += (__decomp_2.with(|__s| __s.first) * __decomp_2.with(|__s| __s.second));
+    {
+        'loop_: for __begin1 in Iterator::new(arr.decay(), arr.decay().offset((3_i64) as isize)) {
+            let __decomp_2: Ptr<Pair> = (__begin1.read());
+            sum += (__decomp_2.with(|__s| __s.first) * __decomp_2.with(|__s| __s.second));
+        }
     }
     assert!((sum == (((3 * 2) + (7 * 4)) + (11 * 6))));
     return 0;

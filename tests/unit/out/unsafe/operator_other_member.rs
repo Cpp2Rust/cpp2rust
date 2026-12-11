@@ -93,8 +93,14 @@ unsafe fn main_0() -> i32 {
     assert!((S::to_bool(&raw const s,)) && (!(S::to_bool(&raw const z,))));
     let mut st: Static = <Static>::default();
     assert!(((Static::operator_call(6, 7,)) == (42)));
-    assert!(((S::operator_call_1(&S { v: 5 },)) == (5)));
-    assert!(((S::operator_call_3(&S { v: 5 }, 1, 1,)) == (7)));
+    {
+        temporary!(__tmp_0: S = ZeroInitialization::zero_init());
+        assert!(((S::operator_call_1(&(*(temporary!(__tmp_0 = S { v: 5 }))),)) == (5)))
+    };
+    {
+        temporary!(__tmp_1: S = ZeroInitialization::zero_init());
+        assert!(((S::operator_call_3(&(*(temporary!(__tmp_1 = S { v: 5 }))), 1, 1,)) == (7)))
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -14,7 +14,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -49,7 +49,7 @@ impl Foo {
     }
 }
 pub fn test_2() {
-    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 5])));
+    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     moves_1.with(|rc| *rc.borrow_mut() = 0);
     object!(v, (CxxVector<Foo>), |v| {
@@ -72,6 +72,8 @@ pub fn test_2() {
 }
 pub fn test_3() {
     let src: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+    let _dtor_src =
+        std::mem::DropGuard::new(src.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {
@@ -165,7 +167,7 @@ impl IteratorTraits for p10_input_iterators_Input {
     type IteratorCategory = InputIteratorTag;
 }
 pub fn test_4() {
-    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 5])));
+    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     object!(v, (CxxVector<Foo>), |v| {
         DefaultConstructible::default_constructor((v.clone()));

@@ -86,16 +86,16 @@ fn main_0() -> i32 {
     let y1: Value<Pair> = Rc::new(RefCell::new(Pair {
         x: 1,
         y: 2,
-        a: Box::new([1, 2, 3, 4, 5]),
+        a: Box::<[_]>::from([1, 2, 3, 4, 5]),
         r: x1.as_pointer(),
         p: Ptr::<i32>::null(),
         pair: Ptr::<Pair>::null(),
-        ap: Box::new([Ptr::<i32>::null(), Ptr::<i32>::null()]),
+        ap: Box::<[_]>::from([Ptr::<i32>::null(), Ptr::<i32>::null()]),
     }));
     let mut y4: Pair = Pair {
         x: { (*y1.borrow()).x },
         y: { (*y1.borrow()).y },
-        a: Box::new([
+        a: Box::<[_]>::from([
             (array_elem!(y1.as_pointer(), a, 0).read()),
             (array_elem!(y1.as_pointer(), a, 1).read()),
             (array_elem!(y1.as_pointer(), a, 2).read()),
@@ -105,7 +105,7 @@ fn main_0() -> i32 {
         r: ({ (*y1.borrow()).r.clone() }).clone(),
         p: { (*y1.borrow()).p.clone() },
         pair: { (*y1.borrow()).pair.clone() },
-        ap: Box::new([
+        ap: Box::<[_]>::from([
             (array_elem!(y1.as_pointer(), ap, 0).read()),
             (array_elem!(y1.as_pointer(), ap, 1).read()),
         ]),
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
     let y2: Value<Pair> = Rc::new(RefCell::new(Pair {
         x: ry1.with(|__s| __s.x),
         y: ry1.with(|__s| __s.y),
-        a: Box::new([
+        a: Box::<[_]>::from([
             (array_elem!(ry1, a, 0).read()),
             (array_elem!(ry1, a, 1).read()),
             (array_elem!(ry1, a, 2).read()),
@@ -125,7 +125,7 @@ fn main_0() -> i32 {
         r: (ry1.with(|__s| __s.r.clone())).clone(),
         p: ry1.with(|__s| __s.p.clone()),
         pair: ry1.with(|__s| __s.pair.clone()),
-        ap: Box::new([
+        ap: Box::<[_]>::from([
             (array_elem!(ry1, ap, 0).read()),
             (array_elem!(ry1, ap, 1).read()),
         ]),
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
     let y3: Value<Pair> = Rc::new(RefCell::new(Pair {
         x: (*py1.borrow()).with(|__s| __s.x),
         y: (*py1.borrow()).with(|__s| __s.y),
-        a: Box::new([
+        a: Box::<[_]>::from([
             (array_elem!((*py1.borrow()), a, 0).read()),
             (array_elem!((*py1.borrow()), a, 1).read()),
             (array_elem!((*py1.borrow()), a, 2).read()),
@@ -145,7 +145,7 @@ fn main_0() -> i32 {
         r: ((*py1.borrow()).with(|__s| __s.r.clone())).clone(),
         p: (*py1.borrow()).with(|__s| __s.p.clone()),
         pair: (*py1.borrow()).with(|__s| __s.pair.clone()),
-        ap: Box::new([
+        ap: Box::<[_]>::from([
             (array_elem!((*py1.borrow()), ap, 0).read()),
             (array_elem!((*py1.borrow()), ap, 1).read()),
         ]),
@@ -218,11 +218,11 @@ fn main_0() -> i32 {
     let mut new_y: Pair = Pair {
         x: 1,
         y: 2,
-        a: Box::new([1, 2, 3, 4, 5]),
+        a: Box::<[_]>::from([1, 2, 3, 4, 5]),
         r: j.as_pointer(),
         p: Ptr::<i32>::null(),
         pair: Ptr::<Pair>::null(),
-        ap: Box::new([Ptr::<i32>::null(), Ptr::<i32>::null()]),
+        ap: Box::<[_]>::from([Ptr::<i32>::null(), Ptr::<i32>::null()]),
     };
     (*y1.borrow_mut()).x = new_y.x;
     let mut i: u32 = 1_u32;

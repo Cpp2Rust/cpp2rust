@@ -9,24 +9,30 @@ use std::rc::{Rc, Weak};
 pub fn test_0() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     object!(c, (CxxVector<i32>), |c| Constructor::constructor(
         (c.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     assert!(
         (Cpp17EqualityComparable::is_equal(
@@ -68,29 +74,41 @@ operators!(
 pub fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a.clone()),
-        ((Rc::new(RefCell::new(CxxInitializerList::new([
-            ordering_Key { v: 1 },
-            ordering_Key { v: 2 },
-        ])))
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([
+                ordering_Key { v: 1 },
+                ordering_Key { v: 2 },
+            ]))))
+            .decay(),
+            2
+        ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
     object!(b, (CxxVector<ordering_Key>), |b| Constructor::constructor(
         (b.clone()),
-        ((Rc::new(RefCell::new(CxxInitializerList::new([
-            ordering_Key { v: 1 },
-            ordering_Key { v: 3 },
-        ])))
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([
+                ordering_Key { v: 1 },
+                ordering_Key { v: 3 },
+            ]))))
+            .decay(),
+            2
+        ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
     object!(c, (CxxVector<ordering_Key>), |c| Constructor::constructor(
         (c.clone()),
-        ((Rc::new(RefCell::new(CxxInitializerList::new([
-            ordering_Key { v: 1 },
-            ordering_Key { v: 2 },
-            ordering_Key { v: 0 },
-        ])))
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([
+                ordering_Key { v: 1 },
+                ordering_Key { v: 2 },
+                ordering_Key { v: 0 },
+            ]))))
+            .decay(),
+            3
+        ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
@@ -143,19 +161,25 @@ pub fn test_1() {
 pub fn test_2() {
     object!(a, (CxxVector<f64>), |a| Constructor::constructor(
         (a.clone()),
-        ((Rc::new(RefCell::new(CxxInitializerList::new([
-            ((f32::NAN) as f64),
-            1_f64,
-        ])))
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from(
+                [((f32::NAN) as f64), 1_f64,]
+            ))))
+            .decay(),
+            2
+        ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
     object!(b, (CxxVector<f64>), |b| Constructor::constructor(
         (b.clone()),
-        ((Rc::new(RefCell::new(CxxInitializerList::new([
-            ((f32::NAN) as f64),
-            2_f64,
-        ])))
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from(
+                [((f32::NAN) as f64), 2_f64,]
+            ))))
+            .decay(),
+            2
+        ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));

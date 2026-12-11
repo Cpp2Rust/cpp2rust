@@ -27,7 +27,7 @@ pub fn test_0() {
     let obj: Value<p2_pointer_to_array_member_HasIntArray> =
         Rc::new(RefCell::new(p2_pointer_to_array_member_HasIntArray {
             before: 1,
-            elements: Box::new([2, 3, 4]),
+            elements: Box::<[_]>::from([2, 3, 4]),
         }));
     assert!((((obj.as_pointer()).member::<Box<[i32]>>(pm).read())[(0) as usize] == 2));
     assert!((((obj.as_pointer()).member::<Box<[i32]>>(pm).read())[(2) as usize] == 4));

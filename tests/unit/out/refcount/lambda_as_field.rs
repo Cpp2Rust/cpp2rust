@@ -76,7 +76,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_2, RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__ >)]
 #[byte_size(8)]

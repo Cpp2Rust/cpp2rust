@@ -43,7 +43,7 @@ thread_local!(
     pub static global_tag_2: Value<Tag> = Rc::new(RefCell::new(Tag_TAG_TWO));
 );
 thread_local!(
-    pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
+    pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Entry {
             name: Ptr::<i8>::from_string_literal(b"first"),
             color: Color_RED,

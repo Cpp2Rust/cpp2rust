@@ -125,13 +125,17 @@ unsafe fn main_0() -> i32 {
     assert!((((S::operator_post_dec_11(&raw mut a, 0,)).v) == (8)));
     assert!(((a.v) == (7)));
     assert!((((*S::operator_inc_8(&raw mut (*S::operator_inc_8(&raw mut a,)),)).v) == (9)));
-    assert!(
-        ((({
-            let mut _o: S = S { v: 4 };
-            S::operator_add_1(&S { v: 3 }, &mut _o)
-        })
-        .v) == (7))
-    );
+    {
+        temporary!(__tmp_0: S = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: S = ZeroInitialization::zero_init());
+        assert!(
+            ((({
+                temporary!(__tmp_0 = S { v: 4 });
+                S::operator_add_1(&(*(temporary!(__tmp_1 = S { v: 3 }))), &mut __tmp_0)
+            })
+            .v) == (7))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

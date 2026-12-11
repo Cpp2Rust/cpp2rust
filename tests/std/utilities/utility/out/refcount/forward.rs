@@ -57,7 +57,7 @@ pub fn test_1() {
     );
     assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p10_move_constructor_A >)]

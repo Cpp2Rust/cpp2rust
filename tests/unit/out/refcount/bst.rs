@@ -53,36 +53,51 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut tree: Option<Value<node_t>> = Some(Rc::new(RefCell::new(node_t {
-        left: Ptr::<node_t>::null(),
-        right: Ptr::<node_t>::null(),
-        value: 0,
-    })));
-    let mut n1: Option<Value<node_t>> = Some(Rc::new(RefCell::new(node_t {
-        left: Ptr::<node_t>::null(),
-        right: Ptr::<node_t>::null(),
-        value: 1,
-    })));
-    let mut n2: Option<Value<node_t>> = Some(Rc::new(RefCell::new(node_t {
-        left: Ptr::<node_t>::null(),
-        right: Ptr::<node_t>::null(),
-        value: 2,
-    })));
-    let mut n3: Option<Value<node_t>> = Some(Rc::new(RefCell::new(node_t {
-        left: Ptr::<node_t>::null(),
-        right: Ptr::<node_t>::null(),
-        value: 3,
-    })));
-    let mut n4: Option<Value<node_t>> = Some(Rc::new(RefCell::new(node_t {
-        left: Ptr::<node_t>::null(),
-        right: Ptr::<node_t>::null(),
-        value: 4,
-    })));
-    let mut ptr1: Ptr<node_t> = (tree.as_pointer());
-    ptr1 = ({ insert_1((ptr1).clone(), (n1.as_pointer())) });
-    ptr1 = ({ insert_1((ptr1).clone(), (n2.as_pointer())) });
-    ptr1 = ({ insert_1((ptr1).clone(), (n3.as_pointer())) });
-    ptr1 = ({ insert_1((ptr1).clone(), (n4.as_pointer())) });
+    let tree: Value<Option<Value<node_t>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
+            left: Ptr::<node_t>::null(),
+            right: Ptr::<node_t>::null(),
+            value: 0,
+        })))));
+    let _dtor_tree =
+        std::mem::DropGuard::new(tree.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let n1: Value<Option<Value<node_t>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
+            left: Ptr::<node_t>::null(),
+            right: Ptr::<node_t>::null(),
+            value: 1,
+        })))));
+    let _dtor_n1 =
+        std::mem::DropGuard::new(n1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let n2: Value<Option<Value<node_t>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
+            left: Ptr::<node_t>::null(),
+            right: Ptr::<node_t>::null(),
+            value: 2,
+        })))));
+    let _dtor_n2 =
+        std::mem::DropGuard::new(n2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let n3: Value<Option<Value<node_t>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
+            left: Ptr::<node_t>::null(),
+            right: Ptr::<node_t>::null(),
+            value: 3,
+        })))));
+    let _dtor_n3 =
+        std::mem::DropGuard::new(n3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let n4: Value<Option<Value<node_t>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
+            left: Ptr::<node_t>::null(),
+            right: Ptr::<node_t>::null(),
+            value: 4,
+        })))));
+    let _dtor_n4 =
+        std::mem::DropGuard::new(n4.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let mut ptr1: Ptr<node_t> = ({ (*tree.borrow()).as_pointer() });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n1.borrow()).as_pointer() })) });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n2.borrow()).as_pointer() })) });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n3.borrow()).as_pointer() })) });
+    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n4.borrow()).as_pointer() })) });
     assert!(
         (((((({ find_0((ptr1).clone(), 0,) }).with(|__s| __s.value) == 0)
             && (({ find_0((ptr1).clone(), 1,) }).with(|__s| __s.value) == 1))

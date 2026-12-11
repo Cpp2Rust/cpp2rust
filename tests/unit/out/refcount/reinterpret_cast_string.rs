@@ -16,6 +16,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut bytes: Ptr<u8> = s.decay().reinterpret_cast::<u8>();
     assert!((((elem!(bytes, 0).read()) as i32) == (('A' as i8) as i32)));
     assert!((((elem!(bytes, 1).read()) as i32) == (('B' as i8) as i32)));

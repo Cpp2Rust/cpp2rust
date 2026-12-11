@@ -16,7 +16,7 @@ pub unsafe fn test_0() {
     assert!(((value) == (2)));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p6_forward_like_Movable >>)]
@@ -39,7 +39,7 @@ impl p6_forward_like_Movable {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -74,7 +74,7 @@ pub unsafe fn test_3() {
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p9_move_Movable >)]
@@ -115,6 +115,8 @@ pub unsafe fn test_4() {
         (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_text =
+        std::mem::DropGuard::new(&raw mut text, |__p| unsafe { Destructible::destroy(__p) });
     CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
         (*CxxVector::element((&mut strings).bind_lvalue(), 0_usize)) == {
@@ -127,7 +129,7 @@ pub unsafe fn test_4() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p10_forward_in_template_A >>)]
@@ -190,7 +192,7 @@ pub unsafe fn test_7() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_NoexceptMove >>)]
@@ -219,7 +221,7 @@ impl p11_move_if_noexcept_NoexceptMove {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_ThrowingMove >>)]

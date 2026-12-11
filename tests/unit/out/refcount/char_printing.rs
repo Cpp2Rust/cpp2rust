@@ -25,10 +25,12 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(vec_, (CxxVector<u8>), |vec_| Constructor::constructor(
         (vec_.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([195_u8, 167_u8,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -36,6 +38,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_str =
+        std::mem::DropGuard::new(str.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     write!(libcc2rs::cout(), "{:} a", i,);
     libcc2rs::cout().write_all(
         &([
@@ -78,18 +82,18 @@ fn main_0() -> i32 {
         .concat()),
     );
     {
-        let __tmp_0: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         libcc2rs::cout().write_all(
             &([
-                (&(*{
+                (&(*temporary!(
+                    __tmp_0,
                     ({
                         make_1(
                             __tmp_0.as_pointer(),
                             Ptr::<i8>::from_string_literal(b"once"),
                         )
-                    });
-                    __tmp_0.as_pointer()
-                }
+                    })
+                )
                 .upgrade()
                 .deref())
                 .split_last()
@@ -104,17 +108,17 @@ fn main_0() -> i32 {
         );
     };
     {
-        let __tmp_1: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         libcc2rs::cout().write_all(
-            &(*{
+            &(*temporary!(
+                __tmp_1,
                 ({
                     make_1(
                         __tmp_1.as_pointer(),
                         Ptr::<i8>::from_string_literal(b"alone"),
                     )
-                });
-                __tmp_1.as_pointer()
-            }
+                })
+            )
             .upgrade()
             .deref())
             .split_last()

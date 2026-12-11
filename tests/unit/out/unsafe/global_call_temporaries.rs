@@ -12,11 +12,11 @@ pub unsafe fn read_0(value: *const i32) -> i32 {
 }
 pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_0: i32;
-        let mut __tmp_1: i32;
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         read_0({
-            __tmp_0 = 0;
-            __tmp_1 = 0;
+            temporary!(__tmp_0 = 0);
+            temporary!(__tmp_1 = 0);
             {
                 let __a: *const _ = &mut __tmp_0;
                 let __b: *const _ = &mut __tmp_1;
@@ -33,12 +33,12 @@ pub static mut x_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
 pub static mut y_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_2: i32;
-        let mut __tmp_3: i32;
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         ({
             (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = {
-                __tmp_2 = 5;
-                __tmp_3 = 6;
+                temporary!(__tmp_2 = 5);
+                temporary!(__tmp_3 = 6);
                 (*{
                     let __a: *const _ = &mut __tmp_2;
                     let __b: *const _ = &mut __tmp_3;
@@ -56,12 +56,12 @@ pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 });
 pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_4: i32;
-        let mut __tmp_5: i32;
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         ({
             (*std::cell::LazyCell::force_mut(&mut *&raw mut y_3)) += {
-                __tmp_4 = 1;
-                __tmp_5 = 2;
+                temporary!(__tmp_4 = 1);
+                temporary!(__tmp_5 = 2);
                 (*{
                     let __a: *const _ = &mut __tmp_4;
                     let __b: *const _ = &mut __tmp_5;
@@ -78,10 +78,16 @@ pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     }
 });
 pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
-    ({
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = read_0(&mut 5);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2))
-    })
+    {
+        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
+        ({
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = ({
+                temporary!(__tmp_6 = 5);
+                read_0(&mut __tmp_6)
+            });
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2))
+        })
+    }
 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -100,47 +106,55 @@ pub unsafe fn read_record_8(value: *const Item) -> i32 {
 pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let mut __tmp_8: i32;
-            let mut __tmp_9: i32;
-            let mut __tmp_11: i32;
-            let mut __tmp_12: i32;
-            ((read_array_7(&mut {
-                [{
-                    __tmp_8 = 3;
-                    __tmp_9 = 4;
-                    (*{
-                        let __a: *const _ = &mut __tmp_8;
-                        let __b: *const _ = &mut __tmp_9;
-                        if LessThanComparable::is_less(
-                            __b.bind_lvalue_const(),
-                            __a.bind_lvalue_const(),
-                        ) {
-                            __b
-                        } else {
-                            __a
-                        }
-                    })
-                }]
-            })) + (read_record_8(&mut {
-                Item {
-                    value: {
-                        __tmp_11 = 5;
-                        __tmp_12 = 6;
+            temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_7: [ i32 ; 1] = ZeroInitialization::zero_init());
+            temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_10: Item = ZeroInitialization::zero_init());
+            (({
+                temporary!(
+                    __tmp_7 = [{
+                        temporary!(__tmp_8 = 3);
+                        temporary!(__tmp_9 = 4);
                         (*{
-                            let __a: *const _ = &mut __tmp_11;
-                            let __b: *const _ = &mut __tmp_12;
+                            let __a: *const _ = &mut __tmp_8;
+                            let __b: *const _ = &mut __tmp_9;
                             if LessThanComparable::is_less(
-                                __a.bind_lvalue_const(),
                                 __b.bind_lvalue_const(),
+                                __a.bind_lvalue_const(),
                             ) {
                                 __b
                             } else {
                                 __a
                             }
                         })
-                    },
-                }
-            })))
+                    },]
+                );
+                read_array_7(&mut __tmp_7)
+            }) + ({
+                temporary!(
+                    __tmp_10 = Item {
+                        value: {
+                            temporary!(__tmp_11 = 5);
+                            temporary!(__tmp_12 = 6);
+                            (*{
+                                let __a: *const _ = &mut __tmp_11;
+                                let __b: *const _ = &mut __tmp_12;
+                                if LessThanComparable::is_less(
+                                    __a.bind_lvalue_const(),
+                                    __b.bind_lvalue_const(),
+                                ) {
+                                    __b
+                                } else {
+                                    __a
+                                }
+                            })
+                        },
+                    }
+                );
+                read_record_8(&mut __tmp_10)
+            }))
         }
     });
 pub static mut left_10: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| unsafe { 3_u64 });
@@ -149,9 +163,11 @@ pub static mut right_11: std::cell::LazyCell<usize> =
 pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let mut __tmp_13: u64;
+            temporary!(__tmp_13: u64 = ZeroInitialization::zero_init());
             (({
-                __tmp_13 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64);
+                temporary!(
+                    __tmp_13 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64)
+                );
                 (*{
                     let __a: *const _ =
                         &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
@@ -171,9 +187,11 @@ pub unsafe fn get_13() -> usize {
 }
 static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_14: u64;
+        temporary!(__tmp_14: u64 = ZeroInitialization::zero_init());
         (({
-            __tmp_14 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64);
+            temporary!(
+                __tmp_14 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64)
+            );
             (*{
                 let __a: *const _ = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
                 let __b: *const _ = &mut __tmp_14;
@@ -205,45 +223,55 @@ unsafe fn main_0() -> i32 {
 }
 static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __tmp_16: i32;
-        let mut __tmp_17: i32;
-        let mut __tmp_19: i32;
-        let mut __tmp_20: i32;
-        ((read_array_7(&mut {
-            [{
-                __tmp_16 = 7;
-                __tmp_17 = 8;
-                (*{
-                    let __a: *const _ = &mut __tmp_16;
-                    let __b: *const _ = &mut __tmp_17;
-                    if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
-                    {
-                        __b
-                    } else {
-                        __a
-                    }
-                })
-            }]
-        })) + (read_record_8(&mut {
-            Item {
-                value: {
-                    __tmp_19 = 9;
-                    __tmp_20 = 10;
+        temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: [ i32 ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: Item = ZeroInitialization::zero_init());
+        (({
+            temporary!(
+                __tmp_15 = [{
+                    temporary!(__tmp_16 = 7);
+                    temporary!(__tmp_17 = 8);
                     (*{
-                        let __a: *const _ = &mut __tmp_19;
-                        let __b: *const _ = &mut __tmp_20;
+                        let __a: *const _ = &mut __tmp_16;
+                        let __b: *const _ = &mut __tmp_17;
                         if LessThanComparable::is_less(
-                            __b.bind_lvalue_const(),
                             __a.bind_lvalue_const(),
+                            __b.bind_lvalue_const(),
                         ) {
                             __b
                         } else {
                             __a
                         }
                     })
-                },
-            }
-        })))
+                },]
+            );
+            read_array_7(&mut __tmp_15)
+        }) + ({
+            temporary!(
+                __tmp_18 = Item {
+                    value: {
+                        temporary!(__tmp_19 = 9);
+                        temporary!(__tmp_20 = 10);
+                        (*{
+                            let __a: *const _ = &mut __tmp_19;
+                            let __b: *const _ = &mut __tmp_20;
+                            if LessThanComparable::is_less(
+                                __b.bind_lvalue_const(),
+                                __a.bind_lvalue_const(),
+                            ) {
+                                __b
+                            } else {
+                                __a
+                            }
+                        })
+                    },
+                }
+            );
+            read_record_8(&mut __tmp_18)
+        }))
     }
 });
 pub unsafe fn __cpp2rust_init_globals() {

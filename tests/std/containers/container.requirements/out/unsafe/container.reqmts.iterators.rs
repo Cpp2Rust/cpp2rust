@@ -10,7 +10,10 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
+        )
     ));
     let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut src).bind_lvalue());
     object!(dst, (CxxVector<i32>), |dst| {
@@ -25,7 +28,10 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                .bind_parameter_object(),
+        )
     ));
     object!(dst, (CxxVector<i32>), |dst| {
         DefaultConstructible::default_constructor((dst))
@@ -45,11 +51,17 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
+                .bind_parameter_object(),
+        )
     ));
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b),
-        ((&mut { CxxInitializerList::new([3,]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([3,]) as *const i32), 1)))
+                .bind_parameter_object(),
+        )
     ));
     let mut it_a: RandomAccessIterator<i32> = CxxVector::begin((&mut a).bind_lvalue());
     let mut it_b: RandomAccessIterator<i32> = CxxVector::begin((&mut b).bind_lvalue());

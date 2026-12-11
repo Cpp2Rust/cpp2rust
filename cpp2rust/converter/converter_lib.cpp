@@ -410,6 +410,16 @@ bool ExprHasUserDefinedDecl(const clang::Expr *expr) {
   return decl && IsUserDefinedDecl(decl);
 }
 
+const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr) {
+  auto *member = expr->getMemberDecl();
+  if (auto *shadow = llvm::dyn_cast<clang::UsingShadowDecl>(
+          expr->getFoundDecl().getDecl());
+      shadow && !IsUserDefinedDecl(member)) {
+    return shadow;
+  }
+  return member;
+}
+
 llvm::APSInt GetIntegerLiteralValue(const clang::ASTContext &ctx,
                                     const clang::IntegerLiteral *expr,
                                     const clang::QualType *type,
@@ -2353,12 +2363,6 @@ bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor) {
   return user && user->getCanonicalDecl() == dtor->getCanonicalDecl();
 }
 
-bool IsDestroyedByDerive(const clang::FieldDecl *field) {
-  auto *record = clang::dyn_cast<clang::CXXRecordDecl>(field->getParent());
-  return record && !record->isUnion() && !GetUserDefinedDestructor(record) &&
-         TypeNeedsDestruction(field->getType());
-}
-
 const clang::CXXMethodDecl *
 GetWrappedCopyAssignment(const clang::CXXRecordDecl *decl) {
   for (auto *method : decl->methods()) {
@@ -2398,7 +2402,13 @@ bool TypeNeedsDestruction(clang::QualType type) {
     type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
   }
   auto *record = type->getAsCXXRecordDecl();
-  return record && RecordNeedsDestruction(record);
+  if (!record || !record->hasDefinition()) {
+    return false;
+  }
+  if (!IsUserDefinedDecl(record)) {
+    return !record->hasTrivialDestructor();
+  }
+  return RecordNeedsDestruction(record);
 }
 
 bool HasFieldsNeedingDestruction(const clang::CXXRecordDecl *decl) {
@@ -3447,6 +3457,36 @@ std::optional<clang::QualType> GetParamType(clang::Expr *expr,
     return std::nullopt;
   }
   return fn->getParamDecl(param_idx)->getType();
+}
+
+bool IsUserCall(clang::ASTContext &ctx, const clang::Expr *expr) {
+  if (auto *construct =
+          clang::dyn_cast_or_null<clang::CXXConstructExpr>(expr)) {
+    return IsUserDefinedDecl(construct->getConstructor()->getParent());
+  }
+  auto *call = clang::dyn_cast_or_null<clang::CallExpr>(expr);
+  return call && !Mapper::Contains(ctx, call);
+}
+
+bool CallCanReturnArg(clang::ASTContext &ctx, clang::Expr *expr,
+                      unsigned arg_idx) {
+  if (clang::isa<clang::CXXConstructExpr>(expr)) {
+    return false;
+  }
+  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
+  auto *fn = call ? call->getDirectCallee() : nullptr;
+  if (!fn) {
+    return true;
+  }
+  auto result = fn->getReturnType();
+  if (result->isPointerType()) {
+    return true;
+  }
+  if (!result->isReferenceType()) {
+    return false;
+  }
+  auto param = GetParamType(expr, arg_idx);
+  return !param || ctx.hasSameType(*param, result);
 }
 
 std::optional<clang::QualType> GetParamImplicitConvertTarget(clang::Expr *expr,

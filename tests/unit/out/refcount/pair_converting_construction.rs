@@ -231,14 +231,16 @@ fn main_0() -> i32 {
     object!(
         from_moved_pair,
         ((Value<i64>, Value<f64>)),
-        |from_moved_pair| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(3)),
-            Rc::new(RefCell::new(4))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_0,) => {
-                {
+        |from_moved_pair| {
+            temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match (temporary!(
+                __tmp_1 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(3)),
+                    Rc::new(RefCell::new(4))
+                )))
+            ),)
+            {
+                (__tmp_0,) => {
                     ConstructibleFrom::construct(
                         (from_moved_pair.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
@@ -325,29 +327,33 @@ fn main_0() -> i32 {
     object!(
         from_moved_record_pair,
         ((Value<Label>, Value<Owner>)),
-        |from_moved_record_pair| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Celsius::constructor_1(__v.as_pointer(), 12);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })),
-            Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Celsius::constructor_1(__v.as_pointer(), 13);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_1,) => {
-                {
+        |from_moved_record_pair| {
+            temporary!(__tmp_3: Value<(Value<Celsius>, Value<Celsius>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match (temporary!(
+                __tmp_3 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new({
+                        let __v: Value<Celsius> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Celsius::constructor_1(__v.as_pointer(), 12);
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    })),
+                    Rc::new(RefCell::new({
+                        let __v: Value<Celsius> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Celsius::constructor_1(__v.as_pointer(), 13);
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }))
+                )))
+            ),)
+            {
+                (__tmp_2,) => {
                     ConstructibleFrom::construct(
                         (from_moved_record_pair.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_1.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
                         (from_moved_record_pair.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_1.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
             }
@@ -375,29 +381,33 @@ fn main_0() -> i32 {
     object!(
         from_moved_by_value_pair,
         ((Value<Holder>, Value<Holder>)),
-        |from_moved_by_value_pair| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Celsius::constructor_1(__v.as_pointer(), 14);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })),
-            Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Celsius::constructor_1(__v.as_pointer(), 15);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_2,) => {
-                {
+        |from_moved_by_value_pair| {
+            temporary!(__tmp_5: Value<(Value<Celsius>, Value<Celsius>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match (temporary!(
+                __tmp_5 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new({
+                        let __v: Value<Celsius> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Celsius::constructor_1(__v.as_pointer(), 14);
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    })),
+                    Rc::new(RefCell::new({
+                        let __v: Value<Celsius> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Celsius::constructor_1(__v.as_pointer(), 15);
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }))
+                )))
+            ),)
+            {
+                (__tmp_4,) => {
                     ConstructibleFrom::construct(
                         (from_moved_by_value_pair.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                        ((*__tmp_4.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
                         (from_moved_by_value_pair.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                        ((*__tmp_4.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
             }

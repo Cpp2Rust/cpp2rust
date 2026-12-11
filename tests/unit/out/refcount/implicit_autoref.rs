@@ -35,38 +35,26 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (__tmp_0.as_pointer()).bind_rvalue(),
-        )
-    });
-    ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(20));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(10))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
+    );
     let mut p: Ptr<CxxVector<i32>> = (v.as_pointer());
     let mut a: i32 = (CxxVector::element(((p).clone()).bind_lvalue(), 0_usize).read());
     CxxVector::element(((p).clone()).bind_lvalue(), 1_usize).write(30);
     object!(h, Holder::constructor_1());
-    ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(40));
-        CxxVector::push_back_rvalue(
-            (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
-        )
-    });
-    ({
-        let __tmp_3: Value<i32> = Rc::new(RefCell::new(50));
-        CxxVector::push_back_rvalue(
-            (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
-            (__tmp_3.as_pointer()).bind_rvalue(),
-        )
-    });
+    CxxVector::push_back_rvalue(
+        (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
+        ((Rc::new(RefCell::new(40))).as_pointer()).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
+        ((Rc::new(RefCell::new(50))).as_pointer()).bind_rvalue(),
+    );
     let mut hp: Ptr<Holder> = (h.as_pointer());
     let mut b: i32 = (CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 0_usize).read());
     CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 1_usize).write(60);

@@ -40,7 +40,7 @@ thread_local!(
     pub static global_tag_2: Value<Tag_enum> = Rc::new(RefCell::new(Tag_enum_TAG_TWO));
 );
 thread_local!(
-    pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
+    pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Entry {
             name: Ptr::<i8>::from_string_literal(b"first"),
             color: Color_RED,
@@ -188,7 +188,7 @@ fn main_0() -> i32 {
         (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].opt } as u32)
             == ((Option_OPT_C as i32) as u32))
     );
-    let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
+    let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"red"),
         Ptr::<i8>::from_string_literal(b"green"),
         Ptr::<i8>::from_string_literal(b"blue"),

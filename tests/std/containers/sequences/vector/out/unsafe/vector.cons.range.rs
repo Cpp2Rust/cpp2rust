@@ -13,7 +13,7 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -68,6 +68,8 @@ pub unsafe fn test_2() {
 }
 pub unsafe fn test_3() {
     let mut src: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_src =
+        std::mem::DropGuard::new(&raw mut src, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {

@@ -72,7 +72,9 @@ pub fn test_0() {
         })
     );
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, MoveAssignable,
+)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[constructor(constructor_1, i32)]

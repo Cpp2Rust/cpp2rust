@@ -11,11 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
-    let __decomp_0: Value<Box<[i32]>> =
-        Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
-            |__i: usize| (*arr.borrow())[(__i) as usize],
-        ))));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
+    let __decomp_0: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from(
+        std::array::from_fn::<_, 3, _>(|__i: usize| (*arr.borrow())[(__i) as usize]),
+    )));
     (*__decomp_0.borrow_mut())[(0) as usize] = 10;
     assert!(({ ((*__decomp_0.borrow())[(0) as usize] == 10) }));
     assert!(({ ((*__decomp_0.borrow())[(1) as usize] == 2) }));

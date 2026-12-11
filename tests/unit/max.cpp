@@ -1,7 +1,6 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
-#include <cstdint>
 
 static int calls = 0;
 static int xs[2] = {1, 2};
@@ -51,7 +50,7 @@ int main() {
   // pointer to.
   std::size_t largest = 0;
   for (int i = 0; i < 3; ++i)
-    largest = std::max<std::uint64_t>(largest, size_of(i));
+    largest = std::max<std::size_t>(largest, size_of(i));
   assert(largest == 6 && calls == 3);
   return 0;
 }

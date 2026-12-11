@@ -98,7 +98,7 @@ pub fn count_10() -> i32 {
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());
@@ -115,7 +115,7 @@ thread_local!(
 );
 thread_local!(
     static t_8: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());
@@ -132,7 +132,7 @@ thread_local!(
 );
 thread_local!(
     static t_11: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());
@@ -149,7 +149,8 @@ thread_local!(
 );
 thread_local!(
     pub static check_13: Value<AssertsDtorCountAtExit> = {
-        let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 4 }));
+        let __static: Value<AssertsDtorCountAtExit> =
+            Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 4 }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(check_13.with(Value::clone).as_pointer())
         });
@@ -185,7 +186,7 @@ pub fn count_18() -> i32 {
 }
 thread_local!(
     static t_19: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());

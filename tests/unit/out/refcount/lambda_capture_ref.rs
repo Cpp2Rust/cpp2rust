@@ -58,7 +58,8 @@ fn main_0() -> i32 {
     ({ (*bump.borrow()).call() });
     ({ (*bump.borrow()).call() });
     assert!(({ ((*counter.borrow()) == 2) }));
-    let arr: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::new([3_u16, 1_u16, 2_u16, 0_u16])));
+    let arr: Value<Box<[u16]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([3_u16, 1_u16, 2_u16, 0_u16])));
     let swap: Value<FnPtr<fn(usize, usize)>> = Rc::new(RefCell::new(lambda!(
         {
             let arr: Ptr<u16> = arr.decay();

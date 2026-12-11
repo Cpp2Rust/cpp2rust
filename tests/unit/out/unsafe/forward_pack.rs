@@ -13,7 +13,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
@@ -98,7 +98,7 @@ impl Pair {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -127,27 +127,37 @@ unsafe fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(1));
     assert!(((forward_pack_5(&mut a,)) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
-    assert!(
-        ((forward_pack_6(temporary!(Tracked::constructor_1(2)),))
-            == (Overload_kRvalueOverload as i32))
-    );
+    {
+        temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 2));
+                forward_pack_6(&mut __tmp_0)
+            }) == (Overload_kRvalueOverload as i32))
+        )
+    };
     let mut i: i32 = 3;
-    assert!(
-        ((forward_pack_7(
-            &mut a,
-            temporary!(Tracked::constructor_1(4)),
-            &mut i,
-            &mut 5,
-        )) == (1234))
-    );
+    {
+        temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 4));
+                temporary!(__tmp_2 = 5);
+                forward_pack_7(&mut a, &mut __tmp_1, &mut i, &mut __tmp_2)
+            }) == (1234))
+        )
+    };
     assert!(((a.v) == (1)));
     assert!(((i) == (3)));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, (Pair), |p| ({
-        let mut _args_1: Tracked = ZeroInitialization::zero_init();
-        Tracked::constructor_1(&raw mut _args_1, 7);
-        forward_pack_into_ctor_8(p, &mut lhs, &mut _args_1)
-    }));
+    object!(p, (Pair), |p| {
+        temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_3, Tracked::constructor_1(&raw mut __tmp_3, 7));
+            forward_pack_into_ctor_8(p, &mut lhs, &mut __tmp_3)
+        })
+    });
     assert!(((p.a.v) == (6)));
     assert!(((p.a.copies) == (1)));
     assert!(((p.b.v) == (7)));

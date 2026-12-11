@@ -38,17 +38,22 @@ fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
     assert!(({ ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }).v } == 34));
-    assert!(
-        ({
+    {
+        temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
             ({
-                let _a: Value<S> = Rc::new(RefCell::new(
-                    ({ operator_comma_0(s.as_pointer(), t.as_pointer()) }),
-                ));
-                operator_comma_0(_a.as_pointer(), s.as_pointer())
-            })
-            .v
-        } == 343)
-    );
+                ({
+                    temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(
+                            ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) })
+                        ))
+                    );
+                    operator_comma_0(__tmp_0.as_pointer(), s.as_pointer())
+                })
+                .v
+            } == 343)
+        )
+    };
     assert!((({ operator_literal__k_1(2_u64,) }) == 2000_i64));
     assert!((({ operator_literal__half_2(3_f64,) }) == 1.5_f64));
     assert!((({ operator_literal__k_1(4_u64,) }) == 4000_i64));

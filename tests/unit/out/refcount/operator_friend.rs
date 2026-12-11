@@ -217,15 +217,21 @@ fn main_0() -> i32 {
     assert!(!({ operator_eq_3(i1.as_pointer(), i2.as_pointer(),) }));
     assert!(({ operator_lt_4(i1.as_pointer(), i2.as_pointer(),) }));
     assert!(!({ operator_lt_4(i2.as_pointer(), i1.as_pointer(),) }));
-    assert!(
-        ({
-            let _x: Value<Inline> = Rc::new(RefCell::new(
-                ({ operator_add_5(i1.as_pointer(), i2.as_pointer()) }),
-            ));
-            let _y: Value<Inline> = Rc::new(RefCell::new(Inline { a: 3 }));
-            operator_eq_3(_x.as_pointer(), _y.as_pointer())
-        })
-    );
+    {
+        temporary!(__tmp_0: Value<Inline > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Inline > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(
+                        ({ operator_add_5(i1.as_pointer(), i2.as_pointer(),) })
+                    ))
+                );
+                temporary!(__tmp_1 = Rc::new(RefCell::new(Inline { a: 3 })));
+                operator_eq_3(__tmp_0.as_pointer(), __tmp_1.as_pointer())
+            })
+        )
+    };
     let f1: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 4 }));
     let f2: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 4 }));
     let f3: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 5 }));

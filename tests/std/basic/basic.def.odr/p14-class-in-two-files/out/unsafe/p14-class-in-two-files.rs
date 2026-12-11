@@ -75,7 +75,7 @@ impl Destructible for AssertsDtorCountAtExit {
 pub static mut check_4: std::cell::LazyCell<AssertsDtorCountAtExit> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = AssertsDtorCountAtExit { expected: 2 };
+            let __static: AssertsDtorCountAtExit = AssertsDtorCountAtExit { expected: 2 };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut check_4))
             });
@@ -85,7 +85,7 @@ pub static mut check_4: std::cell::LazyCell<AssertsDtorCountAtExit> =
 pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: LifetimeTracked = {
                 let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
                 LifetimeTracked::constructor_1(&raw mut __v);
                 __v
@@ -109,7 +109,7 @@ impl HasInlineMembers {
 }
 static mut local_6: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
+        let __static: LifetimeTracked = {
             let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
             LifetimeTracked::constructor_1(&raw mut __v);
             __v

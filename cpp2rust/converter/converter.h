@@ -258,9 +258,13 @@ public:
 
   bool VarTypeNeedsDestructor(clang::QualType type) const;
 
-  virtual std::string StaticDestructorCall(const clang::VarDecl *decl);
+  bool TemporaryNeedsDestructor(clang::QualType type) const;
 
-  virtual void EmitScopedDestructor(const clang::VarDecl *decl);
+  virtual std::string StaticDestructorCall(std::string_view name);
+
+  void EmitScopedDestructor(const clang::VarDecl *decl);
+
+  virtual std::string DestructorGuard(std::string_view name);
 
   void EmitDeallocation(clang::CXXDeleteExpr *expr,
                         const std::string &argument_as_string);
@@ -292,6 +296,10 @@ public:
 
   virtual std::string CreatePlacementStorage(clang::QualType type,
                                              std::string_view name = "__v");
+
+  virtual std::string PlacementStorageType(clang::QualType type);
+
+  virtual std::string PlacementStorageValue(clang::QualType type);
 
   // The receiver of a constructor that constructs the record in the storage of
   // the variable named name.
@@ -351,6 +359,9 @@ public:
   virtual bool VisitGotoStmt(clang::GotoStmt *stmt);
 
   void ConvertCondition(clang::Expr *cond);
+
+  void ConvertBoolOperand(clang::Expr *operand);
+
   // Converts cond, the condition of an if, which ends its borrows.
   void ConvertIfCondition(clang::Expr *cond);
 
@@ -434,6 +445,7 @@ public:
     unsigned arg_idx;
     std::optional<clang::QualType> implicit_convert_to;
     TempMaterializationCtx *materialize_ctx;
+    bool conditional;
     int materialize_idx; // <0 = no idx, >=0 idx valid
     TranslationRule::Access access;
     bool is_receiver;
@@ -586,14 +598,9 @@ public:
   std::string ConvertFnPtrCallee(clang::Expr *arg);
   virtual std::string ConvertFnPtrPlaceholder(clang::Expr *arg);
 
-  // Option<fn> implements Copy
-  virtual bool FunctionPointerImplementsCopy() const { return true; }
-
-  bool TypeIsCopyable(clang::QualType ty) {
-    if (ty->isFunctionPointerType() || ty->isFunctionType()) {
-      return FunctionPointerImplementsCopy();
-    }
-    if (ty->isBuiltinType() || ty->isEnumeralType() ||
+  virtual bool TypeIsCopyable(clang::QualType ty) {
+    if (ty->isFunctionPointerType() || ty->isFunctionType() ||
+        ty->isBuiltinType() || ty->isEnumeralType() ||
         ty->isMemberDataPointerType()) {
       return true;
     }
@@ -750,6 +757,9 @@ public:
   virtual bool VisitCXXThisExpr(clang::CXXThisExpr *expr);
 
   virtual bool VisitInitListExpr(clang::InitListExpr *expr);
+
+  bool VisitCXXParenListInitExpr(clang::CXXParenListInitExpr *expr);
+
   virtual void ConvertScalarInitList(clang::InitListExpr *expr);
   // is_empty: whether the list, as written, has no initializers.
   virtual void ConvertRecordInitList(clang::InitListExpr *expr, bool is_empty);
@@ -1269,10 +1279,10 @@ protected:
     return temp && extending_decl_ &&
            temp->getExtendingDecl() == extending_decl_;
   }
+  bool inline_temporaries_ = false;
+
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
-  // The argument of a call that is a temporary put in place.
-  const clang::Expr *inline_temporary_ = nullptr;
   // Whether the placeholders of the rule being converted put the temporaries
   // of their arguments in place.
   bool rule_temporaries_in_place_ = false;
@@ -1291,13 +1301,6 @@ protected:
   // Converts a full expression with convert, in a block that declares the
   // temporaries that live through it, if there are any.
   void ConvertFullExpression(llvm::function_ref<void()> convert);
-
-  bool KeepsTemporaryOwner(const clang::Expr *temporary) const;
-
-  std::string ConstructTemporaryInPlace(const std::string &name,
-                                        clang::Expr *temporary,
-                                        const clang::Expr *init,
-                                        std::string *declarations);
 
   void ConstructInPlace(clang::Expr *init, std::string receiver);
 
@@ -1329,7 +1332,6 @@ protected:
   bool ConstructsVarInPlace(clang::VarDecl *decl);
 
   void EmitLocalObject(clang::VarDecl *decl);
-  bool retain_bound_temporaries_ = false;
   class HoistMaterializedTempBindings {
     Converter &c;
     std::string *prev;
@@ -1449,6 +1451,7 @@ protected:
   // moved, rather than to an existing one, which must be copied.
   enum class ComputedExprType : uint8_t {
     Fresh,
+    Read,
     NotFresh,
     Unknown,
     Pending,
@@ -1456,10 +1459,14 @@ protected:
   ComputedExprType computed_expr_type_ = ComputedExprType::Unknown;
 
   bool isFresh() const {
-    return computed_expr_type_ == ComputedExprType::Fresh;
+    return computed_expr_type_ == ComputedExprType::Fresh ||
+           computed_expr_type_ == ComputedExprType::Read;
   }
 
+  bool isRead() const { return computed_expr_type_ == ComputedExprType::Read; }
+
   void MarkFresh() { computed_expr_type_ = ComputedExprType::Fresh; }
+  void MarkRead() { computed_expr_type_ = ComputedExprType::Read; }
   void MarkNotFresh() { computed_expr_type_ = ComputedExprType::NotFresh; }
   // Emits str, which evaluates to a new value.
   void EmitFresh(std::string_view str);
@@ -1488,49 +1495,39 @@ protected:
                          std::optional<clang::QualType> implicit_convert_to);
 
   // A pointer to the elements of the container arg.
-  virtual std::string ConvertElementPtr(clang::Expr *arg) {
-    llvm_unreachable("no pointers to elements in this model");
-  }
+  virtual std::string ConvertElementPtr(clang::Expr *arg);
 
-  // A pointer to a new temporary with the value of the prvalue expr, which
-  // lives until the end of the statement.
-  virtual std::string
-  ConvertTemporaryPointer(clang::Expr *expr,
-                          std::optional<clang::QualType> implicit_convert_to);
+  struct Temporary {
+    std::string name;
+    std::string binding;
+    std::string ref;
+    std::string expression;
+
+    std::string Expression() const {
+      if (!expression.empty()) {
+        return expression;
+      }
+      return binding.empty() ? ref : std::format("{{ {} {} }}", binding, ref);
+    }
+  };
+
+  Temporary CreateTemporary(clang::Expr *init, clang::QualType bound_type);
+
+  virtual std::string TemporaryType(clang::QualType type);
+
+  virtual std::string TemporaryValue(clang::Expr *init,
+                                     clang::QualType bound_type);
+
+  virtual std::string TemporaryPointer(std::string_view name,
+                                       clang::QualType type, bool is_static);
+
+  virtual std::string TemporaryReferencePointer(std::string pointer,
+                                                clang::QualType type);
 
   std::string
   ConvertPointer(clang::Expr *expr,
                  std::optional<clang::QualType> implicit_convert_to = {},
                  int line = __builtin_LINE());
-
-  /// Materialize a temporary for a prvalue bound to a reference parameter.
-  /// Returns (binding_code, ref_expression). With declarations, emit the local
-  /// declaration there and return its initialization at the evaluation site.
-  virtual std::pair<std::string, std::string>
-  MaterializeTemp(const std::string &binding_name, clang::QualType param_type,
-                  clang::Expr *expr, std::string *declarations = nullptr);
-
-  /// Whether the temporary that a call binds to an argument is put in the
-  /// argument itself: nothing that the call computes from it outlives the
-  /// call, if the result is not a pointer, a reference or an object.
-  bool InlinesTemporariesOf(const clang::Expr *call) const;
-
-  /// Whether expr is the temporary, or its initializer, that is put in place.
-  bool InlinesTemporary(const clang::Expr *expr) const;
-
-  /// The temporary materialized from expr, for a parameter of param_type, in
-  /// the expression that binds it.
-  std::string ConvertInlineTemporary(clang::QualType param_type,
-                                     clang::Expr *expr);
-
-  /// A pointer to a temporary that holds value, the conversion of expr.
-  std::string PointerToTemporaryValue(const clang::Expr *expr,
-                                      std::string value);
-
-  /// Emits binding_code to materialized_temp_bindings_.
-  /// Returns ref_expression.
-  std::string EmitMaterializedTempBinding(clang::QualType param_type,
-                                          clang::Expr *expr);
 
   virtual const char *GetPointerDerefPrefix(clang::QualType pointee_type);
 

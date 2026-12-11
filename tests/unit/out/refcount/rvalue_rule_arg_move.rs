@@ -12,7 +12,9 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -57,7 +59,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CopyConstructible::copy_constructor(
                 (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))))
                     .as_pointer())
                 .bind_lvalue_const(),
             );
@@ -72,7 +74,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CopyConstructible::copy_constructor(
                 (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))))
                     .as_pointer())
                 .bind_lvalue_const(),
             );

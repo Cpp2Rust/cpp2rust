@@ -40,7 +40,7 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<MoveOnly >)]
@@ -105,11 +105,16 @@ unsafe fn main_0() -> i32 {
     assert!(((MoveOnly::get(&raw const m,)) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
         Some(scale_move_only_3);
-    object!(n, (MoveOnly), |n| ({
-        let mut _arg0: MoveOnly = ZeroInitialization::zero_init();
-        MoveOnly::constructor_2(&raw mut _arg0, RvalueRef::bind(&mut m));
-        (sc).unwrap()(n, ParameterObject::bind(&mut _arg0))
-    }));
+    object!(n, (MoveOnly), |n| {
+        temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_0,
+                MoveOnly::constructor_2(&raw mut __tmp_0, RvalueRef::bind(&mut m))
+            );
+            (sc).unwrap()(n, ParameterObject::bind(&mut __tmp_0))
+        })
+    });
     assert!(((MoveOnly::get(&raw const n,)) == (40)));
     assert!(((MoveOnly::get(&raw const m,)) == (0)));
     return 0;

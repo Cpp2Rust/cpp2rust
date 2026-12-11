@@ -47,7 +47,11 @@ impl Pair {
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
     let mut x1: Option<Box<i32>> = Some(Box::new(0));
+    let _dtor_x1 =
+        std::mem::DropGuard::new(&raw mut x1, |__p| unsafe { Destructible::destroy(__p) });
     let mut x2: Option<Box<i32>> = Some(Box::new(0));
+    let _dtor_x2 =
+        std::mem::DropGuard::new(&raw mut x2, |__p| unsafe { Destructible::destroy(__p) });
     (*x2.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 1;
     {
@@ -79,7 +83,11 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         })),
     );
     let mut x3: Option<Box<i32>> = Some(Box::new(10));
+    let _dtor_x3 =
+        std::mem::DropGuard::new(&raw mut x3, |__p| unsafe { Destructible::destroy(__p) });
     let mut x4: Option<Box<i32>> = Some(Box::new(20));
+    let _dtor_x4 =
+        std::mem::DropGuard::new(&raw mut x4, |__p| unsafe { Destructible::destroy(__p) });
     (*x3.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = ((*x3
         .as_deref()
@@ -99,6 +107,8 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         x: (*raw_ptr2),
         y: 5,
     }));
+    let _dtor_pair =
+        std::mem::DropGuard::new(&raw mut pair, |__p| unsafe { Destructible::destroy(__p) });
     Pair::inc(
         &raw mut (*pair
             .as_deref()
@@ -129,9 +139,11 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
 pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> i32 {
     let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
     let mut x: Option<Box<SafePointer>> = (*safe_ptr).take();
+    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
     let mut p: Option<Box<Pair>> = Some(Box::from_raw(
         (Box::leak(Box::new(<Pair>::default())) as *mut Pair),
     ));
+    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe { Destructible::destroy(__p) });
     return ((*(*x.as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const SafePointer as *mut SafePointer
     }))
@@ -145,9 +157,13 @@ pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> 
 }
 pub unsafe fn RndStuff_2() {
     let mut x1: Option<Box<[i32]>> = None;
+    let _dtor_x1 =
+        std::mem::DropGuard::new(&raw mut x1, |__p| unsafe { Destructible::destroy(__p) });
     let mut x2: Option<Box<[i32]>> = Some(Box::from_raw(Box::leak(
         (0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>(),
     )));
+    let _dtor_x2 =
+        std::mem::DropGuard::new(&raw mut x2, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (100)) {
@@ -190,6 +206,8 @@ pub unsafe fn RndStuff_2() {
             .map(|_| <Pair>::default())
             .collect::<Box<[_]>>(),
     );
+    let _dtor_x3 =
+        std::mem::DropGuard::new(&raw mut x3, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
@@ -269,6 +287,7 @@ pub unsafe fn RndStuff_2() {
 pub unsafe fn unique_ptr_that_wraps_container_3() {
     let mut v: Option<Box<[Vec<libc::c_char>]>> =
         Some((0..2_usize).map(|_| vec![0]).collect::<Box<[_]>>());
+    let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe { Destructible::destroy(__p) });
     assert!(
         (((*v
             .as_deref()
@@ -298,21 +317,29 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = Some(Box::new(0));
+    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
+    let _dtor_safe_ptr = std::mem::DropGuard::new(&raw mut safe_ptr, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     DoStuffWithSafePointer_0(&mut safe_ptr);
-    assert!(
-        (({
-            let mut _safe_ptr: Option<Box<SafePointer>> = safe_ptr.take();
-            Consume_1(ParameterObject::bind(&mut _safe_ptr))
-        }) == (60))
-    );
-    let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
     {
-        let mut __tmp_1 = { (Box::leak(Box::new(2)) as *mut i32) };
-        p = if __tmp_1.is_null() {
+        temporary!(__tmp_1: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_1 = safe_ptr.take());
+                Consume_1(ParameterObject::bind(&mut __tmp_1))
+            }) == (60))
+        )
+    };
+    let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
+    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe { Destructible::destroy(__p) });
+    {
+        let mut __tmp_2 = { (Box::leak(Box::new(2)) as *mut i32) };
+        p = if __tmp_2.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_1))
+            Some(Box::from_raw(__tmp_2))
         }
     };
     assert!(

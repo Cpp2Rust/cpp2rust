@@ -37,9 +37,15 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
                 let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
+                let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+                    Destructible::destroy(__p)
+                });
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v),
-                    ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+                    (
+                        (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                            .bind_parameter_object(),
+                    )
                 ));
                 let mut a: i32 = 0;
                 let mut b: i32 = 0;
@@ -58,13 +64,11 @@ unsafe fn main_0() -> i32 {
                                     ZeroInitialization::zero_init();
                                 CopyConstructible::copy_constructor(
                                     (&raw mut __v),
-                                    (&mut {
-                                        hint_1(
-                                            (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                            (&mut v as *mut CxxVector<i32>),
-                                            (&mut b as *mut i32),
-                                        )
-                                    })
+                                    (&mut (hint_1(
+                                        (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                        (&mut v as *mut CxxVector<i32>),
+                                        (&mut b as *mut i32),
+                                    )))
                                         .bind_lvalue_const(),
                                 );
                                 __v
@@ -81,13 +85,11 @@ unsafe fn main_0() -> i32 {
                                 ZeroInitialization::zero_init();
                             CopyConstructible::copy_constructor(
                                 (&raw mut __v),
-                                (&mut {
-                                    hint_1(
-                                        (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                        (&mut v as *mut CxxVector<i32>),
-                                        (&mut b as *mut i32),
-                                    )
-                                })
+                                (&mut (hint_1(
+                                    (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                    (&mut v as *mut CxxVector<i32>),
+                                    (&mut b as *mut i32),
+                                )))
                                     .bind_lvalue_const(),
                             );
                             __v

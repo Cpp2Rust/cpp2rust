@@ -59,8 +59,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<Shape> = Rc::new(RefCell::new(Shape {
         id: 1,
-        coords: Box::new([10, 20, 30, 40]),
-        points: Box::new([
+        coords: Box::<[_]>::from([10, 20, 30, 40]),
+        points: Box::<[_]>::from([
             Point { x: 1, y: 2 },
             Point { x: 3, y: 4 },
             Point { x: 5, y: 6 },

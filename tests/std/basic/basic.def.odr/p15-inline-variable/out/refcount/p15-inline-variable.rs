@@ -89,7 +89,8 @@ impl Destructible for AssertsDtorCountAtExit {
 }
 thread_local!(
     pub static check_4: Value<AssertsDtorCountAtExit> = {
-        let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 1 }));
+        let __static: Value<AssertsDtorCountAtExit> =
+            Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 1 }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(check_4.with(Value::clone).as_pointer())
         });
@@ -98,7 +99,7 @@ thread_local!(
 );
 thread_local!(
     pub static shared_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());

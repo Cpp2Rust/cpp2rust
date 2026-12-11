@@ -94,12 +94,10 @@ pub fn run_0(mut o: Ptr<S>) {
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 0));
     ({ S::bump((o).clone()) });
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 1));
-    match (Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) }))).as_pointer(),) {
-        (__tmp_0,) => CxxVector::push_back_rvalue(
-            (field_ptr!(o, v)).bind_lvalue(),
-            ((__tmp_0).clone()).bind_rvalue(),
-        ),
-    };
+    CxxVector::push_back_rvalue(
+        (field_ptr!(o, v)).bind_lvalue(),
+        ((Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) })))).as_pointer()).bind_rvalue(),
+    );
     assert!(
         (CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)
             && ((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), 0_usize).read()) == 1)
@@ -114,7 +112,7 @@ fn main_0() -> i32 {
     object!(local, (S), |local| {
         (field_ptr!(local.clone(), tag)).write(0_i32);
         (field_ptr!(local.clone(), c)).write(<Counter>::default());
-        (field_ptr!(local.clone(), arr)).write(Box::new([<Counter>::default(); 2]));
+        (field_ptr!(local.clone(), arr)).write(Box::<[_]>::from([<Counter>::default(); 2]));
         DefaultConstructible::default_constructor((field_ptr!(local.clone(), v)));
     });
     (*local.borrow_mut()).tag = 1;
@@ -124,14 +122,18 @@ fn main_0() -> i32 {
         {
             (field_ptr!(__p.clone(), tag)).write(0_i32);
             (field_ptr!(__p.clone(), c)).write(<Counter>::default());
-            (field_ptr!(__p.clone(), arr)).write(Box::new([<Counter>::default(); 2]));
+            (field_ptr!(__p.clone(), arr)).write(Box::<[_]>::from([<Counter>::default(); 2]));
             DefaultConstructible::default_constructor((field_ptr!(__p.clone(), v)));
         };
         __p
     };
     field!(heap, tag).write(1);
     ({ run_0((heap).clone()) });
-    heap.delete();
+    {
+        let __p = heap;
+        Destructible::destroy(__p.clone());
+        __p.delete();
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

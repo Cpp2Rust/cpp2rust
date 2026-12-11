@@ -31,7 +31,7 @@ impl Destructible for Tracker {
 }
 thread_local!(
     pub static global_0: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -51,7 +51,7 @@ pub fn exit_from_nested_call_1() {
 }
 thread_local!(
     static local_static_2: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<Tracker> = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(__v.as_pointer(), 2);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

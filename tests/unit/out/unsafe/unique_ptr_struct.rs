@@ -27,6 +27,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: Option<Box<Point>> = Some(Box::new(Point { x: 3, y: 4 }));
+    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe { Destructible::destroy(__p) });
     (*p.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
     .x += 10;

@@ -36,7 +36,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -77,7 +77,16 @@ fn main_0() -> i32 {
     return 0;
 }
 #[derive(
-    Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible, Conversions,
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+    Conversions,
 )]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;

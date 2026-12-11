@@ -10,7 +10,9 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -54,7 +56,7 @@ unsafe fn main_0() -> i32 {
             let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
                 (&raw mut __v),
-                (&mut { CxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+                (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),
             );
             __v
         },
@@ -66,7 +68,7 @@ unsafe fn main_0() -> i32 {
             let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
                 (&raw mut __v),
-                (&mut { CxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+                (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),
             );
             __v
         },

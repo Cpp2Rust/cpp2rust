@@ -26,6 +26,8 @@ unsafe fn main_0() -> i32 {
     };
     return ((c.x) - (42));
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, Conversions)]
+#[derive(
+    Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible, Conversions,
+)]
 pub struct opaque;
 pub unsafe fn __cpp2rust_init_globals() {}

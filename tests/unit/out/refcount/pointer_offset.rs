@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut out: i32 = 0;
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 0])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 0])));
     {
         let mut ptr: Ptr<i32> = (arr.decay().offset(0));
         'loop_: while ((ptr.read()) != 0) {

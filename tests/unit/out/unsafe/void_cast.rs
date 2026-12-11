@@ -112,6 +112,7 @@ unsafe fn main_0() -> i32 {
     let mut g: NonCopyable = NonCopyable {
         value: Some(Box::new(9)),
     };
+    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
     ();
     unused_noncopyable_param_5(&g);
     assert!(

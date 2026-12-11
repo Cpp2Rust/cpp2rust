@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_s6_addr_access_0() {
-    let loopback: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    let loopback: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         1_u8,
     ])));
@@ -247,7 +247,7 @@ fn main_0() -> i32 {
     );
     let text: Value<Box<[i8]>> =
         Rc::new(RefCell::new((0..64).map(|_| 0_i8).collect::<Box<[i8]>>()));
-    let four: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([10_u8, 0_u8, 0_u8, 1_u8])));
+    let four: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([10_u8, 0_u8, 0_u8, 1_u8])));
     assert!(
         ({
             let mut __it1 = {
@@ -300,7 +300,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    let sixteen: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([0_u8; 16])));
+    let sixteen: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 16])));
     (*sixteen.borrow_mut())[(15) as usize] = 1_u8;
     assert!(
         ({

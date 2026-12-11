@@ -51,7 +51,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S {
-        data: Box::new([1, 2, 3]),
+        data: Box::<[_]>::from([1, 2, 3]),
         inner: Inner { x: 9 },
     }));
     assert!((({ operator_deref_0(s.as_pointer(),) }).with(|__s| (__s).x) == 9));

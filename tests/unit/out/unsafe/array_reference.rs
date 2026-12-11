@@ -91,7 +91,15 @@ unsafe fn main_0() -> i32 {
     assert!(((len_0(&buf,)) == (4)));
     let mut arr: [i32; 3] = [1, 2, 3];
     assert!(((sum_2(&arr,)) == (6)));
-    assert!(((sum_2(&mut { [1, 2, 3,] },)) == (6)));
+    {
+        temporary!(__tmp_0: [ i32 ; 3] = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(__tmp_0 = [1, 2, 3,]);
+                sum_2(&mut __tmp_0)
+            }) == (6))
+        )
+    };
     fill_3(&mut arr, 7);
     assert!(((sum_2(&arr,)) == (21)));
     assert!(((sum_twice_4(&arr,)) == (42)));

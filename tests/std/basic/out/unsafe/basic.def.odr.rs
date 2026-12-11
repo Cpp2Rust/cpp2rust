@@ -13,6 +13,7 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -184,7 +185,9 @@ pub unsafe trait p4_1_pure_virtual_without_definition_HasPureVirtual {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Conversions,
+)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
@@ -204,7 +207,7 @@ pub unsafe fn test_11() {
 pub static mut global_12: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
+            let __static: LifetimeTracked = {
                 let mut __v: LifetimeTracked = ZeroInitialization::zero_init();
                 LifetimeTracked::constructor_1(&raw mut __v);
                 __v
@@ -300,6 +303,7 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -361,9 +365,7 @@ pub unsafe fn test_19() {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    #[destroy]
     pub a: LifetimeTracked,
-    #[destroy]
     pub b: LifetimeTracked,
 }
 impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
@@ -400,7 +402,6 @@ pub unsafe fn test_20() {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
-    #[destroy]
     pub x: LifetimeTracked,
     pub n: i32,
 }
@@ -444,7 +445,6 @@ pub unsafe fn test_22() {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    #[destroy]
     pub x: LifetimeTracked,
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
@@ -522,7 +522,14 @@ pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -552,7 +559,17 @@ pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Conversions)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    CopyConstructible,
+    Movable,
+    Conversions,
+)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
@@ -564,7 +581,9 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Conversions,
+)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
@@ -695,7 +714,9 @@ unsafe fn main_0() -> i32 {
     test_51();
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, Conversions)]
+#[derive(
+    Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible, Conversions,
+)]
 pub struct p13_pointer_to_incomplete_class_X;
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     unsafe fn destroy(this: *mut Self) {

@@ -23,63 +23,65 @@ fn main_0() -> i32 {
     )));
     assert!(({ ((*(*p2.borrow()).0.borrow()) == 3_f64) }));
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
-    object!(
-        p3,
-        ((Value<f64>, Value<i32>)),
-        |p3| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(5)),
-            Rc::new(RefCell::new(6))
-        )))
-        .as_pointer(),)
+    object!(p3, ((Value<f64>, Value<i32>)), |p3| {
+        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(
+            __tmp_1 = Rc::new(RefCell::new((
+                Rc::new(RefCell::new(5)),
+                Rc::new(RefCell::new(6))
+            )))
+        ),)
         {
             (__tmp_0,) => {
-                {
-                    ConstructibleFrom::construct(
-                        (p3.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                    );
-                    ConstructibleFrom::construct(
-                        (p3.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                    );
-                }
+                ConstructibleFrom::construct(
+                    (p3.clone()).with(|__p| __p.0.as_pointer()),
+                    ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                );
+                ConstructibleFrom::construct(
+                    (p3.clone()).with(|__p| __p.1.as_pointer()),
+                    ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                );
             }
         }
-    );
+    });
     assert!(({ ((*(*p3.borrow()).0.borrow()) == 5_f64) }));
     assert!(({ ((*(*p3.borrow()).1.borrow()) == 6) }));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
+    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
     let mut n: u32 = 2_u32;
     object!(
         const_ptr_pairs,
         (CxxVector<(Value<Ptr<i32>>, Value<u64>)>),
         |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), (1_usize,))
     );
-    match (
-        CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
-        Rc::new(RefCell::new((
-            Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
-            Rc::new(RefCell::new(n)),
-        )))
-        .as_pointer(),
-    ) {
-        (__tmp_1, __tmp_2) => {
-            object!(__first, Ptr<i32>, |__this| ConvertibleTo::convert(
-                RvalueRef::<Ptr<i32>>::bind((*__tmp_2.upgrade().deref()).0.as_pointer()),
-                __this
-            ));
-            object!(__second, u64, |__this| ConvertibleTo::convert(
-                RvalueRef::<u32>::bind((*__tmp_2.upgrade().deref()).1.as_pointer()),
-                __this
-            ));
-            MoveAssignable::move_assign(
-                (*__tmp_1.upgrade().deref()).0.as_pointer(),
-                __first.as_pointer().bind_rvalue(),
-            );
-            MoveAssignable::move_assign(
-                (*__tmp_1.upgrade().deref()).1.as_pointer(),
-                __second.as_pointer().bind_rvalue(),
-            );
+    {
+        temporary!(__tmp_4: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (
+            CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
+            temporary!(
+                __tmp_4 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
+                    Rc::new(RefCell::new(n))
+                )))
+            ),
+        ) {
+            (__tmp_2, __tmp_3) => {
+                object!(__first, Ptr<i32>, |__this| ConvertibleTo::convert(
+                    RvalueRef::<Ptr<i32>>::bind((*__tmp_3.upgrade().deref()).0.as_pointer()),
+                    __this
+                ));
+                object!(__second, u64, |__this| ConvertibleTo::convert(
+                    RvalueRef::<u32>::bind((*__tmp_3.upgrade().deref()).1.as_pointer()),
+                    __this
+                ));
+                MoveAssignable::move_assign(
+                    (*__tmp_2.upgrade().deref()).0.as_pointer(),
+                    __first.as_pointer().bind_rvalue(),
+                );
+                MoveAssignable::move_assign(
+                    (*__tmp_2.upgrade().deref()).1.as_pointer(),
+                    __second.as_pointer().bind_rvalue(),
+                );
+            }
         }
     };
     assert!(

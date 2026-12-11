@@ -43,7 +43,7 @@ pub fn test_0() {
     assert!(({ ((*x.borrow()) == 1) }));
     let mut t: i32 = s.with_mut(|__v| __v.prefix_inc().clone());
     assert!(({ (t == 2) && ((*x.borrow()) == 2) }));
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new(a.decay()));
     let q: Ptr<Ptr<i32>> = {
         let __tmp_2 = p.as_pointer();
@@ -101,7 +101,7 @@ pub fn test_1() {
     }
     .write(9);
     assert!(({ ((*x.borrow()) == 9) }));
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut p: Ptr<i32> = a.decay().offset((2) as isize);
     let mut n: Ptr<i32> = (*p.prefix_dec()).clone();
     assert!(((n.read()) == 2) && ({ (n).clone() } == { (p).clone() }));
@@ -146,7 +146,7 @@ pub fn test_3() {
     );
     (*pair.borrow_mut()).d.prefix_inc();
     assert!(({ (*pair.borrow()).d } == 3_f64));
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut i: i32 = 0;
     assert!(({ ((*(*a.borrow_mut())[(*i.prefix_inc()) as usize].prefix_inc()) == 3) && (i == 1) }));
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new(a.decay()));

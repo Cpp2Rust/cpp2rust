@@ -65,6 +65,7 @@ pub struct Implicit {
     VaArg,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     CopyConstructible,
     Swappable,
@@ -101,7 +102,7 @@ impl MoveAssignable for DefaultCopyUserMove {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -206,7 +207,6 @@ impl Copyable {
 #[constructor(constructor_1, i32)]
 pub struct Holder {
     pub inner: Inner,
-    #[destroy]
     pub e: Explicit,
     pub p: Option<Box<i32>>,
 }
@@ -223,7 +223,7 @@ pub unsafe fn same_0(a: *const Explicit, b: *const Explicit) -> bool {
         && (((*a).arr[(1) as usize]) == ((*b).arr[(1) as usize]));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Conversions)]
 #[constructor(constructor_1)]
 pub struct SeesThis {
     pub self_: *mut SeesThis,
@@ -272,7 +272,7 @@ impl HasSeesThis {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Conversions)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<Counted_int_ >)]
@@ -320,7 +320,7 @@ impl HasCounted {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Swappable, Conversions)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
@@ -382,7 +382,7 @@ impl HasCtorSeesThis {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -399,7 +399,14 @@ impl InitsCtorSeesThis {
 }
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -527,10 +534,13 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((vec_))
     });
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
-    CxxVector::push_back_rvalue(
-        (&mut vec_).bind_lvalue(),
-        (temporary!(Explicit::constructor_1(9))).bind_rvalue(),
-    );
+    {
+        temporary!(__tmp_0: Explicit = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut vec_).bind_lvalue(),
+            (temporary!(__tmp_0, Explicit::constructor_1(&raw mut __tmp_0, 9))).bind_rvalue(),
+        )
+    };
     assert!(
         (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
             && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (9))
@@ -614,16 +624,16 @@ unsafe fn main_0() -> i32 {
             ))
     );
     object!(o1, Owner::constructor_1());
-    CxxVector::push_back_rvalue((&mut o1.data).bind_lvalue(), (&mut 5).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut o1.data).bind_lvalue(), (&mut (5)).bind_rvalue());
     o1.n = 5;
     o1.arr[(0) as usize] = 5;
     o1.arr[(1) as usize] = 6;
     {
-        let mut __tmp_2 = { (Box::leak(Box::new(7)) as *mut i32) };
-        o1.p = if __tmp_2.is_null() {
+        let mut __tmp_1 = { (Box::leak(Box::new(7)) as *mut i32) };
+        o1.p = if __tmp_1.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_2))
+            Some(Box::from_raw(__tmp_1))
         }
     };
     object!(o2, (Owner), |o2| {
@@ -669,10 +679,15 @@ unsafe fn main_0() -> i32 {
     object!(c1, (Copyable), |c1| {
         Constructor::constructor(
             (&raw mut (*c1).data),
-            ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1, 2]) as *const i32), 2)))
+                    .bind_parameter_object(),
+            ),
         );
     });
     let mut c2: Copyable = c1.clone();
+    let _dtor_c2 =
+        std::mem::DropGuard::new(&raw mut c2, |__p| unsafe { Destructible::destroy(__p) });
     object!(c3, (Copyable), |c3| {
         <Copyable as MoveConstructible>::move_constructor(c3, RvalueRef::bind(&mut c1))
     });
@@ -689,11 +704,11 @@ unsafe fn main_0() -> i32 {
     );
     object!(h1, Holder::constructor_1(4));
     {
-        let mut __tmp_3 = { (Box::leak(Box::new(9)) as *mut i32) };
-        h1.p = if __tmp_3.is_null() {
+        let mut __tmp_2 = { (Box::leak(Box::new(9)) as *mut i32) };
+        h1.p = if __tmp_2.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_3))
+            Some(Box::from_raw(__tmp_2))
         }
     };
     object!(h2, (Holder), |h2| {
@@ -787,7 +802,7 @@ unsafe fn main_0() -> i32 {
         object!(a2, OutOfLineAssign::constructor_1());
         object!(a3, OutOfLineAssign::constructor_1());
         a1.v = 3;
-        CxxVector::push_back_rvalue((&mut a1.w).bind_lvalue(), (&mut 4).bind_rvalue());
+        CxxVector::push_back_rvalue((&mut a1.w).bind_lvalue(), (&mut (4)).bind_rvalue());
         assign!(a2 = a1);
         assert!(
             (((a2.v) == (3)) && ((CxxVector::size((&mut a2.w).bind_lvalue_const())) == (1_usize)))

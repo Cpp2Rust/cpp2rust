@@ -147,8 +147,8 @@ fn f24<
 }
 
 fn f25<
-    T1: ZeroInitialization + MoveAssignable,
-    T2: ZeroInitialization + MoveAssignable,
+    T1: ZeroInitialization + MoveAssignable + Destructible,
+    T2: ZeroInitialization + MoveAssignable + Destructible,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
@@ -174,8 +174,8 @@ where
 
 fn f26<
     'a,
-    T1: ZeroInitialization + MoveAssignable,
-    T2: ZeroInitialization + MoveAssignable,
+    T1: ZeroInitialization + MoveAssignable + Destructible,
+    T2: ZeroInitialization + MoveAssignable + Destructible,
     T3: ByteRepr,
     T4: ByteRepr,
 >(

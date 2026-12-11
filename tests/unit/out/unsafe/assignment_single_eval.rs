@@ -1165,7 +1165,7 @@ pub unsafe fn test_borrows_29() {
     );
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
-        (1_usize, (&mut 10).bind_lvalue_const())
+        (1_usize, (&mut (10)).bind_lvalue_const())
     ));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
@@ -1732,7 +1732,7 @@ pub unsafe fn test_stable_containers_58() {
     let mut key: u8 = 3_u8;
     object!(buf, (CxxVector<u8>), |buf| Constructor::constructor(
         (buf),
-        (2_usize, (&mut 10_u8).bind_lvalue_const())
+        (2_usize, (&mut (10_u8)).bind_lvalue_const())
     ));
     match (
         { (key as i32) },
@@ -1749,11 +1749,15 @@ pub unsafe fn test_stable_containers_58() {
         (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, (Counts_59), |owner| {
         Constructor::constructor(
             (&raw mut (*owner).counts),
-            ((&mut { CxxInitializerList::new([10_u32, 20_u32]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([10_u32, 20_u32]) as *const u32), 2)))
+                    .bind_parameter_object(),
+            ),
         );
     });
     match (
@@ -1766,12 +1770,12 @@ pub unsafe fn test_stable_containers_58() {
     };
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
-        (2_usize, (&mut 10).bind_lvalue_const())
+        (2_usize, (&mut (10)).bind_lvalue_const())
     ));
     object!(vector_values, (CxxVector<u32>), |vector_values| {
         Constructor::constructor(
             (vector_values),
-            (2_usize, (&mut 10_u32).bind_lvalue_const()),
+            (2_usize, (&mut (10_u32)).bind_lvalue_const()),
         )
     });
     let vr: *mut CxxVector<u32> = &mut vector_values;
@@ -1787,7 +1791,7 @@ pub unsafe fn test_stable_containers_58() {
         (ps),
         (
             2_usize,
-            (&mut { Pair_60 { u: 10_u32, f: 20 } }).bind_lvalue_const()
+            (&mut (Pair_60 { u: 10_u32, f: 20 })).bind_lvalue_const()
         )
     ));
     match (
@@ -1826,18 +1830,18 @@ pub unsafe fn test_stable_containers_58() {
         }
     });
     object!(g, (CxxVector<CxxVector<i32>>), |g| {
-        let mut __tmp_150: CxxVector<i32> = ZeroInitialization::zero_init();
+        temporary!(__tmp_150: CxxVector<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
             (g),
             (
                 2_usize,
-                ({
+                (temporary!(
+                    __tmp_150,
                     Constructor::constructor(
                         (&raw mut __tmp_150),
-                        (2_usize, (&mut 10).bind_lvalue_const()),
-                    );
-                    &mut __tmp_150
-                })
+                        (2_usize, (&mut (10)).bind_lvalue_const())
+                    )
+                ))
                 .bind_lvalue_const(),
             ),
         )
@@ -1888,6 +1892,7 @@ pub unsafe fn test_stable_containers_58() {
         }
     }) as u32);
     let mut m: Map<i32, (i32, u32)> = Map::new();
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     (*m.subscript(&k, || 0_u32)) = 10_u32;
     let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
         (__tmp_155, __tmp_156) => {

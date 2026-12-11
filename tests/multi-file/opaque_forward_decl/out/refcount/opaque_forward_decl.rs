@@ -31,7 +31,16 @@ fn main_0() -> i32 {
 }
 pub fn touch_0(mut c: Ptr<container>) {}
 #[derive(
-    Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible, Conversions,
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+    Conversions,
 )]
 #[byte_size(1)]
 pub struct opaque;

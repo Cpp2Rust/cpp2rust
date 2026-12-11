@@ -19,6 +19,16 @@ namespace cpp2rust::TranslationRule {
 
 namespace {
 
+bool ContainsTemporary(const clang::Stmt *stmt) {
+  if (!stmt || clang::isa<clang::LambdaExpr>(stmt)) {
+    return false;
+  }
+  if (clang::isa<clang::MaterializeTemporaryExpr>(stmt)) {
+    return true;
+  }
+  return llvm::any_of(stmt->children(), ContainsTemporary);
+}
+
 TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
   TypeInfo info;
   if (auto ty = obj.getString("type"))
@@ -447,6 +457,8 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
       if (uses[i] == 1) {
         next_first = std::min(next_first, first[i]);
       }
+    } else if (uses[i] > 1 && ContainsTemporary(arg)) {
+      bind[i] = true;
     } else if (bind_before_unused && uses[i] != 0) {
       // Capture earlier values and places before an omitted operand changes
       // what they would read or select.

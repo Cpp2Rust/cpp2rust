@@ -10,6 +10,8 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     object!(target, ((Option<Box<i32>>, i32)), |target| {
         MoveConstructible::move_constructor(
             &raw mut (*(target)).0,
@@ -33,7 +35,11 @@ pub unsafe fn test_0() {
 }
 pub unsafe fn test_1() {
     let mut owner: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(3)) as *mut i32)));
+    let _dtor_owner =
+        std::mem::DropGuard::new(&raw mut owner, |__p| unsafe { Destructible::destroy(__p) });
     let mut moved: (Option<Box<i32>>, i32) = (cpp_move!(&mut owner), 1);
+    let _dtor_moved =
+        std::mem::DropGuard::new(&raw mut moved, |__p| unsafe { Destructible::destroy(__p) });
     assert!(
         (owner
             .as_deref_mut()
@@ -53,7 +59,12 @@ pub unsafe fn test_1() {
         (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
+    let _dtor_text =
+        std::mem::DropGuard::new(&raw mut text, |__p| unsafe { Destructible::destroy(__p) });
     let mut moved_text: (Vec<libc::c_char>, i32) = (std::mem::replace(&mut *&mut text, vec![0]), 2);
+    let _dtor_moved_text = std::mem::DropGuard::new(&raw mut moved_text, |__p| unsafe {
+        Destructible::destroy(__p)
+    });
     assert!(
         moved_text.0 == {
             std::slice::from_raw_parts(
@@ -65,9 +76,11 @@ pub unsafe fn test_1() {
     );
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
-        (2_usize, (&mut 7).bind_lvalue_const())
+        (2_usize, (&mut (7)).bind_lvalue_const())
     ));
     let mut copied: (CxxVector<i32>, i32) = ((values).clone(), 3);
+    let _dtor_copied =
+        std::mem::DropGuard::new(&raw mut copied, |__p| unsafe { Destructible::destroy(__p) });
     assert!(((CxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
     assert!(
         ((CxxVector::size((&mut copied.0).bind_lvalue_const())) == (2_usize))
@@ -86,6 +99,8 @@ pub unsafe fn test_2() {
         0,
         Some(Box::from_raw((Box::leak(Box::new(81)) as *mut i32))),
     );
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     let mut original: *mut i32 = source
         .1
         .as_deref_mut()
@@ -126,11 +141,15 @@ pub unsafe fn test_2() {
 pub unsafe fn test_3() {
     let mut source: (i32, Option<Box<i32>>) =
         (4, Some(Box::from_raw((Box::leak(Box::new(9)) as *mut i32))));
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     let mut original: *mut i32 = source
         .1
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     let mut target: (i64, Option<Box<i32>>) = (0_i64, None);
+    let _dtor_target =
+        std::mem::DropGuard::new(&raw mut target, |__p| unsafe { Destructible::destroy(__p) });
     {
         object!(__first, i64, |__this| ConvertibleTo::convert(
             RvalueRef::<i32>::bind(&raw mut source.0),

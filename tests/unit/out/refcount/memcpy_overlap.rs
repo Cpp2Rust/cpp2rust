@@ -11,8 +11,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let buf: Value<Box<[i8]>> =
-        Rc::new(RefCell::new(Box::new([1_i8, 2_i8, 3_i8, 4_i8, 5_i8, 6_i8])));
+    let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        1_i8, 2_i8, 3_i8, 4_i8, 5_i8, 6_i8,
+    ])));
     {
         let mut __tmp_0 = { (buf.decay().offset((2) as isize)).to_any() };
         __tmp_0.memcpy(&(buf.decay()).to_any(), 4_usize);

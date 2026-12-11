@@ -13,10 +13,12 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(vec_, (CxxVector<u8>), |vec_| Constructor::constructor(
         (vec_.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([195_u8, 167_u8,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -24,6 +26,8 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_str =
+        std::mem::DropGuard::new(str.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     write!(libcc2rs::cerr(), "{:} a", i,);
     libcc2rs::cerr().write_all(
         &([

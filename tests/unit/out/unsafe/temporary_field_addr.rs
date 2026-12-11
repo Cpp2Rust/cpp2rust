@@ -48,12 +48,18 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     {
         Constructor::constructor(
             (&raw mut (*__return).values),
-            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+            (
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
+                    .bind_parameter_object(),
+            ),
         );
         {
             Constructor::constructor(
                 (&raw mut (*&raw mut (*__return).inner).values),
-                ((&mut { CxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
+                (
+                    (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))
+                        .bind_parameter_object(),
+                ),
             );
         };
         (&raw mut (*__return).name).write(std::mem::transmute(*b"abc\0\0\0\0\0"));
@@ -62,12 +68,15 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
 }
 pub unsafe fn sum_1(values: *const CxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin_const((values).bind_lvalue_const()),
-        CxxVector::end_const((values).bind_lvalue_const()),
-    ) {
-        let mut value: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        total += value;
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin_const((values).bind_lvalue_const()),
+            CxxVector::end_const((values).bind_lvalue_const()),
+        ) {
+            let mut value: i32 =
+                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            total += value;
+        }
     }
     return total;
 }
@@ -80,70 +89,56 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
     let mut member: i32 = {
-        let mut __tmp_0: Outer = ZeroInitialization::zero_init();
-        sum_1(
-            &(*({
-                make_0(&raw mut __tmp_0, &mut calls);
-                &mut __tmp_0
-            }))
-            .values,
-        )
+        temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
+        sum_1(&(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0, &mut calls,)))).values)
     };
     let mut nested: i32 = {
-        let mut __tmp_1: Outer = ZeroInitialization::zero_init();
+        temporary!(__tmp_1: Outer = ZeroInitialization::zero_init());
         sum_1(
-            &(*({
-                make_0(&raw mut __tmp_1, &mut calls);
-                &mut __tmp_1
-            }))
-            .inner
-            .values,
+            &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1, &mut calls,))))
+                .inner
+                .values,
         )
     };
     let mut element: i32 = {
-        let mut __tmp_2: Outer = ZeroInitialization::zero_init();
+        temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
         (*CxxVector::at(
-            (&mut (*{
-                make_0(&raw mut __tmp_2, &mut calls);
-                &mut __tmp_2
-            })
-            .values)
+            (&mut (*temporary!(__tmp_2, make_0(&raw mut __tmp_2, &mut calls,))).values)
                 .bind_lvalue(),
             (((calls) - (2)) as usize),
         ))
     };
     let mut length: usize = {
-        let mut __tmp_3: Outer = ZeroInitialization::zero_init();
+        temporary!(__tmp_3: Outer = ZeroInitialization::zero_init());
         libc::strlen(
-            ((*({
-                make_0(&raw mut __tmp_3, &mut calls);
-                &mut __tmp_3
-            }))
-            .name
-            .as_mut_ptr())
+            ((*(temporary!(__tmp_3, make_0(&raw mut __tmp_3, &mut calls,))))
+                .name
+                .as_mut_ptr())
             .cast_const(),
         )
     };
     let mut aggregate: i32 = {
-        let mut __tmp_4: Outer = ZeroInitialization::zero_init();
+        temporary!(__tmp_4: Outer = ZeroInitialization::zero_init());
         sum_1(
-            &(*({
+            &(*(temporary!(__tmp_4, {
+                Constructor::constructor(
+                    (&raw mut (*&raw mut __tmp_4).values),
+                    (
+                        (&mut (CxxInitializerList::new((&mut ([7]) as *const i32), 1)))
+                            .bind_parameter_object(),
+                    ),
+                );
                 {
                     Constructor::constructor(
-                        (&raw mut (*&raw mut __tmp_4).values),
-                        ((&mut { CxxInitializerList::new([7]) }).bind_parameter_object(),),
+                        (&raw mut (*&raw mut (*&raw mut __tmp_4).inner).values),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([8, 9]) as *const i32), 2)))
+                                .bind_parameter_object(),
+                        ),
                     );
-                    {
-                        Constructor::constructor(
-                            (&raw mut (*&raw mut (*&raw mut __tmp_4).inner).values),
-                            ((&mut { CxxInitializerList::new([8, 9]) }).bind_parameter_object(),),
-                        );
-                    };
-                    (&raw mut (*&raw mut __tmp_4).name)
-                        .write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
                 };
-                &mut __tmp_4
-            }))
+                (&raw mut (*&raw mut __tmp_4).name).write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
+            })))
             .inner
             .values,
         )

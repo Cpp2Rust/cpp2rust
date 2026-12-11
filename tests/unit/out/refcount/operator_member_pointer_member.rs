@@ -27,7 +27,7 @@ impl Table {
     }
 }
 thread_local!(
-    pub static table_0: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([7, 8, 9])));
+    pub static table_0: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([7, 8, 9])));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -95,7 +95,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S {
-        data: Box::new([1, 2, 3]),
+        data: Box::<[_]>::from([1, 2, 3]),
         inner: Inner { x: 9 },
     }));
     assert!(((({ S::operator_index_1(s.as_pointer(), 1,) }).read()) == 2));

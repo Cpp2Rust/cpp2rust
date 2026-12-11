@@ -215,11 +215,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
-    object!(from_moved_pair, ((i64, f64)), |from_moved_pair| match (
-        (&mut { (3, 4) } as *mut (i32, i32)),
-    ) {
-        (__tmp_0,) => {
-            {
+    object!(from_moved_pair, ((i64, f64)), |from_moved_pair| {
+        temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_1 = (3, 4)) as *mut (i32, i32)),) {
+            (__tmp_0,) => {
                 ConstructibleFrom::construct(
                     &raw mut (*(from_moved_pair)).0,
                     ((&raw mut (*__tmp_0).0).bind_rvalue(),),
@@ -287,30 +286,31 @@ unsafe fn main_0() -> i32 {
     object!(
         from_moved_record_pair,
         ((Label, Owner)),
-        |from_moved_record_pair| match ((&mut {
-            (
-                {
-                    let mut __v: Celsius = ZeroInitialization::zero_init();
-                    Celsius::constructor_1(&raw mut __v, 12);
-                    __v
-                },
-                {
-                    let mut __v: Celsius = ZeroInitialization::zero_init();
-                    Celsius::constructor_1(&raw mut __v, 13);
-                    __v
-                },
-            )
-        } as *mut (Celsius, Celsius)),)
-        {
-            (__tmp_1,) => {
-                {
+        |from_moved_record_pair| {
+            temporary!(__tmp_3: (Celsius, Celsius) = ZeroInitialization::zero_init());
+            match ((temporary!(
+                __tmp_3 = (
+                    {
+                        let mut __v: Celsius = ZeroInitialization::zero_init();
+                        Celsius::constructor_1(&raw mut __v, 12);
+                        __v
+                    },
+                    {
+                        let mut __v: Celsius = ZeroInitialization::zero_init();
+                        Celsius::constructor_1(&raw mut __v, 13);
+                        __v
+                    }
+                )
+            ) as *mut (Celsius, Celsius)),)
+            {
+                (__tmp_2,) => {
                     ConstructibleFrom::construct(
                         &raw mut (*(from_moved_record_pair)).0,
-                        ((&raw mut (*__tmp_1).0).bind_rvalue(),),
+                        ((&raw mut (*__tmp_2).0).bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
                         &raw mut (*(from_moved_record_pair)).1,
-                        ((&raw mut (*__tmp_1).1).bind_rvalue(),),
+                        ((&raw mut (*__tmp_2).1).bind_rvalue(),),
                     );
                 }
             }
@@ -338,30 +338,31 @@ unsafe fn main_0() -> i32 {
     object!(
         from_moved_by_value_pair,
         ((Holder, Holder)),
-        |from_moved_by_value_pair| match ((&mut {
-            (
-                {
-                    let mut __v: Celsius = ZeroInitialization::zero_init();
-                    Celsius::constructor_1(&raw mut __v, 14);
-                    __v
-                },
-                {
-                    let mut __v: Celsius = ZeroInitialization::zero_init();
-                    Celsius::constructor_1(&raw mut __v, 15);
-                    __v
-                },
-            )
-        } as *mut (Celsius, Celsius)),)
-        {
-            (__tmp_2,) => {
-                {
+        |from_moved_by_value_pair| {
+            temporary!(__tmp_5: (Celsius, Celsius) = ZeroInitialization::zero_init());
+            match ((temporary!(
+                __tmp_5 = (
+                    {
+                        let mut __v: Celsius = ZeroInitialization::zero_init();
+                        Celsius::constructor_1(&raw mut __v, 14);
+                        __v
+                    },
+                    {
+                        let mut __v: Celsius = ZeroInitialization::zero_init();
+                        Celsius::constructor_1(&raw mut __v, 15);
+                        __v
+                    }
+                )
+            ) as *mut (Celsius, Celsius)),)
+            {
+                (__tmp_4,) => {
                     ConstructibleFrom::construct(
                         &raw mut (*(from_moved_by_value_pair)).0,
-                        ((&raw mut (*__tmp_2).0).bind_rvalue(),),
+                        ((&raw mut (*__tmp_4).0).bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
                         &raw mut (*(from_moved_by_value_pair)).1,
-                        ((&raw mut (*__tmp_2).1).bind_rvalue(),),
+                        ((&raw mut (*__tmp_4).1).bind_rvalue(),),
                     );
                 }
             }

@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
@@ -98,8 +98,9 @@ unsafe fn main_0() -> i32 {
     let mut h: FnPtr<fn() -> i32> = f.move_from();
     assert!(((h.call()) == (11)));
     let mut returned: i32 = {
-        let mut __tmp_0: Counted = ZeroInitialization::zero_init();
-        (*{
+        temporary!(__tmp_0: Counted = ZeroInitialization::zero_init());
+        (*temporary!(
+            __tmp_0,
             lambda!(
                 {
                     let c: Counted = {
@@ -113,9 +114,8 @@ unsafe fn main_0() -> i32 {
                     return;
                 }
             )
-            .call(&raw mut __tmp_0);
-            &mut __tmp_0
-        })
+            .call(&raw mut __tmp_0,)
+        ))
         .copies
     };
     assert!(((returned) == (2)));

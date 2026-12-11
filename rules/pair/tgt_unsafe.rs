@@ -118,8 +118,8 @@ unsafe fn f24<
 
 unsafe fn f25<
     'a,
-    T1: ZeroInitialization + MoveAssignable,
-    T2: ZeroInitialization + MoveAssignable,
+    T1: ZeroInitialization + MoveAssignable + Destructible,
+    T2: ZeroInitialization + MoveAssignable + Destructible,
     T3,
     T4,
 >(
@@ -145,8 +145,8 @@ where
 
 unsafe fn f26<
     'a,
-    T1: ZeroInitialization + MoveAssignable,
-    T2: ZeroInitialization + MoveAssignable,
+    T1: ZeroInitialization + MoveAssignable + Destructible,
+    T2: ZeroInitialization + MoveAssignable + Destructible,
     T3,
     T4,
 >(

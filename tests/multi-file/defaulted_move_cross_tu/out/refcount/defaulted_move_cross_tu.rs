@@ -33,7 +33,7 @@ impl S {
                 (x.as_pointer()).bind_lvalue_const(),
             ),
         );
-        field!(this, n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
+        field!(this, n).write(Box::<[_]>::from([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
 #[derive(TypeTraits)]
@@ -75,10 +75,12 @@ fn main_0() -> i32 {
     object!(t, (T), |t| {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay(),
+                2,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
         );
     });
     assert!((({ T::size(t.as_pointer(),) }) == 2));
@@ -103,10 +105,12 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     object!(t, (T), |t| {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay(),
+                1,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
         );
     });
     object!(u, (T), |u| <T as MoveConstructible>::move_constructor(

@@ -75,11 +75,11 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     {
-        let mut __tmp_5: [i32; 3] = ZeroInitialization::zero_init();
-        n = match (({
-            make_array_6(&raw mut __tmp_5, (&mut calls as *mut i32));
-            &mut __tmp_5
-        } as *const [i32; 3]),)
+        temporary!(__tmp_5: [i32; 3] = ZeroInitialization::zero_init());
+        n = match ((temporary!(
+            __tmp_5,
+            make_array_6(&raw mut __tmp_5, (&mut calls as *mut i32),)
+        ) as *const [i32; 3]),)
         {
             (__tmp_4,) => 3,
         }

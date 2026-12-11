@@ -81,47 +81,43 @@ pub unsafe fn size_t_in_rules_3() {
     let mut mn: usize = ((<u64>::MIN) as usize);
     assert!(((mx) > (mn)));
     let mut m: Map<u64, (u64, u64)> = Map::new();
-    {
-        let mut __tmp_1: u64;
-        (*{
-            __tmp_1 = 1_u64;
-            &raw mut (*m.subscript_move(&mut __tmp_1, || 0_u64))
-        }) = 2_u64
-    };
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    (*m.subscript_move(&mut (1_u64), || 0_u64)) = 2_u64;
     let mut key: usize = 3_usize;
     (*m.subscript_move((&mut key as *mut usize).cast::<u64>(), || 0_u64)) = 4_u64;
     assert!(NotEqualComparable::is_not_equal(
-        (&mut { m.find(&1_u64) }).bind_lvalue_const(),
-        (&mut { m.end() }).bind_lvalue_const()
+        (&mut (m.find(&1_u64))).bind_lvalue_const(),
+        (&mut (m.end())).bind_lvalue_const()
     ));
-    assert!(
-        (((*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0)
-            == (1_u64))
-    );
+    {
+        temporary!(__tmp_1: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
+        assert!(
+            (((*Indirection::indirection((temporary!(__tmp_1 = m.begin())).bind_lvalue_const())
+                .as_ptr())
+            .0) == (1_u64))
+        )
+    };
     object!(m2, (Map<u64, (u64, u64)>), |m2| {
         MoveConstructible::move_constructor((m2), (&raw mut m).bind_rvalue())
     });
     assert!(((m2.len()) == (2_usize)));
     let mut p: (u64, u64) = ((1 as u64), (2 as u64));
     assert!(((*p.get_mut::<0>()) == (1_u64)));
-    object!(
-        p2,
-        ((u64, u64)),
-        |p2| match ((&mut { (3, 4) } as *mut (i32, i32)),) {
-            (__tmp_4,) => {
-                {
-                    ConstructibleFrom::construct(
-                        &raw mut (*(p2)).0,
-                        ((&raw mut (*__tmp_4).0).bind_rvalue(),),
-                    );
-                    ConstructibleFrom::construct(
-                        &raw mut (*(p2)).1,
-                        ((&raw mut (*__tmp_4).1).bind_rvalue(),),
-                    );
-                }
+    object!(p2, ((u64, u64)), |p2| {
+        temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
+            (__tmp_2,) => {
+                ConstructibleFrom::construct(
+                    &raw mut (*(p2)).0,
+                    ((&raw mut (*__tmp_2).0).bind_rvalue(),),
+                );
+                ConstructibleFrom::construct(
+                    &raw mut (*(p2)).1,
+                    ((&raw mut (*__tmp_2).1).bind_rvalue(),),
+                );
             }
         }
-    );
+    });
     let mut pi: (i32, i32) = (5, 6);
     object!(p3, ((u64, u64)), |p3| {
         ConstructibleFrom::construct(&raw mut (*(p3)).0, ((&raw const pi.0).bind_lvalue_const(),));
@@ -139,22 +135,27 @@ pub unsafe fn size_t_in_rules_3() {
         MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind_rvalue());
         MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind_rvalue());
     };
-    match ((&mut { (7, 8) } as *mut (i32, i32)),) {
-        (__tmp_5,) => {
-            object!(__first, u64, |__this| ConvertibleTo::convert(
-                RvalueRef::<i32>::bind(&raw mut (*__tmp_5).0),
-                __this
-            ));
-            object!(__second, u64, |__this| ConvertibleTo::convert(
-                RvalueRef::<i32>::bind(&raw mut (*__tmp_5).1),
-                __this
-            ));
-            MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind_rvalue());
-            MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind_rvalue());
+    {
+        temporary!(__tmp_5: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_5 = (7, 8)) as *mut (i32, i32)),) {
+            (__tmp_4,) => {
+                object!(__first, u64, |__this| ConvertibleTo::convert(
+                    RvalueRef::<i32>::bind(&raw mut (*__tmp_4).0),
+                    __this
+                ));
+                object!(__second, u64, |__this| ConvertibleTo::convert(
+                    RvalueRef::<i32>::bind(&raw mut (*__tmp_4).1),
+                    __this
+                ));
+                MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind_rvalue());
+                MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind_rvalue());
+            }
         }
     };
     assert!((((p.0) == (7_u64)) && ((p2.1) == (4_u64))) && ((p3.0) == (5_u64)));
     let mut ua: Option<Box<[u64]>> = Some((0..3_usize).map(|_| 0_u64).collect::<Box<[_]>>());
+    let _dtor_ua =
+        std::mem::DropGuard::new(&raw mut ua, |__p| unsafe { Destructible::destroy(__p) });
     (*ua.as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
         .add(1_usize)) = 4_u64;
@@ -166,6 +167,7 @@ pub unsafe fn size_t_in_rules_3() {
             == (4_u64))
     );
     let mut u: Option<Box<u64>> = None;
+    let _dtor_u = std::mem::DropGuard::new(&raw mut u, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut __tmp_6 = { (Box::leak(Box::new((3_usize as u64))) as *mut u64) };
         u = if __tmp_6.is_null() {
@@ -194,7 +196,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
         CopyConstructible::copy_constructor(
             (&raw mut __v),
-            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
         );
         __v
     });
@@ -212,10 +214,10 @@ pub unsafe fn size_t_in_rules_3() {
             && ((*CxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (2_u64))
     );
     let mut k: usize = 9_usize;
-    {
-        let mut __tmp_7: u64 = (k as u64);
-        CxxVector::push_back((&mut v).bind_lvalue(), (&mut __tmp_7).bind_lvalue_const())
-    };
+    CxxVector::push_back(
+        (&mut v).bind_lvalue(),
+        (&mut (k as u64)).bind_lvalue_const(),
+    );
     {
         let mut __init: u64 = (k as u64);
         let __elem = CxxVector::emplace_back(
@@ -226,15 +228,21 @@ pub unsafe fn size_t_in_rules_3() {
         &mut *__elem
     };
     {
-        let mut __tmp_8 = { CxxVector::begin((&mut v).bind_lvalue()) };
-        let mut __tmp_9 = { CxxVector::end((&mut v).bind_lvalue()) };
-        let mut __it = (__tmp_8).clone();
+        let mut __tmp_7 = { CxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __tmp_8 = { CxxVector::end((&mut v).bind_lvalue()) };
+        let mut __it = (__tmp_7).clone();
         while NotEqualComparable::is_not_equal(
             (&__it).bind_lvalue_const(),
-            (&__tmp_9).bind_lvalue_const(),
+            (&__tmp_8).bind_lvalue_const(),
         ) {
-            *Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() =
-                Clone::clone(&(k as u64));
+            object!(__value, u64, |__this| ConvertibleTo::convert(
+                LvalueRef::<Const<u64>>::bind(&(k as u64) as *const u64),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__it).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
         }
     };
@@ -242,29 +250,37 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
         ((&mut k as *mut usize).cast::<u64>()).bind_lvalue(),
     );
-    let mut big: usize = (({
-        let mut __tmp_10: u64 = (k as u64);
-        (*{
-            let __a: *const _ = &mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize);
-            let __b: *const _ = &mut __tmp_10;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
-    }) as usize);
+    let mut big: usize = {
+        temporary!(__tmp_9: u64 = ZeroInitialization::zero_init());
+        (({
+            temporary!(__tmp_9 = (k as u64));
+            (*{
+                let __a: *const _ = &mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize);
+                let __b: *const _ = &mut __tmp_9;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }) as usize)
+    };
     let elem: *mut usize =
         &mut *(&raw mut (*CxxVector::element((&mut v).bind_lvalue(), 2_usize))).cast::<usize>();
     (*elem) = k;
     k = ((*CxxVector::back((&mut v).bind_lvalue())) as usize);
     m2.emplace(((k as u64), (k as u64)));
-    assert!(
-        ((((*Indirection::indirection((&mut { m2.find(&(k as u64)) }).bind_lvalue_const())
+    {
+        temporary!(__tmp_10: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
+        assert!(
+            ((((*Indirection::indirection(
+                (temporary!(__tmp_10 = m2.find(&(k as u64)))).bind_lvalue_const()
+            )
             .as_ptr())
-        .1) as usize)
-            == (k))
-    );
+            .1) as usize)
+                == (k))
+        )
+    };
     (*m2.subscript(&(k as u64), || 0_u64)) = (big as u64);
     let mv: *mut usize = &mut *(&raw mut (*m2.subscript(&(k as u64), || 0_u64))).cast::<usize>();
     (*mv) = 1_usize;
@@ -279,53 +295,48 @@ pub unsafe fn size_t_in_rules_3() {
         .add(0_usize)) = (k as u64);
     object!(v3, (CxxVector<u64>), |v3| Constructor::constructor(
         (v3),
-        ((&mut { CxxInitializerList::new([(k as u64), (k as u64),]) }).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([(k as u64), (k as u64),]) as *const u64), 2)))
+                .bind_parameter_object(),
+        )
     ));
-    {
-        let mut __tmp_11: u64 = (k as u64);
-        CxxVector::insert(
-            (&mut v3).bind_lvalue(),
-            {
-                let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
-                CopyConstructible::copy_constructor(
-                    (&raw mut __v),
-                    (&mut { CxxVector::begin((&mut v3).bind_lvalue()) }).bind_lvalue_const(),
-                );
-                __v
-            },
-            (&mut __tmp_11).bind_lvalue_const(),
-        )
-    };
-    {
-        let mut __tmp_12: u64 = (k as u64);
-        CxxVector::resize_value(
-            (&mut v3).bind_lvalue(),
-            5_usize,
-            (&mut __tmp_12).bind_lvalue_const(),
-        )
-    };
+    CxxVector::insert(
+        (&mut v3).bind_lvalue(),
+        {
+            let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut (CxxVector::begin((&mut v3).bind_lvalue()))).bind_lvalue_const(),
+            );
+            __v
+        },
+        (&mut (k as u64)).bind_lvalue_const(),
+    );
+    CxxVector::resize_value(
+        (&mut v3).bind_lvalue(),
+        5_usize,
+        (&mut (k as u64)).bind_lvalue_const(),
+    );
     assert!(NotEqualComparable::is_not_equal(
-        (&mut {
-            {
-                let mut __tmp_14 = { CxxVector::begin((&mut v3).bind_lvalue()) };
-                let mut __tmp_15 = { CxxVector::end((&mut v3).bind_lvalue()) };
-                let mut __it = (__tmp_14).clone();
-                while NotEqualComparable::is_not_equal(
-                    (&__it).bind_lvalue_const(),
-                    (&__tmp_15).bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
-                    (&(k as u64)).bind_lvalue_const(),
-                ) {
-                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                }
-                __it
+        (&mut ({
+            let mut __tmp_11 = { CxxVector::begin((&mut v3).bind_lvalue()) };
+            let mut __tmp_12 = { CxxVector::end((&mut v3).bind_lvalue()) };
+            let mut __it = (__tmp_11).clone();
+            while NotEqualComparable::is_not_equal(
+                (&__it).bind_lvalue_const(),
+                (&__tmp_12).bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                Indirection::indirection((&__it).bind_lvalue_const())
+                    .as_ptr()
+                    .bind_lvalue_const(),
+                (&(k as u64)).bind_lvalue_const(),
+            ) {
+                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             }
-        })
+            __it
+        }))
             .bind_lvalue_const(),
-        (&mut { CxxVector::end((&mut v3).bind_lvalue()) }).bind_lvalue_const()
+        (&mut (CxxVector::end((&mut v3).bind_lvalue()))).bind_lvalue_const()
     ));
     assert!(
         (((CxxVector::size((&mut v3).bind_lvalue_const())) == (5_usize)) && ((big) >= (k)))
@@ -334,7 +345,7 @@ pub unsafe fn size_t_in_rules_3() {
     object!(ci, (RandomAccessIterator<u64>), |ci| {
         CopyConstructible::copy_constructor(
             (ci),
-            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
         )
     });
     assert!(((*Indirection::indirection((&mut ci).bind_lvalue_const()).as_ptr()) == (9_u64)));
@@ -386,44 +397,55 @@ unsafe fn main_0() -> i32 {
     let mut fr2: u64 = take_ulong_1((sz as u64));
     assert!(((fr2) == (21_u64)));
     let mut lo: usize = (({
-        let mut __tmp_17: u64 = (sz as u64);
-        let mut __tmp_18: u64 = (::std::mem::size_of::<i64>() as u64).wrapping_add(ul);
-        (*{
-            let __a: *const _ = &mut __tmp_17;
-            let __b: *const _ = &mut __tmp_18;
-            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
+        temporary!(__tmp_13: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: u64 = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_13 = (sz as u64));
+            temporary!(__tmp_14 = (::std::mem::size_of::<i64>() as u64).wrapping_add(ul));
+            (*{
+                let __a: *const _ = &mut __tmp_13;
+                let __b: *const _ = &mut __tmp_14;
+                if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }
     }) as usize);
     let mut hi: usize = (({
-        let mut __tmp_19: u64 = (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64));
-        (*{
-            let __a: *const _ = &mut __tmp_19;
-            let __b: *const _ = &mut ul;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
+        temporary!(__tmp_15: u64 = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_15 = (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)));
+            (*{
+                let __a: *const _ = &mut __tmp_15;
+                let __b: *const _ = &mut ul;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }
     }) as usize);
     assert!(((lo) == ((::std::mem::size_of::<i64>() as usize).wrapping_add(10_usize))));
     assert!(((hi) == ((::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize))));
     let mut bound: usize = (({
-        let mut __tmp_20: u64 = (sz as u64);
-        let mut __tmp_21: u64 = (4_usize as u64);
-        (*{
-            let __a: *const _ = &mut __tmp_20;
-            let __b: *const _ = &mut __tmp_21;
-            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
+        temporary!(__tmp_16: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: u64 = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_16 = (sz as u64));
+            temporary!(__tmp_17 = (4_usize as u64));
+            (*{
+                let __a: *const _ = &mut __tmp_16;
+                let __b: *const _ = &mut __tmp_17;
+                if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }
     }) as usize);
     assert!(((bound) == (4_usize)));
     let mut data: [i32; 8] = [0_i32; 8];
@@ -471,32 +493,40 @@ unsafe fn main_0() -> i32 {
     let mut sm: isize = (((s2 as i64) + (l)) as isize);
     assert!(((sm) == (15_isize)));
     assert!(((sm) > (l as isize)));
-    let mut smin: isize = (({
-        let mut __tmp_22: i64 = (sd as i64);
-        let mut __tmp_23: i64 = (sm as i64);
-        (*{
-            let __a: *const _ = &mut __tmp_22;
-            let __b: *const _ = &mut __tmp_23;
-            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
-    }) as isize);
-    let mut smax: isize = (({
-        let mut __tmp_24: i64 = (sd as i64);
-        let mut __tmp_25: i64 = (sm as i64);
-        (*{
-            let __a: *const _ = &mut __tmp_24;
-            let __b: *const _ = &mut __tmp_25;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
-            } else {
-                __a
-            }
-        })
-    }) as isize);
+    let mut smin: isize = {
+        temporary!(__tmp_18: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: i64 = ZeroInitialization::zero_init());
+        (({
+            temporary!(__tmp_18 = (sd as i64));
+            temporary!(__tmp_19 = (sm as i64));
+            (*{
+                let __a: *const _ = &mut __tmp_18;
+                let __b: *const _ = &mut __tmp_19;
+                if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }) as isize)
+    };
+    let mut smax: isize = {
+        temporary!(__tmp_20: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: i64 = ZeroInitialization::zero_init());
+        (({
+            temporary!(__tmp_20 = (sd as i64));
+            temporary!(__tmp_21 = (sm as i64));
+            (*{
+                let __a: *const _ = &mut __tmp_20;
+                let __b: *const _ = &mut __tmp_21;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+        }) as isize)
+    };
     assert!(((smin) == (-7_i32 as isize)));
     assert!(((smax) == (15_isize)));
     let mut delta: isize = ((sz as isize) - (ul as isize));
@@ -512,36 +542,44 @@ unsafe fn main_0() -> i32 {
     assert!(((a64) == (120_i64)));
     assert!(((((n).wrapping_rem(7_usize)) as i32) == (1)));
     let mx: usize = 5_usize;
-    let mut mins: [usize; 4] = [
-        0_usize,
-        (({
-            let mut __tmp_26: u64 = 1_u64;
-            let mut __tmp_27: u64 = (mx as u64);
-            (*{
-                let __a: *const _ = &mut __tmp_26;
-                let __b: *const _ = &mut __tmp_27;
-                if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                    __b
-                } else {
-                    __a
-                }
-            })
-        }) as usize),
-        (({
-            let mut __tmp_28: u64 = (mx as u64);
-            let mut __tmp_29: u64 = ((mx).wrapping_sub(3_usize) as u64);
-            (*{
-                let __a: *const _ = &mut __tmp_28;
-                let __b: *const _ = &mut __tmp_29;
-                if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                    __b
-                } else {
-                    __a
-                }
-            })
-        }) as usize),
-        mx,
-    ];
+    let mut mins: [usize; 4] = {
+        temporary!(__tmp_22: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: u64 = ZeroInitialization::zero_init());
+        [
+            0_usize,
+            (({
+                temporary!(__tmp_22 = 1_u64);
+                temporary!(__tmp_23 = (mx as u64));
+                (*{
+                    let __a: *const _ = &mut __tmp_22;
+                    let __b: *const _ = &mut __tmp_23;
+                    if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+                    {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+            }) as usize),
+            (({
+                temporary!(__tmp_24 = (mx as u64));
+                temporary!(__tmp_25 = ((mx).wrapping_sub(3_usize) as u64));
+                (*{
+                    let __a: *const _ = &mut __tmp_24;
+                    let __b: *const _ = &mut __tmp_25;
+                    if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+                    {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+            }) as usize),
+            mx,
+        ]
+    };
     assert!(((mins[(1) as usize]) == (1_usize)));
     assert!(((mins[(2) as usize]) == (2_usize)));
     let mut pr: (u64, i32) = ((sz as u64), 1);

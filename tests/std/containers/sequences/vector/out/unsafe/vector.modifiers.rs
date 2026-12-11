@@ -10,7 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
@@ -49,14 +49,28 @@ pub unsafe fn test_0() {
     object!(v, (CxxVector<p2_push_back_nothrow_move_Element>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_nothrow_move_Element::constructor_1(1))).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_nothrow_move_Element::constructor_1(2))).bind_rvalue(),
-    );
+    {
+        temporary!(__tmp_0: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_0,
+                p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_0, 1)
+            ))
+            .bind_rvalue(),
+        )
+    };
+    {
+        temporary!(__tmp_1: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_1,
+                p2_push_back_nothrow_move_Element::constructor_1(&raw mut __tmp_1, 2)
+            ))
+            .bind_rvalue(),
+        )
+    };
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
             && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (2)))
@@ -69,7 +83,7 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
@@ -110,20 +124,28 @@ pub unsafe fn test_1() {
         (CxxVector<p2_push_back_throwing_move_copyable_Element>),
         |v| DefaultConstructible::default_constructor((v))
     );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_copyable_Element::constructor_1(
-            1
-        )))
-        .bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_copyable_Element::constructor_1(
-            2
-        )))
-        .bind_rvalue(),
-    );
+    {
+        temporary!(__tmp_2: p2_push_back_throwing_move_copyable_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_2,
+                p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_2, 1)
+            ))
+            .bind_rvalue(),
+        )
+    };
+    {
+        temporary!(__tmp_3: p2_push_back_throwing_move_copyable_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_3,
+                p2_push_back_throwing_move_copyable_Element::constructor_1(&raw mut __tmp_3, 2)
+            ))
+            .bind_rvalue(),
+        )
+    };
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
             && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (1)))
@@ -136,7 +158,7 @@ pub unsafe fn test_1() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Conversions)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
@@ -164,16 +186,28 @@ pub unsafe fn test_2() {
         (CxxVector<p2_push_back_throwing_move_not_copyable_Element>),
         |v| DefaultConstructible::default_constructor((v))
     );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_not_copyable_Element::constructor_1(1)))
+    {
+        temporary!(__tmp_4: p2_push_back_throwing_move_not_copyable_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_4,
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(&raw mut __tmp_4, 1)
+            ))
             .bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (temporary!(p2_push_back_throwing_move_not_copyable_Element::constructor_1(2)))
+        )
+    };
+    {
+        temporary!(__tmp_5: p2_push_back_throwing_move_not_copyable_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_5,
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(&raw mut __tmp_5, 2)
+            ))
             .bind_rvalue(),
-    );
+        )
+    };
     assert!(
         (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (1))
             && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).moves) == (2))
@@ -184,7 +218,7 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Conversions)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]
@@ -246,6 +280,128 @@ pub unsafe fn test_3() {
             == (1))
     );
 }
+pub static mut destructions_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut assignments_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+#[repr(C)]
+#[derive(
+    TypeTraits,
+    CppRecord,
+    DefaultConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    Conversions,
+)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<p5_erase_range_counts_Element >>)]
+pub struct p5_erase_range_counts_Element {
+    pub value: i32,
+}
+impl p5_erase_range_counts_Element {
+    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
+    }
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        other: LvalueRef<Const<p5_erase_range_counts_Element>>,
+    ) {
+        let other = (other.as_ptr() as *const p5_erase_range_counts_Element);
+        (&raw mut (*this).value).write((*other).value);
+    }
+}
+impl CopyAssignable for p5_erase_range_counts_Element {
+    unsafe fn copy_assign(
+        this: *mut Self,
+        other: LvalueRef<Const<p5_erase_range_counts_Element>>,
+    ) -> *mut p5_erase_range_counts_Element {
+        let other = (other.as_ptr() as *const p5_erase_range_counts_Element);
+        (*this).value = (*other).value;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)).prefix_inc();
+        return &mut (*this);
+    }
+}
+impl Destructible for p5_erase_range_counts_Element {
+    unsafe fn destroy(this: *mut Self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)).prefix_inc();
+    }
+}
+pub unsafe fn test_6() {
+    object!(v, (CxxVector<p5_erase_range_counts_Element>), |v| {
+        DefaultConstructible::default_constructor((v))
+    });
+    CxxVector::reserve((&mut v).bind_lvalue(), 5_usize);
+    {
+        let mut i: i32 = 0;
+        'loop_: while ((i) < (5)) {
+            'for_body: {
+                {
+                    temporary!(__tmp_6: p5_erase_range_counts_Element = ZeroInitialization::zero_init());
+                    CxxVector::push_back_rvalue(
+                        (&mut v).bind_lvalue(),
+                        (temporary!(
+                            __tmp_6,
+                            p5_erase_range_counts_Element::constructor_1(&raw mut __tmp_6, i)
+                        ))
+                        .bind_rvalue(),
+                    )
+                };
+            }
+            i.prefix_inc();
+        }
+    }
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) = 0;
+    {
+        temporary!(__tmp_7: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
+        CxxVector::erase_range(
+            (&mut v).bind_lvalue(),
+            {
+                let mut __v: RandomAccessIterator<p5_erase_range_counts_Element> =
+                    ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (temporary!(
+                        __tmp_7,
+                        Addition::addition(
+                            (&raw mut __tmp_7),
+                            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
+                            (&1_isize).bind_lvalue_const()
+                        )
+                    ))
+                    .bind_lvalue_const(),
+                );
+                __v
+            },
+            {
+                let mut __v: RandomAccessIterator<p5_erase_range_counts_Element> =
+                    ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (temporary!(
+                        __tmp_8,
+                        Addition::addition(
+                            (&raw mut __tmp_8),
+                            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
+                            (&3_isize).bind_lvalue_const()
+                        )
+                    ))
+                    .bind_lvalue_const(),
+                );
+                __v
+            },
+        )
+    };
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) == (2)));
+    assert!(
+        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).value) == (0)))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).value) == (3)))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).value) == (4))
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -257,6 +413,10 @@ unsafe fn main_0() -> i32 {
     test_1();
     test_2();
     test_3();
+    test_6();
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const destructions_4);
+    std::cell::LazyCell::force(&*&raw const assignments_5);
+}

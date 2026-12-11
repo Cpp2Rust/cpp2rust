@@ -59,7 +59,7 @@ pub fn typed_0() {
             == 2_i64)
     );
     let v: Value<i32> = Rc::new(RefCell::new(0));
-    let ptrs: Value<Box<[Ptr<i32>]>> = Rc::new(RefCell::new(Box::new([
+    let ptrs: Value<Box<[Ptr<i32>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (v.as_pointer()),
         (v.as_pointer()),
         (v.as_pointer()),

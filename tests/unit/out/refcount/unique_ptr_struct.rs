@@ -25,13 +25,21 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut p: Option<Value<Point>> = Some(Rc::new(RefCell::new(Point { x: 3, y: 4 })));
+    let p: Value<Option<Value<Point>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Point {
+            x: 3,
+            y: 4,
+        })))));
+    let _dtor_p =
+        std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        field!(p.as_pointer(), x).with_mut(|__v| *__v = *__v + 10)
+        field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
     };
-    field!(p.as_pointer(), y)
-        .write((p.as_pointer().with(|__s| __s.x) + p.as_pointer().with(|__s| __s.y)));
-    let mut s: i32 = ({ sum_0({ (*p.as_pointer().upgrade().deref()) }) });
+    field!(({ (*p.borrow()).as_pointer() }), y).write(
+        (({ (*p.borrow()).as_pointer() }).with(|__s| __s.x)
+            + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.y)),
+    );
+    let mut s: i32 = ({ sum_0({ (*({ (*p.borrow()).as_pointer() }).upgrade().deref()) }) });
     assert!((s == 30));
     return 0;
 }

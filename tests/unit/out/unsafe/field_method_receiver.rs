@@ -83,7 +83,7 @@ pub unsafe fn run_0(mut o: *mut S) {
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
     CxxVector::push_back_rvalue(
         (&mut (*o).v).bind_lvalue(),
-        (&mut { Counter::get(&raw const (*o).c) }).bind_rvalue(),
+        (&mut (Counter::get(&raw const (*o).c))).bind_rvalue(),
     );
     assert!(
         ((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
@@ -121,6 +121,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = heap;
         if !__p.is_null() {
+            Destructible::destroy(__p);
             ::std::mem::drop(Box::from_raw(__p))
         }
     };

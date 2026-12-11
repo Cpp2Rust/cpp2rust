@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -56,18 +56,23 @@ pub fn read_by_value_2(it: RandomAccessIterator<i32>) -> i32 {
         .read());
 }
 pub fn test_3() {
-    let source: Value<CxxInitializerList<i32>> =
-        Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+    temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+    let source: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new(
+        temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+        3,
+    )));
     let moved: Value<CxxInitializerList<i32>> =
         Rc::new(RefCell::new((*source.borrow_mut()).clone()));
     assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([7, 8,]))).as_pointer())
-                .bind_parameter_object(),
-        )
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            (Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay(),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
     ));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (values.as_pointer()).bind_lvalue(),
@@ -114,6 +119,7 @@ thread_local!(
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -142,7 +148,9 @@ impl p14_array_member_copied_elementwise_S {
         (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -154,7 +162,9 @@ pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: Box<[p14_array_member_copied_elementwise_S]>,
 }
 impl p14_array_member_copied_elementwise_WithArray {}
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -264,9 +274,8 @@ pub fn test_6() {
     assert!(({ (*grid_copy.borrow()).grid[(0) as usize][(1) as usize].value } == 104));
     assert!(({ (*grid_copy.borrow()).grid[(1) as usize][(0) as usize].value } == 105));
     {
-        let __tmp_0: Value<p14_array_member_copied_elementwise_WithArray> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        assert!(( array_elem!({ <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_0.as_pointer(), LvalueRef::bind(source .as_pointer() )) ; __tmp_0.as_pointer() } , items, 1 ) .with(|__s| __s . value ) == 102 ) )
+        temporary!(__tmp_1: Value<p14_array_member_copied_elementwise_WithArray > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(( array_elem!(temporary!(__tmp_1, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_1.as_pointer(), LvalueRef::bind(source .as_pointer() )) ) , items, 1 ) .with(|__s| __s . value ) == 102 ) )
     };
     assert!((copies_4.with(|rc| *rc.borrow()) == 8));
 }

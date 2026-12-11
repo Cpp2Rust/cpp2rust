@@ -157,14 +157,17 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                CxxVector::push_back_rvalue(
-                    (&mut m1).bind_lvalue(),
-                    (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
-                        (__this),
-                        (10_usize,)
-                    )))
-                    .bind_rvalue(),
-                );
+                {
+                    temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
+                    CxxVector::push_back_rvalue(
+                        (&mut m1).bind_lvalue(),
+                        (temporary!(
+                            __tmp_0,
+                            Constructor::constructor((&raw mut __tmp_0), (10_usize,))
+                        ))
+                        .bind_rvalue(),
+                    )
+                };
             }
             i.prefix_inc();
         }
@@ -291,6 +294,8 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut map1: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_map1 =
+        std::mem::DropGuard::new(&raw mut map1, |__p| unsafe { Destructible::destroy(__p) });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -348,6 +353,8 @@ unsafe fn main_0() -> i32 {
         },
         0,
     );
+    let _dtor_pair3 =
+        std::mem::DropGuard::new(&raw mut pair3, |__p| unsafe { Destructible::destroy(__p) });
     object!(pair4, ((CxxVector<i32>, i32)), |pair4| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).0,
@@ -358,7 +365,7 @@ unsafe fn main_0() -> i32 {
             (&raw const (*&mut pair3).1).bind_lvalue_const(),
         );
     });
-    CxxVector::push_back_rvalue((&mut pair4.0).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut pair4.0).bind_lvalue(), (&mut (1)).bind_rvalue());
     pair4.1 = 1;
     assert!(((CxxVector::size((&mut pair4.0).bind_lvalue_const())) == (1_usize)));
     assert!(((pair4.1) == (1)));
@@ -369,7 +376,11 @@ unsafe fn main_0() -> i32 {
         .cloned()
         .chain(std::iter::once(0))
         .collect();
+    let _dtor_s1 =
+        std::mem::DropGuard::new(&raw mut s1, |__p| unsafe { Destructible::destroy(__p) });
     let mut s2: Vec<libc::c_char> = s1.clone();
+    let _dtor_s2 =
+        std::mem::DropGuard::new(&raw mut s2, |__p| unsafe { Destructible::destroy(__p) });
     s2[(0_usize)] = ('b' as libc::c_char);
     s2[(1_usize)] = ('b' as libc::c_char);
     s2[(2_usize)] = ('b' as libc::c_char);

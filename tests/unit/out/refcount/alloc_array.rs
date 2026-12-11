@@ -7,20 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) {
-    let mut all: Option<Value<Box<[i32]>>> = Some(Rc::new(RefCell::new(
+    let all: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    )));
+    )))));
+    let _dtor_all =
+        std::mem::DropGuard::new(all.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                all.decay().offset((i as usize)).write(element);
+                ({ (*all.borrow()).decay().offset((i as usize)) }).write(element);
             }
             i.prefix_inc();
         }
     }
     arr.with_mut(|__b0| {
-        (*__b0) = all.take();
+        (*__b0) = (*all.borrow_mut()).take();
     });
 }
 pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) -> i32 {
@@ -41,16 +43,18 @@ fn main_0() -> i32 {
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
+    let _dtor_arr =
+        std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ All_0(arr.as_pointer(), N, 1) });
-    assert!(
-        ({
+    {
+        temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
             (({
-                let _arr: Value<Option<Value<Box<[i32]>>>> =
-                    Rc::new(RefCell::new((*arr.borrow_mut()).take()));
-                Consume_1(ParameterObject::bind(_arr.as_pointer()), N)
+                temporary!(__tmp_0 = Rc::new(RefCell::new((*arr.borrow_mut()).take())));
+                Consume_1(ParameterObject::bind(__tmp_0.as_pointer()), N)
             }) == 10)
-        })
-    );
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

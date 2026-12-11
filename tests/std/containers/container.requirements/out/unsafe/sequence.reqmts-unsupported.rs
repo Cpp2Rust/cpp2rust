@@ -10,6 +10,8 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
@@ -20,7 +22,7 @@ pub unsafe fn test_0() {
                 ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
                 (&raw mut __v),
-                (&mut { CxxVector::end((&mut pairs).bind_lvalue()) }).bind_lvalue_const(),
+                (&mut (CxxVector::end((&mut pairs).bind_lvalue()))).bind_lvalue_const(),
             );
             __v
         },
@@ -39,6 +41,8 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });

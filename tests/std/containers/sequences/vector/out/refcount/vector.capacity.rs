@@ -67,9 +67,13 @@ pub fn test_1() {
     object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
         Constructor::constructor(
             (v.clone()),
-            ((Rc::new(RefCell::new(CxxInitializerList::new([
-                p18_copy_insertable_only_Fixed { v: 1 },
-            ])))
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([
+                    p18_copy_insertable_only_Fixed { v: 1 },
+                ]))))
+                .decay(),
+                1,
+            ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
@@ -80,23 +84,22 @@ pub fn test_1() {
         (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue_const(),
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize));
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        CxxVector::end((v.as_pointer()).bind_lvalue()),
-    ) {
-        let f: Ptr<p18_copy_insertable_only_Fixed> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        assert!((f.with(|__s| __s.v) == 1));
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
+            let f: Ptr<p18_copy_insertable_only_Fixed> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            assert!((f.with(|__s| __s.v) == 1));
+        }
     }
-    ({
-        let __tmp_0: Value<p18_copy_insertable_only_Fixed> =
-            Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }));
-        CxxVector::resize_value(
-            (v.as_pointer()).bind_lvalue(),
-            2_usize,
-            (__tmp_0.as_pointer()).bind_lvalue_const(),
-        )
-    });
+    CxxVector::resize_value(
+        (v.as_pointer()).bind_lvalue(),
+        2_usize,
+        ((Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }))).as_pointer())
+            .bind_lvalue_const(),
+    );
     assert!(
         (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
             && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 1)

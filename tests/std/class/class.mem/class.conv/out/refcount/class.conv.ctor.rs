@@ -102,14 +102,16 @@ pub fn test_1() {
                 Value<i64>
             )
         ),
-        |moved| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(6)),
-            Rc::new(RefCell::new(7))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_0,) => {
-                {
+        |moved| {
+            temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match (temporary!(
+                __tmp_1 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(6)),
+                    Rc::new(RefCell::new(7))
+                )))
+            ),)
+            {
+                (__tmp_0,) => {
                     ConstructibleFrom::construct(
                         (moved.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
@@ -152,21 +154,23 @@ pub fn test_2() {
     object!(
         converted,
         ((Value<p2_explicit_constructor_Celsius>, Value<i32>)),
-        |converted| match (Rc::new(RefCell::new((
-            Rc::new(RefCell::new(5)),
-            Rc::new(RefCell::new(6))
-        )))
-        .as_pointer(),)
-        {
-            (__tmp_1,) => {
-                {
+        |converted| {
+            temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match (temporary!(
+                __tmp_3 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(5)),
+                    Rc::new(RefCell::new(6))
+                )))
+            ),)
+            {
+                (__tmp_2,) => {
                     ConstructibleFrom::construct(
                         (converted.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_1.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
                         (converted.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_1.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
             }

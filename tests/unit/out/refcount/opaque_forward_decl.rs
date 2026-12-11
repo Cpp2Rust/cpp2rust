@@ -27,7 +27,16 @@ fn main_0() -> i32 {
     return (c.x - 42);
 }
 #[derive(
-    Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible, Conversions,
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+    Conversions,
 )]
 #[byte_size(1)]
 pub struct opaque;

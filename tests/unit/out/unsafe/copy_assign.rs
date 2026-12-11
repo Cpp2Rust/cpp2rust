@@ -13,6 +13,7 @@ pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -50,7 +51,9 @@ impl CopyAssignable for Partial {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Conversions,
+)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct NonConstAssign {
@@ -83,7 +86,17 @@ impl Default for NonConstAssign {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Conversions)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    CopyConstructible,
+    Movable,
+    Conversions,
+)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct RefQualified {
@@ -107,7 +120,9 @@ impl Default for RefQualified {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -122,6 +137,7 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -146,7 +162,9 @@ impl CopyCounted {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -188,7 +206,13 @@ impl CopyAssignable for ExplicitOperatorCall {
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, DefaultInitializable, MoveConstructible, Swappable, Conversions,
+    TypeTraits,
+    CppRecord,
+    DefaultInitializable,
+    TriviallyDestructible,
+    MoveConstructible,
+    Swappable,
+    Conversions,
 )]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
@@ -236,7 +260,9 @@ impl MoveAssignable for Swapped {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -253,6 +279,7 @@ impl HoldsSwapped {}
     VaArg,
     CppRecord,
     Destructible,
+    TriviallyDestructible,
     CopyConstructible,
     MoveConstructible,
     Swappable,
@@ -291,7 +318,17 @@ impl Default for VoidAssign {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -334,11 +371,13 @@ unsafe fn main_0() -> i32 {
         assign!(a = *_o)
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
-    ({
-        let mut _o: Partial = ZeroInitialization::zero_init();
-        Partial::constructor_1(&raw mut _o, 9, 900);
-        assign!(a = _o)
-    });
+    {
+        temporary!(__tmp_0: Partial = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_0, Partial::constructor_1(&raw mut __tmp_0, 9, 900));
+            assign!(a = __tmp_0)
+        })
+    };
     assert!(((a.v) == (9)) && ((a.keep) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (4)));
     let ra: *mut Partial = &mut a;
@@ -409,7 +448,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
-    CxxVector::push_back_rvalue((&mut e1.w).bind_lvalue(), (&mut 5).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut e1.w).bind_lvalue(), (&mut (5)).bind_rvalue());
     assign!(e2 = e1);
     assert!(
         (((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
@@ -418,11 +457,16 @@ unsafe fn main_0() -> i32 {
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
-    ({
-        let mut _o: Swapped = ZeroInitialization::zero_init();
-        Swapped::constructor_2(&raw mut _o, LvalueRef::bind(&sw2));
-        Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&mut _o))
-    });
+    {
+        temporary!(__tmp_1: Swapped = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_1,
+                Swapped::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&sw2))
+            );
+            Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&mut __tmp_1))
+        })
+    };
     assert!(
         ((sw1.v) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (1))

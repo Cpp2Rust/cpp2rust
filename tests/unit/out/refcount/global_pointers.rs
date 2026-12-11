@@ -26,7 +26,7 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static entries_1: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::new([
+    pub static entries_1: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Entry {
             name: Ptr::<i8>::from_string_literal(b"first"),
             p: Ptr::<i32>::null(),
@@ -38,11 +38,12 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static arr_of_pointers_2: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
-        Ptr::<i8>::null(),
-        Ptr::<i8>::null(),
-        Ptr::<i8>::null(),
-    ])));
+    pub static arr_of_pointers_2: Value<Box<[Ptr<i8>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Ptr::<i8>::null(),
+            Ptr::<i8>::null(),
+            Ptr::<i8>::null(),
+        ])));
 );
 pub fn main() {
     __cpp2rust_init_globals();

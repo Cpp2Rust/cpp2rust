@@ -10,7 +10,14 @@ thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -40,7 +47,7 @@ impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
         p4_2_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -60,7 +67,7 @@ impl p4_2_elements_from_initializer_clauses_Pair {
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, second), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -79,7 +86,7 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, object), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -99,7 +106,9 @@ impl p4_2_elements_from_initializer_clauses_Outer {
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, last), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -201,43 +210,40 @@ pub fn test_4() {
     assert!(({ (*from_braced.borrow()).first.value } == 7));
     assert!(({ (*from_braced.borrow()).second.value } == 8));
     {
-        let __tmp_0: Value<p4_2_elements_from_initializer_clauses_Pair> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_0: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ({
-                {
-                    p4_2_elements_from_initializer_clauses_S::constructor_1(
-                        field_ptr!(__tmp_0.as_pointer(), first),
-                        9,
-                    );
-                    p4_2_elements_from_initializer_clauses_S::constructor_1(
-                        field_ptr!(__tmp_0.as_pointer(), second),
-                        10,
-                    );
-                };
-                __tmp_0.as_pointer()
-            }
+            (temporary!(__tmp_0, {
+                p4_2_elements_from_initializer_clauses_S::constructor_1(
+                    field_ptr!(__tmp_0.as_pointer(), first),
+                    9,
+                );
+                p4_2_elements_from_initializer_clauses_S::constructor_1(
+                    field_ptr!(__tmp_0.as_pointer(), second),
+                    10,
+                );
+            })
             .with(|__s| __s.second.value)
                 == 10)
         )
     };
-    assert!(
-        (({
-            let _pair: Value<p4_2_elements_from_initializer_clauses_Pair> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    field_ptr!(_pair.as_pointer(), first),
-                    11,
-                );
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    field_ptr!(_pair.as_pointer(), second),
-                    12,
-                );
-            };
-            sum_3(_pair.as_pointer())
-        }) == 23)
-    );
+    {
+        temporary!(__tmp_1: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(__tmp_1, {
+                    p4_2_elements_from_initializer_clauses_S::constructor_1(
+                        field_ptr!(__tmp_1.as_pointer(), first),
+                        11,
+                    );
+                    p4_2_elements_from_initializer_clauses_S::constructor_1(
+                        field_ptr!(__tmp_1.as_pointer(), second),
+                        12,
+                    );
+                });
+                sum_3(__tmp_1.as_pointer())
+            }) == 23)
+        )
+    };
     object!(
         mixed,
         (p4_2_elements_from_initializer_clauses_Mixed),
@@ -353,7 +359,14 @@ thread_local!(
     pub static copies_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -383,7 +396,7 @@ impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -403,7 +416,7 @@ impl p4_2_array_elements_from_initializer_clauses_Pair {
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, second), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -417,9 +430,9 @@ pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
 }
 impl p4_2_array_elements_from_initializer_clauses_WithArray {
     pub fn constructor_1(this: Ptr<Self>) {
-        for __tmp_1 in 0..2 {
+        for __tmp_2 in 0..2 {
             p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                field_ptr!(this, items).decay().offset(__tmp_1),
+                field_ptr!(this, items).decay().offset(__tmp_2),
                 0,
             );
         }
@@ -534,31 +547,38 @@ pub fn test_7() {
     );
     assert!((array_elem!(holder.as_pointer(), items, 0).with(|__s| __s.value) == 13));
     assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 14));
-    assert!(
-        (({
-            let _items: Value<Box<[p4_2_array_elements_from_initializer_clauses_S]>> = Rc::new(
-                RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect()),
-            );
-            {
-                p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                    _items.as_pointer().decay().offset(0),
-                    15,
-                );
-                p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                    _items.as_pointer().decay().offset(1),
-                    16,
-                );
-            };
-            second_of_6(_items.decay())
-        }) == 16)
-    );
+    {
+        temporary!(__tmp_3: Value<Box<[ p4_2_array_elements_from_initializer_clauses_S ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        assert!(
+            (({
+                temporary!(__tmp_3, {
+                    p4_2_array_elements_from_initializer_clauses_S::constructor_1(
+                        __tmp_3.as_pointer().decay().offset(0),
+                        15,
+                    );
+                    p4_2_array_elements_from_initializer_clauses_S::constructor_1(
+                        __tmp_3.as_pointer().decay().offset(1),
+                        16,
+                    );
+                });
+                second_of_6(__tmp_3.decay())
+            }) == 16)
+        )
+    };
     assert!((copies_5.with(|rc| *rc.borrow()) == 0));
 }
 thread_local!(
     pub static copies_8: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -588,7 +608,7 @@ impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
         p5_2_remaining_elements_from_empty_list_S::constructor_1(this.clone(), 7);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -617,9 +637,9 @@ pub fn test_9() {
             filled.as_pointer().decay().offset(0),
             1,
         );
-        for __tmp_2 in 1..4 {
+        for __tmp_4 in 1..4 {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                filled.as_pointer().decay().offset(__tmp_2),
+                filled.as_pointer().decay().offset(__tmp_4),
                 7,
             );
         }
@@ -631,9 +651,9 @@ pub fn test_9() {
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
     {
-        for __tmp_3 in 0..3 {
+        for __tmp_5 in 0..3 {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                empty.as_pointer().decay().offset(__tmp_3),
+                empty.as_pointer().decay().offset(__tmp_5),
                 7,
             );
         }
@@ -670,14 +690,14 @@ pub fn test_9() {
                 4,
             );
         };
-        for __tmp_4 in 1..3 {
+        for __tmp_6 in 1..3 {
             {
                 p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_4), first),
+                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_6), first),
                     7,
                 );
                 p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_4), second),
+                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_6), second),
                     7,
                 );
             };

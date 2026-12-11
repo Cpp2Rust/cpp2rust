@@ -50,26 +50,36 @@ unsafe fn main_0() -> i32 {
         right: std::ptr::null_mut(),
         value: 0,
     }));
+    let _dtor_tree =
+        std::mem::DropGuard::new(&raw mut tree, |__p| unsafe { Destructible::destroy(__p) });
     let mut n1: Option<Box<node_t>> = Some(Box::new(node_t {
         left: std::ptr::null_mut(),
         right: std::ptr::null_mut(),
         value: 1,
     }));
+    let _dtor_n1 =
+        std::mem::DropGuard::new(&raw mut n1, |__p| unsafe { Destructible::destroy(__p) });
     let mut n2: Option<Box<node_t>> = Some(Box::new(node_t {
         left: std::ptr::null_mut(),
         right: std::ptr::null_mut(),
         value: 2,
     }));
+    let _dtor_n2 =
+        std::mem::DropGuard::new(&raw mut n2, |__p| unsafe { Destructible::destroy(__p) });
     let mut n3: Option<Box<node_t>> = Some(Box::new(node_t {
         left: std::ptr::null_mut(),
         right: std::ptr::null_mut(),
         value: 3,
     }));
+    let _dtor_n3 =
+        std::mem::DropGuard::new(&raw mut n3, |__p| unsafe { Destructible::destroy(__p) });
     let mut n4: Option<Box<node_t>> = Some(Box::new(node_t {
         left: std::ptr::null_mut(),
         right: std::ptr::null_mut(),
         value: 4,
     }));
+    let _dtor_n4 =
+        std::mem::DropGuard::new(&raw mut n4, |__p| unsafe { Destructible::destroy(__p) });
     let mut ptr1: *mut node_t = (&mut (*tree.as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const node_t as *mut node_t
     })) as *mut node_t);

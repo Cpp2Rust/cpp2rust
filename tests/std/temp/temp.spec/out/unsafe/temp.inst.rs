@@ -37,7 +37,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -76,6 +76,8 @@ unsafe fn main_0() -> i32 {
     test_0();
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, Conversions)]
+#[derive(
+    Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible, Conversions,
+)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -103,7 +103,7 @@ pub fn f_4(mut cond: bool, mut p: FnPtr<fn()>) {
 }
 thread_local!(
     static local_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
+        let __static: Value<LifetimeTracked> = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             LifetimeTracked::constructor_1(__v.as_pointer());
@@ -117,7 +117,8 @@ thread_local!(
 );
 thread_local!(
     pub static check_6: Value<AssertsDtorCountAtExit> = {
-        let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 1 }));
+        let __static: Value<AssertsDtorCountAtExit> =
+            Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 1 }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(check_6.with(Value::clone).as_pointer())
         });

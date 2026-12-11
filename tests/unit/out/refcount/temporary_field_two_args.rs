@@ -50,18 +50,22 @@ pub fn make_0(__return: Ptr<Outer>) {
     {
         Constructor::constructor(
             (field_ptr!(__return.clone(), values)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                3,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
         );
         {
             Constructor::constructor(
                 (field_ptr!(field_ptr!(__return.clone(), inner), values)),
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
+                (((Rc::new(RefCell::new(CxxInitializerList::new(
+                    (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay(),
+                    3,
+                ))))
+                .as_pointer())
+                .bind_parameter_object(),),
             );
         };
     };
@@ -78,22 +82,16 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             ({
                 two_1(
-                    (match {
-                        ({ make_0(__tmp_1.as_pointer()) });
-                        __tmp_1.as_pointer()
-                    } {
+                    (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
                         __tmp_0 => field_ptr!(__tmp_0, values),
                     }),
-                    (match {
-                        ({ make_0(__tmp_3.as_pointer()) });
-                        __tmp_3.as_pointer()
-                    } {
+                    (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
                         __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
                     }),
                 )

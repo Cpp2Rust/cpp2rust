@@ -40,7 +40,6 @@ impl Destructible for S {
 #[derive(Conversions)]
 #[conversions(copy)]
 pub struct Defaulted {
-    #[destroy]
     pub s: S,
 }
 #[repr(C)]
@@ -61,7 +60,6 @@ pub struct Defaulted {
 #[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct Middle {
-    #[destroy]
     pub s: S,
 }
 #[repr(C)]
@@ -82,7 +80,6 @@ pub struct Middle {
 #[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct Outer {
-    #[destroy]
     pub m: Middle,
 }
 #[repr(C)]
@@ -103,7 +100,6 @@ pub struct Outer {
 #[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct ArrayMember {
-    #[destroy]
     pub items: [S; 3],
 }
 #[repr(C)]
@@ -218,13 +214,10 @@ impl Destructible for Tagged {
 #[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct Ordered {
-    #[destroy]
     pub first: Tagged,
     pub dummy1: i32,
-    #[destroy]
     pub second: Tagged,
     pub dummy2: i32,
-    #[destroy]
     pub third: Tagged,
 }
 pub fn main() {
