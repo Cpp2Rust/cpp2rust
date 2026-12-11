@@ -713,6 +713,8 @@ bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
 
 bool IsCpp17Allocator(const clang::CXXRecordDecl *decl);
 
+void InstantiateAllocatorMembers(clang::Sema &sema, clang::CXXRecordDecl *decl);
+
 clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
                                        llvm::StringRef name);
 
@@ -744,7 +746,7 @@ GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
 // The value that a transparent union argument is initialized with, or expr.
 clang::Expr *IgnoreTransparentUnion(clang::Expr *expr);
 
-bool IsSizeType(clang::ASTContext &ctx, clang::QualType type);
+bool IsTypedefMappedType(clang::ASTContext &ctx, clang::QualType type);
 
 std::optional<clang::QualType> GetOperandImplicitConversionTarget(
     clang::ASTContext &ctx, const clang::BinaryOperator *op,

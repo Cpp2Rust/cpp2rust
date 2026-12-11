@@ -62,6 +62,7 @@ public:
         IsConvertibleCXXRecordDecl(decl) &&
         (decl->isStruct() || decl->isClass()) && !decl->isAbstract()) {
       DefineImplicitMembers(sema_, decl);
+      InstantiateAllocatorMembers(sema_, decl);
       const auto &operators = GetRecordOperators(sema_, decl);
       TraverseOperators(operators.self);
       for (const auto &other : operators.others) {

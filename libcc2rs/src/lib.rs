@@ -62,13 +62,6 @@ pub use constructor::{
     ValueInitializationUnsafe,
 };
 
-mod allocator;
-pub use allocator::{
-    AllocationResult, AllocatorsEqual, AllocatorsEqualUnsafe, Cpp17Allocator, Cpp17AllocatorUnsafe,
-    PropagateCopyAssignment, PropagateCopyAssignmentUnsafe, PropagateMoveAssignment,
-    PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe,
-};
-
 mod type_traits;
 pub use type_traits::{
     BoolConstant, Conditional, Conjunction, Disjunction, FalseType, IsCopyConstructible,
@@ -177,6 +170,8 @@ pub mod unsafe_model {
     pub use crate::AdditionAssignmentUnsafe as AdditionAssignment;
     pub use crate::AdditionUnsafe as Addition;
     pub use crate::AddressOfUnsafe as AddressOf;
+    pub use crate::AllocateHintUnsafe as AllocateHint;
+    pub use crate::AllocatorTraitsUnsafe as AllocatorTraits;
     pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
     pub use crate::ArgumentUnsafe as Argument;
     pub use crate::ArgumentsUnsafe as Arguments;
@@ -206,6 +201,9 @@ pub mod unsafe_model {
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;
+    pub use crate::Cpp17AllocatorAllocateHintUnsafe as Cpp17AllocatorAllocateHint;
+    pub use crate::Cpp17AllocatorMaxSizeUnsafe as Cpp17AllocatorMaxSize;
+    pub use crate::Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe as Cpp17AllocatorSelectOnContainerCopyConstruction;
     pub use crate::Cpp17AllocatorUnsafe as Cpp17Allocator;
     pub use crate::Cpp17CopyInsertableUnsafe as Cpp17CopyInsertable;
     pub use crate::Cpp17EqualityComparableUnsafe as Cpp17EqualityComparable;
@@ -243,6 +241,7 @@ pub mod unsafe_model {
     pub use crate::LvalueRefUnsafe as LvalueRef;
     pub use crate::MapNodeUnsafe as MapNode;
     pub use crate::MapUnsafe as Map;
+    pub use crate::MaxSizeUnsafe as MaxSize;
     pub use crate::MemberwiseUnsafe as Memberwise;
     pub use crate::MovableUnsafe as Movable;
     pub use crate::MoveAssignableUnsafe as MoveAssignable;
@@ -269,6 +268,7 @@ pub mod unsafe_model {
     pub use crate::RightShiftAssignmentUnsafe as RightShiftAssignment;
     pub use crate::RightShiftUnsafe as RightShift;
     pub use crate::RvalueRefUnsafe as RvalueRef;
+    pub use crate::SelectOnContainerCopyConstructionUnsafe as SelectOnContainerCopyConstruction;
     pub use crate::SubscriptingUnsafe as Subscripting;
     pub use crate::SubtractionAssignmentUnsafe as SubtractionAssignment;
     pub use crate::SubtractionUnsafe as Subtraction;
