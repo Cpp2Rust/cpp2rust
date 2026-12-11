@@ -40,9 +40,9 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
         type PropagateOnContainerMoveAssignment = #move_assignment;
         type PropagateOnContainerSwap = #swap;
         type IsAlwaysEqual = #always_equal;
-    };
-    let max_size = quote! {
-        <#size_type>::MAX / (::std::mem::size_of::<#value_type>().max(1) as #size_type)
+        type HasAllocateHint = ::libcc2rs::FalseType;
+        type HasMaxSize = ::libcc2rs::FalseType;
+        type HasSelectOnContainerCopyConstruction = ::libcc2rs::FalseType;
     };
     if unsafe_model {
         quote! {
@@ -62,12 +62,6 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
                     n: #size_type,
                 ) {
                     unsafe { #name::deallocate(this.as_ptr(), p.as_ptr(), n) }
-                }
-
-                unsafe fn max_size(
-                    _this: ::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>,
-                ) -> #size_type {
-                    #max_size
                 }
             }
         }
@@ -89,10 +83,6 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
                     n: #size_type,
                 ) {
                     #name::deallocate(this.as_pointer(), p.as_pointer(), n)
-                }
-
-                fn max_size(_this: ::libcc2rs::LvalueRef<::libcc2rs::Const<Self>>) -> #size_type {
-                    #max_size
                 }
             }
         }
