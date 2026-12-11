@@ -10,7 +10,11 @@
 #include <clang/AST/Mangle.h>
 #include <clang/AST/StmtCXX.h>
 #include <clang/AST/Type.h>
+#if __has_include(<clang/Basic/BuiltinTraits.h>)
+#include <clang/Basic/BuiltinTraits.h>
+#else
 #include <clang/Basic/TypeTraits.h>
+#endif
 #include <clang/Sema/Ownership.h>
 #include <llvm/ADT/APSInt.h>
 #include <llvm/ADT/STLFunctionalExtras.h>

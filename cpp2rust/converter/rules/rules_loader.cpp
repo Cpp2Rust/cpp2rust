@@ -264,6 +264,11 @@ private:
   }
 
   void AddIterator(clang::QualType type, const clang::CXXRecordDecl *record) {
+    // Builtin records (e.g., __va_list_tag) are not iterators and have no
+    // location to instantiate std::iterator_traits at.
+    if (record->isImplicit()) {
+      return;
+    }
     auto *traits =
         RuleDecls::IteratorTraits(sema_, type, record->getLocation());
     if (!traits) {

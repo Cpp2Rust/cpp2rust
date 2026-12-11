@@ -708,7 +708,7 @@ unsafe fn f153<
 
 unsafe fn f154<
     T1: Cpp17Erasable<T2> + ZeroInitialization,
-    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + Destructible,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Destructible,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
