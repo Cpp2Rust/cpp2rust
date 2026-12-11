@@ -27,15 +27,15 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut (i32, i32) {
-        return Cpp17Allocator::allocate(
-            (&mut { ZeroInitialization::zero_init() }).bind_lvalue(),
+        return <CxxAllocator<(i32, i32)> as Cpp17Allocator>::allocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
             n,
         )
         .as_ptr();
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut (i32, i32), mut n: usize) {
-        Cpp17Allocator::deallocate(
-            (&mut { ZeroInitialization::zero_init() }).bind_lvalue(),
+        <CxxAllocator<(i32, i32)> as Cpp17Allocator>::deallocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
             Pointer::bind(p),
             n,
         );
@@ -101,15 +101,15 @@ pub unsafe fn test_1() {
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 impl p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut (i32, i32) {
-        return Cpp17Allocator::allocate(
-            (&mut { ZeroInitialization::zero_init() }).bind_lvalue(),
+        return <CxxAllocator<(i32, i32)> as Cpp17Allocator>::allocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
             n,
         )
         .as_ptr();
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut (i32, i32), mut n: usize) {
-        Cpp17Allocator::deallocate(
-            (&mut { ZeroInitialization::zero_init() }).bind_lvalue(),
+        <CxxAllocator<(i32, i32)> as Cpp17Allocator>::deallocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
             Pointer::bind(p),
             n,
         );

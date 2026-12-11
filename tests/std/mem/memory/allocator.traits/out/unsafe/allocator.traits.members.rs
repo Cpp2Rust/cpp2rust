@@ -16,10 +16,18 @@ use std::rc::Rc;
 pub struct p8_max_size_default_Alloc_int_ {}
 impl p8_max_size_default_Alloc_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
-        return <std_allocator_int_>::default().allocate(n);
+        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            n,
+        )
+        .as_ptr();
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
-        <std_allocator_int_>::default().deallocate(p, n);
+        <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            Pointer::bind(p),
+            n,
+        );
     }
 }
 pub unsafe fn test_0() {
@@ -51,10 +59,18 @@ impl p9_select_on_container_copy_construction_default_Alloc_int_ {
         (&raw mut (*this).id).write(id);
     }
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
-        return <std_allocator_int_>::default().allocate(n);
+        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            n,
+        )
+        .as_ptr();
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
-        <std_allocator_int_>::default().deallocate(p, n);
+        <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
+            (&mut { CxxAllocator::zero_init() }).bind_lvalue(),
+            Pointer::bind(p),
+            n,
+        );
     }
 }
 impl Default for p9_select_on_container_copy_construction_default_Alloc_int_ {

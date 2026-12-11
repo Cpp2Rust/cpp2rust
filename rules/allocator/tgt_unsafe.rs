@@ -4,13 +4,13 @@
 use libcc2rs::unsafe_model::*;
 
 unsafe fn t1<T1>() -> CxxAllocator<T1> {
-    ZeroInitialization::zero_init()
+    CxxAllocator::zero_init()
 }
 
 unsafe fn f1<T1: ZeroInitialization>(a0: LvalueRef<CxxAllocator<T1>>, a1: usize) -> *mut T1 {
-    Cpp17Allocator::allocate(a0, a1).as_ptr()
+    <CxxAllocator<T1> as Cpp17Allocator>::allocate(a0, a1).as_ptr()
 }
 
 unsafe fn f2<T1: ZeroInitialization>(a0: LvalueRef<CxxAllocator<T1>>, a1: *mut T1, a2: usize) {
-    Cpp17Allocator::deallocate(a0, Pointer::bind(a1), a2)
+    <CxxAllocator<T1> as Cpp17Allocator>::deallocate(a0, Pointer::bind(a1), a2)
 }

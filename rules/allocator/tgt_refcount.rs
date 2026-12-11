@@ -8,9 +8,9 @@ fn t1<T1>() -> CxxAllocator<T1> {
 }
 
 fn f1<T1: ZeroInitialization + ByteRepr>(a0: LvalueRef<CxxAllocator<T1>>, a1: usize) -> Ptr<T1> {
-    Cpp17Allocator::allocate(a0, a1).as_pointer()
+    <CxxAllocator<T1> as Cpp17Allocator>::allocate(a0, a1).as_pointer()
 }
 
 fn f2<T1: ZeroInitialization + ByteRepr>(a0: LvalueRef<CxxAllocator<T1>>, a1: Ptr<T1>, a2: usize) {
-    Cpp17Allocator::deallocate(a0, Pointer::bind(a1), a2)
+    <CxxAllocator<T1> as Cpp17Allocator>::deallocate(a0, Pointer::bind(a1), a2)
 }

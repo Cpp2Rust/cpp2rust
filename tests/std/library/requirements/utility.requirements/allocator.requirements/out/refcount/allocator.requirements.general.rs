@@ -27,14 +27,14 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
     pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
-        return Cpp17Allocator::allocate(
+        return <CxxAllocator<(Value<i32>, Value<i32>)> as Cpp17Allocator>::allocate(
             (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
             n,
         )
         .as_pointer();
     }
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<(Value<i32>, Value<i32>)>, mut n: usize) {
-        Cpp17Allocator::deallocate(
+        <CxxAllocator<(Value<i32>, Value<i32>)> as Cpp17Allocator>::deallocate(
             (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
             Pointer::bind((p).clone()),
             n,
@@ -88,14 +88,14 @@ pub fn test_1() {
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 impl p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
     pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
-        return Cpp17Allocator::allocate(
+        return <CxxAllocator<(Value<i32>, Value<i32>)> as Cpp17Allocator>::allocate(
             (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
             n,
         )
         .as_pointer();
     }
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<(Value<i32>, Value<i32>)>, mut n: usize) {
-        Cpp17Allocator::deallocate(
+        <CxxAllocator<(Value<i32>, Value<i32>)> as Cpp17Allocator>::deallocate(
             (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
             Pointer::bind((p).clone()),
             n,

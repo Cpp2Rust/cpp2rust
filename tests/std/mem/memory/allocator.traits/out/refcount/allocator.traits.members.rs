@@ -15,10 +15,18 @@ use std::rc::{Rc, Weak};
 pub struct p8_max_size_default_Alloc_int_ {}
 impl p8_max_size_default_Alloc_int_ {
     pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
-        return ({ <std_allocator_int_>::default().allocate(n) });
+        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
+            n,
+        )
+        .as_pointer();
     }
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
-        ({ <std_allocator_int_>::default().deallocate((p).clone(), n) });
+        <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
+            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
+            Pointer::bind((p).clone()),
+            n,
+        );
     }
 }
 pub fn test_0() {
@@ -52,10 +60,18 @@ impl p9_select_on_container_copy_construction_default_Alloc_int_ {
         field!(this, id).write(id);
     }
     pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
-        return ({ <std_allocator_int_>::default().allocate(n) });
+        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
+            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
+            n,
+        )
+        .as_pointer();
     }
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
-        ({ <std_allocator_int_>::default().deallocate((p).clone(), n) });
+        <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
+            (Rc::new(RefCell::new(CxxAllocator::zero_init())).as_pointer()).bind_lvalue(),
+            Pointer::bind((p).clone()),
+            n,
+        );
     }
 }
 impl Default for p9_select_on_container_copy_construction_default_Alloc_int_ {
