@@ -2486,7 +2486,7 @@ static clang::ExprResult BuildOperatorExpr(clang::Sema &sema,
   llvm_unreachable("unknown operator form");
 }
 
-clang::Expr *BuildInTranslationUnit(
+static clang::Expr *BuildInTranslationUnit(
     clang::Sema &sema,
     llvm::function_ref<clang::ExprResult(clang::Scope *)> build) {
   TranslationUnitScope tu_scope(sema);
