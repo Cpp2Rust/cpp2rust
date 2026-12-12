@@ -31,10 +31,8 @@ unsafe fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
                     (&__tmp_1).bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                    Indirection::indirection((&__it).bind_lvalue_const()),
                     (&(*__tmp_2)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -47,7 +45,10 @@ unsafe fn main_0() -> i32 {
         (&mut it).bind_lvalue_const(),
         (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
     ));
-    assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
+    assert!(
+        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
+            == (7))
+    );
     {
         let mut __tmp_4 = { CxxVector::begin((&mut v).bind_lvalue()) };
         let mut __n: isize = 0;

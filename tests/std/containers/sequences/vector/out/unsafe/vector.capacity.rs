@@ -75,7 +75,8 @@ pub unsafe fn test_1() {
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
             let f: *const p18_copy_insertable_only_Fixed =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
+                    as *mut p18_copy_insertable_only_Fixed));
             assert!((((*f).v) == (1)));
         }
     }

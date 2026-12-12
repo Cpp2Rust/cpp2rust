@@ -161,56 +161,62 @@ where
 }
 
 macro_rules! impl_less_than_comparable {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::LessThanComparable for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::LessThanComparable<$ty, $l, $r> for $ty
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
             type Result = bool;
 
-            fn less(
-                __return: $crate::Ptr<bool>,
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) {
-                __return.write(<Self as $crate::LessThanComparable>::is_less(a, b));
+            fn less(__return: $crate::Ptr<bool>, a: $l, b: $r) {
+                __return.write(<Self as $crate::LessThanComparable<$ty, $l, $r>>::is_less(a, b));
             }
 
-            fn is_less(
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) -> bool {
+            fn is_less(a: $l, b: $r) -> bool {
                 a.as_pointer().with(|a| b.as_pointer().with(|b| a < b))
             }
         }
+        impl_less_than_comparable!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl_less_than_comparable!(@refs [$($param),*] $ty;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$crate::Const<$ty>>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$crate::Const<$ty>>;);
     )*};
 }
 
 macro_rules! impl_less_than_comparable_unsafe {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::LessThanComparableUnsafe for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::LessThanComparableUnsafe<$ty, $l, $r> for $ty
         where
             $ty: PartialOrd,
         {
             type Result = bool;
 
-            unsafe fn less(
-                __return: *mut bool,
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) {
+            unsafe fn less(__return: *mut bool, a: $l, b: $r) {
                 unsafe {
-                    __return.write(<Self as $crate::LessThanComparableUnsafe>::is_less(a, b));
+                    __return.write(
+                        <Self as $crate::LessThanComparableUnsafe<$ty, $l, $r>>::is_less(a, b),
+                    );
                 }
             }
 
-            unsafe fn is_less(
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) -> bool {
-                unsafe { *a.as_const_ptr() < *b.as_const_ptr() }
+            unsafe fn is_less(a: $l, b: $r) -> bool {
+                unsafe { *(a.as_ptr() as *const $ty) < *(b.as_ptr() as *const $ty) }
             }
         }
+        impl_less_than_comparable_unsafe!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl_less_than_comparable_unsafe!(@refs [$($param),*] $ty;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;);
     )*};
 }
 
@@ -412,28 +418,32 @@ impl<A: LessThanComparableUnsafe, B: LessThanComparableUnsafe> LessThanComparabl
 }
 
 macro_rules! impl_cpp17_equality_comparable {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::Cpp17EqualityComparable for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::Cpp17EqualityComparable<$ty, $l, $r> for $ty
         where
             $ty: PartialEq + $crate::ByteRepr,
         {
             type EqualResult = bool;
 
-            fn equal(
-                __return: $crate::Ptr<bool>,
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) {
-                __return.write(<Self as $crate::Cpp17EqualityComparable>::is_equal(a, b));
+            fn equal(__return: $crate::Ptr<bool>, a: $l, b: $r) {
+                __return.write(
+                    <Self as $crate::Cpp17EqualityComparable<$ty, $l, $r>>::is_equal(a, b),
+                );
             }
 
-            fn is_equal(
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) -> bool {
+            fn is_equal(a: $l, b: $r) -> bool {
                 a.as_pointer().with(|a| b.as_pointer().with(|b| a == b))
             }
         }
+        impl_cpp17_equality_comparable!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl_cpp17_equality_comparable!(@refs [$($param $(: $bound)?),*] $ty;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$crate::Const<$ty>>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$crate::Const<$ty>>;);
     )*};
 }
 
@@ -464,30 +474,34 @@ macro_rules! impl_not_equal_comparable {
 }
 
 macro_rules! impl_cpp17_equality_comparable_unsafe {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::Cpp17EqualityComparableUnsafe for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::Cpp17EqualityComparableUnsafe<$ty, $l, $r> for $ty
         where
             $ty: PartialEq,
         {
             type EqualResult = bool;
 
-            unsafe fn equal(
-                __return: *mut bool,
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) {
+            unsafe fn equal(__return: *mut bool, a: $l, b: $r) {
                 unsafe {
-                    __return.write(<Self as $crate::Cpp17EqualityComparableUnsafe>::is_equal(a, b));
+                    __return.write(
+                        <Self as $crate::Cpp17EqualityComparableUnsafe<$ty, $l, $r>>::is_equal(a, b),
+                    );
                 }
             }
 
-            unsafe fn is_equal(
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) -> bool {
-                unsafe { *a.as_const_ptr() == *b.as_const_ptr() }
+            unsafe fn is_equal(a: $l, b: $r) -> bool {
+                unsafe { *(a.as_ptr() as *const $ty) == *(b.as_ptr() as *const $ty) }
             }
         }
+        impl_cpp17_equality_comparable_unsafe!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl_cpp17_equality_comparable_unsafe!(@refs [$($param $(: $bound)?),*] $ty;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;);
     )*};
 }
 

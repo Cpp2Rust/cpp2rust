@@ -610,10 +610,8 @@ fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                ) && !<Bag as Cpp17EqualityComparable<_, _>>::is_equal(
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     bags.decay().offset(1).clone().bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -667,13 +665,9 @@ fn main_0() -> i32 {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) {
-                        if LessThanComparable::is_less(
-                            Indirection::indirection(__best.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
+                        if <Bag>::is_less(
+                            Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         ) {
                             CopyAssignable::copy_assign(
                                 __best.as_pointer(),
@@ -915,14 +909,14 @@ fn main_0() -> i32 {
     );
     return copies_0.with(|rc| *rc.borrow());
 }
-impl Cpp17EqualityComparable<Bag> for Bag {
+impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_4((a).clone(), (b).clone()) }));
     }
-    fn is_equal(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    fn is_equal(a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) -> bool {
         let a = a.as_pointer();
         let b = b.as_pointer();
         {

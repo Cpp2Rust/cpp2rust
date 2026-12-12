@@ -156,7 +156,10 @@ unsafe fn main_0() -> i32 {
         )
     );
     assert!(
-        (((*Indirection::indirection((&mut const_it4).bind_lvalue_const()).as_ptr()).1) == (6_u32))
+        (((*((Indirection::indirection((&mut const_it4).bind_lvalue_const())).as_ptr()
+            as *const (i16, u32)))
+            .1)
+            == (6_u32))
     );
     let r: *mut Map<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
@@ -290,7 +293,8 @@ unsafe fn main_0() -> i32 {
     {
         'loop_: for __begin1 in Iterator::new(m2.begin(), m2.end()) {
             let pair: *mut (i32, bool) =
-                &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &mut (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (i32, bool)));
             assert!((((*pair).0) > (last)));
             assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
             last = (*pair).0;

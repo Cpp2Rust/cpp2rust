@@ -483,7 +483,7 @@ pub fn push_addresses_19(mut dest: Ptr<CxxVector<Ptr<Chunk>>>, chunks: Ptr<CxxVe
             CxxVector::end(((chunks).clone()).bind_lvalue()),
         ) {
             let chunk: Ptr<Chunk> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             CxxVector::push_back_rvalue(
                 ((dest).clone()).bind_lvalue(),
                 ((Rc::new(RefCell::new((chunk).clone()))).as_pointer()).bind_rvalue(),

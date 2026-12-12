@@ -555,6 +555,9 @@ private:
 
   void AppendTypes(const TranslationRule::BoundArg &arg,
                    std::vector<clang::QualType> &types) {
+    if (arg.kind == TranslationRule::BoundArg::Kind::kAssoc) {
+      return;
+    }
     if (arg.kind == TranslationRule::BoundArg::Kind::kTuple) {
       for (const auto &elem : arg.args) {
         types.push_back(Type(elem));

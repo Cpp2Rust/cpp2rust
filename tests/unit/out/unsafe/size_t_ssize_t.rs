@@ -317,10 +317,8 @@ pub unsafe fn size_t_in_rules_3() {
             while NotEqualComparable::is_not_equal(
                 (&__it).bind_lvalue_const(),
                 (&__tmp_12).bind_lvalue_const(),
-            ) && !Cpp17EqualityComparable::is_equal(
-                Indirection::indirection((&__it).bind_lvalue_const())
-                    .as_ptr()
-                    .bind_lvalue_const(),
+            ) && !<u64 as Cpp17EqualityComparable<_, _>>::is_equal(
+                Indirection::indirection((&__it).bind_lvalue_const()),
                 (&(k as u64)).bind_lvalue_const(),
             ) {
                 PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -340,7 +338,10 @@ pub unsafe fn size_t_in_rules_3() {
             (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
         )
     });
-    assert!(((*Indirection::indirection((&mut ci).bind_lvalue_const()).as_ptr()) == (9_u64)));
+    assert!(
+        ((*((Indirection::indirection((&mut ci).bind_lvalue_const())).as_ptr() as *const u64))
+            == (9_u64))
+    );
 }
 pub fn main() {
     unsafe {

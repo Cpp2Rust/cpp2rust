@@ -104,7 +104,13 @@ unsafe fn main_0() -> i32 {
     test_1();
     return 0;
 }
-impl Cpp17EqualityComparable<p1_erase_records_Item> for p1_erase_records_Item {
+impl
+    Cpp17EqualityComparable<
+        p1_erase_records_Item,
+        LvalueRef<Const<p1_erase_records_Item>>,
+        LvalueRef<Const<p1_erase_records_Item>>,
+    > for p1_erase_records_Item
+{
     type EqualResult = bool;
     unsafe fn equal(
         __return: *mut bool,

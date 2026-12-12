@@ -44,14 +44,14 @@ fn main_0() -> i32 {
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
             let v2: Ptr<CxxVector<i32>> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             {
                 'loop_: for __begin2 in Iterator::new(
                     CxxVector::begin(((v2).clone()).bind_lvalue()),
                     CxxVector::end(((v2).clone()).bind_lvalue()),
                 ) {
                     let i: Ptr<i32> =
-                        Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
+                        (Indirection::indirection(((__begin2).clone()).bind_lvalue_const()))
                             .as_pointer();
                     i.with_mut(|__v| {
                         __v.prefix_inc();
@@ -66,14 +66,14 @@ fn main_0() -> i32 {
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
             let v2: Ptr<CxxVector<i32>> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             {
                 'loop_: for __begin2 in Iterator::new(
                     CxxVector::begin(((v2).clone()).bind_lvalue()),
                     CxxVector::end(((v2).clone()).bind_lvalue()),
                 ) {
                     let mut i: i32 =
-                        (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
+                        ((Indirection::indirection(((__begin2).clone()).bind_lvalue_const()))
                             .as_pointer()
                             .read());
                     printf!(b"%d\n", (i + 3));
@@ -89,7 +89,7 @@ fn main_0() -> i32 {
             object!(v2, (CxxVector<i32>), |v2| {
                 CopyConstructible::copy_constructor(
                     (v2.clone()),
-                    (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                    ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
                         .as_pointer())
                     .bind_lvalue_const(),
                 )
@@ -100,7 +100,7 @@ fn main_0() -> i32 {
                     CxxVector::end((v2.as_pointer()).bind_lvalue()),
                 ) {
                     let mut i: i32 =
-                        (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
+                        ((Indirection::indirection(((__begin2).clone()).bind_lvalue_const()))
                             .as_pointer()
                             .read());
                     printf!(b"%d\n", i);

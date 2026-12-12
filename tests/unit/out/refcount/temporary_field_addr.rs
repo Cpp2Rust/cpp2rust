@@ -86,7 +86,7 @@ pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
             CxxVector::end_const(((values).clone()).bind_lvalue_const()),
         ) {
             let mut value: i32 =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             total += value;

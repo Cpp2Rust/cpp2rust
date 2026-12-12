@@ -65,10 +65,8 @@ unsafe fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
                     (&__tmp_0).bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                    Indirection::indirection((&__it).bind_lvalue_const()),
                     (&(*__tmp_1)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -106,10 +104,8 @@ unsafe fn main_0() -> i32 {
                             while NotEqualComparable::is_not_equal(
                                 (&__it).bind_lvalue_const(),
                                 (&__tmp_4).bind_lvalue_const(),
-                            ) && !Cpp17EqualityComparable::is_equal(
-                                Indirection::indirection((&__it).bind_lvalue_const())
-                                    .as_ptr()
-                                    .bind_lvalue_const(),
+                            ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                                Indirection::indirection((&__it).bind_lvalue_const()),
                                 (&(*__tmp_5)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -153,10 +149,8 @@ unsafe fn main_0() -> i32 {
                         while NotEqualComparable::is_not_equal(
                             (&__it).bind_lvalue_const(),
                             (&__tmp_7).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                        ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
                             (&(*__tmp_8)).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -199,10 +193,8 @@ unsafe fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         (&__it).bind_lvalue_const(),
                         (&__tmp_11).bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection((&__it).bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
+                    ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                        Indirection::indirection((&__it).bind_lvalue_const()),
                         (&(*__tmp_12)).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -248,10 +240,8 @@ unsafe fn main_0() -> i32 {
                         while NotEqualComparable::is_not_equal(
                             (&__it).bind_lvalue_const(),
                             (&__tmp_14).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                        ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
                             (&(*__tmp_15)).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -294,10 +284,8 @@ unsafe fn main_0() -> i32 {
                         while NotEqualComparable::is_not_equal(
                             (&__it).bind_lvalue_const(),
                             (&__tmp_18).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                        ) && !<P as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
                             (&(*__tmp_19)).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -320,15 +308,15 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-impl Cpp17EqualityComparable<P> for P {
+impl Cpp17EqualityComparable<P, LvalueRef<P>, LvalueRef<Const<P>>> for P {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<P>>, b: LvalueRef<Const<P>>) {
-        let a = (a.as_ptr() as *const P);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<P>, b: LvalueRef<Const<P>>) {
+        let a = (a.as_ptr() as *mut P);
         let b = (b.as_ptr() as *const P);
         __return.write(P::operator_eq(&raw const (*a), b));
     }
-    unsafe fn is_equal(a: LvalueRef<Const<P>>, b: LvalueRef<Const<P>>) -> bool {
-        let a = (a.as_ptr() as *const P);
+    unsafe fn is_equal(a: LvalueRef<P>, b: LvalueRef<Const<P>>) -> bool {
+        let a = (a.as_ptr() as *mut P);
         let b = (b.as_ptr() as *const P);
         {
             temporary!(__tmp_21: bool = ZeroInitialization::zero_init());

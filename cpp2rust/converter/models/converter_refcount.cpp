@@ -3407,7 +3407,7 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
     // that they outlive the borrows, which end with the call.
     first[i] = uses[i].count && !uses[i].borrow_mut && uses[i].only_read &&
                (!BorrowsNothing(arg, borrowed) ||
-                (rule.return_type.is_pointer() && CreatesTemporary(arg))) &&
+                (rule.returnsPointer(expr) && CreatesTemporary(arg))) &&
                (arg->isPRValue() || rule.takesAddress(ctx_, expr, i, arg) ||
                 (arg->isLValue() && uses[i].only_moved));
     if (!first[i] && arg->HasSideEffects(ctx_)) {

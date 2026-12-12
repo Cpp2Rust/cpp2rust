@@ -458,10 +458,8 @@ pub fn size_t_in_rules_3() {
                         while NotEqualComparable::is_not_equal(
                             __it.as_pointer().bind_lvalue_const(),
                             __last.as_pointer().bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
+                        ) && !<u64 as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                             __tmp_16.as_pointer().clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -499,7 +497,7 @@ pub fn size_t_in_rules_3() {
         )
     });
     assert!(
-        ((Indirection::indirection((ci.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((ci.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 9_u64)

@@ -24,7 +24,7 @@ fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
             let c: Ptr<i8> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             c.with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
             let c: Ptr<i8> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             printf!(b"%c\n", ((c.read()) as i32));
         }
     }
@@ -45,7 +45,7 @@ fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.decay()),
             RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
-            let mut c: i8 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+            let mut c: i8 = ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
                 .as_pointer()
                 .read());
             printf!(b"%c\n", (c as i32));
@@ -68,7 +68,7 @@ fn main_0() -> i32 {
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
             let mut p: Ptr<i32> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             printf!(b"%d\n", (p.read()));

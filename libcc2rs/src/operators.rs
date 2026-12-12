@@ -380,12 +380,12 @@ impl<T: ByteRepr> SubtractionAssignment<isize> for Ptr<T> {
 }
 
 macro_rules! raw_pointer_operators {
-    ($($ptr:ty),*) => {$(
+    ($($ptr:ty => $pointee:ty),*) => {$(
         impl<T> IndirectionUnsafe for $ptr {
-            type IndirectionResult = LvalueRefUnsafe<T>;
+            type IndirectionResult = LvalueRefUnsafe<$pointee>;
 
             #[inline]
-            unsafe fn indirection(this: LvalueRefUnsafe<Const<$ptr>>) -> LvalueRefUnsafe<T> {
+            unsafe fn indirection(this: LvalueRefUnsafe<Const<$ptr>>) -> LvalueRefUnsafe<$pointee> {
                 LvalueRefUnsafe::bind(unsafe { *this.as_const_ptr() })
             }
         }
@@ -482,7 +482,7 @@ macro_rules! raw_pointer_operators {
     )*};
 }
 
-raw_pointer_operators!(*mut T, *const T);
+raw_pointer_operators!(*mut T => T, *const T => Const<T>);
 
 impl<T: ByteRepr> LogicalNot for Ptr<T> {
     type LogicalNotResult = bool;

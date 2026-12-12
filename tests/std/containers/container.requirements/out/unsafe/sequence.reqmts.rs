@@ -233,7 +233,9 @@ pub unsafe fn test_3() {
                     )
                 ))
                 .bind_lvalue_const()
-            )) && ((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (4))
+            )) && ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                as *mut i32))
+                == (4))
         )
     };
     assert!(

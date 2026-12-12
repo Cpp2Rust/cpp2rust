@@ -282,7 +282,7 @@ pub fn test_3() {
                     )
                 }))
                 .bind_lvalue_const()
-            )) && ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            )) && (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 4)

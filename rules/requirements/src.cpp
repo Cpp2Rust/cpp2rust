@@ -12,16 +12,20 @@ template <class Self, class To> To convert(Self &&from) {
 
 // [utility.arg.requirements] Table 28
 namespace Cpp17EqualityComparable {
-template <class Self, class U = Self>
-using EqualResult = decltype(*static_cast<const Self *>(nullptr) ==
-                             *static_cast<const U *>(nullptr));
+template <class Self, class U = Self, class L = const Self &,
+          class R = const U &>
+using EqualResult = decltype(static_cast<L (*)()>(nullptr)() ==
+                             static_cast<R (*)()>(nullptr)());
 
-template <class Self, class U = Self>
-auto equal(const Self &a, const U &b) -> decltype(a == b) {
+template <class Self, class U = Self, class L = const Self &,
+          class R = const U &>
+auto equal(L a, R b) -> decltype(a == b) {
   return a == b;
 }
 
-template <class Self, class U = Self> bool is_equal(const Self &a, const U &b) {
+template <class Self, class U = Self, class L = const Self &,
+          class R = const U &>
+bool is_equal(L a, R b) {
   return ConvertibleTo::convert<decltype(a == b), bool>(a == b);
 }
 } // namespace Cpp17EqualityComparable

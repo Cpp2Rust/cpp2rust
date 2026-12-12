@@ -7503,8 +7503,14 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
                                    ? *operand
                                    : tgt_ir->body,
                                bindings, expr, all_args, ctx);
-    if (tgt_ir->multi_statement && (!let_block || place)) {
+    if (tgt_ir->multi_statement &&
+        (!let_block || place || tgt_ir->returnsMarker(expr))) {
       result = '{' + result + '}';
+    }
+    if (tgt_ir->returnsMarker(expr)) {
+      result = GetReferredObjectPointer(
+          std::format("({})", result),
+          ctx_.getLValueReferenceType(expr->getType()));
     }
   }
 
@@ -7523,7 +7529,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   // A pointer that the rule returns doesn't need the borrows of its arguments,
   // e.g., of the map that std::map::operator[] inserts into, which end with
   // the block, unless it may point to a temporary, which would end too.
-  if (borrows_ && tgt_ir->return_type.is_pointer() &&
+  if (borrows_ && tgt_ir->returnsPointer(expr) &&
       llvm::none_of(all_args,
                     [&](clang::Expr *arg) { return CreatesTemporary(arg); })) {
     result = std::format("({{ {} }})", result);
@@ -7565,7 +7571,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   }
   if (auto referred = RuleRegistry::GetReferenceReturnedByReference(expr);
       !referred.isNull() && IsReferenceToObject(referred) &&
-      tgt_ir->return_type.is_pointer()) {
+      tgt_ir->returnsPointer(expr)) {
     result = CollapseReference(result, referred, place);
   }
   return result;

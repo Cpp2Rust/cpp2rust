@@ -38,7 +38,7 @@ unsafe fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable>(a0: T1, a1
 
 unsafe fn f2<
     T1: CppInputIterator<T3>,
-    T2: CppIterator<T4>,
+    T2: CppIterator<T4> + Indirection<IndirectionResult = LvalueRef<T4>>,
     T3: ZeroInitialization,
     T4: AssignableFrom<<T1 as Indirection>::IndirectionResult>,
 >(
@@ -62,17 +62,19 @@ unsafe fn f2<
     __out
 }
 
-unsafe fn f3<T1: CppInputIterator<T3>, T2: ZeroInitialization, T3: Cpp17EqualityComparable<T2>>(
+unsafe fn f3<
+    T1: CppInputIterator<T3>,
+    T2: ZeroInitialization,
+    T3: Cpp17EqualityComparable<T2, <T1 as Indirection>::IndirectionResult>,
+>(
     a0: T1,
     a1: T1,
     a2: T2,
 ) -> T1 {
     let mut __it = a0;
     while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const())
-        && !Cpp17EqualityComparable::is_equal(
-            Indirection::indirection((&__it).bind_lvalue_const())
-                .as_ptr()
-                .bind_lvalue_const(),
+        && !T3::is_equal(
+            Indirection::indirection((&__it).bind_lvalue_const()),
             (&a2).bind_lvalue_const(),
         )
     {
@@ -115,7 +117,17 @@ where
     }
 }
 
-unsafe fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
+unsafe fn f8<
+    T1: CppInputIterator<T2>,
+    T2: LessThanComparable<
+            T2,
+            <T1 as Indirection>::IndirectionResult,
+            <T1 as Indirection>::IndirectionResult,
+        >,
+>(
+    a0: T1,
+    a1: T1,
+) -> T1 {
     let mut __best = copy_constructed(&raw const a0);
     if NotEqualComparable::is_not_equal((&a0).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         let mut __it = a0;
@@ -124,13 +136,9 @@ unsafe fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -
             (&__it).bind_lvalue_const(),
             (&a1).bind_lvalue_const(),
         ) {
-            if LessThanComparable::is_less(
-                Indirection::indirection((&__best).bind_lvalue_const())
-                    .as_ptr()
-                    .bind_lvalue_const(),
-                Indirection::indirection((&__it).bind_lvalue_const())
-                    .as_ptr()
-                    .bind_lvalue_const(),
+            if T2::is_less(
+                Indirection::indirection((&__best).bind_lvalue_const()),
+                Indirection::indirection((&__it).bind_lvalue_const()),
             ) {
                 CopyAssignable::copy_assign(&raw mut __best, (&raw const __it).bind_lvalue_const());
             }
@@ -144,7 +152,10 @@ unsafe fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
     Swappable::swap(a0, a1)
 }
 
-unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(
+unsafe fn f10<
+    T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>,
+    T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>> + AssignableFrom<LvalueRef<T2>>,
+>(
     a0: T1,
     a1: T1,
 ) -> T1 {
@@ -158,17 +169,15 @@ unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>
             (&__it).bind_lvalue_const(),
             (&a1).bind_lvalue_const(),
         ) {
-            if !Cpp17EqualityComparable::is_equal(
-                Indirection::indirection((&__write).bind_lvalue_const())
-                    .as_ptr()
-                    .bind_lvalue_const(),
-                Indirection::indirection((&__it).bind_lvalue_const())
-                    .as_ptr()
-                    .bind_lvalue_const(),
+            if !T2::is_equal(
+                Indirection::indirection((&__write).bind_lvalue_const()),
+                Indirection::indirection((&__it).bind_lvalue_const()),
             ) {
                 PrefixIncrement::prefix_increment((&raw mut __write).bind_lvalue());
-                *Indirection::indirection((&__write).bind_lvalue_const()).as_ptr() =
-                    (*Indirection::indirection((&__it).bind_lvalue_const()).as_ptr()).clone();
+                T2::assign_from(
+                    Indirection::indirection((&__write).bind_lvalue_const()),
+                    Indirection::indirection((&__it).bind_lvalue_const()),
+                );
             }
             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
         }
@@ -178,7 +187,7 @@ unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>
 }
 
 unsafe fn f12<
-    T1: CppInputIterator<T3>,
+    T1: CppInputIterator<T3> + Indirection<IndirectionResult = LvalueRef<T3>>,
     T2: ZeroInitialization,
     T3: AssignableFrom<LvalueRef<Const<T2>>>,
 >(
@@ -200,12 +209,20 @@ unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
     a0: T1,
     a1: T1,
     a2: *mut ::std::fs::File,
-) -> *mut ::std::fs::File {
+) -> *mut ::std::fs::File
+where
+    libc::c_char: ConstructibleFrom<(<T1 as Indirection>::IndirectionResult,)>,
+{
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
     while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
-        __bytes.push(*Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() as u8);
+        let mut __c: libc::c_char = 0;
+        <libc::c_char as ConstructibleFrom<_>>::construct(
+            &raw mut __c,
+            (Indirection::indirection((&__it).bind_lvalue_const()),),
+        );
+        __bytes.push(__c as u8);
         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
     }
     __out.write_all(&__bytes);

@@ -592,10 +592,8 @@ unsafe fn main_0() -> i32 {
             while NotEqualComparable::is_not_equal(
                 (&__it).bind_lvalue_const(),
                 (&__tmp_7).bind_lvalue_const(),
-            ) && !Cpp17EqualityComparable::is_equal(
-                Indirection::indirection((&__it).bind_lvalue_const())
-                    .as_ptr()
-                    .bind_lvalue_const(),
+            ) && !<RefInt as Cpp17EqualityComparable<_, _>>::is_equal(
+                Indirection::indirection((&__it).bind_lvalue_const()),
                 (&ri2).bind_lvalue_const(),
             ) {
                 PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -605,21 +603,21 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-impl Cpp17EqualityComparable<RefInt> for RefInt {
+impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>> for RefInt {
     type EqualResult = LvalueRef<RefBool>;
     unsafe fn equal(
         __return: *mut LvalueRef<RefBool>,
-        a: LvalueRef<Const<RefInt>>,
+        a: LvalueRef<RefInt>,
         b: LvalueRef<Const<RefInt>>,
     ) {
-        let a = (a.as_ptr() as *const RefInt);
+        let a = (a.as_ptr() as *mut RefInt);
         let b = (b.as_ptr() as *const RefInt);
         __return.write(LvalueRef::bind(
             &mut (*RefInt::operator_eq(&raw const (*a), b)),
         ));
     }
-    unsafe fn is_equal(a: LvalueRef<Const<RefInt>>, b: LvalueRef<Const<RefInt>>) -> bool {
-        let a = (a.as_ptr() as *const RefInt);
+    unsafe fn is_equal(a: LvalueRef<RefInt>, b: LvalueRef<Const<RefInt>>) -> bool {
+        let a = (a.as_ptr() as *mut RefInt);
         let b = (b.as_ptr() as *const RefInt);
         {
             let mut __v: bool = ZeroInitialization::zero_init();

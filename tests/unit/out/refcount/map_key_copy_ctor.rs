@@ -312,7 +312,7 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
         ) {
             let entry: Ptr<(Value<Key>, Value<i32>)> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             sum += ({ { (*(*entry.upgrade().deref()).0.borrow()).k } } * {
                 (*(*entry.upgrade().deref()).1.borrow())
             });

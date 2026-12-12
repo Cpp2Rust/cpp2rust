@@ -143,13 +143,9 @@ unsafe fn main_0() -> i32 {
                 (&__it).bind_lvalue_const(),
                 (&__tmp_3).bind_lvalue_const(),
             ) {
-                if LessThanComparable::is_less(
-                    Indirection::indirection((&__best).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
-                    Indirection::indirection((&__it).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                if <i32>::is_less(
+                    Indirection::indirection((&__best).bind_lvalue_const()),
+                    Indirection::indirection((&__it).bind_lvalue_const()),
                 ) {
                     CopyAssignable::copy_assign(
                         &raw mut __best,

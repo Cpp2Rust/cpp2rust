@@ -215,10 +215,8 @@ unsafe fn main_0() -> i32 {
                         while NotEqualComparable::is_not_equal(
                             (&__it).bind_lvalue_const(),
                             (&__tmp_3).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                        ) && !<Eq as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
                             (&two).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -240,10 +238,8 @@ unsafe fn main_0() -> i32 {
             while NotEqualComparable::is_not_equal(
                 (&__it).bind_lvalue_const(),
                 (&__tmp_5).bind_lvalue_const(),
-            ) && !Cpp17EqualityComparable::is_equal(
-                Indirection::indirection((&__it).bind_lvalue_const())
-                    .as_ptr()
-                    .bind_lvalue_const(),
+            ) && !<Eq as Cpp17EqualityComparable<_, _>>::is_equal(
+                Indirection::indirection((&__it).bind_lvalue_const()),
                 (&nine).bind_lvalue_const(),
             ) {
                 PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -311,10 +307,8 @@ unsafe fn main_0() -> i32 {
                         while NotEqualComparable::is_not_equal(
                             (&__it).bind_lvalue_const(),
                             (&__tmp_9).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                        ) && !<Cmp as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
                             (&three).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -383,10 +377,8 @@ unsafe fn main_0() -> i32 {
                         while NotEqualComparable::is_not_equal(
                             (&__it).bind_lvalue_const(),
                             (&__tmp_13).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                        ) && !<Free as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
                             (&ftwo).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -415,15 +407,15 @@ unsafe fn main_0() -> i32 {
     assert!(((*m.subscript_move((&mut (Lt { v: 2 })), || 0_i32)) == (20)));
     return 0;
 }
-impl Cpp17EqualityComparable<Eq> for Eq {
+impl Cpp17EqualityComparable<Eq, LvalueRef<Eq>, LvalueRef<Const<Eq>>> for Eq {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) {
-        let a = (a.as_ptr() as *const Eq);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Eq>, b: LvalueRef<Const<Eq>>) {
+        let a = (a.as_ptr() as *mut Eq);
         let b = (b.as_ptr() as *const Eq);
         __return.write(Eq::operator_eq(&raw const (*a), b));
     }
-    unsafe fn is_equal(a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) -> bool {
-        let a = (a.as_ptr() as *const Eq);
+    unsafe fn is_equal(a: LvalueRef<Eq>, b: LvalueRef<Const<Eq>>) -> bool {
+        let a = (a.as_ptr() as *mut Eq);
         let b = (b.as_ptr() as *const Eq);
         {
             temporary!(__tmp_15: bool = ZeroInitialization::zero_init());
@@ -441,15 +433,15 @@ impl Cpp17EqualityComparable<Eq> for Eq {
         }
     }
 }
-impl Cpp17EqualityComparable<Cmp> for Cmp {
+impl Cpp17EqualityComparable<Cmp, LvalueRef<Cmp>, LvalueRef<Const<Cmp>>> for Cmp {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) {
-        let a = (a.as_ptr() as *const Cmp);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Cmp>, b: LvalueRef<Const<Cmp>>) {
+        let a = (a.as_ptr() as *mut Cmp);
         let b = (b.as_ptr() as *const Cmp);
         __return.write(Cmp::operator_eq(&raw const (*a), b));
     }
-    unsafe fn is_equal(a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) -> bool {
-        let a = (a.as_ptr() as *const Cmp);
+    unsafe fn is_equal(a: LvalueRef<Cmp>, b: LvalueRef<Const<Cmp>>) -> bool {
+        let a = (a.as_ptr() as *mut Cmp);
         let b = (b.as_ptr() as *const Cmp);
         {
             temporary!(__tmp_16: bool = ZeroInitialization::zero_init());
@@ -467,10 +459,10 @@ impl Cpp17EqualityComparable<Cmp> for Cmp {
         }
     }
 }
-impl Cpp17EqualityComparable<Free> for Free {
+impl Cpp17EqualityComparable<Free, LvalueRef<Free>, LvalueRef<Const<Free>>> for Free {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) {
-        let a = (a.as_ptr() as *const Free);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Free>, b: LvalueRef<Const<Free>>) {
+        let a = (a.as_ptr() as *mut Free);
         let b = (b.as_ptr() as *const Free);
         __return.write(
             ({
@@ -479,8 +471,8 @@ impl Cpp17EqualityComparable<Free> for Free {
             }),
         );
     }
-    unsafe fn is_equal(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
-        let a = (a.as_ptr() as *const Free);
+    unsafe fn is_equal(a: LvalueRef<Free>, b: LvalueRef<Const<Free>>) -> bool {
+        let a = (a.as_ptr() as *mut Free);
         let b = (b.as_ptr() as *const Free);
         {
             temporary!(__tmp_17: bool = ZeroInitialization::zero_init());

@@ -205,10 +205,8 @@ fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                            .as_pointer()
-                            .bind_lvalue_const(),
+                    ) && !<Eq as Cpp17EqualityComparable<_, _>>::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         two.as_pointer().clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -238,10 +236,8 @@ fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                ) && !<Eq as Cpp17EqualityComparable<_, _>>::is_equal(
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     nine.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -319,10 +315,8 @@ fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                            .as_pointer()
-                            .bind_lvalue_const(),
+                    ) && !<Cmp as Cpp17EqualityComparable<_, _>>::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         three.as_pointer().clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -396,10 +390,8 @@ fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                            .as_pointer()
-                            .bind_lvalue_const(),
+                    ) && !<Free as Cpp17EqualityComparable<_, _>>::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         ftwo.as_pointer().clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -464,14 +456,14 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-impl Cpp17EqualityComparable<Eq> for Eq {
+impl Cpp17EqualityComparable<Eq, LvalueRef<Eq>, LvalueRef<Const<Eq>>> for Eq {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Eq>, b: LvalueRef<Const<Eq>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ Eq::operator_eq((a).clone(), (b).clone()) }));
     }
-    fn is_equal(a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) -> bool {
+    fn is_equal(a: LvalueRef<Eq>, b: LvalueRef<Const<Eq>>) -> bool {
         let a = a.as_pointer();
         let b = b.as_pointer();
         {
@@ -494,14 +486,14 @@ impl Cpp17EqualityComparable<Eq> for Eq {
         }
     }
 }
-impl Cpp17EqualityComparable<Cmp> for Cmp {
+impl Cpp17EqualityComparable<Cmp, LvalueRef<Cmp>, LvalueRef<Const<Cmp>>> for Cmp {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Cmp>, b: LvalueRef<Const<Cmp>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ Cmp::operator_eq((a).clone(), (b).clone()) }));
     }
-    fn is_equal(a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) -> bool {
+    fn is_equal(a: LvalueRef<Cmp>, b: LvalueRef<Const<Cmp>>) -> bool {
         let a = a.as_pointer();
         let b = b.as_pointer();
         {
@@ -524,14 +516,14 @@ impl Cpp17EqualityComparable<Cmp> for Cmp {
         }
     }
 }
-impl Cpp17EqualityComparable<Free> for Free {
+impl Cpp17EqualityComparable<Free, LvalueRef<Free>, LvalueRef<Const<Free>>> for Free {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Free>, b: LvalueRef<Const<Free>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_0((a).clone(), (b).clone()) }));
     }
-    fn is_equal(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
+    fn is_equal(a: LvalueRef<Free>, b: LvalueRef<Const<Free>>) -> bool {
         let a = a.as_pointer();
         let b = b.as_pointer();
         {

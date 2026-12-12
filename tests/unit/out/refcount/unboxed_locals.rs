@@ -31,7 +31,7 @@ pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
             CxxVector::begin_const(((v).clone()).bind_lvalue_const()),
             CxxVector::end_const(((v).clone()).bind_lvalue_const()),
         ) {
-            let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+            let mut x: i32 = ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
                 .as_pointer()
                 .read());
             s += x;

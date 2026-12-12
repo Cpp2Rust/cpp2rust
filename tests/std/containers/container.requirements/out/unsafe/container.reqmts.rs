@@ -252,11 +252,11 @@ pub unsafe fn test_12() {
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((*Indirection::indirection(
+            ((*((Indirection::indirection(
                 (temporary!(__tmp_0 = CxxVector::begin_const((&mut v).bind_lvalue_const())))
                     .bind_lvalue_const()
-            )
-            .as_ptr())
+            ))
+            .as_ptr() as *const i32))
                 == (1))
         )
     };

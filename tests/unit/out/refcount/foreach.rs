@@ -32,7 +32,7 @@ fn main_0() -> i32 {
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+            let mut x: i32 = ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
                 .as_pointer()
                 .read());
             sum += x;

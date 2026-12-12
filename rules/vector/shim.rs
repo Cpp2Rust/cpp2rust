@@ -2593,10 +2593,11 @@ impl<
             LvalueRef::bind(it.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         ) {
-            let from =
-                Indirection::indirection(LvalueRef::<Const<I>>::bind(it.as_pointer())).as_pointer();
+            let mut from = Some(Indirection::indirection(LvalueRef::<Const<I>>::bind(
+                it.as_pointer(),
+            )));
             CxxVector::<T, A>::append_with(LvalueRef::bind(this.clone()), 1, |dst| {
-                T::construct(dst, (from.clone().bind_lvalue(),))
+                T::construct(dst, (from.take().unwrap(),))
             });
             PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
         }
@@ -2640,14 +2641,14 @@ impl<
             LvalueRef::bind(it.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         ) {
-            from.push(
-                Indirection::indirection(LvalueRef::<Const<I>>::bind(it.as_pointer())).as_pointer(),
-            );
+            from.push(Indirection::indirection(LvalueRef::<Const<I>>::bind(
+                it.as_pointer(),
+            )));
             PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
         }
         let mut from = from.into_iter();
         CxxVector::<T, A>::insert_with(this, pos, from.len(), |dst| {
-            T::construct(dst, (from.next().unwrap().bind_lvalue(),))
+            T::construct(dst, (from.next().unwrap(),))
         });
     }
 }
@@ -2679,12 +2680,11 @@ impl<
                 LvalueRefUnsafe::bind(&raw const it),
                 LvalueRefUnsafe::bind(&raw const last),
             ) {
-                let from = IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(
-                    &raw const it,
-                ))
-                .as_ptr();
+                let mut from = Some(IndirectionUnsafe::indirection(
+                    LvalueRefUnsafe::<Const<I>>::bind(&raw const it),
+                ));
                 CxxVectorUnsafe::<T, A>::append_with(LvalueRefUnsafe::bind(this), 1, |dst| {
-                    T::construct(dst, (from.bind_lvalue(),))
+                    T::construct(dst, (from.take().unwrap(),))
                 });
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
             }
@@ -2727,17 +2727,14 @@ impl<
                 LvalueRefUnsafe::bind(&raw const it),
                 LvalueRefUnsafe::bind(&raw const last),
             ) {
-                from.push(
-                    IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(
-                        &raw const it,
-                    ))
-                    .as_ptr(),
-                );
+                from.push(IndirectionUnsafe::indirection(
+                    LvalueRefUnsafe::<Const<I>>::bind(&raw const it),
+                ));
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
             }
             let mut from = from.into_iter();
             CxxVectorUnsafe::<T, A>::insert_with(this, pos, from.len(), |dst| {
-                T::construct(dst, (from.next().unwrap().bind_lvalue(),))
+                T::construct(dst, (from.next().unwrap(),))
             });
         }
     }

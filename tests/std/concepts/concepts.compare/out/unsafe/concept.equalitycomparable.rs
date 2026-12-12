@@ -167,10 +167,8 @@ pub unsafe fn test_3() {
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
                     (&__tmp_5).bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                ) && !<p1_different_types_Meters as Cpp17EqualityComparable<_, _>>::is_equal(
+                    Indirection::indirection((&__it).bind_lvalue_const()),
                     (&(*__tmp_6)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -198,12 +196,12 @@ pub unsafe fn test_3() {
                     while NotEqualComparable::is_not_equal(
                         (&__it).bind_lvalue_const(),
                         (&__tmp_9).bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection((&__it).bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
-                        (&(*__tmp_10)).bind_lvalue_const(),
-                    ) {
+                    )
+                        && !<p1_different_types_Meters as Cpp17EqualityComparable<_, _>>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
+                            (&(*__tmp_10)).bind_lvalue_const(),
+                        )
+                    {
                         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
                     __it
@@ -256,22 +254,21 @@ unsafe fn main_0() -> i32 {
     test_4();
     return 0;
 }
-impl Cpp17EqualityComparable<i32> for p1_different_types_Meters {
+impl Cpp17EqualityComparable<i32, LvalueRef<p1_different_types_Meters>, LvalueRef<Const<i32>>>
+    for p1_different_types_Meters
+{
     type EqualResult = bool;
     unsafe fn equal(
         __return: *mut bool,
-        a: LvalueRef<Const<p1_different_types_Meters>>,
+        a: LvalueRef<p1_different_types_Meters>,
         b: LvalueRef<Const<i32>>,
     ) {
-        let a = (a.as_ptr() as *const p1_different_types_Meters);
+        let a = (a.as_ptr() as *mut p1_different_types_Meters);
         let b = (b.as_ptr() as *const i32);
         __return.write(p1_different_types_Meters::operator_eq(&raw const (*a), b));
     }
-    unsafe fn is_equal(
-        a: LvalueRef<Const<p1_different_types_Meters>>,
-        b: LvalueRef<Const<i32>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p1_different_types_Meters);
+    unsafe fn is_equal(a: LvalueRef<p1_different_types_Meters>, b: LvalueRef<Const<i32>>) -> bool {
+        let a = (a.as_ptr() as *mut p1_different_types_Meters);
         let b = (b.as_ptr() as *const i32);
         {
             temporary!(__tmp_11: bool = ZeroInitialization::zero_init());

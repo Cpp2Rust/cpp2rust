@@ -144,13 +144,9 @@ fn main_0() -> i32 {
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                if LessThanComparable::is_less(
-                    Indirection::indirection(__best.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                if <i32>::is_less(
+                    Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                 ) {
                     CopyAssignable::copy_assign(
                         __best.as_pointer(),

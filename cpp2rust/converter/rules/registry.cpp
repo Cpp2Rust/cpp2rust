@@ -172,15 +172,6 @@ void checkReturn(const std::string &dir, const std::string &name, Model target,
   auto function_type = type->getAs<clang::FunctionType>();
   assert(function_type &&
          "expression rule is neither a function nor a function pointer");
-  if (function_type->getReturnType()->isReferenceType() &&
-      !rule.return_type.is_pointer() && !rule.return_type.is_reference &&
-      !rule.returns_place) {
-    llvm::errs() << "rules/" << dir << ' ' << name
-                 << ": C++ returns a reference but the "
-                 << (target == Model::kRefCount ? "refcount" : "unsafe")
-                 << " target returns by value\n";
-    llvm::report_fatal_error("Expr rule returns a reference by value");
-  }
   // A pointer to the place that a reference refers to is made from one to an
   // argument, which a Rust reference to something else doesn't give.
   if (model_ == Model::kRefCount &&

@@ -184,7 +184,8 @@ unsafe fn main_0() -> i32 {
     {
         'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
             let entry: *const (Key, i32) =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (Key, i32)));
             sum += (((*entry).0.k) * ((*entry).1));
         }
     }

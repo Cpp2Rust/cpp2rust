@@ -62,10 +62,8 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     while NotEqualComparable::is_not_equal(
                         (&__it).bind_lvalue_const(),
                         (&__tmp_1).bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection((&__it).bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
+                    ) && !<u32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                        Indirection::indirection((&__it).bind_lvalue_const()),
                         (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -116,7 +114,8 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
             (&mut (CxxVector::end((v).bind_lvalue()))).bind_lvalue_const(),
         ) {
             'for_body: {
-                s += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
+                s += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                    as *mut i32));
             }
             PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }

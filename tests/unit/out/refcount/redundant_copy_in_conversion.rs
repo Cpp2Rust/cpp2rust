@@ -145,7 +145,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 8_u32)

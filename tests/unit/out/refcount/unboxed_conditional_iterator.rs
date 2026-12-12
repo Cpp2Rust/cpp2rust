@@ -67,10 +67,8 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                            .as_pointer()
-                            .bind_lvalue_const(),
+                    ) && !<u32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         sigma.offset((i) as isize).clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -133,7 +131,7 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
                 .bind_lvalue_const(),
         ) {
             'for_body: {
-                s += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                s += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             }

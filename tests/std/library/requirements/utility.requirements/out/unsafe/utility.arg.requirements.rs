@@ -67,12 +67,15 @@ pub unsafe fn test_0() {
                                 while NotEqualComparable::is_not_equal(
                                     (&__it).bind_lvalue_const(),
                                     (&__tmp_2).bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection((&__it).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
-                                    (&(*__tmp_3)).bind_lvalue_const(),
-                                ) {
+                                )
+                                    && !<table28_equal_operator_Ticket as Cpp17EqualityComparable<
+                                        _,
+                                        _,
+                                    >>::is_equal(
+                                        Indirection::indirection((&__it).bind_lvalue_const()),
+                                        (&(*__tmp_3)).bind_lvalue_const(),
+                                    )
+                                {
                                     PrefixIncrement::prefix_increment(
                                         (&raw mut __it).bind_lvalue(),
                                     );
@@ -89,34 +92,37 @@ pub unsafe fn test_0() {
                 == (7))
         )
     };
-    assert!(Cpp17EqualityComparable::is_equal(
-        (&mut (match (
-            { CxxVector::begin((&mut tickets).bind_lvalue()) },
-            { CxxVector::end((&mut tickets).bind_lvalue()) },
-            (&mut (table28_equal_operator_Ticket { number: 5 })
-                as *const table28_equal_operator_Ticket),
-        ) {
-            (mut __tmp_5, mut __tmp_6, __tmp_7) => {
-                {
-                    let mut __it = (__tmp_5).clone();
-                    while NotEqualComparable::is_not_equal(
-                        (&__it).bind_lvalue_const(),
-                        (&__tmp_6).bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection((&__it).bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
-                        (&(*__tmp_7)).bind_lvalue_const(),
-                    ) {
-                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+    assert!(
+        Cpp17EqualityComparable::is_equal(
+            (&mut (match (
+                { CxxVector::begin((&mut tickets).bind_lvalue()) },
+                { CxxVector::end((&mut tickets).bind_lvalue()) },
+                (&mut (table28_equal_operator_Ticket { number: 5 })
+                    as *const table28_equal_operator_Ticket),
+            ) {
+                (mut __tmp_5, mut __tmp_6, __tmp_7) => {
+                    {
+                        let mut __it = (__tmp_5).clone();
+                        while NotEqualComparable::is_not_equal(
+                            (&__it).bind_lvalue_const(),
+                            (&__tmp_6).bind_lvalue_const(),
+                        ) && !<table28_equal_operator_Ticket as Cpp17EqualityComparable<
+                            _,
+                            _,
+                        >>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
+                            (&(*__tmp_7)).bind_lvalue_const(),
+                        ) {
+                            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                        }
+                        __it
                     }
-                    __it
                 }
-            }
-        }))
-            .bind_lvalue_const(),
-        (&mut (CxxVector::end((&mut tickets).bind_lvalue()))).bind_lvalue_const()
-    ));
+            }))
+                .bind_lvalue_const(),
+            (&mut (CxxVector::end((&mut tickets).bind_lvalue()))).bind_lvalue_const()
+        )
+    );
     let mut last: RandomAccessIterator<table28_equal_operator_Ticket> = {
         let mut __tmp_8 = { CxxVector::begin((&mut tickets).bind_lvalue()) };
         let mut __tmp_9 = { CxxVector::end((&mut tickets).bind_lvalue()) };
@@ -133,17 +139,15 @@ pub unsafe fn test_0() {
                 (&__it).bind_lvalue_const(),
                 (&__tmp_9).bind_lvalue_const(),
             ) {
-                if !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection((&__write).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
-                    Indirection::indirection((&__it).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                if !<table28_equal_operator_Ticket as Cpp17EqualityComparable<_, _, _>>::is_equal(
+                    Indirection::indirection((&__write).bind_lvalue_const()),
+                    Indirection::indirection((&__it).bind_lvalue_const()),
                 ) {
                     PrefixIncrement::prefix_increment((&raw mut __write).bind_lvalue());
-                    *Indirection::indirection((&__write).bind_lvalue_const()).as_ptr() =
-                        (*Indirection::indirection((&__it).bind_lvalue_const()).as_ptr()).clone();
+                    <table28_equal_operator_Ticket as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection((&__write).bind_lvalue_const()),
+                        Indirection::indirection((&__it).bind_lvalue_const()),
+                    );
                 }
                 PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             }
@@ -312,44 +316,7 @@ pub unsafe fn test_1() {
     {
         temporary!(__tmp_16: table28_result_convertible_to_bool_Ticket = ZeroInitialization::zero_init());
         temporary!(__tmp_12: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
-        assert!(
-            (((*Indirection::indirection(
-                (temporary!(
-                    __tmp_12 = match (
-                        { CxxVector::begin((&mut tickets).bind_lvalue()) },
-                        { CxxVector::end((&mut tickets).bind_lvalue()) },
-                        (temporary!(
-                            __tmp_16 = table28_result_convertible_to_bool_Ticket { number: 9 }
-                        )
-                            as *const table28_result_convertible_to_bool_Ticket),
-                    ) {
-                        (mut __tmp_13, mut __tmp_14, __tmp_15) => {
-                            {
-                                let mut __it = (__tmp_13).clone();
-                                while NotEqualComparable::is_not_equal(
-                                    (&__it).bind_lvalue_const(),
-                                    (&__tmp_14).bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection((&__it).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
-                                    (&(*__tmp_15)).bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        (&raw mut __it).bind_lvalue(),
-                                    );
-                                }
-                                __it
-                            }
-                        }
-                    }
-                ))
-                .bind_lvalue_const()
-            )
-            .as_ptr())
-            .number)
-                == (9))
-        )
+        assert!(( ( ( * Indirection::indirection((temporary!(__tmp_12 = match ({ CxxVector::begin((& mut tickets ).bind_lvalue())  }, { CxxVector::end((& mut tickets ).bind_lvalue())  }, (temporary!(__tmp_16 = table28_result_convertible_to_bool_Ticket { number : 9 , } ) as *const table28_result_convertible_to_bool_Ticket ),) { (mut __tmp_13, mut __tmp_14, __tmp_15,) => { {let mut __it = (__tmp_13 ).clone(); while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&__tmp_14 ).bind_lvalue_const()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<_, _>>::is_equal(Indirection::indirection((&__it).bind_lvalue_const()), (&( * __tmp_15 ) ).bind_lvalue_const()) { PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue()); } __it} } } )).bind_lvalue_const()).as_ptr() ) . number ) == ( 9 ) ) )
     };
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut (match (
@@ -364,12 +331,15 @@ pub unsafe fn test_1() {
                     while NotEqualComparable::is_not_equal(
                         (&__it).bind_lvalue_const(),
                         (&__tmp_18).bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection((&__it).bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
-                        (&(*__tmp_19)).bind_lvalue_const(),
-                    ) {
+                    )
+                        && !<table28_result_convertible_to_bool_Ticket as Cpp17EqualityComparable<
+                            _,
+                            _,
+                        >>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
+                            (&(*__tmp_19)).bind_lvalue_const(),
+                        )
+                    {
                         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
                     __it
@@ -398,40 +368,7 @@ pub unsafe fn test_1() {
     {
         temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_20: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
-        assert!(
-            (((*Indirection::indirection(
-                (temporary!(
-                    __tmp_20 = match (
-                        { CxxVector::begin((&mut badges).bind_lvalue()) },
-                        { CxxVector::end((&mut badges).bind_lvalue()) },
-                        (temporary!(__tmp_24 = 2) as *const i32),
-                    ) {
-                        (mut __tmp_21, mut __tmp_22, __tmp_23) => {
-                            {
-                                let mut __it = (__tmp_21).clone();
-                                while NotEqualComparable::is_not_equal(
-                                    (&__it).bind_lvalue_const(),
-                                    (&__tmp_22).bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection((&__it).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
-                                    (&(*__tmp_23)).bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        (&raw mut __it).bind_lvalue(),
-                                    );
-                                }
-                                __it
-                            }
-                        }
-                    }
-                ))
-                .bind_lvalue_const()
-            )
-            .as_ptr())
-            .id) == (2))
-        )
+        assert!(( ( ( * Indirection::indirection((temporary!(__tmp_20 = match ({ CxxVector::begin((& mut badges ).bind_lvalue())  }, { CxxVector::end((& mut badges ).bind_lvalue())  }, (temporary!(__tmp_24 = 2 ) as *const i32 ),) { (mut __tmp_21, mut __tmp_22, __tmp_23,) => { {let mut __it = (__tmp_21 ).clone(); while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&__tmp_22 ).bind_lvalue_const()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<_, _>>::is_equal(Indirection::indirection((&__it).bind_lvalue_const()), (&( * __tmp_23 ) ).bind_lvalue_const()) { PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue()); } __it} } } )).bind_lvalue_const()).as_ptr() ) . id ) == ( 2 ) ) )
     };
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut (match (
@@ -445,12 +382,15 @@ pub unsafe fn test_1() {
                     while NotEqualComparable::is_not_equal(
                         (&__it).bind_lvalue_const(),
                         (&__tmp_26).bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection((&__it).bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
-                        (&(*__tmp_27)).bind_lvalue_const(),
-                    ) {
+                    )
+                        && !<table28_result_convertible_to_bool_Badge as Cpp17EqualityComparable<
+                            _,
+                            _,
+                        >>::is_equal(
+                            Indirection::indirection((&__it).bind_lvalue_const()),
+                            (&(*__tmp_27)).bind_lvalue_const(),
+                        )
+                    {
                         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
                     __it
@@ -598,13 +538,9 @@ pub unsafe fn test_3() {
                                 (&__it).bind_lvalue_const(),
                                 (&__tmp_31).bind_lvalue_const(),
                             ) {
-                                if LessThanComparable::is_less(
-                                    Indirection::indirection((&__best).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
-                                    Indirection::indirection((&__it).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
+                                if <table29_member_operator_Version>::is_less(
+                                    Indirection::indirection((&__best).bind_lvalue_const()),
+                                    Indirection::indirection((&__it).bind_lvalue_const()),
                                 ) {
                                     CopyAssignable::copy_assign(
                                         &raw mut __best,
@@ -1086,13 +1022,9 @@ pub unsafe fn test_6() {
                                 (&__it).bind_lvalue_const(),
                                 (&__tmp_49).bind_lvalue_const(),
                             ) {
-                                if LessThanComparable::is_less(
-                                    Indirection::indirection((&__best).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
-                                    Indirection::indirection((&__it).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
+                                if <table29_result_convertible_to_bool_Priority>::is_less(
+                                    Indirection::indirection((&__best).bind_lvalue_const()),
+                                    Indirection::indirection((&__it).bind_lvalue_const()),
                                 ) {
                                     CopyAssignable::copy_assign(
                                         &raw mut __best,
@@ -1195,14 +1127,20 @@ unsafe fn main_0() -> i32 {
     test_7();
     return 0;
 }
-impl Cpp17EqualityComparable<table28_equal_operator_Ticket> for table28_equal_operator_Ticket {
+impl
+    Cpp17EqualityComparable<
+        table28_equal_operator_Ticket,
+        LvalueRef<table28_equal_operator_Ticket>,
+        LvalueRef<Const<table28_equal_operator_Ticket>>,
+    > for table28_equal_operator_Ticket
+{
     type EqualResult = bool;
     unsafe fn equal(
         __return: *mut bool,
-        a: LvalueRef<Const<table28_equal_operator_Ticket>>,
+        a: LvalueRef<table28_equal_operator_Ticket>,
         b: LvalueRef<Const<table28_equal_operator_Ticket>>,
     ) {
-        let a = (a.as_ptr() as *const table28_equal_operator_Ticket);
+        let a = (a.as_ptr() as *mut table28_equal_operator_Ticket);
         let b = (b.as_ptr() as *const table28_equal_operator_Ticket);
         __return.write(table28_equal_operator_Ticket::operator_eq(
             &raw const (*a),
@@ -1210,10 +1148,10 @@ impl Cpp17EqualityComparable<table28_equal_operator_Ticket> for table28_equal_op
         ));
     }
     unsafe fn is_equal(
-        a: LvalueRef<Const<table28_equal_operator_Ticket>>,
+        a: LvalueRef<table28_equal_operator_Ticket>,
         b: LvalueRef<Const<table28_equal_operator_Ticket>>,
     ) -> bool {
-        let a = (a.as_ptr() as *const table28_equal_operator_Ticket);
+        let a = (a.as_ptr() as *mut table28_equal_operator_Ticket);
         let b = (b.as_ptr() as *const table28_equal_operator_Ticket);
         {
             temporary!(__tmp_50: bool = ZeroInitialization::zero_init());
@@ -1233,40 +1171,41 @@ impl Cpp17EqualityComparable<table28_equal_operator_Ticket> for table28_equal_op
         }
     }
 }
-impl Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket>
-    for table28_result_convertible_to_bool_Ticket
+impl
+    Cpp17EqualityComparable<
+        table28_equal_operator_Ticket,
+        LvalueRef<table28_equal_operator_Ticket>,
+        LvalueRef<table28_equal_operator_Ticket>,
+    > for table28_equal_operator_Ticket
 {
-    type EqualResult = table28_result_convertible_to_bool_Truth;
+    type EqualResult = bool;
     unsafe fn equal(
-        __return: *mut table28_result_convertible_to_bool_Truth,
-        a: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
-        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+        __return: *mut bool,
+        a: LvalueRef<table28_equal_operator_Ticket>,
+        b: LvalueRef<table28_equal_operator_Ticket>,
     ) {
-        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
-        let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
-        __return.write(table28_result_convertible_to_bool_Ticket::operator_eq(
+        let a = (a.as_ptr() as *mut table28_equal_operator_Ticket);
+        let b = (b.as_ptr() as *mut table28_equal_operator_Ticket);
+        __return.write(table28_equal_operator_Ticket::operator_eq(
             &raw const (*a),
             b,
         ));
     }
     unsafe fn is_equal(
-        a: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
-        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+        a: LvalueRef<table28_equal_operator_Ticket>,
+        b: LvalueRef<table28_equal_operator_Ticket>,
     ) -> bool {
-        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
-        let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
+        let a = (a.as_ptr() as *mut table28_equal_operator_Ticket);
+        let b = (b.as_ptr() as *mut table28_equal_operator_Ticket);
         {
-            temporary!(__tmp_51: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
+            temporary!(__tmp_51: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
                     temporary!(
-                        __tmp_51 = table28_result_convertible_to_bool_Ticket::operator_eq(
-                            &raw const (*a),
-                            b,
-                        )
+                        __tmp_51 = table28_equal_operator_Ticket::operator_eq(&raw const (*a), b,)
                     );
-                    <table28_result_convertible_to_bool_Truth as ConvertibleTo<_>>::convert(
+                    <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
                         RvalueRef::bind(&mut __tmp_51),
                     )
@@ -1276,33 +1215,52 @@ impl Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket>
         }
     }
 }
-impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
+impl AssignableFrom<LvalueRef<table28_equal_operator_Ticket>> for table28_equal_operator_Ticket {
+    unsafe fn assign_from(
+        lhs: LvalueRef<table28_equal_operator_Ticket>,
+        rhs: LvalueRef<table28_equal_operator_Ticket>,
+    ) -> LvalueRef<table28_equal_operator_Ticket> {
+        let lhs = (lhs.as_ptr() as *mut table28_equal_operator_Ticket);
+        let rhs = (rhs.as_ptr() as *mut table28_equal_operator_Ticket);
+        LvalueRef::bind({
+            (*lhs) = (*rhs);
+            lhs
+        })
+    }
+}
+impl
+    Cpp17EqualityComparable<
+        table28_result_convertible_to_bool_Ticket,
+        LvalueRef<table28_result_convertible_to_bool_Ticket>,
+        LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+    > for table28_result_convertible_to_bool_Ticket
+{
     type EqualResult = table28_result_convertible_to_bool_Truth;
     unsafe fn equal(
         __return: *mut table28_result_convertible_to_bool_Truth,
-        a: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
-        b: LvalueRef<Const<i32>>,
+        a: LvalueRef<table28_result_convertible_to_bool_Ticket>,
+        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
     ) {
-        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Badge);
-        let b = (b.as_ptr() as *const i32);
-        __return.write(table28_result_convertible_to_bool_Badge::operator_eq(
+        let a = (a.as_ptr() as *mut table28_result_convertible_to_bool_Ticket);
+        let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
+        __return.write(table28_result_convertible_to_bool_Ticket::operator_eq(
             &raw const (*a),
             b,
         ));
     }
     unsafe fn is_equal(
-        a: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
-        b: LvalueRef<Const<i32>>,
+        a: LvalueRef<table28_result_convertible_to_bool_Ticket>,
+        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
     ) -> bool {
-        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Badge);
-        let b = (b.as_ptr() as *const i32);
+        let a = (a.as_ptr() as *mut table28_result_convertible_to_bool_Ticket);
+        let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
         {
             temporary!(__tmp_52: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
                     temporary!(
-                        __tmp_52 = table28_result_convertible_to_bool_Badge::operator_eq(
+                        __tmp_52 = table28_result_convertible_to_bool_Ticket::operator_eq(
                             &raw const (*a),
                             b,
                         )
@@ -1310,6 +1268,53 @@ impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
                     <table28_result_convertible_to_bool_Truth as ConvertibleTo<_>>::convert(
                         &raw mut __v,
                         RvalueRef::bind(&mut __tmp_52),
+                    )
+                });
+                __v
+            }
+        }
+    }
+}
+impl
+    Cpp17EqualityComparable<
+        i32,
+        LvalueRef<table28_result_convertible_to_bool_Badge>,
+        LvalueRef<Const<i32>>,
+    > for table28_result_convertible_to_bool_Badge
+{
+    type EqualResult = table28_result_convertible_to_bool_Truth;
+    unsafe fn equal(
+        __return: *mut table28_result_convertible_to_bool_Truth,
+        a: LvalueRef<table28_result_convertible_to_bool_Badge>,
+        b: LvalueRef<Const<i32>>,
+    ) {
+        let a = (a.as_ptr() as *mut table28_result_convertible_to_bool_Badge);
+        let b = (b.as_ptr() as *const i32);
+        __return.write(table28_result_convertible_to_bool_Badge::operator_eq(
+            &raw const (*a),
+            b,
+        ));
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<table28_result_convertible_to_bool_Badge>,
+        b: LvalueRef<Const<i32>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *mut table28_result_convertible_to_bool_Badge);
+        let b = (b.as_ptr() as *const i32);
+        {
+            temporary!(__tmp_53: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_53 = table28_result_convertible_to_bool_Badge::operator_eq(
+                            &raw const (*a),
+                            b,
+                        )
+                    );
+                    <table28_result_convertible_to_bool_Truth as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_53),
                     )
                 });
                 __v

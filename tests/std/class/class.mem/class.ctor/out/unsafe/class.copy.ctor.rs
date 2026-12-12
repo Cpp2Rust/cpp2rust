@@ -45,7 +45,7 @@ pub unsafe fn test_1() {
     assert!(((result.value) == (7)));
 }
 pub unsafe fn read_by_value_2(mut it: RandomAccessIterator<i32>) -> i32 {
-    return (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
+    return (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32));
 }
 pub unsafe fn test_3() {
     temporary!(__tmp_0: [ i32 ; 3] = ZeroInitialization::zero_init());
@@ -69,12 +69,21 @@ pub unsafe fn test_3() {
             __v
         },)) == (7))
     );
-    assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
+    assert!(
+        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
+            == (7))
+    );
     object!(moved_it, (RandomAccessIterator<i32>), |moved_it| {
         MoveConstructible::move_constructor((moved_it), (&mut it).bind_rvalue())
     });
-    assert!(((*Indirection::indirection((&mut moved_it).bind_lvalue_const()).as_ptr()) == (7)));
-    assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
+    assert!(
+        ((*((Indirection::indirection((&mut moved_it).bind_lvalue_const())).as_ptr() as *mut i32))
+            == (7))
+    );
+    assert!(
+        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
+            == (7))
+    );
 }
 pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]

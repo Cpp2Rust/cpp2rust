@@ -178,7 +178,7 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
         ) {
             let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             if (distinct_count == 0_usize) {
                 ok = {
                     ((ok as i32)
@@ -326,7 +326,8 @@ fn main_0() -> i32 {
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
             ) {
                 let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                    Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
+                    (Indirection::indirection(((__begin2).clone()).bind_lvalue_const()))
+                        .as_pointer();
                 ok = {
                     ((ok as i32)
                         & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)

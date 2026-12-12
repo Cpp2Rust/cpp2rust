@@ -28,8 +28,8 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let mut elem: i32 =
-                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            let mut elem: i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32));
             sum += elem;
         }
     }

@@ -198,6 +198,16 @@ struct ExprRule {
 
   // Whether the body takes a pointer to arg, argument i of expr, rather than
   // its value.
+  bool returnsMarker(const clang::Expr *call) const {
+    return call->isGLValue() && !return_type.is_pointer() &&
+           !return_type.is_reference && !returns_place &&
+           !return_type.type.empty();
+  }
+
+  bool returnsPointer(const clang::Expr *call) const {
+    return return_type.is_pointer() || returnsMarker(call);
+  }
+
   bool takesAddress(clang::ASTContext &ctx, const clang::Expr *expr, unsigned i,
                     const clang::Expr *arg) const;
 

@@ -434,8 +434,12 @@ unsafe fn main_0() -> i32 {
     test_4();
     return 0;
 }
-impl Cpp17EqualityComparable<p4_user_three_way_elements_Version>
-    for p4_user_three_way_elements_Version
+impl
+    Cpp17EqualityComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
 {
     type EqualResult = bool;
     unsafe fn equal(

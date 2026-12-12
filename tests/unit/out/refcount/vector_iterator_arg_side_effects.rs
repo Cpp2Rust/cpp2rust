@@ -44,7 +44,7 @@ fn main_0() -> i32 {
         })
     }));
     assert!(
-        ((Indirection::indirection((r.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((r.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 3)
@@ -82,7 +82,7 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((Indirection::indirection((r.as_pointer()).bind_lvalue_const())
+        ((((Indirection::indirection((r.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 9)
@@ -121,7 +121,7 @@ fn main_0() -> i32 {
     });
     assert!(
         ({ (ra).clone() } == { (a.as_pointer()) })
-            && ((Indirection::indirection((a.as_pointer()).bind_lvalue_const())
+            && (((Indirection::indirection((a.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 20)
@@ -130,7 +130,7 @@ fn main_0() -> i32 {
         PrefixIncrement::prefix_increment((a.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
         ({ (rb).clone() } == { (a.as_pointer()) })
-            && ((Indirection::indirection((a.as_pointer()).bind_lvalue_const())
+            && (((Indirection::indirection((a.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 30)
@@ -139,7 +139,7 @@ fn main_0() -> i32 {
         PrefixDecrement::prefix_decrement((a.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
         ({ (rc).clone() } == { (a.as_pointer()) })
-            && ((Indirection::indirection((a.as_pointer()).bind_lvalue_const())
+            && (((Indirection::indirection((a.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 20)
@@ -154,7 +154,7 @@ fn main_0() -> i32 {
     });
     assert!(
         ({ (rd).clone() } == { (a.as_pointer()) })
-            && ((Indirection::indirection((a.as_pointer()).bind_lvalue_const())
+            && (((Indirection::indirection((a.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 40)
@@ -162,10 +162,10 @@ fn main_0() -> i32 {
     let b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (w.as_pointer()).bind_lvalue(),
     )));
-    let mut x: i32 = (Indirection::indirection(
+    let mut x: i32 = ((Indirection::indirection(
         (PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue()).as_pointer())
             .bind_lvalue_const(),
-    )
+    ))
     .as_pointer()
     .read());
     assert!((x == 20));
@@ -178,11 +178,11 @@ fn main_0() -> i32 {
     });
     PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
-        ((Indirection::indirection((k.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((k.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 40)
-            && ((Indirection::indirection((b.as_pointer()).bind_lvalue_const())
+            && (((Indirection::indirection((b.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 30)

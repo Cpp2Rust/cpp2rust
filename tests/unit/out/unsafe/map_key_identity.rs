@@ -139,7 +139,8 @@ unsafe fn main_0() -> i32 {
     {
         'loop_: for __begin1 in Iterator::new(distinct.begin(), distinct.end()) {
             let entry: *const (Key, Mapped) =
-                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                &(*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (Key, Mapped)));
             if ((distinct_count) == (0_usize)) {
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (1)) && (((*entry).1.value) == (11))) as i32))
@@ -226,7 +227,8 @@ unsafe fn main_0() -> i32 {
         {
             'loop_: for __begin2 in Iterator::new(equivalent.begin(), equivalent.end()) {
                 let entry: *const (Key, Mapped) =
-                    &(*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
+                    &(*((Indirection::indirection((__begin2).bind_lvalue_const())).as_ptr()
+                        as *mut (Key, Mapped)));
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (3)) && (((*entry).1.value) == (31))) as i32))
                     != 0;

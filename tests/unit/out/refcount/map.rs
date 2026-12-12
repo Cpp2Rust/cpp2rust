@@ -408,7 +408,7 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((*(*Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const())
+            ((*(*(Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .upgrade()
                 .deref())
@@ -728,7 +728,7 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i32, (Value<i32>, Value<bool>)>| __m.end()),
         ) {
             let pair: Ptr<(Value<i32>, Value<bool>)> =
-                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
             assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { last }) }));
             assert!(
                 ({

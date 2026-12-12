@@ -616,10 +616,8 @@ unsafe fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
                     (&__tmp_9).bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                ) && !<Bag as Cpp17EqualityComparable<_, _>>::is_equal(
+                    Indirection::indirection((&__it).bind_lvalue_const()),
                     (&bags[(1) as usize]).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -655,13 +653,9 @@ unsafe fn main_0() -> i32 {
                         (&__it).bind_lvalue_const(),
                         (&__tmp_12).bind_lvalue_const(),
                     ) {
-                        if LessThanComparable::is_less(
-                            Indirection::indirection((&__best).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                        if <Bag>::is_less(
+                            Indirection::indirection((&__best).bind_lvalue_const()),
+                            Indirection::indirection((&__it).bind_lvalue_const()),
                         ) {
                             CopyAssignable::copy_assign(
                                 &raw mut __best,
@@ -870,10 +864,10 @@ unsafe fn main_0() -> i32 {
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
-impl Cpp17EqualityComparable<Bag> for Bag {
+impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
-        let a = (a.as_ptr() as *const Bag);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) {
+        let a = (a.as_ptr() as *mut Bag);
         let b = (b.as_ptr() as *const Bag);
         __return.write(
             ({
@@ -882,8 +876,8 @@ impl Cpp17EqualityComparable<Bag> for Bag {
             }),
         );
     }
-    unsafe fn is_equal(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
-        let a = (a.as_ptr() as *const Bag);
+    unsafe fn is_equal(a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) -> bool {
+        let a = (a.as_ptr() as *mut Bag);
         let b = (b.as_ptr() as *const Bag);
         {
             temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
