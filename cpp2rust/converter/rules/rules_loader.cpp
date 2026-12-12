@@ -363,8 +363,57 @@ unsigned CxxStandard(const clang::LangOptions &opts) {
   return 11;
 }
 
+bool IsInStandard(const llvm::json::Object &entry, unsigned standard) {
+  if (auto since = entry.getInteger("since"); since && *since > standard) {
+    return false;
+  }
+  if (auto until = entry.getInteger("until"); until && *until <= standard) {
+    return false;
+  }
+  return true;
+}
+
+class RequirementsLoader {
+public:
+  RequirementsLoader(const llvm::json::Object &requirements, unsigned standard)
+      : requirements_(requirements), standard_(standard) {}
+
+  void Load(const std::string &trait) {
+    if (!loaded_.insert(trait).second) {
+      return;
+    }
+    auto entries = requirements_.getArray(trait);
+    if (!entries) {
+      return;
+    }
+    for (const auto &value : *entries) {
+      const auto &entry = *value.getAsObject();
+      if (!IsInStandard(entry, standard_)) {
+        continue;
+      }
+      for (const auto &use : *entry.getArray("uses")) {
+        Load(use.getAsString()->str());
+      }
+      text_ += "namespace cpp2rust_requirements {\n" +
+               entry.getString("text")->str() + "}\n";
+      names_.push_back(trait);
+    }
+  }
+
+  const std::string &Text() const { return text_; }
+
+  const std::vector<std::string> &Names() const { return names_; }
+
+private:
+  const llvm::json::Object &requirements_;
+  unsigned standard_;
+  std::unordered_set<std::string> loaded_;
+  std::string text_;
+  std::vector<std::string> names_;
+};
+
 std::string BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
-                               const clang::LangOptions &opts) {
+                               const clang::LangOptions &opts, Model model) {
   bool is_cxx = opts.CPlusPlus;
   const auto &index = is_cxx ? CxxIndex() : CIndex();
   unsigned standard = is_cxx ? CxxStandard(opts) : 0;
@@ -374,6 +423,7 @@ std::string BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
     out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
   }
   auto rules = index.getObject("rules");
+  RequirementsLoader requirements(*index.getObject("requirements"), standard);
   std::vector<std::string> candidates(keys.begin(), keys.end());
   candidates.push_back(kAnyClassKey);
   for (const auto &key : candidates) {
@@ -383,10 +433,7 @@ std::string BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
     }
     for (const auto &entry : *entries) {
       auto rule = entry.getAsObject();
-      if (auto since = rule->getInteger("since"); since && *since > standard) {
-        continue;
-      }
-      if (auto until = rule->getInteger("until"); until && *until <= standard) {
+      if (!IsInStandard(*rule, standard)) {
         continue;
       }
       if (auto required = rule->getArray("requires");
@@ -397,9 +444,26 @@ std::string BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
         continue;
       }
       out += WrapRule(*rule, is_cxx);
+      if (is_cxx) {
+        auto dir = rule->getString("dir")->str();
+        auto name = rule->getString("name")->str();
+        log() << "bounds of " << dir << '/' << name << ':';
+        for (const auto &trait :
+             RuleRegistry::GetBoundTraits(model, dir, name)) {
+          log() << ' ' << trait;
+          requirements.Load(trait);
+        }
+        log() << '\n';
+      }
     }
   }
-  return out;
+  log() << "requirements loaded for this translation unit, c++" << standard
+        << ':';
+  for (const auto &name : requirements.Names()) {
+    log() << ' ' << name;
+  }
+  log() << '\n';
+  return requirements.Text() + out;
 }
 
 } // namespace
@@ -605,7 +669,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   RuleUsageCollector collector(CI_.getSema(), keys);
   collector.TraverseDecl(ctx.getTranslationUnitDecl());
 
-  auto text = BuildRulesEpilogue(keys, ctx.getLangOpts());
+  auto text = BuildRulesEpilogue(keys, ctx.getLangOpts(), model_);
   log() << "rules loaded for this translation unit:\n" << text;
   auto rules_file = src_mgr.createFileID(
       llvm::MemoryBuffer::getMemBufferCopy(text, "<cpp2rust-rules>"),

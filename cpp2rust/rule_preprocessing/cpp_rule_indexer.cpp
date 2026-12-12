@@ -5,6 +5,7 @@
 #include <clang/AST/Decl.h>
 #include <clang/AST/DeclTemplate.h>
 #include <clang/AST/ExprCXX.h>
+#include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Basic/TokenKinds.h>
 #include <clang/Frontend/ASTUnit.h>
 #include <clang/Tooling/Tooling.h>
@@ -21,6 +22,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <format>
+#include <set>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -254,12 +256,18 @@ void AddRule(llvm::json::Object &rules, std::string key,
   slot.getAsArray()->push_back(std::move(rule));
 }
 
+bool IsRequirementsNamespace(const clang::Decl *decl) {
+  auto ns = llvm::dyn_cast<clang::NamespaceDecl>(decl);
+  return ns && ns->getName() == "cpp2rust_requirements";
+}
+
 void IndexRuleFile(clang::ASTContext &ctx, const std::string &dir_name,
                    llvm::json::Object &rules) {
   auto &sm = ctx.getSourceManager();
   for (auto *decl : ctx.getTranslationUnitDecl()->decls()) {
     if (decl->isImplicit() ||
-        !sm.isInMainFile(sm.getExpansionLoc(decl->getLocation()))) {
+        !sm.isInMainFile(sm.getExpansionLoc(decl->getLocation())) ||
+        IsRequirementsNamespace(decl)) {
       continue;
     }
     std::string name;
@@ -320,9 +328,9 @@ void IndexRuleFile(clang::ASTContext &ctx, const std::string &dir_name,
   }
 }
 
-void Index(const fs::path &src_path, bool is_c, const std::string &dir_name,
-           const std::vector<std::string> &cxx_flags,
-           llvm::json::Object &rules) {
+std::unique_ptr<clang::ASTUnit>
+BuildAST(const fs::path &src_path, bool is_c,
+         const std::vector<std::string> &cxx_flags) {
   auto flags = getPlatformClangBeginFlags();
   flags.push_back("-isystem" + src_path.parent_path().string());
   if (!is_c) {
@@ -343,6 +351,13 @@ void Index(const fs::path &src_path, bool is_c, const std::string &dir_name,
     llvm::errs() << "ERROR: cannot parse " << src_path.string() << '\n';
     std::exit(EXIT_FAILURE);
   }
+  return ast;
+}
+
+void Index(const fs::path &src_path, bool is_c, const std::string &dir_name,
+           const std::vector<std::string> &cxx_flags,
+           llvm::json::Object &rules) {
+  auto ast = BuildAST(src_path, is_c, cxx_flags);
   IndexRuleFile(ast->getASTContext(), dir_name, rules);
 }
 
@@ -402,12 +417,7 @@ void MergeRules(llvm::json::Object &into, llvm::json::Object &&from) {
   }
 }
 
-void IndexDir(const fs::path &rule_dir, const fs::path &out) {
-  auto dir_name = rule_dir.filename().string();
-  llvm::json::Object c_rules;
-  if (fs::exists(rule_dir / "src.c")) {
-    Index(rule_dir / "src.c", /*is_c=*/true, dir_name, {}, c_rules);
-  }
+std::vector<fs::path> CxxRuleFiles(const fs::path &rule_dir) {
   std::vector<fs::path> cxx_srcs;
   for (const auto &entry : fs::directory_iterator(rule_dir)) {
     auto name = entry.path().filename().string();
@@ -417,12 +427,105 @@ void IndexDir(const fs::path &rule_dir, const fs::path &out) {
     }
   }
   std::ranges::sort(cxx_srcs);
+  return cxx_srcs;
+}
+
+const clang::NamespaceDecl *EnclosingRequirement(const clang::Decl *decl) {
+  for (auto *context = decl->getDeclContext(); context;
+       context = context->getParent()) {
+    auto ns = llvm::dyn_cast<clang::NamespaceDecl>(context);
+    if (ns && IsRequirementsNamespace(
+                  llvm::cast<clang::Decl>(ns->getDeclContext()))) {
+      return ns;
+    }
+  }
+  return nullptr;
+}
+
+class RequirementUses : public clang::RecursiveASTVisitor<RequirementUses> {
+public:
+  explicit RequirementUses(const clang::NamespaceDecl *requirement)
+      : requirement_(requirement) {}
+
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    Add(expr->getDecl());
+    return true;
+  }
+
+  bool VisitOverloadExpr(clang::OverloadExpr *expr) {
+    for (auto *decl : expr->decls()) {
+      Add(decl);
+    }
+    return true;
+  }
+
+  llvm::json::Array Uses() const {
+    return llvm::json::Array(
+        std::vector<std::string>(uses_.begin(), uses_.end()));
+  }
+
+private:
+  void Add(const clang::Decl *decl) {
+    auto ns = EnclosingRequirement(decl);
+    if (ns && ns != requirement_) {
+      uses_.insert(ns->getName().str());
+    }
+  }
+
+  const clang::NamespaceDecl *requirement_;
+  std::set<std::string> uses_;
+};
+
+void IndexRequirementFile(clang::ASTContext &ctx, const fs::path &src_path,
+                          llvm::json::Object &requirements) {
+  auto &sm = ctx.getSourceManager();
+  auto range = RuleFileStandards(src_path);
+  for (auto *decl : ctx.getTranslationUnitDecl()->decls()) {
+    if (decl->isImplicit() ||
+        !sm.isInMainFile(sm.getExpansionLoc(decl->getLocation()))) {
+      continue;
+    }
+    if (!IsRequirementsNamespace(decl)) {
+      continue;
+    }
+    for (auto *inner : llvm::cast<clang::NamespaceDecl>(decl)->decls()) {
+      auto requirement = llvm::dyn_cast<clang::NamespaceDecl>(inner);
+      if (!requirement || requirement->getName().empty()) {
+        llvm::errs() << "ERROR: " << src_path.string()
+                     << " declares something outside a requirement\n";
+        std::exit(EXIT_FAILURE);
+      }
+      auto text = clang::tooling::getText(clang::CharSourceRange::getTokenRange(
+                                              requirement->getSourceRange()),
+                                          ctx)
+                      .str() +
+                  '\n';
+      RequirementUses uses(requirement);
+      uses.TraverseDecl(requirement);
+      llvm::json::Object entry{
+          {"text", text}, {"since", range.since}, {"uses", uses.Uses()}};
+      if (range.until) {
+        entry["until"] = range.until;
+      }
+      AddRule(requirements, requirement->getName().str(), std::move(entry));
+    }
+  }
+}
+
+void IndexDir(const fs::path &rule_dir, const fs::path &out) {
+  auto dir_name = rule_dir.filename().string();
+  llvm::json::Object c_rules;
+  if (fs::exists(rule_dir / "src.c")) {
+    Index(rule_dir / "src.c", /*is_c=*/true, dir_name, {}, c_rules);
+  }
   llvm::json::Object cxx_rules;
-  for (const auto &src_path : cxx_srcs) {
+  llvm::json::Object requirements;
+  for (const auto &src_path : CxxRuleFiles(rule_dir)) {
     auto range = RuleFileStandards(src_path);
+    auto ast = BuildAST(src_path, /*is_c=*/false,
+                        {std::format("-std=c++{}", range.since)});
     llvm::json::Object rules;
-    Index(src_path, /*is_c=*/false, dir_name,
-          {std::format("-std=c++{}", range.since)}, rules);
+    IndexRuleFile(ast->getASTContext(), dir_name, rules);
     for (auto &[key, entries] : rules) {
       for (auto &entry : *entries.getAsArray()) {
         auto &rule = *entry.getAsObject();
@@ -433,9 +536,11 @@ void IndexDir(const fs::path &rule_dir, const fs::path &out) {
       }
     }
     MergeRules(cxx_rules, std::move(rules));
+    IndexRequirementFile(ast->getASTContext(), src_path, requirements);
   }
   WriteJson(out, llvm::json::Object{{"c", std::move(c_rules)},
-                                    {"cpp", std::move(cxx_rules)}});
+                                    {"cpp", std::move(cxx_rules)},
+                                    {"requirements", std::move(requirements)}});
 }
 
 void MergeIndexes(const std::vector<std::string> &parts,
@@ -443,10 +548,12 @@ void MergeIndexes(const std::vector<std::string> &parts,
                   const fs::path &index_dir) {
   llvm::json::Object c_rules;
   llvm::json::Object cxx_rules;
+  llvm::json::Object requirements;
   for (const auto &part : parts) {
     auto json = ReadJson(part);
     MergeRules(c_rules, std::move(*json.getObject("c")));
     MergeRules(cxx_rules, std::move(*json.getObject("cpp")));
+    MergeRules(requirements, std::move(*json.getObject("requirements")));
   }
   std::string common;
   for (const auto &header : common_headers) {
@@ -457,7 +564,8 @@ void MergeIndexes(const std::vector<std::string> &parts,
             llvm::json::Object{{"common", ""}, {"rules", std::move(c_rules)}});
   WriteJson(index_dir / "cpp.json",
             llvm::json::Object{{"common", std::move(common)},
-                               {"rules", std::move(cxx_rules)}});
+                               {"rules", std::move(cxx_rules)},
+                               {"requirements", std::move(requirements)}});
 }
 
 } // namespace cpp2rust

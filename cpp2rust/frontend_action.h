@@ -49,7 +49,8 @@ public:
   }
 
   bool BeginSourceFileAction(clang::CompilerInstance &CI) override {
-    CI.getPreprocessor().AddPragmaHandler(new RulesLoader::PragmaHandler(CI));
+    CI.getPreprocessor().AddPragmaHandler(
+        new RulesLoader::PragmaHandler(CI, model_));
     return true;
   }
 

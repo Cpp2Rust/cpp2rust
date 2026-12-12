@@ -15,6 +15,8 @@
 #include <filesystem>
 #include <string>
 
+#include "converter/factory.h"
+
 namespace cpp2rust::RulesLoader {
 
 inline constexpr const char *kPragmaName = "cpp2rust_rules";
@@ -43,14 +45,15 @@ llvm::json::Object ReadIndex(const std::filesystem::path &path);
 
 class PragmaHandler : public clang::PragmaHandler {
 public:
-  explicit PragmaHandler(clang::CompilerInstance &CI)
-      : clang::PragmaHandler(kPragmaName), CI_(CI) {}
+  PragmaHandler(clang::CompilerInstance &CI, Model model)
+      : clang::PragmaHandler(kPragmaName), CI_(CI), model_(model) {}
 
   void HandlePragma(clang::Preprocessor &PP, clang::PragmaIntroducer introducer,
                     clang::Token &tok) override;
 
 private:
   clang::CompilerInstance &CI_;
+  Model model_;
 };
 
 } // namespace cpp2rust::RulesLoader

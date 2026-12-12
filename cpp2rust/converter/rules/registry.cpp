@@ -499,6 +499,25 @@ clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr) {
   return type;
 }
 
+std::unordered_set<std::string>
+GetBoundTraits(Model model, const std::string &dir, const std::string &name) {
+  std::unordered_set<std::string> traits;
+  auto rule = findRule(model, dir, name);
+  if (!rule) {
+    rule = findRule(Model::kUnsafe, dir, name);
+  }
+  auto generics = rule ? rule->getObject("generics") : nullptr;
+  if (!generics) {
+    return traits;
+  }
+  for (const auto &[generic, bounds] : *generics) {
+    for (const auto &bound : *bounds.getAsArray()) {
+      traits.insert(bound.getAsObject()->getString("trait")->str());
+    }
+  }
+  return traits;
+}
+
 std::string InitCppType(Model model, const std::string &dir,
                         const std::string &name) {
   auto rule = findRule(model, dir, name);
