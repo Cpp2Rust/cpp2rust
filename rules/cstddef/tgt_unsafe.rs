@@ -37,14 +37,20 @@ fn f2(a0: &mut u8, a1: u32) -> u8 {
     ((*a0 as u32) >> a1) as u8
 }
 
-fn f3(a0: &mut u8, a1: u32) -> u8 {
+fn f3<T1>(a0: &mut u8, a1: T1) -> &mut u8
+where
+    u32: ::std::ops::Shl<T1, Output = u32>,
+{
     *a0 = ((*a0 as u32) << a1) as u8;
-    *a0
+    &mut *a0
 }
 
-fn f4(a0: &mut u8, a1: u32) -> u8 {
+fn f4<T1>(a0: &mut u8, a1: T1) -> &mut u8
+where
+    u32: ::std::ops::Shr<T1, Output = u32>,
+{
     *a0 = ((*a0 as u32) >> a1) as u8;
-    *a0
+    &mut *a0
 }
 
 fn f5<T1>(a0: u8, a1: T1) -> u8

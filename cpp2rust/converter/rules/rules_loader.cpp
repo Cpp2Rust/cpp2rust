@@ -438,8 +438,13 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
   unsigned standard = is_cxx ? CxxStandard(opts) : 0;
   auto common = index.getString("common");
   std::string out;
-  if (loaded_rules.insert("common").second && !common->empty()) {
-    out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
+  if (loaded_rules.insert("common").second) {
+    if (is_cxx) {
+      out += "#include <utility>\n";
+    }
+    if (!common->empty()) {
+      out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
+    }
   }
   auto rules = index.getObject("rules");
   RequirementsLoader requirements(*index.getObject("requirements"), standard,
