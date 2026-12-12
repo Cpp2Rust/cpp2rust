@@ -406,6 +406,13 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<Counted>,)> for Counted {
+    unsafe fn construct(__return: *mut Counted, __args: (LvalueRef<Counted>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Counted);
+        Counted::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);
 }

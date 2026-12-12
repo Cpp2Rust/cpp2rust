@@ -184,6 +184,20 @@ unsafe fn main_0() -> i32 {
     test_4();
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<i32>,)> for Foo {
+    unsafe fn construct(__return: *mut Foo, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        Foo::constructor_1(__return, (*args));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<(i32, i32)>,)> for Foo {
+    unsafe fn construct(__return: *mut Foo, __args: (LvalueRef<(i32, i32)>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut (i32, i32));
+        Foo::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const constructions_0);
     std::cell::LazyCell::force(&*&raw const moves_1);

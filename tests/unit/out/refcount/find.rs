@@ -459,4 +459,27 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+impl Cpp17EqualityComparable<P> for P {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<P>>, b: LvalueRef<Const<P>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ P::operator_eq((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(a: LvalueRef<Const<P>>, b: LvalueRef<Const<P>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_28: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_28 = Rc::new(RefCell::new(
+                        ({ P::operator_eq((a).clone(), (b).clone(),) })
+                    ))
+                );
+                convert_0(__tmp_28.as_pointer())
+            })
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {}

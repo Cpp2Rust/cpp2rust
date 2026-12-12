@@ -1195,6 +1195,112 @@ unsafe fn main_0() -> i32 {
     test_7();
     return 0;
 }
+impl Cpp17EqualityComparable<table28_equal_operator_Ticket> for table28_equal_operator_Ticket {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<table28_equal_operator_Ticket>>,
+        b: LvalueRef<Const<table28_equal_operator_Ticket>>,
+    ) {
+        let a = (a.as_ptr() as *const table28_equal_operator_Ticket);
+        let b = (b.as_ptr() as *const table28_equal_operator_Ticket);
+        __return.write(table28_equal_operator_Ticket::operator_eq(
+            &raw const (*a),
+            b,
+        ));
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<Const<table28_equal_operator_Ticket>>,
+        b: LvalueRef<Const<table28_equal_operator_Ticket>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const table28_equal_operator_Ticket);
+        let b = (b.as_ptr() as *const table28_equal_operator_Ticket);
+        {
+            temporary!(__tmp_50: bool = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_50 = table28_equal_operator_Ticket::operator_eq(&raw const (*a), b,)
+                );
+                convert_8(&mut __tmp_50)
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket>
+    for table28_result_convertible_to_bool_Ticket
+{
+    type EqualResult = table28_result_convertible_to_bool_Truth;
+    unsafe fn equal(
+        __return: *mut table28_result_convertible_to_bool_Truth,
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+    ) {
+        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
+        let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
+        __return.write(table28_result_convertible_to_bool_Ticket::operator_eq(
+            &raw const (*a),
+            b,
+        ));
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
+        let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
+        {
+            temporary!(__tmp_51: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_51 =
+                        table28_result_convertible_to_bool_Ticket::operator_eq(&raw const (*a), b,)
+                );
+                convert_9(&mut __tmp_51)
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
+    type EqualResult = table28_result_convertible_to_bool_Truth;
+    unsafe fn equal(
+        __return: *mut table28_result_convertible_to_bool_Truth,
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
+        b: LvalueRef<Const<i32>>,
+    ) {
+        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Badge);
+        let b = (b.as_ptr() as *const i32);
+        __return.write(table28_result_convertible_to_bool_Badge::operator_eq(
+            &raw const (*a),
+            b,
+        ));
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
+        b: LvalueRef<Const<i32>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const table28_result_convertible_to_bool_Badge);
+        let b = (b.as_ptr() as *const i32);
+        {
+            temporary!(__tmp_52: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_52 =
+                        table28_result_convertible_to_bool_Badge::operator_eq(&raw const (*a), b,)
+                );
+                convert_9(&mut __tmp_52)
+            })
+        }
+    }
+}
+impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
+    unsafe fn convert(
+        __return: *mut bool,
+        from: RvalueRef<table28_result_convertible_to_bool_Truth>,
+    ) {
+        let from = (from.as_ptr() as *mut table28_result_convertible_to_bool_Truth);
+        __return.write(table28_result_convertible_to_bool_Truth::to_bool(&(*from)));
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const less_calls_2);
 }

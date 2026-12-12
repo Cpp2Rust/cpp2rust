@@ -448,6 +448,13 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<Counted>,)> for Counted {
+    fn construct(__return: Ptr<Counted>, __args: (LvalueRef<Counted>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());
 }

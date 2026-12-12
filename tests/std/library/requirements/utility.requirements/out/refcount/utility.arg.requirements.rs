@@ -1499,6 +1499,118 @@ fn main_0() -> i32 {
     ({ test_7() });
     return 0;
 }
+impl Cpp17EqualityComparable<table28_equal_operator_Ticket> for table28_equal_operator_Ticket {
+    type EqualResult = bool;
+    fn equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<table28_equal_operator_Ticket>>,
+        b: LvalueRef<Const<table28_equal_operator_Ticket>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ table28_equal_operator_Ticket::operator_eq((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(
+        a: LvalueRef<Const<table28_equal_operator_Ticket>>,
+        b: LvalueRef<Const<table28_equal_operator_Ticket>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_37: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_37 = Rc::new(RefCell::new(
+                        ({ table28_equal_operator_Ticket::operator_eq((a).clone(), (b).clone(),) })
+                    ))
+                );
+                convert_8(__tmp_37.as_pointer())
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket>
+    for table28_result_convertible_to_bool_Ticket
+{
+    type EqualResult = table28_result_convertible_to_bool_Truth;
+    fn equal(
+        __return: Ptr<table28_result_convertible_to_bool_Truth>,
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ table28_result_convertible_to_bool_Ticket::operator_eq((a).clone(), (b).clone()) }),
+        );
+    }
+    fn is_equal(
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+        b: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_38: Value<table28_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_38 = Rc::new(RefCell::new(
+                        ({
+                            table28_result_convertible_to_bool_Ticket::operator_eq(
+                                (a).clone(),
+                                (b).clone(),
+                            )
+                        })
+                    ))
+                );
+                convert_9(__tmp_38.as_pointer())
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
+    type EqualResult = table28_result_convertible_to_bool_Truth;
+    fn equal(
+        __return: Ptr<table28_result_convertible_to_bool_Truth>,
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
+        b: LvalueRef<Const<i32>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ table28_result_convertible_to_bool_Badge::operator_eq((a).clone(), (b).clone()) }),
+        );
+    }
+    fn is_equal(
+        a: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
+        b: LvalueRef<Const<i32>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_39: Value<table28_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_39 = Rc::new(RefCell::new(
+                        ({
+                            table28_result_convertible_to_bool_Badge::operator_eq(
+                                (a).clone(),
+                                (b).clone(),
+                            )
+                        })
+                    ))
+                );
+                convert_9(__tmp_39.as_pointer())
+            })
+        }
+    }
+}
+impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
+    fn convert(__return: Ptr<bool>, from: RvalueRef<table28_result_convertible_to_bool_Truth>) {
+        let from = from.as_pointer();
+        __return.write(({ table28_result_convertible_to_bool_Truth::to_bool((from).clone()) }));
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = less_calls_2.with(|_| ());
 }

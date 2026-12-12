@@ -481,4 +481,42 @@ fn main_0() -> i32 {
     ({ test_4() });
     return 0;
 }
+impl Cpp17EqualityComparable<p4_user_three_way_elements_Version>
+    for p4_user_three_way_elements_Version
+{
+    type EqualResult = bool;
+    fn equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ p4_user_three_way_elements_Version::operator_eq((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_2: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_2 = Rc::new(RefCell::new(
+                        ({
+                            p4_user_three_way_elements_Version::operator_eq(
+                                (a).clone(),
+                                (b).clone(),
+                            )
+                        })
+                    ))
+                );
+                convert_5(__tmp_2.as_pointer())
+            })
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {}

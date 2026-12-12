@@ -457,4 +457,39 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<i32>,)> for Degrees {
+    fn construct(__return: Ptr<Degrees>, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Degrees::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Counter>,)> for Observer {
+    fn construct(__return: Ptr<Observer>, __args: (LvalueRef<Counter>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Observer::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<Counter>>,)> for Observer {
+    fn construct(__return: Ptr<Observer>, __args: (LvalueRef<Const<Counter>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Observer::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Entry {
+    fn construct(__return: Ptr<Entry>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Entry::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry {
+    fn construct(__return: Ptr<Entry>, __args: (LvalueRef<Const<(Value<i32>, Value<i32>)>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Entry::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
 pub fn __cpp2rust_init_globals() {}

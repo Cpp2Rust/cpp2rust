@@ -195,6 +195,20 @@ fn main_0() -> i32 {
     ({ test_4() });
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<i32>,)> for Foo {
+    fn construct(__return: Ptr<Foo>, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Foo::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Foo {
+    fn construct(__return: Ptr<Foo>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Foo::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = constructions_0.with(|_| ());
     let _ = moves_1.with(|_| ());

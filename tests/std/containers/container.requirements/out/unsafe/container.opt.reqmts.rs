@@ -434,4 +434,37 @@ unsafe fn main_0() -> i32 {
     test_4();
     return 0;
 }
+impl Cpp17EqualityComparable<p4_user_three_way_elements_Version>
+    for p4_user_three_way_elements_Version
+{
+    type EqualResult = bool;
+    unsafe fn equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        __return.write(p4_user_three_way_elements_Version::operator_eq(
+            &raw const (*a),
+            b,
+        ));
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        {
+            temporary!(__tmp_2: bool = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_2 = p4_user_three_way_elements_Version::operator_eq(&raw const (*a), b,)
+                );
+                convert_5(&mut __tmp_2)
+            })
+        }
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

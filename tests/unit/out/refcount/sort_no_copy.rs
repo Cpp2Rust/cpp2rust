@@ -915,6 +915,28 @@ fn main_0() -> i32 {
     );
     return copies_0.with(|rc| *rc.borrow());
 }
+impl Cpp17EqualityComparable<Bag> for Bag {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ operator_eq_4((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_11: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_11 =
+                        Rc::new(RefCell::new(({ operator_eq_4((a).clone(), (b).clone(),) })))
+                );
+                convert_6(__tmp_11.as_pointer())
+            })
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());
 }

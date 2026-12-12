@@ -119,4 +119,11 @@ fn main_0() -> i32 {
     ({ test_1() });
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
+    fn construct(__return: Ptr<p1_constructible_from_Meters>, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p1_constructible_from_Meters::constructor_1(__return.clone(), (args.read()));
+    }
+}
 pub fn __cpp2rust_init_globals() {}

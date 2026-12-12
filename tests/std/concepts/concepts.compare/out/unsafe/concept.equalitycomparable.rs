@@ -256,6 +256,32 @@ unsafe fn main_0() -> i32 {
     test_4();
     return 0;
 }
+impl Cpp17EqualityComparable<i32> for p1_different_types_Meters {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<p1_different_types_Meters>>,
+        b: LvalueRef<Const<i32>>,
+    ) {
+        let a = (a.as_ptr() as *const p1_different_types_Meters);
+        let b = (b.as_ptr() as *const i32);
+        __return.write(p1_different_types_Meters::operator_eq(&raw const (*a), b));
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<Const<p1_different_types_Meters>>,
+        b: LvalueRef<Const<i32>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p1_different_types_Meters);
+        let b = (b.as_ptr() as *const i32);
+        {
+            temporary!(__tmp_11: bool = ZeroInitialization::zero_init());
+            ({
+                temporary!(__tmp_11 = p1_different_types_Meters::operator_eq(&raw const (*a), b,));
+                convert_5(&mut __tmp_11)
+            })
+        }
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const not_equal_calls_0);
 }

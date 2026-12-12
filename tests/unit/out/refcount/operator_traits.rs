@@ -464,4 +464,72 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl Cpp17EqualityComparable<Eq> for Eq {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ Eq::operator_eq((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_10: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_10 = Rc::new(RefCell::new(
+                        ({ Eq::operator_eq((a).clone(), (b).clone(),) })
+                    ))
+                );
+                convert_4(__tmp_10.as_pointer())
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<Cmp> for Cmp {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ Cmp::operator_eq((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_11: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_11 = Rc::new(RefCell::new(
+                        ({ Cmp::operator_eq((a).clone(), (b).clone(),) })
+                    ))
+                );
+                convert_4(__tmp_11.as_pointer())
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<Free> for Free {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ operator_eq_0((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_12: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_12 =
+                        Rc::new(RefCell::new(({ operator_eq_0((a).clone(), (b).clone(),) })))
+                );
+                convert_4(__tmp_12.as_pointer())
+            })
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {}

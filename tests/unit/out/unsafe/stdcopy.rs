@@ -216,4 +216,35 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl AssignableFrom<LvalueRef<i32>> for Degrees {
+    unsafe fn assign_from(lhs: LvalueRef<Degrees>, rhs: LvalueRef<i32>) -> LvalueRef<Degrees> {
+        let lhs = (lhs.as_ptr() as *mut Degrees);
+        let rhs = (rhs.as_ptr() as *mut i32);
+        LvalueRef::bind(&mut {
+            (*lhs) = {
+                let mut __v: Degrees = ZeroInitialization::zero_init();
+                Degrees::constructor_1(&raw mut __v, (*rhs));
+                __v
+            };
+            (*lhs)
+        })
+    }
+}
+impl AssignableFrom<LvalueRef<Counter>> for Tally {
+    unsafe fn assign_from(lhs: LvalueRef<Tally>, rhs: LvalueRef<Counter>) -> LvalueRef<Tally> {
+        let lhs = (lhs.as_ptr() as *mut Tally);
+        let rhs = (rhs.as_ptr() as *mut Counter);
+        LvalueRef::bind(&mut (*Tally::operator_assign_1(&raw mut (*lhs), rhs)))
+    }
+}
+impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
+    unsafe fn assign_from(
+        lhs: LvalueRef<Tally>,
+        rhs: LvalueRef<Const<Counter>>,
+    ) -> LvalueRef<Tally> {
+        let lhs = (lhs.as_ptr() as *mut Tally);
+        let rhs = (rhs.as_ptr() as *const Counter);
+        LvalueRef::bind(&mut (*Tally::operator_assign_2(&raw mut (*lhs), rhs)))
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

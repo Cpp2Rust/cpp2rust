@@ -870,6 +870,35 @@ unsafe fn main_0() -> i32 {
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
+impl Cpp17EqualityComparable<Bag> for Bag {
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
+        let a = (a.as_ptr() as *const Bag);
+        let b = (b.as_ptr() as *const Bag);
+        __return.write(
+            ({
+                let _a: *const Bag = a;
+                operator_eq_4(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_equal(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+        let a = (a.as_ptr() as *const Bag);
+        let b = (b.as_ptr() as *const Bag);
+        {
+            temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_17 = ({
+                        let _a: *const Bag = a;
+                        operator_eq_4(_a, b)
+                    })
+                );
+                convert_6(&mut __tmp_17)
+            })
+        }
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);
 }

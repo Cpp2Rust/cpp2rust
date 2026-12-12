@@ -249,4 +249,37 @@ fn main_0() -> i32 {
     ({ test_3() });
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
+    fn construct(
+        __return: Ptr<p1_implicit_conversion_by_constructor_Meters>,
+        __args: (LvalueRef<Const<i32>>,),
+    ) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(
+            __return.clone(),
+            (args.read()),
+        );
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
+    fn construct(
+        __return: Ptr<p1_implicit_conversion_by_constructor_Meters>,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(
+            __return.clone(),
+            (args.read()),
+        );
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
+    fn construct(__return: Ptr<p2_explicit_constructor_Celsius>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_explicit_constructor_Celsius::constructor_1(__return.clone(), (args.read()));
+    }
+}
 pub fn __cpp2rust_init_globals() {}

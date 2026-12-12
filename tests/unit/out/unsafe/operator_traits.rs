@@ -415,4 +415,71 @@ unsafe fn main_0() -> i32 {
     assert!(((*m.subscript_move((&mut (Lt { v: 2 })), || 0_i32)) == (20)));
     return 0;
 }
+impl Cpp17EqualityComparable<Eq> for Eq {
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) {
+        let a = (a.as_ptr() as *const Eq);
+        let b = (b.as_ptr() as *const Eq);
+        __return.write(Eq::operator_eq(&raw const (*a), b));
+    }
+    unsafe fn is_equal(a: LvalueRef<Const<Eq>>, b: LvalueRef<Const<Eq>>) -> bool {
+        let a = (a.as_ptr() as *const Eq);
+        let b = (b.as_ptr() as *const Eq);
+        {
+            temporary!(__tmp_15: bool = ZeroInitialization::zero_init());
+            ({
+                temporary!(__tmp_15 = Eq::operator_eq(&raw const (*a), b,));
+                convert_4(&mut __tmp_15)
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<Cmp> for Cmp {
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) {
+        let a = (a.as_ptr() as *const Cmp);
+        let b = (b.as_ptr() as *const Cmp);
+        __return.write(Cmp::operator_eq(&raw const (*a), b));
+    }
+    unsafe fn is_equal(a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) -> bool {
+        let a = (a.as_ptr() as *const Cmp);
+        let b = (b.as_ptr() as *const Cmp);
+        {
+            temporary!(__tmp_16: bool = ZeroInitialization::zero_init());
+            ({
+                temporary!(__tmp_16 = Cmp::operator_eq(&raw const (*a), b,));
+                convert_4(&mut __tmp_16)
+            })
+        }
+    }
+}
+impl Cpp17EqualityComparable<Free> for Free {
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) {
+        let a = (a.as_ptr() as *const Free);
+        let b = (b.as_ptr() as *const Free);
+        __return.write(
+            ({
+                let _a: *const Free = a;
+                operator_eq_0(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_equal(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
+        let a = (a.as_ptr() as *const Free);
+        let b = (b.as_ptr() as *const Free);
+        {
+            temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
+            ({
+                temporary!(
+                    __tmp_17 = ({
+                        let _a: *const Free = a;
+                        operator_eq_0(_a, b)
+                    })
+                );
+                convert_4(&mut __tmp_17)
+            })
+        }
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

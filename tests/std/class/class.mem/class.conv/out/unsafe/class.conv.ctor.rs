@@ -199,4 +199,31 @@ unsafe fn main_0() -> i32 {
     test_3();
     return 0;
 }
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
+    unsafe fn construct(
+        __return: *mut p1_implicit_conversion_by_constructor_Meters,
+        __args: (LvalueRef<Const<i32>>,),
+    ) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const i32);
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*args));
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
+    unsafe fn construct(
+        __return: *mut p1_implicit_conversion_by_constructor_Meters,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*args));
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
+    unsafe fn construct(__return: *mut p2_explicit_constructor_Celsius, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        p2_explicit_constructor_Celsius::constructor_1(__return, (*args));
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

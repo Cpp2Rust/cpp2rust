@@ -605,6 +605,31 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl Cpp17EqualityComparable<RefInt> for RefInt {
+    type EqualResult = LvalueRef<RefBool>;
+    unsafe fn equal(
+        __return: *mut LvalueRef<RefBool>,
+        a: LvalueRef<Const<RefInt>>,
+        b: LvalueRef<Const<RefInt>>,
+    ) {
+        let a = (a.as_ptr() as *const RefInt);
+        let b = (b.as_ptr() as *const RefInt);
+        __return.write(LvalueRef::bind(
+            &mut (*RefInt::operator_eq(&raw const (*a), b)),
+        ));
+    }
+    unsafe fn is_equal(a: LvalueRef<Const<RefInt>>, b: LvalueRef<Const<RefInt>>) -> bool {
+        let a = (a.as_ptr() as *const RefInt);
+        let b = (b.as_ptr() as *const RefInt);
+        convert_9(&mut (*RefInt::operator_eq(&raw const (*a), b)))
+    }
+}
+impl ConvertibleTo<bool> for RefBool {
+    unsafe fn convert(__return: *mut bool, from: RvalueRef<RefBool>) {
+        let from = (from.as_ptr() as *mut RefBool);
+        __return.write(RefBool::to_bool(&(*from)));
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ref_true_8);
 }

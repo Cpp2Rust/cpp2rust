@@ -119,4 +119,34 @@ fn main_0() -> i32 {
     ({ test_1() });
     return 0;
 }
+impl Cpp17EqualityComparable<p1_erase_records_Item> for p1_erase_records_Item {
+    type EqualResult = bool;
+    fn equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p1_erase_records_Item>>,
+        b: LvalueRef<Const<p1_erase_records_Item>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ p1_erase_records_Item::operator_eq((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(
+        a: LvalueRef<Const<p1_erase_records_Item>>,
+        b: LvalueRef<Const<p1_erase_records_Item>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_0: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            ({
+                temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(
+                        ({ p1_erase_records_Item::operator_eq((a).clone(), (b).clone(),) })
+                    ))
+                );
+                convert_2(__tmp_0.as_pointer())
+            })
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {}

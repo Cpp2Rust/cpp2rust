@@ -166,4 +166,11 @@ unsafe fn main_0() -> i32 {
     test_2();
     return 0;
 }
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
+    unsafe fn construct(__return: *mut p1_convertible_to_Meters, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        p1_convertible_to_Meters::constructor_1(__return, (*args));
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -594,6 +594,31 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl Cpp17EqualityComparable<RefInt> for RefInt {
+    type EqualResult = LvalueRef<RefBool>;
+    fn equal(
+        __return: Ptr<LvalueRef<RefBool>>,
+        a: LvalueRef<Const<RefInt>>,
+        b: LvalueRef<Const<RefInt>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(LvalueRef::bind(
+            ({ RefInt::operator_eq((a).clone(), (b).clone()) }),
+        ));
+    }
+    fn is_equal(a: LvalueRef<Const<RefInt>>, b: LvalueRef<Const<RefInt>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        ({ convert_9(({ RefInt::operator_eq((a).clone(), (b).clone()) })) })
+    }
+}
+impl ConvertibleTo<bool> for RefBool {
+    fn convert(__return: Ptr<bool>, from: RvalueRef<RefBool>) {
+        let from = from.as_pointer();
+        __return.write(({ RefBool::to_bool((from).clone()) }));
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = ref_true_8.with(|_| ());
 }
