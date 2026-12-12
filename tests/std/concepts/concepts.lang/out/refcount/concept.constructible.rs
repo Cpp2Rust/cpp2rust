@@ -52,20 +52,14 @@ pub fn test_0() {
         converted,
         ((Value<p1_constructible_from_Meters>, Value<i32>)),
         |converted| {
-            {
-                let (__return, (__arg0,)) = (
-                    (converted.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*source.borrow()).0.as_pointer(),),
-                );
-                p1_constructible_from_Meters::constructor_1(__return.clone(), (__arg0.read()));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (converted.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*source.borrow()).1.as_pointer(),),
-                );
-                __return.write(({ p1_constructible_from_Ratio::to_i32((__arg0).clone()) }));
-            };
+            <p1_constructible_from_Meters>::construct(
+                (converted.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_lvalue(),),
+            );
+            <i32>::construct(
+                (converted.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_lvalue(),),
+            );
         }
     );
     assert!(

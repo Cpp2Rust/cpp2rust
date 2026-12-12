@@ -106,14 +106,14 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
-            __return.write(((*__arg0) as i64));
-        };
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
-            __return.write((*__arg0).take());
-        };
+        <i64>::construct(
+            &raw mut (*(converted)).0,
+            ((&raw mut source.0).bind_rvalue(),),
+        );
+        <Option<Box<i32>>>::construct(
+            &raw mut (*(converted)).1,
+            ((&raw mut source.1).bind_rvalue(),),
+        );
     });
     assert!(((converted.0) == (0_i64)));
     assert!(
@@ -151,16 +151,14 @@ pub unsafe fn test_3() {
     let _dtor_target =
         std::mem::DropGuard::new(&raw mut target, |__p| unsafe { Destructible::destroy(__p) });
     {
-        {
-            let (__lhs, __arg0) = (&raw mut target.0, &raw mut source.0);
-            (*__lhs) = ((*__arg0) as i64);
-        };
-        {
-            let (__lhs, __arg0) = (&raw mut target.1, &raw mut source.1);
-            {
-                (*__lhs) = (*__arg0).take();
-            };
-        };
+        <i64>::assign_from(
+            (&raw mut target.0).bind_lvalue(),
+            (&raw mut source.0).bind_rvalue(),
+        );
+        <Option<Box<i32>>>::assign_from(
+            (&raw mut target.1).bind_lvalue(),
+            (&raw mut source.1).bind_rvalue(),
+        );
     };
     assert!(((target.0) == (4_i64)));
     assert!(

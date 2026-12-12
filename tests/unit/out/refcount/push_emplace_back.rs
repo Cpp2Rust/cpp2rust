@@ -79,10 +79,6 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                     CxxVector::end((__tmp_1.as_pointer()).bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((__arg0.read()));
-                    },
                 );
             }))
             .bind_rvalue(),
@@ -116,10 +112,6 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                     CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((__arg0.read()));
-                    },
                 );
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -386,10 +378,6 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
                     CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((__arg0.read()));
-                    },
                 );
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -477,10 +465,6 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                     CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((__arg0.read()));
-                    },
                 );
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

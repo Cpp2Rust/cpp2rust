@@ -76,23 +76,14 @@ pub fn test_1() {
             )
         ),
         |copied| {
-            {
-                let (__return, (__arg0,)) = (
-                    (copied.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*source.borrow()).0.as_pointer(),),
-                );
-                p1_implicit_conversion_by_constructor_Meters::constructor_1(
-                    __return.clone(),
-                    (__arg0.read()),
-                );
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (copied.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*source.borrow()).1.as_pointer(),),
-                );
-                __return.write(((__arg0.read()) as i64));
-            };
+            <p1_implicit_conversion_by_constructor_Meters>::construct(
+                (copied.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <i64>::construct(
+                (copied.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(
@@ -119,23 +110,14 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (moved.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).0.as_pointer(),),
-                        );
-                        p1_implicit_conversion_by_constructor_Meters::constructor_1(
-                            __return.clone(),
-                            (__arg0.read()),
-                        );
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (moved.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).1.as_pointer(),),
-                        );
-                        __return.write(((__arg0.read()) as i64));
-                    };
+                    <p1_implicit_conversion_by_constructor_Meters>::construct(
+                        (moved.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <i64>::construct(
+                        (moved.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -179,23 +161,14 @@ pub fn test_2() {
             ),)
             {
                 (__tmp_2,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
-                        );
-                        p2_explicit_constructor_Celsius::constructor_1(
-                            __return.clone(),
-                            (__arg0.read()),
-                        );
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
-                        );
-                        __return.write((__arg0.read()));
-                    };
+                    <p2_explicit_constructor_Celsius>::construct(
+                        (converted.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <i32>::construct(
+                        (converted.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }

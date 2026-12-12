@@ -54,10 +54,6 @@ pub unsafe fn test_2() {
             CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((5) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return, (*__arg0));
-            },
         );
     });
     assert!(
@@ -90,10 +86,6 @@ pub unsafe fn test_3() {
             CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue()),
             src.begin(),
             src.end(),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_2(__return, LvalueRef::bind(__arg0));
-            },
         );
     });
     assert!(
@@ -171,10 +163,6 @@ pub unsafe fn test_4() {
             (p10_input_iterators_Input {
                 p: src.as_mut_ptr().offset((5) as isize),
             }),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return, (*__arg0));
-            },
         );
     });
     assert!(

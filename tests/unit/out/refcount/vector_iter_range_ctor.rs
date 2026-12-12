@@ -122,10 +122,6 @@ fn main_0() -> i32 {
             CxxVector::end((v1.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((__arg0.read()));
-            },
         );
     });
     assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -141,10 +137,6 @@ fn main_0() -> i32 {
             CxxVector::end((v2.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((__arg0.read()) as u64));
-            },
         );
     });
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -160,10 +152,6 @@ fn main_0() -> i32 {
             CxxVector::end((v3.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((__arg0.read()) as i32));
-            },
         );
     });
     assert!((CxxVector::size((v3.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -180,10 +168,6 @@ fn main_0() -> i32 {
             CxxVector::end((v4.clone()).bind_lvalue()),
             src1.decay(),
             src1.decay().to_end(),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((__arg0.read()));
-            },
         );
     });
     assert!((CxxVector::size((v4.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -207,10 +191,6 @@ fn main_0() -> i32 {
             CxxVector::end((v5.clone()).bind_lvalue()),
             (start).clone(),
             start.offset((len) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((__arg0.read()));
-            },
         );
     });
     assert!((CxxVector::size((v5.as_pointer()).bind_lvalue_const()) == 5_usize));
@@ -252,25 +232,6 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (__return.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__arg0.upgrade().deref()).0.as_pointer(),),
-                        );
-                        __return.write((__arg0.read()));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (__return.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__arg0.upgrade().deref()).1.as_pointer(),),
-                        );
-                        __return.write((__arg0.read()));
-                    };
-                };
-            },
         );
     });
     assert!((CxxVector::size((v6.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -337,25 +298,6 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (__return.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__arg0.upgrade().deref()).0.as_pointer(),),
-                        );
-                        __return.write((__arg0.read()));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (__return.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__arg0.upgrade().deref()).1.as_pointer(),),
-                        );
-                        __return.write((__arg0.read()));
-                    };
-                };
-            },
         )
     };
     assert!((CxxVector::size((v6.as_pointer()).bind_lvalue_const()) == 6_usize));
@@ -389,10 +331,6 @@ fn main_0() -> i32 {
             CxxVector::end((v7.clone()).bind_lvalue()),
             ints.decay(),
             ints.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Degrees::constructor_1(__return.clone(), (__arg0.read()));
-            },
         );
     });
     assert!(
@@ -409,10 +347,6 @@ fn main_0() -> i32 {
             CxxVector::end((v8.clone()).bind_lvalue()),
             readings.decay(),
             readings.decay().offset((2) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(({ Reading::to_i64((__arg0).clone()) }));
-            },
         );
     });
     assert!(
@@ -430,10 +364,6 @@ fn main_0() -> i32 {
             CxxVector::end((v9.clone()).bind_lvalue()),
             counters.decay(),
             counters.decay().offset((2) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Observer::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(
@@ -450,10 +380,6 @@ fn main_0() -> i32 {
             CxxVector::end((v10.clone()).bind_lvalue()),
             (const_counters).clone(),
             const_counters.offset((2) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Observer::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(
@@ -481,10 +407,6 @@ fn main_0() -> i32 {
         },
         counters.decay(),
         counters.decay().offset((1) as isize),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            Observer::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-        },
     );
     assert!(
         (CxxVector::element((v10.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.mutated))
@@ -499,10 +421,6 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Entry::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(
@@ -525,10 +443,6 @@ fn main_0() -> i32 {
             CxxVector::end((v12.clone()).bind_lvalue()),
             cm.with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
             cm.with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Entry::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(

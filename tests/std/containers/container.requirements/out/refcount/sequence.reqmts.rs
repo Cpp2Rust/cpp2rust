@@ -78,13 +78,6 @@ pub fn test_0() {
         },
         ratios.decay(),
         ratios.decay().offset((2) as isize),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write(
-                (({ p38_insert_range_by_conversion_function_Ratio::to_i32((__arg0).clone()) })
-                    as i64),
-            );
-        },
     );
     assert!(
         ((CxxVector::element((longs.as_pointer()).bind_lvalue(), 0_usize).read()) == 1_i64)
@@ -133,13 +126,6 @@ pub fn test_1() {
         },
         levels.decay(),
         levels.decay().offset((2) as isize),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write(
-                (({ p38_insert_range_best_conversion_function_Level::to_i16((__arg0).clone()) })
-                    as i32),
-            );
-        },
     );
     assert!(
         ((CxxVector::element((ints.as_pointer()).bind_lvalue(), 0_usize).read()) == 3)

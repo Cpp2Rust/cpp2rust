@@ -216,10 +216,6 @@ unsafe fn main_0() -> i32 {
         },
         CxxVector::begin((&mut src).bind_lvalue()),
         CxxVector::end((&mut src).bind_lvalue()),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write((*__arg0));
-        },
     );
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (11_usize)));
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) == (21)));
@@ -599,10 +595,6 @@ unsafe fn main_0() -> i32 {
                 },
                 ints.as_mut_ptr(),
                 ints.as_mut_ptr().offset((3) as isize),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    __return.write(((*__arg0) as i64));
-                },
             )
         };
         assert!(
@@ -631,10 +623,6 @@ unsafe fn main_0() -> i32 {
             },
             CxxVector::begin((&mut more).bind_lvalue()),
             CxxVector::end((&mut more).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as i64));
-            },
         );
         assert!(
             ((CxxVector::size((&mut longs).bind_lvalue_const())) == (7_usize))
@@ -655,10 +643,6 @@ unsafe fn main_0() -> i32 {
             },
             ints.as_mut_ptr(),
             ints.as_mut_ptr().offset((2) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((*__arg0) as f64));
-            },
         );
         assert!(
             ((CxxVector::size((&mut doubles).bind_lvalue_const())) == (2_usize))
@@ -679,10 +663,6 @@ unsafe fn main_0() -> i32 {
             },
             ints.as_mut_ptr(),
             ints.as_mut_ptr().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Wrapped::constructor_1(__return, (*__arg0));
-            },
         );
         assert!(
             ((CxxVector::size((&mut wrapped).bind_lvalue_const())) == (3_usize))
@@ -707,10 +687,6 @@ unsafe fn main_0() -> i32 {
             },
             CxxVector::begin((&mut more).bind_lvalue()),
             CxxVector::end((&mut more).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((*__arg0));
-            },
         );
         assert!(
             (((CxxVector::size((&mut same).bind_lvalue_const())) == (3_usize))

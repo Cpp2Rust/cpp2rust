@@ -87,18 +87,14 @@ pub unsafe fn test_1() {
         }),
     );
     object!(converted, ((i32, i64)), |converted| {
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw const source.0,));
-            __return.write(p2_implicit_conversion_function_Ratio::to_i32(
-                &raw const (*__arg0),
-            ));
-        };
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw const source.1,));
-            __return.write(
-                (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__arg0)) as i64),
-            );
-        };
+        <i32>::construct(
+            &raw mut (*(converted)).0,
+            ((&raw const source.0).bind_lvalue_const(),),
+        );
+        <i64>::construct(
+            &raw mut (*(converted)).1,
+            ((&raw const source.1).bind_lvalue_const(),),
+        );
     });
     assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
 }

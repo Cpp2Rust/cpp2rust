@@ -112,16 +112,14 @@ pub unsafe fn test_1() {
         ) as *mut (i32, p1_convertible_to_Ratio)),)
         {
             (__tmp_0,) => {
-                {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(converted)).0, (&raw mut (*__tmp_0).0,));
-                    p1_convertible_to_Meters::constructor_1(__return, (*__arg0));
-                };
-                {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(converted)).1, (&raw mut (*__tmp_0).1,));
-                    __return.write(p1_convertible_to_Ratio::to_i32(&(*__arg0)));
-                };
+                <p1_convertible_to_Meters>::construct(
+                    &raw mut (*(converted)).0,
+                    ((&raw mut (*__tmp_0).0).bind_rvalue(),),
+                );
+                <i32>::construct(
+                    &raw mut (*(converted)).1,
+                    ((&raw mut (*__tmp_0).1).bind_rvalue(),),
+                );
             }
         }
     });
@@ -130,28 +128,28 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
     object!(converted, ((i64, i32)), |converted| {
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
-            __return.write(((*__arg0) as i64));
-        };
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
-            __return.write(((*__arg0) as i32));
-        };
+        <i64>::construct(
+            &raw mut (*(converted)).0,
+            ((&raw mut source.0).bind_lvalue(),),
+        );
+        <i32>::construct(
+            &raw mut (*(converted)).1,
+            ((&raw mut source.1).bind_lvalue(),),
+        );
     });
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     object!(flags, ((bool, f64)), |flags| {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_2,) => {
-                {
-                    let (__return, (__arg0,)) = (&raw mut (*(flags)).0, (&raw mut (*__tmp_2).0,));
-                    __return.write(((*__arg0) != 0));
-                };
-                {
-                    let (__return, (__arg0,)) = (&raw mut (*(flags)).1, (&raw mut (*__tmp_2).1,));
-                    __return.write(((*__arg0) as f64));
-                };
+                <bool>::construct(
+                    &raw mut (*(flags)).0,
+                    ((&raw mut (*__tmp_2).0).bind_rvalue(),),
+                );
+                <f64>::construct(
+                    &raw mut (*(flags)).1,
+                    ((&raw mut (*__tmp_2).1).bind_rvalue(),),
+                );
             }
         }
     });

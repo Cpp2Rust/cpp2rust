@@ -71,10 +71,6 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
                     CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __tmp_1).bind_lvalue()),
                     head.as_mut_ptr(),
                     head.as_mut_ptr().offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((*__arg0));
-                    },
                 );
             }))
             .bind_rvalue(),
@@ -108,10 +104,6 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
                     CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
                     head.as_mut_ptr(),
                     head.as_mut_ptr().offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((*__arg0));
-                    },
                 );
             };
             __v
@@ -363,10 +355,6 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
                     CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
                     p,
                     p.offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((*__arg0));
-                    },
                 );
             };
             __v
@@ -449,10 +437,6 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
                     CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
                     p,
                     p.offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((*__arg0));
-                    },
                 );
             };
             __v

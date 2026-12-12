@@ -271,10 +271,6 @@ fn main_0() -> i32 {
         },
         CxxVector::begin((src.as_pointer()).bind_lvalue()),
         CxxVector::end((src.as_pointer()).bind_lvalue()),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write((__arg0.read()));
-        },
     );
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 11_usize));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).read()) == 21));
@@ -804,10 +800,6 @@ fn main_0() -> i32 {
                 },
                 ints.decay(),
                 ints.decay().offset((3) as isize),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    __return.write(((__arg0.read()) as i64));
-                },
             )
         }));
         assert!(
@@ -847,10 +839,6 @@ fn main_0() -> i32 {
             },
             CxxVector::begin((more.as_pointer()).bind_lvalue()),
             CxxVector::end((more.as_pointer()).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((__arg0.read()) as i64));
-            },
         );
         assert!(
             (CxxVector::size((longs.as_pointer()).bind_lvalue_const()) == 7_usize)
@@ -877,10 +865,6 @@ fn main_0() -> i32 {
             },
             ints.decay(),
             ints.decay().offset((2) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((__arg0.read()) as f64));
-            },
         );
         assert!(
             (CxxVector::size((doubles.as_pointer()).bind_lvalue_const()) == 2_usize)
@@ -907,10 +891,6 @@ fn main_0() -> i32 {
             },
             ints.decay(),
             ints.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Wrapped::constructor_1(__return.clone(), (__arg0.read()));
-            },
         );
         assert!(
             (CxxVector::size((wrapped.as_pointer()).bind_lvalue_const()) == 3_usize)
@@ -944,10 +924,6 @@ fn main_0() -> i32 {
             },
             CxxVector::begin((more.as_pointer()).bind_lvalue()),
             CxxVector::end((more.as_pointer()).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write((__arg0.read()));
-            },
         );
         assert!(
             ((CxxVector::size((same.as_pointer()).bind_lvalue_const()) == 3_usize)

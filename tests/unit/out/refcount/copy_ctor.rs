@@ -399,10 +399,6 @@ fn main_0() -> i32 {
             CxxVector::end((range.clone()).bind_lvalue()),
             CxxVector::begin((vec_.as_pointer()).bind_lvalue()),
             CxxVector::end((vec_.as_pointer()).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Counted::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(

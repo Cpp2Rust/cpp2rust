@@ -57,10 +57,6 @@ pub fn test_2() {
             CxxVector::end((v.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((5) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return.clone(), (__arg0.read()));
-            },
         );
     });
     assert!(
@@ -97,10 +93,6 @@ pub fn test_3() {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
             src.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
         );
     });
     assert!(
@@ -183,10 +175,6 @@ pub fn test_4() {
             (p10_input_iterators_Input {
                 p: src.decay().offset((5) as isize),
             }),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return.clone(), (__arg0.read()));
-            },
         );
     });
     assert!(

@@ -129,20 +129,14 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).0.as_pointer(),),
-                        );
-                        p1_convertible_to_Meters::constructor_1(__return.clone(), (__arg0.read()));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).1.as_pointer(),),
-                        );
-                        __return.write(({ p1_convertible_to_Ratio::to_i32((__arg0).clone()) }));
-                    };
+                    <p1_convertible_to_Meters>::construct(
+                        (converted.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <i32>::construct(
+                        (converted.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -160,20 +154,14 @@ pub fn test_2() {
         Rc::new(RefCell::new((2 as i16))),
     )));
     object!(converted, ((Value<i64>, Value<i32>)), |converted| {
-        {
-            let (__return, (__arg0,)) = (
-                (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer(),),
-            );
-            __return.write(((__arg0.read()) as i64));
-        };
-        {
-            let (__return, (__arg0,)) = (
-                (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer(),),
-            );
-            __return.write(((__arg0.read()) as i32));
-        };
+        <i64>::construct(
+            (converted.clone()).with(|__p| __p.0.as_pointer()),
+            ((*source.borrow()).0.as_pointer().bind_lvalue(),),
+        );
+        <i32>::construct(
+            (converted.clone()).with(|__p| __p.1.as_pointer()),
+            ((*source.borrow()).1.as_pointer().bind_lvalue(),),
+        );
     });
     assert!(
         ({
@@ -191,20 +179,14 @@ pub fn test_2() {
         ),)
         {
             (__tmp_2,) => {
-                {
-                    let (__return, (__arg0,)) = (
-                        (flags.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
-                    );
-                    __return.write(((__arg0.read()) != 0));
-                };
-                {
-                    let (__return, (__arg0,)) = (
-                        (flags.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
-                    );
-                    __return.write(((__arg0.read()) as f64));
-                };
+                <bool>::construct(
+                    (flags.clone()).with(|__p| __p.0.as_pointer()),
+                    ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                );
+                <f64>::construct(
+                    (flags.clone()).with(|__p| __p.1.as_pointer()),
+                    ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                );
             }
         }
     });

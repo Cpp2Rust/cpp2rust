@@ -43,15 +43,10 @@ pub fn size_t_in_rules_3() {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
-                        Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
-                    );
-                    __lhs.write(((__arg0.read()) as u64));
-                };
+                <u64>::assign_from(
+                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                );
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
             }
@@ -173,20 +168,14 @@ pub fn size_t_in_rules_3() {
         ),)
         {
             (__tmp_5,) => {
-                {
-                    let (__return, (__arg0,)) = (
-                        (p2.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_5.upgrade().deref()).0.as_pointer(),),
-                    );
-                    __return.write(((__arg0.read()) as u64));
-                };
-                {
-                    let (__return, (__arg0,)) = (
-                        (p2.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_5.upgrade().deref()).1.as_pointer(),),
-                    );
-                    __return.write(((__arg0.read()) as u64));
-                };
+                <u64>::construct(
+                    (p2.clone()).with(|__p| __p.0.as_pointer()),
+                    ((*__tmp_5.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                );
+                <u64>::construct(
+                    (p2.clone()).with(|__p| __p.1.as_pointer()),
+                    ((*__tmp_5.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                );
             }
         }
     });
@@ -195,30 +184,24 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(6)),
     )));
     object!(p3, ((Value<u64>, Value<u64>)), |p3| {
-        {
-            let (__return, (__arg0,)) = (
-                (p3.clone()).with(|__p| __p.0.as_pointer()),
-                ((*pi.borrow()).0.as_pointer(),),
-            );
-            __return.write(((__arg0.read()) as u64));
-        };
-        {
-            let (__return, (__arg0,)) = (
-                (p3.clone()).with(|__p| __p.1.as_pointer()),
-                ((*pi.borrow()).1.as_pointer(),),
-            );
-            __return.write(((__arg0.read()) as u64));
-        };
+        <u64>::construct(
+            (p3.clone()).with(|__p| __p.0.as_pointer()),
+            ((*pi.borrow()).0.as_pointer().bind_lvalue_const(),),
+        );
+        <u64>::construct(
+            (p3.clone()).with(|__p| __p.1.as_pointer()),
+            ((*pi.borrow()).1.as_pointer().bind_lvalue_const(),),
+        );
     });
     {
-        {
-            let (__lhs, __arg0) = ((*p.borrow()).0.as_pointer(), (*pi.borrow()).0.as_pointer());
-            __lhs.write(((__arg0.read()) as u64));
-        };
-        {
-            let (__lhs, __arg0) = ((*p.borrow()).1.as_pointer(), (*pi.borrow()).1.as_pointer());
-            __lhs.write(((__arg0.read()) as u64));
-        };
+        <u64>::assign_from(
+            (*p.borrow()).0.as_pointer().bind_lvalue(),
+            (*pi.borrow()).0.as_pointer().bind_lvalue_const(),
+        );
+        <u64>::assign_from(
+            (*p.borrow()).1.as_pointer().bind_lvalue(),
+            (*pi.borrow()).1.as_pointer().bind_lvalue_const(),
+        );
     };
     {
         temporary!(__tmp_8: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -230,20 +213,14 @@ pub fn size_t_in_rules_3() {
         ),)
         {
             (__tmp_7,) => {
-                {
-                    let (__lhs, __arg0) = (
-                        (*p.borrow()).0.as_pointer(),
-                        (*__tmp_7.upgrade().deref()).0.as_pointer(),
-                    );
-                    __lhs.write(((__arg0.read()) as u64));
-                };
-                {
-                    let (__lhs, __arg0) = (
-                        (*p.borrow()).1.as_pointer(),
-                        (*__tmp_7.upgrade().deref()).1.as_pointer(),
-                    );
-                    __lhs.write(((__arg0.read()) as u64));
-                };
+                <u64>::assign_from(
+                    (*p.borrow()).0.as_pointer().bind_lvalue(),
+                    (*__tmp_7.upgrade().deref()).0.as_pointer().bind_rvalue(),
+                );
+                <u64>::assign_from(
+                    (*p.borrow()).1.as_pointer().bind_lvalue(),
+                    (*__tmp_7.upgrade().deref()).1.as_pointer().bind_rvalue(),
+                );
             }
         }
     };
@@ -292,10 +269,6 @@ pub fn size_t_in_rules_3() {
             CxxVector::end((v2.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                __return.write(((__arg0.read()) as u64));
-            },
         );
     });
     assert!(
@@ -331,14 +304,10 @@ pub fn size_t_in_rules_3() {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            __tmp_9.as_pointer().clone(),
-                        );
-                        __lhs.write((__arg0.read()));
-                    };
+                    <u64>::assign_from(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                        __tmp_9.as_pointer().clone().bind_lvalue_const(),
+                    );
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
             }

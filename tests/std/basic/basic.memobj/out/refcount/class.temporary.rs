@@ -509,10 +509,6 @@ impl p4_pointer_into_argument_temporary_Text {
                 CxxVector::end((field_ptr!(this, chars)).bind_lvalue()),
                 (chars).clone(),
                 chars.offset((6) as isize),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    __return.write((__arg0.read()));
-                },
             );
         };
     }

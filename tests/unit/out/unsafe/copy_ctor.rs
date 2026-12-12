@@ -360,10 +360,6 @@ unsafe fn main_0() -> i32 {
             CxxVector::<Counted, CxxAllocator<Counted>>::end((range).bind_lvalue()),
             CxxVector::begin((&mut vec_).bind_lvalue()),
             CxxVector::end((&mut vec_).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Counted::constructor_2(__return, LvalueRef::bind(__arg0));
-            },
         );
     });
     assert!(

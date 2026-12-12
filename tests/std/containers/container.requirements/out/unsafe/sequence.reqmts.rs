@@ -66,13 +66,6 @@ pub unsafe fn test_0() {
         },
         ratios.as_mut_ptr(),
         ratios.as_mut_ptr().offset((2) as isize),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write(
-                (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__arg0))
-                    as i64),
-            );
-        },
     );
     assert!(
         ((*CxxVector::element((&mut longs).bind_lvalue(), 0_usize)) == (1_i64))
@@ -114,13 +107,6 @@ pub unsafe fn test_1() {
         },
         levels.as_mut_ptr(),
         levels.as_mut_ptr().offset((2) as isize),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
-            __return.write(
-                (p38_insert_range_best_conversion_function_Level::to_i16(&raw const (*__arg0))
-                    as i32),
-            );
-        },
     );
     assert!(
         ((*CxxVector::element((&mut ints).bind_lvalue(), 0_usize)) == (3))

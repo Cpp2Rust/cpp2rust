@@ -316,16 +316,14 @@ unsafe fn main_0() -> i32 {
             let mut __v: (i32, i32) = ZeroInitialization::zero_init();
             match ((temporary!(__tmp_3 = (4, 5)) as *mut (i32, i32)),) {
                 (__tmp_2,) => {
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(&raw mut __v)).0, (&raw mut (*__tmp_2).0,));
-                        __return.write((*__arg0));
-                    };
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(&raw mut __v)).1, (&raw mut (*__tmp_2).1,));
-                        __return.write((*__arg0));
-                    };
+                    <i32>::construct(
+                        &raw mut (*(&raw mut __v)).0,
+                        ((&raw mut (*__tmp_2).0).bind_rvalue(),),
+                    );
+                    <i32>::construct(
+                        &raw mut (*(&raw mut __v)).1,
+                        ((&raw mut (*__tmp_2).1).bind_rvalue(),),
+                    );
                 }
             };
             __v
