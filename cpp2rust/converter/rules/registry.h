@@ -54,6 +54,9 @@ GetBoundTraits(Model model, const std::string &dir, const std::string &name);
 clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
                                unsigned n);
 
+clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
+                                     llvm::StringRef trait);
+
 bool HasExprRule(const clang::FunctionDecl *decl);
 bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr);

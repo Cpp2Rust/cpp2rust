@@ -424,6 +424,10 @@ public:
                      clang::Expr *expr, llvm::ArrayRef<clang::Expr *> args,
                      TempMaterializationCtx *ctx);
 
+  std::string
+  GetRequirementTrait(const TranslationRule::GenericCallFragment &call,
+                      const clang::Expr *expr);
+
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
 

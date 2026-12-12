@@ -103,11 +103,11 @@ pub fn test_1() {
         )),
     )));
     object!(converted, ((Value<i32>, Value<i64>)), |converted| {
-        <i32>::construct(
+        <i32 as ConstructibleFrom<_>>::construct(
             (converted.clone()).with(|__p| __p.0.as_pointer()),
             ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
         );
-        <i64>::construct(
+        <i64 as ConstructibleFrom<_>>::construct(
             (converted.clone()).with(|__p| __p.1.as_pointer()),
             ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
         );

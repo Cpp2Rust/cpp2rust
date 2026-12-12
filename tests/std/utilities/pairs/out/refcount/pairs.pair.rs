@@ -123,11 +123,11 @@ pub fn test_2() {
         converted,
         ((Value<i64>, Value<Option<Value<i32>>>)),
         |converted| {
-            <i64>::construct(
+            <i64 as ConstructibleFrom<_>>::construct(
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_rvalue(),),
             );
-            <Option<Value<i32>>>::construct(
+            <Option<Value<i32>> as ConstructibleFrom<_>>::construct(
                 (converted.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_rvalue(),),
             );
@@ -155,11 +155,11 @@ pub fn test_3() {
         Destructible::destroy(__p.as_pointer())
     });
     {
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*target.borrow()).0.as_pointer().bind_lvalue(),
             (*source.borrow()).0.as_pointer().bind_rvalue(),
         );
-        <Option<Value<i32>>>::assign_from(
+        <Option<Value<i32>> as AssignableFrom<_>>::assign_from(
             (*target.borrow()).1.as_pointer().bind_lvalue(),
             (*source.borrow()).1.as_pointer().bind_rvalue(),
         );

@@ -43,7 +43,7 @@ pub fn size_t_in_rules_3() {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                <u64>::assign_from(
+                <u64 as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
                     Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 );
@@ -168,11 +168,11 @@ pub fn size_t_in_rules_3() {
         ),)
         {
             (__tmp_5,) => {
-                <u64>::construct(
+                <u64 as ConstructibleFrom<_>>::construct(
                     (p2.clone()).with(|__p| __p.0.as_pointer()),
                     ((*__tmp_5.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                 );
-                <u64>::construct(
+                <u64 as ConstructibleFrom<_>>::construct(
                     (p2.clone()).with(|__p| __p.1.as_pointer()),
                     ((*__tmp_5.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                 );
@@ -184,21 +184,21 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(6)),
     )));
     object!(p3, ((Value<u64>, Value<u64>)), |p3| {
-        <u64>::construct(
+        <u64 as ConstructibleFrom<_>>::construct(
             (p3.clone()).with(|__p| __p.0.as_pointer()),
             ((*pi.borrow()).0.as_pointer().bind_lvalue_const(),),
         );
-        <u64>::construct(
+        <u64 as ConstructibleFrom<_>>::construct(
             (p3.clone()).with(|__p| __p.1.as_pointer()),
             ((*pi.borrow()).1.as_pointer().bind_lvalue_const(),),
         );
     });
     {
-        <u64>::assign_from(
+        <u64 as AssignableFrom<_>>::assign_from(
             (*p.borrow()).0.as_pointer().bind_lvalue(),
             (*pi.borrow()).0.as_pointer().bind_lvalue_const(),
         );
-        <u64>::assign_from(
+        <u64 as AssignableFrom<_>>::assign_from(
             (*p.borrow()).1.as_pointer().bind_lvalue(),
             (*pi.borrow()).1.as_pointer().bind_lvalue_const(),
         );
@@ -213,11 +213,11 @@ pub fn size_t_in_rules_3() {
         ),)
         {
             (__tmp_7,) => {
-                <u64>::assign_from(
+                <u64 as AssignableFrom<_>>::assign_from(
                     (*p.borrow()).0.as_pointer().bind_lvalue(),
                     (*__tmp_7.upgrade().deref()).0.as_pointer().bind_rvalue(),
                 );
-                <u64>::assign_from(
+                <u64 as AssignableFrom<_>>::assign_from(
                     (*p.borrow()).1.as_pointer().bind_lvalue(),
                     (*__tmp_7.upgrade().deref()).1.as_pointer().bind_rvalue(),
                 );
@@ -304,7 +304,7 @@ pub fn size_t_in_rules_3() {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    <u64>::assign_from(
+                    <u64 as AssignableFrom<_>>::assign_from(
                         Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         __tmp_9.as_pointer().clone().bind_lvalue_const(),
                     );

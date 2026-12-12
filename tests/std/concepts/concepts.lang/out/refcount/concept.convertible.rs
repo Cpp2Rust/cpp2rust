@@ -129,11 +129,11 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    <p1_convertible_to_Meters>::construct(
+                    <p1_convertible_to_Meters as ConstructibleFrom<_>>::construct(
                         (converted.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
-                    <i32>::construct(
+                    <i32 as ConstructibleFrom<_>>::construct(
                         (converted.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
@@ -154,11 +154,11 @@ pub fn test_2() {
         Rc::new(RefCell::new((2 as i16))),
     )));
     object!(converted, ((Value<i64>, Value<i32>)), |converted| {
-        <i64>::construct(
+        <i64 as ConstructibleFrom<_>>::construct(
             (converted.clone()).with(|__p| __p.0.as_pointer()),
             ((*source.borrow()).0.as_pointer().bind_lvalue(),),
         );
-        <i32>::construct(
+        <i32 as ConstructibleFrom<_>>::construct(
             (converted.clone()).with(|__p| __p.1.as_pointer()),
             ((*source.borrow()).1.as_pointer().bind_lvalue(),),
         );
@@ -179,11 +179,11 @@ pub fn test_2() {
         ),)
         {
             (__tmp_2,) => {
-                <bool>::construct(
+                <bool as ConstructibleFrom<_>>::construct(
                     (flags.clone()).with(|__p| __p.0.as_pointer()),
                     ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                 );
-                <f64>::construct(
+                <f64 as ConstructibleFrom<_>>::construct(
                     (flags.clone()).with(|__p| __p.1.as_pointer()),
                     ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                 );

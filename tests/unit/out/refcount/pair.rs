@@ -33,11 +33,11 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_0,) => {
-                <f64>::construct(
+                <f64 as ConstructibleFrom<_>>::construct(
                     (p3.clone()).with(|__p| __p.0.as_pointer()),
                     ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                 );
-                <i32>::construct(
+                <i32 as ConstructibleFrom<_>>::construct(
                     (p3.clone()).with(|__p| __p.1.as_pointer()),
                     ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                 );
@@ -65,11 +65,11 @@ fn main_0() -> i32 {
             ),
         ) {
             (__tmp_2, __tmp_3) => {
-                <Ptr<i32>>::assign_from(
+                <Ptr<i32> as AssignableFrom<_>>::assign_from(
                     (*__tmp_2.upgrade().deref()).0.as_pointer().bind_lvalue(),
                     (*__tmp_3.upgrade().deref()).0.as_pointer().bind_rvalue(),
                 );
-                <u64>::assign_from(
+                <u64 as AssignableFrom<_>>::assign_from(
                     (*__tmp_2.upgrade().deref()).1.as_pointer().bind_lvalue(),
                     (*__tmp_3.upgrade().deref()).1.as_pointer().bind_rvalue(),
                 );
@@ -159,11 +159,11 @@ fn main_0() -> i32 {
     )));
     let mut pw: Ptr<i64> = ((*w.borrow()).0.as_pointer());
     {
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).0.as_pointer().bind_lvalue(),
             (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
         );
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).1.as_pointer().bind_lvalue(),
             (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
         );
@@ -174,11 +174,11 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(6)),
     )));
     {
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).0.as_pointer().bind_lvalue(),
             (*m.borrow()).0.as_pointer().bind_rvalue(),
         );
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).1.as_pointer().bind_lvalue(),
             (*m.borrow()).1.as_pointer().bind_rvalue(),
         );
@@ -205,11 +205,11 @@ fn main_0() -> i32 {
     .borrow_mut()) = 8;
     assert!(({ ((*(*d.borrow()).0.borrow()) == 8) && ((*(*d.borrow()).1.borrow()) == 4) }));
     (*(*{
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).0.as_pointer().bind_lvalue(),
             (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
         );
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).1.as_pointer().bind_lvalue(),
             (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
         );
@@ -221,11 +221,11 @@ fn main_0() -> i32 {
     .borrow_mut()) = 9_i64;
     assert!(({ ((*(*w.borrow()).0.borrow()) == 3_i64) && ((*(*w.borrow()).1.borrow()) == 9_i64) }));
     (*(*{
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).0.as_pointer().bind_lvalue(),
             (*narrow.borrow()).0.as_pointer().bind_rvalue(),
         );
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (*w.borrow()).1.as_pointer().bind_lvalue(),
             (*narrow.borrow()).1.as_pointer().bind_rvalue(),
         );

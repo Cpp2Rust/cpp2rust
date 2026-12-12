@@ -513,20 +513,7 @@ public:
 
 private:
   clang::NamespaceDecl *Requirement(llvm::StringRef trait) {
-    auto *tu = ctx_.getTranslationUnitDecl();
-    for (auto *requirements :
-         tu->lookup(&ctx_.Idents.get("cpp2rust_requirements"))) {
-      auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(requirements);
-      if (!ns) {
-        continue;
-      }
-      for (auto *found : ns->lookup(&ctx_.Idents.get(trait))) {
-        if (auto *requirement = llvm::dyn_cast<clang::NamespaceDecl>(found)) {
-          return requirement;
-        }
-      }
-    }
-    return nullptr;
+    return RuleRegistry::GetRequirement(ctx_, trait);
   }
 
   clang::QualType GenericType(unsigned n) {

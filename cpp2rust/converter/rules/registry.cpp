@@ -466,6 +466,23 @@ clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
   return iteratorElementType(ctx, GetGenericType(ctx, expr, iterator));
 }
 
+clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
+                                     llvm::StringRef trait) {
+  for (auto *requirements : ctx.getTranslationUnitDecl()->lookup(
+           &ctx.Idents.get("cpp2rust_requirements"))) {
+    auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(requirements);
+    if (!ns) {
+      continue;
+    }
+    for (auto *found : ns->lookup(&ctx.Idents.get(trait))) {
+      if (auto *requirement = llvm::dyn_cast<clang::NamespaceDecl>(found)) {
+        return requirement;
+      }
+    }
+  }
+  return nullptr;
+}
+
 clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr) {
   auto match = findExpr(expr);
   assert(match.rule_decl && "expression must have a translation rule");

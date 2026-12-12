@@ -83,7 +83,7 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                <i32>::assign_from(
+                <i32 as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
                     Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 );
@@ -118,7 +118,7 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                <i64>::assign_from(
+                <i64 as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
                     Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 );
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                <Degrees>::assign_from(
+                <Degrees as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
                     Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 );
@@ -204,7 +204,7 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                <f64>::assign_from(
+                <f64 as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
                     Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 );
@@ -239,7 +239,7 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                <Tally>::assign_from(
+                <Tally as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
                     Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 );
@@ -275,7 +275,7 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                <Tally>::assign_from(
+                <Tally as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
                     Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 );

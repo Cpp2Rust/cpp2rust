@@ -76,11 +76,11 @@ pub fn test_1() {
             )
         ),
         |copied| {
-            <p1_implicit_conversion_by_constructor_Meters>::construct(
+            <p1_implicit_conversion_by_constructor_Meters as ConstructibleFrom<_>>::construct(
                 (copied.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
-            <i64>::construct(
+            <i64 as ConstructibleFrom<_>>::construct(
                 (copied.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
@@ -110,11 +110,8 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    <p1_implicit_conversion_by_constructor_Meters>::construct(
-                        (moved.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                    );
-                    <i64>::construct(
+                    <p1_implicit_conversion_by_constructor_Meters  as ConstructibleFrom<_>>::construct((moved.clone()).with(|__p| __p.0.as_pointer()), ((*__tmp_0.upgrade().deref()) .0.as_pointer().bind_rvalue(),));
+                    <i64 as ConstructibleFrom<_>>::construct(
                         (moved.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
@@ -161,11 +158,11 @@ pub fn test_2() {
             ),)
             {
                 (__tmp_2,) => {
-                    <p2_explicit_constructor_Celsius>::construct(
+                    <p2_explicit_constructor_Celsius as ConstructibleFrom<_>>::construct(
                         (converted.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
-                    <i32>::construct(
+                    <i32 as ConstructibleFrom<_>>::construct(
                         (converted.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );

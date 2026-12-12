@@ -39,7 +39,7 @@ pub unsafe fn size_t_in_rules_3() {
             (&__first).bind_lvalue_const(),
             (&__tmp_0).bind_lvalue_const(),
         ) {
-            <u64>::assign_from(
+            <u64 as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__out).bind_lvalue_const()),
                 Indirection::indirection((&__first).bind_lvalue_const()),
             );
@@ -101,22 +101,34 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_2,) => {
-                <u64>::construct(&raw mut (*(p2)).0, ((&raw mut (*__tmp_2).0).bind_rvalue(),));
-                <u64>::construct(&raw mut (*(p2)).1, ((&raw mut (*__tmp_2).1).bind_rvalue(),));
+                <u64 as ConstructibleFrom<_>>::construct(
+                    &raw mut (*(p2)).0,
+                    ((&raw mut (*__tmp_2).0).bind_rvalue(),),
+                );
+                <u64 as ConstructibleFrom<_>>::construct(
+                    &raw mut (*(p2)).1,
+                    ((&raw mut (*__tmp_2).1).bind_rvalue(),),
+                );
             }
         }
     });
     let mut pi: (i32, i32) = (5, 6);
     object!(p3, ((u64, u64)), |p3| {
-        <u64>::construct(&raw mut (*(p3)).0, ((&raw const pi.0).bind_lvalue_const(),));
-        <u64>::construct(&raw mut (*(p3)).1, ((&raw const pi.1).bind_lvalue_const(),));
+        <u64 as ConstructibleFrom<_>>::construct(
+            &raw mut (*(p3)).0,
+            ((&raw const pi.0).bind_lvalue_const(),),
+        );
+        <u64 as ConstructibleFrom<_>>::construct(
+            &raw mut (*(p3)).1,
+            ((&raw const pi.1).bind_lvalue_const(),),
+        );
     });
     {
-        <u64>::assign_from(
+        <u64 as AssignableFrom<_>>::assign_from(
             (&raw mut p.0).bind_lvalue(),
             (&raw const pi.0).bind_lvalue_const(),
         );
-        <u64>::assign_from(
+        <u64 as AssignableFrom<_>>::assign_from(
             (&raw mut p.1).bind_lvalue(),
             (&raw const pi.1).bind_lvalue_const(),
         );
@@ -125,11 +137,11 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_5: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_5 = (7, 8)) as *mut (i32, i32)),) {
             (__tmp_4,) => {
-                <u64>::assign_from(
+                <u64 as AssignableFrom<_>>::assign_from(
                     (&raw mut p.0).bind_lvalue(),
                     (&raw mut (*__tmp_4).0).bind_rvalue(),
                 );
-                <u64>::assign_from(
+                <u64 as AssignableFrom<_>>::assign_from(
                     (&raw mut p.1).bind_lvalue(),
                     (&raw mut (*__tmp_4).1).bind_rvalue(),
                 );
@@ -219,7 +231,7 @@ pub unsafe fn size_t_in_rules_3() {
             (&__it).bind_lvalue_const(),
             (&__tmp_8).bind_lvalue_const(),
         ) {
-            <u64>::assign_from(
+            <u64 as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__it).bind_lvalue_const()),
                 (&(k as u64)).bind_lvalue_const(),
             );

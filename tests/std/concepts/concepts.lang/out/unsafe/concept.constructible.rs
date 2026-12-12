@@ -48,11 +48,11 @@ pub unsafe fn test_0() {
         converted,
         ((p1_constructible_from_Meters, i32)),
         |converted| {
-            <p1_constructible_from_Meters>::construct(
+            <p1_constructible_from_Meters as ConstructibleFrom<_>>::construct(
                 &raw mut (*(converted)).0,
                 ((&raw mut source.0).bind_lvalue(),),
             );
-            <i32>::construct(
+            <i32 as ConstructibleFrom<_>>::construct(
                 &raw mut (*(converted)).1,
                 ((&raw mut source.1).bind_lvalue(),),
             );

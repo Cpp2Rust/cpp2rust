@@ -24,8 +24,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = (5, 6)) as *mut (i32, i32)),) {
             (__tmp_0,) => {
-                <f64>::construct(&raw mut (*(p3)).0, ((&raw mut (*__tmp_0).0).bind_rvalue(),));
-                <i32>::construct(&raw mut (*(p3)).1, ((&raw mut (*__tmp_0).1).bind_rvalue(),));
+                <f64 as ConstructibleFrom<_>>::construct(
+                    &raw mut (*(p3)).0,
+                    ((&raw mut (*__tmp_0).0).bind_rvalue(),),
+                );
+                <i32 as ConstructibleFrom<_>>::construct(
+                    &raw mut (*(p3)).1,
+                    ((&raw mut (*__tmp_0).1).bind_rvalue(),),
+                );
             }
         }
     });
@@ -47,11 +53,11 @@ unsafe fn main_0() -> i32 {
                 as *mut (*const i32, u32)),
         ) {
             (__tmp_2, __tmp_3) => {
-                <*const i32>::assign_from(
+                <*const i32 as AssignableFrom<_>>::assign_from(
                     (&raw mut (*__tmp_2).0).bind_lvalue(),
                     (&raw mut (*__tmp_3).0).bind_rvalue(),
                 );
-                <u64>::assign_from(
+                <u64 as AssignableFrom<_>>::assign_from(
                     (&raw mut (*__tmp_2).1).bind_lvalue(),
                     (&raw mut (*__tmp_3).1).bind_rvalue(),
                 );
@@ -102,11 +108,11 @@ unsafe fn main_0() -> i32 {
     let mut narrow: (i32, i32) = (3, 4);
     let mut pw: *mut i64 = (&mut w.0 as *mut i64);
     {
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (&raw mut w.0).bind_lvalue(),
             (&raw const narrow.0).bind_lvalue_const(),
         );
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (&raw mut w.1).bind_lvalue(),
             (&raw const narrow.1).bind_lvalue_const(),
         );
@@ -114,8 +120,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*pw) == (3_i64)));
     let mut m: (i32, i32) = (5, 6);
     {
-        <i64>::assign_from((&raw mut w.0).bind_lvalue(), (&raw mut m.0).bind_rvalue());
-        <i64>::assign_from((&raw mut w.1).bind_lvalue(), (&raw mut m.1).bind_rvalue());
+        <i64 as AssignableFrom<_>>::assign_from(
+            (&raw mut w.0).bind_lvalue(),
+            (&raw mut m.0).bind_rvalue(),
+        );
+        <i64 as AssignableFrom<_>>::assign_from(
+            (&raw mut w.1).bind_lvalue(),
+            (&raw mut m.1).bind_rvalue(),
+        );
     };
     assert!(((*pw) == (5_i64)));
     (*{
@@ -133,11 +145,11 @@ unsafe fn main_0() -> i32 {
     .0 = 8;
     assert!(((d.0) == (8)) && ((d.1) == (4)));
     (*{
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (&raw mut w.0).bind_lvalue(),
             (&raw const narrow.0).bind_lvalue_const(),
         );
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (&raw mut w.1).bind_lvalue(),
             (&raw const narrow.1).bind_lvalue_const(),
         );
@@ -146,11 +158,11 @@ unsafe fn main_0() -> i32 {
     .1 = 9_i64;
     assert!(((w.0) == (3_i64)) && ((w.1) == (9_i64)));
     (*{
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (&raw mut w.0).bind_lvalue(),
             (&raw mut narrow.0).bind_rvalue(),
         );
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (&raw mut w.1).bind_lvalue(),
             (&raw mut narrow.1).bind_rvalue(),
         );

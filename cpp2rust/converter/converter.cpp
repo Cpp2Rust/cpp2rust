@@ -7613,8 +7613,32 @@ std::string Converter::ConvertGenericCall(
     }
   }
 
-  return std::format("<{}>::{}({})", GetUnboxedTypeAsString(type), call.method,
+  return std::format("<{}{}>::{}({})", GetUnboxedTypeAsString(type),
+                     GetRequirementTrait(call, expr), call.method,
                      llvm::join(call_args, ", "));
+}
+
+std::string
+Converter::GetRequirementTrait(const TranslationRule::GenericCallFragment &call,
+                               const clang::Expr *expr) {
+  const auto *rule = expr ? RuleRegistry::GetExprRule(ctx_, expr) : nullptr;
+  if (!rule || call.generic > rule->generics.size()) {
+    return {};
+  }
+  for (const auto &bound : rule->generics[call.generic - 1]) {
+    auto *requirement = RuleRegistry::GetRequirement(ctx_, bound.trait_name);
+    if (!requirement ||
+        requirement->lookup(&ctx_.Idents.get(call.method)).empty()) {
+      continue;
+    }
+    if (bound.types.empty()) {
+      return " as " + bound.trait_name;
+    }
+    std::vector<std::string> inferred(bound.types.size(), "_");
+    return std::format(" as {}<{}>", bound.trait_name,
+                       llvm::join(inferred, ", "));
+  }
+  return {};
 }
 
 std::string Converter::DerefPtrExpr(std::string_view ptr_expr,

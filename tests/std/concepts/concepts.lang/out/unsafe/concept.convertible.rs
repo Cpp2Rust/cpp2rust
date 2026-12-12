@@ -112,11 +112,11 @@ pub unsafe fn test_1() {
         ) as *mut (i32, p1_convertible_to_Ratio)),)
         {
             (__tmp_0,) => {
-                <p1_convertible_to_Meters>::construct(
+                <p1_convertible_to_Meters as ConstructibleFrom<_>>::construct(
                     &raw mut (*(converted)).0,
                     ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                 );
-                <i32>::construct(
+                <i32 as ConstructibleFrom<_>>::construct(
                     &raw mut (*(converted)).1,
                     ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                 );
@@ -128,11 +128,11 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
     object!(converted, ((i64, i32)), |converted| {
-        <i64>::construct(
+        <i64 as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).0,
             ((&raw mut source.0).bind_lvalue(),),
         );
-        <i32>::construct(
+        <i32 as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).1,
             ((&raw mut source.1).bind_lvalue(),),
         );
@@ -142,11 +142,11 @@ pub unsafe fn test_2() {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_2,) => {
-                <bool>::construct(
+                <bool as ConstructibleFrom<_>>::construct(
                     &raw mut (*(flags)).0,
                     ((&raw mut (*__tmp_2).0).bind_rvalue(),),
                 );
-                <f64>::construct(
+                <f64 as ConstructibleFrom<_>>::construct(
                     &raw mut (*(flags)).1,
                     ((&raw mut (*__tmp_2).1).bind_rvalue(),),
                 );

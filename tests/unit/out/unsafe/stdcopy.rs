@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_0).bind_lvalue_const(),
         ) {
-            <i32>::assign_from(
+            <i32 as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__out).bind_lvalue_const()),
                 Indirection::indirection((&__first).bind_lvalue_const()),
             );
@@ -98,7 +98,7 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_1).bind_lvalue_const(),
         ) {
-            <i64>::assign_from(
+            <i64 as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__out).bind_lvalue_const()),
                 Indirection::indirection((&__first).bind_lvalue_const()),
             );
@@ -130,7 +130,7 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_3).bind_lvalue_const(),
         ) {
-            <Degrees>::assign_from(
+            <Degrees as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__out).bind_lvalue_const()),
                 Indirection::indirection((&__first).bind_lvalue_const()),
             );
@@ -155,7 +155,7 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_4).bind_lvalue_const(),
         ) {
-            <f64>::assign_from(
+            <f64 as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__out).bind_lvalue_const()),
                 Indirection::indirection((&__first).bind_lvalue_const()),
             );
@@ -177,7 +177,7 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_5).bind_lvalue_const(),
         ) {
-            <Tally>::assign_from(
+            <Tally as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__out).bind_lvalue_const()),
                 Indirection::indirection((&__first).bind_lvalue_const()),
             );
@@ -200,7 +200,7 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_6).bind_lvalue_const(),
         ) {
-            <Tally>::assign_from(
+            <Tally as AssignableFrom<_>>::assign_from(
                 Indirection::indirection((&__out).bind_lvalue_const()),
                 Indirection::indirection((&__first).bind_lvalue_const()),
             );

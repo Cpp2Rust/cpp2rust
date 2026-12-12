@@ -87,11 +87,11 @@ pub unsafe fn test_1() {
         }),
     );
     object!(converted, ((i32, i64)), |converted| {
-        <i32>::construct(
+        <i32 as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).0,
             ((&raw const source.0).bind_lvalue_const(),),
         );
-        <i64>::construct(
+        <i64 as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).1,
             ((&raw const source.1).bind_lvalue_const(),),
         );

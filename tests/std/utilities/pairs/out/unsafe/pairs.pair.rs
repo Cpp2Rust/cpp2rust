@@ -106,11 +106,11 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
-        <i64>::construct(
+        <i64 as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).0,
             ((&raw mut source.0).bind_rvalue(),),
         );
-        <Option<Box<i32>>>::construct(
+        <Option<Box<i32>> as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).1,
             ((&raw mut source.1).bind_rvalue(),),
         );
@@ -151,11 +151,11 @@ pub unsafe fn test_3() {
     let _dtor_target =
         std::mem::DropGuard::new(&raw mut target, |__p| unsafe { Destructible::destroy(__p) });
     {
-        <i64>::assign_from(
+        <i64 as AssignableFrom<_>>::assign_from(
             (&raw mut target.0).bind_lvalue(),
             (&raw mut source.0).bind_rvalue(),
         );
-        <Option<Box<i32>>>::assign_from(
+        <Option<Box<i32>> as AssignableFrom<_>>::assign_from(
             (&raw mut target.1).bind_lvalue(),
             (&raw mut source.1).bind_rvalue(),
         );
