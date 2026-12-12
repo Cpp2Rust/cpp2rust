@@ -1,7 +1,11 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ArgRepr, ByteRepr, FnPtrArg, Value, record_from_repr};
+use crate::{
+    ArgRepr, AsPointer, AssignableFrom, AssignableFromUnsafe, BindTo, BindToUnsafe, ByteRepr,
+    Const, ConstructibleFrom, ConstructibleFromUnsafe, FnPtrArg, LvalueRef, LvalueRefUnsafe, Ptr,
+    RvalueRef, RvalueRefUnsafe, Value, record_from_repr,
+};
 
 pub trait TupleElement<const N: usize> {
     type Type;
@@ -100,3 +104,106 @@ impl<A: 'static, B: 'static> FnPtrArg for (A, B) {
         record_from_repr(r)
     }
 }
+
+// [pairs.pair]: a pair is initialized from, and assigned, a pair memberwise,
+// with the value category and the constness of the other pair.
+macro_rules! pair_requirements {
+    ($($reference:ident, $cv:ident, $bind:ident;)*) => {$(
+        impl<A, B, U1, U2> ConstructibleFrom<($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,)>
+            for (Value<A>, Value<B>)
+        where
+            A: ConstructibleFrom<($reference<pair_requirements!(@cv $cv, U1)>,)> + ByteRepr,
+            B: ConstructibleFrom<($reference<pair_requirements!(@cv $cv, U2)>,)> + ByteRepr,
+            U1: ByteRepr,
+            U2: ByteRepr,
+        {
+            fn construct(
+                this: Ptr<Self>,
+                (from,): ($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,),
+            ) {
+                let from = from.as_pointer();
+                A::construct(this.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
+                B::construct(this.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
+            }
+        }
+
+        impl<A, B, U1, U2> AssignableFrom<$reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>>
+            for (Value<A>, Value<B>)
+        where
+            A: AssignableFrom<$reference<pair_requirements!(@cv $cv, U1)>>,
+            B: AssignableFrom<$reference<pair_requirements!(@cv $cv, U2)>>,
+            U1: ByteRepr,
+            U2: ByteRepr,
+            (Value<A>, Value<B>): ByteRepr,
+        {
+            fn assign_from(
+                this: LvalueRef<Self>,
+                rhs: $reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,
+            ) -> LvalueRef<Self> {
+                let lhs = this.as_pointer();
+                let rhs = rhs.as_pointer();
+                A::assign_from(lhs.with(|p| p.0.as_pointer()).bind_lvalue(), rhs.with(|p| p.0.as_pointer()).$bind());
+                B::assign_from(lhs.with(|p| p.1.as_pointer()).bind_lvalue(), rhs.with(|p| p.1.as_pointer()).$bind());
+                this
+            }
+        }
+    )*};
+    (@cv mutable, $ty:ty) => { $ty };
+    (@cv constant, $ty:ty) => { Const<$ty> };
+}
+
+pair_requirements!(
+    LvalueRef, mutable, bind_lvalue;
+    LvalueRef, constant, bind_lvalue_const;
+    RvalueRef, mutable, bind_rvalue;
+    RvalueRef, constant, bind_rvalue_const;
+);
+
+macro_rules! pair_requirements_unsafe {
+    ($($reference:ident, $cv:ident, $raw:ident, $bind:ident;)*) => {$(
+        impl<A, B, U1, U2> ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, (U1, U2))>,)>
+            for (A, B)
+        where
+            A: ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, U1)>,)>,
+            B: ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
+        {
+            unsafe fn construct(
+                this: *mut Self,
+                (from,): ($reference<pair_requirements!(@cv $cv, (U1, U2))>,),
+            ) {
+                let from = from.as_ptr().cast::<(U1, U2)>();
+                unsafe {
+                    A::construct(&raw mut (*this).0, ((&raw $raw (*from).0).$bind(),));
+                    B::construct(&raw mut (*this).1, ((&raw $raw (*from).1).$bind(),));
+                }
+            }
+        }
+
+        impl<A, B, U1, U2> AssignableFromUnsafe<$reference<pair_requirements!(@cv $cv, (U1, U2))>>
+            for (A, B)
+        where
+            A: AssignableFromUnsafe<$reference<pair_requirements!(@cv $cv, U1)>>,
+            B: AssignableFromUnsafe<$reference<pair_requirements!(@cv $cv, U2)>>,
+        {
+            unsafe fn assign_from(
+                this: LvalueRefUnsafe<Self>,
+                rhs: $reference<pair_requirements!(@cv $cv, (U1, U2))>,
+            ) -> LvalueRefUnsafe<Self> {
+                let lhs = this.as_ptr();
+                let rhs = rhs.as_ptr().cast::<(U1, U2)>();
+                unsafe {
+                    A::assign_from((&raw mut (*lhs).0).bind_lvalue(), (&raw $raw (*rhs).0).$bind());
+                    B::assign_from((&raw mut (*lhs).1).bind_lvalue(), (&raw $raw (*rhs).1).$bind());
+                }
+                this
+            }
+        }
+    )*};
+}
+
+pair_requirements_unsafe!(
+    LvalueRefUnsafe, mutable, mut, bind_lvalue;
+    LvalueRefUnsafe, constant, const, bind_lvalue_const;
+    RvalueRefUnsafe, mutable, mut, bind_rvalue;
+    RvalueRefUnsafe, constant, const, bind_rvalue_const;
+);

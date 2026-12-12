@@ -3,7 +3,7 @@
 
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::rc::Ptr;
-use crate::reference::{LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::reference::{Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
 pub trait Constructor<Args>: Sized {
@@ -125,6 +125,123 @@ impl<T> ConvertibleToUnsafe<bool> for *const T {
         unsafe { to.write(!(*from.as_ptr()).is_null()) }
     }
 }
+
+// [conv.ptr], [conv.qual]: a pointer converts to a pointer to the same,
+// or to a more cv-qualified, type.
+impl<T> ConvertibleTo<Ptr<T>> for Ptr<T>
+where
+    Ptr<T>: ByteRepr,
+{
+    #[inline]
+    fn convert(to: Ptr<Ptr<T>>, from: RvalueRef<Self>) {
+        to.write(from.as_pointer().with(Ptr::clone));
+    }
+}
+
+impl<T> ConvertibleToUnsafe<*mut T> for *mut T {
+    #[inline]
+    unsafe fn convert(to: *mut *mut T, from: RvalueRefUnsafe<Self>) {
+        unsafe { to.write(*from.as_ptr()) }
+    }
+}
+
+impl<T> ConvertibleToUnsafe<*const T> for *mut T {
+    #[inline]
+    unsafe fn convert(to: *mut *const T, from: RvalueRefUnsafe<Self>) {
+        unsafe { to.write(*from.as_ptr()) }
+    }
+}
+
+impl<T> ConvertibleToUnsafe<*const T> for *const T {
+    #[inline]
+    unsafe fn convert(to: *mut *const T, from: RvalueRefUnsafe<Self>) {
+        unsafe { to.write(*from.as_ptr()) }
+    }
+}
+
+// [dcl.init.general]/16.9, [expr.assign]/3: a scalar is initialized from, and
+// assigned, the value of its initializer converted to its type.
+macro_rules! scalar_requirements {
+    (refcount: $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        scalar_requirements!(@refcount <$($param),*> $ty, LvalueRef);
+        scalar_requirements!(@refcount <$($param),*> $ty, RvalueRef);
+    )*};
+    (unsafe: $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        scalar_requirements!(@unsafe <$($param),*> $ty, LvalueRefUnsafe);
+        scalar_requirements!(@unsafe <$($param),*> $ty, RvalueRefUnsafe);
+    )*};
+    (@refcount <$($param:ident),*> $ty:ty, $reference:ident) => {
+        impl<$($param,)* M: Cv> ConstructibleFrom<($reference<M>,)> for $ty
+        where
+            M::Object: ConvertibleTo<$ty>,
+        {
+            #[inline]
+            fn construct(this: Ptr<Self>, (from,): ($reference<M>,)) {
+                <M::Object as ConvertibleTo<$ty>>::convert(this, RvalueRef::bind(from.as_pointer()));
+            }
+        }
+
+        impl<$($param,)* M: Cv> AssignableFrom<$reference<M>> for $ty
+        where
+            $ty: ByteRepr,
+            M::Object: ConvertibleTo<$ty>,
+        {
+            #[inline]
+            fn assign_from(this: LvalueRef<Self>, rhs: $reference<M>) -> LvalueRef<Self> {
+                <M::Object as ConvertibleTo<$ty>>::convert(
+                    this.as_pointer(),
+                    RvalueRef::bind(rhs.as_pointer()),
+                );
+                this
+            }
+        }
+    };
+    (@unsafe <$($param:ident),*> $ty:ty, $reference:ident) => {
+        impl<$($param,)* M: CvUnsafe> ConstructibleFromUnsafe<($reference<M>,)> for $ty
+        where
+            M::Object: ConvertibleToUnsafe<$ty>,
+        {
+            #[inline]
+            unsafe fn construct(this: *mut Self, (from,): ($reference<M>,)) {
+                unsafe {
+                    <M::Object as ConvertibleToUnsafe<$ty>>::convert(
+                        this,
+                        RvalueRefUnsafe::bind(from.as_ptr()),
+                    )
+                }
+            }
+        }
+
+        impl<$($param,)* M: CvUnsafe> AssignableFromUnsafe<$reference<M>> for $ty
+        where
+            M::Object: ConvertibleToUnsafe<$ty>,
+        {
+            #[inline]
+            unsafe fn assign_from(this: LvalueRefUnsafe<Self>, rhs: $reference<M>) -> LvalueRefUnsafe<Self> {
+                unsafe {
+                    <M::Object as ConvertibleToUnsafe<$ty>>::convert(
+                        this.as_ptr(),
+                        RvalueRefUnsafe::bind(rhs.as_ptr()),
+                    )
+                };
+                this
+            }
+        }
+    };
+}
+
+macro_rules! arithmetic_requirements {
+    ($($ty:ty),*) => {
+        scalar_requirements!(refcount: $(<> $ty),*);
+        scalar_requirements!(unsafe: $(<> $ty),*);
+    };
+}
+
+arithmetic_requirements!(
+    bool, i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, f32, f64
+);
+scalar_requirements!(refcount: <T> Ptr<T>);
+scalar_requirements!(unsafe: <T> *mut T, <T> *const T);
 
 #[macro_export]
 macro_rules! cpp_type {
