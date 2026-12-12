@@ -291,7 +291,31 @@ pub struct GenericCallInner {
 pub struct Bound {
     #[serde(rename = "trait")]
     pub trait_name: String,
-    pub args: Vec<String>,
+    pub args: Vec<BoundArg>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BoundArg {
+    Generic(u32),
+    Tuple(Vec<BoundArg>),
+    Path {
+        name: String,
+        args: Vec<BoundArg>,
+    },
+    Projection {
+        #[serde(rename = "self")]
+        self_type: Box<BoundArg>,
+        #[serde(rename = "trait")]
+        trait_name: String,
+        name: String,
+    },
+    Assoc {
+        name: String,
+        #[serde(rename = "type")]
+        ty: Box<BoundArg>,
+    },
+    Other(String),
 }
 
 // For convenience: match on fragment kind

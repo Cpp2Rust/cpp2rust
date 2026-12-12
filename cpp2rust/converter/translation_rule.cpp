@@ -139,6 +139,45 @@ RefExprFragment ParseRefExprFragmentJSON(const llvm::json::Object &obj) {
   return re;
 }
 
+BoundArg ParseBoundArgJSON(const llvm::json::Value &value) {
+  auto *obj = value.getAsObject();
+  assert(obj && obj->size() == 1 && "a bound argument has one kind");
+  auto &[key, val] = *obj->begin();
+  BoundArg arg;
+  auto parse_all = [&](const llvm::json::Array &arr) {
+    for (auto &elem : arr) {
+      arg.args.push_back(ParseBoundArgJSON(elem));
+    }
+  };
+  if (key == "generic") {
+    arg.kind = BoundArg::Kind::kGeneric;
+    arg.generic = *val.getAsUINT64();
+  } else if (key == "tuple") {
+    arg.kind = BoundArg::Kind::kTuple;
+    parse_all(*val.getAsArray());
+  } else if (key == "path") {
+    arg.kind = BoundArg::Kind::kPath;
+    arg.name = val.getAsObject()->getString("name")->str();
+    parse_all(*val.getAsObject()->getArray("args"));
+  } else if (key == "projection") {
+    arg.kind = BoundArg::Kind::kProjection;
+    auto *projection = val.getAsObject();
+    arg.name = projection->getString("name")->str();
+    arg.trait_name = projection->getString("trait")->str();
+    arg.args.push_back(ParseBoundArgJSON(*projection->get("self")));
+  } else if (key == "assoc") {
+    arg.kind = BoundArg::Kind::kAssoc;
+    auto *assoc = val.getAsObject();
+    arg.name = assoc->getString("name")->str();
+    arg.args.push_back(ParseBoundArgJSON(*assoc->get("type")));
+  } else {
+    assert(key == "other");
+    arg.kind = BoundArg::Kind::kOther;
+    arg.name = val.getAsString()->str();
+  }
+  return arg;
+}
+
 std::vector<BodyFragment> ParseBodyFragmentsJSON(const llvm::json::Array &arr) {
   std::vector<BodyFragment> result;
   for (auto &frag : arr) {
@@ -611,11 +650,9 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
         parsed.trait_name = bound->getString("trait").value_or("").str();
         if (auto *args = bound->getArray("args")) {
           for (auto &arg : *args) {
-            llvm::StringRef name = arg.getAsString().value_or("");
-            unsigned n = 0;
-            if (name.consume_front("T") && !name.empty() &&
-                !name.getAsInteger(10, n)) {
-              parsed.args.push_back(n);
+            parsed.types.push_back(ParseBoundArgJSON(arg));
+            if (parsed.types.back().kind == BoundArg::Kind::kGeneric) {
+              parsed.args.push_back(parsed.types.back().generic);
             }
           }
         }

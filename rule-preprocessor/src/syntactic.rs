@@ -12,9 +12,9 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use crate::ir::{
-    Access, BodyFragment, Bound, DefaultedType, Elems, ElemsKind, FileIr, FnIr, GenericCallInner,
-    MethodCallInner, Model, PlaceholderInner, RefExprInner, ReferenceMarker, RuleIr, RulesIR,
-    TypeInfo, TypeIr,
+    Access, BodyFragment, Bound, BoundArg, DefaultedType, Elems, ElemsKind, FileIr, FnIr,
+    GenericCallInner, MethodCallInner, Model, PlaceholderInner, RefExprInner, ReferenceMarker,
+    RuleIr, RulesIR, TypeInfo, TypeIr,
 };
 
 /// Classify a type AST node as refcount pointer (`Ptr<T>`), unsafe pointer
@@ -119,6 +119,80 @@ fn defaulted_types(ty: &ast::Type, generic_names: &[String]) -> Vec<DefaultedTyp
         });
     }
     defaulted
+}
+
+fn generic_args(segment: &ast::PathSegment) -> Vec<BoundArg> {
+    segment
+        .generic_arg_list()
+        .into_iter()
+        .flat_map(|args| args.generic_args())
+        .map(|arg| match arg {
+            ast::GenericArg::TypeArg(arg) => arg
+                .ty()
+                .map(|ty| bound_arg(&ty))
+                .unwrap_or_else(|| BoundArg::Other(arg.syntax().text().to_string())),
+            ast::GenericArg::AssocTypeArg(arg) => match (arg.name_ref(), arg.ty()) {
+                (Some(name), Some(ty)) => BoundArg::Assoc {
+                    name: name.text().to_string(),
+                    ty: Box::new(bound_arg(&ty)),
+                },
+                _ => BoundArg::Other(arg.syntax().text().to_string()),
+            },
+            arg => BoundArg::Other(arg.syntax().text().to_string()),
+        })
+        .collect()
+}
+
+fn bound_arg(ty: &ast::Type) -> BoundArg {
+    let other = || BoundArg::Other(type_text(ty));
+    match ty {
+        ast::Type::TupleType(tuple) => {
+            BoundArg::Tuple(tuple.fields().map(|ty| bound_arg(&ty)).collect())
+        }
+        ast::Type::PathType(path) => {
+            let Some(path) = path.path() else {
+                return other();
+            };
+            let Some(segment) = path.segment() else {
+                return other();
+            };
+            let Some(name) = segment.name_ref() else {
+                return other();
+            };
+            let name = name.text().to_string();
+            let Some(qualifier) = path.qualifier() else {
+                if segment.generic_arg_list().is_none()
+                    && let Some(n) = name.strip_prefix('T').and_then(|n| n.parse().ok())
+                {
+                    return BoundArg::Generic(n);
+                }
+                return BoundArg::Path {
+                    args: generic_args(&segment),
+                    name,
+                };
+            };
+            let projection = qualifier
+                .segment()
+                .filter(|_| qualifier.qualifier().is_none())
+                .and_then(|qualifier| match qualifier.kind()? {
+                    ast::PathSegmentKind::Type {
+                        type_ref: Some(self_type),
+                        trait_ref: Some(trait_ref),
+                    } => {
+                        let trait_name =
+                            trait_ref.path()?.segment()?.name_ref()?.text().to_string();
+                        Some(BoundArg::Projection {
+                            self_type: Box::new(bound_arg(&self_type)),
+                            trait_name,
+                            name: name.clone(),
+                        })
+                    }
+                    _ => None,
+                });
+            projection.unwrap_or_else(other)
+        }
+        _ => other(),
+    }
 }
 
 /// The text of a type without its lifetimes, which only matter to rustc when
@@ -693,12 +767,7 @@ impl<'a> FnIrBuilder<'a> {
                             .name_ref()
                             .map(|name| name.text().to_string())
                             .unwrap_or_default(),
-                        args: segment
-                            .generic_arg_list()
-                            .into_iter()
-                            .flat_map(|args| args.generic_args())
-                            .map(|arg| arg.syntax().text().to_string())
-                            .collect(),
+                        args: generic_args(&segment),
                     }
                 })
                 .collect()

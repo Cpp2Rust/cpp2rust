@@ -10,6 +10,7 @@
 #include <clang/Lex/Preprocessor.h>
 #include <clang/Sema/Lookup.h>
 #include <clang/Sema/Sema.h>
+#include <clang/Sema/TemplateDeduction.h>
 #include <llvm/ADT/DenseSet.h>
 #include <llvm/ADT/STLExtras.h>
 #include <llvm/Support/Error.h>
@@ -21,6 +22,7 @@
 #include <filesystem>
 #include <format>
 #include <ranges>
+#include <set>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -37,8 +39,9 @@ namespace {
 class RuleUsageCollector
     : public clang::RecursiveASTVisitor<RuleUsageCollector> {
 public:
-  RuleUsageCollector(clang::Sema &sema, std::unordered_set<std::string> &keys)
-      : ctx_(sema.Context), sema_(sema), keys_(keys) {}
+  RuleUsageCollector(clang::Sema &sema, std::unordered_set<std::string> &keys,
+                     std::vector<const clang::Expr *> &exprs)
+      : ctx_(sema.Context), sema_(sema), keys_(keys), exprs_(exprs) {}
 
   bool shouldVisitTemplateInstantiations() const { return true; }
 
@@ -95,6 +98,7 @@ public:
     }
     AddKey(ExprKey(ctx_, expr));
     AddType(expr->getType());
+    exprs_.push_back(expr);
     return true;
   }
 
@@ -307,6 +311,7 @@ private:
   clang::ASTContext &ctx_;
   clang::Sema &sema_;
   std::unordered_set<std::string> &keys_;
+  std::vector<const clang::Expr *> &exprs_;
   llvm::DenseSet<const void *> seen_;
 };
 
@@ -375,8 +380,9 @@ bool IsInStandard(const llvm::json::Object &entry, unsigned standard) {
 
 class RequirementsLoader {
 public:
-  RequirementsLoader(const llvm::json::Object &requirements, unsigned standard)
-      : requirements_(requirements), standard_(standard) {}
+  RequirementsLoader(const llvm::json::Object &requirements, unsigned standard,
+                     std::unordered_set<std::string> &loaded)
+      : requirements_(requirements), standard_(standard), loaded_(loaded) {}
 
   void Load(const std::string &trait) {
     if (!loaded_.insert(trait).second) {
@@ -407,23 +413,27 @@ public:
 private:
   const llvm::json::Object &requirements_;
   unsigned standard_;
-  std::unordered_set<std::string> loaded_;
+  std::unordered_set<std::string> &loaded_;
   std::string text_;
   std::vector<std::string> names_;
 };
 
-std::string BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
-                               const clang::LangOptions &opts, Model model) {
+std::string
+BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
+                   const clang::LangOptions &opts, Model model,
+                   std::unordered_set<std::string> &loaded_rules,
+                   std::unordered_set<std::string> &loaded_requirements) {
   bool is_cxx = opts.CPlusPlus;
   const auto &index = is_cxx ? CxxIndex() : CIndex();
   unsigned standard = is_cxx ? CxxStandard(opts) : 0;
   auto common = index.getString("common");
   std::string out;
-  if (!common->empty()) {
+  if (loaded_rules.insert("common").second && !common->empty()) {
     out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
   }
   auto rules = index.getObject("rules");
-  RequirementsLoader requirements(*index.getObject("requirements"), standard);
+  RequirementsLoader requirements(*index.getObject("requirements"), standard,
+                                  loaded_requirements);
   std::vector<std::string> candidates(keys.begin(), keys.end());
   candidates.push_back(kAnyClassKey);
   for (const auto &key : candidates) {
@@ -443,10 +453,13 @@ std::string BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
           })) {
         continue;
       }
+      auto dir = rule->getString("dir")->str();
+      auto name = rule->getString("name")->str();
+      if (!loaded_rules.insert(dir + '/' + name).second) {
+        continue;
+      }
       out += WrapRule(*rule, is_cxx);
       if (is_cxx) {
-        auto dir = rule->getString("dir")->str();
-        auto name = rule->getString("name")->str();
         log() << "bounds of " << dir << '/' << name << ':';
         for (const auto &trait :
              RuleRegistry::GetBoundTraits(model, dir, name)) {
@@ -457,14 +470,183 @@ std::string BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
       }
     }
   }
-  log() << "requirements loaded for this translation unit, c++" << standard
-        << ':';
+  log() << "requirements loaded, c++" << standard << ':';
   for (const auto &name : requirements.Names()) {
     log() << ' ' << name;
   }
   log() << '\n';
   return requirements.Text() + out;
 }
+
+class RequirementInstantiator {
+public:
+  RequirementInstantiator(
+      clang::Sema &sema, std::set<std::vector<const void *>> &instantiated,
+      std::vector<const clang::FunctionDecl *> &instantiations)
+      : sema_(sema), ctx_(sema.Context), instantiated_(instantiated),
+        instantiations_(instantiations) {}
+
+  void Instantiate(const clang::Expr *expr) {
+    auto [rule, bindings] = RuleRegistry::Search(ctx_, expr);
+    if (!rule) {
+      return;
+    }
+    expr_ = expr;
+    for (unsigned i = 0; i < rule->generics.size(); ++i) {
+      for (const auto &bound : rule->generics[i]) {
+        auto *requirement = Requirement(bound.trait_name);
+        if (!requirement) {
+          continue;
+        }
+        std::vector<clang::QualType> types{GenericType(i + 1)};
+        for (const auto &arg : bound.types) {
+          AppendTypes(arg, types);
+        }
+        for (auto *decl : requirement->decls()) {
+          if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
+            InstantiateFunction(bound.trait_name, tmpl, types);
+          }
+        }
+      }
+    }
+  }
+
+private:
+  clang::NamespaceDecl *Requirement(llvm::StringRef trait) {
+    auto *tu = ctx_.getTranslationUnitDecl();
+    for (auto *requirements :
+         tu->lookup(&ctx_.Idents.get("cpp2rust_requirements"))) {
+      auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(requirements);
+      if (!ns) {
+        continue;
+      }
+      for (auto *found : ns->lookup(&ctx_.Idents.get(trait))) {
+        if (auto *requirement = llvm::dyn_cast<clang::NamespaceDecl>(found)) {
+          return requirement;
+        }
+      }
+    }
+    return nullptr;
+  }
+
+  clang::QualType GenericType(unsigned n) {
+    return RuleRegistry::GetGenericType(ctx_, expr_, n);
+  }
+
+  void AppendTypes(const TranslationRule::BoundArg &arg,
+                   std::vector<clang::QualType> &types) {
+    if (arg.kind == TranslationRule::BoundArg::Kind::kTuple) {
+      for (const auto &elem : arg.args) {
+        types.push_back(Type(elem));
+      }
+      return;
+    }
+    types.push_back(Type(arg));
+  }
+
+  clang::QualType Type(const TranslationRule::BoundArg &arg) {
+    using Kind = TranslationRule::BoundArg::Kind;
+    switch (arg.kind) {
+    case Kind::kGeneric:
+      return GenericType(arg.generic);
+    case Kind::kPath:
+      if (arg.args.size() == 1 && arg.name == "LvalueRef") {
+        return ctx_.getLValueReferenceType(Type(arg.args[0]));
+      }
+      if (arg.args.size() == 1 && arg.name == "RvalueRef") {
+        return ctx_.getRValueReferenceType(Type(arg.args[0]));
+      }
+      if (arg.args.size() == 1 && arg.name == "Const") {
+        return Type(arg.args[0]).withConst();
+      }
+      break;
+    case Kind::kProjection:
+      return Projection(arg);
+    case Kind::kTuple:
+    case Kind::kAssoc:
+    case Kind::kOther:
+      break;
+    }
+    llvm::report_fatal_error(
+        llvm::Twine("a requirement bound has an argument with no C++ type: ") +
+        arg.name);
+  }
+
+  clang::QualType Projection(const TranslationRule::BoundArg &arg) {
+    auto *requirement = Requirement(arg.trait_name);
+    if (!requirement) {
+      llvm::report_fatal_error(llvm::Twine("no requirement for the trait ") +
+                               arg.trait_name);
+    }
+    clang::TypeAliasTemplateDecl *alias = nullptr;
+    for (auto *found : requirement->lookup(&ctx_.Idents.get(arg.name))) {
+      alias = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(found);
+    }
+    if (!alias) {
+      llvm::report_fatal_error(llvm::Twine("the requirement ") +
+                               arg.trait_name + " has no alias template " +
+                               arg.name);
+    }
+    auto loc = alias->getLocation();
+    auto self = Type(arg.args[0]);
+    clang::TemplateArgumentListInfo args(loc, loc);
+    args.addArgument(
+        clang::TemplateArgumentLoc(clang::TemplateArgument(self),
+                                   ctx_.getTrivialTypeSourceInfo(self, loc)));
+    auto type = sema_.CheckTemplateIdType(
+        clang::ElaboratedTypeKeyword::None, clang::TemplateName(alias), loc,
+        args, /*Scope=*/nullptr, /*ForNestedNameSpecifier=*/false);
+    if (type.isNull()) {
+      llvm::report_fatal_error(llvm::Twine("the requirement ") +
+                               arg.trait_name + "::" + arg.name +
+                               " is not met by " + self.getAsString());
+    }
+    return type.getCanonicalType();
+  }
+
+  void InstantiateFunction(llvm::StringRef trait,
+                           clang::FunctionTemplateDecl *tmpl,
+                           llvm::ArrayRef<clang::QualType> types) {
+    std::vector<const void *> key{tmpl};
+    for (auto type : types) {
+      key.push_back(type.getCanonicalType().getAsOpaquePtr());
+    }
+    if (!instantiated_.insert(std::move(key)).second) {
+      return;
+    }
+    std::string name = (trait + "::" + tmpl->getName() + "<").str();
+    for (size_t i = 0; i < types.size(); ++i) {
+      name += (i ? ", " : "") + types[i].getCanonicalType().getAsString();
+    }
+    name += ">";
+    auto loc = tmpl->getLocation();
+    clang::TemplateArgumentListInfo explicit_args(loc, loc);
+    for (auto type : types) {
+      explicit_args.addArgument(
+          clang::TemplateArgumentLoc(clang::TemplateArgument(type),
+                                     ctx_.getTrivialTypeSourceInfo(type, loc)));
+    }
+    clang::FunctionDecl *specialization = nullptr;
+    clang::sema::TemplateDeductionInfo info(loc);
+    if (sema_.DeduceTemplateArguments(tmpl, &explicit_args, specialization,
+                                      info) !=
+        clang::TemplateDeductionResult::Success) {
+      llvm::report_fatal_error(llvm::Twine("the requirement is not met: ") +
+                               name);
+    }
+    sema_.InstantiateFunctionDefinition(loc, specialization,
+                                        /*Recursive=*/true,
+                                        /*DefinitionRequired=*/true);
+    log() << "requirement instantiated: " << name << '\n';
+    instantiations_.push_back(specialization);
+  }
+
+  clang::Sema &sema_;
+  clang::ASTContext &ctx_;
+  std::set<std::vector<const void *>> &instantiated_;
+  std::vector<const clang::FunctionDecl *> &instantiations_;
+  const clang::Expr *expr_ = nullptr;
+};
 
 } // namespace
 
@@ -663,13 +845,40 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   auto &ctx = CI_.getASTContext();
   auto &src_mgr = ctx.getSourceManager();
 
-  CI_.getSema().PerformPendingInstantiations();
+  auto &sema = CI_.getSema();
+  sema.PerformPendingInstantiations();
 
   std::unordered_set<std::string> keys;
-  RuleUsageCollector collector(CI_.getSema(), keys);
+  std::vector<const clang::Expr *> exprs;
+  RuleUsageCollector collector(sema, keys, exprs);
   collector.TraverseDecl(ctx.getTranslationUnitDecl());
 
-  auto text = BuildRulesEpilogue(keys, ctx.getLangOpts(), model_);
+  bool is_cxx = ctx.getLangOpts().CPlusPlus;
+  if (is_cxx && !loaded_rules_.empty()) {
+    RuleRegistry::Load(sema, model_);
+    RequirementInstantiator instantiator(sema, instantiated_, instantiations_);
+    size_t traversed = 0;
+    for (size_t i = 0;; ++i) {
+      for (; traversed < instantiations_.size(); ++traversed) {
+        collector.TraverseStmt(
+            const_cast<clang::Stmt *>(instantiations_[traversed]->getBody()));
+      }
+      if (i == exprs.size()) {
+        break;
+      }
+      instantiator.Instantiate(exprs[i]);
+    }
+  }
+
+  keys_.insert(keys.begin(), keys.end());
+  auto text = BuildRulesEpilogue(keys_, ctx.getLangOpts(), model_,
+                                 loaded_rules_, loaded_requirements_);
+  if (text.empty()) {
+    return;
+  }
+  if (is_cxx) {
+    text += std::format("\n#pragma {}\n", kPragmaName);
+  }
   log() << "rules loaded for this translation unit:\n" << text;
   auto rules_file = src_mgr.createFileID(
       llvm::MemoryBuffer::getMemBufferCopy(text, "<cpp2rust-rules>"),

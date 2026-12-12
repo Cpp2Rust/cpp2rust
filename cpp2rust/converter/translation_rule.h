@@ -93,9 +93,20 @@ struct GenericCallFragment {
   void dump() const;
 };
 
+struct BoundArg {
+  enum class Kind { kGeneric, kTuple, kPath, kProjection, kAssoc, kOther };
+
+  Kind kind;
+  unsigned generic = 0;
+  std::string name;
+  std::string trait_name;
+  std::vector<BoundArg> args;
+};
+
 struct Bound {
   std::string trait_name;
   std::vector<unsigned> args;
+  std::vector<BoundArg> types;
 };
 
 // Whether pred holds for a fragment of body, or for one nested in them.

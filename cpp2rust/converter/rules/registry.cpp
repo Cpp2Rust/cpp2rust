@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <format>
+#include <functional>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -510,9 +511,23 @@ GetBoundTraits(Model model, const std::string &dir, const std::string &name) {
   if (!generics) {
     return traits;
   }
+  std::function<void(const llvm::json::Value &)> add_projections =
+      [&](const llvm::json::Value &value) {
+        if (auto *arr = value.getAsArray()) {
+          llvm::for_each(*arr, add_projections);
+        } else if (auto *obj = value.getAsObject()) {
+          if (auto *projection = obj->getObject("projection")) {
+            traits.insert(projection->getString("trait")->str());
+          }
+          for (const auto &[key, elem] : *obj) {
+            add_projections(elem);
+          }
+        }
+      };
   for (const auto &[generic, bounds] : *generics) {
     for (const auto &bound : *bounds.getAsArray()) {
       traits.insert(bound.getAsObject()->getString("trait")->str());
+      add_projections(*bound.getAsObject()->get("args"));
     }
   }
   return traits;

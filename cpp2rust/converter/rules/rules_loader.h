@@ -13,7 +13,10 @@
 #include <llvm/Support/JSON.h>
 
 #include <filesystem>
+#include <set>
 #include <string>
+#include <unordered_set>
+#include <vector>
 
 #include "converter/factory.h"
 
@@ -54,6 +57,11 @@ public:
 private:
   clang::CompilerInstance &CI_;
   Model model_;
+  std::unordered_set<std::string> keys_;
+  std::unordered_set<std::string> loaded_rules_;
+  std::unordered_set<std::string> loaded_requirements_;
+  std::set<std::vector<const void *>> instantiated_;
+  std::vector<const clang::FunctionDecl *> instantiations_;
 };
 
 } // namespace cpp2rust::RulesLoader

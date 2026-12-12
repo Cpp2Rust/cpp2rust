@@ -22,6 +22,16 @@ template <class Self, class U = Self> bool is_equal(const Self &a, const U &b) {
 }
 } // namespace Cpp17EqualityComparable
 
+// [iterator.cpp17]
+namespace Indirection {
+template <class Self> auto indirection(Self &it) -> decltype(*it) {
+  return *it;
+}
+
+template <class Self>
+using IndirectionResult = decltype(*static_cast<Self &(*)()>(nullptr)());
+} // namespace Indirection
+
 // [meta.unary.prop]/9
 namespace ConstructibleFrom {
 template <class Self, class... Args> void construct(Args &&...args) {
