@@ -2,7 +2,8 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
+    AssignableFrom, AssignableFromUnsafe, ByteRepr, ConstructibleFrom, ConstructibleFromUnsafe,
+    Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
     MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
 };
 
@@ -74,6 +75,41 @@ impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
     unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
         let src = src.as_ptr();
         unsafe { *this = (*src).take() };
+        this
+    }
+}
+
+impl<T> ConstructibleFrom<(RvalueRef<Self>,)> for Option<Value<T>>
+where
+    Self: ByteRepr,
+{
+    fn construct(this: Ptr<Self>, args: (RvalueRef<Self>,)) {
+        <Self as Constructor<(RvalueRef<Self>,)>>::constructor(this, args);
+    }
+}
+
+impl<T> AssignableFrom<RvalueRef<Self>> for Option<Value<T>>
+where
+    Self: ByteRepr,
+{
+    fn assign_from(this: LvalueRef<Self>, rhs: RvalueRef<Self>) -> LvalueRef<Self> {
+        <Self as MoveAssignable>::move_assign(this.as_pointer(), rhs);
+        this
+    }
+}
+
+impl<T: ?Sized> ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
+    unsafe fn construct(this: *mut Self, args: (RvalueRefUnsafe<Self>,)) {
+        unsafe { <Self as ConstructorUnsafe<(RvalueRefUnsafe<Self>,)>>::constructor(this, args) }
+    }
+}
+
+impl<T: ?Sized> AssignableFromUnsafe<RvalueRefUnsafe<Self>> for Option<Box<T>> {
+    unsafe fn assign_from(
+        this: LvalueRefUnsafe<Self>,
+        rhs: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        unsafe { <Self as MoveAssignableUnsafe>::move_assign(this.as_ptr(), rhs) };
         this
     }
 }
