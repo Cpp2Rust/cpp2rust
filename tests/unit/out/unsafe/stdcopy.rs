@@ -220,13 +220,13 @@ impl AssignableFrom<LvalueRef<i32>> for Degrees {
     unsafe fn assign_from(lhs: LvalueRef<Degrees>, rhs: LvalueRef<i32>) -> LvalueRef<Degrees> {
         let lhs = (lhs.as_ptr() as *mut Degrees);
         let rhs = (rhs.as_ptr() as *mut i32);
-        LvalueRef::bind(&mut {
+        LvalueRef::bind({
             (*lhs) = {
                 let mut __v: Degrees = ZeroInitialization::zero_init();
                 Degrees::constructor_1(&raw mut __v, (*rhs));
                 __v
             };
-            (*lhs)
+            lhs
         })
     }
 }

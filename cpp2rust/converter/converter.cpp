@@ -6053,8 +6053,12 @@ void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
     }
     auto *inner = expr->IgnoreParenImpCasts();
     auto *assign = clang::dyn_cast<clang::BinaryOperator>(inner);
-    if (inner->isLValue() && (clang::isa<clang::ConditionalOperator>(inner) ||
-                              (assign && assign->isAssignmentOp()))) {
+    auto *opcall = clang::dyn_cast<clang::CXXOperatorCallExpr>(inner);
+    if (inner->isLValue() &&
+        (clang::isa<clang::ConditionalOperator>(inner) ||
+         (assign && assign->isAssignmentOp()) ||
+         (opcall && opcall->getOperator() == clang::OO_Equal &&
+          !IsUserOperatorCall(opcall)))) {
       PushExprKind push(*this, ExprKind::AddrOf);
       Convert(inner);
       return;
@@ -6190,7 +6194,7 @@ void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
   StrCat(lhs_as_string, assign_operator, rhs_as_string);
   if (!isVoid()) {
     StrCat(token::kSemiColon,
-           isAddrOf() ? ConvertRValue(lhs) : ConvertFreshRValue(lhs));
+           isAddrOf() ? ToString(lhs) : ConvertFreshRValue(lhs));
   }
 }
 

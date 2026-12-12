@@ -298,4 +298,37 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl AssignableFrom<LvalueRef<i32>> for Degrees {
+    fn assign_from(lhs: LvalueRef<Degrees>, rhs: LvalueRef<i32>) -> LvalueRef<Degrees> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(
+            ({
+                let __rhs = {
+                    let __v: Value<Degrees> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Degrees::constructor_1(__v.as_pointer(), (rhs.read()));
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                };
+                lhs.write(__rhs);
+                lhs
+            })
+            .clone(),
+        )
+    }
+}
+impl AssignableFrom<LvalueRef<Counter>> for Tally {
+    fn assign_from(lhs: LvalueRef<Tally>, rhs: LvalueRef<Counter>) -> LvalueRef<Tally> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(({ Tally::operator_assign_1((lhs).clone(), (rhs).clone()) }))
+    }
+}
+impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
+    fn assign_from(lhs: LvalueRef<Tally>, rhs: LvalueRef<Const<Counter>>) -> LvalueRef<Tally> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(({ Tally::operator_assign_2((lhs).clone(), (rhs).clone()) }))
+    }
+}
 pub fn __cpp2rust_init_globals() {}

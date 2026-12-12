@@ -2458,7 +2458,7 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
   auto rhs_as_string = ConvertFreshRValue(rhs, lhs->getType());
   bool rhs_borrows = std::exchange(borrows_, outer_borrows);
 
-  PushBrace brace(*this, isRValue());
+  PushBrace brace(*this, isRValue() || isAddrOf());
 
   // C++ evaluates the assigned value first. Its borrows, which last until the
   // end of the statement, must end before the object is written if they may
@@ -2522,6 +2522,8 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
 
   if (isRValue()) {
     StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+  } else if (isAddrOf()) {
+    StrCat(token::kSemiColon, ToString(lhs));
   }
 }
 
