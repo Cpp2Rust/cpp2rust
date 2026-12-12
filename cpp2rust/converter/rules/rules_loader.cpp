@@ -49,10 +49,20 @@ public:
 
   bool TraverseDecl(clang::Decl *decl) {
     if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
-        ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
+        ctx_.getSourceManager().isInSystemHeader(DefinitionLocation(decl))) {
       return true;
     }
     return RecursiveASTVisitor::TraverseDecl(decl);
+  }
+
+  static clang::SourceLocation DefinitionLocation(const clang::Decl *decl) {
+    if (auto *spec =
+            llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl);
+        spec && spec->isExplicitInstantiationOrSpecialization() &&
+        !spec->isExplicitSpecialization()) {
+      return spec->getSpecializedTemplate()->getLocation();
+    }
+    return decl->getLocation();
   }
 
   bool VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
