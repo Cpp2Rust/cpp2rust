@@ -1,8 +1,10 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::rc::Ptr;
-use crate::reference::{Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::reference::{LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::reinterpret::ByteRepr;
 
 pub trait Constructor<Args>: Sized {
     fn constructor(this: Ptr<Self>, args: Args);
@@ -14,92 +16,114 @@ pub trait ConstructorUnsafe<Args>: Sized {
     unsafe fn constructor(this: *mut Self, args: Args);
 }
 
-// The requirements of generic rules that C++ meets by overload resolution,
-// which the converter resolves for the types of each translated call, as
-// Sema does. A rule that needs one bounds a generic by it and calls its
-// method; the converter replaces the call with the code of the
-// initialization, or of the assignment, that C++ does. The bound says the
-// arguments: `LvalueRef<U>`, `LvalueRef<Const<U>>`, `RvalueRef<U>` and
-// `RvalueRef<Const<U>>` are an lvalue or an xvalue of type `[const] U`, as
-// `std::declval` gives, which the call passes as pointers to the objects.
-// These traits have no impls, and their methods are never called.
-
-// The pointer that an argument is passed as.
-pub trait Argument {
-    type Pointer;
+// [concept.constructible]: destructible<T> && is_constructible_v<T, Args...>.
+// `T::construct(this, (args,...))` direct-initializes the object that `this`
+// points to from `args`.
+pub trait ConstructibleFrom<Args>: Destructible {
+    fn construct(this: Ptr<Self>, args: Args);
 }
 
-impl<T: Cv> Argument for LvalueRef<T> {
-    type Pointer = Ptr<T::Object>;
+pub trait ConstructibleFromUnsafe<Args>: DestructibleUnsafe {
+    /// # Safety
+    /// `this` is storage for an object, and `args` refer to live objects.
+    unsafe fn construct(this: *mut Self, args: Args);
 }
 
-impl<T: Cv> Argument for RvalueRef<T> {
-    type Pointer = Ptr<T::Object>;
+// [concept.assignable]: `{ lhs = std::forward<Rhs>(rhs) } -> same_as<T &>`.
+// `T::assign_from(this, rhs)` assigns `rhs` to the object that `this` refers
+// to, and returns `this`.
+pub trait AssignableFrom<Rhs>: ByteRepr + Sized {
+    fn assign_from(this: LvalueRef<Self>, rhs: Rhs) -> LvalueRef<Self>;
 }
 
-pub trait ArgumentUnsafe {
-    type Pointer;
+pub trait AssignableFromUnsafe<Rhs>: Sized {
+    /// # Safety
+    /// `this` and `rhs` refer to live objects.
+    unsafe fn assign_from(this: LvalueRefUnsafe<Self>, rhs: Rhs) -> LvalueRefUnsafe<Self>;
 }
 
-impl<T: CvUnsafe> ArgumentUnsafe for LvalueRefUnsafe<T> {
-    type Pointer = T::Pointer;
+// [concept.convertible]: `From::convert(to, from)` copy-initializes the
+// object that `to` points to from the xvalue `from`.
+pub trait ConvertibleTo<To>: ByteRepr + Sized {
+    fn convert(to: Ptr<To>, from: RvalueRef<Self>);
 }
 
-impl<T: CvUnsafe> ArgumentUnsafe for RvalueRefUnsafe<T> {
-    type Pointer = T::Pointer;
+pub trait ConvertibleToUnsafe<To>: Sized {
+    /// # Safety
+    /// `to` is storage for an object, and `from` refers to a live object.
+    unsafe fn convert(to: *mut To, from: RvalueRefUnsafe<Self>);
 }
 
-// The pointers that a tuple of arguments is passed as.
-pub trait Arguments {
-    type Pointers;
-}
+// [concept.booleantestable]
+pub trait BooleanTestable: ConvertibleTo<bool> {}
 
-pub trait ArgumentsUnsafe {
-    type Pointers;
-}
+impl<T: ConvertibleTo<bool>> BooleanTestable for T {}
 
-macro_rules! arguments {
-    ($($name:ident),*) => {
-        impl<$($name: Argument),*> Arguments for ($($name,)*) {
-            type Pointers = ($($name::Pointer,)*);
+pub trait BooleanTestableUnsafe: ConvertibleToUnsafe<bool> {}
+
+impl<T: ConvertibleToUnsafe<bool>> BooleanTestableUnsafe for T {}
+
+macro_rules! convertible_to {
+    ($from:ty, $to:ty, |$value:ident| $convert:expr) => {
+        impl ConvertibleTo<$to> for $from {
+            #[inline]
+            fn convert(to: Ptr<$to>, from: RvalueRef<Self>) {
+                let $value = from.as_pointer().read();
+                to.write($convert);
+            }
         }
 
-        impl<$($name: ArgumentUnsafe),*> ArgumentsUnsafe for ($($name,)*) {
-            type Pointers = ($($name::Pointer,)*);
+        impl ConvertibleToUnsafe<$to> for $from {
+            #[inline]
+            unsafe fn convert(to: *mut $to, from: RvalueRefUnsafe<Self>) {
+                unsafe {
+                    let $value = *from.as_ptr();
+                    to.write($convert);
+                }
+            }
         }
     };
 }
 
-arguments!();
-arguments!(A);
-arguments!(A, B);
-arguments!(A, B, C);
-arguments!(A, B, C, D);
-arguments!(A, B, C, D, E);
-arguments!(A, B, C, D, E, F);
-
-// std::constructible_from<T, Args...>: `T::construct(this, (args,...))`
-// direct-initializes the object that `this` points to from `args`.
-pub trait ConstructibleFrom<Args: Arguments>: Sized {
-    fn construct(this: Ptr<Self>, args: Args::Pointers);
+// [conv.integral], [conv.double], [conv.fpint], [conv.bool]
+macro_rules! arithmetic_conversions {
+    ($($from:ty),*) => {$(
+        arithmetic_conversions!(@to $from; i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, f32, f64);
+        convertible_to!($from, bool, |value| value != 0 as $from);
+        convertible_to!(bool, $from, |value| value as u8 as $from);
+    )*};
+    (@to $from:ty; $($to:ty),*) => {$(
+        convertible_to!($from, $to, |value| value as $to);
+    )*};
 }
 
-pub trait ConstructibleFromUnsafe<Args: ArgumentsUnsafe>: Sized {
-    /// # Safety
-    /// `this` is storage for an object, and `args` point to live objects.
-    unsafe fn construct(this: *mut Self, args: Args::Pointers);
+arithmetic_conversions!(i8, i16, i32, i64, isize, u8, u16, u32, u64, usize, f32, f64);
+
+convertible_to!(bool, bool, |value| value);
+
+// [conv.bool]: a null pointer converts to false.
+impl<T: ByteRepr> ConvertibleTo<bool> for Ptr<T>
+where
+    Ptr<T>: ByteRepr,
+{
+    #[inline]
+    fn convert(to: Ptr<bool>, from: RvalueRef<Self>) {
+        to.write(!from.as_pointer().with(|ptr| ptr.is_null()));
+    }
 }
 
-// std::assignable_from<T &, Rhs>: `T::assign_from(this, rhs)` assigns `rhs`
-// to the object that `this` points to.
-pub trait AssignableFrom<Rhs: Argument>: Sized {
-    fn assign_from(this: Ptr<Self>, rhs: Rhs::Pointer);
+impl<T> ConvertibleToUnsafe<bool> for *mut T {
+    #[inline]
+    unsafe fn convert(to: *mut bool, from: RvalueRefUnsafe<Self>) {
+        unsafe { to.write(!(*from.as_ptr()).is_null()) }
+    }
 }
 
-pub trait AssignableFromUnsafe<Rhs: ArgumentUnsafe>: Sized {
-    /// # Safety
-    /// `this` and `rhs` point to live objects.
-    unsafe fn assign_from(this: *mut Self, rhs: Rhs::Pointer);
+impl<T> ConvertibleToUnsafe<bool> for *const T {
+    #[inline]
+    unsafe fn convert(to: *mut bool, from: RvalueRefUnsafe<Self>) {
+        unsafe { to.write(!(*from.as_ptr()).is_null()) }
+    }
 }
 
 #[macro_export]

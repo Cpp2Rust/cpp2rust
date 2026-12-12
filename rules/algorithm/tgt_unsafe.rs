@@ -40,7 +40,7 @@ unsafe fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
     T3: ZeroInitialization,
-    T4: AssignableFrom<IndirectionResult<T1>>,
+    T4: AssignableFrom<<T1 as Indirection>::IndirectionResult>,
 >(
     a0: T1,
     a1: T1,
@@ -53,8 +53,8 @@ unsafe fn f2<
         (&a1).bind_lvalue_const(),
     ) {
         T4::assign_from(
-            Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-            Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
+            Indirection::indirection((&__out).bind_lvalue_const()),
+            Indirection::indirection((&__first).bind_lvalue_const()),
         );
         PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
         PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
@@ -189,8 +189,8 @@ unsafe fn f12<
     let mut __it = a0;
     while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         T3::assign_from(
-            Indirection::indirection((&__it).bind_lvalue_const()).as_ptr(),
-            &a2 as *const T2,
+            Indirection::indirection((&__it).bind_lvalue_const()),
+            (&a2).bind_lvalue_const(),
         );
         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
     }

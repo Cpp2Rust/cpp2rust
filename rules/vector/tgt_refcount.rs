@@ -203,7 +203,7 @@ fn f91<
 }
 
 fn f92<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -225,7 +225,6 @@ fn f92<
         CxxVector::end(ret.clone().bind_lvalue()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -261,7 +260,7 @@ fn f99<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr
 }
 
 fn f101<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -279,9 +278,7 @@ fn f101<
 where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    CxxVector::insert_iterators(a0, a1, a2, a3, |__dst, __src| {
-        T1::construct(__dst, (__src,))
-    })
+    CxxVector::insert_iterators(a0, a1, a2, a3)
 }
 
 fn f102<
@@ -587,7 +584,7 @@ fn f143<
 }
 
 fn f144<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible
@@ -610,7 +607,6 @@ fn f144<
         CxxVector::end(ret.clone().bind_lvalue()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 

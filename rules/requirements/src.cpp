@@ -10,13 +10,6 @@ template <class Self, class To> To convert(Self &&from) {
 }
 } // namespace ConvertibleTo
 
-// [concept.booleantestable]
-namespace BooleanTestable {
-template <class Self> bool test(Self &&t) {
-  return ConvertibleTo::convert<Self, bool>(static_cast<Self &&>(t));
-}
-} // namespace BooleanTestable
-
 // [utility.arg.requirements] Table 28
 namespace Cpp17EqualityComparable {
 template <class Self, class U = Self>
@@ -25,7 +18,7 @@ auto equal(const Self &a, const U &b) -> decltype(a == b) {
 }
 
 template <class Self, class U = Self> bool is_equal(const Self &a, const U &b) {
-  return BooleanTestable::test(a == b);
+  return ConvertibleTo::convert<decltype(a == b), bool>(a == b);
 }
 } // namespace Cpp17EqualityComparable
 
@@ -38,8 +31,8 @@ template <class Self, class... Args> void construct(Args &&...args) {
 
 // [concept.assignable]
 namespace AssignableFrom {
-template <class Self, class Rhs> void assign_from(Self &lhs, Rhs &&rhs) {
-  lhs = static_cast<Rhs &&>(rhs);
+template <class Self, class Rhs> Self &assign_from(Self &lhs, Rhs &&rhs) {
+  return lhs = static_cast<Rhs &&>(rhs);
 }
 } // namespace AssignableFrom
 

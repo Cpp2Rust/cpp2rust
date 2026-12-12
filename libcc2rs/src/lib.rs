@@ -77,8 +77,9 @@ pub use reference::*;
 
 mod conversion;
 pub use conversion::{
-    Argument, ArgumentUnsafe, Arguments, ArgumentsUnsafe, AssignableFrom, AssignableFromUnsafe,
-    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe,
+    AssignableFrom, AssignableFromUnsafe, BooleanTestable, BooleanTestableUnsafe,
+    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, ConvertibleTo,
+    ConvertibleToUnsafe,
 };
 
 mod initialization;
@@ -173,8 +174,6 @@ pub mod unsafe_model {
     pub use crate::AllocateHintUnsafe as AllocateHint;
     pub use crate::AllocatorTraitsUnsafe as AllocatorTraits;
     pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
-    pub use crate::ArgumentUnsafe as Argument;
-    pub use crate::ArgumentsUnsafe as Arguments;
     pub use crate::AssignableFromUnsafe as AssignableFrom;
     pub use crate::BidirectionalIteratorUnsafe as BidirectionalIterator;
     pub use crate::BindToUnsafe as BindTo;
@@ -186,6 +185,7 @@ pub mod unsafe_model {
     pub use crate::BitwiseOrUnsafe as BitwiseOr;
     pub use crate::BitwiseXorAssignmentUnsafe as BitwiseXorAssignment;
     pub use crate::BitwiseXorUnsafe as BitwiseXor;
+    pub use crate::BooleanTestableUnsafe as BooleanTestable;
     pub use crate::BrotliDecoderCreateInstance_unsafe as BrotliDecoderCreateInstance;
     pub use crate::BrotliDecoderDecompress_unsafe as BrotliDecoderDecompress;
     pub use crate::BrotliDecoderDecompressStream_unsafe as BrotliDecoderDecompressStream;
@@ -198,6 +198,7 @@ pub mod unsafe_model {
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
     pub use crate::ConstructorUnsafe as Constructor;
     pub use crate::ConstructorsUnsafe as Constructors;
+    pub use crate::ConvertibleToUnsafe as ConvertibleTo;
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;
@@ -229,7 +230,6 @@ pub mod unsafe_model {
     pub use crate::EqualityComparableWithUnsafe as EqualityComparableWith;
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
     pub use crate::GreaterThanComparableUnsafe as GreaterThanComparable;
-    pub use crate::IndirectionResultUnsafe as IndirectionResult;
     pub use crate::IndirectionUnsafe as Indirection;
     pub use crate::IteratorUnsafe as Iterator;
     pub use crate::LeftShiftAssignmentUnsafe as LeftShiftAssignment;
