@@ -161,6 +161,47 @@ impl<T> ConvertibleToUnsafe<*const T> for *const T {
 
 // [dcl.init.general]/16.9, [expr.assign]/3: a scalar is initialized from, and
 // assigned, the value of its initializer converted to its type.
+// [conv.lval], [over.match.copy]: a reference converts as the object that it
+// refers to.
+macro_rules! reference_conversions {
+    ($($reference:ident, $reference_unsafe:ident;)*) => {$(
+        impl<M: Cv + 'static, To> ConvertibleTo<To> for $reference<M>
+        where
+            M::Object: ConvertibleTo<To>,
+        {
+            #[inline]
+            fn convert(to: Ptr<To>, from: RvalueRef<Self>) {
+                let reference = from.as_pointer().with($reference::clone);
+                <M::Object as ConvertibleTo<To>>::convert(
+                    to,
+                    RvalueRef::bind(reference.as_pointer()),
+                );
+            }
+        }
+
+        impl<M: CvUnsafe, To> ConvertibleToUnsafe<To> for $reference_unsafe<M>
+        where
+            M::Object: ConvertibleToUnsafe<To>,
+        {
+            #[inline]
+            unsafe fn convert(to: *mut To, from: RvalueRefUnsafe<Self>) {
+                unsafe {
+                    let reference = *from.as_ptr();
+                    <M::Object as ConvertibleToUnsafe<To>>::convert(
+                        to,
+                        RvalueRefUnsafe::bind(reference.as_ptr()),
+                    )
+                }
+            }
+        }
+    )*};
+}
+
+reference_conversions!(
+    LvalueRef, LvalueRefUnsafe;
+    RvalueRef, RvalueRefUnsafe;
+);
+
 macro_rules! scalar_requirements {
     (refcount: $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
         scalar_requirements!(@refcount <$($param),*> $ty, LvalueRef);
