@@ -13,6 +13,7 @@
 
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "ast_consumer.h"
 #include "converter/factory.h"
@@ -30,7 +31,7 @@ public:
   CreateASTConsumer(clang::CompilerInstance &CI,
                     llvm::StringRef InFile) override {
     return std::make_unique<ASTConsumer>(rs_code_, model_, first_, CI,
-                                         rules_dir_);
+                                         rules_dir_, requirements_);
   }
 
   bool BeginInvocation(clang::CompilerInstance &CI) override {
@@ -50,7 +51,7 @@ public:
 
   bool BeginSourceFileAction(clang::CompilerInstance &CI) override {
     CI.getPreprocessor().AddPragmaHandler(
-        new RulesLoader::PragmaHandler(CI, model_));
+        new RulesLoader::PragmaHandler(CI, model_, requirements_));
     return true;
   }
 
@@ -59,6 +60,7 @@ private:
   Model model_;
   bool first_;
   const std::string &rules_dir_;
+  std::vector<const clang::FunctionDecl *> requirements_;
 };
 
 class FrontendActionFactory : public clang::tooling::FrontendActionFactory {

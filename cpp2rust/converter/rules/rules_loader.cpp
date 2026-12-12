@@ -487,6 +487,17 @@ public:
         instantiations_(instantiations) {}
 
   void Instantiate(const clang::Expr *expr) {
+    if (!llvm::isa<clang::CallExpr, clang::CXXConstructExpr>(expr)) {
+      return;
+    }
+    if (auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {
+      if (auto *callee = call->getDirectCallee()) {
+        if (auto *requirement = RuleRegistry::GetEnclosingRequirement(callee)) {
+          InstantiateNested(requirement, callee);
+          return;
+        }
+      }
+    }
     auto [rule, bindings] = RuleRegistry::Search(ctx_, expr);
     if (!rule) {
       return;
@@ -502,11 +513,7 @@ public:
         for (const auto &arg : bound.types) {
           AppendTypes(arg, types);
         }
-        for (auto *decl : requirement->decls()) {
-          if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
-            InstantiateFunction(bound.trait_name, tmpl, types);
-          }
-        }
+        InstantiateAll(requirement, types);
       }
     }
   }
@@ -514,6 +521,22 @@ public:
 private:
   clang::NamespaceDecl *Requirement(llvm::StringRef trait) {
     return RuleRegistry::GetRequirement(ctx_, trait);
+  }
+
+  void InstantiateAll(clang::NamespaceDecl *requirement,
+                      llvm::ArrayRef<clang::QualType> types) {
+    for (auto *decl : requirement->decls()) {
+      if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
+        InstantiateFunction(requirement->getName(), tmpl, types);
+      }
+    }
+  }
+
+  void InstantiateNested(clang::NamespaceDecl *requirement,
+                         const clang::FunctionDecl *callee) {
+    auto types = RuleRegistry::GetRequirementTypes(callee);
+    types.front() = types.front().getNonReferenceType().getUnqualifiedType();
+    InstantiateAll(requirement, types);
   }
 
   clang::QualType GenericType(unsigned n) {

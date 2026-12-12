@@ -483,6 +483,38 @@ clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
   return nullptr;
 }
 
+clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl) {
+  for (auto *context = decl->getDeclContext(); context;
+       context = context->getParent()) {
+    auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(
+        const_cast<clang::DeclContext *>(context));
+    if (!ns) {
+      continue;
+    }
+    auto *parent = llvm::dyn_cast<clang::NamespaceDecl>(ns->getParent());
+    if (parent && parent->getName() == "cpp2rust_requirements" &&
+        parent->getParent()->isTranslationUnit()) {
+      return ns;
+    }
+  }
+  return nullptr;
+}
+
+std::vector<clang::QualType>
+GetRequirementTypes(const clang::FunctionDecl *method) {
+  std::vector<clang::QualType> types;
+  for (const auto &arg : method->getTemplateSpecializationArgs()->asArray()) {
+    if (arg.getKind() == clang::TemplateArgument::Pack) {
+      for (const auto &element : arg.pack_elements()) {
+        types.push_back(element.getAsType());
+      }
+    } else {
+      types.push_back(arg.getAsType());
+    }
+  }
+  return types;
+}
+
 clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr) {
   auto match = findExpr(expr);
   assert(match.rule_decl && "expression must have a translation rule");

@@ -124,6 +124,8 @@ public:
 
   void EmitFunctionPreamble(clang::FunctionDecl *decl) override;
 
+  std::string GetStoragePointerAsString(std::string object) override;
+
   std::string GetReferredObjectPointer(std::string_view reference,
                                        clang::QualType type) override;
 

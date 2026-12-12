@@ -57,6 +57,11 @@ clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
 clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
                                      llvm::StringRef trait);
 
+clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl);
+
+std::vector<clang::QualType>
+GetRequirementTypes(const clang::FunctionDecl *method);
+
 bool HasExprRule(const clang::FunctionDecl *decl);
 bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr);

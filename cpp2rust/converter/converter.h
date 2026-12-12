@@ -89,6 +89,11 @@ public:
 
   void SetSema(clang::Sema &sema) { sema_ = &sema; }
 
+  void SetRequirements(
+      const std::vector<const clang::FunctionDecl *> &requirements) {
+    requirements_ = &requirements;
+  }
+
   auto &GetSema() {
     assert(sema_ && "sema_ should already be set");
     return *sema_;
@@ -427,6 +432,18 @@ public:
   std::string
   GetRequirementTrait(const TranslationRule::GenericCallFragment &call,
                       const clang::Expr *expr);
+
+  void EmitRequirementImpls();
+
+  std::string GetRequirementArgAsString(clang::QualType type);
+
+  virtual std::string GetStoragePointerAsString(std::string object);
+
+  std::string GetRequirementImplHeader(const clang::FunctionDecl *method);
+
+  void EmitRequirementAliases(const clang::FunctionDecl *method);
+
+  void EmitRequirementMethod(const clang::FunctionDecl *method);
 
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
@@ -1541,6 +1558,7 @@ private:
   std::string getIntegerLiteral(clang::IntegerLiteral *expr, bool incl_type,
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;
+  const std::vector<const clang::FunctionDecl *> *requirements_ = nullptr;
   const char *keyword_mut_;
   std::vector<ExprKind> curr_expr_kind_;
   static std::unordered_map<std::string, std::string> inner_structs_;

@@ -17,6 +17,7 @@
 
 #include <algorithm>
 #include <format>
+#include <map>
 #include <ranges>
 #include <utility>
 
@@ -533,7 +534,202 @@ bool Converter::VisitTranslationUnitDecl(clang::TranslationUnitDecl *decl) {
       }
     }
   }
+  EmitRequirementImpls();
   return false;
+}
+
+void Converter::EmitRequirementImpls() {
+  if (!requirements_) {
+    return;
+  }
+  std::vector<std::vector<const clang::FunctionDecl *>> impls;
+  std::map<std::vector<const void *>, size_t> impl_index;
+  for (const auto *method : *requirements_) {
+    auto types = RuleRegistry::GetRequirementTypes(method);
+    auto *self = types.front()->getAsTagDecl();
+    if (!self || !IsUserDefinedDecl(self)) {
+      continue;
+    }
+    std::vector<const void *> key{
+        RuleRegistry::GetEnclosingRequirement(method)};
+    for (auto type : types) {
+      key.push_back(type.getCanonicalType().getAsOpaquePtr());
+    }
+    auto [it, inserted] = impl_index.emplace(std::move(key), impls.size());
+    if (inserted) {
+      impls.emplace_back();
+    }
+    impls[it->second].push_back(method);
+  }
+  for (const auto &methods : impls) {
+    StrCat(GetRequirementImplHeader(methods.front()));
+    PushBrace impl_brace(*this);
+    EmitRequirementAliases(methods.front());
+    for (const auto *method : methods) {
+      EmitRequirementMethod(method);
+    }
+  }
+}
+
+std::string Converter::GetStoragePointerAsString(std::string object) {
+  return std::format("*mut {}", object);
+}
+
+std::string Converter::GetRequirementArgAsString(clang::QualType type) {
+  return IsReferenceToObject(type) ? GetReferenceMarkerAsString(type)
+                                   : GetUnboxedTypeAsString(type);
+}
+
+std::string
+Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
+  auto types = RuleRegistry::GetRequirementTypes(method);
+  auto *params = method->getPrimaryTemplate()->getTemplateParameters();
+  size_t pack = types.size();
+  for (unsigned i = 0; i < params->size(); ++i) {
+    if (params->getParam(i)->isParameterPack()) {
+      pack = i;
+    }
+  }
+  std::vector<std::string> args;
+  for (size_t i = 1; i < pack; ++i) {
+    args.push_back(GetRequirementArgAsString(types[i]));
+  }
+  if (pack < types.size() || pack < params->size()) {
+    std::string tuple = "(";
+    for (size_t i = pack; i < types.size(); ++i) {
+      tuple += GetRequirementArgAsString(types[i]) + ",";
+    }
+    args.push_back(tuple + ")");
+  }
+  auto trait = RuleRegistry::GetEnclosingRequirement(method)->getName().str();
+  if (!args.empty()) {
+    trait += "<" + llvm::join(args, ", ") + ">";
+  }
+  return std::format("impl {} for {}", trait,
+                     GetUnboxedTypeAsString(types.front()));
+}
+
+void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
+  auto types = RuleRegistry::GetRequirementTypes(method);
+  for (auto *decl : RuleRegistry::GetEnclosingRequirement(method)->decls()) {
+    auto *alias = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(decl);
+    if (!alias) {
+      continue;
+    }
+    auto loc = alias->getLocation();
+    clang::TemplateArgumentListInfo args(loc, loc);
+    auto count =
+        std::min<size_t>(alias->getTemplateParameters()->size(), types.size());
+    for (auto type : llvm::ArrayRef(types).take_front(count)) {
+      args.addArgument(
+          clang::TemplateArgumentLoc(clang::TemplateArgument(type),
+                                     ctx_.getTrivialTypeSourceInfo(type, loc)));
+    }
+    auto type = GetSema().CheckTemplateIdType(
+        clang::ElaboratedTypeKeyword::None, clang::TemplateName(alias), loc,
+        args, /*Scope=*/nullptr, /*ForNestedNameSpecifier=*/false);
+    if (type.isNull()) {
+      llvm::report_fatal_error(llvm::Twine("the requirement alias ") +
+                               alias->getName() + " is not met");
+    }
+    StrCat(std::format("type {} = {};", alias->getName().str(),
+                       GetRequirementArgAsString(type.getCanonicalType())));
+  }
+}
+
+void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
+  auto *body = clang::cast<clang::CompoundStmt>(method->getBody());
+  assert(body->size() == 1 && "a requirement is one statement");
+  auto *stmt = body->body_front();
+  clang::VarDecl *object = nullptr;
+  if (auto *decl = clang::dyn_cast<clang::DeclStmt>(stmt)) {
+    assert(decl->isSingleDecl() && "a requirement declares one object");
+    object = clang::cast<clang::VarDecl>(decl->getSingleDecl());
+  }
+  auto *expr = object ? object->getInit()
+               : llvm::isa<clang::ReturnStmt>(stmt)
+                   ? clang::cast<clang::ReturnStmt>(stmt)->getRetValue()
+                   : clang::cast<clang::Expr>(stmt);
+  auto *pattern = method->getTemplateInstantiationPattern();
+  auto result = object ? object->getType() : method->getReturnType();
+  auto pattern_result = pattern->getReturnType();
+  bool storage = object ||
+                 (pattern_result->isDependentType() &&
+                  !pattern_result->isReferenceType()) ||
+                 (!result->isVoidType() && !result->isReferenceType() &&
+                  !result.isTriviallyCopyableType(ctx_));
+  bool has_pack =
+      pattern->getNumParams() > 0 &&
+      pattern->getParamDecl(pattern->getNumParams() - 1)->isParameterPack();
+  unsigned fixed =
+      has_pack ? pattern->getNumParams() - 1 : method->getNumParams();
+  auto params = method->parameters();
+  auto spell_param = [&](const clang::ParmVarDecl *param) {
+    auto type = param->getType();
+    return IsReferenceToObject(type) ? GetReferenceMarkerAsString(type)
+                                     : ToString(type);
+  };
+  StrCat(keyword_unsafe_, keyword::kFn, method->getName().str());
+  {
+    PushParen paren(*this);
+    if (storage && result->isReferenceType()) {
+      StrCat(std::format(
+          "__return: {},",
+          GetStoragePointerAsString(GetRequirementArgAsString(result))));
+    } else if (storage) {
+      StrCat(GetReturnSlotParam(result));
+    }
+    for (auto *param : params.take_front(fixed)) {
+      StrCat(std::format("{}: {},", GetNamedDeclAsString(param),
+                         spell_param(param)));
+    }
+    if (has_pack) {
+      std::string tuple = "__args: (";
+      for (auto *param : params.drop_front(fixed)) {
+        tuple += spell_param(param) + ",";
+      }
+      StrCat(tuple + ")");
+    }
+  }
+  if (!storage && !result->isVoidType()) {
+    StrCat(token::kArrow, GetRequirementArgAsString(result));
+  }
+  PushBrace brace(*this);
+  if (has_pack) {
+    std::string names;
+    for (auto *param : params.drop_front(fixed)) {
+      names += GetNamedDeclAsString(param) + ",";
+    }
+    StrCat(std::format("let ({}) = __args;", names));
+  }
+  for (auto *param : params) {
+    if (IsReferenceToObject(param->getType())) {
+      auto name = GetNamedDeclAsString(param);
+      StrCat(std::format("let {} = {};", name,
+                         GetReferredObjectPointer(name, param->getType())));
+    }
+  }
+  ScopedValue push_fn(curr_function_,
+                      const_cast<clang::FunctionDecl *>(method));
+  PushExprKind push(*this, ExprKind::Void);
+  ConvertFullExpression([&] {
+    if (storage) {
+      InitializeReturnSlot(result, expr);
+      return;
+    }
+    HoistMaterializedTempBindings hoist_temps(*this);
+    if (result->isVoidType()) {
+      Convert(expr);
+      return;
+    }
+    if (result->isReferenceType()) {
+      StrCat(GetReferenceMarker(result->isRValueReferenceType()), "::bind");
+      PushParen bind(*this);
+      ConvertVarInit(result, expr);
+      return;
+    }
+    ConvertVarInit(result, expr);
+  });
 }
 
 static void DumpVerbose(const clang::Decl *decl) {

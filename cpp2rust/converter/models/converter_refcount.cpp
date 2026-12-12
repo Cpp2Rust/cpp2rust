@@ -574,6 +574,10 @@ std::string ConverterRefCount::TemporaryReferencePointer(std::string pointer,
   return pointer;
 }
 
+std::string ConverterRefCount::GetStoragePointerAsString(std::string object) {
+  return std::format("Ptr<{}>", object);
+}
+
 std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
   std::string str;
   if (auto elems = Mapper::Elems(*this, type.getUnqualifiedType())) {

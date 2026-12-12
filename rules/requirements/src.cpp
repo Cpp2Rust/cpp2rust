@@ -13,6 +13,10 @@ template <class Self, class To> To convert(Self &&from) {
 // [utility.arg.requirements] Table 28
 namespace Cpp17EqualityComparable {
 template <class Self, class U = Self>
+using EqualResult = decltype(*static_cast<const Self *>(nullptr) ==
+                             *static_cast<const U *>(nullptr));
+
+template <class Self, class U = Self>
 auto equal(const Self &a, const U &b) -> decltype(a == b) {
   return a == b;
 }
