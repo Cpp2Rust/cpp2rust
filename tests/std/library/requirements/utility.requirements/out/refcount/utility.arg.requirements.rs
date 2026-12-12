@@ -1518,14 +1518,23 @@ impl Cpp17EqualityComparable<table28_equal_operator_Ticket> for table28_equal_op
         let b = b.as_pointer();
         {
             temporary!(__tmp_37: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_37 = Rc::new(RefCell::new(
-                        ({ table28_equal_operator_Ticket::operator_eq((a).clone(), (b).clone(),) })
-                    ))
-                );
-                convert_8(__tmp_37.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_37 = Rc::new(RefCell::new(
+                            ({
+                                table28_equal_operator_Ticket::operator_eq((a).clone(), (b).clone())
+                            })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_37.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
@@ -1552,19 +1561,26 @@ impl Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket>
         let b = b.as_pointer();
         {
             temporary!(__tmp_38: Value<table28_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_38 = Rc::new(RefCell::new(
-                        ({
-                            table28_result_convertible_to_bool_Ticket::operator_eq(
-                                (a).clone(),
-                                (b).clone(),
-                            )
-                        })
-                    ))
-                );
-                convert_9(__tmp_38.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_38 = Rc::new(RefCell::new(
+                            ({
+                                table28_result_convertible_to_bool_Ticket::operator_eq(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        ))
+                    );
+                    <table28_result_convertible_to_bool_Truth as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_38.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
@@ -1589,19 +1605,26 @@ impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
         let b = b.as_pointer();
         {
             temporary!(__tmp_39: Value<table28_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_39 = Rc::new(RefCell::new(
-                        ({
-                            table28_result_convertible_to_bool_Badge::operator_eq(
-                                (a).clone(),
-                                (b).clone(),
-                            )
-                        })
-                    ))
-                );
-                convert_9(__tmp_39.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_39 = Rc::new(RefCell::new(
+                            ({
+                                table28_result_convertible_to_bool_Badge::operator_eq(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        ))
+                    );
+                    <table28_result_convertible_to_bool_Truth as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_39.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }

@@ -471,14 +471,21 @@ impl Cpp17EqualityComparable<P> for P {
         let b = b.as_pointer();
         {
             temporary!(__tmp_28: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_28 = Rc::new(RefCell::new(
-                        ({ P::operator_eq((a).clone(), (b).clone(),) })
-                    ))
-                );
-                convert_0(__tmp_28.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_28 = Rc::new(RefCell::new(
+                            ({ P::operator_eq((a).clone(), (b).clone(),) })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_28.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }

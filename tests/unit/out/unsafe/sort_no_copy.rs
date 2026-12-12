@@ -887,15 +887,22 @@ impl Cpp17EqualityComparable<Bag> for Bag {
         let b = (b.as_ptr() as *const Bag);
         {
             temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_17 = ({
-                        let _a: *const Bag = a;
-                        operator_eq_4(_a, b)
-                    })
-                );
-                convert_6(&mut __tmp_17)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_17 = ({
+                            let _a: *const Bag = a;
+                            operator_eq_4(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_17),
+                    )
+                });
+                __v
+            }
         }
     }
 }

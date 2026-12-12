@@ -123,10 +123,14 @@ impl Cpp17EqualityComparable<p1_erase_records_Item> for p1_erase_records_Item {
         let b = (b.as_ptr() as *const p1_erase_records_Item);
         {
             temporary!(__tmp_0: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(__tmp_0 = p1_erase_records_Item::operator_eq(&raw const (*a), b,));
-                convert_2(&mut __tmp_0)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(__tmp_0 = p1_erase_records_Item::operator_eq(&raw const (*a), b,));
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
+                });
+                __v
+            }
         }
     }
 }

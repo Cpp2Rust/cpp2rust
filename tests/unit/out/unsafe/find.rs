@@ -332,10 +332,17 @@ impl Cpp17EqualityComparable<P> for P {
         let b = (b.as_ptr() as *const P);
         {
             temporary!(__tmp_21: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(__tmp_21 = P::operator_eq(&raw const (*a), b,));
-                convert_0(&mut __tmp_21)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(__tmp_21 = P::operator_eq(&raw const (*a), b,));
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_21),
+                    )
+                });
+                __v
+            }
         }
     }
 }

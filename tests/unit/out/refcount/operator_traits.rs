@@ -476,14 +476,21 @@ impl Cpp17EqualityComparable<Eq> for Eq {
         let b = b.as_pointer();
         {
             temporary!(__tmp_10: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_10 = Rc::new(RefCell::new(
-                        ({ Eq::operator_eq((a).clone(), (b).clone(),) })
-                    ))
-                );
-                convert_4(__tmp_10.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_10 = Rc::new(RefCell::new(
+                            ({ Eq::operator_eq((a).clone(), (b).clone(),) })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_10.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
@@ -499,14 +506,21 @@ impl Cpp17EqualityComparable<Cmp> for Cmp {
         let b = b.as_pointer();
         {
             temporary!(__tmp_11: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_11 = Rc::new(RefCell::new(
-                        ({ Cmp::operator_eq((a).clone(), (b).clone(),) })
-                    ))
-                );
-                convert_4(__tmp_11.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_11 = Rc::new(RefCell::new(
+                            ({ Cmp::operator_eq((a).clone(), (b).clone(),) })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_11.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
@@ -522,13 +536,20 @@ impl Cpp17EqualityComparable<Free> for Free {
         let b = b.as_pointer();
         {
             temporary!(__tmp_12: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_12 =
-                        Rc::new(RefCell::new(({ operator_eq_0((a).clone(), (b).clone(),) })))
-                );
-                convert_4(__tmp_12.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_12 =
+                            Rc::new(RefCell::new(({ operator_eq_0((a).clone(), (b).clone(),) })))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_12.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }

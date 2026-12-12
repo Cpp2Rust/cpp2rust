@@ -621,7 +621,14 @@ impl Cpp17EqualityComparable<RefInt> for RefInt {
     unsafe fn is_equal(a: LvalueRef<Const<RefInt>>, b: LvalueRef<Const<RefInt>>) -> bool {
         let a = (a.as_ptr() as *const RefInt);
         let b = (b.as_ptr() as *const RefInt);
-        convert_9(&mut (*RefInt::operator_eq(&raw const (*a), b)))
+        {
+            let mut __v: bool = ZeroInitialization::zero_init();
+            <RefBool as ConvertibleTo<_>>::convert(
+                &raw mut __v,
+                RvalueRef::bind(&mut (*RefInt::operator_eq(&raw const (*a), b))),
+            );
+            __v
+        }
     }
 }
 impl ConvertibleTo<bool> for RefBool {

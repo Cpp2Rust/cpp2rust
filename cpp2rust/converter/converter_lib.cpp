@@ -1243,9 +1243,28 @@ bool UsesReturnSlot(clang::QualType type) {
   return traits && !llvm::is_contained(*traits, kTriviallyCopyable.name);
 }
 
+bool RequirementBuildsInStorage(const clang::FunctionDecl *method) {
+  auto *body = clang::cast<clang::CompoundStmt>(method->getBody());
+  if (clang::isa<clang::DeclStmt>(body->body_front())) {
+    return true;
+  }
+  auto result = method->getReturnType();
+  auto pattern = method->getTemplateInstantiationPattern()->getReturnType();
+  return (pattern->isDependentType() && !pattern->isReferenceType()) ||
+         (!result->isVoidType() && !result->isReferenceType() &&
+          !result.isTriviallyCopyableType(method->getASTContext()));
+}
+
 bool IsReturnSlotCall(const clang::Expr *expr) {
   auto *call = clang::dyn_cast<clang::CallExpr>(expr);
-  if (!call || !call->isPRValue() || !UsesReturnSlot(call->getType())) {
+  if (!call || !call->isPRValue()) {
+    return false;
+  }
+  if (auto *callee = call->getDirectCallee();
+      callee && RuleRegistry::GetEnclosingRequirement(callee)) {
+    return RequirementBuildsInStorage(callee);
+  }
+  if (!UsesReturnSlot(call->getType())) {
     return false;
   }
   auto *callee = call->getDirectCallee();

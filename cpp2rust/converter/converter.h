@@ -439,7 +439,18 @@ public:
 
   virtual std::string GetStoragePointerAsString(std::string object);
 
+  std::vector<std::string>
+  GetRequirementTraitArgs(const clang::FunctionDecl *method);
+
+  std::string GetRequirementTraitPath(const clang::FunctionDecl *method,
+                                      std::vector<std::string> args);
+
   std::string GetRequirementImplHeader(const clang::FunctionDecl *method);
+
+  const clang::FunctionDecl *
+  GetRequirementImplMethod(const clang::FunctionDecl *callee);
+
+  void ConvertRequirementCall(clang::CallExpr *expr);
 
   void EmitRequirementAliases(const clang::FunctionDecl *method);
 
@@ -532,6 +543,7 @@ public:
     bool is_variadic;
     bool is_fn_ptr_call;
     bool is_libc_passthrough;
+    std::vector<const char *> markers;
   };
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);

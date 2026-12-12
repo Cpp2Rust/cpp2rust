@@ -275,10 +275,19 @@ impl Cpp17EqualityComparable<i32> for p1_different_types_Meters {
         let b = (b.as_ptr() as *const i32);
         {
             temporary!(__tmp_11: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(__tmp_11 = p1_different_types_Meters::operator_eq(&raw const (*a), b,));
-                convert_5(&mut __tmp_11)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_11 = p1_different_types_Meters::operator_eq(&raw const (*a), b,)
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_11),
+                    )
+                });
+                __v
+            }
         }
     }
 }

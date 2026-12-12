@@ -458,12 +458,17 @@ impl Cpp17EqualityComparable<p4_user_three_way_elements_Version>
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
         {
             temporary!(__tmp_2: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_2 = p4_user_three_way_elements_Version::operator_eq(&raw const (*a), b,)
-                );
-                convert_5(&mut __tmp_2)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_2 =
+                            p4_user_three_way_elements_Version::operator_eq(&raw const (*a), b,)
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_2))
+                });
+                __v
+            }
         }
     }
 }

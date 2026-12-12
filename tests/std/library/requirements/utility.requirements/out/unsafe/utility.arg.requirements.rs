@@ -1217,12 +1217,19 @@ impl Cpp17EqualityComparable<table28_equal_operator_Ticket> for table28_equal_op
         let b = (b.as_ptr() as *const table28_equal_operator_Ticket);
         {
             temporary!(__tmp_50: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_50 = table28_equal_operator_Ticket::operator_eq(&raw const (*a), b,)
-                );
-                convert_8(&mut __tmp_50)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_50 = table28_equal_operator_Ticket::operator_eq(&raw const (*a), b,)
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_50),
+                    )
+                });
+                __v
+            }
         }
     }
 }
@@ -1250,13 +1257,22 @@ impl Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket>
         let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
         {
             temporary!(__tmp_51: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_51 =
-                        table28_result_convertible_to_bool_Ticket::operator_eq(&raw const (*a), b,)
-                );
-                convert_9(&mut __tmp_51)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_51 = table28_result_convertible_to_bool_Ticket::operator_eq(
+                            &raw const (*a),
+                            b,
+                        )
+                    );
+                    <table28_result_convertible_to_bool_Truth as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_51),
+                    )
+                });
+                __v
+            }
         }
     }
 }
@@ -1282,13 +1298,22 @@ impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
         let b = (b.as_ptr() as *const i32);
         {
             temporary!(__tmp_52: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_52 =
-                        table28_result_convertible_to_bool_Badge::operator_eq(&raw const (*a), b,)
-                );
-                convert_9(&mut __tmp_52)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_52 = table28_result_convertible_to_bool_Badge::operator_eq(
+                            &raw const (*a),
+                            b,
+                        )
+                    );
+                    <table28_result_convertible_to_bool_Truth as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_52),
+                    )
+                });
+                __v
+            }
         }
     }
 }

@@ -427,10 +427,17 @@ impl Cpp17EqualityComparable<Eq> for Eq {
         let b = (b.as_ptr() as *const Eq);
         {
             temporary!(__tmp_15: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(__tmp_15 = Eq::operator_eq(&raw const (*a), b,));
-                convert_4(&mut __tmp_15)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(__tmp_15 = Eq::operator_eq(&raw const (*a), b,));
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_15),
+                    )
+                });
+                __v
+            }
         }
     }
 }
@@ -446,10 +453,17 @@ impl Cpp17EqualityComparable<Cmp> for Cmp {
         let b = (b.as_ptr() as *const Cmp);
         {
             temporary!(__tmp_16: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(__tmp_16 = Cmp::operator_eq(&raw const (*a), b,));
-                convert_4(&mut __tmp_16)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(__tmp_16 = Cmp::operator_eq(&raw const (*a), b,));
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_16),
+                    )
+                });
+                __v
+            }
         }
     }
 }
@@ -470,15 +484,22 @@ impl Cpp17EqualityComparable<Free> for Free {
         let b = (b.as_ptr() as *const Free);
         {
             temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_17 = ({
-                        let _a: *const Free = a;
-                        operator_eq_0(_a, b)
-                    })
-                );
-                convert_4(&mut __tmp_17)
-            })
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_17 = ({
+                            let _a: *const Free = a;
+                            operator_eq_0(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_17),
+                    )
+                });
+                __v
+            }
         }
     }
 }

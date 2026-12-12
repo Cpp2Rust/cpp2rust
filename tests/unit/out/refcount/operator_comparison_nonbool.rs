@@ -610,7 +610,16 @@ impl Cpp17EqualityComparable<RefInt> for RefInt {
     fn is_equal(a: LvalueRef<Const<RefInt>>, b: LvalueRef<Const<RefInt>>) -> bool {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        ({ convert_9(({ RefInt::operator_eq((a).clone(), (b).clone()) })) })
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            ({
+                <RefBool as ConvertibleTo<_>>::convert(
+                    __v.as_pointer(),
+                    RvalueRef::bind(({ RefInt::operator_eq((a).clone(), (b).clone()) })),
+                )
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }
     }
 }
 impl ConvertibleTo<bool> for RefBool {

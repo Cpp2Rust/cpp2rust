@@ -580,8 +580,8 @@ std::string Converter::GetRequirementArgAsString(clang::QualType type) {
                                    : GetUnboxedTypeAsString(type);
 }
 
-std::string
-Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
+std::vector<std::string>
+Converter::GetRequirementTraitArgs(const clang::FunctionDecl *method) {
   auto types = RuleRegistry::GetRequirementTypes(method);
   auto *params = method->getPrimaryTemplate()->getTemplateParameters();
   size_t pack = types.size();
@@ -601,12 +601,69 @@ Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
     }
     args.push_back(tuple + ")");
   }
+  return args;
+}
+
+std::string
+Converter::GetRequirementTraitPath(const clang::FunctionDecl *method,
+                                   std::vector<std::string> args) {
   auto trait = RuleRegistry::GetEnclosingRequirement(method)->getName().str();
   if (!args.empty()) {
     trait += "<" + llvm::join(args, ", ") + ">";
   }
-  return std::format("impl {} for {}", trait,
-                     GetUnboxedTypeAsString(types.front()));
+  return trait;
+}
+
+std::string
+Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
+  return std::format(
+      "impl {} for {}",
+      GetRequirementTraitPath(method, GetRequirementTraitArgs(method)),
+      GetUnboxedTypeAsString(
+          RuleRegistry::GetRequirementTypes(method).front()));
+}
+
+const clang::FunctionDecl *
+Converter::GetRequirementImplMethod(const clang::FunctionDecl *callee) {
+  auto types = RuleRegistry::GetRequirementTypes(callee);
+  types.front() = types.front().getNonReferenceType().getUnqualifiedType();
+  for (const auto *method : *requirements_) {
+    if (method->getPrimaryTemplate() == callee->getPrimaryTemplate() &&
+        llvm::equal(types, RuleRegistry::GetRequirementTypes(method),
+                    [](clang::QualType a, clang::QualType b) {
+                      return a.getCanonicalType() == b.getCanonicalType();
+                    })) {
+      return method;
+    }
+  }
+  llvm::report_fatal_error(
+      llvm::Twine("requirement call without an instantiated impl: ") +
+      callee->getQualifiedNameAsString());
+}
+
+void Converter::ConvertRequirementCall(clang::CallExpr *expr) {
+  auto *method = GetRequirementImplMethod(expr->getDirectCallee());
+  assert(!method->getTemplateInstantiationPattern()->isVariadic() &&
+         method->getNumParams() == expr->getNumArgs());
+  auto info = CollectCallInfo(expr);
+  for (auto *param : method->parameters()) {
+    info.markers.push_back(
+        param->getType()->isReferenceType()
+            ? GetReferenceMarker(param->getType()->isRValueReferenceType())
+            : nullptr);
+  }
+  bool block = !*keyword_unsafe_ || HoistsArgs(info);
+  PushParen outer(*this, block);
+  PushBrace brace(*this, block);
+  EmitHoistedArgs(info);
+  std::vector<std::string> inferred(GetRequirementTraitArgs(method).size(),
+                                    "_");
+  StrCat(std::format(
+      "<{} as {}>::{}",
+      GetUnboxedTypeAsString(RuleRegistry::GetRequirementTypes(method).front()),
+      GetRequirementTraitPath(method, std::move(inferred)),
+      method->getName().str()));
+  EmitArgList(info);
 }
 
 void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
@@ -652,12 +709,7 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
                    : clang::cast<clang::Expr>(stmt);
   auto *pattern = method->getTemplateInstantiationPattern();
   auto result = object ? object->getType() : method->getReturnType();
-  auto pattern_result = pattern->getReturnType();
-  bool storage = object ||
-                 (pattern_result->isDependentType() &&
-                  !pattern_result->isReferenceType()) ||
-                 (!result->isVoidType() && !result->isReferenceType() &&
-                  !result.isTriviallyCopyableType(ctx_));
+  bool storage = RequirementBuildsInStorage(method);
   bool has_pack =
       pattern->getNumParams() > 0 &&
       pattern->getParamDecl(pattern->getNumParams() - 1)->isParameterPack();
@@ -2825,10 +2877,13 @@ void Converter::EmitArgList(const CallInfo &info) {
   bool moved = method && GetRecordTrait(method) == &kMoveAssignable;
   for (unsigned i = 0; i < info.args.size(); i++) {
     const auto &ca = info.args[i];
-    if (moved) {
-      StrCat(GetReferenceMarker(true), "::bind");
+    const char *marker = moved                     ? GetReferenceMarker(true)
+                         : i < info.markers.size() ? info.markers[i]
+                                                   : nullptr;
+    if (marker) {
+      StrCat(marker, "::bind");
     }
-    PushParen moved_paren(*this, moved);
+    PushParen moved_paren(*this, marker != nullptr);
     switch (ca.kind) {
     case Kind::Hoisted:
       StrCat(ca.param_name);
@@ -3016,6 +3071,9 @@ Converter::ConvertCallExpr(clang::CallExpr *expr) {
     // Calls to other operators are converted by VisitCallExpr.
     assert(IsUserOperatorCall(opcall));
     ConvertUserOperatorCall(opcall);
+  } else if (auto *direct = expr->getDirectCallee();
+             direct && RuleRegistry::GetEnclosingRequirement(direct)) {
+    ConvertRequirementCall(expr);
   } else {
     ConvertGenericCallExpr(expr);
   }

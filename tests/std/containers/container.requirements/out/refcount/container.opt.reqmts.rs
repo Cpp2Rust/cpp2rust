@@ -503,19 +503,26 @@ impl Cpp17EqualityComparable<p4_user_three_way_elements_Version>
         let b = b.as_pointer();
         {
             temporary!(__tmp_2: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(
-                        ({
-                            p4_user_three_way_elements_Version::operator_eq(
-                                (a).clone(),
-                                (b).clone(),
-                            )
-                        })
-                    ))
-                );
-                convert_5(__tmp_2.as_pointer())
-            })
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_2 = Rc::new(RefCell::new(
+                            ({
+                                p4_user_three_way_elements_Version::operator_eq(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_2.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
