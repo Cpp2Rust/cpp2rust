@@ -245,7 +245,13 @@ impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         unsafe { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
     }
 }
-pub unsafe fn test_10() {
+pub unsafe fn operator_eq_10(
+    _a0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
+    _a1: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
+) -> bool {
+    return true;
+}
+pub unsafe fn test_11() {
     object!(
         a,
         (CxxVector<i32, p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>),
@@ -267,7 +273,7 @@ pub unsafe fn test_10() {
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut always_equal_allocations_9)) == (2)));
 }
-pub static mut empty_allocations_11: std::cell::LazyCell<i32> =
+pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -278,7 +284,7 @@ pub static mut empty_allocations_11: std::cell::LazyCell<i32> =
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_11)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
@@ -294,7 +300,13 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         };
     }
 }
-pub unsafe fn test_12() {
+pub unsafe fn operator_eq_13(
+    _a0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
+    _a1: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
+) -> bool {
+    return true;
+}
+pub unsafe fn test_14() {
     object!(
         a,
         (CxxVector<i32, p91_move_assignment_empty_allocator_EmptyAlloc_int_>),
@@ -314,9 +326,9 @@ pub unsafe fn test_12() {
     };
     assert!(((CxxVector::data((&mut a).bind_lvalue())) == (p)));
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_11)) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)) == (2)));
 }
-pub unsafe fn test_13() {
+pub unsafe fn test_15() {
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_3: Alloc_int_ = ZeroInitialization::zero_init());
         Constructor::constructor(
@@ -370,15 +382,147 @@ unsafe fn main_0() -> i32 {
     test_6();
     test_7();
     test_8();
-    test_10();
-    test_12();
-    test_13();
+    test_11();
+    test_14();
+    test_15();
     return 0;
+}
+impl Cpp17EqualityComparable<Alloc_int_, LvalueRef<Const<Alloc_int_>>, LvalueRef<Const<Alloc_int_>>>
+    for Alloc_int_
+{
+    type EqualResult = bool;
+    unsafe fn equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<Alloc_int_>>,
+        b: LvalueRef<Const<Alloc_int_>>,
+    ) {
+        let a = (a.as_ptr() as *const Alloc_int_);
+        let b = (b.as_ptr() as *const Alloc_int_);
+        __return.write(
+            ({
+                let _a: *const Alloc_int_ = a;
+                operator_eq_3(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_equal(a: LvalueRef<Const<Alloc_int_>>, b: LvalueRef<Const<Alloc_int_>>) -> bool {
+        let a = (a.as_ptr() as *const Alloc_int_);
+        let b = (b.as_ptr() as *const Alloc_int_);
+        {
+            temporary!(__tmp_7: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_7 = ({
+                            let _a: *const Alloc_int_ = a;
+                            operator_eq_3(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_7))
+                });
+                __v
+            }
+        }
+    }
+}
+impl
+    Cpp17EqualityComparable<
+        p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
+        LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+        LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+    > for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
+{
+    type EqualResult = bool;
+    unsafe fn equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+        b: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+    ) {
+        let a = (a.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+        let b = (b.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+        __return.write(
+            ({
+                let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = a;
+                operator_eq_10(_arg0, b)
+            }),
+        );
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+        b: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+        let b = (b.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+        {
+            temporary!(__tmp_8: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_8 = ({
+                            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_  = a ;
+                            operator_eq_10(_arg0, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_8))
+                });
+                __v
+            }
+        }
+    }
+}
+impl
+    Cpp17EqualityComparable<
+        p91_move_assignment_empty_allocator_EmptyAlloc_int_,
+        LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+        LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+    > for p91_move_assignment_empty_allocator_EmptyAlloc_int_
+{
+    type EqualResult = bool;
+    unsafe fn equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+        b: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+    ) {
+        let a = (a.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+        let b = (b.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+        __return.write(
+            ({
+                let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = a;
+                operator_eq_13(_arg0, b)
+            }),
+        );
+    }
+    unsafe fn is_equal(
+        a: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+        b: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+        let b = (b.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+        {
+            temporary!(__tmp_9: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_9 = ({
+                            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ =
+                                a;
+                            operator_eq_13(_arg0, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_9))
+                });
+                __v
+            }
+        }
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const allocations_0);
     std::cell::LazyCell::force(&*&raw const deallocations_1);
     std::cell::LazyCell::force(&*&raw const next_id_2);
     std::cell::LazyCell::force(&*&raw const always_equal_allocations_9);
-    std::cell::LazyCell::force(&*&raw const empty_allocations_11);
+    std::cell::LazyCell::force(&*&raw const empty_allocations_12);
 }

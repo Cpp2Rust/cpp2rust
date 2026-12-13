@@ -85,7 +85,13 @@ pub fn operator_eq_4(
 ) -> bool {
     return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
 }
-pub fn test_5() {
+pub fn operator_eq_5(
+    a : Ptr< Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >,
+    b : Ptr< Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >,
+) -> bool {
+    return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
+}
+pub fn test_6() {
     next_id_2.with(|rc| *rc.borrow_mut() = 1);
     {
         object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
@@ -122,7 +128,7 @@ pub fn test_5() {
         }) == 1)
     );
 }
-pub fn test_6() {
+pub fn test_7() {
     next_id_2.with(|rc| *rc.borrow_mut() = 2);
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
     CxxVector::push_back_rvalue(
@@ -145,7 +151,7 @@ pub fn test_6() {
         }) == 0)
     );
 }
-pub fn test_7() {
+pub fn test_8() {
     next_id_2.with(|rc| *rc.borrow_mut() = 4);
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
     CxxVector::push_back_rvalue(
@@ -181,7 +187,7 @@ pub fn test_7() {
         }) == 0)
     );
 }
-pub fn test_8() {
+pub fn test_9() {
     next_id_2.with(|rc| *rc.borrow_mut() = 6);
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     CxxVector::push_back_rvalue(
@@ -225,7 +231,7 @@ pub fn test_8() {
         }) == 3)
     );
 }
-pub fn test_9() {
+pub fn test_10() {
     next_id_2.with(|rc| *rc.borrow_mut() = 8);
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     CxxVector::push_back_rvalue(
@@ -269,7 +275,7 @@ pub fn test_9() {
         }) == 2)
     );
 }
-pub fn test_10() {
+pub fn test_11() {
     next_id_2.with(|rc| *rc.borrow_mut() = 10);
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     CxxVector::push_back_rvalue(
@@ -316,7 +322,7 @@ pub fn test_10() {
         }) == 2)
     );
 }
-pub fn test_11() {
+pub fn test_12() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -389,7 +395,7 @@ pub fn test_11() {
         .bind_lvalue_const()
     ));
 }
-pub fn test_12() {
+pub fn test_13() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -422,7 +428,6 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_5() });
     ({ test_6() });
     ({ test_7() });
     ({ test_8() });
@@ -430,8 +435,18 @@ fn main_0() -> i32 {
     ({ test_10() });
     ({ test_11() });
     ({ test_12() });
+    ({ test_13() });
     return 0;
 }
+impl Cpp17EqualityComparable<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ , LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) { let a = a.as_pointer(); let b = b.as_pointer(); __return .write ( ( { operator_eq_3 ( (a ).clone() , (b ).clone() , ) } ) ) ;
+} fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) -> bool { let a = a.as_pointer(); let b = b.as_pointer(); { temporary!(__tmp_4: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __v: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { temporary!(__tmp_4 = Rc::new(RefCell::new(( { operator_eq_3 ( (a ).clone() , (b ).clone() , ) } ) ))); <bool  as ConvertibleTo<_>>::convert ( __v.as_pointer() , RvalueRef ::bind ( __tmp_4.as_pointer() , ) ) } ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } } } }
+impl Cpp17EqualityComparable<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ , LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) { let a = a.as_pointer(); let b = b.as_pointer(); __return .write ( ( { operator_eq_4 ( (a ).clone() , (b ).clone() , ) } ) ) ;
+} fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) -> bool { let a = a.as_pointer(); let b = b.as_pointer(); { temporary!(__tmp_5: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __v: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { temporary!(__tmp_5 = Rc::new(RefCell::new(( { operator_eq_4 ( (a ).clone() , (b ).clone() , ) } ) ))); <bool  as ConvertibleTo<_>>::convert ( __v.as_pointer() , RvalueRef ::bind ( __tmp_5.as_pointer() , ) ) } ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } } } }
+impl Cpp17EqualityComparable<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ , LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { type EqualResult = bool ; fn equal ( __return: Ptr< bool > , a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, ) { let a = a.as_pointer(); let b = b.as_pointer(); __return .write ( ( { operator_eq_5 ( (a ).clone() , (b ).clone() , ) } ) ) ;
+} fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, ) -> bool { let a = a.as_pointer(); let b = b.as_pointer(); { temporary!(__tmp_6: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __v: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { temporary!(__tmp_6 = Rc::new(RefCell::new(( { operator_eq_5 ( (a ).clone() , (b ).clone() , ) } ) ))); <bool  as ConvertibleTo<_>>::convert ( __v.as_pointer() , RvalueRef ::bind ( __tmp_6.as_pointer() , ) ) } ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } } } }
 pub fn __cpp2rust_init_globals() {
     let _ = allocations_0.with(|_| ());
     let _ = deallocations_1.with(|_| ());
