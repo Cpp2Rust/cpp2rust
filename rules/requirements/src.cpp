@@ -34,11 +34,14 @@ auto equal(L a, R b) -> EqualResult<Self, U, L, R> {
   return a == b;
 }
 
+namespace optional_clauses {
+// type EqualResult: BooleanTestable
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-bool is_equal(L a, R b) {
-  return ConvertibleTo::convert<EqualResult<Self, U, L, R>, bool>(a == b);
+void boolean_testable(L a, R b) {
+  ConvertibleTo::convert<EqualResult<Self, U, L, R>, bool>(a == b);
 }
+} // namespace optional_clauses
 } // namespace Cpp17EqualityComparable
 
 // [cmp.concept]
@@ -54,11 +57,14 @@ auto not_equal(L a, R b) -> NotEqualResult<Self, U, L, R> {
   return a != b;
 }
 
+namespace optional_clauses {
+// type NotEqualResult: BooleanTestable
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-bool is_not_equal(L a, R b) {
-  return ConvertibleTo::convert<NotEqualResult<Self, U, L, R>, bool>(a != b);
+void boolean_testable(L a, R b) {
+  ConvertibleTo::convert<NotEqualResult<Self, U, L, R>, bool>(a != b);
 }
+} // namespace optional_clauses
 } // namespace NotEqualComparable
 
 // [utility.arg.requirements] Table 29
@@ -74,11 +80,14 @@ auto less(L a, R b) -> Result<Self, U, L, R> {
   return a < b;
 }
 
+namespace optional_clauses {
+// type Result: BooleanTestable
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-bool is_less(L a, R b) {
-  return ConvertibleTo::convert<Result<Self, U, L, R>, bool>(a < b);
+void boolean_testable(L a, R b) {
+  ConvertibleTo::convert<Result<Self, U, L, R>, bool>(a < b);
 }
+} // namespace optional_clauses
 } // namespace LessThanComparable
 
 // [cmp.concept]
@@ -94,11 +103,14 @@ auto greater(L a, R b) -> GreaterResult<Self, U, L, R> {
   return a > b;
 }
 
+namespace optional_clauses {
+// type GreaterResult: BooleanTestable
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-bool is_greater(L a, R b) {
-  return ConvertibleTo::convert<GreaterResult<Self, U, L, R>, bool>(a > b);
+void boolean_testable(L a, R b) {
+  ConvertibleTo::convert<GreaterResult<Self, U, L, R>, bool>(a > b);
 }
+} // namespace optional_clauses
 } // namespace GreaterThanComparable
 
 // [cmp.concept]
@@ -114,11 +126,14 @@ auto less_equal(L a, R b) -> LessEqualResult<Self, U, L, R> {
   return a <= b;
 }
 
+namespace optional_clauses {
+// type LessEqualResult: BooleanTestable
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-bool is_less_equal(L a, R b) {
-  return ConvertibleTo::convert<LessEqualResult<Self, U, L, R>, bool>(a <= b);
+void boolean_testable(L a, R b) {
+  ConvertibleTo::convert<LessEqualResult<Self, U, L, R>, bool>(a <= b);
 }
+} // namespace optional_clauses
 } // namespace LessEqualComparable
 
 // [cmp.concept]
@@ -134,12 +149,14 @@ auto greater_equal(L a, R b) -> GreaterEqualResult<Self, U, L, R> {
   return a >= b;
 }
 
+namespace optional_clauses {
+// type GreaterEqualResult: BooleanTestable
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-bool is_greater_equal(L a, R b) {
-  return ConvertibleTo::convert<GreaterEqualResult<Self, U, L, R>, bool>(a >=
-                                                                         b);
+void boolean_testable(L a, R b) {
+  ConvertibleTo::convert<GreaterEqualResult<Self, U, L, R>, bool>(a >= b);
 }
+} // namespace optional_clauses
 } // namespace GreaterEqualComparable
 
 // [expr.unary.op]/1
@@ -643,13 +660,13 @@ template <class Self> void check(Self &&a) {
 // [concept.equalitycomparable]
 namespace WeaklyEqualityComparableWith {
 template <class Self, class U = Self> void check(Self &a, U &b) {
-  return (void)cpp2rust_requirements::Cpp17EqualityComparable::is_equal<
+  return (void)cpp2rust_requirements::Cpp17EqualityComparable::equal<
              Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::NotEqualComparable::is_not_equal<
+         (void)cpp2rust_requirements::NotEqualComparable::not_equal<
              Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::Cpp17EqualityComparable::is_equal<
+         (void)cpp2rust_requirements::Cpp17EqualityComparable::equal<
              U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::NotEqualComparable::is_not_equal<
+         (void)cpp2rust_requirements::NotEqualComparable::not_equal<
              U, Self, const U &, const Self &>(b, a);
 }
 } // namespace WeaklyEqualityComparableWith
@@ -672,21 +689,21 @@ template <class Self, class U> void check(Self &a, U &b) {
 // [cmp.concept]
 namespace PartiallyOrderedWith {
 template <class Self, class U = Self> void check(Self &a, U &b) {
-  return (void)cpp2rust_requirements::LessThanComparable::is_less<
+  return (void)cpp2rust_requirements::LessThanComparable::less<
              Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::GreaterThanComparable::is_greater<
+         (void)cpp2rust_requirements::GreaterThanComparable::greater<
              Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::LessEqualComparable::is_less_equal<
+         (void)cpp2rust_requirements::LessEqualComparable::less_equal<
              Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::GreaterEqualComparable::is_greater_equal<
+         (void)cpp2rust_requirements::GreaterEqualComparable::greater_equal<
              Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::LessThanComparable::is_less<
+         (void)cpp2rust_requirements::LessThanComparable::less<
              U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::GreaterThanComparable::is_greater<
+         (void)cpp2rust_requirements::GreaterThanComparable::greater<
              U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::LessEqualComparable::is_less_equal<
+         (void)cpp2rust_requirements::LessEqualComparable::less_equal<
              U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::GreaterEqualComparable::is_greater_equal<
+         (void)cpp2rust_requirements::GreaterEqualComparable::greater_equal<
              U, Self, const U &, const Self &>(b, a);
 }
 } // namespace PartiallyOrderedWith

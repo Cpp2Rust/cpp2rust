@@ -33,7 +33,7 @@ void synth_three_way(const Self &a, const Self &b) {
 template <class Self>
   requires(!std::three_way_comparable<Self>)
 void synth_three_way(const Self &a, const Self &b) {
-  LessThanComparable::is_less<Self, Self, const Self &, const Self &>(a, b);
+  LessThanComparable::less<Self, Self, const Self &, const Self &>(a, b);
 }
 } // namespace optional_clauses
 } // namespace IsThreeWayComparable
