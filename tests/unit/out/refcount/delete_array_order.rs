@@ -49,10 +49,12 @@ fn main_0() -> i32 {
     ]));
     {
         let __p = a;
-        for __i in (0..__p.len()).rev() {
-            Destructible::destroy(__p.offset(__i as isize));
+        if !__p.is_null() {
+            for __i in (0..__p.len()).rev() {
+                Destructible::destroy(__p.offset(__i as isize));
+            }
+            __p.delete();
         }
-        __p.delete();
     };
     printf!(b"\n");
     return 0;

@@ -22,8 +22,10 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let mut n: usize = CxxInitializerList::size(((bytes).clone()).bind_lvalue_const());
     {
         let __p = buf;
-        Destructible::destroy(__p.clone());
-        __p.delete();
+        if !__p.is_null() {
+            Destructible::destroy(__p.clone());
+            __p.delete();
+        }
     };
     return n;
 }
