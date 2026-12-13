@@ -634,10 +634,13 @@ unsafe fn main_0() -> i32 {
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
                     {
-                        'loop_: for __begin3 in
-                            Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
-                        {
-                            let mut k: i32 = (*(*__begin3));
+                        let mut __begin3: *const i32 = keys.as_ptr();
+                        let mut __end3: *const i32 = keys.as_ptr().offset((6_i64) as isize);
+                        'loop_: for _ in Iterator::new(
+                            (&mut __begin3).bind_lvalue(),
+                            (&mut __end3).bind_lvalue_const(),
+                        ) {
+                            let mut k: i32 = (*__begin3);
                             (*values.subscript(&k, || 0_i32)) = 42;
                         }
                     }
@@ -719,10 +722,13 @@ unsafe fn main_0() -> i32 {
                         && (((r5.1) as i32) == (!(hit != 0) as i32))
                 );
                 {
-                    'loop_: for __begin2 in
-                        Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
-                    {
-                        let mut k: i32 = (*(*__begin2));
+                    let mut __begin2: *const i32 = keys.as_ptr();
+                    let mut __end2: *const i32 = keys.as_ptr().offset((6_i64) as isize);
+                    'loop_: for _ in Iterator::new(
+                        (&mut __begin2).bind_lvalue(),
+                        (&mut __end2).bind_lvalue_const(),
+                    ) {
+                        let mut k: i32 = (*__begin2);
                         assert!(
                             ((*values.subscript(&k, || 0_i32))
                                 == (if (hit != 0) {
@@ -753,11 +759,14 @@ unsafe fn main_0() -> i32 {
                             let keys: [i32; 3] = [0, 1, 2];
                             if (hit != 0) {
                                 {
-                                    'loop_: for __begin4 in Iterator::new(
-                                        keys.as_ptr(),
-                                        keys.as_ptr().offset((3_i64) as isize),
+                                    let mut __begin4: *const i32 = keys.as_ptr();
+                                    let mut __end4: *const i32 =
+                                        keys.as_ptr().offset((3_i64) as isize);
+                                    'loop_: for _ in Iterator::new(
+                                        (&mut __begin4).bind_lvalue(),
+                                        (&mut __end4).bind_lvalue_const(),
                                     ) {
-                                        let mut k: i32 = (*(*__begin4));
+                                        let mut k: i32 = (*__begin4);
                                         (*selected
                                             .subscript(&k, || <Item>::default_constructed()))
                                         .value = 42;
@@ -946,10 +955,13 @@ unsafe fn main_0() -> i32 {
                 let keys: [i32; 3] = [0, 1, 2];
                 if (hit != 0) {
                     {
-                        'loop_: for __begin3 in
-                            Iterator::new(keys.as_ptr(), keys.as_ptr().offset((3_i64) as isize))
-                        {
-                            let mut k: i32 = (*(*__begin3));
+                        let mut __begin3: *const i32 = keys.as_ptr();
+                        let mut __end3: *const i32 = keys.as_ptr().offset((3_i64) as isize);
+                        'loop_: for _ in Iterator::new(
+                            (&mut __begin3).bind_lvalue(),
+                            (&mut __end3).bind_lvalue_const(),
+                        ) {
+                            let mut k: i32 = (*__begin3);
                             (*values.subscript(&k, || 0_i32)) = 42;
                         }
                     }
@@ -1135,10 +1147,13 @@ unsafe fn main_0() -> i32 {
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
                     {
-                        'loop_: for __begin3 in
-                            Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
-                        {
-                            let mut k: i32 = (*(*__begin3));
+                        let mut __begin3: *const i32 = keys.as_ptr();
+                        let mut __end3: *const i32 = keys.as_ptr().offset((6_i64) as isize);
+                        'loop_: for _ in Iterator::new(
+                            (&mut __begin3).bind_lvalue(),
+                            (&mut __end3).bind_lvalue_const(),
+                        ) {
+                            let mut k: i32 = (*__begin3);
                             (*values.subscript(&k, || 0_i32)) = 42;
                         }
                     }
@@ -1271,10 +1286,13 @@ unsafe fn main_0() -> i32 {
                         && (((indirect.1) as i32) == (!(hit != 0) as i32))
                 );
                 {
-                    'loop_: for __begin2 in
-                        Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
-                    {
-                        let mut k: i32 = (*(*__begin2));
+                    let mut __begin2: *const i32 = keys.as_ptr();
+                    let mut __end2: *const i32 = keys.as_ptr().offset((6_i64) as isize);
+                    'loop_: for _ in Iterator::new(
+                        (&mut __begin2).bind_lvalue(),
+                        (&mut __end2).bind_lvalue_const(),
+                    ) {
+                        let mut k: i32 = (*__begin2);
                         assert!(
                             ((*values.subscript(&k, || 0_i32))
                                 == (if (hit != 0) {

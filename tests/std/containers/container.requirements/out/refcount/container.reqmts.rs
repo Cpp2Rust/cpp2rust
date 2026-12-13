@@ -340,9 +340,9 @@ pub fn test_12() {
         assert!(
             ((Indirection::indirection(
                 (temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxVector::begin_const(
-                        (v.as_pointer()).bind_lvalue_const()
-                    )))
+                    __tmp_0,
+                    (__tmp_0.as_pointer())
+                        .write(CxxVector::begin_const((v.as_pointer()).bind_lvalue_const()))
                 ))
                 .bind_lvalue_const()
             )
@@ -354,43 +354,53 @@ pub fn test_12() {
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(__tmp_1, {
                 let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
                 Addition::addition(
                     (__tmp_1.as_pointer()),
                     (temporary!(
-                        __tmp_2 = Rc::new(RefCell::new(CxxVector::begin_const(
-                            (v.as_pointer()).bind_lvalue_const()
-                        )))
+                        __tmp_2,
+                        (__tmp_2.as_pointer())
+                            .write(CxxVector::begin_const((v.as_pointer()).bind_lvalue_const()))
                     ))
                     .bind_lvalue_const(),
                     __n.as_pointer().bind_lvalue_const(),
                 )
             }))
             .bind_lvalue_const(),
-            ((Rc::new(RefCell::new(CxxVector::end_const(
-                (v.as_pointer()).bind_lvalue_const()
-            ))))
-            .as_pointer())
+            (temporary!(
+                __tmp_3,
+                (__tmp_3.as_pointer())
+                    .write(CxxVector::end_const((v.as_pointer()).bind_lvalue_const()))
+            ))
             .bind_lvalue_const()
         ))
     };
     object!(empty, (CxxVector<i32>), |empty| {
         DefaultConstructible::default_constructor((empty.clone()))
     });
-    assert!(Cpp17EqualityComparable::is_equal(
-        ((Rc::new(RefCell::new(CxxVector::begin_const(
-            (empty.as_pointer()).bind_lvalue_const()
-        ))))
-        .as_pointer())
-        .bind_lvalue_const(),
-        ((Rc::new(RefCell::new(CxxVector::end_const(
-            (empty.as_pointer()).bind_lvalue_const()
-        ))))
-        .as_pointer())
-        .bind_lvalue_const()
-    ));
+    {
+        temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(
+                __tmp_4,
+                (__tmp_4.as_pointer()).write(CxxVector::begin_const(
+                    (empty.as_pointer()).bind_lvalue_const()
+                ))
+            ))
+            .bind_lvalue_const(),
+            (temporary!(
+                __tmp_5,
+                (__tmp_5.as_pointer()).write(CxxVector::end_const(
+                    (empty.as_pointer()).bind_lvalue_const()
+                ))
+            ))
+            .bind_lvalue_const()
+        ))
+    };
 }
 pub fn test_13() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
@@ -407,13 +417,13 @@ pub fn test_13() {
             >= CxxVector::size((v.as_pointer()).bind_lvalue_const()))
     );
     {
-        temporary!(__tmp_3: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (CxxVector::max_size((v.as_pointer()).bind_lvalue_const())
                 == CxxVector::max_size(
                     (temporary!(
-                        __tmp_3,
-                        DefaultConstructible::default_constructor((__tmp_3.as_pointer()))
+                        __tmp_6,
+                        DefaultConstructible::default_constructor((__tmp_6.as_pointer()))
                     ))
                     .bind_lvalue_const()
                 ))

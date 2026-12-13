@@ -1,8 +1,6 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::cell::RefCell;
-
 use std::rc::Rc;
 
 use crate::{
@@ -270,11 +268,8 @@ macro_rules! step_operators {
                 LvalueRef::bind(this)
             },
             $postfix_fn = |__return, this| -> Self {
-                __return.write(this.with_mut(|$it: &mut Self| {
-                    let old = $it.clone();
-                    $step;
-                    old
-                }));
+                <Self as CopyConstructible>::copy_constructor(__return, LvalueRef::bind(this.clone()));
+                this.with_mut(|$it: &mut Self| $step);
             },
         );
     };
@@ -296,10 +291,14 @@ macro_rules! step_operators_unsafe {
                 LvalueRefUnsafe::bind(this)
             },
             $postfix_fn = |__return, this| -> Self {
+                unsafe {
+                    <Self as CopyConstructibleUnsafe>::copy_constructor(
+                        __return,
+                        LvalueRefUnsafe::bind(this),
+                    );
+                }
                 let $it: &mut Self = unsafe { &mut *this };
-                let old = $it.clone();
                 $step;
-                unsafe { __return.write(old) };
             },
         );
     };
@@ -334,6 +333,95 @@ macro_rules! bidirectional_operators_unsafe {
     };
 }
 
+// The copy and move operations of an iterator copy the position it holds,
+// whose copy is $copy; the destructor does nothing.
+macro_rules! iterator_copy_move {
+    ($ty:ty, |$src:ident| $copy:expr) => {
+        impl<T: 'static> crate::Constructor<(LvalueRef<Const<Self>>,)> for $ty {
+            fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
+                this.write(src.as_pointer().with(|$src: &Self| $copy));
+            }
+        }
+
+        impl<T: 'static> crate::Constructor<(crate::RvalueRef<Self>,)> for $ty {
+            fn constructor(this: Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
+                this.write(src.as_pointer().with(|$src: &Self| $copy));
+            }
+        }
+
+        impl<T: 'static> CopyAssignable for $ty {
+            fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+                let value = src.as_pointer().with(|$src: &Self| $copy);
+                this.with_mut(|dst| *dst = value);
+                this
+            }
+        }
+
+        impl<T: 'static> crate::MoveAssignable for $ty {
+            fn move_assign(this: Ptr<Self>, src: crate::RvalueRef<Self>) -> Ptr<Self> {
+                let value = src.as_pointer().with(|$src: &Self| $copy);
+                this.with_mut(|dst| *dst = value);
+                this
+            }
+        }
+
+        impl<T: 'static> Swappable for $ty {
+            fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+                this.as_pointer()
+                    .swap_with(&other.as_pointer(), |p| p.with(|$src: &Self| $copy));
+            }
+        }
+
+        impl<T> Destructible for $ty {
+            fn destroy(_this: Ptr<Self>) {}
+        }
+    };
+}
+
+macro_rules! iterator_copy_move_unsafe {
+    ($ty:ty, |$src:ident| $copy:expr) => {
+        impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $ty {
+            unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
+                let $src: &Self = unsafe { &*src.as_const_ptr() };
+                unsafe { std::ptr::write(this, $copy) }
+            }
+        }
+
+        impl<T> crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<Self>,)> for $ty {
+            unsafe fn constructor(this: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
+                let $src: &Self = unsafe { &*src.as_ptr() };
+                unsafe { std::ptr::write(this, $copy) }
+            }
+        }
+
+        impl<T> CopyAssignableUnsafe for $ty {
+            unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+                let $src: &Self = unsafe { &*src.as_const_ptr() };
+                unsafe { *this = $copy };
+                this
+            }
+        }
+
+        impl<T> crate::MoveAssignableUnsafe for $ty {
+            unsafe fn move_assign(this: *mut Self, src: crate::RvalueRefUnsafe<Self>) -> *mut Self {
+                let $src: &Self = unsafe { &*src.as_ptr() };
+                unsafe { *this = $copy };
+                this
+            }
+        }
+
+        impl<T> SwappableUnsafe for $ty {
+            unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
+                unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
+            }
+        }
+
+        impl<T> DestructibleUnsafe for $ty {
+            unsafe fn destroy(_this: *mut Self) {}
+        }
+    };
+}
+
 pub enum BidirectionalIterator<T> {
     Map(Value<MapNode<T>>),
 }
@@ -356,13 +444,9 @@ impl<T: 'static> crate::Constructor<()> for BidirectionalIterator<T> {
     }
 }
 
-impl<T> Clone for BidirectionalIterator<T> {
-    fn clone(&self) -> Self {
-        match self {
-            Self::Map(node) => Self::Map(node.clone()),
-        }
-    }
-}
+iterator_copy_move!(BidirectionalIterator<T>, |it| match it {
+    BidirectionalIterator::Map(node) => BidirectionalIterator::Map(node.clone()),
+});
 
 impl<T: 'static> ByteRepr for BidirectionalIterator<T> {}
 
@@ -422,13 +506,9 @@ impl<T> crate::ZeroInitializationUnsafe for BidirectionalIteratorUnsafe<T> {
     }
 }
 
-impl<T> Clone for BidirectionalIteratorUnsafe<T> {
-    fn clone(&self) -> Self {
-        match self {
-            Self::Map(node) => Self::Map(*node),
-        }
-    }
-}
+iterator_copy_move_unsafe!(BidirectionalIteratorUnsafe<T>, |it| match it {
+    BidirectionalIteratorUnsafe::Map(node) => BidirectionalIteratorUnsafe::Map(*node),
+});
 
 iterator_traits!(
     <T: ZeroInitializationUnsafe> BidirectionalIteratorUnsafe<T>,
@@ -500,14 +580,6 @@ macro_rules! random_access_iterator {
             }
         }
 
-        impl<T> Clone for $name<T> {
-            fn clone(&self) -> Self {
-                match self {
-                    Self::Vec(p) => Self::Vec(p.clone()),
-                }
-            }
-        }
-
         impl<T: 'static> ByteRepr for $name<T> {}
 
         impl<T> $name<T> {
@@ -540,6 +612,10 @@ random_access_iterator!(
     |a: &Ptr<T>, b: &Ptr<T>| a.get_offset() as isize - b.get_offset() as isize
 );
 
+iterator_copy_move!(RandomAccessIterator<T>, |it| match it {
+    RandomAccessIterator::Vec(p) => RandomAccessIterator::Vec(p.clone()),
+});
+
 impl<T> RandomAccessIterator<T> {
     pub fn index(&self) -> usize {
         match self {
@@ -555,6 +631,10 @@ random_access_iterator!(
     |p: &*mut T, n: isize| p.wrapping_offset(n),
     |a: &*mut T, b: &*mut T| unsafe { a.offset_from(*b) }
 );
+
+iterator_copy_move_unsafe!(RandomAccessIteratorUnsafe<T>, |it| match it {
+    RandomAccessIteratorUnsafe::Vec(p) => RandomAccessIteratorUnsafe::Vec(*p),
+});
 
 iterator_traits!(
     <T: ByteRepr> RandomAccessIterator<T>,
@@ -647,11 +727,6 @@ crate::operators_unsafe!(
     },
 );
 
-crate::constructor::impl_trivial_copy_move!(
-    <T> BidirectionalIterator<T>, <T> RandomAccessIterator<T>,
-    <T> BidirectionalIteratorUnsafe<T>, <T> RandomAccessIteratorUnsafe<T>,
-);
-
 crate::operators!(
     <T: ByteRepr> RandomAccessIterator<T>,
     subtraction = |__return, this, rhs| -> isize {
@@ -726,17 +801,17 @@ crate::operators_unsafe!(
     },
 );
 
-pub struct Iterator<I: Destructible + ByteRepr, S: Destructible + ByteRepr = I> {
-    begin: Value<I>,
-    end: Value<S>,
+pub struct Iterator<I: ByteRepr, S: ByteRepr = I> {
+    begin: LvalueRef<I>,
+    end: LvalueRef<Const<S>>,
     started: bool,
 }
 
-impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Iterator<I, S> {
-    pub fn new(begin: I, end: S) -> Self {
+impl<I: ByteRepr, S: ByteRepr> Iterator<I, S> {
+    pub fn new(begin: LvalueRef<I>, end: LvalueRef<Const<S>>) -> Self {
         Self {
-            begin: Rc::new(RefCell::new(begin)),
-            end: Rc::new(RefCell::new(end)),
+            begin,
+            end,
             started: false,
         }
     }
@@ -744,42 +819,33 @@ impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Iterator<I, S> {
 
 impl<I, S> std::iter::Iterator for Iterator<I, S>
 where
-    I: Destructible + PrefixIncrement + crate::NotEqualComparable<S>,
-    S: Destructible + ByteRepr,
+    I: PrefixIncrement + crate::NotEqualComparable<S> + ByteRepr,
+    S: ByteRepr,
 {
-    type Item = Ptr<I>;
+    type Item = ();
 
-    fn next(&mut self) -> Option<Ptr<I>> {
-        let begin = crate::AsPointer::<I>::as_pointer(&self.begin);
+    fn next(&mut self) -> Option<()> {
         if std::mem::replace(&mut self.started, true) {
-            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(begin.clone()));
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(self.begin.as_pointer()));
         }
-        let end = crate::AsPointer::<S>::as_pointer(&self.end);
         if !crate::NotEqualComparable::is_not_equal(
-            LvalueRef::<Const<I>>::bind(begin.clone()),
-            LvalueRef::<Const<S>>::bind(end),
+            LvalueRef::<Const<I>>::bind(self.begin.as_pointer()),
+            LvalueRef::<Const<S>>::bind(self.end.as_pointer()),
         ) {
             return None;
         }
-        Some(begin)
+        Some(())
     }
 }
 
-impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Drop for Iterator<I, S> {
-    fn drop(&mut self) {
-        Destructible::destroy(crate::AsPointer::<S>::as_pointer(&self.end));
-        Destructible::destroy(crate::AsPointer::<I>::as_pointer(&self.begin));
-    }
-}
-
-pub struct IteratorUnsafe<I: DestructibleUnsafe, S: DestructibleUnsafe = I> {
-    begin: I,
-    end: S,
+pub struct IteratorUnsafe<I, S = I> {
+    begin: LvalueRefUnsafe<I>,
+    end: LvalueRefUnsafe<Const<S>>,
     started: bool,
 }
 
-impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
-    pub fn new(begin: I, end: S) -> Self {
+impl<I, S> IteratorUnsafe<I, S> {
+    pub fn new(begin: LvalueRefUnsafe<I>, end: LvalueRefUnsafe<Const<S>>) -> Self {
         Self {
             begin,
             end,
@@ -790,34 +856,24 @@ impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
 
 impl<I, S> std::iter::Iterator for IteratorUnsafe<I, S>
 where
-    I: DestructibleUnsafe + PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
-    S: DestructibleUnsafe + crate::ZeroInitializationUnsafe,
+    I: PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
+    S: crate::ZeroInitializationUnsafe,
 {
-    type Item = *mut I;
+    type Item = ();
 
-    fn next(&mut self) -> Option<*mut I> {
-        let begin = &raw mut self.begin;
+    fn next(&mut self) -> Option<()> {
         unsafe {
             if std::mem::replace(&mut self.started, true) {
-                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(begin));
+                PrefixIncrementUnsafe::prefix_increment(self.begin);
             }
             if !crate::NotEqualComparableUnsafe::is_not_equal(
-                LvalueRefUnsafe::<Const<I>>::bind(begin),
-                LvalueRefUnsafe::<Const<S>>::bind(&raw const self.end),
+                LvalueRefUnsafe::<Const<I>>::bind(self.begin.as_ptr()),
+                self.end,
             ) {
                 return None;
             }
         }
-        Some(begin)
-    }
-}
-
-impl<I: DestructibleUnsafe, S: DestructibleUnsafe> Drop for IteratorUnsafe<I, S> {
-    fn drop(&mut self) {
-        unsafe {
-            DestructibleUnsafe::destroy(&raw mut self.end);
-            DestructibleUnsafe::destroy(&raw mut self.begin);
-        }
+        Some(())
     }
 }
 

@@ -15,19 +15,30 @@ pub unsafe fn test_0() {
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
-    CxxVector::insert_rvalue(
-        (&mut pairs).bind_lvalue(),
+    {
+        temporary!(__tmp_1: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<(Option<Box<i32>>, i32)> =
                 ZeroInitialization::zero_init();
-            CopyConstructible::copy_constructor(
-                (&raw mut __v),
-                (&mut (CxxVector::end((&mut pairs).bind_lvalue()))).bind_lvalue_const(),
-            );
-            __v
-        },
-        (&mut source).bind_rvalue(),
-    );
+            (&raw mut __v).write(CxxVector::insert_rvalue(
+                (&mut pairs).bind_lvalue(),
+                (temporary!(
+                    __tmp_0,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_0),
+                        (temporary!(
+                            __tmp_1,
+                            (&raw mut __tmp_1).write(CxxVector::end((&mut pairs).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const()
+                    )
+                ))
+                .bind_parameter_object(),
+                (&mut source).bind_rvalue(),
+            ));
+        }
+    };
     assert!(
         ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
             .0

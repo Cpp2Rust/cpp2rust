@@ -37,20 +37,26 @@ unsafe fn main_0() -> i32 {
         },
     ];
     {
-        'loop_: for __begin1 in
-            Iterator::new(arr.as_mut_ptr(), arr.as_mut_ptr().offset((3_i64) as isize))
-        {
-            let __decomp_0: *mut Pair = &mut (*(*__begin1));
+        let mut __begin1: *mut Pair = arr.as_mut_ptr();
+        let mut __end1: *mut Pair = arr.as_mut_ptr().offset((3_i64) as isize);
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let __decomp_0: *mut Pair = &mut (*__begin1);
             (*__decomp_0).first += (*__decomp_0).second;
         }
     }
     assert!(((arr[(0) as usize].first) == (3)));
     assert!(((arr[(2) as usize].first) == (11)));
     {
-        'loop_: for __begin1 in
-            Iterator::new(arr.as_mut_ptr(), arr.as_mut_ptr().offset((3_i64) as isize))
-        {
-            let mut __decomp_1: Pair = (*(*__begin1));
+        let mut __begin1: *mut Pair = arr.as_mut_ptr();
+        let mut __end1: *mut Pair = arr.as_mut_ptr().offset((3_i64) as isize);
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let mut __decomp_1: Pair = (*__begin1);
             __decomp_1.first = 0;
             __decomp_1.second = 0;
         }
@@ -59,10 +65,13 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(1) as usize].second) == (4)));
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in
-            Iterator::new(arr.as_mut_ptr(), arr.as_mut_ptr().offset((3_i64) as isize))
-        {
-            let __decomp_2: *const Pair = &(*(*__begin1));
+        let mut __begin1: *mut Pair = arr.as_mut_ptr();
+        let mut __end1: *mut Pair = arr.as_mut_ptr().offset((3_i64) as isize);
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let __decomp_2: *const Pair = &(*__begin1);
             sum += (((*__decomp_2).first) * ((*__decomp_2).second));
         }
     }

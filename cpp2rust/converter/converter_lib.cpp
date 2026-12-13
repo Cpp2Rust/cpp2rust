@@ -2234,34 +2234,9 @@ clang::QualType GetPassedParamType(const clang::ASTContext &ctx,
   return UsesReturnSlot(type) ? ctx.getLValueReferenceType(type) : type;
 }
 
-static bool IsRangeForImplicitVar(const clang::VarDecl *var) {
-  if (var->isCXXForRangeImplicitVar()) {
-    return true;
-  }
-  auto &ctx = var->getASTContext();
-  for (const auto &parent : ctx.getParents(*var)) {
-    auto *decl_stmt = parent.get<clang::DeclStmt>();
-    if (!decl_stmt) {
-      continue;
-    }
-    for (const auto &grandparent : ctx.getParents(*decl_stmt)) {
-      if (auto *range_for = grandparent.get<clang::CXXForRangeStmt>()) {
-        return range_for->getRangeStmt() == decl_stmt ||
-               range_for->getBeginStmt() == decl_stmt ||
-               range_for->getEndStmt() == decl_stmt;
-      }
-    }
-  }
-  return false;
-}
-
 clang::QualType GetConvertedVarType(const clang::ValueDecl *decl) {
   if (clang::isa<clang::ParmVarDecl>(decl)) {
     return GetPassedParamType(decl->getASTContext(), decl->getType());
-  }
-  if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
-      var && IsRangeForImplicitVar(var) && !var->getType()->isReferenceType()) {
-    return decl->getASTContext().getLValueReferenceType(var->getType());
   }
   return decl->getType();
 }

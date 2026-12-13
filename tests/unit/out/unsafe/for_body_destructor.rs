@@ -134,11 +134,13 @@ unsafe fn main_0() -> i32 {
                 }
                 let mut values: [i32; 2] = [1, 2];
                 {
-                    'loop_: for __begin2 in Iterator::new(
-                        values.as_mut_ptr(),
-                        values.as_mut_ptr().offset((2_i64) as isize),
+                    let mut __begin2: *mut i32 = values.as_mut_ptr();
+                    let mut __end2: *mut i32 = values.as_mut_ptr().offset((2_i64) as isize);
+                    'loop_: for _ in Iterator::new(
+                        (&mut __begin2).bind_lvalue(),
+                        (&mut __end2).bind_lvalue_const(),
                     ) {
-                        let mut value: i32 = (*(*__begin2));
+                        let mut value: i32 = (*__begin2);
                         let mut inner: Guard = Guard { digit: value };
                         let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
                             Destructible::destroy(__p)

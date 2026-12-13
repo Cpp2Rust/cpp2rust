@@ -24,12 +24,16 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut sum: i32 = 0;
     {
-        'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((&mut v).bind_lvalue()),
-            CxxVector::end((&mut v).bind_lvalue()),
+        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
+            .write(CxxVector::begin((&mut v).bind_lvalue())));
+        object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1)
+            .write(CxxVector::end((&mut v).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let mut elem: i32 =
-                (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             sum += elem;
         }
     }

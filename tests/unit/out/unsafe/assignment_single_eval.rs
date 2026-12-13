@@ -1865,7 +1865,8 @@ pub unsafe fn test_stable_containers_58() {
         (nested),
         (indirect),
     );
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
+    object!(it, (RandomAccessIterator<i32>), |it| (it)
+        .write(CxxVector::begin((&mut v).bind_lvalue())));
     let mut iterator_value: u32 = ((match (
         { 1_u32 },
         &mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()),
