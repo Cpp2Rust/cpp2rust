@@ -548,31 +548,6 @@ public:
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
 
-  void EmitOperatorTraits(const clang::CXXRecordDecl *decl);
-
-  void EmitOperators(std::span<const OperatorTrait *const> traits,
-                     const Operators &operators);
-
-  void EmitDeclaredOperators(const Operators &operators);
-
-  void EmitOperatorsHead(const Operators &operators);
-
-  std::string GetOperandAsString(const clang::VarDecl *operand, bool typed,
-                                 bool parameter_object);
-
-  const clang::VarDecl *
-  GetOperatorParameterObject(const clang::Expr *arg) const;
-
-  std::unordered_set<const clang::VarDecl *> operator_parameter_objects_;
-
-  void EmitComparison(const DeclaredOperator &op, bool typed);
-
-  void EmitOperator(const DeclaredOperator &op, bool typed);
-
-  std::string GetOperatorResultAsString(clang::QualType type);
-
-  void EmitOperatorBody(llvm::function_ref<void()> body);
-
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
   virtual void ConvertParamTyConstCast(clang::QualType param_type,

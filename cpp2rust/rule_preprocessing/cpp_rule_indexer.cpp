@@ -258,7 +258,8 @@ void AddRule(llvm::json::Object &rules, std::string key,
 
 bool IsRequirementsNamespace(const clang::Decl *decl) {
   auto ns = llvm::dyn_cast<clang::NamespaceDecl>(decl);
-  return ns && ns->getName() == "cpp2rust_requirements";
+  return ns && (ns->getName() == "cpp2rust_requirements" ||
+                ns->getName() == "cpp2rust_concepts");
 }
 
 void IndexRuleFile(clang::ASTContext &ctx, const std::string &dir_name,
@@ -503,7 +504,10 @@ void IndexRequirementFile(clang::ASTContext &ctx, const fs::path &src_path,
       RequirementUses uses(requirement);
       uses.TraverseDecl(requirement);
       llvm::json::Object entry{
-          {"text", text}, {"since", range.since}, {"uses", uses.Uses()}};
+          {"namespace", llvm::cast<clang::NamespaceDecl>(decl)->getName()},
+          {"text", text},
+          {"since", range.since},
+          {"uses", uses.Uses()}};
       if (range.until) {
         entry["until"] = range.until;
       }

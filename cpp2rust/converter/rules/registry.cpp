@@ -457,10 +457,11 @@ clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
   return iteratorElementType(ctx, GetGenericType(ctx, expr, iterator));
 }
 
-clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
-                                     llvm::StringRef trait) {
-  for (auto *requirements : ctx.getTranslationUnitDecl()->lookup(
-           &ctx.Idents.get("cpp2rust_requirements"))) {
+static clang::NamespaceDecl *GetNamespaceIn(clang::ASTContext &ctx,
+                                            llvm::StringRef outer,
+                                            llvm::StringRef trait) {
+  for (auto *requirements :
+       ctx.getTranslationUnitDecl()->lookup(&ctx.Idents.get(outer))) {
     auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(requirements);
     if (!ns) {
       continue;
@@ -474,7 +475,17 @@ clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
   return nullptr;
 }
 
-clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl) {
+clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
+                                     llvm::StringRef trait) {
+  return GetNamespaceIn(ctx, "cpp2rust_requirements", trait);
+}
+
+clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx, llvm::StringRef trait) {
+  return GetNamespaceIn(ctx, "cpp2rust_concepts", trait);
+}
+
+static clang::NamespaceDecl *GetEnclosingIn(const clang::Decl *decl,
+                                            llvm::StringRef outer) {
   for (auto *context = decl->getDeclContext(); context;
        context = context->getParent()) {
     auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(
@@ -483,12 +494,20 @@ clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl) {
       continue;
     }
     auto *parent = llvm::dyn_cast<clang::NamespaceDecl>(ns->getParent());
-    if (parent && parent->getName() == "cpp2rust_requirements" &&
+    if (parent && parent->getName() == outer &&
         parent->getParent()->isTranslationUnit()) {
       return ns;
     }
   }
   return nullptr;
+}
+
+clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl) {
+  return GetEnclosingIn(decl, "cpp2rust_requirements");
+}
+
+clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl) {
+  return GetEnclosingIn(decl, "cpp2rust_concepts");
 }
 
 std::vector<clang::QualType>

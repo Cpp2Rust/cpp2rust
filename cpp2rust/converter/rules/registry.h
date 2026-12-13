@@ -59,6 +59,10 @@ clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
 
 clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl);
 
+clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx, llvm::StringRef trait);
+
+clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl);
+
 std::vector<clang::QualType>
 GetRequirementTypes(const clang::FunctionDecl *method);
 

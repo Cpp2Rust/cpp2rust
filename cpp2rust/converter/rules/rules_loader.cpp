@@ -76,30 +76,8 @@ public:
         (decl->isStruct() || decl->isClass()) && !decl->isAbstract()) {
       DefineImplicitMembers(sema_, decl);
       InstantiateAllocatorMembers(sema_, decl);
-      const auto &operators = GetRecordOperators(sema_, decl);
-      TraverseOperators(operators.self);
-      for (const auto &other : operators.others) {
-        TraverseOperators(other.forward);
-        TraverseOperators(other.reverse);
-      }
     }
     return true;
-  }
-
-  void TraverseOperators(const Operators &operators) {
-    for (const auto *exprs : {&operators.exprs, &operators.tests}) {
-      for (const auto &[op, expr] : *exprs) {
-        if (expr) {
-          TraverseStmt(expr);
-        }
-      }
-    }
-    for (const auto &op : operators.declared) {
-      TraverseStmt(op.expr);
-      if (op.test) {
-        TraverseStmt(op.test);
-      }
-    }
   }
 
   bool VisitExpr(clang::Expr *expr) {
@@ -410,7 +388,7 @@ public:
       for (const auto &use : *entry.getArray("uses")) {
         Load(use.getAsString()->str());
       }
-      text_ += "namespace cpp2rust_requirements {\n" +
+      text_ += "namespace " + entry.getString("namespace")->str() + " {\n" +
                entry.getString("text")->str() + "}\n";
       names_.push_back(trait);
     }
@@ -511,6 +489,10 @@ public:
           InstantiateNested(requirement, callee);
           return;
         }
+        if (auto *concept_ns = RuleRegistry::GetEnclosingConcept(callee)) {
+          InstantiateNested(concept_ns, callee);
+          return;
+        }
       }
     }
     auto [rule, bindings] = RuleRegistry::Search(ctx_, expr);
@@ -520,24 +502,25 @@ public:
     expr_ = expr;
     for (unsigned i = 0; i < rule->generics.size(); ++i) {
       for (const auto &bound : rule->generics[i]) {
-        auto *requirement = Requirement(bound.trait_name);
-        if (!requirement) {
+        auto *requirement = RuleRegistry::GetRequirement(ctx_, bound.trait_name);
+        auto *concept_ns = RuleRegistry::GetConcept(ctx_, bound.trait_name);
+        if (!requirement && !concept_ns) {
           continue;
         }
         std::vector<clang::QualType> types{GenericType(i + 1)};
         for (const auto &arg : bound.types) {
           AppendTypes(arg, types);
         }
-        InstantiateAll(requirement, types);
+        for (auto *ns : {requirement, concept_ns}) {
+          if (ns) {
+            InstantiateAll(ns, types);
+          }
+        }
       }
     }
   }
 
 private:
-  clang::NamespaceDecl *Requirement(llvm::StringRef trait) {
-    return RuleRegistry::GetRequirement(ctx_, trait);
-  }
-
   void InstantiateAll(clang::NamespaceDecl *requirement,
                       llvm::ArrayRef<clang::QualType> types) {
     for (auto *decl : requirement->decls()) {
