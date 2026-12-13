@@ -163,10 +163,12 @@ crate::operators!(
     is_greater = |a, b| a.with(|a| b.with(|b| a.order_key() > b.order_key())),
     is_less_equal = |a, b| a.with(|a| b.with(|b| a.order_key() <= b.order_key())),
     is_greater_equal = |a, b| a.with(|a| b.with(|b| a.order_key() >= b.order_key())),
-    three_way = |a, b| -> crate::StrongOrdering {
-        a.with(|a| b.with(|b| crate::StrongOrdering::from(a.order_key().cmp(&b.order_key()))))
+    three_way = |__return, a, b| -> crate::StrongOrdering {
+        __return.write(
+            a.with(|a| b.with(|b| crate::StrongOrdering::from(a.order_key().cmp(&b.order_key())))),
+        )
     },
-    logical_not = |a| -> bool { a.with(AnyPtr::is_null) },
+    logical_not = |__return, a| -> bool { __return.write(a.with(AnyPtr::is_null)) },
 );
 
 impl crate::Cpp17EqualityComparable for AnyPtr {

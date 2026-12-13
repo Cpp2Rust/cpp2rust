@@ -53,11 +53,15 @@ unsafe fn f4<'a, T1: CppIterator<T2>, T2>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) 
 unsafe fn f5<T1: CppIterator<T2>, T2>(
     a0: LvalueRef<Const<T1>>,
 ) -> <T1 as Indirection>::IndirectionResult {
-    Indirection::indirection(a0)
+    let mut __r: <T1 as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
+    Indirection::indirection(&raw mut __r, a0);
+    __r
 }
 
 unsafe fn f6<T1: CppIterator<T2>, T2>(a0: LvalueRef<T1>) -> *mut T1 {
-    PrefixIncrement::prefix_increment(a0).as_ptr()
+    let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
+    PrefixIncrement::prefix_increment(&raw mut __r, a0);
+    __r.as_ptr()
 }
 
 unsafe fn f7<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<T1>) {
@@ -67,7 +71,9 @@ unsafe fn f7<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<T1>) {
 unsafe fn f8<T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>, T2>(
     a0: LvalueRef<Const<T1>>,
 ) -> *mut T2 {
-    Indirection::indirection(a0).as_ptr()
+    let mut __r: <T1 as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
+    Indirection::indirection(&raw mut __r, a0);
+    __r.as_ptr()
 }
 
 unsafe fn f9<T1: CppInputIterator<T2>, T2>(
@@ -85,7 +91,9 @@ unsafe fn f10<T1: CppInputIterator<T2>, T2>(
 }
 
 unsafe fn f11<T1: CppBidirectionalIterator<T2>, T2>(a0: LvalueRef<T1>) -> *mut T1 {
-    PrefixDecrement::prefix_decrement(a0).as_ptr()
+    let mut __r: <T1 as PrefixDecrement>::PrefixDecrementResult = ZeroInitialization::zero_init();
+    PrefixDecrement::prefix_decrement(&raw mut __r, a0);
+    __r.as_ptr()
 }
 
 unsafe fn f12<T1: CppBidirectionalIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<T1>) {
@@ -93,11 +101,17 @@ unsafe fn f12<T1: CppBidirectionalIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<
 }
 
 unsafe fn f13<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<T1>, a1: isize) -> *mut T1 {
-    AdditionAssignment::addition_assignment(a0, (&a1).bind_lvalue_const()).as_ptr()
+    let mut __r: <T1 as AdditionAssignment<isize>>::AdditionAssignmentResult =
+        ZeroInitialization::zero_init();
+    AdditionAssignment::addition_assignment(&raw mut __r, a0, (&a1).bind_lvalue_const());
+    __r.as_ptr()
 }
 
 unsafe fn f14<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<T1>, a1: isize) -> *mut T1 {
-    SubtractionAssignment::subtraction_assignment(a0, (&a1).bind_lvalue_const()).as_ptr()
+    let mut __r: <T1 as SubtractionAssignment<isize>>::SubtractionAssignmentResult =
+        ZeroInitialization::zero_init();
+    SubtractionAssignment::subtraction_assignment(&raw mut __r, a0, (&a1).bind_lvalue_const());
+    __r.as_ptr()
 }
 
 unsafe fn f15<T1: CppRandomAccessIterator<T2>, T2>(
@@ -134,7 +148,9 @@ unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2>(
 }
 
 unsafe fn f19<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<Const<T1>>, a1: isize) -> *mut T2 {
-    Subscripting::subscripting(a0, (&a1).bind_lvalue_const()).as_ptr()
+    let mut __r: <T1 as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init();
+    Subscripting::subscripting(&raw mut __r, a0, (&a1).bind_lvalue_const());
+    __r.as_ptr()
 }
 
 unsafe fn f20<T1: CppRandomAccessIterator<T2>, T2>(
@@ -170,11 +186,15 @@ unsafe fn f24<T1, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<T2>>)
 }
 
 unsafe fn f25<T1: CppIterator<T2>, T2>(a0: RvalueRef<T1>) -> *mut T1 {
-    PrefixIncrement::prefix_increment(LvalueRef::<T1>::bind(a0.as_ptr())).as_ptr()
+    let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
+    PrefixIncrement::prefix_increment(&raw mut __r, LvalueRef::<T1>::bind(a0.as_ptr()));
+    __r.as_ptr()
 }
 
 unsafe fn f26<T1: CppBidirectionalIterator<T2>, T2>(a0: RvalueRef<T1>) -> *mut T1 {
-    PrefixDecrement::prefix_decrement(LvalueRef::<T1>::bind(a0.as_ptr())).as_ptr()
+    let mut __r: <T1 as PrefixDecrement>::PrefixDecrementResult = ZeroInitialization::zero_init();
+    PrefixDecrement::prefix_decrement(&raw mut __r, LvalueRef::<T1>::bind(a0.as_ptr()));
+    __r.as_ptr()
 }
 
 unsafe fn f27<

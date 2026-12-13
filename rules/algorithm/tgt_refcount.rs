@@ -18,10 +18,16 @@ fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr
     let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> Ptr<T2> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
-        Subscripting::subscripting(
-            __first.as_pointer().bind_lvalue_const(),
-            __index.as_pointer().bind_lvalue_const(),
-        )
+        ({
+            let __r: Value<<T1 as Subscripting<isize>>::SubscriptingResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Subscripting::subscripting(
+                __r.as_pointer(),
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            );
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        })
         .as_pointer()
     };
     let mut __order: Vec<isize> = (0..__n).collect();
@@ -49,11 +55,28 @@ fn f2<
         __last.as_pointer().bind_lvalue_const(),
     ) {
         T4::assign_from(
-            Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+            {
+                let __r: Value<<T2 as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(__r.as_pointer(), __out.as_pointer().bind_lvalue_const());
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            },
+            {
+                let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            },
         );
-        PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-        PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+        let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __first.as_pointer().bind_lvalue());
+        let __r: Value<<T2 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __out.as_pointer().bind_lvalue());
     }
     MoveConstructible::move_constructor(ret, __out.as_pointer().bind_rvalue());
 }
@@ -74,10 +97,17 @@ fn f3<
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) && !T3::is_equal(
-        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+        {
+            let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        },
         a2.clone().bind_lvalue_const(),
     ) {
-        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+        let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
     }
     MoveConstructible::move_constructor(ret, __it.as_pointer().bind_rvalue());
 }
@@ -97,10 +127,16 @@ where
     let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> Ptr<T3> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
-        Subscripting::subscripting(
-            __first.as_pointer().bind_lvalue_const(),
-            __index.as_pointer().bind_lvalue_const(),
-        )
+        ({
+            let __r: Value<<T1 as Subscripting<isize>>::SubscriptingResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Subscripting::subscripting(
+                __r.as_pointer(),
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            );
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        })
         .as_pointer()
     };
     let mut __order: Vec<isize> = (0..__n).collect();
@@ -140,21 +176,41 @@ fn f8<
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+        let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
         while NotEqualComparable::is_not_equal(
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
             if T2::is_less(
-                Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
-                Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                {
+                    let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Indirection::indirection(
+                        __r.as_pointer(),
+                        __best.as_pointer().bind_lvalue_const(),
+                    );
+                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                },
+                {
+                    let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Indirection::indirection(
+                        __r.as_pointer(),
+                        __it.as_pointer().bind_lvalue_const(),
+                    );
+                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                },
             ) {
                 CopyAssignable::copy_assign(
                     __best.as_pointer(),
                     __it.as_pointer().bind_lvalue_const(),
                 );
             }
-            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+            let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
         }
     }
     MoveConstructible::move_constructor(ret, __best.as_pointer().bind_rvalue());
@@ -186,24 +242,67 @@ fn f10<
             __this,
             __it.as_pointer().bind_lvalue_const()
         ));
-        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+        let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
         while NotEqualComparable::is_not_equal(
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
             if !T2::is_equal(
-                Indirection::indirection(__write.as_pointer().bind_lvalue_const()),
-                Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                {
+                    let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Indirection::indirection(
+                        __r.as_pointer(),
+                        __write.as_pointer().bind_lvalue_const(),
+                    );
+                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                },
+                {
+                    let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Indirection::indirection(
+                        __r.as_pointer(),
+                        __it.as_pointer().bind_lvalue_const(),
+                    );
+                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                },
             ) {
-                PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
+                let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __write.as_pointer().bind_lvalue(),
+                );
                 T2::assign_from(
-                    Indirection::indirection(__write.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __write.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __it.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
             }
-            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+            let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
         }
-        PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
+        let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __write.as_pointer().bind_lvalue());
         MoveConstructible::move_constructor(ret, __write.as_pointer().bind_rvalue());
     }
 }
@@ -224,10 +323,17 @@ fn f12<
         __last.as_pointer().bind_lvalue_const(),
     ) {
         T3::assign_from(
-            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+            {
+                let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            },
             a2.clone().bind_lvalue_const(),
         );
-        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+        let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
     }
 }
 
@@ -245,12 +351,17 @@ where
         let __c: Value<i8> = Rc::new(RefCell::new(0));
         <i8 as ConstructibleFrom<_>>::construct(
             __c.as_pointer(),
-            (Indirection::indirection(
-                __it.as_pointer().bind_lvalue_const(),
-            ),),
+            ({
+                let __r: Value<<T1 as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            },),
         );
         __bytes.push(__c.as_pointer().read() as u8);
-        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+        let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
     }
     a2.with(|__out| {
         let mut __out: &::std::fs::File = __out;
@@ -274,10 +385,16 @@ where
     let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> Ptr<T1> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
-        Subscripting::subscripting(
-            __first.as_pointer().bind_lvalue_const(),
-            __index.as_pointer().bind_lvalue_const(),
-        )
+        ({
+            let __r: Value<<Ptr<T1> as Subscripting<isize>>::SubscriptingResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Subscripting::subscripting(
+                __r.as_pointer(),
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            );
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        })
         .as_pointer()
     };
     let mut __order: Vec<isize> = (0..__n).collect();
@@ -329,10 +446,16 @@ fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
     let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> LvalueRef<T2> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
-        Subscripting::subscripting(
-            __first.as_pointer().bind_lvalue_const(),
-            __index.as_pointer().bind_lvalue_const(),
-        )
+        {
+            let __r: Value<<T1 as Subscripting<isize>>::SubscriptingResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Subscripting::subscripting(
+                __r.as_pointer(),
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            );
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        }
     };
     let __random = std::hash::RandomState::new();
     for __i in (1..__n).rev() {

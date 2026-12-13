@@ -888,8 +888,12 @@ where
 {
     type Category = SynthThreeWayResult<T>;
 
-    fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::Category {
-        Self::compare_three_way(a, b)
+    fn three_way(
+        __return: Ptr<Self::Category>,
+        a: LvalueRef<Const<Self>>,
+        b: LvalueRef<Const<Self>>,
+    ) {
+        __return.write(Self::compare_three_way(a, b));
     }
 }
 
@@ -2259,10 +2263,11 @@ where
     type Category = SynthThreeWayResultUnsafe<T>;
 
     unsafe fn three_way(
+        __return: *mut Self::Category,
         a: LvalueRefUnsafe<Const<Self>>,
         b: LvalueRefUnsafe<Const<Self>>,
-    ) -> Self::Category {
-        unsafe { Self::compare_three_way(a, b) }
+    ) {
+        unsafe { __return.write(Self::compare_three_way(a, b)) }
     }
 }
 
@@ -2593,13 +2598,21 @@ impl<
             LvalueRef::bind(it.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         ) {
-            let mut from = Some(Indirection::indirection(LvalueRef::<Const<I>>::bind(
-                it.as_pointer(),
-            )));
+            let __r: Value<<I as Indirection>::IndirectionResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection(
+                __r.as_pointer(),
+                LvalueRef::<Const<I>>::bind(it.as_pointer()),
+            );
+            let mut from = Some(RefCell::replace(&__r, ZeroInitialization::zero_init()));
             CxxVector::<T, A>::append_with(LvalueRef::bind(this.clone()), 1, |dst| {
                 T::construct(dst, (from.take().unwrap(),))
             });
-            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
+            let __r: Value<LvalueRef<I>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PrefixIncrement::prefix_increment(
+                __r.as_pointer(),
+                LvalueRef::<I>::bind(it.as_pointer()),
+            );
         }
         let (start, len, _) = CxxVector::<T, A>::raw(LvalueRef::bind(this.clone()));
         let n = len - old_len;
@@ -2641,10 +2654,18 @@ impl<
             LvalueRef::bind(it.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         ) {
-            from.push(Indirection::indirection(LvalueRef::<Const<I>>::bind(
-                it.as_pointer(),
-            )));
-            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
+            let __r: Value<<I as Indirection>::IndirectionResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection(
+                __r.as_pointer(),
+                LvalueRef::<Const<I>>::bind(it.as_pointer()),
+            );
+            from.push(RefCell::replace(&__r, ZeroInitialization::zero_init()));
+            let __r: Value<LvalueRef<I>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PrefixIncrement::prefix_increment(
+                __r.as_pointer(),
+                LvalueRef::<I>::bind(it.as_pointer()),
+            );
         }
         let mut from = from.into_iter();
         CxxVector::<T, A>::insert_with(this, pos, from.len(), |dst| {
@@ -2680,13 +2701,21 @@ impl<
                 LvalueRefUnsafe::bind(&raw const it),
                 LvalueRefUnsafe::bind(&raw const last),
             ) {
-                let mut from = Some(IndirectionUnsafe::indirection(
+                let mut __r: <I as IndirectionUnsafe>::IndirectionResult =
+                    ZeroInitializationUnsafe::zero_init();
+                IndirectionUnsafe::indirection(
+                    &raw mut __r,
                     LvalueRefUnsafe::<Const<I>>::bind(&raw const it),
-                ));
+                );
+                let mut from = Some(__r);
                 CxxVectorUnsafe::<T, A>::append_with(LvalueRefUnsafe::bind(this), 1, |dst| {
                     T::construct(dst, (from.take().unwrap(),))
                 });
-                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
+                let mut __r: LvalueRefUnsafe<I> = ZeroInitializationUnsafe::zero_init();
+                PrefixIncrementUnsafe::prefix_increment(
+                    &raw mut __r,
+                    LvalueRefUnsafe::<I>::bind(&raw mut it),
+                );
             }
             let n = (*this).len - old_len;
             if pos == old_len || n == 0 {
@@ -2727,10 +2756,18 @@ impl<
                 LvalueRefUnsafe::bind(&raw const it),
                 LvalueRefUnsafe::bind(&raw const last),
             ) {
-                from.push(IndirectionUnsafe::indirection(
+                let mut __r: <I as IndirectionUnsafe>::IndirectionResult =
+                    ZeroInitializationUnsafe::zero_init();
+                IndirectionUnsafe::indirection(
+                    &raw mut __r,
                     LvalueRefUnsafe::<Const<I>>::bind(&raw const it),
-                ));
-                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
+                );
+                from.push(__r);
+                let mut __r: LvalueRefUnsafe<I> = ZeroInitializationUnsafe::zero_init();
+                PrefixIncrementUnsafe::prefix_increment(
+                    &raw mut __r,
+                    LvalueRefUnsafe::<I>::bind(&raw mut it),
+                );
             }
             let mut from = from.into_iter();
             CxxVectorUnsafe::<T, A>::insert_with(this, pos, from.len(), |dst| {

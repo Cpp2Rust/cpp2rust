@@ -14,7 +14,8 @@ use crate::{
     PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
     PrefixIncrement, PrefixIncrementUnsafe, Ptr, RemoveCvref, Subscripting, SubscriptingUnsafe,
     Subtraction, SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
-    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitializationUnsafe,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitialization,
+    ZeroInitializationUnsafe,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -23,7 +24,7 @@ pub trait CppIterator<T: ByteRepr>:
     + Destructible
     + Swappable
     + ByteRepr
-    + Indirection<IndirectionResult: RemoveCvref<Type = T>>
+    + Indirection<IndirectionResult: RemoveCvref<Type = T> + ZeroInitialization>
     + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
     + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -35,7 +36,7 @@ impl<I, T: ByteRepr> CppIterator<T> for I where
         + Destructible
         + Swappable
         + ByteRepr
-        + Indirection<IndirectionResult: RemoveCvref<Type = T>>
+        + Indirection<IndirectionResult: RemoveCvref<Type = T> + ZeroInitialization>
         + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
         + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -182,7 +183,7 @@ pub trait CppIteratorUnsafe<T>:
     + CopyAssignableUnsafe
     + DestructibleUnsafe
     + SwappableUnsafe
-    + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T>>
+    + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T> + ZeroInitializationUnsafe>
     + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
     + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
@@ -193,7 +194,7 @@ impl<I, T> CppIteratorUnsafe<T> for I where
         + CopyAssignableUnsafe
         + DestructibleUnsafe
         + SwappableUnsafe
-        + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T>>
+        + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T> + ZeroInitializationUnsafe>
         + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
         + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
@@ -265,9 +266,9 @@ macro_rules! step_operators {
     (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
         crate::operators!(
             <T: ByteRepr> $ty,
-            $prefix_fn = |this| -> LvalueRef<Self> {
+            $prefix_fn = |__return, this| -> LvalueRef<Self> {
                 this.with_mut(|$it: &mut Self| $step);
-                LvalueRef::bind(this)
+                __return.write(LvalueRef::bind(this));
             },
             $postfix_fn = |__return, this| -> Self {
                 __return.write(this.with_mut(|$it: &mut Self| {
@@ -290,10 +291,10 @@ macro_rules! step_operators_unsafe {
     (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
         crate::operators_unsafe!(
             <T> $ty,
-            $prefix_fn = |this| -> LvalueRefUnsafe<Self> {
+            $prefix_fn = |__return, this| -> LvalueRefUnsafe<Self> {
                 let $it: &mut Self = unsafe { &mut *this };
                 $step;
-                LvalueRefUnsafe::bind(this)
+                unsafe { __return.write(LvalueRefUnsafe::bind(this)) };
             },
             $postfix_fn = |__return, this| -> Self {
                 let $it: &mut Self = unsafe { &mut *this };
@@ -309,7 +310,9 @@ macro_rules! bidirectional_operators {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
         crate::operators!(
             <T: ByteRepr> $ty,
-            indirection = |this| -> LvalueRef<T> { LvalueRef::bind(this.with(|$it: &Self| $deref)) },
+            indirection = |__return, this| -> LvalueRef<T> {
+                __return.write(LvalueRef::bind(this.with(|$it: &Self| $deref)));
+            },
         );
 
         step_operators!(increment $ty, |$it| $next);
@@ -322,9 +325,9 @@ macro_rules! bidirectional_operators_unsafe {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
         crate::operators_unsafe!(
             <T> $ty,
-            indirection = |this| -> LvalueRefUnsafe<T> {
+            indirection = |__return, this| -> LvalueRefUnsafe<T> {
                 let $it: &Self = unsafe { &*this };
-                LvalueRefUnsafe::bind($deref)
+                unsafe { __return.write(LvalueRefUnsafe::bind($deref)) };
             },
         );
 
@@ -744,7 +747,9 @@ impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Iterator<I, S> {
 
 impl<I, S> std::iter::Iterator for Iterator<I, S>
 where
-    I: Destructible + PrefixIncrement + crate::NotEqualComparable<S>,
+    I: Destructible
+        + PrefixIncrement<PrefixIncrementResult: ZeroInitialization>
+        + crate::NotEqualComparable<S>,
     S: Destructible + ByteRepr,
 {
     type Item = Ptr<I>;
@@ -752,7 +757,12 @@ where
     fn next(&mut self) -> Option<Ptr<I>> {
         let begin = crate::AsPointer::<I>::as_pointer(&self.begin);
         if std::mem::replace(&mut self.started, true) {
-            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(begin.clone()));
+            let __r: Value<<I as PrefixIncrement>::PrefixIncrementResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PrefixIncrement::prefix_increment(
+                __r.as_pointer(),
+                LvalueRef::<I>::bind(begin.clone()),
+            );
         }
         let end = crate::AsPointer::<S>::as_pointer(&self.end);
         if !crate::NotEqualComparable::is_not_equal(
@@ -790,7 +800,9 @@ impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
 
 impl<I, S> std::iter::Iterator for IteratorUnsafe<I, S>
 where
-    I: DestructibleUnsafe + PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
+    I: DestructibleUnsafe
+        + PrefixIncrementUnsafe<PrefixIncrementResult: ZeroInitializationUnsafe>
+        + crate::NotEqualComparableUnsafe<S>,
     S: DestructibleUnsafe + crate::ZeroInitializationUnsafe,
 {
     type Item = *mut I;
@@ -799,7 +811,12 @@ where
         let begin = &raw mut self.begin;
         unsafe {
             if std::mem::replace(&mut self.started, true) {
-                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(begin));
+                let mut __r: <I as PrefixIncrementUnsafe>::PrefixIncrementResult =
+                    ZeroInitializationUnsafe::zero_init();
+                PrefixIncrementUnsafe::prefix_increment(
+                    &raw mut __r,
+                    LvalueRefUnsafe::<I>::bind(begin),
+                );
             }
             if !crate::NotEqualComparableUnsafe::is_not_equal(
                 LvalueRefUnsafe::<Const<I>>::bind(begin),

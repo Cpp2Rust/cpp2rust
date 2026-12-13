@@ -52,11 +52,17 @@ fn f4<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -
 fn f5<T1: CppIterator<T2>, T2: ByteRepr>(
     a0: LvalueRef<Const<T1>>,
 ) -> <T1 as Indirection>::IndirectionResult {
-    Indirection::indirection(a0)
+    let __r: Value<<T1 as Indirection>::IndirectionResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    Indirection::indirection(__r.as_pointer(), a0);
+    RefCell::replace(&__r, ZeroInitialization::zero_init())
 }
 
 fn f6<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr<T1> {
-    PrefixIncrement::prefix_increment(a0).as_pointer()
+    let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    PrefixIncrement::prefix_increment(__r.as_pointer(), a0);
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f7<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
@@ -66,7 +72,10 @@ fn f7<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
 fn f8<T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>, T2: ByteRepr>(
     a0: LvalueRef<Const<T1>>,
 ) -> Ptr<T2> {
-    Indirection::indirection(a0).as_pointer()
+    let __r: Value<<T1 as Indirection>::IndirectionResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    Indirection::indirection(__r.as_pointer(), a0);
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f9<T1: CppInputIterator<T2>, T2: ByteRepr>(
@@ -84,7 +93,10 @@ fn f10<T1: CppInputIterator<T2>, T2: ByteRepr>(
 }
 
 fn f11<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr<T1> {
-    PrefixDecrement::prefix_decrement(a0).as_pointer()
+    let __r: Value<<T1 as PrefixDecrement>::PrefixDecrementResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    PrefixDecrement::prefix_decrement(__r.as_pointer(), a0);
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f12<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
@@ -93,13 +105,26 @@ fn f12<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueR
 
 fn f13<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isize) -> Ptr<T1> {
     let __n: Value<isize> = Rc::new(RefCell::new(a1));
-    AdditionAssignment::addition_assignment(a0, __n.as_pointer().bind_lvalue_const()).as_pointer()
+    let __r: Value<<T1 as AdditionAssignment<isize>>::AdditionAssignmentResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    AdditionAssignment::addition_assignment(
+        __r.as_pointer(),
+        a0,
+        __n.as_pointer().bind_lvalue_const(),
+    );
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f14<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isize) -> Ptr<T1> {
     let __n: Value<isize> = Rc::new(RefCell::new(a1));
-    SubtractionAssignment::subtraction_assignment(a0, __n.as_pointer().bind_lvalue_const())
-        .as_pointer()
+    let __r: Value<<T1 as SubtractionAssignment<isize>>::SubtractionAssignmentResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    SubtractionAssignment::subtraction_assignment(
+        __r.as_pointer(),
+        a0,
+        __n.as_pointer().bind_lvalue_const(),
+    );
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f15<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
@@ -143,7 +168,10 @@ fn f19<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
     a1: isize,
 ) -> Ptr<T2> {
     let __n: Value<isize> = Rc::new(RefCell::new(a1));
-    Subscripting::subscripting(a0, __n.as_pointer().bind_lvalue_const()).as_pointer()
+    let __r: Value<<T1 as Subscripting<isize>>::SubscriptingResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    Subscripting::subscripting(__r.as_pointer(), a0, __n.as_pointer().bind_lvalue_const());
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f20<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
@@ -179,11 +207,17 @@ fn f24<T1, T2: CopyConstructible + ByteRepr>(ret: Ptr<T2>, a0: LvalueRef<Const<T
 }
 
 fn f25<T1: CppIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> Ptr<T1> {
-    PrefixIncrement::prefix_increment(LvalueRef::<T1>::bind(a0.as_pointer())).as_pointer()
+    let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    PrefixIncrement::prefix_increment(__r.as_pointer(), LvalueRef::<T1>::bind(a0.as_pointer()));
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f26<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> Ptr<T1> {
-    PrefixDecrement::prefix_decrement(LvalueRef::<T1>::bind(a0.as_pointer())).as_pointer()
+    let __r: Value<<T1 as PrefixDecrement>::PrefixDecrementResult> =
+        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    PrefixDecrement::prefix_decrement(__r.as_pointer(), LvalueRef::<T1>::bind(a0.as_pointer()));
+    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
 }
 
 fn f27<
