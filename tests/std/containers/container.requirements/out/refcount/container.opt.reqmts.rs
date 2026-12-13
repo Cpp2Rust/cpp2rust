@@ -104,12 +104,6 @@ impl p4_less_than_comparable_elements_Key {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
-operators!(
-    p4_less_than_comparable_elements_Key,
-    is_less = |__lhs, __rhs| {
-        ({ p4_less_than_comparable_elements_Key::operator_lt((__lhs).clone(), (__rhs).clone()) })
-    },
-);
 pub fn test_1() {
     object!(a, (CxxVector<p4_less_than_comparable_elements_Key>), |a| {
         Constructor::constructor(
@@ -225,46 +219,6 @@ impl p4_user_three_way_elements_Version {
         return ({ this.with(|__s| __s.major) } == { o.with(|__s| __s.major) });
     }
 }
-operators!(
-    p4_user_three_way_elements_Version,
-    is_equal = |__lhs, __rhs| {
-        ({ p4_user_three_way_elements_Version::operator_eq((__lhs).clone(), (__rhs).clone()) })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({ p4_user_three_way_elements_Version::operator_eq((__lhs).clone(), (__rhs).clone()) })
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({ p4_user_three_way_elements_Version::operator_cmp((__lhs).clone(), (__rhs).clone()) })
-    },
-);
 pub fn test_2() {
     object!(a, (CxxVector<p4_user_three_way_elements_Version>), |a| {
         Constructor::constructor(

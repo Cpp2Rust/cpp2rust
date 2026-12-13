@@ -26,8 +26,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v1).bind_lvalue()),
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
-            let mut x: i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                as *mut i32));
+            let mut x: i32 = (*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32));
             sum += (*x.prefix_inc());
         }
     }
@@ -36,8 +41,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v1).bind_lvalue()),
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
-            let x: i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                as *mut i32));
+            let x: i32 = (*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32));
             sum += x;
         }
     }
@@ -46,8 +56,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v1).bind_lvalue()),
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
-            let x: *mut i32 = &mut (*((Indirection::indirection((__begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let x: *mut i32 = &mut (*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32));
             (*x) += 10;
         }
     }
@@ -56,8 +71,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v1).bind_lvalue()),
             CxxVector::end((&mut v1).bind_lvalue()),
         ) {
-            let x: *const i32 = &(*((Indirection::indirection((__begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let x: *const i32 = &(*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32));
             sum += (*x);
         }
     }
@@ -84,8 +104,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v2).bind_lvalue()),
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
-            let mut p: *mut i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const()))
-                .as_ptr() as *mut *mut i32));
+            let mut p: *mut i32 = (*(({
+                let mut __r: <RandomAccessIterator<*mut i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut *mut i32));
             (*p) += 5;
         }
     }
@@ -94,8 +119,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v2).bind_lvalue()),
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
-            let p: *mut i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                as *mut *mut i32));
+            let p: *mut i32 = (*(({
+                let mut __r: <RandomAccessIterator<*mut i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut *mut i32));
             sum += (*p);
         }
     }
@@ -104,8 +134,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v2).bind_lvalue()),
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
-            let mut p: *mut i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const()))
-                .as_ptr() as *mut *mut i32));
+            let mut p: *mut i32 = (*(({
+                let mut __r: <RandomAccessIterator<*mut i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut *mut i32));
             (*p) += 5;
         }
     }
@@ -114,8 +149,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut v2).bind_lvalue()),
             CxxVector::end((&mut v2).bind_lvalue()),
         ) {
-            let mut p: *const i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const()))
-                .as_ptr() as *mut *mut i32))
+            let mut p: *const i32 = (*(({
+                let mut __r: <RandomAccessIterator<*mut i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut *mut i32))
                 .cast_const();
             sum += (*p);
         }

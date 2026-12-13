@@ -22,7 +22,12 @@ unsafe fn main_0() -> i32 {
         )
     ));
     let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
-    PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
+    {
+        let mut __r: <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult =
+            ZeroInitialization::zero_init();
+        PrefixIncrement::prefix_increment(&raw mut __r, (&mut it).bind_lvalue());
+        __r.as_ptr()
+    };
     let mut r: RandomAccessIterator<i32> = {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         CxxVector::erase((&mut v).bind_lvalue(), {
@@ -42,7 +47,14 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(
-        ((*((Indirection::indirection((&mut r).bind_lvalue_const())).as_ptr() as *mut i32)) == (3))
+        ((*(({
+            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut r).bind_lvalue_const());
+            __r
+        })
+        .as_ptr() as *mut i32))
+            == (3))
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     let mut it2: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
@@ -73,7 +85,13 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        (((*((Indirection::indirection((&mut r).bind_lvalue_const())).as_ptr() as *mut i32))
+        (((*(({
+            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut r).bind_lvalue_const());
+            __r
+        })
+        .as_ptr() as *mut i32))
             == (9))
             && ((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)))
             && ((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
@@ -92,58 +110,132 @@ unsafe fn main_0() -> i32 {
         )
     ));
     let mut a: RandomAccessIterator<i32> = CxxVector::end((&mut w).bind_lvalue());
-    let ra: *mut RandomAccessIterator<i32> = &mut (*SubtractionAssignment::subtraction_assignment(
-        (&mut a).bind_lvalue(),
-        (&3_isize).bind_lvalue_const(),
-    )
-    .as_ptr());
+    let ra: *mut RandomAccessIterator<i32> = &mut (*{
+        let mut __r: <RandomAccessIterator<i32>  as SubtractionAssignment<isize>>::SubtractionAssignmentResult = ZeroInitialization::zero_init();
+        SubtractionAssignment::subtraction_assignment(
+            &raw mut __r,
+            (&mut a).bind_lvalue(),
+            (&3_isize).bind_lvalue_const(),
+        );
+        __r.as_ptr()
+    });
     assert!(
         ((ra) == (&mut a as *mut RandomAccessIterator<i32>))
-            && ((*((Indirection::indirection((&mut a).bind_lvalue_const())).as_ptr() as *mut i32))
+            && ((*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut a).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32))
                 == (20))
     );
-    let rb: *mut RandomAccessIterator<i32> =
-        &mut (*PrefixIncrement::prefix_increment((&mut a).bind_lvalue()).as_ptr());
+    let rb: *mut RandomAccessIterator<i32> = &mut (*{
+        let mut __r: <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult =
+            ZeroInitialization::zero_init();
+        PrefixIncrement::prefix_increment(&raw mut __r, (&mut a).bind_lvalue());
+        __r.as_ptr()
+    });
     assert!(
         ((rb) == (&mut a as *mut RandomAccessIterator<i32>))
-            && ((*((Indirection::indirection((&mut a).bind_lvalue_const())).as_ptr() as *mut i32))
+            && ((*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut a).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32))
                 == (30))
     );
-    let rc: *mut RandomAccessIterator<i32> =
-        &mut (*PrefixDecrement::prefix_decrement((&mut a).bind_lvalue()).as_ptr());
+    let rc: *mut RandomAccessIterator<i32> = &mut (*{
+        let mut __r: <RandomAccessIterator<i32> as PrefixDecrement>::PrefixDecrementResult =
+            ZeroInitialization::zero_init();
+        PrefixDecrement::prefix_decrement(&raw mut __r, (&mut a).bind_lvalue());
+        __r.as_ptr()
+    });
     assert!(
         ((rc) == (&mut a as *mut RandomAccessIterator<i32>))
-            && ((*((Indirection::indirection((&mut a).bind_lvalue_const())).as_ptr() as *mut i32))
+            && ((*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut a).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32))
                 == (20))
     );
-    let rd: *mut RandomAccessIterator<i32> = &mut (*AdditionAssignment::addition_assignment(
-        (&mut a).bind_lvalue(),
-        (&2_isize).bind_lvalue_const(),
-    )
-    .as_ptr());
+    let rd: *mut RandomAccessIterator<i32> = &mut (*{
+        let mut __r: <RandomAccessIterator<i32>  as AdditionAssignment<isize>>::AdditionAssignmentResult = ZeroInitialization::zero_init();
+        AdditionAssignment::addition_assignment(
+            &raw mut __r,
+            (&mut a).bind_lvalue(),
+            (&2_isize).bind_lvalue_const(),
+        );
+        __r.as_ptr()
+    });
     assert!(
         ((rd) == (&mut a as *mut RandomAccessIterator<i32>))
-            && ((*((Indirection::indirection((&mut a).bind_lvalue_const())).as_ptr() as *mut i32))
+            && ((*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut a).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32))
                 == (40))
     );
     let mut b: RandomAccessIterator<i32> = CxxVector::begin((&mut w).bind_lvalue());
-    let mut x: i32 = (*((Indirection::indirection(
-        (PrefixIncrement::prefix_increment((&mut b).bind_lvalue()).as_ptr()).bind_lvalue_const(),
-    ))
+    let mut x: i32 = (*(({
+        let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+            ZeroInitialization::zero_init();
+        Indirection::indirection(
+            &raw mut __r,
+            ({
+                let mut __r: <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult =
+                    ZeroInitialization::zero_init();
+                PrefixIncrement::prefix_increment(&raw mut __r, (&mut b).bind_lvalue());
+                __r.as_ptr()
+            })
+            .bind_lvalue_const(),
+        );
+        __r
+    })
     .as_ptr() as *mut i32));
     assert!(((x) == (20)));
     object!(k, (RandomAccessIterator<i32>), |k| {
         CopyConstructible::copy_constructor(
             (k),
-            (PrefixIncrement::prefix_increment((&mut b).bind_lvalue()).as_ptr())
-                .bind_lvalue_const(),
+            ({
+                let mut __r: <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult =
+                    ZeroInitialization::zero_init();
+                PrefixIncrement::prefix_increment(&raw mut __r, (&mut b).bind_lvalue());
+                __r.as_ptr()
+            })
+            .bind_lvalue_const(),
         )
     });
-    PrefixIncrement::prefix_increment((&mut k).bind_lvalue()).as_ptr();
+    {
+        let mut __r: <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult =
+            ZeroInitialization::zero_init();
+        PrefixIncrement::prefix_increment(&raw mut __r, (&mut k).bind_lvalue());
+        __r.as_ptr()
+    };
     assert!(
-        ((*((Indirection::indirection((&mut k).bind_lvalue_const())).as_ptr() as *mut i32))
+        ((*(({
+            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut k).bind_lvalue_const());
+            __r
+        })
+        .as_ptr() as *mut i32))
             == (40))
-            && ((*((Indirection::indirection((&mut b).bind_lvalue_const())).as_ptr() as *mut i32))
+            && ((*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut b).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32))
                 == (30))
     );
     return 0;

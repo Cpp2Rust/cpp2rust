@@ -45,15 +45,6 @@ impl Bag {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-operators!(
-    Bag,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_lt_4(_a, __rhs)
-        })
-    },
-);
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
@@ -138,21 +129,35 @@ unsafe fn main_0() -> i32 {
             (&__tmp_3).bind_lvalue_const(),
         ) {
             let mut __it = __tmp_2;
-            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+            let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
+                ZeroInitialization::zero_init();
+            PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
             while NotEqualComparable::is_not_equal(
                 (&__it).bind_lvalue_const(),
                 (&__tmp_3).bind_lvalue_const(),
             ) {
-                if <i32>::is_less(
-                    Indirection::indirection((&__best).bind_lvalue_const()),
-                    Indirection::indirection((&__it).bind_lvalue_const()),
+                if <i32 as LessThanComparable<_, _, _>>::is_less(
+                    {
+                        let mut __r: <*mut i32 as Indirection>::IndirectionResult =
+                            ZeroInitialization::zero_init();
+                        Indirection::indirection(&raw mut __r, (&__best).bind_lvalue_const());
+                        __r
+                    },
+                    {
+                        let mut __r: <*mut i32 as Indirection>::IndirectionResult =
+                            ZeroInitialization::zero_init();
+                        Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
+                        __r
+                    },
                 ) {
                     CopyAssignable::copy_assign(
                         &raw mut __best,
                         (&raw const __it).bind_lvalue_const(),
                     );
                 }
-                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
+                    ZeroInitialization::zero_init();
+                PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
             }
         }
         __best
@@ -267,6 +272,42 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (3))
     );
     return 0;
+}
+impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for Bag {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
+        let a = (a.as_ptr() as *const Bag);
+        let b = (b.as_ptr() as *const Bag);
+        __return.write(
+            ({
+                let _a: *const Bag = a;
+                operator_lt_4(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_less(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+        let a = (a.as_ptr() as *const Bag);
+        let b = (b.as_ptr() as *const Bag);
+        {
+            temporary!(__tmp_15: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_15 = ({
+                            let _a: *const Bag = a;
+                            operator_lt_4(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_15),
+                    )
+                });
+                __v
+            }
+        }
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const calls_0);

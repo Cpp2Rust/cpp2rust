@@ -44,11 +44,37 @@ pub fn size_t_in_rules_3() {
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 <u64 as AssignableFrom<_>>::assign_from(
-                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<<Ptr<u64> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __out.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __first.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
-                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue(),
+                );
+                let __r: Value<<Ptr<u64> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __out.as_pointer().bind_lvalue(),
+                );
             }
             MoveConstructible::move_constructor(
                 (__v.as_pointer()),
@@ -128,23 +154,7 @@ pub fn size_t_in_rules_3() {
     ));
     {
         temporary!(__tmp_4: Value<BidirectionalIterator<(Value<u64>, Value<u64>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((*(*Indirection::indirection(
-                (temporary!(
-                    __tmp_4 = Rc::new(RefCell::new(
-                        m.as_pointer()
-                            .with(|__m: &Map<u64, (Value<u64>, Value<u64>)>| __m.begin())
-                    ))
-                ))
-                .bind_lvalue_const()
-            )
-            .as_pointer()
-            .upgrade()
-            .deref())
-            .0
-            .borrow())
-                == 1_u64)
-        )
+        assert!(( (*( * {let __r: Value<<BidirectionalIterator<(Value<u64>, Value<u64>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (temporary!(__tmp_4 = Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<u64 , (Value<u64 >, Value<u64 >)>| __m.begin()) )))).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .0.borrow()) == 1_u64 ) )
     };
     let m2: Value<Map<u64, (Value<u64>, Value<u64>)>> = Rc::new(RefCell::new(
         m.as_pointer()
@@ -305,10 +315,25 @@ pub fn size_t_in_rules_3() {
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
                     <u64 as AssignableFrom<_>>::assign_from(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                        {
+                            let __r: Value<
+                                <RandomAccessIterator<u64> as Indirection>::IndirectionResult,
+                            > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Indirection::indirection(
+                                __r.as_pointer(),
+                                __it.as_pointer().bind_lvalue_const(),
+                            );
+                            RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        },
                         __tmp_9.as_pointer().clone().bind_lvalue_const(),
                     );
-                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                    let __r: Value<
+                        <RandomAccessIterator<u64> as PrefixIncrement>::PrefixIncrementResult,
+                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    PrefixIncrement::prefix_increment(
+                        __r.as_pointer(),
+                        __it.as_pointer().bind_lvalue(),
+                    );
                 }
             }
         })
@@ -358,28 +383,7 @@ pub fn size_t_in_rules_3() {
     {
         temporary!(__tmp_14: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_13: Value<BidirectionalIterator<(Value<u64>, Value<u64>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (((*(*Indirection::indirection(
-                (temporary!(
-                    __tmp_13 = Rc::new(RefCell::new(
-                        ({
-                            temporary!(__tmp_14 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
-                            m2.as_pointer()
-                                .with(|__m: &Map<u64, (Value<u64>, Value<u64>)>| {
-                                    __m.find(&__tmp_14.as_pointer())
-                                })
-                        })
-                    ))
-                ))
-                .bind_lvalue_const()
-            )
-            .as_pointer()
-            .upgrade()
-            .deref())
-            .1
-            .borrow()) as usize)
-                == (*k.borrow()))
-        )
+        assert!(( ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<u64>, Value<u64>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (temporary!(__tmp_13 = Rc::new(RefCell::new(({ temporary!(__tmp_14 = Rc::new(RefCell::new(( (*k.borrow()) as u64 ) ))); m2 .as_pointer() .with(|__m: &Map<u64 , (Value<u64 >, Value<u64 >)>| __m.find(&__tmp_14.as_pointer()))  }) )))).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) ) as usize ) == (*k.borrow()) ) )
     };
     ({
         (*m2.borrow_mut()).subscript(
@@ -443,41 +447,7 @@ pub fn size_t_in_rules_3() {
     {
         temporary!(__tmp_16: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_15: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(NotEqualComparable::is_not_equal(
-            (temporary!(
-                __tmp_15,
-                ({
-                    temporary!(__tmp_16 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
-                    {
-                        let __it: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(
-                            CxxVector::begin((v3.as_pointer()).bind_lvalue()),
-                        ));
-                        let __last: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(
-                            CxxVector::end((v3.as_pointer()).bind_lvalue()),
-                        ));
-                        while NotEqualComparable::is_not_equal(
-                            __it.as_pointer().bind_lvalue_const(),
-                            __last.as_pointer().bind_lvalue_const(),
-                        ) && !<u64 as Cpp17EqualityComparable<_, _>>::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                            __tmp_16.as_pointer().clone().bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-                        }
-                        MoveConstructible::move_constructor(
-                            (__tmp_15.as_pointer()),
-                            __it.as_pointer().bind_rvalue(),
-                        );
-                    }
-                })
-            ))
-            .bind_lvalue_const(),
-            ((Rc::new(RefCell::new(CxxVector::end(
-                (v3.as_pointer()).bind_lvalue()
-            ))))
-            .as_pointer())
-            .bind_lvalue_const()
-        ))
+        assert!(NotEqualComparable::is_not_equal((temporary!(__tmp_15, ({ temporary!(__tmp_16 = Rc::new(RefCell::new(( (*k.borrow()) as u64 ) ))); {let __it: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(CxxVector::begin((v3 .as_pointer() ).bind_lvalue()) )); let __last: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(CxxVector::end((v3 .as_pointer() ).bind_lvalue()) )); while NotEqualComparable::is_not_equal( __it.as_pointer().bind_lvalue_const(), __last.as_pointer().bind_lvalue_const(), ) && !<u64  as Cpp17EqualityComparable<_, _>>::is_equal({ let __r: Value<<RandomAccessIterator<u64>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()) }, __tmp_16.as_pointer().clone().bind_lvalue_const()) { let __r: Value<<RandomAccessIterator<u64>  as PrefixIncrement>::PrefixIncrementResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue()); } MoveConstructible::move_constructor((__tmp_15.as_pointer()), __it.as_pointer().bind_rvalue());}  }) )).bind_lvalue_const(), ((Rc::new(RefCell::new(CxxVector::end((v3 .as_pointer() ).bind_lvalue()) ))).as_pointer()).bind_lvalue_const()) )
     };
     assert!(
         ({
@@ -497,9 +467,14 @@ pub fn size_t_in_rules_3() {
         )
     });
     assert!(
-        (((Indirection::indirection((ci.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
+        ((({
+            let __r: Value<<RandomAccessIterator<u64> as Indirection>::IndirectionResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection(__r.as_pointer(), (ci.as_pointer()).bind_lvalue_const());
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        })
+        .as_pointer()
+        .read())
             == 9_u64)
     );
 }

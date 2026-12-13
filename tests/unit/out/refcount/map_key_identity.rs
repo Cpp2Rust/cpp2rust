@@ -19,15 +19,10 @@ pub struct Key {
     #[offset(4)]
     pub identity: i32,
 }
-operators!(
-    Key,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
-);
-pub fn operator_lt_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
-pub fn operator_eq_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+pub fn operator_eq_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
 }
 #[derive(TypeTraits)]
@@ -60,7 +55,7 @@ fn main_0() -> i32 {
         identity: 7,
     }));
     ok = {
-        ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
+        ((ok as i32) & ((operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
@@ -76,13 +71,17 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(distinct.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_a.as_pointer()),
         )));
-    let mut a_value: Ptr<Mapped> =
-        ((*Indirection::indirection((a_it.as_pointer()).bind_lvalue_const())
-            .as_pointer()
-            .upgrade()
-            .deref())
-        .1
-        .as_pointer());
+    let mut a_value: Ptr<Mapped> = ((*{
+        let __r: Value<
+            <BidirectionalIterator<(Value<Key>, Value<Mapped>)> as Indirection>::IndirectionResult,
+        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Indirection::indirection(__r.as_pointer(), (a_it.as_pointer()).bind_lvalue_const());
+        RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    }
+    .upgrade()
+    .deref())
+    .1
+    .as_pointer());
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 1) as i32)) != 0 };
     let b: Ptr<Mapped> = ({
         (*distinct.borrow_mut())
@@ -146,25 +145,15 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (({
-                ((*Indirection::indirection((a_it.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-                .1
-                .as_pointer())
+                ( ( * {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (a_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1 .as_pointer() )
             } == { (a_value).clone() }) as i32))
             != 0
     };
     ok = {
-        ((ok as i32)
-            & ((Indirection::indirection((a_it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .with(|__s| (*__s.1.borrow()).value)
-                == 11) as i32))
-            != 0
+        ( ( ok as i32 ) & ( ( ( {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (a_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 11 ) ) as i32 ) ) != 0
     };
     ok = {
-        ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
+        ((ok as i32) & ((operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
     let mut distinct_count: usize = 0_usize;
@@ -177,8 +166,7 @@ fn main_0() -> i32 {
                 .as_pointer()
                 .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
         ) {
-            let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
+            let entry : Ptr< (Value<Key>, Value<Mapped>) > = ({let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ;
             if (distinct_count == 0_usize) {
                 ok = {
                     ((ok as i32)
@@ -210,7 +198,7 @@ fn main_0() -> i32 {
     }));
     ok = {
         ((ok as i32)
-            & (!({ operator_eq_1(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            & (!({ operator_eq_2(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
             != 0
     };
     let equivalent: Value<Map<Key, (Value<Key>, Value<Mapped>)>> =
@@ -229,13 +217,20 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(equivalent.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&equivalent_a.as_pointer()),
         )));
-    let mut first_value: Ptr<Mapped> =
-        ((*Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
-            .as_pointer()
-            .upgrade()
-            .deref())
-        .1
-        .as_pointer());
+    let mut first_value: Ptr<Mapped> = ((*{
+        let __r: Value<
+            <BidirectionalIterator<(Value<Key>, Value<Mapped>)> as Indirection>::IndirectionResult,
+        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Indirection::indirection(
+            __r.as_pointer(),
+            (first_it.as_pointer()).bind_lvalue_const(),
+        );
+        RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    }
+    .upgrade()
+    .deref())
+    .1
+    .as_pointer());
     ok = {
         ((ok as i32)
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_equivalent + 1)) as i32))
@@ -297,23 +292,12 @@ fn main_0() -> i32 {
         ok = {
             ((ok as i32)
                 & (({
-                    ((*Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
-                        .as_pointer()
-                        .upgrade()
-                        .deref())
-                    .1
-                    .as_pointer())
+                    ( ( * {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (first_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1 .as_pointer() )
                 } == { (first_value).clone() }) as i32))
                 != 0
         };
         ok = {
-            ((ok as i32)
-                & (((Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .with(|__s| (*__s.1.borrow()).value)
-                    == 31)
-                    && (second.with(|__s| __s.value) == 31)) as i32))
-                != 0
+            ( ( ok as i32 ) & ( ( ( ( {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (first_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 31 ) ) && ( ( second.with(|__s| __s . value ) == 31 ) ) ) as i32 ) ) != 0
         };
         let mut equivalent_count: usize = 0_usize;
         {
@@ -325,9 +309,7 @@ fn main_0() -> i32 {
                     .as_pointer()
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
             ) {
-                let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                    (Indirection::indirection(((__begin2).clone()).bind_lvalue_const()))
-                        .as_pointer();
+                let entry : Ptr< (Value<Key>, Value<Mapped>) > = ({let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin2 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ;
                 ok = {
                     ((ok as i32)
                         & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)
@@ -342,7 +324,7 @@ fn main_0() -> i32 {
     }
     ok = {
         ((ok as i32)
-            & (!({ operator_eq_1(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            & (!({ operator_eq_2(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
             != 0
     };
     let later_key: Value<Key> = Rc::new(RefCell::new(Key {
@@ -378,22 +360,12 @@ fn main_0() -> i32 {
         ok = {
             ((ok as i32)
                 & (({
-                    ((*Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
-                        .as_pointer()
-                        .upgrade()
-                        .deref())
-                    .1
-                    .as_pointer())
+                    ( ( * {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (first_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1 .as_pointer() )
                 } == { (first_value).clone() }) as i32))
                 != 0
         };
         ok = {
-            ((ok as i32)
-                & ((Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .with(|__s| (*__s.1.borrow()).value)
-                    == 31) as i32))
-                != 0
+            ( ( ok as i32 ) & ( ( ( {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (first_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 31 ) ) as i32 ) ) != 0
         };
     }
     let matching_a: Value<Key> = Rc::new(RefCell::new(Key {
@@ -422,13 +394,20 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(matching.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_a.as_pointer()),
         )));
-    let mut matched_value: Ptr<Mapped> =
-        ((*Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
-            .as_pointer()
-            .upgrade()
-            .deref())
-        .1
-        .as_pointer());
+    let mut matched_value: Ptr<Mapped> = ((*{
+        let __r: Value<
+            <BidirectionalIterator<(Value<Key>, Value<Mapped>)> as Indirection>::IndirectionResult,
+        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Indirection::indirection(
+            __r.as_pointer(),
+            (matched_it.as_pointer()).bind_lvalue_const(),
+        );
+        RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    }
+    .upgrade()
+    .deref())
+    .1
+    .as_pointer());
     ok = {
         ((ok as i32)
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_matching + 1)) as i32))
@@ -462,22 +441,12 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (({
-                ((*Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-                .1
-                .as_pointer())
+                ( ( * {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (matched_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1 .as_pointer() )
             } == { (matched_value).clone() }) as i32))
             != 0
     };
     ok = {
-        ((ok as i32)
-            & ((Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .with(|__s| (*__s.1.borrow()).value)
-                == 51) as i32))
-            != 0
+        ( ( ok as i32 ) & ( ( ( {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (matched_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 51 ) ) as i32 ) ) != 0
     };
     let other: Ptr<Mapped> = ({
         (*matching.borrow_mut())
@@ -507,24 +476,43 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (({
-                ((*Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-                .1
-                .as_pointer())
+                ( ( * {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (matched_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1 .as_pointer() )
             } == { (matched_value).clone() }) as i32))
             != 0
     };
     ok = {
-        ((ok as i32)
-            & ((Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .with(|__s| (*__s.1.borrow()).value)
-                == 51) as i32))
-            != 0
+        ( ( ok as i32 ) & ( ( ( {let __r: Value<<BidirectionalIterator<(Value<Key>, Value<Mapped>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (matched_it .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 51 ) ) as i32 ) ) != 0
     };
     return if ok { 0 } else { 1 };
+}
+impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for Key {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ operator_lt_1((a).clone(), (b).clone()) }));
+    }
+    fn is_less(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_0: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_0 =
+                            Rc::new(RefCell::new(({ operator_lt_1((a).clone(), (b).clone(),) })))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_0.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_constructions_0.with(|_| ());

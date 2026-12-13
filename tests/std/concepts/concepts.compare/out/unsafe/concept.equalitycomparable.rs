@@ -25,12 +25,6 @@ impl p1_3_not_equal_Meters {
         return (((*this).value) != ((*other).value));
     }
 }
-operators!(
-    p1_3_not_equal_Meters,
-    is_equal = |__lhs, __rhs| { p1_3_not_equal_Meters::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal =
-        |__lhs, __rhs| { p1_3_not_equal_Meters::operator_ne(&raw const (*__lhs), __rhs,) },
-);
 pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
@@ -55,24 +49,6 @@ impl p1_2_reversed_operands_Meters {
         return (((*this).value) == (*other));
     }
 }
-operators!(
-    p1_2_reversed_operands_Meters,
-    i32,
-    is_equal =
-        |__lhs, __rhs| { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs))
-    },
-);
-operators!(
-    i32,
-    p1_2_reversed_operands_Meters,
-    is_equal =
-        |__lhs, __rhs| { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs,) },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs))
-    },
-);
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     {
@@ -124,22 +100,6 @@ impl p1_different_types_Meters {
         return (((*this).value) == (*other));
     }
 }
-operators!(
-    p1_different_types_Meters,
-    i32,
-    is_equal =
-        |__lhs, __rhs| { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal =
-        |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs,)) },
-);
-operators!(
-    i32,
-    p1_different_types_Meters,
-    is_equal =
-        |__lhs, __rhs| { p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,) },
-    is_not_equal =
-        |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
-);
 pub unsafe fn test_3() {
     object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
         Constructor::constructor(
@@ -168,10 +128,15 @@ pub unsafe fn test_3() {
                     (&__it).bind_lvalue_const(),
                     (&__tmp_5).bind_lvalue_const(),
                 ) && !<p1_different_types_Meters as Cpp17EqualityComparable<_, _>>::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const()),
+                    {
+                        let mut __r: <RandomAccessIterator<p1_different_types_Meters>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
+                        Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
+                        __r
+                    },
                     (&(*__tmp_6)).bind_lvalue_const(),
                 ) {
-                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                    let mut __r: <RandomAccessIterator<p1_different_types_Meters>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
+                    PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
                 }
                 __it
             }
@@ -181,36 +146,8 @@ pub unsafe fn test_3() {
         (&mut found).bind_lvalue_const(),
         (&mut (CxxVector::end((&mut lengths).bind_lvalue()))).bind_lvalue_const()
     ));
-    assert!(
-        (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
-    );
-    assert!(Cpp17EqualityComparable::is_equal(
-        (&mut (match (
-            { CxxVector::begin((&mut lengths).bind_lvalue()) },
-            { CxxVector::end((&mut lengths).bind_lvalue()) },
-            (&mut (7) as *const i32),
-        ) {
-            (mut __tmp_8, mut __tmp_9, __tmp_10) => {
-                {
-                    let mut __it = (__tmp_8).clone();
-                    while NotEqualComparable::is_not_equal(
-                        (&__it).bind_lvalue_const(),
-                        (&__tmp_9).bind_lvalue_const(),
-                    )
-                        && !<p1_different_types_Meters as Cpp17EqualityComparable<_, _>>::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const()),
-                            (&(*__tmp_10)).bind_lvalue_const(),
-                        )
-                    {
-                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                    }
-                    __it
-                }
-            }
-        }))
-            .bind_lvalue_const(),
-        (&mut (CxxVector::end((&mut lengths).bind_lvalue()))).bind_lvalue_const()
-    ));
+    assert!(( ( ( * {let mut __r: <RandomAccessIterator<p1_different_types_Meters>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut found ).bind_lvalue_const()); __r.as_ptr()} ) . value ) == ( 2 ) ) );
+    assert!(Cpp17EqualityComparable::is_equal((& mut (match ({ CxxVector::begin((& mut lengths ).bind_lvalue())  }, { CxxVector::end((& mut lengths ).bind_lvalue())  }, (& mut (7 ) as *const i32 ),) { (mut __tmp_8, mut __tmp_9, __tmp_10,) => { {let mut __it = (__tmp_8 ).clone(); while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&__tmp_9 ).bind_lvalue_const()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<p1_different_types_Meters>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const()); __r }, (&( * __tmp_10 ) ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<p1_different_types_Meters>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue()); } __it} } } )).bind_lvalue_const(), (& mut (CxxVector::end((& mut lengths ).bind_lvalue()) )).bind_lvalue_const()) );
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -224,11 +161,6 @@ impl p1_not_equal_only_Code {
         return (((*this).value) != ((*other).value));
     }
 }
-operators!(
-    p1_not_equal_only_Code,
-    is_not_equal =
-        |__lhs, __rhs| { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs,) },
-);
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
 pub unsafe fn test_4() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };

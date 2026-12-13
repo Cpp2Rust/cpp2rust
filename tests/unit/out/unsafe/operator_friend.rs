@@ -18,21 +18,6 @@ pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-operators!(
-    Defaulted,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const Defaulted = __lhs;
-            operator_eq_0(_arg0, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const Defaulted = __lhs;
-            operator_eq_0(_arg0, __rhs)
-        })
-    },
-);
 pub unsafe fn operator_cmp_1(
     _a0: *const DefaultedOrd,
     _a1: *const DefaultedOrd,
@@ -57,59 +42,6 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
 pub struct DefaultedOrd {
     pub a: i32,
 }
-operators!(
-    DefaultedOrd,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_eq_2(_arg0, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_eq_2(_arg0, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
-            }),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
-            }),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
-            }),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(_arg0, __rhs)
-            }),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_cmp_1(_arg0, __rhs)
-        })
-    },
-);
 pub unsafe fn operator_eq_3(x: *const Inline, y: *const Inline) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -128,35 +60,6 @@ pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
 pub struct Inline {
     pub a: i32,
 }
-operators!(
-    Inline,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const Inline = __lhs;
-            operator_eq_3(_x, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _x: *const Inline = __lhs;
-            operator_eq_3(_x, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const Inline = __lhs;
-            operator_lt_4(_x, __rhs)
-        })
-    },
-    addition = |__return, __lhs, __rhs| -> Inline {
-        __return.write(
-            ({
-                let _x: *const Inline = __lhs;
-                operator_add_5(_x, __rhs)
-            }),
-        );
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -164,21 +67,6 @@ operators!(
 pub struct OutOfLine {
     pub a: i32,
 }
-operators!(
-    OutOfLine,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const OutOfLine = __lhs;
-            operator_eq_6(_x, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const OutOfLine = __lhs;
-            operator_ne_7(_x, __rhs)
-        })
-    },
-);
 pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -204,33 +92,6 @@ pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool 
 pub struct Tmpl_int_ {
     pub v: i32,
 }
-operators!(
-    Tmpl_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_eq_8(_x, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_eq_8(_x, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_lt_9(_x, __rhs)
-        })
-    },
-);
-pub unsafe fn operator_eq_11(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
-    return (((*x).v) == ((*y).v));
-}
-pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
-    return (((*x).v) < ((*y).v));
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -238,28 +99,7 @@ pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool
 pub struct Tmpl_long_ {
     pub v: i64,
 }
-operators!(
-    Tmpl_long_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_eq_11(_x, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_eq_11(_x, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_lt_12(_x, __rhs)
-        })
-    },
-);
-pub unsafe fn operator_eq_13(
+pub unsafe fn operator_eq_11(
     _a0: *const TmplDefaulted_int_,
     _a1: *const TmplDefaulted_int_,
 ) -> bool {
@@ -272,21 +112,6 @@ pub unsafe fn operator_eq_13(
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
-operators!(
-    TmplDefaulted_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const TmplDefaulted_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const TmplDefaulted_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
-        })
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -453,19 +278,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_13(_arg0, &v2)
+            operator_eq_11(_arg0, &v2)
         })
     );
     assert!(
         !({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_13(_arg0, &v3)
+            operator_eq_11(_arg0, &v3)
         })
     );
     assert!(
         !({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_13(_arg0, &v3)
+            operator_eq_11(_arg0, &v3)
         })
     );
     return 0;

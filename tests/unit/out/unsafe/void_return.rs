@@ -34,8 +34,7 @@ pub unsafe fn f1_0(mut first: RandomAccessIterator<i32>, mut last: RandomAccessI
             (&__tmp_0).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<i32>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_0 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -69,8 +68,17 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
             (&first).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&first).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({
+                let mut __r: <*mut i32 as Subscripting<isize>>::SubscriptingResult =
+                    ZeroInitialization::zero_init();
+                Subscripting::subscripting(
+                    &raw mut __r,
+                    (&first).bind_lvalue_const(),
+                    (&__i).bind_lvalue_const(),
+                );
+                __r
+            })
+            .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {

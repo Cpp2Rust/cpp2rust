@@ -83,7 +83,13 @@ unsafe fn main_0() -> i32 {
     ) {
         0_u32
     } else {
-        (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
+        (*{
+            let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1
     };
     assert!(((x1) == (4_u32)));
     let mut x2: u32 = if {
@@ -102,7 +108,13 @@ unsafe fn main_0() -> i32 {
     } {
         0_u32
     } else {
-        (*Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr()).1
+        (*{
+            let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut const_it).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1
     };
     assert!(((x2) == (0_u32)));
     let mut x3: u32 = if Cpp17EqualityComparable::is_equal(
@@ -111,7 +123,13 @@ unsafe fn main_0() -> i32 {
     ) {
         0_u32
     } else {
-        (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
+        (*{
+            let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1
     };
     assert!(((x3) == (4_u32)));
     let mut x4: u32 = if {
@@ -130,21 +148,48 @@ unsafe fn main_0() -> i32 {
     } {
         0_u32
     } else {
-        (*Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr()).1
+        (*{
+            let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut const_it).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1
     };
     assert!(((x4) == (0_u32)));
     (*m.subscript_move(&mut (4_i16), || 0_u32)) = 5_u32;
     let mut it4: BidirectionalIterator<(i16, u32)> = m.find(&4_i16);
-    let mut p: *mut u32 =
-        (&mut (*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1 as *mut u32);
+    let mut p: *mut u32 = (&mut (*{
+        let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+            ZeroInitialization::zero_init();
+        Indirection::indirection(&raw mut __r, (&mut it4).bind_lvalue_const());
+        __r.as_ptr()
+    })
+    .1 as *mut u32);
     let mut x5: u32 = (*p);
     assert!(((*m.subscript_move(&mut (4_i16), || 0_u32)) == (5_u32)));
-    assert!((((*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1) == (5_u32)));
+    assert!(
+        (((*{
+            let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut it4).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1) == (5_u32))
+    );
     assert!(((*p) == (5_u32)));
     assert!(((x5) == (5_u32)));
     (*p).prefix_inc();
     assert!(((*m.subscript_move(&mut (4_i16), || 0_u32)) == (6_u32)));
-    assert!((((*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1) == (6_u32)));
+    assert!(
+        (((*{
+            let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut it4).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1) == (6_u32))
+    );
     assert!(((*p) == (6_u32)));
     assert!(((x5) == (5_u32)));
     object!(
@@ -156,8 +201,13 @@ unsafe fn main_0() -> i32 {
         )
     );
     assert!(
-        (((*((Indirection::indirection((&mut const_it4).bind_lvalue_const())).as_ptr()
-            as *const (i16, u32)))
+        (((*(({
+            let mut __r: <BidirectionalIterator<(i16, u32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut const_it4).bind_lvalue_const());
+            __r
+        })
+        .as_ptr() as *const (i16, u32)))
             .1)
             == (6_u32))
     );
@@ -292,9 +342,7 @@ unsafe fn main_0() -> i32 {
     let mut last: i32 = -1_i32;
     {
         'loop_: for __begin1 in Iterator::new(m2.begin(), m2.end()) {
-            let pair: *mut (i32, bool) =
-                &mut (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                    as *mut (i32, bool)));
+            let pair : *mut (i32, bool) = & mut ( * (({let mut __r: <BidirectionalIterator<(i32, bool)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (__begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut (i32, bool) ) ) ;
             assert!((((*pair).0) > (last)));
             assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
             last = (*pair).0;
@@ -306,13 +354,24 @@ unsafe fn main_0() -> i32 {
     let mut inserted: (BidirectionalIterator<(i32, i32)>, bool) = m3.emplace((1, 2));
     assert!(((inserted.1) as bool));
     assert!(
-        (((*Indirection::indirection((&mut inserted.0).bind_lvalue_const()).as_ptr()).1) == (2))
+        (((*{
+            let mut __r: <BidirectionalIterator<(i32, i32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut inserted.0).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1) == (2))
     );
     let mut not_inserted: (BidirectionalIterator<(i32, i32)>, bool) = m3.emplace((1, 3));
     assert!(!(not_inserted.1));
     assert!(
-        (((*Indirection::indirection((&mut not_inserted.0).bind_lvalue_const()).as_ptr()).1)
-            == (2))
+        (((*{
+            let mut __r: <BidirectionalIterator<(i32, i32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut not_inserted.0).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1) == (2))
     );
     {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
@@ -347,7 +406,15 @@ unsafe fn main_0() -> i32 {
         };
         m3.emplace((6, 7)).0
     };
-    assert!((((*Indirection::indirection((&mut hinted).bind_lvalue_const()).as_ptr()).1) == (7)));
+    assert!(
+        (((*{
+            let mut __r: <BidirectionalIterator<(i32, i32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut hinted).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1) == (7))
+    );
     let mut key1: i32 = 1;
     let mut tried: (BidirectionalIterator<(i32, i32)>, bool) = {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
@@ -356,7 +423,15 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(!(tried.1));
-    assert!((((*Indirection::indirection((&mut tried.0).bind_lvalue_const()).as_ptr()).1) == (2)));
+    assert!(
+        (((*{
+            let mut __r: <BidirectionalIterator<(i32, i32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut tried.0).bind_lvalue_const());
+            __r.as_ptr()
+        })
+        .1) == (2))
+    );
     let mut key8: i32 = 8;
     let mut tried_new: (BidirectionalIterator<(i32, i32)>, bool) = {
         temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
@@ -396,17 +471,37 @@ unsafe fn main_0() -> i32 {
     assert!((((*points.subscript_move(&mut (8), || <Point>::default_constructed())).y) == (6)));
     assert!(((points.len()) == (2_usize)));
     let mut mi: BidirectionalIterator<(i32, i32)> = m3.begin();
-    let mr: *mut BidirectionalIterator<(i32, i32)> =
-        &mut (*PrefixIncrement::prefix_increment((&mut mi).bind_lvalue()).as_ptr());
+    let mr: *mut BidirectionalIterator<(i32, i32)> = &mut (*{
+        let mut __r: <BidirectionalIterator<(i32, i32)> as PrefixIncrement>::PrefixIncrementResult =
+            ZeroInitialization::zero_init();
+        PrefixIncrement::prefix_increment(&raw mut __r, (&mut mi).bind_lvalue());
+        __r.as_ptr()
+    });
     assert!(
         ((mr) == (&mut mi as *mut BidirectionalIterator<(i32, i32)>))
-            && (((*Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr()).0) == (4))
+            && (((*{
+                let mut __r: <BidirectionalIterator<(i32, i32)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut mi).bind_lvalue_const());
+                __r.as_ptr()
+            })
+            .0) == (4))
     );
-    let md: *mut BidirectionalIterator<(i32, i32)> =
-        &mut (*PrefixDecrement::prefix_decrement((&mut mi).bind_lvalue()).as_ptr());
+    let md: *mut BidirectionalIterator<(i32, i32)> = &mut (*{
+        let mut __r: <BidirectionalIterator<(i32, i32)> as PrefixDecrement>::PrefixDecrementResult =
+            ZeroInitialization::zero_init();
+        PrefixDecrement::prefix_decrement(&raw mut __r, (&mut mi).bind_lvalue());
+        __r.as_ptr()
+    });
     assert!(
         ((md) == (&mut mi as *mut BidirectionalIterator<(i32, i32)>))
-            && (((*Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr()).0) == (1))
+            && (((*{
+                let mut __r: <BidirectionalIterator<(i32, i32)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut mi).bind_lvalue_const());
+                __r.as_ptr()
+            })
+            .0) == (1))
     );
     k = 0;
     let value_0: *const u32 = &raw const (*m.get(&(k as i16)).expect("out of range!")).1;

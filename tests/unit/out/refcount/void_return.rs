@@ -37,10 +37,17 @@ pub fn f1_0(first: RandomAccessIterator<i32>, last: RandomAccessIterator<i32>) {
         let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<i32> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
-                __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
+            ({
+                let __r: Value<
+                    <RandomAccessIterator<i32> as Subscripting<isize>>::SubscriptingResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Subscripting::subscripting(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
             .as_pointer()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -62,10 +69,16 @@ pub fn f1_1(mut first: Ptr<i32>, mut last: Ptr<i32>) {
         let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<i32> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
-                __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
+            ({
+                let __r: Value<<Ptr<i32> as Subscripting<isize>>::SubscriptingResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Subscripting::subscripting(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
             .as_pointer()
         };
         let mut __order: Vec<isize> = (0..__n).collect();

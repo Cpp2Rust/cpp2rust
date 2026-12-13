@@ -14,25 +14,6 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
-    is_greater = |__lhs, __rhs| { ({ operator_gt_3((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less_equal = |__lhs, __rhs| { ({ operator_le_4((__lhs).clone(), (__rhs).clone(),) }) },
-    is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs).clone(), (__rhs).clone(),) }) },
-);
-operators!(
-    S,
-    i32,
-    is_less = |__lhs, __rhs| { ({ operator_lt_6((__lhs).clone(), (__rhs.read()),) }) },
-);
-operators!(
-    i32,
-    S,
-    is_less = |__lhs, __rhs| { ({ operator_lt_7((__lhs.read()), (__rhs).clone(),) }) },
-);
 pub fn operator_eq_0(a: Ptr<S>, b: Ptr<S>) -> bool {
     return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
 }
@@ -65,37 +46,6 @@ pub struct V {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    V,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_8({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            operator_ne_9({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            operator_lt_10({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            operator_gt_11({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        })
-    },
-);
 pub fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return (a.v == b.v);
 }

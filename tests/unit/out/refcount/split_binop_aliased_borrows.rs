@@ -24,9 +24,14 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
     )));
     let r: Ptr<i32> = CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize);
-    (Indirection::indirection((p.as_pointer()).bind_lvalue_const()))
-        .as_pointer()
-        .write((r.read()));
+    ({
+        let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Indirection::indirection(__r.as_pointer(), (p.as_pointer()).bind_lvalue_const());
+        RefCell::replace(&__r, ZeroInitialization::zero_init())
+    })
+    .as_pointer()
+    .write((r.read()));
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     return 0;
 }

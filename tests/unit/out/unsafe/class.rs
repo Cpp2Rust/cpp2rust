@@ -77,10 +77,6 @@ impl Counter {
         return (((*this).v) == ((*o).v));
     }
 }
-operators!(
-    Counter,
-    is_equal = |__lhs, __rhs| { Counter::operator_eq(&raw const (*__lhs), __rhs,) },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

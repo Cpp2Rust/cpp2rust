@@ -458,9 +458,13 @@ pub unsafe fn push_addresses_19(
             CxxVector::begin((chunks).bind_lvalue()),
             CxxVector::end((chunks).bind_lvalue()),
         ) {
-            let chunk: *mut Chunk =
-                &mut (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                    as *mut Chunk));
+            let chunk: *mut Chunk = &mut (*(({
+                let mut __r: <RandomAccessIterator<Chunk> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut Chunk));
             {
                 temporary!(__tmp_2: *mut Chunk = ZeroInitialization::zero_init());
                 CxxVector::push_back_rvalue(

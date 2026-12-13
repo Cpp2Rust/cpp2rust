@@ -138,24 +138,6 @@ impl p10_input_iterators_Input {
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
 }
-operators!(
-    p10_input_iterators_Input,
-    is_equal = |__lhs, __rhs| {
-        ({ p10_input_iterators_Input::operator_eq((__lhs).clone(), (__rhs).clone()) })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ p10_input_iterators_Input::operator_ne((__lhs).clone(), (__rhs).clone()) })
-    },
-    indirection = |__lhs| -> LvalueRef<i32> {
-        (LvalueRef::bind(({ p10_input_iterators_Input::operator_deref((__lhs).clone()) })))
-    },
-    prefix_increment = |__lhs| -> LvalueRef<p10_input_iterators_Input> {
-        (LvalueRef::bind(({ p10_input_iterators_Input::operator_inc_2((__lhs).clone()) })))
-    },
-    postfix_increment = |__return, __lhs| -> p10_input_iterators_Input {
-        __return.write(({ p10_input_iterators_Input::operator_post_inc_3((__lhs).clone(), 0) }));
-    },
-);
 impl IteratorTraits for p10_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
@@ -207,6 +189,123 @@ impl ConstructibleFrom<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Foo {
         let (args,) = __args;
         let args = args.as_pointer();
         Foo::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Indirection<LvalueRef<Const<p10_input_iterators_Input>>> for p10_input_iterators_Input {
+    type IndirectionResult = LvalueRef<i32>;
+    fn indirection(__return: Ptr<LvalueRef<i32>>, a: LvalueRef<Const<p10_input_iterators_Input>>) {
+        let a = a.as_pointer();
+        __return.write(LvalueRef::bind(
+            ({ p10_input_iterators_Input::operator_deref((a).clone()) }),
+        ));
+    }
+}
+impl PrefixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterators_Input {
+    type PrefixIncrementResult = LvalueRef<p10_input_iterators_Input>;
+    fn prefix_increment(
+        __return: Ptr<LvalueRef<p10_input_iterators_Input>>,
+        a: LvalueRef<p10_input_iterators_Input>,
+    ) {
+        let a = a.as_pointer();
+        __return.write(LvalueRef::bind(
+            ({ p10_input_iterators_Input::operator_inc_2((a).clone()) }),
+        ));
+    }
+}
+impl PostfixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterators_Input {
+    type PostfixIncrementResult = p10_input_iterators_Input;
+    fn postfix_increment(
+        __return: Ptr<p10_input_iterators_Input>,
+        a: LvalueRef<p10_input_iterators_Input>,
+    ) {
+        let a = a.as_pointer();
+        __return.write(({ p10_input_iterators_Input::operator_post_inc_3((a).clone(), 0) }));
+    }
+}
+impl
+    Cpp17EqualityComparable<
+        p10_input_iterators_Input,
+        LvalueRef<Const<p10_input_iterators_Input>>,
+        LvalueRef<Const<p10_input_iterators_Input>>,
+    > for p10_input_iterators_Input
+{
+    type EqualResult = bool;
+    fn equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p10_input_iterators_Input>>,
+        b: LvalueRef<Const<p10_input_iterators_Input>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ p10_input_iterators_Input::operator_eq((a).clone(), (b).clone()) }));
+    }
+    fn is_equal(
+        a: LvalueRef<Const<p10_input_iterators_Input>>,
+        b: LvalueRef<Const<p10_input_iterators_Input>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_0: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(
+                            ({ p10_input_iterators_Input::operator_eq((a).clone(), (b).clone(),) })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_0.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl
+    NotEqualComparable<
+        p10_input_iterators_Input,
+        LvalueRef<Const<p10_input_iterators_Input>>,
+        LvalueRef<Const<p10_input_iterators_Input>>,
+    > for p10_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    fn not_equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p10_input_iterators_Input>>,
+        b: LvalueRef<Const<p10_input_iterators_Input>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ p10_input_iterators_Input::operator_ne((a).clone(), (b).clone()) }));
+    }
+    fn is_not_equal(
+        a: LvalueRef<Const<p10_input_iterators_Input>>,
+        b: LvalueRef<Const<p10_input_iterators_Input>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_1: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_1 = Rc::new(RefCell::new(
+                            ({ p10_input_iterators_Input::operator_ne((a).clone(), (b).clone(),) })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_1.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {

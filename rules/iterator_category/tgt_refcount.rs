@@ -55,14 +55,14 @@ fn f5<T1: CppIterator<T2>, T2: ByteRepr>(
     let __r: Value<<T1 as Indirection>::IndirectionResult> =
         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     Indirection::indirection(__r.as_pointer(), a0);
-    RefCell::replace(&__r, ZeroInitialization::zero_init())
+    Rc::try_unwrap(__r).ok().unwrap().into_inner()
 }
 
 fn f6<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr<T1> {
     let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     PrefixIncrement::prefix_increment(__r.as_pointer(), a0);
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f7<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
@@ -75,7 +75,7 @@ fn f8<T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>,
     let __r: Value<<T1 as Indirection>::IndirectionResult> =
         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     Indirection::indirection(__r.as_pointer(), a0);
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f9<T1: CppInputIterator<T2>, T2: ByteRepr>(
@@ -96,7 +96,7 @@ fn f11<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr
     let __r: Value<<T1 as PrefixDecrement>::PrefixDecrementResult> =
         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     PrefixDecrement::prefix_decrement(__r.as_pointer(), a0);
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f12<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
@@ -112,7 +112,7 @@ fn f13<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isi
         a0,
         __n.as_pointer().bind_lvalue_const(),
     );
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f14<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isize) -> Ptr<T1> {
@@ -124,7 +124,7 @@ fn f14<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isi
         a0,
         __n.as_pointer().bind_lvalue_const(),
     );
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f15<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
@@ -171,7 +171,7 @@ fn f19<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
     let __r: Value<<T1 as Subscripting<isize>>::SubscriptingResult> =
         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     Subscripting::subscripting(__r.as_pointer(), a0, __n.as_pointer().bind_lvalue_const());
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f20<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
@@ -210,14 +210,14 @@ fn f25<T1: CppIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> Ptr<T1> {
     let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     PrefixIncrement::prefix_increment(__r.as_pointer(), LvalueRef::<T1>::bind(a0.as_pointer()));
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f26<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> Ptr<T1> {
     let __r: Value<<T1 as PrefixDecrement>::PrefixDecrementResult> =
         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     PrefixDecrement::prefix_decrement(__r.as_pointer(), LvalueRef::<T1>::bind(a0.as_pointer()));
-    RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+    Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
 }
 
 fn f27<

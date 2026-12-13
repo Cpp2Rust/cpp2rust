@@ -32,9 +32,17 @@ fn main_0() -> i32 {
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut x: i32 = ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
-                .as_pointer()
-                .read());
+            let mut x: i32 = (({
+                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    ((__begin1).clone()).bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer()
+            .read());
             sum += x;
         }
     }

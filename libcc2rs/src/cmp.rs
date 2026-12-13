@@ -1333,7 +1333,7 @@ where
     fn synth_three_way(t: LvalueRef<Const<T>>, u: LvalueRef<Const<T>>) -> T::Category {
         let __r: Value<T::Category> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         T::three_way(__r.as_pointer(), t, u);
-        RefCell::replace(&__r, ZeroInitialization::zero_init())
+        Rc::try_unwrap(__r).ok().unwrap().into_inner()
     }
 }
 

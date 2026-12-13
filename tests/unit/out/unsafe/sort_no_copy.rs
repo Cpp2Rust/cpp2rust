@@ -51,15 +51,6 @@ impl MoveAssignable for Tracked {
         return &mut (*this);
     }
 }
-operators!(
-    Tracked,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Tracked = __lhs;
-            operator_lt_1(_a, __rhs)
-        })
-    },
-);
 impl Default for Tracked {
     fn default() -> Self {
         unsafe { Tracked { v: 0 } }
@@ -86,15 +77,6 @@ impl MoveOnly {
         (&raw mut (*this).v).write(v);
     }
 }
-operators!(
-    MoveOnly,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const MoveOnly = __lhs;
-            operator_lt_3(_a, __rhs)
-        })
-    },
-);
 pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
     return (((*a).v) < ((*b).v));
 }
@@ -113,26 +95,11 @@ impl Bag {
         DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
-operators!(
-    Bag,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_eq_4(_a, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_lt_5(_a, __rhs)
-        })
-    },
-);
-pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         < (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
-pub unsafe fn operator_eq_4(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_eq_5(a: *const Bag, b: *const Bag) -> bool {
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         == (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
@@ -160,8 +127,17 @@ unsafe fn main_0() -> i32 {
             (&__tmp_0).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Tracked {
-            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({
+                let mut __r: <*mut Tracked as Subscripting<isize>>::SubscriptingResult =
+                    ZeroInitialization::zero_init();
+                Subscripting::subscripting(
+                    &raw mut __r,
+                    (&__tmp_0).bind_lvalue_const(),
+                    (&__i).bind_lvalue_const(),
+                );
+                __r
+            })
+            .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -256,8 +232,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_1).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Tracked {
-            Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<Tracked>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_1 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -296,8 +271,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_2).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Tracked {
-            Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<Tracked>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_2 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -335,8 +309,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_3).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Tracked {
-            Subscripting::subscripting((&__tmp_3).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<Tracked>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_3 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -398,8 +371,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_4).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Tracked {
-            Subscripting::subscripting((&__tmp_4).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<Tracked>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_4 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -483,8 +455,17 @@ unsafe fn main_0() -> i32 {
             (&__tmp_6).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Bag {
-            Subscripting::subscripting((&__tmp_6).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({
+                let mut __r: <*mut Bag as Subscripting<isize>>::SubscriptingResult =
+                    ZeroInitialization::zero_init();
+                Subscripting::subscripting(
+                    &raw mut __r,
+                    (&__tmp_6).bind_lvalue_const(),
+                    (&__i).bind_lvalue_const(),
+                );
+                __r
+            })
+            .as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -566,8 +547,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_7).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut Bag {
-            Subscripting::subscripting((&__tmp_7).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<Bag>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_7 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -608,76 +588,11 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         temporary!(__tmp_10: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
-        assert!(Cpp17EqualityComparable::is_equal(
-            (&mut ({
-                let mut __tmp_8 = { CxxVector::begin((&mut bag_vec).bind_lvalue()) };
-                let mut __tmp_9 = { CxxVector::end((&mut bag_vec).bind_lvalue()) };
-                let mut __it = (__tmp_8).clone();
-                while NotEqualComparable::is_not_equal(
-                    (&__it).bind_lvalue_const(),
-                    (&__tmp_9).bind_lvalue_const(),
-                ) && !<Bag as Cpp17EqualityComparable<_, _>>::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const()),
-                    (&bags[(1) as usize]).bind_lvalue_const(),
-                ) {
-                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                }
-                __it
-            }))
-                .bind_lvalue_const(),
-            (temporary!(
-                __tmp_10,
-                Addition::addition(
-                    (&raw mut __tmp_10),
-                    (&mut (CxxVector::begin((&mut bag_vec).bind_lvalue()))).bind_lvalue_const(),
-                    (&1_isize).bind_lvalue_const()
-                )
-            ))
-            .bind_lvalue_const()
-        ))
+        assert!(Cpp17EqualityComparable::is_equal((& mut ({ let mut __tmp_8 = { CxxVector::begin((& mut bag_vec ).bind_lvalue())  };let mut __tmp_9 = { CxxVector::end((& mut bag_vec ).bind_lvalue())  }; let mut __it = (__tmp_8 ).clone(); while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&__tmp_9 ).bind_lvalue_const()) && !<Bag  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Bag>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const()); __r }, (&bags [ ( 1 ) as usize ] ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Bag>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue()); } __it } )).bind_lvalue_const(), (temporary!(__tmp_10, Addition::addition((&raw mut __tmp_10), (& mut (CxxVector::begin((& mut bag_vec ).bind_lvalue()) )).bind_lvalue_const(), (&1_isize ).bind_lvalue_const()) )).bind_lvalue_const()) )
     };
     {
         temporary!(__tmp_13: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
-        assert!(Cpp17EqualityComparable::is_equal(
-            (&mut ({
-                let mut __tmp_11 = { CxxVector::begin((&mut bag_vec).bind_lvalue()) };
-                let mut __tmp_12 = { CxxVector::end((&mut bag_vec).bind_lvalue()) };
-                let mut __best = copy_constructed(&raw const __tmp_11);
-                if NotEqualComparable::is_not_equal(
-                    (&__tmp_11).bind_lvalue_const(),
-                    (&__tmp_12).bind_lvalue_const(),
-                ) {
-                    let mut __it = (__tmp_11).clone();
-                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                    while NotEqualComparable::is_not_equal(
-                        (&__it).bind_lvalue_const(),
-                        (&__tmp_12).bind_lvalue_const(),
-                    ) {
-                        if <Bag>::is_less(
-                            Indirection::indirection((&__best).bind_lvalue_const()),
-                            Indirection::indirection((&__it).bind_lvalue_const()),
-                        ) {
-                            CopyAssignable::copy_assign(
-                                &raw mut __best,
-                                (&raw const __it).bind_lvalue_const(),
-                            );
-                        }
-                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                    }
-                }
-                __best
-            }))
-                .bind_lvalue_const(),
-            (temporary!(
-                __tmp_13,
-                Addition::addition(
-                    (&raw mut __tmp_13),
-                    (&mut (CxxVector::begin((&mut bag_vec).bind_lvalue()))).bind_lvalue_const(),
-                    (&2_isize).bind_lvalue_const()
-                )
-            ))
-            .bind_lvalue_const()
-        ))
+        assert!(Cpp17EqualityComparable::is_equal((& mut ({ let mut __tmp_11 = { CxxVector::begin((& mut bag_vec ).bind_lvalue())  };let mut __tmp_12 = { CxxVector::end((& mut bag_vec ).bind_lvalue())  }; let mut __best = copy_constructed(&raw const __tmp_11 ); if NotEqualComparable::is_not_equal((&__tmp_11 ).bind_lvalue_const(), (&__tmp_12 ).bind_lvalue_const()) { let mut __it = (__tmp_11 ).clone(); let mut __r: <RandomAccessIterator<Bag>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue()); while NotEqualComparable::is_not_equal( (&__it).bind_lvalue_const(), (&__tmp_12 ).bind_lvalue_const(), ) { if <Bag  as LessThanComparable<_, _, _>>::is_less({ let mut __r: <RandomAccessIterator<Bag>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&__best).bind_lvalue_const()); __r }, { let mut __r: <RandomAccessIterator<Bag>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const()); __r }) { CopyAssignable::copy_assign(&raw mut __best, (&raw const __it).bind_lvalue_const()); } let mut __r: <RandomAccessIterator<Bag>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue()); } } __best } )).bind_lvalue_const(), (temporary!(__tmp_13, Addition::addition((&raw mut __tmp_13), (& mut (CxxVector::begin((& mut bag_vec ).bind_lvalue()) )).bind_lvalue_const(), (&2_isize ).bind_lvalue_const()) )).bind_lvalue_const()) )
     };
     assert!(
         (({
@@ -717,10 +632,15 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_14: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
         assert!(
-            (((*Indirection::indirection(
-                (temporary!(__tmp_14 = bag_map.find(&bags[(2) as usize]))).bind_lvalue_const()
-            )
-            .as_ptr())
+            (((*{
+                let mut __r: <BidirectionalIterator<(Bag, i32)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(
+                    &raw mut __r,
+                    (temporary!(__tmp_14 = bag_map.find(&bags[(2) as usize]))).bind_lvalue_const(),
+                );
+                __r.as_ptr()
+            })
             .1) == (2))
         )
     };
@@ -780,8 +700,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_15).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut MoveOnly {
-            Subscripting::subscripting((&__tmp_15).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<MoveOnly>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_15 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -818,8 +737,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_16).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut MoveOnly {
-            Subscripting::subscripting((&__tmp_16).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<MoveOnly>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_16 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
@@ -864,6 +782,82 @@ unsafe fn main_0() -> i32 {
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
+impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>> for Tracked {
+    type Result = bool;
+    unsafe fn less(
+        __return: *mut bool,
+        a: LvalueRef<Const<Tracked>>,
+        b: LvalueRef<Const<Tracked>>,
+    ) {
+        let a = (a.as_ptr() as *const Tracked);
+        let b = (b.as_ptr() as *const Tracked);
+        __return.write(
+            ({
+                let _a: *const Tracked = a;
+                operator_lt_1(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_less(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+        let a = (a.as_ptr() as *const Tracked);
+        let b = (b.as_ptr() as *const Tracked);
+        {
+            temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_17 = ({
+                            let _a: *const Tracked = a;
+                            operator_lt_1(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_17),
+                    )
+                });
+                __v
+            }
+        }
+    }
+}
+impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for Bag {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
+        let a = (a.as_ptr() as *const Bag);
+        let b = (b.as_ptr() as *const Bag);
+        __return.write(
+            ({
+                let _a: *const Bag = a;
+                operator_lt_4(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_less(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+        let a = (a.as_ptr() as *const Bag);
+        let b = (b.as_ptr() as *const Bag);
+        {
+            temporary!(__tmp_18: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_18 = ({
+                            let _a: *const Bag = a;
+                            operator_lt_4(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_18),
+                    )
+                });
+                __v
+            }
+        }
+    }
+}
 impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag {
     type EqualResult = bool;
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) {
@@ -872,7 +866,7 @@ impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag
         __return.write(
             ({
                 let _a: *const Bag = a;
-                operator_eq_4(_a, b)
+                operator_eq_5(_a, b)
             }),
         );
     }
@@ -880,19 +874,97 @@ impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag
         let a = (a.as_ptr() as *mut Bag);
         let b = (b.as_ptr() as *const Bag);
         {
-            temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_19: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
                     temporary!(
-                        __tmp_17 = ({
+                        __tmp_19 = ({
                             let _a: *const Bag = a;
-                            operator_eq_4(_a, b)
+                            operator_eq_5(_a, b)
                         })
                     );
                     <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_17),
+                        RvalueRef::bind(&mut __tmp_19),
+                    )
+                });
+                __v
+            }
+        }
+    }
+}
+impl LessThanComparable<Bag, LvalueRef<Bag>, LvalueRef<Bag>> for Bag {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Bag>, b: LvalueRef<Bag>) {
+        let a = (a.as_ptr() as *mut Bag);
+        let b = (b.as_ptr() as *mut Bag);
+        __return.write(
+            ({
+                let _a: *const Bag = a;
+                operator_lt_4(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_less(a: LvalueRef<Bag>, b: LvalueRef<Bag>) -> bool {
+        let a = (a.as_ptr() as *mut Bag);
+        let b = (b.as_ptr() as *mut Bag);
+        {
+            temporary!(__tmp_20: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_20 = ({
+                            let _a: *const Bag = a;
+                            operator_lt_4(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_20),
+                    )
+                });
+                __v
+            }
+        }
+    }
+}
+impl LessThanComparable<MoveOnly, LvalueRef<Const<MoveOnly>>, LvalueRef<Const<MoveOnly>>>
+    for MoveOnly
+{
+    type Result = bool;
+    unsafe fn less(
+        __return: *mut bool,
+        a: LvalueRef<Const<MoveOnly>>,
+        b: LvalueRef<Const<MoveOnly>>,
+    ) {
+        let a = (a.as_ptr() as *const MoveOnly);
+        let b = (b.as_ptr() as *const MoveOnly);
+        __return.write(
+            ({
+                let _a: *const MoveOnly = a;
+                operator_lt_3(_a, b)
+            }),
+        );
+    }
+    unsafe fn is_less(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
+        let a = (a.as_ptr() as *const MoveOnly);
+        let b = (b.as_ptr() as *const MoveOnly);
+        {
+            temporary!(__tmp_21: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_21 = ({
+                            let _a: *const MoveOnly = a;
+                            operator_lt_3(_a, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_21),
                     )
                 });
                 __v

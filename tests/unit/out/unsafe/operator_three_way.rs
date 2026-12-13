@@ -29,19 +29,6 @@ impl S {
         return (((*this).v) == ((*o).v));
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(S::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater = |__lhs, __rhs| { libcc2rs::is_gt(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    three_way =
-        |__lhs, __rhs| -> libcc2rs::StrongOrdering { S::operator_cmp(&raw const (*__lhs), __rhs,) },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

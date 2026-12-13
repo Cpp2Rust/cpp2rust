@@ -482,8 +482,16 @@ pub fn push_addresses_19(mut dest: Ptr<CxxVector<Ptr<Chunk>>>, chunks: Ptr<CxxVe
             CxxVector::begin(((chunks).clone()).bind_lvalue()),
             CxxVector::end(((chunks).clone()).bind_lvalue()),
         ) {
-            let chunk: Ptr<Chunk> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
+            let chunk: Ptr<Chunk> = ({
+                let __r: Value<<RandomAccessIterator<Chunk> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    ((__begin1).clone()).bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer();
             CxxVector::push_back_rvalue(
                 ((dest).clone()).bind_lvalue(),
                 ((Rc::new(RefCell::new((chunk).clone()))).as_pointer()).bind_rvalue(),

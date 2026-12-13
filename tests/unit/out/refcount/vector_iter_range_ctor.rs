@@ -33,27 +33,6 @@ impl Reading {
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
-operators!(
-    Reading,
-    is_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } == { ({ Reading::to_i64((__rhs).clone()) }) })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } != { ({ Reading::to_i64((__rhs).clone()) }) })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } < { ({ Reading::to_i64((__rhs).clone()) }) })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } > { ({ Reading::to_i64((__rhs).clone()) }) })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } <= { ({ Reading::to_i64((__rhs).clone()) }) })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } >= { ({ Reading::to_i64((__rhs).clone()) }) })
-    },
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]

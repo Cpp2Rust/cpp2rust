@@ -85,10 +85,17 @@ pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
             CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
             CxxVector::end_const(((values).clone()).bind_lvalue_const()),
         ) {
-            let mut value: i32 =
-                ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+            let mut value: i32 = (({
+                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    ((__begin1).clone()).bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer()
+            .read());
             total += value;
         }
     }

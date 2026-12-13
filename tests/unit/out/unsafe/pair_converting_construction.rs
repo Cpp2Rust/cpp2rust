@@ -32,27 +32,6 @@ impl Meters {
         return (*this).value;
     }
 }
-operators!(
-    Meters,
-    is_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(&raw const (*__lhs))) == (Meters::to_i32(&raw const (*__rhs))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(&raw const (*__lhs))) != (Meters::to_i32(&raw const (*__rhs))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((Meters::to_i32(&raw const (*__lhs))) < (Meters::to_i32(&raw const (*__rhs))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((Meters::to_i32(&raw const (*__lhs))) > (Meters::to_i32(&raw const (*__rhs))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(&raw const (*__lhs))) <= (Meters::to_i32(&raw const (*__rhs))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(&raw const (*__lhs))) >= (Meters::to_i32(&raw const (*__rhs))))
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

@@ -19,33 +19,6 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-operators!(
-    p38_insert_range_by_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            == (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            != (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            < (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            > (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            <= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            >= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-);
 pub unsafe fn test_0() {
     let mut ratios: [p38_insert_range_by_conversion_function_Ratio; 2] = [
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
@@ -233,8 +206,13 @@ pub unsafe fn test_3() {
                     )
                 ))
                 .bind_lvalue_const()
-            )) && ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
-                as *mut i32))
+            )) && ((*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32))
                 == (4))
         )
     };

@@ -26,7 +26,7 @@ fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr
                 __first.as_pointer().bind_lvalue_const(),
                 __index.as_pointer().bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
     };
@@ -59,7 +59,7 @@ fn f2<
                 let __r: Value<<T2 as Indirection>::IndirectionResult> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Indirection::indirection(__r.as_pointer(), __out.as_pointer().bind_lvalue_const());
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             },
             {
                 let __r: Value<<T1 as Indirection>::IndirectionResult> =
@@ -68,7 +68,7 @@ fn f2<
                     __r.as_pointer(),
                     __first.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             },
         );
         let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
@@ -101,7 +101,7 @@ fn f3<
             let __r: Value<<T1 as Indirection>::IndirectionResult> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         },
         a2.clone().bind_lvalue_const(),
     ) {
@@ -135,7 +135,7 @@ where
                 __first.as_pointer().bind_lvalue_const(),
                 __index.as_pointer().bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
     };
@@ -191,7 +191,7 @@ fn f8<
                         __r.as_pointer(),
                         __best.as_pointer().bind_lvalue_const(),
                     );
-                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
                 },
                 {
                     let __r: Value<<T1 as Indirection>::IndirectionResult> =
@@ -200,7 +200,7 @@ fn f8<
                         __r.as_pointer(),
                         __it.as_pointer().bind_lvalue_const(),
                     );
-                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
                 },
             ) {
                 CopyAssignable::copy_assign(
@@ -257,7 +257,7 @@ fn f10<
                         __r.as_pointer(),
                         __write.as_pointer().bind_lvalue_const(),
                     );
-                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
                 },
                 {
                     let __r: Value<<T1 as Indirection>::IndirectionResult> =
@@ -266,7 +266,7 @@ fn f10<
                         __r.as_pointer(),
                         __it.as_pointer().bind_lvalue_const(),
                     );
-                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
                 },
             ) {
                 let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
@@ -283,7 +283,7 @@ fn f10<
                             __r.as_pointer(),
                             __write.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<T1 as Indirection>::IndirectionResult> =
@@ -292,7 +292,7 @@ fn f10<
                             __r.as_pointer(),
                             __it.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 );
             }
@@ -327,7 +327,7 @@ fn f12<
                 let __r: Value<<T1 as Indirection>::IndirectionResult> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             },
             a2.clone().bind_lvalue_const(),
         );
@@ -355,7 +355,7 @@ where
                 let __r: Value<<T1 as Indirection>::IndirectionResult> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             },),
         );
         __bytes.push(__c.as_pointer().read() as u8);
@@ -393,7 +393,7 @@ where
                 __first.as_pointer().bind_lvalue_const(),
                 __index.as_pointer().bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
     };
@@ -454,7 +454,7 @@ fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
                 __first.as_pointer().bind_lvalue_const(),
                 __index.as_pointer().bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         }
     };
     let __random = std::hash::RandomState::new();

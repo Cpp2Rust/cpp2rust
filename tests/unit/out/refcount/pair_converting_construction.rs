@@ -33,27 +33,6 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
-operators!(
-    Meters,
-    is_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32((__lhs).clone()) }) } == { ({ Meters::to_i32((__rhs).clone()) }) })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32((__lhs).clone()) }) } != { ({ Meters::to_i32((__rhs).clone()) }) })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32((__lhs).clone()) }) } < { ({ Meters::to_i32((__rhs).clone()) }) })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32((__lhs).clone()) }) } > { ({ Meters::to_i32((__rhs).clone()) }) })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32((__lhs).clone()) }) } <= { ({ Meters::to_i32((__rhs).clone()) }) })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32((__lhs).clone()) }) } >= { ({ Meters::to_i32((__rhs).clone()) }) })
-    },
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]

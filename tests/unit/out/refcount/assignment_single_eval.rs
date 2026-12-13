@@ -2325,7 +2325,13 @@ pub fn test_stable_containers_58() {
     )));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
-            (Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer()
+            ({
+                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer()
         }) {
             (__tmp_153, __tmp_154) => __tmp_154.with_mut(|__tmp_154| {
                 (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;

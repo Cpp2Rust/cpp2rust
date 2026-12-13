@@ -60,10 +60,6 @@ impl ordering_Key {
         return (((*this).v) < ((*o).v));
     }
 }
-operators!(
-    ordering_Key,
-    is_less = |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), __rhs,) },
-);
 pub unsafe fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a),
@@ -186,5 +182,38 @@ unsafe fn main_0() -> i32 {
     test_1();
     test_2();
     return 0;
+}
+impl
+    LessThanComparable<ordering_Key, LvalueRef<Const<ordering_Key>>, LvalueRef<Const<ordering_Key>>>
+    for ordering_Key
+{
+    type Result = bool;
+    unsafe fn less(
+        __return: *mut bool,
+        a: LvalueRef<Const<ordering_Key>>,
+        b: LvalueRef<Const<ordering_Key>>,
+    ) {
+        let a = (a.as_ptr() as *const ordering_Key);
+        let b = (b.as_ptr() as *const ordering_Key);
+        __return.write(ordering_Key::operator_lt(&raw const (*a), b));
+    }
+    unsafe fn is_less(
+        a: LvalueRef<Const<ordering_Key>>,
+        b: LvalueRef<Const<ordering_Key>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const ordering_Key);
+        let b = (b.as_ptr() as *const ordering_Key);
+        {
+            temporary!(__tmp_0: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(__tmp_0 = ordering_Key::operator_lt(&raw const (*a), b,));
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
+                });
+                __v
+            }
+        }
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

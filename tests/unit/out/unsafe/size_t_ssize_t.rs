@@ -40,11 +40,25 @@ pub unsafe fn size_t_in_rules_3() {
             (&__tmp_0).bind_lvalue_const(),
         ) {
             <u64 as AssignableFrom<_>>::assign_from(
-                Indirection::indirection((&__out).bind_lvalue_const()),
-                Indirection::indirection((&__first).bind_lvalue_const()),
+                {
+                    let mut __r: <*mut u64 as Indirection>::IndirectionResult =
+                        ZeroInitialization::zero_init();
+                    Indirection::indirection(&raw mut __r, (&__out).bind_lvalue_const());
+                    __r
+                },
+                {
+                    let mut __r: <*mut i32 as Indirection>::IndirectionResult =
+                        ZeroInitialization::zero_init();
+                    Indirection::indirection(&raw mut __r, (&__first).bind_lvalue_const());
+                    __r
+                },
             );
-            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
-            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
+            let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
+                ZeroInitialization::zero_init();
+            PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __first).bind_lvalue());
+            let mut __r: <*mut u64 as PrefixIncrement>::PrefixIncrementResult =
+                ZeroInitialization::zero_init();
+            PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -86,8 +100,15 @@ pub unsafe fn size_t_in_rules_3() {
     {
         temporary!(__tmp_1: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         assert!(
-            (((*Indirection::indirection((temporary!(__tmp_1 = m.begin())).bind_lvalue_const())
-                .as_ptr())
+            (((*{
+                let mut __r: <BidirectionalIterator<(u64, u64)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(
+                    &raw mut __r,
+                    (temporary!(__tmp_1 = m.begin())).bind_lvalue_const(),
+                );
+                __r.as_ptr()
+            })
             .0) == (1_u64))
         )
     };
@@ -232,10 +253,17 @@ pub unsafe fn size_t_in_rules_3() {
             (&__tmp_8).bind_lvalue_const(),
         ) {
             <u64 as AssignableFrom<_>>::assign_from(
-                Indirection::indirection((&__it).bind_lvalue_const()),
+                {
+                    let mut __r: <RandomAccessIterator<u64> as Indirection>::IndirectionResult =
+                        ZeroInitialization::zero_init();
+                    Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
+                    __r
+                },
                 (&(k as u64)).bind_lvalue_const(),
             );
-            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+            let mut __r: <RandomAccessIterator<u64> as PrefixIncrement>::PrefixIncrementResult =
+                ZeroInitialization::zero_init();
+            PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
         }
     };
     Swappable::swap(
@@ -265,10 +293,15 @@ pub unsafe fn size_t_in_rules_3() {
     {
         temporary!(__tmp_10: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         assert!(
-            ((((*Indirection::indirection(
-                (temporary!(__tmp_10 = m2.find(&(k as u64)))).bind_lvalue_const()
-            )
-            .as_ptr())
+            ((((*{
+                let mut __r: <BidirectionalIterator<(u64, u64)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(
+                    &raw mut __r,
+                    (temporary!(__tmp_10 = m2.find(&(k as u64)))).bind_lvalue_const(),
+                );
+                __r.as_ptr()
+            })
             .1) as usize)
                 == (k))
         )
@@ -318,10 +351,17 @@ pub unsafe fn size_t_in_rules_3() {
                 (&__it).bind_lvalue_const(),
                 (&__tmp_12).bind_lvalue_const(),
             ) && !<u64 as Cpp17EqualityComparable<_, _>>::is_equal(
-                Indirection::indirection((&__it).bind_lvalue_const()),
+                {
+                    let mut __r: <RandomAccessIterator<u64> as Indirection>::IndirectionResult =
+                        ZeroInitialization::zero_init();
+                    Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
+                    __r
+                },
                 (&(k as u64)).bind_lvalue_const(),
             ) {
-                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                let mut __r: <RandomAccessIterator<u64> as PrefixIncrement>::PrefixIncrementResult =
+                    ZeroInitialization::zero_init();
+                PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
             }
             __it
         }))
@@ -339,7 +379,13 @@ pub unsafe fn size_t_in_rules_3() {
         )
     });
     assert!(
-        ((*((Indirection::indirection((&mut ci).bind_lvalue_const())).as_ptr() as *const u64))
+        ((*(({
+            let mut __r: <RandomAccessIterator<u64> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut ci).bind_lvalue_const());
+            __r
+        })
+        .as_ptr() as *const u64))
             == (9_u64))
     );
 }

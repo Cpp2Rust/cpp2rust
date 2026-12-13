@@ -71,8 +71,13 @@ pub unsafe fn sum_1(values: *const CxxVector<i32>) -> i32 {
             CxxVector::begin_const((values).bind_lvalue_const()),
             CxxVector::end_const((values).bind_lvalue_const()),
         ) {
-            let mut value: i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const()))
-                .as_ptr() as *const i32));
+            let mut value: i32 = (*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *const i32));
             total += value;
         }
     }

@@ -32,27 +32,6 @@ impl Reading {
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
-operators!(
-    Reading,
-    is_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) == (Reading::to_i64(&raw const (*__rhs))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) != (Reading::to_i64(&raw const (*__rhs))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) < (Reading::to_i64(&raw const (*__rhs))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) > (Reading::to_i64(&raw const (*__rhs))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) <= (Reading::to_i64(&raw const (*__rhs))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) >= (Reading::to_i64(&raw const (*__rhs))))
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

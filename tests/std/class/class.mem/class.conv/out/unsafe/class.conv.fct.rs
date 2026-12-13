@@ -39,33 +39,6 @@ impl p2_implicit_conversion_function_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-operators!(
-    p2_implicit_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            == (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            != (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            < (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            > (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            <= (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            >= (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
-    },
-);
 pub unsafe fn test_1() {
     let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
         numerator: 9,

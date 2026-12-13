@@ -20,11 +20,6 @@ pub struct Defaulted {
     #[offset(4)]
     pub b: i32,
 }
-operators!(
-    Defaulted,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
-);
 pub fn operator_cmp_1(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
     {
         let cmp: Value<libcc2rs::StrongOrdering> =
@@ -49,24 +44,6 @@ pub struct DefaultedOrd {
     #[offset(0)]
     pub a: i32,
 }
-operators!(
-    DefaultedOrd,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less =
-        |__lhs, __rhs| { libcc2rs::is_lt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) }))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) }))
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) })
-    },
-);
 pub fn operator_eq_3(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
@@ -86,15 +63,6 @@ pub struct Inline {
     #[offset(0)]
     pub a: i32,
 }
-operators!(
-    Inline,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
-    addition = |__return, __lhs, __rhs| -> Inline {
-        __return.write(({ operator_add_5((__lhs).clone(), (__rhs).clone()) }));
-    },
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
@@ -103,11 +71,6 @@ pub struct OutOfLine {
     #[offset(0)]
     pub a: i32,
 }
-operators!(
-    OutOfLine,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_6((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { ({ operator_ne_7((__lhs).clone(), (__rhs).clone(),) }) },
-);
 pub fn operator_eq_6(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
@@ -131,18 +94,6 @@ pub struct Tmpl_int_ {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    Tmpl_int_,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_9((__lhs).clone(), (__rhs).clone(),) }) },
-);
-pub fn operator_eq_11(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
-    return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
-}
-pub fn operator_lt_12(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
-    return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
@@ -151,13 +102,7 @@ pub struct Tmpl_long_ {
     #[offset(0)]
     pub v: i64,
 }
-operators!(
-    Tmpl_long_,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_12((__lhs).clone(), (__rhs).clone(),) }) },
-);
-pub fn operator_eq_13(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
+pub fn operator_eq_11(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
     return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
@@ -168,11 +113,6 @@ pub struct TmplDefaulted_int_ {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    TmplDefaulted_int_,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -244,9 +184,9 @@ fn main_0() -> i32 {
     let v1: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v2: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v3: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 8 }));
-    assert!(({ operator_eq_13(v1.as_pointer(), v2.as_pointer(),) }));
-    assert!(!({ operator_eq_13(v1.as_pointer(), v3.as_pointer(),) }));
-    assert!(!({ operator_eq_13(v1.as_pointer(), v3.as_pointer(),) }));
+    assert!(({ operator_eq_11(v1.as_pointer(), v2.as_pointer(),) }));
+    assert!(!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) }));
+    assert!(!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

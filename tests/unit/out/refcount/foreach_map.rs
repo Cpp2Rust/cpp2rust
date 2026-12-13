@@ -36,8 +36,7 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
         ) {
-            let i: Ptr<(Value<i32>, Value<f64>)> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
+            let i : Ptr< (Value<i32>, Value<f64>) > = ({let __r: Value<<BidirectionalIterator<(Value<i32>, Value<f64>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ;
             sum += (*(*i.upgrade().deref()).1.borrow());
         }
     }
@@ -48,33 +47,9 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
         ) {
-            object!(
-                i,
-                ((Value<i32>, Value<f64>)),
-                |i| match (
-                    (Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
-                        .as_pointer(),
-                ) {
-                    (__tmp_0,) => {
-                        {
-                            CopyConstructible::copy_constructor(
-                                (i.clone()).with(|__p| __p.0.as_pointer()),
-                                (*__tmp_0.upgrade().deref())
-                                    .0
-                                    .as_pointer()
-                                    .bind_lvalue_const(),
-                            );
-                            CopyConstructible::copy_constructor(
-                                (i.clone()).with(|__p| __p.1.as_pointer()),
-                                (*__tmp_0.upgrade().deref())
-                                    .1
-                                    .as_pointer()
-                                    .bind_lvalue_const(),
-                            );
-                        }
-                    }
-                }
-            );
+            object!(i, ((Value<i32>, Value<f64>)), |i| {
+                match (({let __r: Value<<BidirectionalIterator<(Value<i32>, Value<f64>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ,) { (__tmp_0,) => { {CopyConstructible::copy_constructor( (i.clone()).with(|__p| __p.0.as_pointer()), (*__tmp_0.upgrade().deref()) .0.as_pointer().bind_lvalue_const(), ); CopyConstructible::copy_constructor( (i.clone()).with(|__p| __p.1.as_pointer()), (*__tmp_0.upgrade().deref()) .1.as_pointer().bind_lvalue_const(), );} } }
+            });
             sum += ((*(*i.borrow()).0.borrow()) as f64);
         }
     }
@@ -86,33 +61,9 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
         ) {
-            object!(
-                i,
-                ((Value<i32>, Value<f64>)),
-                |i| match (
-                    (Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
-                        .as_pointer(),
-                ) {
-                    (__tmp_1,) => {
-                        {
-                            CopyConstructible::copy_constructor(
-                                (i.clone()).with(|__p| __p.0.as_pointer()),
-                                (*__tmp_1.upgrade().deref())
-                                    .0
-                                    .as_pointer()
-                                    .bind_lvalue_const(),
-                            );
-                            CopyConstructible::copy_constructor(
-                                (i.clone()).with(|__p| __p.1.as_pointer()),
-                                (*__tmp_1.upgrade().deref())
-                                    .1
-                                    .as_pointer()
-                                    .bind_lvalue_const(),
-                            );
-                        }
-                    }
-                }
-            );
+            object!(i, ((Value<i32>, Value<f64>)), |i| {
+                match (({let __r: Value<<BidirectionalIterator<(Value<i32>, Value<f64>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ,) { (__tmp_1,) => { {CopyConstructible::copy_constructor( (i.clone()).with(|__p| __p.0.as_pointer()), (*__tmp_1.upgrade().deref()) .0.as_pointer().bind_lvalue_const(), ); CopyConstructible::copy_constructor( (i.clone()).with(|__p| __p.1.as_pointer()), (*__tmp_1.upgrade().deref()) .1.as_pointer().bind_lvalue_const(), );} } }
+            });
             (*(*i.borrow()).1.borrow_mut()) = (-1_i32 as f64);
             assert!(({ ((*(*i.borrow()).1.borrow()) == (-1_i32 as f64)) }));
         }
@@ -124,8 +75,7 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
         ) {
-            let i: Ptr<(Value<i32>, Value<f64>)> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
+            let i : Ptr< (Value<i32>, Value<f64>) > = ({let __r: Value<<BidirectionalIterator<(Value<i32>, Value<f64>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ;
             assert!(({ ((*(*i.upgrade().deref()).1.borrow()) != (-1_i32 as f64)) }));
         }
     }

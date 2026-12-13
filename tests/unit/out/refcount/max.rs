@@ -49,10 +49,6 @@ impl Bag {
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-operators!(
-    Bag,
-    is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
-);
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
@@ -139,21 +135,44 @@ fn main_0() -> i32 {
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
-            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+            let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue());
             while NotEqualComparable::is_not_equal(
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                if <i32>::is_less(
-                    Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                if <i32 as LessThanComparable<_, _, _>>::is_less(
+                    {
+                        let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __best.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __it.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 ) {
                     CopyAssignable::copy_assign(
                         __best.as_pointer(),
                         __it.as_pointer().bind_lvalue_const(),
                     );
                 }
-                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __it.as_pointer().bind_lvalue(),
+                );
             }
         }
         MoveConstructible::move_constructor((max.clone()), __best.as_pointer().bind_rvalue());
@@ -271,6 +290,35 @@ fn main_0() -> i32 {
     }
     assert!((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3));
     return 0;
+}
+impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for Bag {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ operator_lt_4((a).clone(), (b).clone()) }));
+    }
+    fn is_less(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_19: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_19 =
+                            Rc::new(RefCell::new(({ operator_lt_4((a).clone(), (b).clone(),) })))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_19.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = calls_0.with(|_| ());

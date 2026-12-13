@@ -34,7 +34,6 @@ return Ptr::alloc_array((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
 } pub fn deallocate ( this: Ptr<Self> , mut p : Ptr< i32 > , mut n : usize , ) { (*deallocations_1.with(Value::clone).borrow_mut()) [(this .with(|__s| __s . id ) ) as usize] . prefix_inc () ;
 p .delete() ;
 } }
-operators!( Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ , is_equal = |__lhs, __rhs| { ( { operator_eq_3 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_3 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , ) ;
 impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : next_id_2 .with(|rc| *rc.borrow()) , } } } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -54,7 +53,6 @@ return Ptr::alloc_array((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
 } pub fn deallocate ( this: Ptr<Self> , mut p : Ptr< i32 > , mut n : usize , ) { (*deallocations_1.with(Value::clone).borrow_mut()) [(this .with(|__s| __s . id ) ) as usize] . prefix_inc () ;
 p .delete() ;
 } }
-operators!( Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ , is_equal = |__lhs, __rhs| { ( { operator_eq_4 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_4 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , ) ;
 impl Default for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { { Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : next_id_2 .with(|rc| *rc.borrow()) , } } } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -74,27 +72,20 @@ return Ptr::alloc_array((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) ;
 } pub fn deallocate ( this: Ptr<Self> , mut p : Ptr< i32 > , mut n : usize , ) { (*deallocations_1.with(Value::clone).borrow_mut()) [(this .with(|__s| __s . id ) ) as usize] . prefix_inc () ;
 p .delete() ;
 } }
-operators!( Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ , is_equal = |__lhs, __rhs| { ( { operator_eq_5 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_5 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , ) ;
 impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn default() -> Self { { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { id : next_id_2 .with(|rc| *rc.borrow()) , } } } }
-pub fn operator_eq_4(
+pub fn operator_eq_3(
     a : Ptr< Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >,
     b : Ptr< Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >,
 ) -> bool {
     return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
 }
-pub fn operator_eq_3(
+pub fn operator_eq_4(
     a : Ptr< Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >,
     b : Ptr< Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >,
 ) -> bool {
     return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
 }
-pub fn operator_eq_5(
-    a : Ptr< Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >,
-    b : Ptr< Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >,
-) -> bool {
-    return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
-}
-pub fn test_6() {
+pub fn test_5() {
     next_id_2.with(|rc| *rc.borrow_mut() = 1);
     {
         object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
@@ -131,7 +122,7 @@ pub fn test_6() {
         }) == 1)
     );
 }
-pub fn test_7() {
+pub fn test_6() {
     next_id_2.with(|rc| *rc.borrow_mut() = 2);
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
     CxxVector::push_back_rvalue(
@@ -154,7 +145,7 @@ pub fn test_7() {
         }) == 0)
     );
 }
-pub fn test_8() {
+pub fn test_7() {
     next_id_2.with(|rc| *rc.borrow_mut() = 4);
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
     CxxVector::push_back_rvalue(
@@ -190,7 +181,7 @@ pub fn test_8() {
         }) == 0)
     );
 }
-pub fn test_9() {
+pub fn test_8() {
     next_id_2.with(|rc| *rc.borrow_mut() = 6);
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     CxxVector::push_back_rvalue(
@@ -234,7 +225,7 @@ pub fn test_9() {
         }) == 3)
     );
 }
-pub fn test_10() {
+pub fn test_9() {
     next_id_2.with(|rc| *rc.borrow_mut() = 8);
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     CxxVector::push_back_rvalue(
@@ -278,7 +269,7 @@ pub fn test_10() {
         }) == 2)
     );
 }
-pub fn test_11() {
+pub fn test_10() {
     next_id_2.with(|rc| *rc.borrow_mut() = 10);
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     CxxVector::push_back_rvalue(
@@ -325,7 +316,7 @@ pub fn test_11() {
         }) == 2)
     );
 }
-pub fn test_12() {
+pub fn test_11() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -338,14 +329,20 @@ pub fn test_12() {
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (((Indirection::indirection(
-                (temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxVector::begin_const(
-                        (v.as_pointer()).bind_lvalue_const()
-                    )))
-                ))
-                .bind_lvalue_const()
-            ))
+            ((({
+                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    (temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(CxxVector::begin_const(
+                            (v.as_pointer()).bind_lvalue_const()
+                        )))
+                    ))
+                    .bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
             .as_pointer()
             .read())
                 == 1)
@@ -392,7 +389,7 @@ pub fn test_12() {
         .bind_lvalue_const()
     ));
 }
-pub fn test_13() {
+pub fn test_12() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -425,6 +422,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
+    ({ test_5() });
     ({ test_6() });
     ({ test_7() });
     ({ test_8() });
@@ -432,7 +430,6 @@ fn main_0() -> i32 {
     ({ test_10() });
     ({ test_11() });
     ({ test_12() });
-    ({ test_13() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

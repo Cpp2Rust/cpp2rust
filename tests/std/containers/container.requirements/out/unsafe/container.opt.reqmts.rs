@@ -93,12 +93,6 @@ impl p4_less_than_comparable_elements_Key {
         return (((*this).v) < ((*o).v));
     }
 }
-operators!(
-    p4_less_than_comparable_elements_Key,
-    is_less = |__lhs, __rhs| {
-        p4_less_than_comparable_elements_Key::operator_lt(&raw const (*__lhs), __rhs)
-    },
-);
 pub unsafe fn test_1() {
     object!(a, (CxxVector<p4_less_than_comparable_elements_Key>), |a| {
         Constructor::constructor(
@@ -206,42 +200,6 @@ impl p4_user_three_way_elements_Version {
         return (((*this).major) == ((*o).major));
     }
 }
-operators!(
-    p4_user_three_way_elements_Version,
-    is_equal = |__lhs, __rhs| {
-        p4_user_three_way_elements_Version::operator_eq(&raw const (*__lhs), __rhs)
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p4_user_three_way_elements_Version::operator_eq(&raw const (*__lhs), __rhs))
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(p4_user_three_way_elements_Version::operator_cmp(
-            &raw const (*__lhs),
-            __rhs,
-        ))
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(p4_user_three_way_elements_Version::operator_cmp(
-            &raw const (*__lhs),
-            __rhs,
-        ))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(p4_user_three_way_elements_Version::operator_cmp(
-            &raw const (*__lhs),
-            __rhs,
-        ))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(p4_user_three_way_elements_Version::operator_cmp(
-            &raw const (*__lhs),
-            __rhs,
-        ))
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        p4_user_three_way_elements_Version::operator_cmp(&raw const (*__lhs), __rhs)
-    },
-);
 pub unsafe fn test_2() {
     object!(a, (CxxVector<p4_user_three_way_elements_Version>), |a| {
         Constructor::constructor(

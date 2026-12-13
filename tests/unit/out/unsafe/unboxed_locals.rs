@@ -28,8 +28,13 @@ pub unsafe fn total_2(v: *const CxxVector<i32>) -> i32 {
             CxxVector::begin_const((v).bind_lvalue_const()),
             CxxVector::end_const((v).bind_lvalue_const()),
         ) {
-            let mut x: i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                as *const i32));
+            let mut x: i32 = (*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *const i32));
             s += x;
         }
     }

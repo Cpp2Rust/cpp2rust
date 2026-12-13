@@ -50,21 +50,6 @@ impl Alloc_int_ {
         };
     }
 }
-operators!(
-    Alloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Alloc_int_ = __lhs;
-            operator_eq_3(_a, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _a: *const Alloc_int_ = __lhs;
-            operator_eq_3(_a, __rhs)
-        })
-    },
-);
 impl Default for Alloc_int_ {
     fn default() -> Self {
         unsafe {
@@ -255,33 +240,12 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-operators!(
-    p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
-            operator_eq_10(_arg0, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
-            operator_eq_10(_arg0, __rhs)
-        })
-    },
-);
 impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     fn default() -> Self {
         unsafe { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
     }
 }
-pub unsafe fn operator_eq_10(
-    _a0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    _a1: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-) -> bool {
-    return true;
-}
-pub unsafe fn test_11() {
+pub unsafe fn test_10() {
     object!(
         a,
         (CxxVector<i32, p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>),
@@ -303,7 +267,7 @@ pub unsafe fn test_11() {
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut always_equal_allocations_9)) == (2)));
 }
-pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
+pub static mut empty_allocations_11: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -314,7 +278,7 @@ pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_11)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
@@ -330,28 +294,7 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         };
     }
 }
-operators!(
-    p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
-        })
-    },
-);
-pub unsafe fn operator_eq_13(
-    _a0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    _a1: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-) -> bool {
-    return true;
-}
-pub unsafe fn test_14() {
+pub unsafe fn test_12() {
     object!(
         a,
         (CxxVector<i32, p91_move_assignment_empty_allocator_EmptyAlloc_int_>),
@@ -371,9 +314,9 @@ pub unsafe fn test_14() {
     };
     assert!(((CxxVector::data((&mut a).bind_lvalue())) == (p)));
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)) == (2)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_11)) == (2)));
 }
-pub unsafe fn test_15() {
+pub unsafe fn test_13() {
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_3: Alloc_int_ = ZeroInitialization::zero_init());
         Constructor::constructor(
@@ -427,9 +370,9 @@ unsafe fn main_0() -> i32 {
     test_6();
     test_7();
     test_8();
-    test_11();
-    test_14();
-    test_15();
+    test_10();
+    test_12();
+    test_13();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
@@ -437,5 +380,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const deallocations_1);
     std::cell::LazyCell::force(&*&raw const next_id_2);
     std::cell::LazyCell::force(&*&raw const always_equal_allocations_9);
-    std::cell::LazyCell::force(&*&raw const empty_allocations_12);
+    std::cell::LazyCell::force(&*&raw const empty_allocations_11);
 }

@@ -35,10 +35,25 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<
+                            <RandomAccessIterator<i32> as Indirection>::IndirectionResult,
+                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __it.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                     (__tmp_0).clone().clone().bind_lvalue_const(),
                 ) {
-                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                    let __r: Value<
+                        <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult,
+                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    PrefixIncrement::prefix_increment(
+                        __r.as_pointer(),
+                        __it.as_pointer().bind_lvalue(),
+                    );
                 }
                 MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
             }
@@ -50,9 +65,14 @@ fn main_0() -> i32 {
             .bind_lvalue_const()
     ));
     assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
+        ((({
+            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        })
+        .as_pointer()
+        .read())
             == 7)
     );
     {
@@ -70,10 +90,17 @@ fn main_0() -> i32 {
         let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> LvalueRef<i32> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
-                __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
+            {
+                let __r: Value<
+                    <RandomAccessIterator<i32> as Subscripting<isize>>::SubscriptingResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Subscripting::subscripting(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            }
         };
         let __random = std::hash::RandomState::new();
         for __i in (1..__n).rev() {
@@ -97,10 +124,17 @@ fn main_0() -> i32 {
         let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<i32> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
-                __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
+            ({
+                let __r: Value<
+                    <RandomAccessIterator<i32> as Subscripting<isize>>::SubscriptingResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Subscripting::subscripting(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
             .as_pointer()
         };
         let mut __order: Vec<isize> = (0..__n).collect();

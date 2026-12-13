@@ -36,10 +36,6 @@ impl Key {
         return (((*this).k) < ((*o).k));
     }
 }
-operators!(
-    Key,
-    is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), __rhs,) },
-);
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
     Key::constructor_1(__return, k);
@@ -73,10 +69,15 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
-            & ((((*Indirection::indirection(
-                (temporary!(__tmp_0 = m.find(&a))).bind_lvalue_const(),
-            )
-            .as_ptr())
+            & ((((*{
+                let mut __r: <BidirectionalIterator<(Key, i32)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(
+                    &raw mut __r,
+                    (temporary!(__tmp_0 = m.find(&a))).bind_lvalue_const(),
+                );
+                __r.as_ptr()
+            })
             .1) == (11)) as i32))
             != 0
     };
@@ -115,8 +116,15 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_3: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
         (*m.subscript(
-            &(*Indirection::indirection((temporary!(__tmp_3 = m.begin())).bind_lvalue_const())
-                .as_ptr())
+            &(*{
+                let mut __r: <BidirectionalIterator<(Key, i32)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(
+                    &raw mut __r,
+                    (temporary!(__tmp_3 = m.begin())).bind_lvalue_const(),
+                );
+                __r.as_ptr()
+            })
             .0,
             || 0_i32,
         )) += 1
@@ -127,8 +135,15 @@ unsafe fn main_0() -> i32 {
         != 0;
     let mut first: *const Key = {
         temporary!(__tmp_4: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
-        (&(*Indirection::indirection((temporary!(__tmp_4 = m.begin())).bind_lvalue_const())
-            .as_ptr())
+        (&(*{
+            let mut __r: <BidirectionalIterator<(Key, i32)> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(
+                &raw mut __r,
+                (temporary!(__tmp_4 = m.begin())).bind_lvalue_const(),
+            );
+            __r.as_ptr()
+        })
         .0 as *const Key)
     };
     {
@@ -144,10 +159,15 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_6: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
-            & (((&(*Indirection::indirection(
-                (temporary!(__tmp_6 = m.find(&a))).bind_lvalue_const(),
-            )
-            .as_ptr())
+            & (((&(*{
+                let mut __r: <BidirectionalIterator<(Key, i32)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(
+                    &raw mut __r,
+                    (temporary!(__tmp_6 = m.find(&a))).bind_lvalue_const(),
+                );
+                __r.as_ptr()
+            })
             .0 as *const Key)
                 == (first)) as i32))
             != 0
@@ -166,13 +186,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((m.erase_key(&b)) == (0_usize)) as i32)) != 0;
     {
         temporary!(__tmp_7: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
-        ok = ((ok as i32)
-            & (((m.erase_key(
-                &(*Indirection::indirection((temporary!(__tmp_7 = m.begin())).bind_lvalue_const())
-                    .as_ptr())
-                .0,
-            )) == (1_usize)) as i32))
-            != 0
+        ok = ( ( ok as i32 ) & ( ( ( ( m .erase_key(&( * {let mut __r: <BidirectionalIterator<(Key, i32)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_7 = m .begin() )).bind_lvalue_const()); __r.as_ptr()} ) .0 ) ) == ( 1_usize ) ) ) as i32 ) ) != 0
     };
     ok = ((ok as i32)
         & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (7))
@@ -183,9 +197,13 @@ unsafe fn main_0() -> i32 {
     let mut sum: i32 = 0;
     {
         'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
-            let entry: *const (Key, i32) =
-                &(*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                    as *mut (Key, i32)));
+            let entry: *const (Key, i32) = &(*(({
+                let mut __r: <BidirectionalIterator<(Key, i32)> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut (Key, i32)));
             sum += (((*entry).0.k) * ((*entry).1));
         }
     }
@@ -202,6 +220,29 @@ unsafe fn main_0() -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)),
     );
     return if ok { 0 } else { 1 };
+}
+impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for Key {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) {
+        let a = (a.as_ptr() as *const Key);
+        let b = (b.as_ptr() as *const Key);
+        __return.write(Key::operator_lt(&raw const (*a), b));
+    }
+    unsafe fn is_less(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+        let a = (a.as_ptr() as *const Key);
+        let b = (b.as_ptr() as *const Key);
+        {
+            temporary!(__tmp_8: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(__tmp_8 = Key::operator_lt(&raw const (*a), b,));
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_8))
+                });
+                __v
+            }
+        }
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

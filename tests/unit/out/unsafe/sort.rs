@@ -36,8 +36,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_0).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<i32>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_0 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {

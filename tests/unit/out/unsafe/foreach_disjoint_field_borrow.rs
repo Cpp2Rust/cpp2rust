@@ -38,8 +38,13 @@ unsafe fn main_0() -> i32 {
             CxxVector::begin((&mut s.v).bind_lvalue()),
             CxxVector::end((&mut s.v).bind_lvalue()),
         ) {
-            let mut e: i32 = (*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                as *mut i32));
+            let mut e: i32 = (*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                __r
+            })
+            .as_ptr() as *mut i32));
             s.a.postfix_inc();
         }
     }

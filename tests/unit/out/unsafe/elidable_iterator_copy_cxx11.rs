@@ -32,10 +32,16 @@ unsafe fn main_0() -> i32 {
                     (&__it).bind_lvalue_const(),
                     (&__tmp_1).bind_lvalue_const(),
                 ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
-                    Indirection::indirection((&__it).bind_lvalue_const()),
+                    {
+                        let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                            ZeroInitialization::zero_init();
+                        Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
+                        __r
+                    },
                     (&(*__tmp_2)).bind_lvalue_const(),
                 ) {
-                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                    let mut __r: <RandomAccessIterator<i32>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
+                    PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
                 }
                 __it
             }
@@ -46,7 +52,13 @@ unsafe fn main_0() -> i32 {
         (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
     ));
     assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
+        ((*(({
+            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                ZeroInitialization::zero_init();
+            Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
+            __r
+        })
+        .as_ptr() as *mut i32))
             == (7))
     );
     {
@@ -58,7 +70,15 @@ unsafe fn main_0() -> i32 {
             (&__tmp_4).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> LvalueRef<i32> {
-            Subscripting::subscripting((&__tmp_4).bind_lvalue_const(), (&__i).bind_lvalue_const())
+            {
+                let mut __r: <RandomAccessIterator<i32>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init();
+                Subscripting::subscripting(
+                    &raw mut __r,
+                    (&__tmp_4).bind_lvalue_const(),
+                    (&__i).bind_lvalue_const(),
+                );
+                __r
+            }
         };
         for __i in (1..__n).rev() {
             let __j = libc::rand() as isize % (__i + 1);
@@ -74,8 +94,7 @@ unsafe fn main_0() -> i32 {
             (&__tmp_5).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&__tmp_5).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
+            ({ let mut __r: <RandomAccessIterator<i32>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_5 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {

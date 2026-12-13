@@ -43,12 +43,6 @@ impl p1_erase_records_Item {
         return (((*this).key) == ((*other).key));
     }
 }
-operators!(
-    p1_erase_records_Item,
-    is_equal = |__lhs, __rhs| { p1_erase_records_Item::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal =
-        |__lhs, __rhs| { !(p1_erase_records_Item::operator_eq(&raw const (*__lhs), __rhs,)) },
-);
 pub unsafe fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
         Constructor::constructor(

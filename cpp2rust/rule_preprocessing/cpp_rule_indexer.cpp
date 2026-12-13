@@ -504,7 +504,8 @@ void IndexRequirementFile(clang::ASTContext &ctx, const fs::path &src_path,
       RequirementUses uses(requirement);
       uses.TraverseDecl(requirement);
       llvm::json::Object entry{
-          {"namespace", llvm::cast<clang::NamespaceDecl>(decl)->getName()},
+          {"namespace",
+           llvm::cast<clang::NamespaceDecl>(decl)->getName().str()},
           {"text", text},
           {"since", range.since},
           {"uses", uses.Uses()}};

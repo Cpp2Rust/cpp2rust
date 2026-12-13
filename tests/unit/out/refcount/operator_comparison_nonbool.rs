@@ -14,105 +14,6 @@ pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    X,
-    equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                operator_eq_0({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_equal = |__lhs, __rhs| {
-        (({
-            operator_eq_0({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0)
-    },
-    not_equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                operator_ne_1({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_not_equal = |__lhs, __rhs| {
-        (({
-            operator_ne_1({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0)
-    },
-    less = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                operator_lt_2({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_less = |__lhs, __rhs| {
-        (({
-            operator_lt_2({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0)
-    },
-    greater = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                operator_gt_3({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_greater = |__lhs, __rhs| {
-        (({
-            operator_gt_3({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0)
-    },
-    less_equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                operator_le_4({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_less_equal = |__lhs, __rhs| {
-        (({
-            operator_le_4({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0)
-    },
-    greater_equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                operator_ge_5({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        (({
-            operator_ge_5({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0)
-    },
-);
 pub fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
 }
@@ -183,18 +84,6 @@ impl Mixed {
         };
     }
 }
-operators!(
-    Mixed,
-    equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone()) }));
-    },
-    is_equal =
-        |__lhs, __rhs| { (({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone(),) }) != 0) },
-    less = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone()) }));
-    },
-    is_less = |__lhs, __rhs| { (({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone(),) }) != 0) },
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_three_way_comparable]
@@ -213,45 +102,6 @@ impl MyBool {
         return this.with(|__s| __s.value);
     }
 }
-operators!(
-    MyBool,
-    is_equal = |__lhs, __rhs| {
-        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } == {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } != {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } > {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } <= {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } >= {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ MyBool::to_bool((__lhs).clone()) }) as i32),
-            &(({ MyBool::to_bool((__rhs).clone()) }) as i32),
-        ))
-    },
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
@@ -260,59 +110,6 @@ pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    Boolish,
-    equal = |__return, __lhs, __rhs| -> MyBool {
-        __return.write(
-            ({
-                operator_eq_6({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_equal = |__lhs, __rhs| {
-        {
-            temporary!(__tmp_0: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                MyBool::to_bool(temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(
-                        ({
-                            operator_eq_6({ (*__lhs.upgrade().deref()) }, {
-                                (*__rhs.upgrade().deref())
-                            })
-                        })
-                    ))
-                ))
-            })
-        }
-    },
-    less = |__return, __lhs, __rhs| -> MyBool {
-        __return.write(
-            ({
-                operator_lt_7({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    },
-    is_less = |__lhs, __rhs| {
-        {
-            temporary!(__tmp_1: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            ({
-                MyBool::to_bool(temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(
-                        ({
-                            operator_lt_7({ (*__lhs.upgrade().deref()) }, {
-                                (*__rhs.upgrade().deref())
-                            })
-                        })
-                    ))
-                ))
-            })
-        }
-    },
-);
 pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -346,45 +143,6 @@ impl RefBool {
         return this.with(|__s| __s.value);
     }
 }
-operators!(
-    RefBool,
-    is_equal = |__lhs, __rhs| {
-        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } == {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } != {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } > {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } <= {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } >= {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        })
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ RefBool::to_bool((__lhs).clone()) }) as i32),
-            &(({ RefBool::to_bool((__rhs).clone()) }) as i32),
-        ))
-    },
-);
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -405,17 +163,6 @@ impl RefInt {
         return ref_true_8.with(|v| v.as_pointer());
     }
 }
-operators!(
-    RefInt,
-    equal = |__return, __lhs, __rhs| -> LvalueRef<RefBool> {
-        __return.write(LvalueRef::bind(
-            ({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) }),
-        ));
-    },
-    is_equal = |__lhs, __rhs| {
-        ({ RefBool::to_bool(({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) })) })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -448,10 +195,16 @@ fn main_0() -> i32 {
         let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<X> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
-                __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
+            ({
+                let __r: Value<<Ptr<X> as Subscripting<isize>>::SubscriptingResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Subscripting::subscripting(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
             .as_pointer()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -487,10 +240,16 @@ fn main_0() -> i32 {
         let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<Mixed> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
-                __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
+            ({
+                let __r: Value<<Ptr<Mixed> as Subscripting<isize>>::SubscriptingResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Subscripting::subscripting(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
             .as_pointer()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -505,21 +264,21 @@ fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        temporary!(__tmp_2: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 MyBool::to_bool(temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
+                    __tmp_0 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
                 ))
             })
         )
     };
     {
-        temporary!(__tmp_3: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 MyBool::to_bool(temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
+                    __tmp_1 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
                 ))
             })
         )
@@ -543,10 +302,16 @@ fn main_0() -> i32 {
         let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<Boolish> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            Subscripting::subscripting(
-                __first.as_pointer().bind_lvalue_const(),
-                __index.as_pointer().bind_lvalue_const(),
-            )
+            ({
+                let __r: Value<<Ptr<Boolish> as Subscripting<isize>>::SubscriptingResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Subscripting::subscripting(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
             .as_pointer()
         };
         let mut __order: Vec<isize> = (0..__n).collect();
@@ -577,10 +342,23 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !<RefInt as Cpp17EqualityComparable<_, _>>::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<<Ptr<RefInt> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __it.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                     ri2.as_pointer().clone().bind_lvalue_const(),
                 ) {
-                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                    let __r: Value<<Ptr<RefInt> as PrefixIncrement>::PrefixIncrementResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    PrefixIncrement::prefix_increment(
+                        __r.as_pointer(),
+                        __it.as_pointer().bind_lvalue(),
+                    );
                 }
                 MoveConstructible::move_constructor(
                     (__v.as_pointer()),
@@ -591,6 +369,104 @@ fn main_0() -> i32 {
         } == ris.decay())
     );
     return 0;
+}
+impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
+    type Result = i32;
+    fn less(__return: Ptr<i32>, a: LvalueRef<Const<X>>, b: LvalueRef<Const<X>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ operator_lt_2({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
+    }
+    fn is_less(a: LvalueRef<Const<X>>, b: LvalueRef<Const<X>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_2 = Rc::new(RefCell::new(
+                            ({
+                                operator_lt_2({ (*a.upgrade().deref()) }, {
+                                    (*b.upgrade().deref())
+                                })
+                            })
+                        ))
+                    );
+                    <i32 as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_2.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>> for Mixed {
+    type Result = i32;
+    fn less(__return: Ptr<i32>, a: LvalueRef<Const<Mixed>>, b: LvalueRef<Const<Mixed>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ Mixed::operator_lt((a).clone(), (b).clone()) }));
+    }
+    fn is_less(a: LvalueRef<Const<Mixed>>, b: LvalueRef<Const<Mixed>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_3 = Rc::new(RefCell::new(
+                            ({ Mixed::operator_lt((a).clone(), (b).clone(),) })
+                        ))
+                    );
+                    <i32 as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_3.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Boolish>>> for Boolish {
+    type Result = MyBool;
+    fn less(__return: Ptr<MyBool>, a: LvalueRef<Const<Boolish>>, b: LvalueRef<Const<Boolish>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ operator_lt_7({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
+    }
+    fn is_less(a: LvalueRef<Const<Boolish>>, b: LvalueRef<Const<Boolish>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_4: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_4 = Rc::new(RefCell::new(
+                            ({
+                                operator_lt_7({ (*a.upgrade().deref()) }, {
+                                    (*b.upgrade().deref())
+                                })
+                            })
+                        ))
+                    );
+                    <MyBool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_4.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
 }
 impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>> for RefInt {
     type EqualResult = LvalueRef<RefBool>;
@@ -614,6 +490,12 @@ impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>
             });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
+    }
+}
+impl ConvertibleTo<bool> for MyBool {
+    fn convert(__return: Ptr<bool>, from: RvalueRef<MyBool>) {
+        let from = from.as_pointer();
+        __return.write(({ MyBool::to_bool((from).clone()) }));
     }
 }
 impl ConvertibleTo<bool> for RefBool {

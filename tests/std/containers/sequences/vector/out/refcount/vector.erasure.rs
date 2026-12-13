@@ -50,15 +50,6 @@ impl p1_erase_records_Item {
         return ({ this.with(|__s| __s.key) } == { other.with(|__s| __s.key) });
     }
 }
-operators!(
-    p1_erase_records_Item,
-    is_equal = |__lhs, __rhs| {
-        ({ p1_erase_records_Item::operator_eq((__lhs).clone(), (__rhs).clone()) })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({ p1_erase_records_Item::operator_eq((__lhs).clone(), (__rhs).clone()) })
-    },
-);
 pub fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
         Constructor::constructor(

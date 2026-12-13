@@ -728,9 +728,17 @@ fn main_0() -> i32 {
         )
     }));
     {
-        (Indirection::indirection((inserted.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .with_mut(|__v| *__v = *__v + 1)
+        ({
+            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection(
+                __r.as_pointer(),
+                (inserted.as_pointer()).bind_lvalue_const(),
+            );
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        })
+        .as_pointer()
+        .with_mut(|__v| *__v = *__v + 1)
     };
     let nine: Value<i32> = Rc::new(RefCell::new(9));
     let inserted_copy: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::insert(
@@ -751,9 +759,17 @@ fn main_0() -> i32 {
         (nine.as_pointer()).bind_lvalue_const(),
     )));
     {
-        (Indirection::indirection((inserted_copy.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .with_mut(|__v| *__v = *__v + 1)
+        ({
+            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection(
+                __r.as_pointer(),
+                (inserted_copy.as_pointer()).bind_lvalue_const(),
+            );
+            RefCell::replace(&__r, ZeroInitialization::zero_init())
+        })
+        .as_pointer()
+        .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
         (((CxxVector::element((v16.as_pointer()).bind_lvalue(), 0_usize).read()) == 10)
@@ -804,9 +820,17 @@ fn main_0() -> i32 {
         }));
         assert!(
             (((CxxVector::size((longs.as_pointer()).bind_lvalue_const()) == 5_usize)
-                && (((Indirection::indirection((pos.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read())
+                && ((({
+                    let __r: Value<<RandomAccessIterator<i64> as Indirection>::IndirectionResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Indirection::indirection(
+                        __r.as_pointer(),
+                        (pos.as_pointer()).bind_lvalue_const(),
+                    );
+                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                })
+                .as_pointer()
+                .read())
                     == 1_i64))
                 && ((CxxVector::element((longs.as_pointer()).bind_lvalue(), 3_usize).read())
                     == 3_i64))

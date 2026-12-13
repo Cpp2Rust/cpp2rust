@@ -42,10 +42,20 @@ pub unsafe fn sum_1(v: *const CxxVector<i32>) -> i32 {
             (&mut (CxxVector::end_const((v).bind_lvalue_const()))).bind_lvalue_const(),
         ) {
             'for_body: {
-                total += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
-                    as *const i32));
+                total += (*(({
+                    let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                        ZeroInitialization::zero_init();
+                    Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
+                    __r
+                })
+                .as_ptr() as *const i32));
             }
-            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
+            {
+                let mut __r: <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult =
+                    ZeroInitialization::zero_init();
+                PrefixIncrement::prefix_increment(&raw mut __r, (&mut it).bind_lvalue());
+                __r.as_ptr()
+            };
         }
     }
     return ((total) + (*CxxVector::at_const((v).bind_lvalue_const(), 0_usize)));
@@ -92,15 +102,22 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((*((Indirection::indirection(
-                (temporary!(
-                    __tmp_0 = CxxVector::begin(
-                        (&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init())))
-                            .bind_lvalue()
-                    )
-                ))
-                .bind_lvalue_const()
-            ))
+            ((*(({
+                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+                    ZeroInitialization::zero_init();
+                Indirection::indirection(
+                    &raw mut __r,
+                    (temporary!(
+                        __tmp_0 = CxxVector::begin(
+                            (&mut (*m
+                                .subscript_move(&mut (1), || ZeroInitialization::zero_init())))
+                                .bind_lvalue()
+                        )
+                    ))
+                    .bind_lvalue_const(),
+                );
+                __r
+            })
             .as_ptr() as *mut i32))
                 == (8))
         )

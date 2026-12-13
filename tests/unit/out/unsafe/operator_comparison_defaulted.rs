@@ -20,11 +20,6 @@ impl Eq {
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
-operators!(
-    Eq,
-    is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -56,20 +51,6 @@ impl Cmp {
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
-operators!(
-    Cmp,
-    is_equal = |__lhs, __rhs| { Cmp::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Cmp::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater = |__lhs, __rhs| { libcc2rs::is_gt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Cmp::operator_cmp(&raw const (*__lhs), __rhs)
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -93,21 +74,6 @@ impl Both {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
 }
-operators!(
-    Both,
-    is_equal = |__lhs, __rhs| { Both::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Both::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Both::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Both::operator_cmp(&raw const (*__lhs), __rhs)
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -127,17 +93,6 @@ impl OrdOnly {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
 }
-operators!(
-    OrdOnly,
-    is_less =
-        |__lhs, __rhs| { libcc2rs::is_lt(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -161,21 +116,6 @@ impl Inner {
         return (((*this).x) == ((*_a0).x));
     }
 }
-operators!(
-    Inner,
-    is_equal = |__lhs, __rhs| { Inner::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Inner::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Inner::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Inner::operator_cmp(&raw const (*__lhs), __rhs)
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -212,21 +152,6 @@ impl Outer {
         }) && (((*this).y) == ((*_a0).y));
     }
 }
-operators!(
-    Outer,
-    is_equal = |__lhs, __rhs| { Outer::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Outer::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Outer::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Outer::operator_cmp(&raw const (*__lhs), __rhs)
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -262,20 +187,6 @@ impl Secondary {
         return libcc2rs::is_gteq(Secondary::operator_cmp(&raw const (*this), _a0));
     }
 }
-operators!(
-    Secondary,
-    is_equal = |__lhs, __rhs| { Secondary::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { Secondary::operator_ne(&raw const (*__lhs), __rhs,) },
-    is_less = |__lhs, __rhs| { Secondary::operator_lt(&raw const (*__lhs), __rhs,) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(Secondary::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Secondary::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal = |__lhs, __rhs| { Secondary::operator_ge(&raw const (*__lhs), __rhs,) },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Secondary::operator_cmp(&raw const (*__lhs), __rhs)
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -302,22 +213,6 @@ impl PtrMember {
         return (((*this).p) == ((*_a0).p));
     }
 }
-operators!(
-    PtrMember,
-    is_equal = |__lhs, __rhs| { PtrMember::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(PtrMember::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less =
-        |__lhs, __rhs| { libcc2rs::is_lt(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater =
-        |__lhs, __rhs| { libcc2rs::is_gt(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(PtrMember::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        PtrMember::operator_cmp(&raw const (*__lhs), __rhs)
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

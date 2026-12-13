@@ -23,8 +23,16 @@ fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.decay()),
             RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
-            let c: Ptr<i8> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
+            let c: Ptr<i8> = ({
+                let __r: Value<<RandomAccessIterator<i8> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    ((__begin1).clone()).bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer();
             c.with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -35,8 +43,16 @@ fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.decay()),
             RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
-            let c: Ptr<i8> =
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())).as_pointer();
+            let c: Ptr<i8> = ({
+                let __r: Value<<RandomAccessIterator<i8> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    ((__begin1).clone()).bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer();
             printf!(b"%c\n", ((c.read()) as i32));
         }
     }
@@ -45,9 +61,17 @@ fn main_0() -> i32 {
             RandomAccessIterator::Vec(x.decay()),
             RandomAccessIterator::Vec(x.decay().to_last()),
         ) {
-            let mut c: i8 = ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
-                .as_pointer()
-                .read());
+            let mut c: i8 = (({
+                let __r: Value<<RandomAccessIterator<i8> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    ((__begin1).clone()).bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer()
+            .read());
             printf!(b"%c\n", (c as i32));
         }
     }
@@ -67,10 +91,17 @@ fn main_0() -> i32 {
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut p: Ptr<i32> =
-                ((Indirection::indirection(((__begin1).clone()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+            let mut p: Ptr<i32> = (({
+                let __r: Value<<RandomAccessIterator<Ptr<i32>> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    __r.as_pointer(),
+                    ((__begin1).clone()).bind_lvalue_const(),
+                );
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer()
+            .read());
             printf!(b"%d\n", (p.read()));
         }
     }

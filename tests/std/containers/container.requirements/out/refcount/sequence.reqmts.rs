@@ -19,39 +19,6 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return this.with(|__s| __s.num);
     }
 }
-operators!(
-    p38_insert_range_by_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-        })
-    },
-);
 pub fn test_0() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
@@ -282,9 +249,14 @@ pub fn test_3() {
                     )
                 }))
                 .bind_lvalue_const()
-            )) && (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-                .as_pointer()
-                .read())
+            )) && ((({
+                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
+                RefCell::replace(&__r, ZeroInitialization::zero_init())
+            })
+            .as_pointer()
+            .read())
                 == 4)
         )
     };

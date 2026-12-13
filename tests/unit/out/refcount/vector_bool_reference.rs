@@ -30,7 +30,12 @@ fn main_0() -> i32 {
     let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
         (v1.as_pointer()).bind_lvalue(),
     )));
-    let mut r2: Ptr<bool> = Indirection::indirection((it.as_pointer()).bind_lvalue_const());
+    let mut r2: Ptr<bool> = {
+        let __r: Value<<RandomAccessIterator<bool> as Indirection>::IndirectionResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
+        RefCell::replace(&__r, ZeroInitialization::zero_init())
+    };
     {
         r2.write(true);
         (r2).clone()

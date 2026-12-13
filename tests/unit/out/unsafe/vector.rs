@@ -543,7 +543,13 @@ unsafe fn main_0() -> i32 {
             (&mut (7)).bind_rvalue(),
         )
     };
-    (*((Indirection::indirection((&mut inserted).bind_lvalue_const())).as_ptr() as *mut i32)) += 1;
+    (*(({
+        let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+            ZeroInitialization::zero_init();
+        Indirection::indirection(&raw mut __r, (&mut inserted).bind_lvalue_const());
+        __r
+    })
+    .as_ptr() as *mut i32)) += 1;
     let mut nine: i32 = 9;
     let mut inserted_copy: RandomAccessIterator<i32> = CxxVector::insert(
         (&mut v16).bind_lvalue(),
@@ -557,8 +563,13 @@ unsafe fn main_0() -> i32 {
         },
         (&mut nine).bind_lvalue_const(),
     );
-    (*((Indirection::indirection((&mut inserted_copy).bind_lvalue_const())).as_ptr()
-        as *mut i32)) += 1;
+    (*(({
+        let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
+            ZeroInitialization::zero_init();
+        Indirection::indirection(&raw mut __r, (&mut inserted_copy).bind_lvalue_const());
+        __r
+    })
+    .as_ptr() as *mut i32)) += 1;
     assert!(
         (((*CxxVector::element((&mut v16).bind_lvalue(), 0_usize)) == (10))
             && ((*CxxVector::element((&mut v16).bind_lvalue(), 2_usize)) == (8)))
@@ -600,8 +611,13 @@ unsafe fn main_0() -> i32 {
         };
         assert!(
             ((((CxxVector::size((&mut longs).bind_lvalue_const())) == (5_usize))
-                && ((*((Indirection::indirection((&mut pos).bind_lvalue_const())).as_ptr()
-                    as *mut i64))
+                && ((*(({
+                    let mut __r: <RandomAccessIterator<i64> as Indirection>::IndirectionResult =
+                        ZeroInitialization::zero_init();
+                    Indirection::indirection(&raw mut __r, (&mut pos).bind_lvalue_const());
+                    __r
+                })
+                .as_ptr() as *mut i64))
                     == (1_i64)))
                 && ((*CxxVector::element((&mut longs).bind_lvalue(), 3_usize)) == (3_i64)))
                 && ((*CxxVector::element((&mut longs).bind_lvalue(), 4_usize)) == (20_i64))

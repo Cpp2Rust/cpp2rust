@@ -49,23 +49,6 @@ impl Destructible for Tracked {
                 as usize] = (*this).id;
     }
 }
-operators!(
-    Tracked,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _left: *const Tracked = __lhs;
-            operator_lt_5(_left, __rhs)
-        })
-    },
-    addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                let _left: *const Tracked = __lhs;
-                operator_add_6(_left, __rhs)
-            }),
-        );
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -89,43 +72,6 @@ impl Destructible for Source {
                 as usize] = -(*this).id;
     }
 }
-operators!(
-    Source,
-    is_less = |__lhs, __rhs| {
-        {
-            temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
-            temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_0,
-                    Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_0,)
-                );
-                temporary!(
-                    __tmp_1,
-                    Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_1,)
-                );
-                operator_lt_5(&mut __tmp_0, &mut __tmp_1)
-            })
-        }
-    },
-    addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write({
-            temporary!(__tmp_2: Tracked = ZeroInitialization::zero_init());
-            temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
-            ({
-                temporary!(
-                    __tmp_2,
-                    Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_2,)
-                );
-                temporary!(
-                    __tmp_3,
-                    Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_3,)
-                );
-                operator_add_6(&mut __tmp_2, &mut __tmp_3)
-            })
-        });
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -198,26 +144,26 @@ pub unsafe fn same_13(value: *const i32) -> *const i32 {
 pub unsafe fn test_14() {
     reset_3();
     let mut seen: i32 = {
-        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         (*({
-            temporary!(__tmp_4 = 5);
-            same_13(&mut __tmp_4)
+            temporary!(__tmp_0 = 5);
+            same_13(&mut __tmp_0)
         }))
     };
     assert!(((seen) == (5)));
     {
-        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         seen = (*({
-            temporary!(__tmp_5 = (2.5_f64 as i32));
-            same_13(&mut __tmp_5)
+            temporary!(__tmp_1 = (2.5_f64 as i32));
+            same_13(&mut __tmp_1)
         }))
     };
     assert!(((seen) == (2)));
     let mut alive: bool = {
-        temporary!(__tmp_6: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_6, Tracked::constructor_1(&raw mut __tmp_6, 1));
-            id_of_11(&mut __tmp_6)
+            temporary!(__tmp_2, Tracked::constructor_1(&raw mut __tmp_2, 1));
+            id_of_11(&mut __tmp_2)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -230,10 +176,10 @@ pub unsafe fn test_14() {
     {
         object!(local, Tracked::constructor_1(7));
         {
-            temporary!(__tmp_7: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
             alive = (({
-                temporary!(__tmp_7 = local.clone());
-                id_of_11(&mut __tmp_7)
+                temporary!(__tmp_3 = local.clone());
+                id_of_11(&mut __tmp_3)
             }) == (7))
                 && ((count_4()) == (1))
         };
@@ -247,13 +193,13 @@ pub unsafe fn test_14() {
 pub unsafe fn test_15() {
     reset_3();
     let mut id: i32 = {
-        temporary!(__tmp_8: Tracked = ZeroInitialization::zero_init());
-        (*temporary!(__tmp_8, Tracked::constructor_1(&raw mut __tmp_8, 1))).id
+        temporary!(__tmp_4: Tracked = ZeroInitialization::zero_init());
+        (*temporary!(__tmp_4, Tracked::constructor_1(&raw mut __tmp_4, 1))).id
     };
     assert!(((id) == (1)) && ((count_4()) == (1)));
     let mut alive: bool = {
-        temporary!(__tmp_9: Tracked = ZeroInitialization::zero_init());
-        ((Tracked::get(&(*(temporary!(__tmp_9, make_7(&raw mut __tmp_9, 2,)))))) == (2))
+        temporary!(__tmp_5: Tracked = ZeroInitialization::zero_init());
+        ((Tracked::get(&(*(temporary!(__tmp_5, make_7(&raw mut __tmp_5, 2,)))))) == (2))
             && ((count_4()) == (1))
     };
     assert!(alive);
@@ -263,8 +209,8 @@ pub unsafe fn test_15() {
                 == (2))
     );
     let mut bumped: i32 = {
-        temporary!(__tmp_10: Tracked = ZeroInitialization::zero_init());
-        Tracked::bump(&mut (*(temporary!(__tmp_10, make_7(&raw mut __tmp_10, 3,)))))
+        temporary!(__tmp_6: Tracked = ZeroInitialization::zero_init());
+        Tracked::bump(&mut (*(temporary!(__tmp_6, make_7(&raw mut __tmp_6, 3,)))))
     };
     assert!(
         (((bumped) == (4)) && ((count_4()) == (3)))
@@ -272,8 +218,8 @@ pub unsafe fn test_15() {
                 == (4))
     );
     let mut plain: i32 = {
-        temporary!(__tmp_11: Plain = ZeroInitialization::zero_init());
-        (*temporary!(__tmp_11 = Plain { id: 5 })).id
+        temporary!(__tmp_7: Plain = ZeroInitialization::zero_init());
+        (*temporary!(__tmp_7 = Plain { id: 5 })).id
     };
     assert!(
         (((plain) == (5)) && ((count_4()) == (4)))
@@ -281,8 +227,8 @@ pub unsafe fn test_15() {
                 == (5))
     );
     let mut inner: i32 = {
-        temporary!(__tmp_12: Nested = ZeroInitialization::zero_init());
-        (*temporary!(__tmp_12, make_nested_9(&raw mut __tmp_12, 6,)))
+        temporary!(__tmp_8: Nested = ZeroInitialization::zero_init());
+        (*temporary!(__tmp_8, make_nested_9(&raw mut __tmp_8, 6,)))
             .inner
             .id
     };
@@ -295,10 +241,10 @@ pub unsafe fn test_15() {
 pub unsafe fn test_16() {
     reset_3();
     let mut id: i32 = {
-        temporary!(__tmp_13: [ Tracked ; 2] = ZeroInitialization::zero_init());
-        (*temporary!(__tmp_13, {
-            Tracked::constructor_1(&raw mut (*&raw mut __tmp_13)[0], 1);
-            Tracked::constructor_1(&raw mut (*&raw mut __tmp_13)[1], 2);
+        temporary!(__tmp_9: [ Tracked ; 2] = ZeroInitialization::zero_init());
+        (*temporary!(__tmp_9, {
+            Tracked::constructor_1(&raw mut (*&raw mut __tmp_9)[0], 1);
+            Tracked::constructor_1(&raw mut (*&raw mut __tmp_9)[1], 2);
         }))[(1) as usize]
             .id
     };
@@ -309,10 +255,10 @@ pub unsafe fn test_16() {
                 == (1))
     );
     let mut alive: bool = {
-        temporary!(__tmp_14: [ Tracked ; 2] = ZeroInitialization::zero_init());
-        (((*((*(temporary!(__tmp_14, {
-            Tracked::constructor_1(&raw mut (*&raw mut __tmp_14)[0], 3);
-            Tracked::constructor_1(&raw mut (*&raw mut __tmp_14)[1], 4);
+        temporary!(__tmp_10: [ Tracked ; 2] = ZeroInitialization::zero_init());
+        (((*((*(temporary!(__tmp_10, {
+            Tracked::constructor_1(&raw mut (*&raw mut __tmp_10)[0], 3);
+            Tracked::constructor_1(&raw mut (*&raw mut __tmp_10)[1], 4);
         })))
         .as_mut_ptr()
         .offset((1) as isize)))
@@ -343,19 +289,19 @@ pub unsafe fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i
 pub unsafe fn test_18() {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_16: [ Tracked ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_15: CxxInitializerList<Tracked> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: [ Tracked ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: CxxInitializerList<Tracked> = ZeroInitialization::zero_init());
         (({
             temporary!(
-                __tmp_15 = CxxInitializerList::new(
-                    (temporary!(__tmp_16, {
-                        Tracked::constructor_1(&raw mut (*&raw mut __tmp_16)[0], 1);
-                        Tracked::constructor_1(&raw mut (*&raw mut __tmp_16)[1], 2);
+                __tmp_11 = CxxInitializerList::new(
+                    (temporary!(__tmp_12, {
+                        Tracked::constructor_1(&raw mut (*&raw mut __tmp_12)[0], 1);
+                        Tracked::constructor_1(&raw mut (*&raw mut __tmp_12)[1], 2);
                     }) as *const Tracked),
                     2
                 )
             );
-            sum_of_17(ParameterObject::bind(&mut __tmp_15))
+            sum_of_17(ParameterObject::bind(&mut __tmp_11))
         }) == (3))
             && ((count_4()) == (0))
     };
@@ -381,23 +327,23 @@ pub unsafe fn test_19() {
 pub unsafe fn test_20() {
     reset_3();
     {
-        temporary!(__tmp_17: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: Tracked = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_17, Tracked::constructor_1(&raw mut __tmp_17, 1));
+            temporary!(__tmp_13, Tracked::constructor_1(&raw mut __tmp_13, 1));
         }
     };
     assert!(((count_4()) == (1)));
     {
-        temporary!(__tmp_18: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: Tracked = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_18, make_7(&raw mut __tmp_18, 2,));
+            temporary!(__tmp_14, make_7(&raw mut __tmp_14, 2,));
         }
     };
     assert!(((count_4()) == (2)));
     {
-        temporary!(__tmp_19: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: Tracked = ZeroInitialization::zero_init());
         &({
-            temporary!(__tmp_19, make_7(&raw mut __tmp_19, 3,));
+            temporary!(__tmp_15, make_7(&raw mut __tmp_15, 3,));
         })
     };
     assert!(
@@ -406,9 +352,9 @@ pub unsafe fn test_20() {
                 == (3))
     );
     {
-        temporary!(__tmp_20: Plain = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: Plain = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_20 = Plain { id: 4 });
+            temporary!(__tmp_16 = Plain { id: 4 });
         }
     };
     assert!(
@@ -417,9 +363,9 @@ pub unsafe fn test_20() {
                 == (4))
     );
     {
-        temporary!(__tmp_21: Plain = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: Plain = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_21, make_plain_8(&raw mut __tmp_21, 5,));
+            temporary!(__tmp_17, make_plain_8(&raw mut __tmp_17, 5,));
         }
     };
     assert!(
@@ -444,10 +390,10 @@ pub unsafe fn test_22() {
     assert!(((count_4()) == (3)));
     reset_3();
     let mut id: i32 = {
-        temporary!(__tmp_22: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_22, Tracked::constructor_1(&raw mut __tmp_22, 3));
-            by_value_21(ParameterObject::bind(&mut __tmp_22))
+            temporary!(__tmp_18, Tracked::constructor_1(&raw mut __tmp_18, 3));
+            by_value_21(ParameterObject::bind(&mut __tmp_18))
         })
     };
     assert!(((id) == (3)) && ((count_4()) == (1)));
@@ -497,10 +443,10 @@ pub unsafe fn make_24(__return: *mut p4_pointer_into_argument_temporary_Text) {
 }
 pub unsafe fn test_25() {
     let mut first: libc::c_char = {
-        temporary!(__tmp_23: p4_pointer_into_argument_temporary_Text = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: p4_pointer_into_argument_temporary_Text = ZeroInitialization::zero_init());
         (*({
-            temporary!(__tmp_23, make_24(&raw mut __tmp_23,));
-            data_of_23(&mut __tmp_23)
+            temporary!(__tmp_19, make_24(&raw mut __tmp_19,));
+            data_of_23(&mut __tmp_19)
         }))
     };
     assert!(((first as i32) == (('h' as libc::c_char) as i32)));
@@ -508,10 +454,10 @@ pub unsafe fn test_25() {
 pub unsafe fn test_26() {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_24: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_24, Tracked::constructor_1(&raw mut __tmp_24, 1));
-            id_of_11(&mut __tmp_24)
+            temporary!(__tmp_20, Tracked::constructor_1(&raw mut __tmp_20, 1));
+            id_of_11(&mut __tmp_20)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -522,14 +468,14 @@ pub unsafe fn test_26() {
                 == (1))
     );
     let mut sum: i32 = {
-        temporary!(__tmp_25: Plain = ZeroInitialization::zero_init());
-        temporary!(__tmp_26: Plain = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: Plain = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: Plain = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_25 = Plain { id: 2 });
-            plain_id_of_10(&mut __tmp_25)
+            temporary!(__tmp_21 = Plain { id: 2 });
+            plain_id_of_10(&mut __tmp_21)
         }) + ({
-            temporary!(__tmp_26, make_plain_8(&raw mut __tmp_26, 3,));
-            plain_id_of_10(&mut __tmp_26)
+            temporary!(__tmp_22, make_plain_8(&raw mut __tmp_22, 3,));
+            plain_id_of_10(&mut __tmp_22)
         }))
     };
     assert!(((sum) == (5)) && ((count_4()) == (3)));
@@ -572,11 +518,11 @@ pub unsafe fn make_28(
 pub unsafe fn test_29(mut flag: bool) {
     let mut other: *const libc::c_char = c"x".as_ptr();
     let mut first: libc::c_char = {
-        temporary!(__tmp_27: p4_pointer_into_conditional_temporary_Text = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: p4_pointer_into_conditional_temporary_Text = ZeroInitialization::zero_init());
         (*(if flag {
             ({
-                temporary!(__tmp_27, make_28(&raw mut __tmp_27, ('h' as libc::c_char),));
-                data_of_27(&mut __tmp_27)
+                temporary!(__tmp_23, make_28(&raw mut __tmp_23, ('h' as libc::c_char),));
+                data_of_27(&mut __tmp_23)
             })
         } else {
             other
@@ -587,11 +533,11 @@ pub unsafe fn test_29(mut flag: bool) {
 pub unsafe fn test_30(mut flag: bool) {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_28: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: Tracked = ZeroInitialization::zero_init());
         ((if flag {
             ({
-                temporary!(__tmp_28, Tracked::constructor_1(&raw mut __tmp_28, 1));
-                id_of_11(&mut __tmp_28)
+                temporary!(__tmp_24, Tracked::constructor_1(&raw mut __tmp_24, 1));
+                id_of_11(&mut __tmp_24)
             })
         } else {
             0
@@ -608,26 +554,26 @@ pub unsafe fn test_30(mut flag: bool) {
 pub unsafe fn test_31(mut flag: bool) {
     reset_3();
     let mut taken: bool = {
-        temporary!(__tmp_29: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: Tracked = ZeroInitialization::zero_init());
         (flag)
             && (({
-                temporary!(__tmp_29, Tracked::constructor_1(&raw mut __tmp_29, 1));
-                id_of_11(&mut __tmp_29)
+                temporary!(__tmp_25, Tracked::constructor_1(&raw mut __tmp_25, 1));
+                id_of_11(&mut __tmp_25)
             }) == (1))
     };
     assert!((!(taken)) && ((count_4()) == (0)));
     let mut seen: i32 = {
-        temporary!(__tmp_30: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: Tracked = ZeroInitialization::zero_init());
         if flag {
             ({
-                temporary!(__tmp_30, Tracked::constructor_1(&raw mut __tmp_30, 2));
-                id_of_11(&mut __tmp_30)
+                temporary!(__tmp_26, Tracked::constructor_1(&raw mut __tmp_26, 2));
+                id_of_11(&mut __tmp_26)
             })
         } else {
             ({
-                temporary!(__tmp_31, Tracked::constructor_1(&raw mut __tmp_31, 3));
-                id_of_11(&mut __tmp_31)
+                temporary!(__tmp_27, Tracked::constructor_1(&raw mut __tmp_27, 3));
+                id_of_11(&mut __tmp_27)
             })
         }
     };
@@ -637,11 +583,11 @@ pub unsafe fn test_31(mut flag: bool) {
                 == (3))
     );
     let mut skipped: bool = {
-        temporary!(__tmp_32: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: Tracked = ZeroInitialization::zero_init());
         (!(flag))
             || (({
-                temporary!(__tmp_32, Tracked::constructor_1(&raw mut __tmp_32, 4));
-                id_of_11(&mut __tmp_32)
+                temporary!(__tmp_28, Tracked::constructor_1(&raw mut __tmp_28, 4));
+                id_of_11(&mut __tmp_28)
             }) == (4))
     };
     assert!(
@@ -652,11 +598,11 @@ pub unsafe fn test_31(mut flag: bool) {
 pub unsafe fn test_32() {
     reset_3();
     let mut seen: i32 = {
-        temporary!(__tmp_33: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: Tracked = ZeroInitialization::zero_init());
         {
             &({
-                temporary!(__tmp_33, Tracked::constructor_1(&raw mut __tmp_33, 1));
-                id_of_11(&mut __tmp_33)
+                temporary!(__tmp_29, Tracked::constructor_1(&raw mut __tmp_29, 1));
+                id_of_11(&mut __tmp_29)
             });
             count_4()
         }
@@ -667,13 +613,13 @@ pub unsafe fn test_33() {
     reset_3();
     let mut iterations: i32 = 0;
     'loop_: while {
-        temporary!(__tmp_34: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_30: Tracked = ZeroInitialization::zero_init());
         (({
             temporary!(
-                __tmp_34,
-                Tracked::constructor_1(&raw mut __tmp_34, iterations)
+                __tmp_30,
+                Tracked::constructor_1(&raw mut __tmp_30, iterations)
             );
-            id_of_11(&mut __tmp_34)
+            id_of_11(&mut __tmp_30)
         }) < (3))
     } {
         assert!(((count_4()) == ((iterations) + (1))));
@@ -684,10 +630,10 @@ pub unsafe fn test_33() {
 pub unsafe fn test_34() {
     reset_3();
     let mut id: i32 = {
-        temporary!(__tmp_35: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_35, Tracked::constructor_1(&raw mut __tmp_35, 1));
-            id_of_11(&mut __tmp_35)
+            temporary!(__tmp_31, Tracked::constructor_1(&raw mut __tmp_31, 1));
+            id_of_11(&mut __tmp_31)
         })
     };
     let mut seen: i32 = count_4();
@@ -696,10 +642,10 @@ pub unsafe fn test_34() {
 pub unsafe fn test_35() {
     reset_3();
     if {
-        temporary!(__tmp_36: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_32: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_36, Tracked::constructor_1(&raw mut __tmp_36, 1));
-            id_of_11(&mut __tmp_36)
+            temporary!(__tmp_32, Tracked::constructor_1(&raw mut __tmp_32, 1));
+            id_of_11(&mut __tmp_32)
         }) == (1))
     } {
         assert!(((count_4()) == (1)));
@@ -711,27 +657,27 @@ pub unsafe fn test_36() {
     reset_3();
     {
         let mut i: i32 = {
-            temporary!(__tmp_37: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_33: Tracked = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_37, Tracked::constructor_1(&raw mut __tmp_37, 0));
-                id_of_11(&mut __tmp_37)
+                temporary!(__tmp_33, Tracked::constructor_1(&raw mut __tmp_33, 0));
+                id_of_11(&mut __tmp_33)
             })
         };
         'loop_: while {
-            temporary!(__tmp_38: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_34: Tracked = ZeroInitialization::zero_init());
             ((i) < ({
-                temporary!(__tmp_38, Tracked::constructor_1(&raw mut __tmp_38, 2));
-                id_of_11(&mut __tmp_38)
+                temporary!(__tmp_34, Tracked::constructor_1(&raw mut __tmp_34, 2));
+                id_of_11(&mut __tmp_34)
             }))
         } {
             'for_body: {
                 assert!(((count_4()) == (((2) * (i)) + (2))));
             }
             {
-                temporary!(__tmp_39: Tracked = ZeroInitialization::zero_init());
+                temporary!(__tmp_35: Tracked = ZeroInitialization::zero_init());
                 i += ({
-                    temporary!(__tmp_39, Tracked::constructor_1(&raw mut __tmp_39, 1));
-                    id_of_11(&mut __tmp_39)
+                    temporary!(__tmp_35, Tracked::constructor_1(&raw mut __tmp_35, 1));
+                    id_of_11(&mut __tmp_35)
                 })
             };
         }
@@ -740,10 +686,10 @@ pub unsafe fn test_36() {
 }
 pub unsafe fn alive_in_return_37() -> bool {
     return {
-        temporary!(__tmp_40: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_36: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_40, Tracked::constructor_1(&raw mut __tmp_40, 1));
-            id_of_11(&mut __tmp_40)
+            temporary!(__tmp_36, Tracked::constructor_1(&raw mut __tmp_36, 1));
+            id_of_11(&mut __tmp_36)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -759,10 +705,10 @@ pub unsafe fn seen_by_39(tracked: *const Tracked) -> i32 {
 pub unsafe fn test_40() {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_41: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_37: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_41, Tracked::constructor_1(&raw mut __tmp_41, 1));
-            seen_by_39(&mut __tmp_41)
+            temporary!(__tmp_37, Tracked::constructor_1(&raw mut __tmp_37, 1));
+            seen_by_39(&mut __tmp_37)
         }) == (0))
             && ((count_4()) == (0))
     };
@@ -788,10 +734,10 @@ impl Default for p4_mem_initializer_Wrapper {
         unsafe {
             p4_mem_initializer_Wrapper {
                 id: {
-                    temporary!(__tmp_42: Tracked = ZeroInitialization::zero_init());
+                    temporary!(__tmp_38: Tracked = ZeroInitialization::zero_init());
                     ({
-                        temporary!(__tmp_42, Tracked::constructor_1(&raw mut __tmp_42, 1));
-                        id_of_11(&mut __tmp_42)
+                        temporary!(__tmp_38, Tracked::constructor_1(&raw mut __tmp_38, 1));
+                        id_of_11(&mut __tmp_38)
                     })
                 },
                 seen: count_4(),
@@ -807,10 +753,10 @@ pub unsafe fn test_41() {
 pub unsafe fn test_42() {
     reset_3();
     switch!(match {
-        temporary!(__tmp_43: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_39: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_43, Tracked::constructor_1(&raw mut __tmp_43, 1));
-            id_of_11(&mut __tmp_43)
+            temporary!(__tmp_39, Tracked::constructor_1(&raw mut __tmp_39, 1));
+            id_of_11(&mut __tmp_39)
         })
     } {
         __v if __v == 1 => {
@@ -823,10 +769,10 @@ pub unsafe fn test_42() {
     });
     {
         let mut id: i32 = {
-            temporary!(__tmp_44: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_40: Tracked = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_44, Tracked::constructor_1(&raw mut __tmp_44, 2));
-                id_of_11(&mut __tmp_44)
+                temporary!(__tmp_40, Tracked::constructor_1(&raw mut __tmp_40, 2));
+                id_of_11(&mut __tmp_40)
             })
         };
         if (id != 0) {
@@ -835,10 +781,10 @@ pub unsafe fn test_42() {
     }
     {
         let mut id: i32 = {
-            temporary!(__tmp_45: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_41: Tracked = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_45, Tracked::constructor_1(&raw mut __tmp_45, 3));
-                id_of_11(&mut __tmp_45)
+                temporary!(__tmp_41, Tracked::constructor_1(&raw mut __tmp_41, 3));
+                id_of_11(&mut __tmp_41)
             })
         };
         if ((id) == (3)) {
@@ -849,13 +795,13 @@ pub unsafe fn test_42() {
     let mut __do_while = true;
     'loop_: while __do_while
         || ({
-            temporary!(__tmp_46: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_42: Tracked = ZeroInitialization::zero_init());
             (({
                 temporary!(
-                    __tmp_46,
-                    Tracked::constructor_1(&raw mut __tmp_46, iterations)
+                    __tmp_42,
+                    Tracked::constructor_1(&raw mut __tmp_42, iterations)
                 );
-                id_of_11(&mut __tmp_46)
+                id_of_11(&mut __tmp_42)
             }) < (2))
         })
     {
@@ -873,10 +819,10 @@ pub unsafe fn test_43() {
         }
         'again: {
             let mut alive: bool = {
-                temporary!(__tmp_47: Tracked = ZeroInitialization::zero_init());
+                temporary!(__tmp_43: Tracked = ZeroInitialization::zero_init());
                 (({
-                    temporary!(__tmp_47, Tracked::constructor_1(&raw mut __tmp_47, round));
-                    id_of_11(&mut __tmp_47)
+                    temporary!(__tmp_43, Tracked::constructor_1(&raw mut __tmp_43, round));
+                    id_of_11(&mut __tmp_43)
                 }) == (round))
                     && ((count_4()) == (round))
             };
@@ -891,11 +837,11 @@ pub unsafe fn test_43() {
 pub unsafe fn test_44() {
     reset_3();
     let mut values: [i32; 2] = {
-        temporary!(__tmp_48: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_44: Tracked = ZeroInitialization::zero_init());
         [
             ({
-                temporary!(__tmp_48, Tracked::constructor_1(&raw mut __tmp_48, 1));
-                id_of_11(&mut __tmp_48)
+                temporary!(__tmp_44, Tracked::constructor_1(&raw mut __tmp_44, 1));
+                id_of_11(&mut __tmp_44)
             }),
             count_4(),
         ]
@@ -924,10 +870,10 @@ impl Default for p4_default_member_initializer_of_constructor_Defaults {
         unsafe {
             p4_default_member_initializer_of_constructor_Defaults {
                 id: {
-                    temporary!(__tmp_49: Tracked = ZeroInitialization::zero_init());
+                    temporary!(__tmp_45: Tracked = ZeroInitialization::zero_init());
                     ({
-                        temporary!(__tmp_49, Tracked::constructor_1(&raw mut __tmp_49, 1));
-                        id_of_11(&mut __tmp_49)
+                        temporary!(__tmp_45, Tracked::constructor_1(&raw mut __tmp_45, 1));
+                        id_of_11(&mut __tmp_45)
                     })
                 },
                 seen: count_4(),
@@ -958,12 +904,12 @@ impl p4_array_initializer_default_arguments_Element {
 impl Constructor<()> for p4_array_initializer_default_arguments_Element {
     unsafe fn constructor(this: *mut Self, _: ()) {
         {
-            temporary!(__tmp_50: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_46: Tracked = ZeroInitialization::zero_init());
             p4_array_initializer_default_arguments_Element::constructor_1(
                 this,
                 LvalueRef::bind(temporary!(
-                    __tmp_50,
-                    Tracked::constructor_1(&raw mut __tmp_50, 1)
+                    __tmp_46,
+                    Tracked::constructor_1(&raw mut __tmp_46, 1)
                 )),
             )
         };
@@ -974,21 +920,21 @@ pub unsafe fn test_46() {
     let mut elements: [p4_array_initializer_default_arguments_Element; 2] =
         ZeroInitialization::zero_init();
     {
-        temporary!(__tmp_51: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_52: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_47: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_48: Tracked = ZeroInitialization::zero_init());
         {
             p4_array_initializer_default_arguments_Element::constructor_1(
                 &raw mut (*&raw mut elements)[0],
                 LvalueRef::bind(temporary!(
-                    __tmp_51,
-                    Tracked::constructor_1(&raw mut __tmp_51, 1)
+                    __tmp_47,
+                    Tracked::constructor_1(&raw mut __tmp_47, 1)
                 )),
             );
             p4_array_initializer_default_arguments_Element::constructor_1(
                 &raw mut (*&raw mut elements)[1],
                 LvalueRef::bind(temporary!(
-                    __tmp_52,
-                    Tracked::constructor_1(&raw mut __tmp_52, 1)
+                    __tmp_48,
+                    Tracked::constructor_1(&raw mut __tmp_48, 1)
                 )),
             );
         }
@@ -1017,23 +963,23 @@ impl p4_constructor_argument_Wrapper {
 pub unsafe fn test_47() {
     reset_3();
     object!(direct, (p4_constructor_argument_Wrapper), |direct| {
-        temporary!(__tmp_53: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_49: Tracked = ZeroInitialization::zero_init());
         p4_constructor_argument_Wrapper::constructor_1(
             direct,
             LvalueRef::bind(temporary!(
-                __tmp_53,
-                Tracked::constructor_1(&raw mut __tmp_53, 1)
+                __tmp_49,
+                Tracked::constructor_1(&raw mut __tmp_49, 1)
             )),
         )
     });
     assert!((((direct.id) == (1)) && ((direct.seen) == (0))) && ((count_4()) == (1)));
     object!(copied, (p4_constructor_argument_Wrapper), |copied| {
-        temporary!(__tmp_54: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_50: Tracked = ZeroInitialization::zero_init());
         p4_constructor_argument_Wrapper::constructor_1(
             copied,
             LvalueRef::bind(temporary!(
-                __tmp_54,
-                Tracked::constructor_1(&raw mut __tmp_54, 2)
+                __tmp_50,
+                Tracked::constructor_1(&raw mut __tmp_50, 2)
             )),
         )
     });
@@ -1044,10 +990,10 @@ pub unsafe fn test_48() {
     let mut run: FnPtr<fn() -> bool> = FnPtr::<fn() -> bool>::new(|| -> bool {
         unsafe {
             return {
-                temporary!(__tmp_55: Tracked = ZeroInitialization::zero_init());
+                temporary!(__tmp_51: Tracked = ZeroInitialization::zero_init());
                 (({
-                    temporary!(__tmp_55, Tracked::constructor_1(&raw mut __tmp_55, 1));
-                    id_of_11(&mut __tmp_55)
+                    temporary!(__tmp_51, Tracked::constructor_1(&raw mut __tmp_51, 1));
+                    id_of_11(&mut __tmp_51)
                 }) == (1))
                     && ((count_4()) == (0))
             };
@@ -1065,10 +1011,10 @@ pub unsafe fn test_49() {
             }
         });
     let mut alive: bool = {
-        temporary!(__tmp_56: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_52: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_56, Tracked::constructor_1(&raw mut __tmp_56, 1));
-            id.call(&mut __tmp_56)
+            temporary!(__tmp_52, Tracked::constructor_1(&raw mut __tmp_52, 1));
+            id.call(&mut __tmp_52)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -1078,26 +1024,26 @@ pub unsafe fn test_49() {
 pub unsafe fn test_50() {
     reset_3();
     let mut sum: i32 = {
-        temporary!(__tmp_57: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_58: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_53: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_54: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_57, Tracked::constructor_1(&raw mut __tmp_57, 1));
-            temporary!(__tmp_58, Tracked::constructor_1(&raw mut __tmp_58, 2));
-            operator_add_6(&mut __tmp_57, &mut __tmp_58)
+            temporary!(__tmp_53, Tracked::constructor_1(&raw mut __tmp_53, 1));
+            temporary!(__tmp_54, Tracked::constructor_1(&raw mut __tmp_54, 2));
+            operator_add_6(&mut __tmp_53, &mut __tmp_54)
         })
     };
     assert!(((sum) == (3)) && ((count_4()) == (2)));
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_60: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_62: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_56: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_58: Tracked = ZeroInitialization::zero_init());
         (((*match (
-            (temporary!(__tmp_60, Tracked::constructor_1(&raw mut __tmp_60, 1)) as *const Tracked),
-            (temporary!(__tmp_62, Tracked::constructor_1(&raw mut __tmp_62, 2)) as *const Tracked),
+            (temporary!(__tmp_56, Tracked::constructor_1(&raw mut __tmp_56, 1)) as *const Tracked),
+            (temporary!(__tmp_58, Tracked::constructor_1(&raw mut __tmp_58, 2)) as *const Tracked),
         ) {
-            (__tmp_59, __tmp_61) => {
-                let __a: *const _ = __tmp_59;
-                let __b: *const _ = __tmp_61;
+            (__tmp_55, __tmp_57) => {
+                let __a: *const _ = __tmp_55;
+                let __b: *const _ = __tmp_57;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -1117,10 +1063,10 @@ pub unsafe fn test_50() {
         });
         CxxVector::reserve((&mut values).bind_lvalue(), 1_usize);
         {
-            temporary!(__tmp_63: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_59: Tracked = ZeroInitialization::zero_init());
             CxxVector::push_back_rvalue(
                 (&mut values).bind_lvalue(),
-                (temporary!(__tmp_63, Tracked::constructor_1(&raw mut __tmp_63, 3))).bind_rvalue(),
+                (temporary!(__tmp_59, Tracked::constructor_1(&raw mut __tmp_59, 3))).bind_rvalue(),
             )
         };
         assert!(
@@ -1138,21 +1084,21 @@ pub unsafe fn test_50() {
 pub unsafe fn test_51(mut flag: bool) {
     reset_3();
     let mut late: bool = {
-        temporary!(__tmp_64: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_60: Tracked = ZeroInitialization::zero_init());
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (0))
             && (({
-                temporary!(__tmp_64, Tracked::constructor_1(&raw mut __tmp_64, 1));
-                id_of_11(&mut __tmp_64)
+                temporary!(__tmp_60, Tracked::constructor_1(&raw mut __tmp_60, 1));
+                id_of_11(&mut __tmp_60)
             }) == (1)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)) == (1))
     };
     assert!(late);
     let mut seen: i32 = {
-        temporary!(__tmp_65: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_61: Tracked = ZeroInitialization::zero_init());
         if flag {
             ({
-                temporary!(__tmp_65, Tracked::constructor_1(&raw mut __tmp_65, 2));
-                id_of_11(&mut __tmp_65)
+                temporary!(__tmp_61, Tracked::constructor_1(&raw mut __tmp_61, 2));
+                id_of_11(&mut __tmp_61)
             })
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2))
@@ -1167,13 +1113,13 @@ pub unsafe fn test_51(mut flag: bool) {
 pub unsafe fn test_52(mut flag: bool) {
     reset_3();
     let mut id: i32 = {
-        temporary!(__tmp_66: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_62: Tracked = ZeroInitialization::zero_init());
         (*temporary!(
-            __tmp_66,
+            __tmp_62,
             if flag {
-                make_7(&raw mut __tmp_66, 1);
+                make_7(&raw mut __tmp_62, 1);
             } else {
-                make_7(&raw mut __tmp_66, 2);
+                make_7(&raw mut __tmp_62, 2);
             }
         ))
         .id
@@ -1184,13 +1130,13 @@ pub unsafe fn test_52(mut flag: bool) {
                 == (1))
     );
     let mut plain: i32 = {
-        temporary!(__tmp_67: Plain = ZeroInitialization::zero_init());
+        temporary!(__tmp_63: Plain = ZeroInitialization::zero_init());
         (*temporary!(
-            __tmp_67,
+            __tmp_63,
             if flag {
-                make_plain_8(&raw mut __tmp_67, 3);
+                make_plain_8(&raw mut __tmp_63, 3);
             } else {
-                (&raw mut __tmp_67).write(Plain { id: 4 });
+                (&raw mut __tmp_63).write(Plain { id: 4 });
             }
         ))
         .id
@@ -1216,12 +1162,12 @@ pub unsafe fn test_53() {
     let mut receiver: p4_member_function_and_pointer_arguments_Receiver =
         <p4_member_function_and_pointer_arguments_Receiver>::default();
     let mut alive: bool = {
-        temporary!(__tmp_68: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_64: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_68, Tracked::constructor_1(&raw mut __tmp_68, 1));
+            temporary!(__tmp_64, Tracked::constructor_1(&raw mut __tmp_64, 1));
             p4_member_function_and_pointer_arguments_Receiver::id_of(
                 &raw const receiver,
-                &mut __tmp_68,
+                &mut __tmp_64,
             )
         }) == (1))
             && ((count_4()) == (0))
@@ -1229,10 +1175,10 @@ pub unsafe fn test_53() {
     assert!((alive) && ((count_4()) == (1)));
     let mut pointer: Option<unsafe fn(*const Tracked) -> i32> = Some(id_of_11);
     {
-        temporary!(__tmp_69: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_65: Tracked = ZeroInitialization::zero_init());
         alive = (({
-            temporary!(__tmp_69, Tracked::constructor_1(&raw mut __tmp_69, 2));
-            (pointer).unwrap()(&mut __tmp_69)
+            temporary!(__tmp_65, Tracked::constructor_1(&raw mut __tmp_65, 2));
+            (pointer).unwrap()(&mut __tmp_65)
         }) == (2))
             && ((count_4()) == (1))
     };
@@ -1258,12 +1204,12 @@ pub unsafe fn test_54() {
         let __p: *mut p4_new_expression_argument_Wrapper =
             Box::leak(Box::new(<p4_new_expression_argument_Wrapper>::zero_init()));
         {
-            temporary!(__tmp_70: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_66: Tracked = ZeroInitialization::zero_init());
             p4_new_expression_argument_Wrapper::constructor_1(
                 __p,
                 LvalueRef::bind(temporary!(
-                    __tmp_70,
-                    Tracked::constructor_1(&raw mut __tmp_70, 1)
+                    __tmp_66,
+                    Tracked::constructor_1(&raw mut __tmp_66, 1)
                 )),
             )
         };
@@ -1290,20 +1236,20 @@ pub unsafe fn test_57() {
 }
 static mut alive_56: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
-        temporary!(__tmp_71: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_67: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_71, Tracked::constructor_1(&raw mut __tmp_71, 1));
-            id_of_11(&mut __tmp_71)
+            temporary!(__tmp_67, Tracked::constructor_1(&raw mut __tmp_67, 1));
+            id_of_11(&mut __tmp_67)
         }) == (1))
             && ((count_4()) == (0))
     }
 });
 pub static mut alive_58: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe {
     {
-        temporary!(__tmp_72: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_68: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_72, Tracked::constructor_1(&raw mut __tmp_72, 1));
-            id_of_11(&mut __tmp_72)
+            temporary!(__tmp_68, Tracked::constructor_1(&raw mut __tmp_68, 1));
+            id_of_11(&mut __tmp_68)
         }) == (1))
             && ((count_4()) == (0))
     }
@@ -1319,17 +1265,17 @@ pub unsafe fn test_60() {
 pub unsafe fn test_61() {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_74: Source = ZeroInitialization::zero_init());
-        temporary!(__tmp_73: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_70: Source = ZeroInitialization::zero_init());
+        temporary!(__tmp_69: Tracked = ZeroInitialization::zero_init());
         (({
             temporary!(
-                __tmp_73,
+                __tmp_69,
                 Source::to_Tracked(
-                    &(*(temporary!(__tmp_74 = Source { id: 1 }))),
-                    &raw mut __tmp_73,
+                    &(*(temporary!(__tmp_70 = Source { id: 1 }))),
+                    &raw mut __tmp_69,
                 )
             );
-            id_of_11(&mut __tmp_73)
+            id_of_11(&mut __tmp_69)
         }) == (1))
             && ((count_4()) == (0))
     };
@@ -1340,10 +1286,10 @@ pub unsafe fn test_61() {
                 == (-1_i32))
     );
     {
-        temporary!(__tmp_75: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_71: Tracked = ZeroInitialization::zero_init());
         alive = (({
-            temporary!(__tmp_75, Tracked::constructor_1(&raw mut __tmp_75, 2));
-            id_of_11(&mut __tmp_75)
+            temporary!(__tmp_71, Tracked::constructor_1(&raw mut __tmp_71, 2));
+            id_of_11(&mut __tmp_71)
         }) == (2))
             && ((count_4()) == (2))
     };
@@ -1357,10 +1303,10 @@ pub unsafe fn test_62() {
     reset_3();
     object!(target, Tracked::constructor_1(0));
     {
-        temporary!(__tmp_76: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_72: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_76, make_7(&raw mut __tmp_76, 1,));
-            assign!(target = __tmp_76)
+            temporary!(__tmp_72, make_7(&raw mut __tmp_72, 1,));
+            assign!(target = __tmp_72)
         })
     };
     assert!(
@@ -1369,10 +1315,10 @@ pub unsafe fn test_62() {
                 == (1))
     );
     {
-        temporary!(__tmp_77: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_73: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_77, Tracked::constructor_1(&raw mut __tmp_77, 2));
-            assign!(target = __tmp_77)
+            temporary!(__tmp_73, Tracked::constructor_1(&raw mut __tmp_73, 2));
+            assign!(target = __tmp_73)
         })
     };
     assert!(
@@ -1398,14 +1344,14 @@ impl p4_return_order_Snapshot {
 pub unsafe fn build_63() -> p4_return_order_Snapshot {
     object!(local, Tracked::constructor_1(1));
     return {
-        temporary!(__tmp_78: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_74: Tracked = ZeroInitialization::zero_init());
         {
             let mut __v: p4_return_order_Snapshot = ZeroInitialization::zero_init();
             p4_return_order_Snapshot::constructor_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_78,
-                    Tracked::constructor_1(&raw mut __tmp_78, 2)
+                    __tmp_74,
+                    Tracked::constructor_1(&raw mut __tmp_74, 2)
                 )),
             );
             __v
@@ -1447,10 +1393,10 @@ impl p4_contextual_conversion_Truthy {
 pub unsafe fn test_65() {
     reset_3();
     if {
-        temporary!(__tmp_79: p4_contextual_conversion_Truthy = ZeroInitialization::zero_init());
+        temporary!(__tmp_75: p4_contextual_conversion_Truthy = ZeroInitialization::zero_init());
         p4_contextual_conversion_Truthy::to_bool(
-            &(*(temporary!(__tmp_79, {
-                Tracked::constructor_1(&raw mut (*&raw mut __tmp_79).tracked, 1);
+            &(*(temporary!(__tmp_75, {
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_75).tracked, 1);
             }))),
         )
     } {
@@ -1462,9 +1408,9 @@ pub unsafe fn test_65() {
 pub unsafe fn test_66() {
     reset_3();
     let mut id: i32 = {
-        temporary!(__tmp_80: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
+        temporary!(__tmp_76: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());
         (*temporary!(
-            __tmp_80 = lambda!(
+            __tmp_76 = lambda!(
                 {
                     let tracked: Tracked = {
                         let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -1481,9 +1427,9 @@ pub unsafe fn test_66() {
     };
     assert!(((id) == (1)) && ((count_4()) == (1)));
     let mut alive: bool = {
-        temporary!(__tmp_81: FnPtr<fn() -> bool > = ZeroInitialization::zero_init());
+        temporary!(__tmp_77: FnPtr<fn() -> bool > = ZeroInitialization::zero_init());
         ((*temporary!(
-            __tmp_81 = lambda!(
+            __tmp_77 = lambda!(
                 {
                     let tracked: Tracked = {
                         let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -1522,12 +1468,12 @@ impl p5_default_argument_of_array_element_Element {
 impl Constructor<()> for p5_default_argument_of_array_element_Element {
     unsafe fn constructor(this: *mut Self, _: ()) {
         {
-            temporary!(__tmp_82: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_78: Tracked = ZeroInitialization::zero_init());
             p5_default_argument_of_array_element_Element::constructor_1(
                 this,
                 LvalueRef::bind(temporary!(
-                    __tmp_82,
-                    Tracked::constructor_1(&raw mut __tmp_82, 1)
+                    __tmp_78,
+                    Tracked::constructor_1(&raw mut __tmp_78, 1)
                 )),
             )
         };
@@ -1538,13 +1484,13 @@ pub unsafe fn test_67() {
     let mut elements: [p5_default_argument_of_array_element_Element; 2] =
         ZeroInitialization::zero_init();
     {
-        temporary!(__tmp_84: Tracked = ZeroInitialization::zero_init());
-        for __tmp_83 in 0..2 {
+        temporary!(__tmp_80: Tracked = ZeroInitialization::zero_init());
+        for __tmp_79 in 0..2 {
             p5_default_argument_of_array_element_Element::constructor_1(
-                &raw mut (*&raw mut elements)[__tmp_83],
+                &raw mut (*&raw mut elements)[__tmp_79],
                 LvalueRef::bind(temporary!(
-                    __tmp_84,
-                    Tracked::constructor_1(&raw mut __tmp_84, 1)
+                    __tmp_80,
+                    Tracked::constructor_1(&raw mut __tmp_80, 1)
                 )),
             );
         }
@@ -1571,12 +1517,12 @@ impl p5_default_argument_of_new_array_Element {
 impl Constructor<()> for p5_default_argument_of_new_array_Element {
     unsafe fn constructor(this: *mut Self, _: ()) {
         {
-            temporary!(__tmp_85: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_81: Tracked = ZeroInitialization::zero_init());
             p5_default_argument_of_new_array_Element::constructor_1(
                 this,
                 LvalueRef::bind(temporary!(
-                    __tmp_85,
-                    Tracked::constructor_1(&raw mut __tmp_85, 1)
+                    __tmp_81,
+                    Tracked::constructor_1(&raw mut __tmp_81, 1)
                 )),
             )
         };
@@ -1593,12 +1539,12 @@ pub unsafe fn test_68() {
         );
         for __i in 0..__n {
             {
-                temporary!(__tmp_86: Tracked = ZeroInitialization::zero_init());
+                temporary!(__tmp_82: Tracked = ZeroInitialization::zero_init());
                 p5_default_argument_of_new_array_Element::constructor_1(
                     &raw mut __p[__i],
                     LvalueRef::bind(temporary!(
-                        __tmp_86,
-                        Tracked::constructor_1(&raw mut __tmp_86, 1)
+                        __tmp_82,
+                        Tracked::constructor_1(&raw mut __tmp_82, 1)
                     )),
                 )
             };
@@ -1625,9 +1571,9 @@ pub unsafe fn test_68() {
 pub unsafe fn test_69() {
     reset_3();
     {
-        temporary!(__tmp_87: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_83: Tracked = ZeroInitialization::zero_init());
         let bound: *const Tracked =
-            temporary!(__tmp_87, Tracked::constructor_1(&raw mut __tmp_87, 1));
+            temporary!(__tmp_83, Tracked::constructor_1(&raw mut __tmp_83, 1));
         assert!(((count_4()) == (0)) && (((*bound).id) == (1)));
     }
     assert!(
@@ -1639,18 +1585,18 @@ pub unsafe fn test_69() {
 pub unsafe fn test_70() {
     reset_3();
     {
-        temporary!(__tmp_88: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_84: Tracked = ZeroInitialization::zero_init());
         let constant: *const Tracked =
-            &(*(temporary!(__tmp_88, Tracked::constructor_1(&raw mut __tmp_88, 1))));
-        temporary!(__tmp_89: Tracked = ZeroInitialization::zero_init());
+            &(*(temporary!(__tmp_84, Tracked::constructor_1(&raw mut __tmp_84, 1))));
+        temporary!(__tmp_85: Tracked = ZeroInitialization::zero_init());
         let dynamic: *const Tracked =
-            &(*(temporary!(__tmp_89, Tracked::constructor_1(&raw mut __tmp_89, 2))));
-        temporary!(__tmp_90: Tracked = ZeroInitialization::zero_init());
+            &(*(temporary!(__tmp_85, Tracked::constructor_1(&raw mut __tmp_85, 2))));
+        temporary!(__tmp_86: Tracked = ZeroInitialization::zero_init());
         let reinterpreted: *const Tracked =
-            &(*(temporary!(__tmp_90, Tracked::constructor_1(&raw mut __tmp_90, 3))));
-        temporary!(__tmp_91: Tracked = ZeroInitialization::zero_init());
+            &(*(temporary!(__tmp_86, Tracked::constructor_1(&raw mut __tmp_86, 3))));
+        temporary!(__tmp_87: Tracked = ZeroInitialization::zero_init());
         let explicit_conversion: *const Tracked =
-            &(*(temporary!(__tmp_91, Tracked::constructor_1(&raw mut __tmp_91, 4))));
+            &(*(temporary!(__tmp_87, Tracked::constructor_1(&raw mut __tmp_87, 4))));
         assert!(((count_4()) == (0)));
         assert!((((*constant).id) == (1)) && (((*dynamic).id) == (2)));
         assert!((((*reinterpreted).id) == (3)) && (((*explicit_conversion).id) == (4)));
@@ -1670,11 +1616,11 @@ pub unsafe fn test_70() {
 pub unsafe fn test_71() {
     reset_3();
     {
-        temporary!(__tmp_92: [ Tracked ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_88: [ Tracked ; 2] = ZeroInitialization::zero_init());
         let mut list: CxxInitializerList<Tracked> = CxxInitializerList::new(
-            (temporary!(__tmp_92, {
-                Tracked::constructor_1(&raw mut (*&raw mut __tmp_92)[0], 1);
-                Tracked::constructor_1(&raw mut (*&raw mut __tmp_92)[1], 2);
+            (temporary!(__tmp_88, {
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_88)[0], 1);
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_88)[1], 2);
             }) as *const Tracked),
             2,
         );
@@ -1697,9 +1643,9 @@ pub unsafe fn test_72() {
         let mut i: i32 = 0;
         'loop_: while ((i) < (2)) {
             'for_body: {
-                temporary!(__tmp_93: Tracked = ZeroInitialization::zero_init());
+                temporary!(__tmp_89: Tracked = ZeroInitialization::zero_init());
                 let bound: *const Tracked =
-                    temporary!(__tmp_93, Tracked::constructor_1(&raw mut __tmp_93, i));
+                    temporary!(__tmp_89, Tracked::constructor_1(&raw mut __tmp_89, i));
                 assert!(((count_4()) == (i)) && (((*bound).id) == (i)));
             }
             i.prefix_inc();
@@ -1708,8 +1654,8 @@ pub unsafe fn test_72() {
     assert!(((count_4()) == (2)));
 }
 pub unsafe fn leave_early_73() -> i32 {
-    temporary!(__tmp_94: Tracked = ZeroInitialization::zero_init());
-    let bound: *const Tracked = temporary!(__tmp_94, Tracked::constructor_1(&raw mut __tmp_94, 2));
+    temporary!(__tmp_90: Tracked = ZeroInitialization::zero_init());
+    let bound: *const Tracked = temporary!(__tmp_90, Tracked::constructor_1(&raw mut __tmp_90, 2));
     if (((*bound).id) == (2)) {
         return count_4();
     }
@@ -1720,9 +1666,9 @@ pub unsafe fn test_74() {
         '__entry: {
             reset_3();
             'loop_: while true {
-                temporary!(__tmp_95: Tracked = ZeroInitialization::zero_init());
+                temporary!(__tmp_91: Tracked = ZeroInitialization::zero_init());
                 let bound: *const Tracked =
-                    temporary!(__tmp_95, Tracked::constructor_1(&raw mut __tmp_95, 1));
+                    temporary!(__tmp_91, Tracked::constructor_1(&raw mut __tmp_91, 1));
                 if (((*bound).id) == (1)) {
                     break;
                 };
@@ -1730,9 +1676,9 @@ pub unsafe fn test_74() {
             assert!(((count_4()) == (1)));
             assert!(((leave_early_73()) == (1)) && ((count_4()) == (2)));
             {
-                temporary!(__tmp_96: Tracked = ZeroInitialization::zero_init());
+                temporary!(__tmp_92: Tracked = ZeroInitialization::zero_init());
                 let bound: *const Tracked =
-                    temporary!(__tmp_96, Tracked::constructor_1(&raw mut __tmp_96, 3));
+                    temporary!(__tmp_92, Tracked::constructor_1(&raw mut __tmp_92, 3));
                 if (((*bound).id) == (3)) {
                     goto!('out);
                 }
@@ -1751,9 +1697,9 @@ pub unsafe fn test_74() {
 pub unsafe fn test_75() {
     reset_3();
     {
-        temporary!(__tmp_97: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_93: Tracked = ZeroInitialization::zero_init());
         let bound: *const Tracked =
-            temporary!(__tmp_97, Tracked::constructor_1(&raw mut __tmp_97, 1));
+            temporary!(__tmp_93, Tracked::constructor_1(&raw mut __tmp_93, 1));
         if (((*bound).id) == (1)) {
             assert!(((count_4()) == (0)));
         }
@@ -1770,14 +1716,14 @@ pub struct p6_1_converted_initializer_Bits {
 pub unsafe fn test_76() {
     reset_3();
     {
-        temporary!(__tmp_98: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_94: Tracked = ZeroInitialization::zero_init());
         let converted: *const Tracked = {
-            temporary!(__tmp_99: Source = ZeroInitialization::zero_init());
+            temporary!(__tmp_95: Source = ZeroInitialization::zero_init());
             temporary!(
-                __tmp_98,
+                __tmp_94,
                 Source::to_Tracked(
-                    &(*(temporary!(__tmp_99 = Source { id: 1 }))),
-                    &raw mut __tmp_98,
+                    &(*(temporary!(__tmp_95 = Source { id: 1 }))),
+                    &raw mut __tmp_94,
                 )
             )
         };
@@ -1787,22 +1733,22 @@ pub unsafe fn test_76() {
                     == (-1_i32)))
                 && (((*converted).id) == (1))
         );
-        temporary!(__tmp_100: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_96: Tracked = ZeroInitialization::zero_init());
         let constructed: *const Tracked =
-            temporary!(__tmp_100, Tracked::constructor_1(&raw mut __tmp_100, 2));
-        temporary!(__tmp_101: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_96, Tracked::constructor_1(&raw mut __tmp_96, 2));
+        temporary!(__tmp_97: Tracked = ZeroInitialization::zero_init());
         let listed: *const Tracked =
-            temporary!(__tmp_101, Tracked::constructor_1(&raw mut __tmp_101, 3));
-        temporary!(__tmp_102: f64 = ZeroInitialization::zero_init());
-        let widened: *const f64 = temporary!(__tmp_102 = 4_f64);
+            temporary!(__tmp_97, Tracked::constructor_1(&raw mut __tmp_97, 3));
+        temporary!(__tmp_98: f64 = ZeroInitialization::zero_init());
+        let widened: *const f64 = temporary!(__tmp_98 = 4_f64);
         let mut narrow: i32 = 5;
-        temporary!(__tmp_103: i64 = ZeroInitialization::zero_init());
-        let copied: *const i64 = temporary!(__tmp_103 = (narrow as i64));
+        temporary!(__tmp_99: i64 = ZeroInitialization::zero_init());
+        let copied: *const i64 = temporary!(__tmp_99 = (narrow as i64));
         narrow = 6;
         let mut bits: p6_1_converted_initializer_Bits =
             p6_1_converted_initializer_Bits { field: 7 };
-        temporary!(__tmp_104: i32 = ZeroInitialization::zero_init());
-        let field: *const i32 = temporary!(__tmp_104 = bits.field);
+        temporary!(__tmp_100: i32 = ZeroInitialization::zero_init());
+        let field: *const i32 = temporary!(__tmp_100 = bits.field);
         bits.field = 1;
         assert!((((count_4()) == (1)) && (((*constructed).id) == (2))) && (((*listed).id) == (3)));
         assert!((((*widened) == (4_f64)) && ((*copied) == (5_i64))) && ((*field) == (7)));
@@ -1819,8 +1765,8 @@ pub unsafe fn test_76() {
 pub unsafe fn test_77() {
     reset_3();
     {
-        temporary!(__tmp_105: Tracked = ZeroInitialization::zero_init());
-        let __decomp_78: *const Tracked = temporary!(__tmp_105, make_7(&raw mut __tmp_105, 1,));
+        temporary!(__tmp_101: Tracked = ZeroInitialization::zero_init());
+        let __decomp_78: *const Tracked = temporary!(__tmp_101, make_7(&raw mut __tmp_101, 1,));
         object!(
             __decomp_79,
             (Tracked),
@@ -1841,9 +1787,9 @@ pub unsafe fn test_77() {
 pub unsafe fn test_80() {
     reset_3();
     {
-        temporary!(__tmp_106: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_102: Tracked = ZeroInitialization::zero_init());
         let id: *const i32 =
-            &(*(temporary!(__tmp_106, Tracked::constructor_1(&raw mut __tmp_106, 1)))).id;
+            &(*(temporary!(__tmp_102, Tracked::constructor_1(&raw mut __tmp_102, 1)))).id;
         assert!(((count_4()) == (0)) && ((*id) == (1)));
     }
     assert!(
@@ -1855,37 +1801,37 @@ pub unsafe fn test_80() {
 pub unsafe fn test_81(mut flag: bool) {
     reset_3();
     {
-        temporary!(__tmp_107: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_103: Tracked = ZeroInitialization::zero_init());
         let parenthesized: *const Tracked =
-            temporary!(__tmp_107, Tracked::constructor_1(&raw mut __tmp_107, 1));
-        temporary!(__tmp_108: [ Tracked ; 2] = ZeroInitialization::zero_init());
-        let element: *const Tracked = &(*(temporary!(__tmp_108, {
-            Tracked::constructor_1(&raw mut (*&raw mut __tmp_108)[0], 2);
-            Tracked::constructor_1(&raw mut (*&raw mut __tmp_108)[1], 3);
+            temporary!(__tmp_103, Tracked::constructor_1(&raw mut __tmp_103, 1));
+        temporary!(__tmp_104: [ Tracked ; 2] = ZeroInitialization::zero_init());
+        let element: *const Tracked = &(*(temporary!(__tmp_104, {
+            Tracked::constructor_1(&raw mut (*&raw mut __tmp_104)[0], 2);
+            Tracked::constructor_1(&raw mut (*&raw mut __tmp_104)[1], 3);
         })))[(0) as usize];
-        temporary!(__tmp_109: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_105: Tracked = ZeroInitialization::zero_init());
         let member: *const i32 =
-            &(*(&mut (*(temporary!(__tmp_109, Tracked::constructor_1(&raw mut __tmp_109, 4))))
+            &(*(&mut (*(temporary!(__tmp_105, Tracked::constructor_1(&raw mut __tmp_105, 4))))
                 as *mut Tracked)
                 .wrapping_byte_offset(
                     (DataMemberPointer::from_offset(::std::mem::offset_of!(Tracked, id) as isize))
                         .offset(),
                 )
                 .cast::<i32>());
-        temporary!(__tmp_110: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_106: Tracked = ZeroInitialization::zero_init());
         let cast: *const Tracked =
-            &(*(temporary!(__tmp_110, Tracked::constructor_1(&raw mut __tmp_110, 5))));
-        temporary!(__tmp_111: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_112: Tracked = ZeroInitialization::zero_init());
+            &(*(temporary!(__tmp_106, Tracked::constructor_1(&raw mut __tmp_106, 5))));
+        temporary!(__tmp_107: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_108: Tracked = ZeroInitialization::zero_init());
         let chosen: *mut Tracked = &mut (*if flag {
-            (temporary!(__tmp_111, Tracked::constructor_1(&raw mut __tmp_111, 6)) as *mut Tracked)
+            (temporary!(__tmp_107, Tracked::constructor_1(&raw mut __tmp_107, 6)) as *mut Tracked)
         } else {
-            (temporary!(__tmp_112, Tracked::constructor_1(&raw mut __tmp_112, 7)) as *mut Tracked)
+            (temporary!(__tmp_108, Tracked::constructor_1(&raw mut __tmp_108, 7)) as *mut Tracked)
         });
-        temporary!(__tmp_113: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_109: Tracked = ZeroInitialization::zero_init());
         let last: *mut Tracked = &mut (*({
             0;
-            temporary!(__tmp_113, Tracked::constructor_1(&raw mut __tmp_113, 8))
+            temporary!(__tmp_109, Tracked::constructor_1(&raw mut __tmp_109, 8))
         }));
         assert!(((count_4()) == (0)));
         assert!(((((*parenthesized).id) == (1)) && (((*element).id) == (2))) && ((*member) == (4)));
@@ -1918,11 +1864,11 @@ pub struct p6_recursive_extension_Holder {
 pub unsafe fn test_82() {
     reset_3();
     {
-        temporary!(__tmp_115: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_114: p6_recursive_extension_Holder = ZeroInitialization::zero_init());
+        temporary!(__tmp_111: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_110: p6_recursive_extension_Holder = ZeroInitialization::zero_init());
         let holder: *const p6_recursive_extension_Holder = temporary!(
-            __tmp_114 = p6_recursive_extension_Holder {
-                tracked: temporary!(__tmp_115, Tracked::constructor_1(&raw mut __tmp_115, 1)),
+            __tmp_110 = p6_recursive_extension_Holder {
+                tracked: temporary!(__tmp_111, Tracked::constructor_1(&raw mut __tmp_111, 1)),
             }
         );
         assert!(((count_4()) == (0)) && (((*(*holder).tracked).id) == (1)));
@@ -1932,10 +1878,10 @@ pub unsafe fn test_82() {
 pub unsafe fn test_83() {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_116: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_112: Tracked = ZeroInitialization::zero_init());
         (((*({
-            temporary!(__tmp_116, Tracked::constructor_1(&raw mut __tmp_116, 1));
-            identity_12(&mut __tmp_116)
+            temporary!(__tmp_112, Tracked::constructor_1(&raw mut __tmp_112, 1));
+            identity_12(&mut __tmp_112)
         }))
         .id) == (1))
             && ((count_4()) == (0))
@@ -1953,18 +1899,18 @@ pub unsafe fn take_84(tracked: *mut Tracked) -> i32 {
 pub unsafe fn test_85() {
     reset_3();
     let mut alive: bool = {
-        temporary!(__tmp_117: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_113: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_117, Tracked::constructor_1(&raw mut __tmp_117, 1));
-            take_84(&mut __tmp_117)
+            temporary!(__tmp_113, Tracked::constructor_1(&raw mut __tmp_113, 1));
+            take_84(&mut __tmp_113)
         }) == (1))
             && ((count_4()) == (0))
     };
     assert!((alive) && ((count_4()) == (1)));
     {
-        temporary!(__tmp_118: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_114: Tracked = ZeroInitialization::zero_init());
         alive = ((take_84(
-            &mut (*(temporary!(__tmp_118, Tracked::constructor_1(&raw mut __tmp_118, 2)))),
+            &mut (*(temporary!(__tmp_114, Tracked::constructor_1(&raw mut __tmp_114, 2)))),
         )) == (2))
             && ((count_4()) == (1))
     };
@@ -1980,12 +1926,12 @@ pub struct p6_10_parenthesized_aggregate_Holder {
 pub unsafe fn test_86() {
     reset_3();
     {
-        temporary!(__tmp_119: p6_10_parenthesized_aggregate_Holder = ZeroInitialization::zero_init());
+        temporary!(__tmp_115: p6_10_parenthesized_aggregate_Holder = ZeroInitialization::zero_init());
         let holder: *const p6_10_parenthesized_aggregate_Holder = {
-            temporary!(__tmp_120: Tracked = ZeroInitialization::zero_init());
+            temporary!(__tmp_116: Tracked = ZeroInitialization::zero_init());
             temporary!(
-                __tmp_119 = p6_10_parenthesized_aggregate_Holder {
-                    tracked: temporary!(__tmp_120, Tracked::constructor_1(&raw mut __tmp_120, 1)),
+                __tmp_115 = p6_10_parenthesized_aggregate_Holder {
+                    tracked: temporary!(__tmp_116, Tracked::constructor_1(&raw mut __tmp_116, 1)),
                 }
             )
         };
@@ -2004,10 +1950,10 @@ pub struct p6_12_new_initializer_Holder {
 pub unsafe fn test_87() {
     reset_3();
     let mut holder: *mut p6_12_new_initializer_Holder = {
-        temporary!(__tmp_121: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_117: Tracked = ZeroInitialization::zero_init());
         (Box::leak(Box::new(p6_12_new_initializer_Holder {
             id: 1,
-            tracked: temporary!(__tmp_121, Tracked::constructor_1(&raw mut __tmp_121, 2)),
+            tracked: temporary!(__tmp_117, Tracked::constructor_1(&raw mut __tmp_117, 2)),
         })) as *mut p6_12_new_initializer_Holder)
     };
     assert!(((count_4()) == (1)) && (((*holder).id) == (1)));
@@ -2045,11 +1991,11 @@ pub unsafe fn test_88() {
     reset_3();
     let mut sum: i32 = 0;
     {
-        temporary!(__tmp_122: p7_range_initializer_Holder = ZeroInitialization::zero_init());
+        temporary!(__tmp_118: p7_range_initializer_Holder = ZeroInitialization::zero_init());
         let __range1: *const [i32; 2] = &(*p7_range_initializer_Holder::self_(
-            &(*(temporary!(__tmp_122, {
-                Tracked::constructor_1(&raw mut (*&raw mut __tmp_122).tracked, 1);
-                (&raw mut (*&raw mut __tmp_122).values).write([2, 3]);
+            &(*(temporary!(__tmp_118, {
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_118).tracked, 1);
+                (&raw mut (*&raw mut __tmp_118).values).write([2, 3]);
             }))),
         ))
         .values;
@@ -2095,13 +2041,13 @@ pub unsafe fn test_90() {
     reset_3();
     let mut sum: i32 = 0;
     {
-        temporary!(__tmp_123: p7_reference_argument_extended_Holder = ZeroInitialization::zero_init());
+        temporary!(__tmp_119: p7_reference_argument_extended_Holder = ZeroInitialization::zero_init());
         let __range1: *const [i32; 2] = ({
-            temporary!(__tmp_123, {
-                Tracked::constructor_1(&raw mut (*&raw mut __tmp_123).tracked, 1);
-                (&raw mut (*&raw mut __tmp_123).values).write([2, 3]);
+            temporary!(__tmp_119, {
+                Tracked::constructor_1(&raw mut (*&raw mut __tmp_119).tracked, 1);
+                (&raw mut (*&raw mut __tmp_119).values).write([2, 3]);
             });
-            values_in_89(&mut __tmp_123)
+            values_in_89(&mut __tmp_119)
         });
         'loop_: for __begin1 in Iterator::new(
             (*__range1).as_ptr(),
@@ -2118,13 +2064,13 @@ pub unsafe fn test_91() {
     reset_3();
     let mut sum: i32 = 0;
     {
-        temporary!(__tmp_125: [ Tracked ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_124: CxxInitializerList<Tracked> = ZeroInitialization::zero_init());
+        temporary!(__tmp_121: [ Tracked ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_120: CxxInitializerList<Tracked> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<Tracked> = temporary!(
-            __tmp_124 = CxxInitializerList::new(
-                (temporary!(__tmp_125, {
-                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_125)[0], 1);
-                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_125)[1], 2);
+            __tmp_120 = CxxInitializerList::new(
+                (temporary!(__tmp_121, {
+                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_121)[0], 1);
+                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_121)[1], 2);
                 }) as *const Tracked),
                 2
             )
@@ -2168,12 +2114,12 @@ pub unsafe fn test_94() {
     let mut sum: i32 = 0;
     {
         let __range1: *const [i32; 2] = {
-            temporary!(__tmp_126: p7_parameter_object_not_extended_Holder = ZeroInitialization::zero_init());
+            temporary!(__tmp_122: p7_parameter_object_not_extended_Holder = ZeroInitialization::zero_init());
             ({
-                temporary!(__tmp_126, {
-                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_126).tracked, 1);
+                temporary!(__tmp_122, {
+                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_122).tracked, 1);
                 });
-                values_of_92(ParameterObject::bind(&mut __tmp_126))
+                values_of_92(ParameterObject::bind(&mut __tmp_122))
             })
         };
         'loop_: for __begin1 in Iterator::new(
@@ -2192,20 +2138,20 @@ static mut values_93: std::cell::LazyCell<[i32; 2]> =
 pub unsafe fn test_95() {
     reset_3();
     let mut seen: i32 = {
-        temporary!(__tmp_128: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_127: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_124: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_123: Tracked = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_127,
+                __tmp_123,
                 Tracked::constructor_1(
-                    &raw mut __tmp_127,
+                    &raw mut __tmp_123,
                     (({
-                        temporary!(__tmp_128, Tracked::constructor_1(&raw mut __tmp_128, 1));
-                        id_of_11(&mut __tmp_128)
+                        temporary!(__tmp_124, Tracked::constructor_1(&raw mut __tmp_124, 1));
+                        id_of_11(&mut __tmp_124)
                     }) + (1))
                 )
             );
-            id_of_11(&mut __tmp_127)
+            id_of_11(&mut __tmp_123)
         })
     };
     assert!(((seen) == (2)) && ((count_4()) == (2)));
@@ -2218,16 +2164,16 @@ pub unsafe fn test_95() {
 pub unsafe fn test_96(mut flag: bool) {
     reset_3();
     let mut both: bool = {
-        temporary!(__tmp_129: Tracked = ZeroInitialization::zero_init());
-        temporary!(__tmp_130: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_125: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_126: Tracked = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_129, Tracked::constructor_1(&raw mut __tmp_129, 1));
-            id_of_11(&mut __tmp_129)
+            temporary!(__tmp_125, Tracked::constructor_1(&raw mut __tmp_125, 1));
+            id_of_11(&mut __tmp_125)
         }) == (1))
             && ((if flag {
                 ({
-                    temporary!(__tmp_130, Tracked::constructor_1(&raw mut __tmp_130, 2));
-                    id_of_11(&mut __tmp_130)
+                    temporary!(__tmp_126, Tracked::constructor_1(&raw mut __tmp_126, 2));
+                    id_of_11(&mut __tmp_126)
                 })
             } else {
                 0
@@ -2244,9 +2190,9 @@ pub unsafe fn test_97() {
     reset_3();
     {
         object!(first, Tracked::constructor_1(1));
-        temporary!(__tmp_131: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_127: Tracked = ZeroInitialization::zero_init());
         let bound: *const Tracked =
-            temporary!(__tmp_131, Tracked::constructor_1(&raw mut __tmp_131, 2));
+            temporary!(__tmp_127, Tracked::constructor_1(&raw mut __tmp_127, 2));
         object!(last, Tracked::constructor_1(3));
         assert!((((*bound).id) == (2)));
     }
@@ -2312,7 +2258,7 @@ pub static mut first_100: std::cell::LazyCell<p8_extended_order_with_statics_Sta
             __static
         }
     });
-static mut __tmp_132: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+static mut __tmp_128: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
@@ -2322,14 +2268,14 @@ static mut __tmp_132: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_132))
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_128))
             });
             __static
         }
     });
 pub static mut bound_101: std::cell::LazyCell<*const p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
-        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_132)
+        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_128)
     });
 pub static mut last_102: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
@@ -2358,7 +2304,7 @@ pub unsafe fn test_105() {
     );
     bind_local_103();
 }
-static mut __tmp_133: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
+static mut __tmp_129: std::cell::LazyCell<p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: p8_extended_order_with_statics_Static = {
@@ -2368,14 +2314,14 @@ static mut __tmp_133: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_133))
+                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_129))
             });
             __static
         }
     });
 static mut local_104: std::cell::LazyCell<*const p8_extended_order_with_statics_Static> =
     std::cell::LazyCell::new(|| unsafe {
-        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_133)
+        std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_129)
     });
 pub fn main() {
     unsafe {
@@ -2450,6 +2396,46 @@ unsafe fn main_0() -> i32 {
     test_97();
     test_105();
     return 0;
+}
+impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>> for Tracked {
+    type Result = bool;
+    unsafe fn less(
+        __return: *mut bool,
+        a: LvalueRef<Const<Tracked>>,
+        b: LvalueRef<Const<Tracked>>,
+    ) {
+        let a = (a.as_ptr() as *const Tracked);
+        let b = (b.as_ptr() as *const Tracked);
+        __return.write(
+            ({
+                let _left: *const Tracked = a;
+                operator_lt_5(_left, b)
+            }),
+        );
+    }
+    unsafe fn is_less(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+        let a = (a.as_ptr() as *const Tracked);
+        let b = (b.as_ptr() as *const Tracked);
+        {
+            temporary!(__tmp_130: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_130 = ({
+                            let _left: *const Tracked = a;
+                            operator_lt_5(_left, b)
+                        })
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_130),
+                    )
+                });
+                __v
+            }
+        }
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const destroyed_0);

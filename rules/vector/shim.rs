@@ -2604,7 +2604,7 @@ impl<
                 __r.as_pointer(),
                 LvalueRef::<Const<I>>::bind(it.as_pointer()),
             );
-            let mut from = Some(RefCell::replace(&__r, ZeroInitialization::zero_init()));
+            let mut from = Some(Rc::try_unwrap(__r).ok().unwrap().into_inner());
             CxxVector::<T, A>::append_with(LvalueRef::bind(this.clone()), 1, |dst| {
                 T::construct(dst, (from.take().unwrap(),))
             });
@@ -2660,7 +2660,7 @@ impl<
                 __r.as_pointer(),
                 LvalueRef::<Const<I>>::bind(it.as_pointer()),
             );
-            from.push(RefCell::replace(&__r, ZeroInitialization::zero_init()));
+            from.push(Rc::try_unwrap(__r).ok().unwrap().into_inner());
             let __r: Value<LvalueRef<I>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             PrefixIncrement::prefix_increment(
                 __r.as_pointer(),

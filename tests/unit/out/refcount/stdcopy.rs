@@ -84,11 +84,37 @@ fn main_0() -> i32 {
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 <i32 as AssignableFrom<_>>::assign_from(
-                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __out.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __first.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
-                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue(),
+                );
+                let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __out.as_pointer().bind_lvalue(),
+                );
             }
             MoveConstructible::move_constructor(
                 (__v.as_pointer()),
@@ -119,11 +145,39 @@ fn main_0() -> i32 {
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 <i64 as AssignableFrom<_>>::assign_from(
-                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<
+                            <RandomAccessIterator<i64> as Indirection>::IndirectionResult,
+                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __out.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __first.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
-                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue(),
+                );
+                let __r: Value<
+                    <RandomAccessIterator<i64> as PrefixIncrement>::PrefixIncrementResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __out.as_pointer().bind_lvalue(),
+                );
             }
             MoveConstructible::move_constructor(
                 (__v.as_pointer()),
@@ -161,11 +215,39 @@ fn main_0() -> i32 {
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 <Degrees as AssignableFrom<_>>::assign_from(
-                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<
+                            <RandomAccessIterator<Degrees> as Indirection>::IndirectionResult,
+                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __out.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __first.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
-                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue(),
+                );
+                let __r: Value<
+                    <RandomAccessIterator<Degrees> as PrefixIncrement>::PrefixIncrementResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __out.as_pointer().bind_lvalue(),
+                );
             }
             MoveConstructible::move_constructor(
                 (__v.as_pointer()),
@@ -205,11 +287,39 @@ fn main_0() -> i32 {
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 <f64 as AssignableFrom<_>>::assign_from(
-                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<
+                            <RandomAccessIterator<f64> as Indirection>::IndirectionResult,
+                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __out.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<i64> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __first.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
-                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<i64> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue(),
+                );
+                let __r: Value<
+                    <RandomAccessIterator<f64> as PrefixIncrement>::PrefixIncrementResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __out.as_pointer().bind_lvalue(),
+                );
             }
             MoveConstructible::move_constructor(
                 (__v.as_pointer()),
@@ -240,11 +350,39 @@ fn main_0() -> i32 {
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 <Tally as AssignableFrom<_>>::assign_from(
-                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<
+                            <RandomAccessIterator<Tally> as Indirection>::IndirectionResult,
+                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __out.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<Counter> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __first.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
-                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<Counter> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue(),
+                );
+                let __r: Value<
+                    <RandomAccessIterator<Tally> as PrefixIncrement>::PrefixIncrementResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __out.as_pointer().bind_lvalue(),
+                );
             }
             MoveConstructible::move_constructor(
                 (__v.as_pointer()),
@@ -276,11 +414,39 @@ fn main_0() -> i32 {
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 <Tally as AssignableFrom<_>>::assign_from(
-                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    {
+                        let __r: Value<
+                            <RandomAccessIterator<Tally> as Indirection>::IndirectionResult,
+                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __out.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
+                    {
+                        let __r: Value<<Ptr<Counter> as Indirection>::IndirectionResult> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Indirection::indirection(
+                            __r.as_pointer(),
+                            __first.as_pointer().bind_lvalue_const(),
+                        );
+                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    },
                 );
-                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+                let __r: Value<<Ptr<Counter> as PrefixIncrement>::PrefixIncrementResult> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __first.as_pointer().bind_lvalue(),
+                );
+                let __r: Value<
+                    <RandomAccessIterator<Tally> as PrefixIncrement>::PrefixIncrementResult,
+                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PrefixIncrement::prefix_increment(
+                    __r.as_pointer(),
+                    __out.as_pointer().bind_lvalue(),
+                );
             }
             MoveConstructible::move_constructor(
                 (__v.as_pointer()),

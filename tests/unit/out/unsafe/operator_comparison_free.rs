@@ -14,65 +14,6 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_eq_0(_a, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_ne_1(_a, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_lt_2(_a, __rhs)
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_gt_3(_a, __rhs)
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_le_4(_a, __rhs)
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_ge_5(_a, __rhs)
-        })
-    },
-);
-operators!(
-    S,
-    i32,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_lt_6(_a, (*__rhs))
-        })
-    },
-);
-operators!(
-    i32,
-    S,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: i32 = (*__lhs);
-            operator_lt_7(_a, __rhs)
-        })
-    },
-);
 pub unsafe fn operator_eq_0(a: *const S, b: *const S) -> bool {
     return (((*a).v) == ((*b).v));
 }
@@ -104,33 +45,6 @@ pub unsafe fn operator_lt_7(mut a: i32, b: *const S) -> bool {
 pub struct V {
     pub v: i32,
 }
-operators!(
-    V,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_eq_8(_a, (*__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_ne_9(_a, (*__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_lt_10(_a, (*__rhs))
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_gt_11(_a, (*__rhs))
-        })
-    },
-);
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));
 }

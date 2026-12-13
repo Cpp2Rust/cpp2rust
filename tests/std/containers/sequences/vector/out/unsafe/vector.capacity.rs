@@ -74,9 +74,7 @@ pub unsafe fn test_1() {
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let f: *const p18_copy_insertable_only_Fixed =
-                &(*((Indirection::indirection((__begin1).bind_lvalue_const())).as_ptr()
-                    as *mut p18_copy_insertable_only_Fixed));
+            let f : *const p18_copy_insertable_only_Fixed = & ( * (({let mut __r: <RandomAccessIterator<p18_copy_insertable_only_Fixed>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (__begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut p18_copy_insertable_only_Fixed ) ) ;
             assert!((((*f).v) == (1)));
         }
     }

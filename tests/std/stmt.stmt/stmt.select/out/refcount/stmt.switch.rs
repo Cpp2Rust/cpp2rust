@@ -79,6 +79,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -98,99 +99,6 @@ impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsTo
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-operators!(
-    p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-    is_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
-                )
-            })
-        } == {
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
-                )
-            })
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
-                )
-            })
-        } != {
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
-                )
-            })
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
-                )
-            })
-        } < {
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
-                )
-            })
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
-                )
-            })
-        } > {
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
-                )
-            })
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
-                )
-            })
-        } <= {
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
-                )
-            })
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
-                )
-            })
-        } >= {
-            ({
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
-                )
-            })
-        })
-    },
-);
 pub fn test_7() {
     {
         let selector: Value<p2_condition_variable_lives_for_whole_statement_ConvertsToInt> =

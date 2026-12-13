@@ -47,11 +47,6 @@ impl Alloc_int_ {
         p.delete();
     }
 }
-operators!(
-    Alloc_int_,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
-);
 impl Default for Alloc_int_ {
     fn default() -> Self {
         {
@@ -295,23 +290,12 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-operators!(
-    p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_10((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_10((__lhs).clone(), (__rhs).clone(),) }) },
-);
 impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     fn default() -> Self {
         { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
     }
 }
-pub fn operator_eq_10(
-    _a0: Ptr<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
-    _a1: Ptr<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
-) -> bool {
-    return true;
-}
-pub fn test_11() {
+pub fn test_10() {
     object!(
         a,
         (CxxVector<i32, p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>),
@@ -340,7 +324,7 @@ pub fn test_11() {
     assert!((always_equal_allocations_9.with(|rc| *rc.borrow()) == 2));
 }
 thread_local!(
-    pub static empty_allocations_12: Value<i32> = Rc::new(RefCell::new(0));
+    pub static empty_allocations_11: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -351,25 +335,14 @@ thread_local!(
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
-        (*empty_allocations_12.with(Value::clone).borrow_mut()).prefix_inc();
+        (*empty_allocations_11.with(Value::clone).borrow_mut()).prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
         p.delete();
     }
 }
-operators!(
-    p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
-);
-pub fn operator_eq_13(
-    _a0: Ptr<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
-    _a1: Ptr<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
-) -> bool {
-    return true;
-}
-pub fn test_14() {
+pub fn test_12() {
     object!(
         a,
         (CxxVector<i32, p91_move_assignment_empty_allocator_EmptyAlloc_int_>),
@@ -395,9 +368,9 @@ pub fn test_14() {
     );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
-    assert!((empty_allocations_12.with(|rc| *rc.borrow()) == 2));
+    assert!((empty_allocations_11.with(|rc| *rc.borrow()) == 2));
 }
-pub fn test_15() {
+pub fn test_13() {
     object!(u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_3: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
@@ -450,9 +423,9 @@ fn main_0() -> i32 {
     ({ test_6() });
     ({ test_7() });
     ({ test_8() });
-    ({ test_11() });
-    ({ test_14() });
-    ({ test_15() });
+    ({ test_10() });
+    ({ test_12() });
+    ({ test_13() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {
@@ -460,5 +433,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = deallocations_1.with(|_| ());
     let _ = next_id_2.with(|_| ());
     let _ = always_equal_allocations_9.with(|_| ());
-    let _ = empty_allocations_12.with(|_| ());
+    let _ = empty_allocations_11.with(|_| ());
 }

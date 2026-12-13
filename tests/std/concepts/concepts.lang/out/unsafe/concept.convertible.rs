@@ -47,39 +47,6 @@ impl p1_convertible_to_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-operators!(
-    p1_convertible_to_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            == (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            != (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            < (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            > (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            <= (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            >= (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(p1_convertible_to_Ratio::to_i32(&raw const (*__lhs))),
-            &(p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))),
-        ))
-    },
-);
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");

@@ -66,10 +66,6 @@ impl ordering_Key {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
-operators!(
-    ordering_Key,
-    is_less = |__lhs, __rhs| { ({ ordering_Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
-);
 pub fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a.clone()),
@@ -207,5 +203,42 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     return 0;
+}
+impl
+    LessThanComparable<ordering_Key, LvalueRef<Const<ordering_Key>>, LvalueRef<Const<ordering_Key>>>
+    for ordering_Key
+{
+    type Result = bool;
+    fn less(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<ordering_Key>>,
+        b: LvalueRef<Const<ordering_Key>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(({ ordering_Key::operator_lt((a).clone(), (b).clone()) }));
+    }
+    fn is_less(a: LvalueRef<Const<ordering_Key>>, b: LvalueRef<Const<ordering_Key>>) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_0: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(
+                            ({ ordering_Key::operator_lt((a).clone(), (b).clone(),) })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_0.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
 }
 pub fn __cpp2rust_init_globals() {}
