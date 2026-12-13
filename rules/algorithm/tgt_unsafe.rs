@@ -295,28 +295,22 @@ unsafe fn f12<
     }
 }
 
-unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
+unsafe fn f13<T1: CppInputIterator<T2>, T2>(
     a0: T1,
     a1: T1,
     a2: *mut ::std::fs::File,
 ) -> *mut ::std::fs::File
 where
-    libc::c_char: ConstructibleFrom<(<T1 as Indirection>::IndirectionResult,)>,
+    <T1 as Indirection>::IndirectionResult: ConvertibleTo<libc::c_char>,
 {
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
     while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         let mut __c: libc::c_char = 0;
-        <libc::c_char as ConstructibleFrom<_>>::construct(
-            &raw mut __c,
-            ({
-                let mut __r: <T1 as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
-                __r
-            },),
-        );
+        let mut __r: <T1 as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
+        Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
+        ConvertibleTo::convert(&raw mut __c, (&raw mut __r).bind_rvalue());
         __bytes.push(__c as u8);
         let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
             ZeroInitialization::zero_init();

@@ -54,6 +54,55 @@ pub trait ConvertibleToUnsafe<To>: Sized {
     unsafe fn convert(to: *mut To, from: RvalueRefUnsafe<Self>);
 }
 
+// [class.conv.fct], [dcl.init.general]/16.6.3: `From::convert(to, from)`
+// direct-initializes the scalar that `to` points to from the xvalue `from`,
+// which calls a conversion function of a class, an explicit one too.
+pub trait ConversionFunction<To>: ByteRepr + Sized {
+    fn convert(to: Ptr<To>, from: RvalueRef<Self>);
+}
+
+pub trait ConversionFunctionUnsafe<To>: Sized {
+    /// # Safety
+    /// `to` is storage for an object, and `from` refers to a live object.
+    unsafe fn convert(to: *mut To, from: RvalueRefUnsafe<Self>);
+}
+
+// [dcl.init.general]/16.9: a scalar is direct-initialized from a scalar as
+// it is copy-initialized.
+macro_rules! scalar_conversion_functions {
+    (refcount: $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param,)* To> ConversionFunction<To> for $ty
+        where
+            $ty: ConvertibleTo<To>,
+        {
+            #[inline]
+            fn convert(to: Ptr<To>, from: RvalueRef<Self>) {
+                <$ty as ConvertibleTo<To>>::convert(to, from);
+            }
+        }
+    )*};
+    (unsafe: $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param,)* To> ConversionFunctionUnsafe<To> for $ty
+        where
+            $ty: ConvertibleToUnsafe<To>,
+        {
+            #[inline]
+            unsafe fn convert(to: *mut To, from: RvalueRefUnsafe<Self>) {
+                unsafe { <$ty as ConvertibleToUnsafe<To>>::convert(to, from) }
+            }
+        }
+    )*};
+}
+
+scalar_conversion_functions!(
+    refcount: <> bool, <> i8, <> i16, <> i32, <> i64, <> isize, <> u8, <> u16, <> u32,
+    <> u64, <> usize, <> f32, <> f64, <T> Ptr<T>,
+);
+scalar_conversion_functions!(
+    unsafe: <> bool, <> i8, <> i16, <> i32, <> i64, <> isize, <> u8, <> u16, <> u32,
+    <> u64, <> usize, <> f32, <> f64, <T> *mut T, <T> *const T,
+);
+
 // [concept.booleantestable]
 pub trait BooleanTestable: ConvertibleTo<bool> {}
 
@@ -214,11 +263,11 @@ macro_rules! scalar_requirements {
     (@refcount <$($param:ident),*> $ty:ty, $reference:ident) => {
         impl<$($param,)* M: Cv> ConstructibleFrom<($reference<M>,)> for $ty
         where
-            M::Object: ConvertibleTo<$ty>,
+            M::Object: ConversionFunction<$ty>,
         {
             #[inline]
             fn construct(this: Ptr<Self>, (from,): ($reference<M>,)) {
-                <M::Object as ConvertibleTo<$ty>>::convert(this, RvalueRef::bind(from.as_pointer()));
+                <M::Object as ConversionFunction<$ty>>::convert(this, RvalueRef::bind(from.as_pointer()));
             }
         }
 
@@ -240,12 +289,12 @@ macro_rules! scalar_requirements {
     (@unsafe <$($param:ident),*> $ty:ty, $reference:ident) => {
         impl<$($param,)* M: CvUnsafe> ConstructibleFromUnsafe<($reference<M>,)> for $ty
         where
-            M::Object: ConvertibleToUnsafe<$ty>,
+            M::Object: ConversionFunctionUnsafe<$ty>,
         {
             #[inline]
             unsafe fn construct(this: *mut Self, (from,): ($reference<M>,)) {
                 unsafe {
-                    <M::Object as ConvertibleToUnsafe<$ty>>::convert(
+                    <M::Object as ConversionFunctionUnsafe<$ty>>::convert(
                         this,
                         RvalueRefUnsafe::bind(from.as_ptr()),
                     )

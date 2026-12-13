@@ -510,6 +510,26 @@ clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl) {
   return GetEnclosingIn(decl, "cpp2rust_concepts");
 }
 
+clang::NamespaceDecl *GetOptionalClauses(clang::NamespaceDecl *requirement) {
+  for (auto *found : requirement->lookup(
+           &requirement->getASTContext().Idents.get("optional_clauses"))) {
+    if (auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(found)) {
+      return ns;
+    }
+  }
+  return nullptr;
+}
+
+bool IsOptionalClause(const clang::Decl *decl) {
+  auto *requirement = GetEnclosingRequirement(decl);
+  if (!requirement) {
+    return false;
+  }
+  auto *optional = GetOptionalClauses(requirement);
+  return optional && optional->getPrimaryContext() ==
+                         decl->getDeclContext()->getPrimaryContext();
+}
+
 std::vector<clang::QualType>
 GetRequirementTypes(const clang::FunctionDecl *method) {
   std::vector<clang::QualType> types;

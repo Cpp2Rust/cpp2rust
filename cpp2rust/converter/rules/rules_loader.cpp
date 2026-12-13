@@ -418,7 +418,7 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
   std::string out;
   if (loaded_rules.insert("common").second) {
     if (is_cxx) {
-      out += "#include <utility>\n";
+      out += "#include <type_traits>\n#include <utility>\n";
     }
     if (!common->empty()) {
       out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
@@ -526,7 +526,16 @@ private:
                       llvm::ArrayRef<clang::QualType> types) {
     for (auto *decl : requirement->decls()) {
       if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
-        InstantiateFunction(requirement->getName(), tmpl, types);
+        InstantiateFunction(requirement->getName(), tmpl, types,
+                            /*required=*/true);
+      }
+    }
+    if (auto *optional = RuleRegistry::GetOptionalClauses(requirement)) {
+      for (auto *decl : optional->decls()) {
+        if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
+          InstantiateFunction(requirement->getName(), tmpl, types,
+                              /*required=*/false);
+        }
       }
     }
   }
@@ -618,7 +627,8 @@ private:
 
   void InstantiateFunction(llvm::StringRef trait,
                            clang::FunctionTemplateDecl *tmpl,
-                           llvm::ArrayRef<clang::QualType> types) {
+                           llvm::ArrayRef<clang::QualType> types,
+                           bool required) {
     std::vector<const void *> key{tmpl};
     for (auto type : types) {
       key.push_back(type.getCanonicalType().getAsOpaquePtr());
@@ -643,8 +653,12 @@ private:
     if (sema_.DeduceTemplateArguments(tmpl, &explicit_args, specialization,
                                       info) !=
         clang::TemplateDeductionResult::Success) {
-      llvm::report_fatal_error(llvm::Twine("the requirement is not met: ") +
-                               name);
+      if (required) {
+        llvm::report_fatal_error(llvm::Twine("the requirement is not met: ") +
+                                 name);
+      }
+      log() << "optional clause skipped: " << name << '\n';
+      return;
     }
     sema_.InstantiateFunctionDefinition(loc, specialization,
                                         /*Recursive=*/true,

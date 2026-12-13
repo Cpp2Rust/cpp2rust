@@ -545,7 +545,8 @@ void Converter::EmitRequirementImpls() {
   std::vector<std::vector<const clang::FunctionDecl *>> impls;
   std::map<std::vector<const void *>, size_t> impl_index;
   for (const auto *method : *requirements_) {
-    if (!RuleRegistry::GetEnclosingRequirement(method)) {
+    if (!RuleRegistry::GetEnclosingRequirement(method) ||
+        RuleRegistry::IsOptionalClause(method)) {
       continue;
     }
     auto types = RuleRegistry::GetRequirementTypes(method);

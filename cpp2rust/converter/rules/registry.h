@@ -63,6 +63,10 @@ clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx, llvm::StringRef trait);
 
 clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl);
 
+clang::NamespaceDecl *GetOptionalClauses(clang::NamespaceDecl *requirement);
+
+bool IsOptionalClause(const clang::Decl *decl);
+
 std::vector<clang::QualType>
 GetRequirementTypes(const clang::FunctionDecl *method);
 

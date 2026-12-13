@@ -78,8 +78,8 @@ pub use reference::*;
 mod conversion;
 pub use conversion::{
     AssignableFrom, AssignableFromUnsafe, BooleanTestable, BooleanTestableUnsafe,
-    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, ConvertibleTo,
-    ConvertibleToUnsafe,
+    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, ConversionFunction,
+    ConversionFunctionUnsafe, ConvertibleTo, ConvertibleToUnsafe,
 };
 
 mod initialization;
@@ -198,6 +198,7 @@ pub mod unsafe_model {
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
     pub use crate::ConstructorUnsafe as Constructor;
     pub use crate::ConstructorsUnsafe as Constructors;
+    pub use crate::ConversionFunctionUnsafe as ConversionFunction;
     pub use crate::ConvertibleToUnsafe as ConvertibleTo;
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;

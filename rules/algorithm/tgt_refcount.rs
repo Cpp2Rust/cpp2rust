@@ -337,9 +337,13 @@ fn f12<
     }
 }
 
-fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: Ptr<::std::fs::File>) -> Ptr<::std::fs::File>
+fn f13<T1: CppInputIterator<T2>, T2: ByteRepr>(
+    a0: T1,
+    a1: T1,
+    a2: Ptr<::std::fs::File>,
+) -> Ptr<::std::fs::File>
 where
-    i8: ConstructibleFrom<(<T1 as Indirection>::IndirectionResult,)>,
+    <T1 as Indirection>::IndirectionResult: ConvertibleTo<i8>,
 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
@@ -349,15 +353,10 @@ where
         __last.as_pointer().bind_lvalue_const(),
     ) {
         let __c: Value<i8> = Rc::new(RefCell::new(0));
-        <i8 as ConstructibleFrom<_>>::construct(
-            __c.as_pointer(),
-            ({
-                let __r: Value<<T1 as Indirection>::IndirectionResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            },),
-        );
+        let __r: Value<<T1 as Indirection>::IndirectionResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const());
+        ConvertibleTo::convert(__c.as_pointer(), __r.as_pointer().bind_rvalue());
         __bytes.push(__c.as_pointer().read() as u8);
         let __r: Value<<T1 as PrefixIncrement>::PrefixIncrementResult> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
