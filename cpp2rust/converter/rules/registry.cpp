@@ -480,7 +480,8 @@ clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
   return GetNamespaceIn(ctx, "cpp2rust_requirements", trait);
 }
 
-clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx, llvm::StringRef trait) {
+clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx,
+                                 llvm::StringRef trait) {
   return GetNamespaceIn(ctx, "cpp2rust_concepts", trait);
 }
 

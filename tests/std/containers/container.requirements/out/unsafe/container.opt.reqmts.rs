@@ -434,4 +434,268 @@ impl
         }
     }
 }
+impl
+    LessThanComparable<
+        p4_less_than_comparable_elements_Key,
+        LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+        LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+    > for p4_less_than_comparable_elements_Key
+{
+    type Result = bool;
+    unsafe fn less(
+        __return: *mut bool,
+        a: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+        b: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_less_than_comparable_elements_Key);
+        let b = (b.as_ptr() as *const p4_less_than_comparable_elements_Key);
+        __return.write(p4_less_than_comparable_elements_Key::operator_lt(
+            &raw const (*a),
+            b,
+        ));
+    }
+    unsafe fn is_less(
+        a: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+        b: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p4_less_than_comparable_elements_Key);
+        let b = (b.as_ptr() as *const p4_less_than_comparable_elements_Key);
+        {
+            temporary!(__tmp_3: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_3 =
+                            p4_less_than_comparable_elements_Key::operator_lt(&raw const (*a), b,)
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_3))
+                });
+                __v
+            }
+        }
+    }
+}
+impl ThreeWayComparable for p4_user_three_way_elements_Version {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(
+        __return: *mut libcc2rs::StrongOrdering,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        __return.write(p4_user_three_way_elements_Version::operator_cmp(
+            &raw const (*a),
+            b,
+        ));
+    }
+}
+impl
+    LessThanComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type Result = bool;
+    unsafe fn less(
+        __return: *mut bool,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        __return.write(libcc2rs::is_lt(
+            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+        ));
+    }
+    unsafe fn is_less(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        {
+            temporary!(__tmp_4: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_4 = libcc2rs::is_lt(
+                            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b,)
+                        )
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_4))
+                });
+                __v
+            }
+        }
+    }
+}
+impl
+    GreaterThanComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __return: *mut bool,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        __return.write(libcc2rs::is_gt(
+            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+        ));
+    }
+    unsafe fn is_greater(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        {
+            temporary!(__tmp_5: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_5 = libcc2rs::is_gt(
+                            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b,)
+                        )
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_5))
+                });
+                __v
+            }
+        }
+    }
+}
+impl
+    LessEqualComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        __return.write(libcc2rs::is_lteq(
+            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+        ));
+    }
+    unsafe fn is_less_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        {
+            temporary!(__tmp_6: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_6 = libcc2rs::is_lteq(
+                            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b,)
+                        )
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_6))
+                });
+                __v
+            }
+        }
+    }
+}
+impl
+    GreaterEqualComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        __return.write(libcc2rs::is_gteq(
+            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+        ));
+    }
+    unsafe fn is_greater_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        {
+            temporary!(__tmp_7: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_7 = libcc2rs::is_gteq(
+                            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b,)
+                        )
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_7))
+                });
+                __v
+            }
+        }
+    }
+}
+impl
+    NotEqualComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __return: *mut bool,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        __return.write(!(p4_user_three_way_elements_Version::operator_eq(&raw const (*a), b)));
+    }
+    unsafe fn is_not_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
+        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
+        {
+            temporary!(__tmp_8: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_8 =
+                            !(p4_user_three_way_elements_Version::operator_eq(&raw const (*a), b,))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_8))
+                });
+                __v
+            }
+        }
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

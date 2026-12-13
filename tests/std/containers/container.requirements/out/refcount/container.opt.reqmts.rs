@@ -484,4 +484,318 @@ impl
         }
     }
 }
+impl
+    LessThanComparable<
+        p4_less_than_comparable_elements_Key,
+        LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+        LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+    > for p4_less_than_comparable_elements_Key
+{
+    type Result = bool;
+    fn less(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+        b: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ p4_less_than_comparable_elements_Key::operator_lt((a).clone(), (b).clone()) }),
+        );
+    }
+    fn is_less(
+        a: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+        b: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_3: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_3 = Rc::new(RefCell::new(
+                            ({
+                                p4_less_than_comparable_elements_Key::operator_lt(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_3.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl ThreeWayComparable for p4_user_three_way_elements_Version {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(
+        __return: Ptr<libcc2rs::StrongOrdering>,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+        );
+    }
+}
+impl
+    LessThanComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type Result = bool;
+    fn less(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_lt(
+            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+        ));
+    }
+    fn is_less(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_4: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_4 = Rc::new(RefCell::new(libcc2rs::is_lt(
+                            ({
+                                p4_user_three_way_elements_Version::operator_cmp(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        )))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_4.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl
+    GreaterThanComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type GreaterResult = bool;
+    fn greater(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_gt(
+            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+        ));
+    }
+    fn is_greater(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_5: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_5 = Rc::new(RefCell::new(libcc2rs::is_gt(
+                            ({
+                                p4_user_three_way_elements_Version::operator_cmp(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        )))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_5.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl
+    LessEqualComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type LessEqualResult = bool;
+    fn less_equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_lteq(
+            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+        ));
+    }
+    fn is_less_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_6: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_6 = Rc::new(RefCell::new(libcc2rs::is_lteq(
+                            ({
+                                p4_user_three_way_elements_Version::operator_cmp(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        )))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_6.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl
+    GreaterEqualComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_gteq(
+            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+        ));
+    }
+    fn is_greater_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_7: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_7 = Rc::new(RefCell::new(libcc2rs::is_gteq(
+                            ({
+                                p4_user_three_way_elements_Version::operator_cmp(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        )))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_7.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+impl
+    NotEqualComparable<
+        p4_user_three_way_elements_Version,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    > for p4_user_three_way_elements_Version
+{
+    type NotEqualResult = bool;
+    fn not_equal(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            !({ p4_user_three_way_elements_Version::operator_eq((a).clone(), (b).clone()) }),
+        );
+    }
+    fn is_not_equal(
+        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_8: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_8 = Rc::new(RefCell::new(
+                            !({
+                                p4_user_three_way_elements_Version::operator_eq(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_8.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {}

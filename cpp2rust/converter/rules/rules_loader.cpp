@@ -419,6 +419,9 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
   if (loaded_rules.insert("common").second) {
     if (is_cxx) {
       out += "#include <type_traits>\n#include <utility>\n";
+      if (standard >= 20) {
+        out += "#include <compare>\n";
+      }
     }
     if (!common->empty()) {
       out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
@@ -481,13 +484,17 @@ public:
 
   void Instantiate(const clang::Expr *expr) {
     if (!llvm::isa<clang::CallExpr, clang::CXXConstructExpr,
-                 clang::CXXRewrittenBinaryOperator>(expr)) {
+                   clang::CXXRewrittenBinaryOperator>(expr)) {
       return;
     }
     if (auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {
       if (auto *callee = call->getDirectCallee()) {
         if (auto *requirement = RuleRegistry::GetEnclosingRequirement(callee)) {
           InstantiateNested(requirement, callee);
+          if (auto *concept_ns =
+                  RuleRegistry::GetConcept(ctx_, requirement->getName())) {
+            InstantiateNested(concept_ns, callee);
+          }
           return;
         }
         if (auto *concept_ns = RuleRegistry::GetEnclosingConcept(callee)) {
@@ -659,6 +666,9 @@ private:
                                  name);
       }
       log() << "optional clause skipped: " << name << '\n';
+      return;
+    }
+    if (llvm::is_contained(instantiations_, specialization)) {
       return;
     }
     sema_.InstantiateFunctionDefinition(loc, specialization,
