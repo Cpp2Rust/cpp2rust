@@ -582,15 +582,15 @@ bidirectional_operators!(
 crate::operators!(
     <T: ByteRepr> RandomAccessIterator<T>,
     isize,
-    addition_assignment = |lhs, rhs| -> LvalueRef<Self> {
+    addition_assignment = |__return, lhs, rhs| -> LvalueRef<Self> {
         let n = rhs.read();
         lhs.with_mut(|it| *it = it.advanced(n));
-        LvalueRef::bind(lhs)
+        __return.write(LvalueRef::bind(lhs));
     },
-    subtraction_assignment = |lhs, rhs| -> LvalueRef<Self> {
+    subtraction_assignment = |__return, lhs, rhs| -> LvalueRef<Self> {
         let n = rhs.read();
         lhs.with_mut(|it| *it = it.advanced(-n));
-        LvalueRef::bind(lhs)
+        __return.write(LvalueRef::bind(lhs));
     },
     addition = |__return, lhs, rhs| -> Self {
         let n = rhs.read();
@@ -600,9 +600,9 @@ crate::operators!(
         let n = rhs.read();
         __return.write(lhs.with(|it| it.advanced(-n)));
     },
-    subscripting = |lhs, rhs| -> LvalueRef<T> {
+    subscripting = |__return, lhs, rhs| -> LvalueRef<T> {
         let n = rhs.read();
-        LvalueRef::bind(lhs.with(|it| it.advanced(n).pointer()))
+        __return.write(LvalueRef::bind(lhs.with(|it| it.advanced(n).pointer())));
     },
 );
 
@@ -625,20 +625,20 @@ bidirectional_operators_unsafe!(
 crate::operators_unsafe!(
     <T> RandomAccessIteratorUnsafe<T>,
     isize,
-    addition_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
+    addition_assignment = |__return, lhs, rhs| -> LvalueRefUnsafe<Self> {
         unsafe { *lhs = (*lhs).advanced(*rhs) };
-        LvalueRefUnsafe::bind(lhs)
+        unsafe { __return.write(LvalueRefUnsafe::bind(lhs)) };
     },
-    subtraction_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
+    subtraction_assignment = |__return, lhs, rhs| -> LvalueRefUnsafe<Self> {
         unsafe { *lhs = (*lhs).advanced(-*rhs) };
-        LvalueRefUnsafe::bind(lhs)
+        unsafe { __return.write(LvalueRefUnsafe::bind(lhs)) };
     },
     addition = |__return, lhs, rhs| -> Self { unsafe { __return.write((*lhs).advanced(*rhs)) } },
     subtraction = |__return, lhs, rhs| -> Self {
         unsafe { __return.write((*lhs).advanced(-*rhs)) }
     },
-    subscripting = |lhs, rhs| -> LvalueRefUnsafe<T> {
-        LvalueRefUnsafe::bind(unsafe { (*lhs).advanced(*rhs) }.pointer())
+    subscripting = |__return, lhs, rhs| -> LvalueRefUnsafe<T> {
+        unsafe { __return.write(LvalueRefUnsafe::bind((*lhs).advanced(*rhs).pointer())) }
     },
 );
 
@@ -760,7 +760,7 @@ where
             let __r: Value<<I as PrefixIncrement>::PrefixIncrementResult> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             PrefixIncrement::prefix_increment(
-                __r.as_pointer(),
+                crate::AsPointer::as_pointer(&__r),
                 LvalueRef::<I>::bind(begin.clone()),
             );
         }
