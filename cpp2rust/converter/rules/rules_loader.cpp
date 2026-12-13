@@ -480,7 +480,8 @@ public:
         instantiations_(instantiations) {}
 
   void Instantiate(const clang::Expr *expr) {
-    if (!llvm::isa<clang::CallExpr, clang::CXXConstructExpr>(expr)) {
+    if (!llvm::isa<clang::CallExpr, clang::CXXConstructExpr,
+                 clang::CXXRewrittenBinaryOperator>(expr)) {
       return;
     }
     if (auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {

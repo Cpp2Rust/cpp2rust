@@ -47,12 +47,12 @@ unsafe fn main_0() -> i32 {
                 (&__tmp_1).bind_lvalue_const(),
             ) {
                 let mut __c: libc::c_char = 0;
-                <libc::c_char as ConstructibleFrom<_>>::construct(
-                    &raw mut __c,
-                    (Indirection::indirection((&__it).bind_lvalue_const()),),
-                );
+                let mut __r: <RandomAccessIterator<libc::c_char>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
+                Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
+                ConvertibleTo::convert(&raw mut __c, (&raw mut __r).bind_rvalue());
                 __bytes.push(__c as u8);
-                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                let mut __r: <RandomAccessIterator<libc::c_char>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
+                PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
             }
             __out.write_all(&__bytes);
             __tmp_2

@@ -1440,6 +1440,56 @@ impl
         }
     }
 }
+impl
+    LessThanComparable<
+        pairs_spec_p3_members_order_pairs_Rank,
+        LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+    > for pairs_spec_p3_members_order_pairs_Rank
+{
+    type Result = bool;
+    fn less(
+        __return: Ptr<bool>,
+        a: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        b: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+    ) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ pairs_spec_p3_members_order_pairs_Rank::operator_lt((a).clone(), (b).clone()) }),
+        );
+    }
+    fn is_less(
+        a: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        b: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+    ) -> bool {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        {
+            temporary!(__tmp_46: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                ({
+                    temporary!(
+                        __tmp_46 = Rc::new(RefCell::new(
+                            ({
+                                pairs_spec_p3_members_order_pairs_Rank::operator_lt(
+                                    (a).clone(),
+                                    (b).clone(),
+                                )
+                            })
+                        ))
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        __v.as_pointer(),
+                        RvalueRef::bind(__tmp_46.as_pointer()),
+                    )
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
 impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
     fn convert(__return: Ptr<bool>, from: RvalueRef<table28_result_convertible_to_bool_Truth>) {
         let from = from.as_pointer();

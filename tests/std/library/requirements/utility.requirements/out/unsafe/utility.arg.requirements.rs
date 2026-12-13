@@ -1370,6 +1370,53 @@ impl
         }
     }
 }
+impl
+    LessThanComparable<
+        pairs_spec_p3_members_order_pairs_Rank,
+        LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+    > for pairs_spec_p3_members_order_pairs_Rank
+{
+    type Result = bool;
+    unsafe fn less(
+        __return: *mut bool,
+        a: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        b: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+    ) {
+        let a = (a.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
+        let b = (b.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
+        __return.write(pairs_spec_p3_members_order_pairs_Rank::operator_lt(
+            &raw const (*a),
+            b,
+        ));
+    }
+    unsafe fn is_less(
+        a: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        b: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+    ) -> bool {
+        let a = (a.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
+        let b = (b.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
+        {
+            temporary!(__tmp_59: bool = ZeroInitialization::zero_init());
+            {
+                let mut __v: bool = ZeroInitialization::zero_init();
+                ({
+                    temporary!(
+                        __tmp_59 = pairs_spec_p3_members_order_pairs_Rank::operator_lt(
+                            &raw const (*a),
+                            b,
+                        )
+                    );
+                    <bool as ConvertibleTo<_>>::convert(
+                        &raw mut __v,
+                        RvalueRef::bind(&mut __tmp_59),
+                    )
+                });
+                __v
+            }
+        }
+    }
+}
 impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
     unsafe fn convert(
         __return: *mut bool,
