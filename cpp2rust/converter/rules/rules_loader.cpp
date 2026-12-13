@@ -502,7 +502,8 @@ public:
     expr_ = expr;
     for (unsigned i = 0; i < rule->generics.size(); ++i) {
       for (const auto &bound : rule->generics[i]) {
-        auto *requirement = RuleRegistry::GetRequirement(ctx_, bound.trait_name);
+        auto *requirement =
+            RuleRegistry::GetRequirement(ctx_, bound.trait_name);
         auto *concept_ns = RuleRegistry::GetConcept(ctx_, bound.trait_name);
         if (!requirement && !concept_ns) {
           continue;
@@ -584,7 +585,7 @@ private:
   }
 
   clang::QualType Projection(const TranslationRule::BoundArg &arg) {
-    auto *requirement = Requirement(arg.trait_name);
+    auto *requirement = RuleRegistry::GetRequirement(ctx_, arg.trait_name);
     if (!requirement) {
       llvm::report_fatal_error(llvm::Twine("no requirement for the trait ") +
                                arg.trait_name);
