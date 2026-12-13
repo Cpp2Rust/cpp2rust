@@ -292,7 +292,10 @@ fn f102<
     CxxVector::resize_value(a0, a1, a2)
 }
 
-fn f103<T1: Cpp17Erasable<T2> + ByteRepr, T2: AllocatorTraits<ValueType = T1, SizeType = usize>>(
+fn f103<
+    T1: Cpp17Erasable<T2> + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
 ) -> Ptr<CxxVector<T1, T2>>
@@ -310,7 +313,7 @@ fn f104<T1: 'static, T2: 'static>(
 
 fn f105<
     T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
@@ -562,7 +565,7 @@ fn f141<
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f142<T1: 'static, T2: ByteRepr>(
+fn f142<T1: 'static, T2: ByteRepr + Cpp17EqualityComparable>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,

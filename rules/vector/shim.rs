@@ -694,18 +694,19 @@ where
     fn constructor(this: Ptr<Self>, (src, alloc): (RvalueRef<Self>, LvalueRef<Const<A>>)) {
         A::copy_constructor(Self::allocator(LvalueRef::bind(this.clone())), alloc);
         Self::set(LvalueRef::bind(this.clone()), Ptr::null(), 0, 0);
-        <A::IsAlwaysEqual as MoveConstructStorage<T, A>>::move_construct(this, src.as_pointer());
+        <A::IsAlwaysEqual as MoveConstructStorage<T, A>>::move_construct(this, src);
     }
 }
 
-pub trait MoveConstructStorage<T, A> {
-    fn move_construct(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>);
+pub trait MoveConstructStorage<T: 'static, A: 'static> {
+    fn move_construct(this: Ptr<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>);
 }
 
 impl<T: ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>> MoveConstructStorage<T, A>
     for TrueType
 {
-    fn move_construct(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>) {
+    fn move_construct(this: Ptr<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>) {
+        let src = src.as_pointer();
         let (start, len, cap) = CxxVector::take(LvalueRef::bind(src));
         CxxVector::set(LvalueRef::bind(this), start, len, cap);
     }
@@ -716,7 +717,8 @@ impl<
     A: AllocatorTraits<ValueType = T, SizeType = usize> + Cpp17EqualityComparable,
 > MoveConstructStorage<T, A> for FalseType
 {
-    fn move_construct(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>) {
+    fn move_construct(this: Ptr<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>) {
+        let src = src.as_pointer();
         if A::is_equal(
             LvalueRef::bind(CxxVector::allocator(LvalueRef::bind(this.clone()))),
             LvalueRef::bind(CxxVector::allocator(LvalueRef::bind(src.clone()))),
@@ -742,13 +744,13 @@ where
         <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as MoveAssignStorage<
             T,
             A,
-        >>::move_assign(this.clone(), src.as_pointer());
+        >>::move_assign(LvalueRef::bind(this.clone()), src);
         this
     }
 }
 
-pub trait MoveAssignStorage<T, A> {
-    fn move_assign(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>);
+pub trait MoveAssignStorage<T: 'static, A: 'static> {
+    fn move_assign(this: LvalueRef<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>);
 }
 
 impl<T: Destructible + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>>
@@ -756,7 +758,7 @@ impl<T: Destructible + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = us
 where
     A::PropagateOnContainerMoveAssignment: PropagateMoveAssignment<A>,
 {
-    fn move_assign(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>) {
+    fn move_assign(this: LvalueRef<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>) {
         CxxVector::steal::<A::PropagateOnContainerMoveAssignment>(this, src);
     }
 }
@@ -766,14 +768,15 @@ impl<
     A: AllocatorTraits<ValueType = T, SizeType = usize> + Cpp17EqualityComparable,
 > MoveAssignStorage<T, A> for FalseType
 {
-    fn move_assign(this: Ptr<CxxVector<T, A>>, src: Ptr<CxxVector<T, A>>) {
+    fn move_assign(this: LvalueRef<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>) {
+        let (this, src) = (this.as_pointer(), src.as_pointer());
         if A::is_equal(
             LvalueRef::bind(CxxVector::allocator(LvalueRef::bind(this.clone()))),
             LvalueRef::bind(CxxVector::allocator(LvalueRef::bind(src.clone()))),
         ) {
-            CxxVector::steal::<FalseType>(this, src);
+            CxxVector::<T, A>::steal::<FalseType>(LvalueRef::bind(this), RvalueRef::bind(src));
         } else {
-            CxxVector::move_elements(this, src);
+            CxxVector::<T, A>::move_elements(LvalueRef::bind(this), RvalueRef::bind(src));
         }
     }
 }
@@ -952,7 +955,8 @@ impl<T: 'static, A: 'static> CxxVector<T, A> {
 impl<T: Destructible + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>>
     CxxVector<T, A>
 {
-    fn steal<P: PropagateMoveAssignment<A>>(this: Ptr<Self>, src: Ptr<Self>) {
+    fn steal<P: PropagateMoveAssignment<A>>(this: LvalueRef<Self>, src: RvalueRef<Self>) {
+        let (this, src) = (this.as_pointer(), src.as_pointer());
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (start, len, cap) = Self::take(LvalueRef::bind(src.clone()));
         let (old, old_len, old_cap) = Self::take(LvalueRef::bind(this.clone()));
@@ -1012,10 +1016,11 @@ impl<
         Self::set_len(LvalueRef::bind(this.clone()), n);
     }
 
-    fn move_elements(this: Ptr<Self>, src: Ptr<Self>)
+    fn move_elements(this: LvalueRef<Self>, src: RvalueRef<Self>)
     where
         T: MoveAssignable + Cpp17MoveInsertable<A>,
     {
+        let (this, src) = (this.as_pointer(), src.as_pointer());
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (from, n) = Self::live(LvalueRef::bind(src));
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
@@ -2017,24 +2022,28 @@ where
         unsafe {
             A::copy_constructor(&raw mut (*this).alloc, alloc);
             Self::set(LvalueRefUnsafe::bind(this), std::ptr::null_mut(), 0, 0);
-            <A::IsAlwaysEqual as MoveConstructStorageUnsafe<T, A>>::move_construct(
-                this,
-                src.as_ptr(),
-            );
+            <A::IsAlwaysEqual as MoveConstructStorageUnsafe<T, A>>::move_construct(this, src);
         }
     }
 }
 
 pub trait MoveConstructStorageUnsafe<T, A> {
     /// # Safety
-    /// `this` points to an empty vector, and `src` to a live vector.
-    unsafe fn move_construct(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>);
+    /// `this` points to an empty vector, and `src` refers to a live vector.
+    unsafe fn move_construct(
+        this: *mut CxxVectorUnsafe<T, A>,
+        src: RvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+    );
 }
 
 impl<T: ZeroInitializationUnsafe, A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>>
     MoveConstructStorageUnsafe<T, A> for TrueType
 {
-    unsafe fn move_construct(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>) {
+    unsafe fn move_construct(
+        this: *mut CxxVectorUnsafe<T, A>,
+        src: RvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+    ) {
+        let src = src.as_ptr();
         unsafe {
             let (start, len, cap) = CxxVectorUnsafe::<T, A>::take(LvalueRefUnsafe::bind(src));
             CxxVectorUnsafe::<T, A>::set(LvalueRefUnsafe::bind(this), start, len, cap);
@@ -2047,7 +2056,11 @@ impl<
     A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + Cpp17EqualityComparableUnsafe,
 > MoveConstructStorageUnsafe<T, A> for FalseType
 {
-    unsafe fn move_construct(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>) {
+    unsafe fn move_construct(
+        this: *mut CxxVectorUnsafe<T, A>,
+        src: RvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+    ) {
+        let src = src.as_ptr();
         unsafe {
             if A::is_equal(
                 LvalueRefUnsafe::bind(&raw const (*this).alloc),
@@ -2079,7 +2092,7 @@ where
     unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
         unsafe {
             <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as
-                MoveAssignStorageUnsafe<T, A>>::move_assign(this, src.as_ptr());
+                MoveAssignStorageUnsafe<T, A>>::move_assign(LvalueRefUnsafe::bind(this), src);
         }
         this
     }
@@ -2087,8 +2100,11 @@ where
 
 pub trait MoveAssignStorageUnsafe<T, A> {
     /// # Safety
-    /// `this` and `src` point to live vectors.
-    unsafe fn move_assign(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>);
+    /// `this` and `src` refer to live vectors.
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+        src: RvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+    );
 }
 
 impl<
@@ -2098,7 +2114,10 @@ impl<
 where
     A::PropagateOnContainerMoveAssignment: PropagateMoveAssignmentUnsafe<A>,
 {
-    unsafe fn move_assign(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>) {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+        src: RvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+    ) {
         unsafe { CxxVectorUnsafe::steal::<A::PropagateOnContainerMoveAssignment>(this, src) }
     }
 }
@@ -2111,15 +2130,25 @@ impl<
     A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + Cpp17EqualityComparableUnsafe,
 > MoveAssignStorageUnsafe<T, A> for FalseType
 {
-    unsafe fn move_assign(this: *mut CxxVectorUnsafe<T, A>, src: *mut CxxVectorUnsafe<T, A>) {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+        src: RvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+    ) {
+        let (this, src) = (this.as_ptr(), src.as_ptr());
         unsafe {
             if A::is_equal(
                 LvalueRefUnsafe::bind(&raw const (*this).alloc),
                 LvalueRefUnsafe::bind(&raw const (*src).alloc),
             ) {
-                CxxVectorUnsafe::steal::<FalseType>(this, src);
+                CxxVectorUnsafe::<T, A>::steal::<FalseType>(
+                    LvalueRefUnsafe::bind(this),
+                    RvalueRefUnsafe::bind(src),
+                );
             } else {
-                CxxVectorUnsafe::move_elements(this, src);
+                CxxVectorUnsafe::<T, A>::move_elements(
+                    LvalueRefUnsafe::bind(this),
+                    RvalueRefUnsafe::bind(src),
+                );
             }
         }
     }
@@ -2328,8 +2357,12 @@ impl<
 > CxxVectorUnsafe<T, A>
 {
     /// # Safety
-    /// `this` and `src` point to live vectors.
-    unsafe fn steal<P: PropagateMoveAssignmentUnsafe<A>>(this: *mut Self, src: *mut Self) {
+    /// `this` and `src` refer to live vectors.
+    unsafe fn steal<P: PropagateMoveAssignmentUnsafe<A>>(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) {
+        let (this, src) = (this.as_ptr(), src.as_ptr());
         unsafe {
             let alloc = &raw mut (*this).alloc;
             let (start, len, cap) = Self::take(LvalueRefUnsafe::bind(src));
@@ -2345,11 +2378,12 @@ impl<
     }
 
     /// # Safety
-    /// `this` and `src` point to distinct live vectors.
-    unsafe fn move_elements(this: *mut Self, src: *mut Self)
+    /// `this` and `src` refer to distinct live vectors.
+    unsafe fn move_elements(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>)
     where
         T: MoveAssignableUnsafe + Cpp17MoveInsertableUnsafe<A>,
     {
+        let (this, src) = (this.as_ptr(), src.as_ptr());
         unsafe {
             let alloc = &raw mut (*this).alloc;
             let (from, n) = ((*src).start, (*src).len);

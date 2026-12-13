@@ -303,7 +303,7 @@ unsafe fn f102<
 unsafe fn f103<
     'a,
     T1: Cpp17Erasable<T2> + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
@@ -322,7 +322,7 @@ unsafe fn f104<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessI
 unsafe fn f105<
     'a,
     T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
@@ -581,7 +581,7 @@ unsafe fn f141<
     Constructor::constructor(ret, (a0, a1))
 }
 
-unsafe fn f142<T1, T2: ZeroInitialization>(
+unsafe fn f142<T1, T2: ZeroInitialization + Cpp17EqualityComparable>(
     ret: *mut CxxVector<T1, T2>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,
