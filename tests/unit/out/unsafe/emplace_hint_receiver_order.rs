@@ -17,13 +17,15 @@ pub unsafe fn receiver_0(
     return m;
 }
 pub unsafe fn hint_1(
+    __return: *mut BidirectionalIterator<(i32, CxxVector<i32>)>,
     mut m: *mut Map<i32, (i32, CxxVector<i32>)>,
     mut v: *mut CxxVector<i32>,
     mut calls: *mut i32,
-) -> BidirectionalIterator<(i32, CxxVector<i32>)> {
+) {
     (*calls).prefix_inc();
     (*CxxVector::element((v).bind_lvalue(), 2_usize)) = 7;
-    return (*m).end();
+    (__return).write((*m).end());
+    return;
 }
 pub fn main() {
     unsafe {
@@ -51,50 +53,73 @@ unsafe fn main_0() -> i32 {
                 let mut b: i32 = 0;
                 if (select_receiver != 0) {
                     {
-                        let mut __tmp_0 = {
-                            receiver_0(
-                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                (&mut v as *mut CxxVector<i32>),
-                                (&mut a as *mut i32),
-                            )
-                        };
-                        let mut __tmp_1 = {
-                            {
-                                let mut __v: BidirectionalIterator<(i32, CxxVector<i32>)> =
-                                    ZeroInitialization::zero_init();
-                                CopyConstructible::copy_constructor(
-                                    (&raw mut __v),
-                                    (&mut (hint_1(
+                        temporary!(__tmp_3: BidirectionalIterator<(i32, CxxVector<i32>)> = ZeroInitialization::zero_init());
+                        temporary!(__tmp_2: BidirectionalIterator<(i32, CxxVector<i32>)> = ZeroInitialization::zero_init());
+                        {
+                            let mut __v: BidirectionalIterator<(i32, CxxVector<i32>)> =
+                                ZeroInitialization::zero_init();
+                            match (
+                                {
+                                    receiver_0(
                                         (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
                                         (&mut v as *mut CxxVector<i32>),
-                                        (&mut b as *mut i32),
-                                    )))
-                                        .bind_lvalue_const(),
-                                );
-                                __v
-                            }
-                        };
-                        let mut __tmp_2 = { (1, (v).clone()) };
-                        let _ = (__tmp_1).clone();
-                        (*__tmp_0).emplace(__tmp_2).0
+                                        (&mut a as *mut i32),
+                                    )
+                                },
+                                (temporary!(
+                                    __tmp_2,
+                                    CopyConstructible::copy_constructor(
+                                        (&raw mut __tmp_2),
+                                        (temporary!(
+                                            __tmp_3,
+                                            hint_1(
+                                                &raw mut __tmp_3,
+                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                                (&mut v as *mut CxxVector<i32>),
+                                                (&mut b as *mut i32),
+                                            )
+                                        ))
+                                        .bind_lvalue_const()
+                                    )
+                                )
+                                    as *mut BidirectionalIterator<(i32, CxxVector<i32>)>),
+                                { (1, (v).clone()) },
+                            ) {
+                                (mut __tmp_0, __tmp_1, mut __tmp_4) => {
+                                    let _ = (__tmp_1).bind_parameter_object();
+                                    (&raw mut __v).write((*__tmp_0).emplace(__tmp_4).0)
+                                }
+                            };
+                        }
                     };
                 } else {
                     {
-                        let _ = {
+                        temporary!(__tmp_6: BidirectionalIterator<(i32, CxxVector<i32>)> = ZeroInitialization::zero_init());
+                        temporary!(__tmp_5: BidirectionalIterator<(i32, CxxVector<i32>)> = ZeroInitialization::zero_init());
+                        {
                             let mut __v: BidirectionalIterator<(i32, CxxVector<i32>)> =
                                 ZeroInitialization::zero_init();
-                            CopyConstructible::copy_constructor(
-                                (&raw mut __v),
-                                (&mut (hint_1(
-                                    (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                    (&mut v as *mut CxxVector<i32>),
-                                    (&mut b as *mut i32),
-                                )))
-                                    .bind_lvalue_const(),
-                            );
-                            __v
-                        };
-                        m.emplace((1, (v).clone())).0
+                            {
+                                let _ = (temporary!(
+                                    __tmp_5,
+                                    CopyConstructible::copy_constructor(
+                                        (&raw mut __tmp_5),
+                                        (temporary!(
+                                            __tmp_6,
+                                            hint_1(
+                                                &raw mut __tmp_6,
+                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                                (&mut v as *mut CxxVector<i32>),
+                                                (&mut b as *mut i32),
+                                            )
+                                        ))
+                                        .bind_lvalue_const()
+                                    )
+                                ))
+                                .bind_parameter_object();
+                                (&raw mut __v).write(m.emplace((1, (v).clone())).0)
+                            };
+                        }
                     };
                 }
                 let inserted: *const CxxVector<i32> =

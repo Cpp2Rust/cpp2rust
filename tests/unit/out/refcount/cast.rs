@@ -192,32 +192,39 @@ pub fn order_physical_2() {
         (qy).clone(),
     ])));
     {
-        let __first: Value<Ptr<Ptr<i32>>> = Rc::new(RefCell::new(ps.decay()));
-        let __last: Value<Ptr<Ptr<i32>>> = Rc::new(RefCell::new(ps.decay().offset((4) as isize)));
-        let __distance: Value<isize> = Rc::new(RefCell::new(0));
-        Subtraction::subtraction(
-            __distance.as_pointer(),
-            __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const(),
-        );
-        let __n: isize = __distance.as_pointer().read();
-        let __at = |__i: isize| -> Ptr<Ptr<i32>> {
-            let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            ({
-                let __r: Value<<Ptr<Ptr<i32>> as Subscripting<isize>>::SubscriptingResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Subscripting::subscripting(
-                    __r.as_pointer(),
-                    __first.as_pointer().bind_lvalue_const(),
-                    __index.as_pointer().bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
-        reorder(__order, __at);
+        temporary!(__tmp_0: Value<Ptr< Ptr< i32 > > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Ptr< Ptr< i32 > > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __first =
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(ps.decay())))).bind_parameter_object();
+            let __last =
+                (temporary!(__tmp_1 = Rc::new(RefCell::new(ps.decay().offset((4) as isize)))))
+                    .bind_parameter_object();
+            let __distance: Value<isize> = Rc::new(RefCell::new(0));
+            Subtraction::subtraction(
+                __distance.as_pointer(),
+                __last.as_pointer().bind_lvalue_const(),
+                __first.as_pointer().bind_lvalue_const(),
+            );
+            let __n: isize = __distance.as_pointer().read();
+            let __at = |__i: isize| -> Ptr<Ptr<i32>> {
+                let __index: Value<isize> = Rc::new(RefCell::new(__i));
+                ({
+                    let __r: Value<<Ptr<Ptr<i32>> as Subscripting<isize>>::SubscriptingResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Subscripting::subscripting(
+                        __r.as_pointer(),
+                        __first.as_pointer().bind_lvalue_const(),
+                        __index.as_pointer().bind_lvalue_const(),
+                    );
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
+                })
+                .as_pointer()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+            reorder(__order, __at);
+        }
     };
     assert!(
         ({
@@ -387,15 +394,15 @@ pub fn nested_5() {
     );
     assert!(((b.as_pointer()).to_int() != ib));
     object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
-        temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (vv.clone()),
             (
                 2_usize,
                 (temporary!(
-                    __tmp_0,
+                    __tmp_2,
                     Constructor::constructor(
-                        (__tmp_0.as_pointer()),
+                        (__tmp_2.as_pointer()),
                         (
                             3_usize,
                             ((Rc::new(RefCell::new(5))).as_pointer()).bind_lvalue_const()
@@ -508,9 +515,9 @@ pub fn c_strings_8() {
     );
     let d: Value<Box<[i8]>> = Rc::new(RefCell::new((0..6).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
-        let mut __tmp_1 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
-        __tmp_1.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
-        (__tmp_1).clone()
+        let mut __tmp_3 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
+        __tmp_3.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
+        (__tmp_3).clone()
     };
     assert!(
         ((<Ptr<i8>>::from_int(d.decay().to_int()))

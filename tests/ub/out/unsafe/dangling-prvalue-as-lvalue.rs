@@ -32,8 +32,11 @@ unsafe fn main_0() -> i32 {
                     ZeroInitialization::zero_init();
                 Indirection::indirection(
                     &raw mut __r,
-                    (temporary!(__tmp_0 = CxxVector::begin((&mut v).bind_lvalue())))
-                        .bind_lvalue_const(),
+                    (temporary!(
+                        __tmp_0,
+                        (&raw mut __tmp_0).write(CxxVector::begin((&mut v).bind_lvalue()))
+                    ))
+                    .bind_lvalue_const(),
                 );
                 __r
             })

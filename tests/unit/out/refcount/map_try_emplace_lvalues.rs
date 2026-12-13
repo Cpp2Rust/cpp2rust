@@ -1016,10 +1016,15 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 3, 4, 5])));
                 if (hit != 0) {
                     {
-                        'loop_: for __begin3 in
-                            Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
-                        {
-                            let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
+                        let __begin3: Value<Ptr<i32>> = Rc::new(RefCell::new(keys.decay()));
+                        let __end3: Value<Ptr<i32>> =
+                            Rc::new(RefCell::new(keys.decay().offset((6_i64) as isize)));
+                        'loop_: for _ in Iterator::new(
+                            (__begin3.as_pointer()).bind_lvalue(),
+                            (__end3.as_pointer()).bind_lvalue_const(),
+                        ) {
+                            let k: Value<i32> =
+                                Rc::new(RefCell::new(((*__begin3.borrow()).read())));
                             ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .write(42);
                         }
@@ -1223,10 +1228,14 @@ fn main_0() -> i32 {
                     })
                 );
                 {
-                    'loop_: for __begin2 in
-                        Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
-                    {
-                        let k: Value<i32> = Rc::new(RefCell::new(((__begin2.read()).read())));
+                    let __begin2: Value<Ptr<i32>> = Rc::new(RefCell::new(keys.decay()));
+                    let __end2: Value<Ptr<i32>> =
+                        Rc::new(RefCell::new(keys.decay().offset((6_i64) as isize)));
+                    'loop_: for _ in Iterator::new(
+                        (__begin2.as_pointer()).bind_lvalue(),
+                        (__end2.as_pointer()).bind_lvalue_const(),
+                    ) {
+                        let k: Value<i32> = Rc::new(RefCell::new(((*__begin2.borrow()).read())));
                         assert!(
                             ((({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .read())
@@ -1260,12 +1269,17 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2])));
                             if (hit != 0) {
                                 {
-                                    'loop_: for __begin4 in Iterator::new(
-                                        keys.decay(),
+                                    let __begin4: Value<Ptr<i32>> =
+                                        Rc::new(RefCell::new(keys.decay()));
+                                    let __end4: Value<Ptr<i32>> = Rc::new(RefCell::new(
                                         keys.decay().offset((3_i64) as isize),
+                                    ));
+                                    'loop_: for _ in Iterator::new(
+                                        (__begin4.as_pointer()).bind_lvalue(),
+                                        (__end4.as_pointer()).bind_lvalue_const(),
                                     ) {
                                         let k: Value<i32> =
-                                            Rc::new(RefCell::new(((__begin4.read()).read())));
+                                            Rc::new(RefCell::new(((*__begin4.borrow()).read())));
                                         field!(
                                             ({
                                                 (*selected.borrow_mut())
@@ -1543,10 +1557,15 @@ fn main_0() -> i32 {
                 let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2])));
                 if (hit != 0) {
                     {
-                        'loop_: for __begin3 in
-                            Iterator::new(keys.decay(), keys.decay().offset((3_i64) as isize))
-                        {
-                            let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
+                        let __begin3: Value<Ptr<i32>> = Rc::new(RefCell::new(keys.decay()));
+                        let __end3: Value<Ptr<i32>> =
+                            Rc::new(RefCell::new(keys.decay().offset((3_i64) as isize)));
+                        'loop_: for _ in Iterator::new(
+                            (__begin3.as_pointer()).bind_lvalue(),
+                            (__end3.as_pointer()).bind_lvalue_const(),
+                        ) {
+                            let k: Value<i32> =
+                                Rc::new(RefCell::new(((*__begin3.borrow()).read())));
                             ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .write(42);
                         }
@@ -1920,10 +1939,15 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 3, 4, 5])));
                 if (hit != 0) {
                     {
-                        'loop_: for __begin3 in
-                            Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
-                        {
-                            let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
+                        let __begin3: Value<Ptr<i32>> = Rc::new(RefCell::new(keys.decay()));
+                        let __end3: Value<Ptr<i32>> =
+                            Rc::new(RefCell::new(keys.decay().offset((6_i64) as isize)));
+                        'loop_: for _ in Iterator::new(
+                            (__begin3.as_pointer()).bind_lvalue(),
+                            (__end3.as_pointer()).bind_lvalue_const(),
+                        ) {
+                            let k: Value<i32> =
+                                Rc::new(RefCell::new(((*__begin3.borrow()).read())));
                             ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .write(42);
                         }
@@ -2178,10 +2202,14 @@ fn main_0() -> i32 {
                     })
                 );
                 {
-                    'loop_: for __begin2 in
-                        Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
-                    {
-                        let k: Value<i32> = Rc::new(RefCell::new(((__begin2.read()).read())));
+                    let __begin2: Value<Ptr<i32>> = Rc::new(RefCell::new(keys.decay()));
+                    let __end2: Value<Ptr<i32>> =
+                        Rc::new(RefCell::new(keys.decay().offset((6_i64) as isize)));
+                    'loop_: for _ in Iterator::new(
+                        (__begin2.as_pointer()).bind_lvalue(),
+                        (__end2.as_pointer()).bind_lvalue_const(),
+                    ) {
+                        let k: Value<i32> = Rc::new(RefCell::new(((*__begin2.borrow()).read())));
                         assert!(
                             ((({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) })
                                 .read())

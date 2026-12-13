@@ -24,10 +24,11 @@ fn f2<T1, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
 }
 
 fn f3<T1: LessThanComparable + 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-    a1: BidirectionalIterator<(Value<T1>, Value<T2>)>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::erase(a0, &a1)
+    a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
+) {
+    ret.write(a1.as_pointer().with(|__it| Map::erase(a0, __it)))
 }
 
 fn f5<T1, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
@@ -62,28 +63,32 @@ fn f8<
 }
 
 fn f9<T1: 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end())
+) {
+    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end()))
 }
 
 fn f10<T1: LessThanComparable + 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1))
+) {
+    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1)))
 }
 
 fn f12<T1: 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin())
+) {
+    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin()))
 }
 
 fn f14<T1: 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end())
+) {
+    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end()))
 }
 
 fn f15<T1: LessThanComparable + 'static, T2>(
@@ -94,10 +99,11 @@ fn f15<T1: LessThanComparable + 'static, T2>(
 }
 
 fn f17<T1: LessThanComparable + 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1))
+) {
+    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1)))
 }
 
 fn f24<T1: 'static, T2: 'static>(
@@ -128,10 +134,11 @@ fn f26<
 }
 
 fn f27<T1: LessThanComparable + 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-    a1: BidirectionalIterator<(Value<T1>, Value<T2>)>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::erase(a0, &a1)
+    a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
+) {
+    ret.write(a1.as_pointer().with(|__it| Map::erase(a0, __it)))
 }
 
 fn f28<T1: LessThanComparable + 'static, T2: 'static>(
@@ -142,9 +149,10 @@ fn f28<T1: LessThanComparable + 'static, T2: 'static>(
 }
 
 fn f29<T1: 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin())
+) {
+    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin()))
 }
 
 fn f67<T1: LessThanComparable + 'static, T2: 'static>(
@@ -165,15 +173,16 @@ fn f67<T1: LessThanComparable + 'static, T2: 'static>(
 }
 
 fn f68<T1: LessThanComparable + 'static, T2: 'static>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-    a1: BidirectionalIterator<(Value<T1>, Value<T2>)>,
+    a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     init: cpp_type!(
         "typename std::map<T1, T2, T3, T4>::value_type",
         (Value<T1>, Value<T2>)
     ),
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+) {
     let _ = a1;
-    Map::emplace(a0, &init.0.as_pointer(), || init).0
+    ret.write(Map::emplace(a0, &init.0.as_pointer(), || init).0)
 }
 
 fn f73<T1: LessThanComparable + ZeroInitialization + CopyConstructible + 'static, T2: 'static>(

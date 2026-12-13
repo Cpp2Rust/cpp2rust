@@ -66,7 +66,8 @@ unsafe fn main_0() -> i32 {
     let a: *mut Mapped =
         &mut (*distinct.subscript(&distinct_a, || <Mapped>::default_constructed()));
     (*a).value = 11;
-    let mut a_it: BidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_a);
+    object!(a_it, (BidirectionalIterator<(Key, Mapped)>), |a_it| (a_it)
+        .write(distinct.find(&distinct_a)));
     let mut a_value: *mut Mapped = (&mut (*{
         let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
             ZeroInitialization::zero_init();
@@ -81,7 +82,8 @@ unsafe fn main_0() -> i32 {
     let b: *mut Mapped =
         &mut (*distinct.subscript(&distinct_b, || <Mapped>::default_constructed()));
     (*b).value = 22;
-    let mut b_it: BidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_b);
+    object!(b_it, (BidirectionalIterator<(Key, Mapped)>), |b_it| (b_it)
+        .write(distinct.find(&distinct_b)));
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)) == (2))
             as i32))
@@ -89,24 +91,41 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((distinct.len()) == (2_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((a) != (b)) as i32)) != 0;
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
-    ok = ((ok as i32)
-        & ((Cpp17EqualityComparable::is_equal(
-            (&mut a_it).bind_lvalue_const(),
-            (&mut (distinct.find(&distinct_a))).bind_lvalue_const(),
-        )) as i32))
-        != 0;
-    ok = ((ok as i32)
-        & ((Cpp17EqualityComparable::is_equal(
-            (&mut b_it).bind_lvalue_const(),
-            (&mut (distinct.find(&distinct_b))).bind_lvalue_const(),
-        )) as i32))
-        != 0;
-    ok = ((ok as i32)
-        & ((NotEqualComparable::is_not_equal(
-            (&mut b_it).bind_lvalue_const(),
-            (&mut (distinct.end())).bind_lvalue_const(),
-        )) as i32))
-        != 0;
+    {
+        temporary!(__tmp_0: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+        ok = ((ok as i32)
+            & ((Cpp17EqualityComparable::is_equal(
+                (&mut a_it).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_0,
+                    (&raw mut __tmp_0).write(distinct.find(&distinct_a))
+                ))
+                .bind_lvalue_const(),
+            )) as i32))
+            != 0
+    };
+    {
+        temporary!(__tmp_1: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+        ok = ((ok as i32)
+            & ((Cpp17EqualityComparable::is_equal(
+                (&mut b_it).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_1,
+                    (&raw mut __tmp_1).write(distinct.find(&distinct_b))
+                ))
+                .bind_lvalue_const(),
+            )) as i32))
+            != 0
+    };
+    {
+        temporary!(__tmp_2: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+        ok = ((ok as i32)
+            & ((NotEqualComparable::is_not_equal(
+                (&mut b_it).bind_lvalue_const(),
+                (temporary!(__tmp_2, (&raw mut __tmp_2).write(distinct.end()))).bind_lvalue_const(),
+            )) as i32))
+            != 0
+    };
     ok = ((ok as i32)
         & (((&mut (*{
             let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
@@ -136,8 +155,19 @@ unsafe fn main_0() -> i32 {
         != 0;
     let mut distinct_count: usize = 0_usize;
     {
-        'loop_: for __begin1 in Iterator::new(distinct.begin(), distinct.end()) {
-            let entry : *const (Key, Mapped) = & ( * (({let mut __r: <BidirectionalIterator<(Key, Mapped)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (__begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut (Key, Mapped) ) ) ;
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Key, Mapped)>),
+            |__begin1| (__begin1).write(distinct.begin())
+        );
+        object!(__end1, (BidirectionalIterator<(Key, Mapped)>), |__end1| {
+            (__end1).write(distinct.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let entry : *const (Key, Mapped) = & ( * (({let mut __r: <BidirectionalIterator<(Key, Mapped)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut __begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut (Key, Mapped) ) ) ;
             if ((distinct_count) == (0_usize)) {
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (1)) && (((*entry).1.value) == (11))) as i32))
@@ -174,7 +204,11 @@ unsafe fn main_0() -> i32 {
     let first: *mut Mapped =
         &mut (*equivalent.subscript(&equivalent_a, || <Mapped>::default_constructed()));
     (*first).value = 31;
-    let mut first_it: BidirectionalIterator<(Key, Mapped)> = equivalent.find(&equivalent_a);
+    object!(
+        first_it,
+        (BidirectionalIterator<(Key, Mapped)>),
+        |first_it| (first_it).write(equivalent.find(&equivalent_a))
+    );
     let mut first_value: *mut Mapped = (&mut (*{
         let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
             ZeroInitialization::zero_init();
@@ -193,25 +227,43 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (reused as i32)) != 0;
     ok = ((ok as i32) & (((equivalent.len()) == (1_usize)) as i32)) != 0;
     if reused {
-        ok = ((ok as i32)
-            & ((NotEqualComparable::is_not_equal(
-                (&mut first_it).bind_lvalue_const(),
-                (&mut (equivalent.end())).bind_lvalue_const(),
-            )) as i32))
-            != 0;
+        {
+            temporary!(__tmp_3: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+            ok = ((ok as i32)
+                & ((NotEqualComparable::is_not_equal(
+                    (&mut first_it).bind_lvalue_const(),
+                    (temporary!(__tmp_3, (&raw mut __tmp_3).write(equivalent.end())))
+                        .bind_lvalue_const(),
+                )) as i32))
+                != 0
+        };
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
-        ok = ((ok as i32)
-            & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it).bind_lvalue_const(),
-                (&mut (equivalent.find(&equivalent_a))).bind_lvalue_const(),
-            )) as i32))
-            != 0;
-        ok = ((ok as i32)
-            & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it).bind_lvalue_const(),
-                (&mut (equivalent.find(&equivalent_b))).bind_lvalue_const(),
-            )) as i32))
-            != 0;
+        {
+            temporary!(__tmp_4: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+            ok = ((ok as i32)
+                & ((Cpp17EqualityComparable::is_equal(
+                    (&mut first_it).bind_lvalue_const(),
+                    (temporary!(
+                        __tmp_4,
+                        (&raw mut __tmp_4).write(equivalent.find(&equivalent_a))
+                    ))
+                    .bind_lvalue_const(),
+                )) as i32))
+                != 0
+        };
+        {
+            temporary!(__tmp_5: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+            ok = ((ok as i32)
+                & ((Cpp17EqualityComparable::is_equal(
+                    (&mut first_it).bind_lvalue_const(),
+                    (temporary!(
+                        __tmp_5,
+                        (&raw mut __tmp_5).write(equivalent.find(&equivalent_b))
+                    ))
+                    .bind_lvalue_const(),
+                )) as i32))
+                != 0
+        };
         ok = ((ok as i32) & (((&mut (*{
             let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
                 ZeroInitialization::zero_init();
@@ -234,8 +286,19 @@ unsafe fn main_0() -> i32 {
             != 0;
         let mut equivalent_count: usize = 0_usize;
         {
-            'loop_: for __begin2 in Iterator::new(equivalent.begin(), equivalent.end()) {
-                let entry : *const (Key, Mapped) = & ( * (({let mut __r: <BidirectionalIterator<(Key, Mapped)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (__begin2 ).bind_lvalue_const()); __r}).as_ptr() as *mut (Key, Mapped) ) ) ;
+            object!(
+                __begin2,
+                (BidirectionalIterator<(Key, Mapped)>),
+                |__begin2| (__begin2).write(equivalent.begin())
+            );
+            object!(__end2, (BidirectionalIterator<(Key, Mapped)>), |__end2| {
+                (__end2).write(equivalent.end())
+            });
+            'loop_: for _ in Iterator::new(
+                (&mut __begin2).bind_lvalue(),
+                (&mut __end2).bind_lvalue_const(),
+            ) {
+                let entry : *const (Key, Mapped) = & ( * (({let mut __r: <BidirectionalIterator<(Key, Mapped)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut __begin2 ).bind_lvalue_const()); __r}).as_ptr() as *mut (Key, Mapped) ) ) ;
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (3)) && (((*entry).1.value) == (31))) as i32))
                     != 0;
@@ -263,12 +326,19 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((equivalent.len()) == (2_usize)) as i32)) != 0;
     if reused {
-        ok = ((ok as i32)
-            & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it).bind_lvalue_const(),
-                (&mut (equivalent.find(&equivalent_a))).bind_lvalue_const(),
-            )) as i32))
-            != 0;
+        {
+            temporary!(__tmp_6: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+            ok = ((ok as i32)
+                & ((Cpp17EqualityComparable::is_equal(
+                    (&mut first_it).bind_lvalue_const(),
+                    (temporary!(
+                        __tmp_6,
+                        (&raw mut __tmp_6).write(equivalent.find(&equivalent_a))
+                    ))
+                    .bind_lvalue_const(),
+                )) as i32))
+                != 0
+        };
         ok = ((ok as i32) & (((&mut (*{
             let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
                 ZeroInitialization::zero_init();
@@ -310,7 +380,11 @@ unsafe fn main_0() -> i32 {
     let matched: *mut Mapped =
         &mut (*matching.subscript(&matching_a, || <Mapped>::default_constructed()));
     (*matched).value = 51;
-    let mut matched_it: BidirectionalIterator<(Key, Mapped)> = matching.find(&matching_a);
+    object!(
+        matched_it,
+        (BidirectionalIterator<(Key, Mapped)>),
+        |matched_it| (matched_it).write(matching.find(&matching_a))
+    );
     let mut matched_value: *mut Mapped = (&mut (*{
         let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
             ZeroInitialization::zero_init();
@@ -330,12 +404,19 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
-    ok = ((ok as i32)
-        & ((Cpp17EqualityComparable::is_equal(
-            (&mut matched_it).bind_lvalue_const(),
-            (&mut (matching.find(&matching_b))).bind_lvalue_const(),
-        )) as i32))
-        != 0;
+    {
+        temporary!(__tmp_7: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+        ok = ((ok as i32)
+            & ((Cpp17EqualityComparable::is_equal(
+                (&mut matched_it).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_7,
+                    (&raw mut __tmp_7).write(matching.find(&matching_b))
+                ))
+                .bind_lvalue_const(),
+            )) as i32))
+            != 0
+    };
     ok = ((ok as i32)
         & (((&mut (*{
             let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
@@ -365,12 +446,19 @@ unsafe fn main_0() -> i32 {
             == ((before_matching) + (2))) as i32))
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
-    ok = ((ok as i32)
-        & ((Cpp17EqualityComparable::is_equal(
-            (&mut matched_it).bind_lvalue_const(),
-            (&mut (matching.find(&matching_a))).bind_lvalue_const(),
-        )) as i32))
-        != 0;
+    {
+        temporary!(__tmp_8: BidirectionalIterator<(Key, Mapped)> = ZeroInitialization::zero_init());
+        ok = ((ok as i32)
+            & ((Cpp17EqualityComparable::is_equal(
+                (&mut matched_it).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_8,
+                    (&raw mut __tmp_8).write(matching.find(&matching_a))
+                ))
+                .bind_lvalue_const(),
+            )) as i32))
+            != 0
+    };
     ok = ((ok as i32)
         & (((&mut (*{
             let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
@@ -410,17 +498,17 @@ impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for K
         let a = (a.as_ptr() as *const Key);
         let b = (b.as_ptr() as *const Key);
         {
-            temporary!(__tmp_0: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
                     temporary!(
-                        __tmp_0 = ({
+                        __tmp_9 = ({
                             let _a: *const Key = a;
                             operator_lt_1(_a, b)
                         })
                     );
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
+                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_9))
                 });
                 __v
             }

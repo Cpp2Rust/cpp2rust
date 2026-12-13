@@ -184,32 +184,39 @@ fn main_0() -> i32 {
         X { v: 2 },
     ])));
     {
-        let __first: Value<Ptr<X>> = Rc::new(RefCell::new(xs.decay()));
-        let __last: Value<Ptr<X>> = Rc::new(RefCell::new(xs.decay().offset((3) as isize)));
-        let __distance: Value<isize> = Rc::new(RefCell::new(0));
-        Subtraction::subtraction(
-            __distance.as_pointer(),
-            __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const(),
-        );
-        let __n: isize = __distance.as_pointer().read();
-        let __at = |__i: isize| -> Ptr<X> {
-            let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            ({
-                let __r: Value<<Ptr<X> as Subscripting<isize>>::SubscriptingResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Subscripting::subscripting(
-                    __r.as_pointer(),
-                    __first.as_pointer().bind_lvalue_const(),
-                    __index.as_pointer().bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
-        reorder(__order, __at);
+        temporary!(__tmp_0: Value<Ptr< X > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Ptr< X > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __first =
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(xs.decay())))).bind_parameter_object();
+            let __last =
+                (temporary!(__tmp_1 = Rc::new(RefCell::new(xs.decay().offset((3) as isize)))))
+                    .bind_parameter_object();
+            let __distance: Value<isize> = Rc::new(RefCell::new(0));
+            Subtraction::subtraction(
+                __distance.as_pointer(),
+                __last.as_pointer().bind_lvalue_const(),
+                __first.as_pointer().bind_lvalue_const(),
+            );
+            let __n: isize = __distance.as_pointer().read();
+            let __at = |__i: isize| -> Ptr<X> {
+                let __index: Value<isize> = Rc::new(RefCell::new(__i));
+                ({
+                    let __r: Value<<Ptr<X> as Subscripting<isize>>::SubscriptingResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Subscripting::subscripting(
+                        __r.as_pointer(),
+                        __first.as_pointer().bind_lvalue_const(),
+                        __index.as_pointer().bind_lvalue_const(),
+                    );
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
+                })
+                .as_pointer()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+            reorder(__order, __at);
+        }
     };
     assert!(
         (({ (*xs.borrow())[(0) as usize].v } == 1) && ({ (*xs.borrow())[(1) as usize].v } == 2))
@@ -229,32 +236,39 @@ fn main_0() -> i32 {
         Mixed { v: 5 },
     ])));
     {
-        let __first: Value<Ptr<Mixed>> = Rc::new(RefCell::new(ms.decay()));
-        let __last: Value<Ptr<Mixed>> = Rc::new(RefCell::new(ms.decay().offset((3) as isize)));
-        let __distance: Value<isize> = Rc::new(RefCell::new(0));
-        Subtraction::subtraction(
-            __distance.as_pointer(),
-            __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const(),
-        );
-        let __n: isize = __distance.as_pointer().read();
-        let __at = |__i: isize| -> Ptr<Mixed> {
-            let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            ({
-                let __r: Value<<Ptr<Mixed> as Subscripting<isize>>::SubscriptingResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Subscripting::subscripting(
-                    __r.as_pointer(),
-                    __first.as_pointer().bind_lvalue_const(),
-                    __index.as_pointer().bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
-        reorder(__order, __at);
+        temporary!(__tmp_2: Value<Ptr< Mixed > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<Ptr< Mixed > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __first =
+                (temporary!(__tmp_2 = Rc::new(RefCell::new(ms.decay())))).bind_parameter_object();
+            let __last =
+                (temporary!(__tmp_3 = Rc::new(RefCell::new(ms.decay().offset((3) as isize)))))
+                    .bind_parameter_object();
+            let __distance: Value<isize> = Rc::new(RefCell::new(0));
+            Subtraction::subtraction(
+                __distance.as_pointer(),
+                __last.as_pointer().bind_lvalue_const(),
+                __first.as_pointer().bind_lvalue_const(),
+            );
+            let __n: isize = __distance.as_pointer().read();
+            let __at = |__i: isize| -> Ptr<Mixed> {
+                let __index: Value<isize> = Rc::new(RefCell::new(__i));
+                ({
+                    let __r: Value<<Ptr<Mixed> as Subscripting<isize>>::SubscriptingResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Subscripting::subscripting(
+                        __r.as_pointer(),
+                        __first.as_pointer().bind_lvalue_const(),
+                        __index.as_pointer().bind_lvalue_const(),
+                    );
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
+                })
+                .as_pointer()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+            reorder(__order, __at);
+        }
     };
     assert!(
         (({ (*ms.borrow())[(0) as usize].v } == 4) && ({ (*ms.borrow())[(1) as usize].v } == 5))
@@ -264,21 +278,21 @@ fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        temporary!(__tmp_0: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 MyBool::to_bool(temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
+                    __tmp_4 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
                 ))
             })
         )
     };
     {
-        temporary!(__tmp_1: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
                 MyBool::to_bool(temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
+                    __tmp_5 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
                 ))
             })
         )
@@ -291,32 +305,39 @@ fn main_0() -> i32 {
         Boolish { v: 2 },
     ])));
     {
-        let __first: Value<Ptr<Boolish>> = Rc::new(RefCell::new(bs.decay()));
-        let __last: Value<Ptr<Boolish>> = Rc::new(RefCell::new(bs.decay().offset((3) as isize)));
-        let __distance: Value<isize> = Rc::new(RefCell::new(0));
-        Subtraction::subtraction(
-            __distance.as_pointer(),
-            __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const(),
-        );
-        let __n: isize = __distance.as_pointer().read();
-        let __at = |__i: isize| -> Ptr<Boolish> {
-            let __index: Value<isize> = Rc::new(RefCell::new(__i));
-            ({
-                let __r: Value<<Ptr<Boolish> as Subscripting<isize>>::SubscriptingResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Subscripting::subscripting(
-                    __r.as_pointer(),
-                    __first.as_pointer().bind_lvalue_const(),
-                    __index.as_pointer().bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
-        reorder(__order, __at);
+        temporary!(__tmp_6: Value<Ptr< Boolish > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<Ptr< Boolish > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __first =
+                (temporary!(__tmp_6 = Rc::new(RefCell::new(bs.decay())))).bind_parameter_object();
+            let __last =
+                (temporary!(__tmp_7 = Rc::new(RefCell::new(bs.decay().offset((3) as isize)))))
+                    .bind_parameter_object();
+            let __distance: Value<isize> = Rc::new(RefCell::new(0));
+            Subtraction::subtraction(
+                __distance.as_pointer(),
+                __last.as_pointer().bind_lvalue_const(),
+                __first.as_pointer().bind_lvalue_const(),
+            );
+            let __n: isize = __distance.as_pointer().read();
+            let __at = |__i: isize| -> Ptr<Boolish> {
+                let __index: Value<isize> = Rc::new(RefCell::new(__i));
+                ({
+                    let __r: Value<<Ptr<Boolish> as Subscripting<isize>>::SubscriptingResult> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Subscripting::subscripting(
+                        __r.as_pointer(),
+                        __first.as_pointer().bind_lvalue_const(),
+                        __index.as_pointer().bind_lvalue_const(),
+                    );
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
+                })
+                .as_pointer()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+            reorder(__order, __at);
+        }
     };
     assert!(
         (({ (*bs.borrow())[(0) as usize].v } == 1) && ({ (*bs.borrow())[(1) as usize].v } == 2))
@@ -331,43 +352,51 @@ fn main_0() -> i32 {
         RefInt { v: 1 },
         RefInt { v: 2 },
     ])));
-    assert!(
-        ({
-            let __v: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
-                let __last: Value<Ptr<RefInt>> =
-                    Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-                while NotEqualComparable::is_not_equal(
-                    __it.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) && !<RefInt as Cpp17EqualityComparable<_, _>>::is_equal(
-                    {
-                        let __r: Value<<Ptr<RefInt> as Indirection>::IndirectionResult> =
+    {
+        temporary!(__tmp_8: Value<Ptr< RefInt > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<Ptr< RefInt > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                let __v: Value<Ptr<RefInt>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                {
+                    let __it = (temporary!(__tmp_8 = Rc::new(RefCell::new(ris.decay()))))
+                        .bind_parameter_object();
+                    let __last = (temporary!(
+                        __tmp_9 = Rc::new(RefCell::new(ris.decay().offset((2) as isize)))
+                    ))
+                    .bind_parameter_object();
+                    while NotEqualComparable::is_not_equal(
+                        __it.as_pointer().bind_lvalue_const(),
+                        __last.as_pointer().bind_lvalue_const(),
+                    ) && !<RefInt as Cpp17EqualityComparable<_, _>>::is_equal(
+                        {
+                            let __r: Value<<Ptr<RefInt> as Indirection>::IndirectionResult> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Indirection::indirection(
+                                __r.as_pointer(),
+                                __it.as_pointer().bind_lvalue_const(),
+                            );
+                            Rc::try_unwrap(__r).ok().unwrap().into_inner()
+                        },
+                        ri2.as_pointer().clone().bind_lvalue_const(),
+                    ) {
+                        let __r: Value<<Ptr<RefInt> as PrefixIncrement>::PrefixIncrementResult> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Indirection::indirection(
+                        PrefixIncrement::prefix_increment(
                             __r.as_pointer(),
-                            __it.as_pointer().bind_lvalue_const(),
+                            __it.as_pointer().bind_lvalue(),
                         );
-                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                    },
-                    ri2.as_pointer().clone().bind_lvalue_const(),
-                ) {
-                    let __r: Value<<Ptr<RefInt> as PrefixIncrement>::PrefixIncrementResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PrefixIncrement::prefix_increment(
-                        __r.as_pointer(),
-                        __it.as_pointer().bind_lvalue(),
+                    }
+                    MoveConstructible::move_constructor(
+                        (__v.as_pointer()),
+                        __it.as_pointer().bind_rvalue(),
                     );
-                }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __it.as_pointer().bind_rvalue(),
-                );
-            };
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        } == ris.decay())
-    );
+                };
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            } == ris.decay())
+        )
+    };
     return 0;
 }
 impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
@@ -381,12 +410,12 @@ impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
         let a = a.as_pointer();
         let b = b.as_pointer();
         {
-            temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_10: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 ({
                     temporary!(
-                        __tmp_2 = Rc::new(RefCell::new(
+                        __tmp_10 = Rc::new(RefCell::new(
                             ({
                                 operator_lt_2({ (*a.upgrade().deref()) }, {
                                     (*b.upgrade().deref())
@@ -396,7 +425,7 @@ impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
                     );
                     <i32 as ConvertibleTo<_>>::convert(
                         __v.as_pointer(),
-                        RvalueRef::bind(__tmp_2.as_pointer()),
+                        RvalueRef::bind(__tmp_10.as_pointer()),
                     )
                 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -415,18 +444,18 @@ impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>>
         let a = a.as_pointer();
         let b = b.as_pointer();
         {
-            temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 ({
                     temporary!(
-                        __tmp_3 = Rc::new(RefCell::new(
+                        __tmp_11 = Rc::new(RefCell::new(
                             ({ Mixed::operator_lt((a).clone(), (b).clone(),) })
                         ))
                     );
                     <i32 as ConvertibleTo<_>>::convert(
                         __v.as_pointer(),
-                        RvalueRef::bind(__tmp_3.as_pointer()),
+                        RvalueRef::bind(__tmp_11.as_pointer()),
                     )
                 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -445,12 +474,12 @@ impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Bool
         let a = a.as_pointer();
         let b = b.as_pointer();
         {
-            temporary!(__tmp_4: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_12: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 ({
                     temporary!(
-                        __tmp_4 = Rc::new(RefCell::new(
+                        __tmp_12 = Rc::new(RefCell::new(
                             ({
                                 operator_lt_7({ (*a.upgrade().deref()) }, {
                                     (*b.upgrade().deref())
@@ -460,7 +489,7 @@ impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Bool
                     );
                     <MyBool as ConvertibleTo<_>>::convert(
                         __v.as_pointer(),
-                        RvalueRef::bind(__tmp_4.as_pointer()),
+                        RvalueRef::bind(__tmp_12.as_pointer()),
                     )
                 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

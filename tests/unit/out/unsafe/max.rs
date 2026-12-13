@@ -120,48 +120,51 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((((((r1) + (r2)) + (r3)) + (r4)) + (r5)) == (56)));
     let mut values: [i32; 4] = [1, 7, 7, 3];
-    let mut max: *mut i32 = {
-        let mut __tmp_2 = { values.as_mut_ptr() };
-        let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
-        let mut __best = copy_constructed(&raw const __tmp_2);
-        if NotEqualComparable::is_not_equal(
-            (&__tmp_2).bind_lvalue_const(),
-            (&__tmp_3).bind_lvalue_const(),
-        ) {
-            let mut __it = __tmp_2;
-            let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
-                ZeroInitialization::zero_init();
-            PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
-            while NotEqualComparable::is_not_equal(
-                (&__it).bind_lvalue_const(),
-                (&__tmp_3).bind_lvalue_const(),
+    object!(max, (*mut i32), |max| {
+        temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
+        {
+            let __it = (temporary!(__tmp_2 = values.as_mut_ptr()))
+                .bind_parameter_object()
+                .as_ptr();
+            let __last = (temporary!(__tmp_3 = values.as_mut_ptr().offset((4) as isize)))
+                .bind_parameter_object()
+                .as_ptr();
+            CopyConstructible::copy_constructor((max), __it.bind_lvalue_const());
+            if NotEqualComparable::is_not_equal(
+                __it.bind_lvalue_const(),
+                __last.bind_lvalue_const(),
             ) {
-                if <i32 as LessThanComparable<_, _, _>>::is_less(
-                    {
-                        let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                            ZeroInitialization::zero_init();
-                        Indirection::indirection(&raw mut __r, (&__best).bind_lvalue_const());
-                        __r
-                    },
-                    {
-                        let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                            ZeroInitialization::zero_init();
-                        Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
-                        __r
-                    },
-                ) {
-                    CopyAssignable::copy_assign(
-                        &raw mut __best,
-                        (&raw const __it).bind_lvalue_const(),
-                    );
-                }
                 let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
                     ZeroInitialization::zero_init();
-                PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
+                PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                while NotEqualComparable::is_not_equal(
+                    __it.bind_lvalue_const(),
+                    __last.bind_lvalue_const(),
+                ) {
+                    if <i32 as LessThanComparable<_, _, _>>::is_less(
+                        {
+                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
+                                ZeroInitialization::zero_init();
+                            Indirection::indirection(&raw mut __r, (max).bind_lvalue_const());
+                            __r
+                        },
+                        {
+                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
+                                ZeroInitialization::zero_init();
+                            Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
+                            __r
+                        },
+                    ) {
+                        CopyAssignable::copy_assign((max), __it.bind_lvalue_const());
+                    }
+                    let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
+                        ZeroInitialization::zero_init();
+                    PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                }
             }
         }
-        __best
-    };
+    });
     assert!(((max) == (values.as_mut_ptr().offset((1) as isize))));
     assert!(
         ((*{

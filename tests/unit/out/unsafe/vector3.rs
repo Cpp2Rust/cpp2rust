@@ -39,20 +39,32 @@ unsafe fn main_0() -> i32 {
         0_usize,
     )) = 6;
     {
-        'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((&mut v).bind_lvalue()),
-            CxxVector::end((&mut v).bind_lvalue()),
+        object!(
+            __begin1,
+            (RandomAccessIterator<CxxVector<i32>>),
+            |__begin1| (__begin1).write(CxxVector::begin((&mut v).bind_lvalue()))
+        );
+        object!(__end1, (RandomAccessIterator<CxxVector<i32>>), |__end1| {
+            (__end1).write(CxxVector::end((&mut v).bind_lvalue()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let v2 : *mut CxxVector<i32> = & mut ( * (({let mut __r: <RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (__begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut CxxVector<i32> ) ) ;
+            let v2 : *mut CxxVector<i32> = & mut ( * (({let mut __r: <RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut __begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut CxxVector<i32> ) ) ;
             {
-                'loop_: for __begin2 in Iterator::new(
-                    CxxVector::begin((v2).bind_lvalue()),
-                    CxxVector::end((v2).bind_lvalue()),
+                object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2)
+                    .write(CxxVector::begin((v2).bind_lvalue())));
+                object!(__end2, (RandomAccessIterator<i32>), |__end2| (__end2)
+                    .write(CxxVector::end((v2).bind_lvalue())));
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin2).bind_lvalue(),
+                    (&mut __end2).bind_lvalue_const(),
                 ) {
                     let i: *mut i32 = &mut (*(({
                         let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
                             ZeroInitialization::zero_init();
-                        Indirection::indirection(&raw mut __r, (__begin2).bind_lvalue_const());
+                        Indirection::indirection(&raw mut __r, (&mut __begin2).bind_lvalue_const());
                         __r
                     })
                     .as_ptr() as *mut i32));
@@ -62,20 +74,32 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((&mut v).bind_lvalue()),
-            CxxVector::end((&mut v).bind_lvalue()),
+        object!(
+            __begin1,
+            (RandomAccessIterator<CxxVector<i32>>),
+            |__begin1| (__begin1).write(CxxVector::begin((&mut v).bind_lvalue()))
+        );
+        object!(__end1, (RandomAccessIterator<CxxVector<i32>>), |__end1| {
+            (__end1).write(CxxVector::end((&mut v).bind_lvalue()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
-            let v2 : *mut CxxVector<i32> = & mut ( * (({let mut __r: <RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (__begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut CxxVector<i32> ) ) ;
+            let v2 : *mut CxxVector<i32> = & mut ( * (({let mut __r: <RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut __begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut CxxVector<i32> ) ) ;
             {
-                'loop_: for __begin2 in Iterator::new(
-                    CxxVector::begin((v2).bind_lvalue()),
-                    CxxVector::end((v2).bind_lvalue()),
+                object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2)
+                    .write(CxxVector::begin((v2).bind_lvalue())));
+                object!(__end2, (RandomAccessIterator<i32>), |__end2| (__end2)
+                    .write(CxxVector::end((v2).bind_lvalue())));
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin2).bind_lvalue(),
+                    (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut i: i32 = (*(({
                         let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
                             ZeroInitialization::zero_init();
-                        Indirection::indirection(&raw mut __r, (__begin2).bind_lvalue_const());
+                        Indirection::indirection(&raw mut __r, (&mut __begin2).bind_lvalue_const());
                         __r
                     })
                     .as_ptr() as *mut i32));
@@ -85,22 +109,34 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((&mut v).bind_lvalue()),
-            CxxVector::end((&mut v).bind_lvalue()),
+        object!(
+            __begin1,
+            (RandomAccessIterator<CxxVector<i32>>),
+            |__begin1| (__begin1).write(CxxVector::begin((&mut v).bind_lvalue()))
+        );
+        object!(__end1, (RandomAccessIterator<CxxVector<i32>>), |__end1| {
+            (__end1).write(CxxVector::end((&mut v).bind_lvalue()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             object!(v2, (CxxVector<i32>), |v2| {
-                CopyConstructible::copy_constructor((v2), ((({let mut __r: <RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (__begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut CxxVector<i32> ) ).bind_lvalue_const())
+                CopyConstructible::copy_constructor((v2), ((({let mut __r: <RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut __begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut CxxVector<i32> ) ).bind_lvalue_const())
             });
             {
-                'loop_: for __begin2 in Iterator::new(
-                    CxxVector::begin((&mut v2).bind_lvalue()),
-                    CxxVector::end((&mut v2).bind_lvalue()),
+                object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2)
+                    .write(CxxVector::begin((&mut v2).bind_lvalue())));
+                object!(__end2, (RandomAccessIterator<i32>), |__end2| (__end2)
+                    .write(CxxVector::end((&mut v2).bind_lvalue())));
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin2).bind_lvalue(),
+                    (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut i: i32 = (*(({
                         let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
                             ZeroInitialization::zero_init();
-                        Indirection::indirection(&raw mut __r, (__begin2).bind_lvalue_const());
+                        Indirection::indirection(&raw mut __r, (&mut __begin2).bind_lvalue_const());
                         __r
                     })
                     .as_ptr() as *mut i32));

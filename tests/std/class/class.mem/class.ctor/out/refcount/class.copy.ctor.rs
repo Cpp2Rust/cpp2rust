@@ -48,12 +48,12 @@ pub fn test_1() {
     });
     assert!((result.value == 7));
 }
-pub fn read_by_value_2(it: RandomAccessIterator<i32>) -> i32 {
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(it));
+pub fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
+    let it = it.as_pointer();
     return (({
         let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
+        Indirection::indirection(__r.as_pointer(), ((it).clone()).bind_lvalue_const());
         Rc::try_unwrap(__r).ok().unwrap().into_inner()
     })
     .as_pointer()
@@ -78,22 +78,23 @@ pub fn test_3() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (values.as_pointer()).bind_lvalue(),
-    )));
-    assert!(
-        (({
-            read_by_value_2({
-                let __v: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    (it.as_pointer()).bind_rvalue(),
+    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
+        .write(CxxVector::begin((values.as_pointer()).bind_lvalue())));
+    {
+        temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (({
+                temporary!(
+                    __tmp_1,
+                    MoveConstructible::move_constructor(
+                        (__tmp_1.as_pointer()),
+                        (it.as_pointer()).bind_rvalue()
+                    )
                 );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
-        }) == 7)
-    );
+                read_by_value_2(ParameterObject::bind(__tmp_1.as_pointer()))
+            }) == 7)
+        )
+    };
     assert!(
         ((({
             let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
@@ -291,8 +292,8 @@ pub fn test_6() {
     assert!(({ (*grid_copy.borrow()).grid[(0) as usize][(1) as usize].value } == 104));
     assert!(({ (*grid_copy.borrow()).grid[(1) as usize][(0) as usize].value } == 105));
     {
-        temporary!(__tmp_1: Value<p14_array_member_copied_elementwise_WithArray > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( array_elem!(temporary!(__tmp_1, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_1.as_pointer(), LvalueRef::bind(source .as_pointer() )) ) , items, 1 ) .with(|__s| __s . value ) == 102 ) )
+        temporary!(__tmp_2: Value<p14_array_member_copied_elementwise_WithArray > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(( array_elem!(temporary!(__tmp_2, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_2.as_pointer(), LvalueRef::bind(source .as_pointer() )) ) , items, 1 ) .with(|__s| __s . value ) == 102 ) )
     };
     assert!((copies_4.with(|rc| *rc.borrow()) == 8));
 }

@@ -254,8 +254,12 @@ pub unsafe fn test_12() {
                     ZeroInitialization::zero_init();
                 Indirection::indirection(
                     &raw mut __r,
-                    (temporary!(__tmp_0 = CxxVector::begin_const((&mut v).bind_lvalue_const())))
-                        .bind_lvalue_const(),
+                    (temporary!(
+                        __tmp_0,
+                        (&raw mut __tmp_0)
+                            .write(CxxVector::begin_const((&mut v).bind_lvalue_const()))
+                    ))
+                    .bind_lvalue_const(),
                 );
                 __r
             })
@@ -264,28 +268,50 @@ pub unsafe fn test_12() {
         )
     };
     {
+        temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_1,
                 Addition::addition(
                     (&raw mut __tmp_1),
-                    (&mut (CxxVector::begin_const((&mut v).bind_lvalue_const())))
-                        .bind_lvalue_const(),
+                    (temporary!(
+                        __tmp_2,
+                        (&raw mut __tmp_2)
+                            .write(CxxVector::begin_const((&mut v).bind_lvalue_const()))
+                    ))
+                    .bind_lvalue_const(),
                     (&2_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const(),
-            (&mut (CxxVector::end_const((&mut v).bind_lvalue_const()))).bind_lvalue_const()
+            (temporary!(
+                __tmp_3,
+                (&raw mut __tmp_3).write(CxxVector::end_const((&mut v).bind_lvalue_const()))
+            ))
+            .bind_lvalue_const()
         ))
     };
     object!(empty, (CxxVector<i32>), |empty| {
         DefaultConstructible::default_constructor((empty))
     });
-    assert!(Cpp17EqualityComparable::is_equal(
-        (&mut (CxxVector::begin_const((&mut empty).bind_lvalue_const()))).bind_lvalue_const(),
-        (&mut (CxxVector::end_const((&mut empty).bind_lvalue_const()))).bind_lvalue_const()
-    ));
+    {
+        temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(
+                __tmp_4,
+                (&raw mut __tmp_4).write(CxxVector::begin_const((&mut empty).bind_lvalue_const()))
+            ))
+            .bind_lvalue_const(),
+            (temporary!(
+                __tmp_5,
+                (&raw mut __tmp_5).write(CxxVector::end_const((&mut empty).bind_lvalue_const()))
+            ))
+            .bind_lvalue_const()
+        ))
+    };
 }
 pub unsafe fn test_13() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
@@ -300,13 +326,13 @@ pub unsafe fn test_13() {
             >= (CxxVector::size((&mut v).bind_lvalue_const())))
     );
     {
-        temporary!(__tmp_2: CxxVector<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
             ((CxxVector::max_size((&mut v).bind_lvalue_const()))
                 == (CxxVector::max_size(
                     (temporary!(
-                        __tmp_2,
-                        DefaultConstructible::default_constructor((&raw mut __tmp_2))
+                        __tmp_6,
+                        DefaultConstructible::default_constructor((&raw mut __tmp_6))
                     ))
                     .bind_lvalue_const()
                 )))
@@ -331,13 +357,13 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Cpp17EqualityComparable<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ , LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); __return .write ( ( { let _a: *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  = a ; operator_eq_3 ( _a , b , ) } ) ) ;
-} unsafe fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) -> bool { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); { temporary!(__tmp_3: bool = ZeroInitialization::zero_init());{ let mut __v: bool  = ZeroInitialization::zero_init(); ( { temporary!(__tmp_3 = ( { let _a: *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  = a ; operator_eq_3 ( _a , b , ) } ) ); <bool  as ConvertibleTo<_>>::convert ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_3 , ) ) } ) ;
+} unsafe fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) -> bool { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); { temporary!(__tmp_7: bool = ZeroInitialization::zero_init());{ let mut __v: bool  = ZeroInitialization::zero_init(); ( { temporary!(__tmp_7 = ( { let _a: *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  = a ; operator_eq_3 ( _a , b , ) } ) ); <bool  as ConvertibleTo<_>>::convert ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_7 , ) ) } ) ;
 __v } } } }
 impl Cpp17EqualityComparable<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ , LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); __return .write ( ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  = a ; operator_eq_4 ( _a , b , ) } ) ) ;
-} unsafe fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) -> bool { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); { temporary!(__tmp_4: bool = ZeroInitialization::zero_init());{ let mut __v: bool  = ZeroInitialization::zero_init(); ( { temporary!(__tmp_4 = ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  = a ; operator_eq_4 ( _a , b , ) } ) ); <bool  as ConvertibleTo<_>>::convert ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_4 , ) ) } ) ;
+} unsafe fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>, ) -> bool { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); { temporary!(__tmp_8: bool = ZeroInitialization::zero_init());{ let mut __v: bool  = ZeroInitialization::zero_init(); ( { temporary!(__tmp_8 = ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  = a ; operator_eq_4 ( _a , b , ) } ) ); <bool  as ConvertibleTo<_>>::convert ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_8 , ) ) } ) ;
 __v } } } }
 impl Cpp17EqualityComparable<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ , LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, ) { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); __return .write ( ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  = a ; operator_eq_5 ( _a , b , ) } ) ) ;
-} unsafe fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, ) -> bool { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); { temporary!(__tmp_5: bool = ZeroInitialization::zero_init());{ let mut __v: bool  = ZeroInitialization::zero_init(); ( { temporary!(__tmp_5 = ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  = a ; operator_eq_5 ( _a , b , ) } ) ); <bool  as ConvertibleTo<_>>::convert ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_5 , ) ) } ) ;
+} unsafe fn is_equal ( a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ >>, ) -> bool { let a = (a.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); { temporary!(__tmp_9: bool = ZeroInitialization::zero_init());{ let mut __v: bool  = ZeroInitialization::zero_init(); ( { temporary!(__tmp_9 = ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  = a ; operator_eq_5 ( _a , b , ) } ) ); <bool  as ConvertibleTo<_>>::convert ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_9 , ) ) } ) ;
 __v } } } }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const allocations_0);

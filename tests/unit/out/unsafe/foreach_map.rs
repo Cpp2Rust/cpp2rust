@@ -31,11 +31,20 @@ unsafe fn main_0() -> i32 {
     }
     let mut sum: f64 = 0_f64;
     {
-        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
             let i: *const (i32, f64) = &(*(({
                 let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
                 __r
             })
             .as_ptr() as *mut (i32, f64)));
@@ -43,11 +52,20 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
             object!(i, ((i32, f64)), |i| match (((({
                 let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
                 __r
             })
             .as_ptr() as *mut (i32, f64))
@@ -71,11 +89,20 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((sum) == (7475_f64)));
     {
-        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
             object!(i, ((i32, f64)), |i| match (((({
                 let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
                 __r
             })
             .as_ptr() as *mut (i32, f64))
@@ -99,11 +126,20 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write(m.begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write(m.end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
             let i: *const (i32, f64) = &(*(({
                 let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (__begin1).bind_lvalue_const());
+                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
                 __r
             })
             .as_ptr() as *mut (i32, f64)));

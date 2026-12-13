@@ -85,45 +85,52 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),)
     ));
     {
-        let mut __tmp_0 = { CxxVector::begin((&mut lts).bind_lvalue()) };
-        let mut __n: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __n,
-            (&CxxVector::end((&mut lts).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const(),
-        );
-        let __at = |__i: isize| -> *mut Lt {
-            ({
-                let mut __r: <RandomAccessIterator<Lt> as Subscripting<isize>>::SubscriptingResult =
-                    ZeroInitialization::zero_init();
-                Subscripting::subscripting(
-                    &raw mut __r,
-                    (&__tmp_0).bind_lvalue_const(),
-                    (&__i).bind_lvalue_const(),
-                );
-                __r
-            })
-            .as_ptr()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __at(__x) as *const Lt;
-            let __b = __at(__y) as *const Lt;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                std::cmp::Ordering::Less
-            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-            {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
+        temporary!(__tmp_0: RandomAccessIterator<Lt> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: RandomAccessIterator<Lt> = ZeroInitialization::zero_init());
+        {
+            let __first = (temporary!(
+                __tmp_0,
+                (&raw mut __tmp_0).write(CxxVector::begin((&mut lts).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = (temporary!(
+                __tmp_1,
+                (&raw mut __tmp_1).write(CxxVector::end((&mut lts).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let mut __n: isize = 0;
+            Subtraction::subtraction(
+                &raw mut __n,
+                __last.bind_lvalue_const(),
+                __first.bind_lvalue_const(),
+            );
+            let __at = |__i: isize| -> *mut Lt {
+                ({ let mut __r: <RandomAccessIterator<Lt>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, __first.bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| {
+                let __a = __at(__x) as *const Lt;
+                let __b = __at(__y) as *const Lt;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    std::cmp::Ordering::Less
+                } else if LessThanComparable::is_less(
+                    __b.bind_lvalue_const(),
+                    __a.bind_lvalue_const(),
+                ) {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            });
+            let __values: Vec<_> = __order
+                .iter()
+                .map(|&__i| std::ptr::read(__at(__i)))
+                .collect();
+            for (__i, __v) in (0..__n).zip(__values) {
+                std::ptr::write(__at(__i), __v);
             }
-        });
-        let __values: Vec<_> = __order
-            .iter()
-            .map(|&__i| std::ptr::read(__at(__i)))
-            .collect();
-        for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -142,35 +149,18 @@ unsafe fn main_0() -> i32 {
     let mut two: Eq = Eq { v: 2 };
     let mut nine: Eq = Eq { v: 9 };
     {
-        temporary!(__tmp_1: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<Eq>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_1 = { let mut __tmp_2 = { CxxVector::begin((& mut eqs ).bind_lvalue())  };let mut __tmp_3 = { CxxVector::end((& mut eqs ).bind_lvalue())  }; let mut __it = (__tmp_2 ).clone(); while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&__tmp_3 ).bind_lvalue_const()) && !<Eq  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Eq>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const()); __r }, (&two ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Eq>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue()); } __it } )).bind_lvalue_const()); __r.as_ptr()} ) . v ) == ( 2 ) ) )
+        temporary!(__tmp_3: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        assert!(( ( ( * {let mut __r: <RandomAccessIterator<Eq>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_2, {let __it = (temporary!(__tmp_3, (&raw mut __tmp_3).write(CxxVector::begin((& mut eqs ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_4, (&raw mut __tmp_4).write(CxxVector::end((& mut eqs ).bind_lvalue())) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !<Eq  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Eq>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, (&two ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Eq>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } MoveConstructible::move_constructor((&raw mut __tmp_2), __it.bind_rvalue());} )).bind_lvalue_const()); __r.as_ptr()} ) . v ) == ( 2 ) ) )
     };
-    assert!(Cpp17EqualityComparable::is_equal(
-        (&mut ({
-            let mut __tmp_4 = { CxxVector::begin((&mut eqs).bind_lvalue()) };
-            let mut __tmp_5 = { CxxVector::end((&mut eqs).bind_lvalue()) };
-            let mut __it = (__tmp_4).clone();
-            while NotEqualComparable::is_not_equal(
-                (&__it).bind_lvalue_const(),
-                (&__tmp_5).bind_lvalue_const(),
-            ) && !<Eq as Cpp17EqualityComparable<_, _>>::is_equal(
-                {
-                    let mut __r: <RandomAccessIterator<Eq> as Indirection>::IndirectionResult =
-                        ZeroInitialization::zero_init();
-                    Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const());
-                    __r
-                },
-                (&nine).bind_lvalue_const(),
-            ) {
-                let mut __r: <RandomAccessIterator<Eq> as PrefixIncrement>::PrefixIncrementResult =
-                    ZeroInitialization::zero_init();
-                PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue());
-            }
-            __it
-        }))
-            .bind_lvalue_const(),
-        (&mut (CxxVector::end((&mut eqs).bind_lvalue()))).bind_lvalue_const()
-    ));
+    {
+        temporary!(__tmp_6: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        assert!(Cpp17EqualityComparable::is_equal((temporary!(__tmp_5, {let __it = (temporary!(__tmp_6, (&raw mut __tmp_6).write(CxxVector::begin((& mut eqs ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_7, (&raw mut __tmp_7).write(CxxVector::end((& mut eqs ).bind_lvalue())) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !<Eq  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Eq>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, (&nine ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Eq>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } MoveConstructible::move_constructor((&raw mut __tmp_5), __it.bind_rvalue());} )).bind_lvalue_const(), (temporary!(__tmp_8, (&raw mut __tmp_8).write(CxxVector::end((& mut eqs ).bind_lvalue())) )).bind_lvalue_const()) )
+    };
     object!(cmps, (CxxVector<Cmp>), |cmps| Constructor::constructor(
         (cmps),
         ((&mut (CxxInitializerList::new(
@@ -180,35 +170,52 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),)
     ));
     {
-        let mut __tmp_6 = { CxxVector::begin((&mut cmps).bind_lvalue()) };
-        let mut __n: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __n,
-            (&CxxVector::end((&mut cmps).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_6).bind_lvalue_const(),
-        );
-        let __at = |__i: isize| -> *mut Cmp {
-            ({ let mut __r: <RandomAccessIterator<Cmp>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_6 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __at(__x) as *const Cmp;
-            let __b = __at(__y) as *const Cmp;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                std::cmp::Ordering::Less
-            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-            {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
+        temporary!(__tmp_9: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        {
+            let __first = (temporary!(
+                __tmp_9,
+                (&raw mut __tmp_9).write(CxxVector::begin((&mut cmps).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = (temporary!(
+                __tmp_10,
+                (&raw mut __tmp_10).write(CxxVector::end((&mut cmps).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let mut __n: isize = 0;
+            Subtraction::subtraction(
+                &raw mut __n,
+                __last.bind_lvalue_const(),
+                __first.bind_lvalue_const(),
+            );
+            let __at = |__i: isize| -> *mut Cmp {
+                ({ let mut __r: <RandomAccessIterator<Cmp>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, __first.bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| {
+                let __a = __at(__x) as *const Cmp;
+                let __b = __at(__y) as *const Cmp;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    std::cmp::Ordering::Less
+                } else if LessThanComparable::is_less(
+                    __b.bind_lvalue_const(),
+                    __a.bind_lvalue_const(),
+                ) {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            });
+            let __values: Vec<_> = __order
+                .iter()
+                .map(|&__i| std::ptr::read(__at(__i)))
+                .collect();
+            for (__i, __v) in (0..__n).zip(__values) {
+                std::ptr::write(__at(__i), __v);
             }
-        });
-        let __values: Vec<_> = __order
-            .iter()
-            .map(|&__i| std::ptr::read(__at(__i)))
-            .collect();
-        for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -217,8 +224,10 @@ unsafe fn main_0() -> i32 {
     );
     let mut three: Cmp = Cmp { v: 3 };
     {
-        temporary!(__tmp_7: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<Cmp>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_7 = { let mut __tmp_8 = { CxxVector::begin((& mut cmps ).bind_lvalue())  };let mut __tmp_9 = { CxxVector::end((& mut cmps ).bind_lvalue())  }; let mut __it = (__tmp_8 ).clone(); while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&__tmp_9 ).bind_lvalue_const()) && !<Cmp  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Cmp>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const()); __r }, (&three ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Cmp>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue()); } __it } )).bind_lvalue_const()); __r.as_ptr()} ) . v ) == ( 3 ) ) )
+        temporary!(__tmp_12: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        assert!(( ( ( * {let mut __r: <RandomAccessIterator<Cmp>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_11, {let __it = (temporary!(__tmp_12, (&raw mut __tmp_12).write(CxxVector::begin((& mut cmps ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_13, (&raw mut __tmp_13).write(CxxVector::end((& mut cmps ).bind_lvalue())) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !<Cmp  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Cmp>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, (&three ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Cmp>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } MoveConstructible::move_constructor((&raw mut __tmp_11), __it.bind_rvalue());} )).bind_lvalue_const()); __r.as_ptr()} ) . v ) == ( 3 ) ) )
     };
     object!(frees, (CxxVector<Free>), |frees| Constructor::constructor(
         (frees),
@@ -229,56 +238,76 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),)
     ));
     {
-        let mut __tmp_10 = { CxxVector::begin((&mut frees).bind_lvalue()) };
-        let mut __n: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __n,
-            (&CxxVector::end((&mut frees).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_10).bind_lvalue_const(),
-        );
-        let __at = |__i: isize| -> *mut Free {
-            ({ let mut __r: <RandomAccessIterator<Free>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, (&__tmp_10 ).bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __at(__x) as *const Free;
-            let __b = __at(__y) as *const Free;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                std::cmp::Ordering::Less
-            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-            {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
+        temporary!(__tmp_14: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        {
+            let __first = (temporary!(
+                __tmp_14,
+                (&raw mut __tmp_14).write(CxxVector::begin((&mut frees).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = (temporary!(
+                __tmp_15,
+                (&raw mut __tmp_15).write(CxxVector::end((&mut frees).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let mut __n: isize = 0;
+            Subtraction::subtraction(
+                &raw mut __n,
+                __last.bind_lvalue_const(),
+                __first.bind_lvalue_const(),
+            );
+            let __at = |__i: isize| -> *mut Free {
+                ({ let mut __r: <RandomAccessIterator<Free>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, __first.bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| {
+                let __a = __at(__x) as *const Free;
+                let __b = __at(__y) as *const Free;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    std::cmp::Ordering::Less
+                } else if LessThanComparable::is_less(
+                    __b.bind_lvalue_const(),
+                    __a.bind_lvalue_const(),
+                ) {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            });
+            let __values: Vec<_> = __order
+                .iter()
+                .map(|&__i| std::ptr::read(__at(__i)))
+                .collect();
+            for (__i, __v) in (0..__n).zip(__values) {
+                std::ptr::write(__at(__i), __v);
             }
-        });
-        let __values: Vec<_> = __order
-            .iter()
-            .map(|&__i| std::ptr::read(__at(__i)))
-            .collect();
-        for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__at(__i), __v);
         }
     };
     assert!((((*CxxVector::element((&mut frees).bind_lvalue(), 0_usize)).v) == (1)));
     let mut ftwo: Free = Free { v: 2 };
     {
-        temporary!(__tmp_11: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<Free>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_11 = { let mut __tmp_12 = { CxxVector::begin((& mut frees ).bind_lvalue())  };let mut __tmp_13 = { CxxVector::end((& mut frees ).bind_lvalue())  }; let mut __it = (__tmp_12 ).clone(); while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&__tmp_13 ).bind_lvalue_const()) && !<Free  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Free>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&__it).bind_lvalue_const()); __r }, (&ftwo ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Free>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, (&raw mut __it).bind_lvalue()); } __it } )).bind_lvalue_const()); __r.as_ptr()} ) . v ) == ( 2 ) ) )
+        temporary!(__tmp_17: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        assert!(( ( ( * {let mut __r: <RandomAccessIterator<Free>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_16, {let __it = (temporary!(__tmp_17, (&raw mut __tmp_17).write(CxxVector::begin((& mut frees ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_18, (&raw mut __tmp_18).write(CxxVector::end((& mut frees ).bind_lvalue())) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !<Free  as Cpp17EqualityComparable<_, _>>::is_equal({ let mut __r: <RandomAccessIterator<Free>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, (&ftwo ).bind_lvalue_const()) { let mut __r: <RandomAccessIterator<Free>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } MoveConstructible::move_constructor((&raw mut __tmp_16), __it.bind_rvalue());} )).bind_lvalue_const()); __r.as_ptr()} ) . v ) == ( 2 ) ) )
     };
     let mut m: Map<Lt, (Lt, i32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     (*m.subscript_move((&mut (Lt { v: 2 })), || 0_i32)) = 20;
     (*m.subscript_move((&mut (Lt { v: 1 })), || 0_i32)) = 10;
     {
-        temporary!(__tmp_14: BidirectionalIterator<(Lt, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: BidirectionalIterator<(Lt, i32)> = ZeroInitialization::zero_init());
         assert!(
             (((*{
                 let mut __r: <BidirectionalIterator<(Lt, i32)> as Indirection>::IndirectionResult =
                     ZeroInitialization::zero_init();
                 Indirection::indirection(
                     &raw mut __r,
-                    (temporary!(__tmp_14 = m.begin())).bind_lvalue_const(),
+                    (temporary!(__tmp_19, (&raw mut __tmp_19).write(m.begin())))
+                        .bind_lvalue_const(),
                 );
                 __r.as_ptr()
             })
@@ -299,14 +328,14 @@ impl LessThanComparable<Lt, LvalueRef<Const<Lt>>, LvalueRef<Const<Lt>>> for Lt {
         let a = (a.as_ptr() as *const Lt);
         let b = (b.as_ptr() as *const Lt);
         {
-            temporary!(__tmp_15: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_20: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
-                    temporary!(__tmp_15 = Lt::operator_lt(&raw const (*a), b,));
+                    temporary!(__tmp_20 = Lt::operator_lt(&raw const (*a), b,));
                     <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_15),
+                        RvalueRef::bind(&mut __tmp_20),
                     )
                 });
                 __v
@@ -325,14 +354,14 @@ impl Cpp17EqualityComparable<Eq, LvalueRef<Eq>, LvalueRef<Const<Eq>>> for Eq {
         let a = (a.as_ptr() as *mut Eq);
         let b = (b.as_ptr() as *const Eq);
         {
-            temporary!(__tmp_16: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_21: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
-                    temporary!(__tmp_16 = Eq::operator_eq(&raw const (*a), b,));
+                    temporary!(__tmp_21 = Eq::operator_eq(&raw const (*a), b,));
                     <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_16),
+                        RvalueRef::bind(&mut __tmp_21),
                     )
                 });
                 __v
@@ -351,14 +380,14 @@ impl LessThanComparable<Cmp, LvalueRef<Const<Cmp>>, LvalueRef<Const<Cmp>>> for C
         let a = (a.as_ptr() as *const Cmp);
         let b = (b.as_ptr() as *const Cmp);
         {
-            temporary!(__tmp_17: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_22: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
-                    temporary!(__tmp_17 = libcc2rs::is_lt(Cmp::operator_cmp(&raw const (*a), b,)));
+                    temporary!(__tmp_22 = libcc2rs::is_lt(Cmp::operator_cmp(&raw const (*a), b,)));
                     <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_17),
+                        RvalueRef::bind(&mut __tmp_22),
                     )
                 });
                 __v
@@ -377,14 +406,14 @@ impl Cpp17EqualityComparable<Cmp, LvalueRef<Cmp>, LvalueRef<Const<Cmp>>> for Cmp
         let a = (a.as_ptr() as *mut Cmp);
         let b = (b.as_ptr() as *const Cmp);
         {
-            temporary!(__tmp_18: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_23: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
-                    temporary!(__tmp_18 = Cmp::operator_eq(&raw const (*a), b,));
+                    temporary!(__tmp_23 = Cmp::operator_eq(&raw const (*a), b,));
                     <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_18),
+                        RvalueRef::bind(&mut __tmp_23),
                     )
                 });
                 __v
@@ -408,19 +437,19 @@ impl LessThanComparable<Free, LvalueRef<Const<Free>>, LvalueRef<Const<Free>>> fo
         let a = (a.as_ptr() as *const Free);
         let b = (b.as_ptr() as *const Free);
         {
-            temporary!(__tmp_19: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_24: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
                     temporary!(
-                        __tmp_19 = ({
+                        __tmp_24 = ({
                             let _a: *const Free = a;
                             operator_lt_0(_a, b)
                         })
                     );
                     <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_19),
+                        RvalueRef::bind(&mut __tmp_24),
                     )
                 });
                 __v
@@ -444,19 +473,19 @@ impl Cpp17EqualityComparable<Free, LvalueRef<Free>, LvalueRef<Const<Free>>> for 
         let a = (a.as_ptr() as *mut Free);
         let b = (b.as_ptr() as *const Free);
         {
-            temporary!(__tmp_20: bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_25: bool = ZeroInitialization::zero_init());
             {
                 let mut __v: bool = ZeroInitialization::zero_init();
                 ({
                     temporary!(
-                        __tmp_20 = ({
+                        __tmp_25 = ({
                             let _a: *const Free = a;
                             operator_eq_1(_a, b)
                         })
                     );
                     <bool as ConvertibleTo<_>>::convert(
                         &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_20),
+                        RvalueRef::bind(&mut __tmp_25),
                     )
                 });
                 __v

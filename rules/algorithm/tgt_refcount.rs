@@ -6,9 +6,12 @@ use std::cell::RefCell;
 use std::io::Write;
 use std::rc::Rc;
 
-fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr>(a0: T1, a1: T1) {
-    let __first: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr>(
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
+) {
+    let __first = a0;
+    let __last = a1;
     let __distance: Value<isize> = Rc::new(RefCell::new(0));
     Subtraction::subtraction(
         __distance.as_pointer(),
@@ -43,13 +46,13 @@ fn f2<
     T4: AssignableFrom<<T1 as Indirection>::IndirectionResult> + ByteRepr,
 >(
     ret: Ptr<T2>,
-    a0: T1,
-    a1: T1,
-    a2: T2,
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
+    a2: ParameterObject<T2>,
 ) {
-    let __first: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    let __out: Value<T2> = Rc::new(RefCell::new(a2));
+    let __first = a0;
+    let __last = a1;
+    let __out = a2;
     while NotEqualComparable::is_not_equal(
         __first.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
@@ -87,12 +90,12 @@ fn f3<
     T3: Cpp17EqualityComparable<T2, <T1 as Indirection>::IndirectionResult> + ByteRepr,
 >(
     ret: Ptr<T1>,
-    a0: T1,
-    a1: T1,
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
     a2: Ptr<T2>,
 ) {
-    let __it: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __it = a0;
+    let __last = a1;
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
@@ -112,12 +115,15 @@ fn f3<
     MoveConstructible::move_constructor(ret, __it.as_pointer().bind_rvalue());
 }
 
-fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2)
-where
+fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
+    a2: T2,
+) where
     T2: Callable2<Ptr<T3>, Ptr<T3>, bool>,
 {
-    let __first: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __first = a0;
+    let __last = a1;
     let __distance: Value<isize> = Rc::new(RefCell::new(0));
     Subtraction::subtraction(
         __distance.as_pointer(),
@@ -163,11 +169,11 @@ fn f8<
         >,
 >(
     ret: Ptr<T1>,
-    a0: T1,
-    a1: T1,
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
 ) {
-    let __it: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __it = a0;
+    let __last = a1;
     object!(__best, T1, |__this| CopyConstructible::copy_constructor(
         __this,
         __it.as_pointer().bind_lvalue_const()
@@ -227,11 +233,11 @@ fn f10<
         + ByteRepr,
 >(
     ret: Ptr<T1>,
-    a0: T1,
-    a1: T1,
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
 ) {
-    let __it: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __it = a0;
+    let __last = a1;
     if Cpp17EqualityComparable::is_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
@@ -312,12 +318,12 @@ fn f12<
     T2: ByteRepr,
     T3: AssignableFrom<LvalueRef<Const<T2>>> + ByteRepr,
 >(
-    a0: T1,
-    a1: T1,
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
     a2: Ptr<T2>,
 ) {
-    let __it: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __it = a0;
+    let __last = a1;
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
@@ -338,15 +344,15 @@ fn f12<
 }
 
 fn f13<T1: CppInputIterator<T2>, T2: ByteRepr>(
-    a0: T1,
-    a1: T1,
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
     a2: Ptr<::std::fs::File>,
 ) -> Ptr<::std::fs::File>
 where
     <T1 as Indirection>::IndirectionResult: ConvertibleTo<i8>,
 {
-    let __it: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __it = a0;
+    let __last = a1;
     let mut __bytes: Vec<u8> = Vec::new();
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
@@ -433,9 +439,12 @@ fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
     }
 }
 
-fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
-    let __first: Value<T1> = Rc::new(RefCell::new(a0));
-    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(
+    a0: ParameterObject<T1>,
+    a1: ParameterObject<T1>,
+) {
+    let __first = a0;
+    let __last = a1;
     let __distance: Value<isize> = Rc::new(RefCell::new(0));
     Subtraction::subtraction(
         __distance.as_pointer(),
