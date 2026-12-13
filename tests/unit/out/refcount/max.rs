@@ -150,7 +150,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __best.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
@@ -159,7 +159,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __it.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 ) {
                     CopyAssignable::copy_assign(

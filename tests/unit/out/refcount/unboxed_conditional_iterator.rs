@@ -76,7 +76,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                                 __r.as_pointer(),
                                 __it.as_pointer().bind_lvalue_const(),
                             );
-                            RefCell::replace(&__r, ZeroInitialization::zero_init())
+                            Rc::try_unwrap(__r).ok().unwrap().into_inner()
                         },
                         sigma.offset((i) as isize).clone().bind_lvalue_const(),
                     ) {
@@ -153,7 +153,7 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
                         __r.as_pointer(),
                         (it.as_pointer()).bind_lvalue_const(),
                     );
-                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
                 })
                 .as_pointer()
                 .read());
@@ -166,7 +166,7 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
                     __r.as_pointer(),
                     (it.as_pointer()).bind_lvalue(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+                Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
             };
         }
     }

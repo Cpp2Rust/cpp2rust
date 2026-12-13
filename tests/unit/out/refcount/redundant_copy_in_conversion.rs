@@ -35,7 +35,7 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
                 <BidirectionalIterator<(Value<i32>, Value<i32>)> as Indirection>::IndirectionResult,
             > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
         }
         .upgrade()
         .deref())
@@ -157,7 +157,7 @@ fn main_0() -> i32 {
                 __r.as_pointer(),
                 (const_middle.as_pointer()).bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
         .read())

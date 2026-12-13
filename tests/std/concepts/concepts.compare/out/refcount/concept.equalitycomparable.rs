@@ -147,7 +147,7 @@ pub fn test_3() {
                                     __r.as_pointer(),
                                     __it.as_pointer().bind_lvalue_const(),
                                 );
-                                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                                Rc::try_unwrap(__r).ok().unwrap().into_inner()
                             },
                             (__tmp_4).clone().clone().bind_lvalue_const(),
                         )
@@ -180,14 +180,14 @@ pub fn test_3() {
                 <RandomAccessIterator<p1_different_types_Meters> as Indirection>::IndirectionResult,
             > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), (found.as_pointer()).bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
         }
         .with(|__s| __s.value)
             == 2)
     );
     {
         temporary!(__tmp_6: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(Cpp17EqualityComparable::is_equal((temporary!(__tmp_6, match ((Rc::new(RefCell::new(7 ))).as_pointer(),) { (__tmp_7,) => { {let __it: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(CxxVector::begin((lengths .as_pointer() ).bind_lvalue()) )); let __last: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind_lvalue()) )); while NotEqualComparable::is_not_equal( __it.as_pointer().bind_lvalue_const(), __last.as_pointer().bind_lvalue_const(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<_, _>>::is_equal({ let __r: Value<<RandomAccessIterator<p1_different_types_Meters>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()) }, (__tmp_7 ).clone().clone().bind_lvalue_const()) { let __r: Value<<RandomAccessIterator<p1_different_types_Meters>  as PrefixIncrement>::PrefixIncrementResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue()); } MoveConstructible::move_constructor((__tmp_6.as_pointer()), __it.as_pointer().bind_rvalue());} } } )).bind_lvalue_const(), ((Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind_lvalue()) ))).as_pointer()).bind_lvalue_const()) )
+        assert!(Cpp17EqualityComparable::is_equal((temporary!(__tmp_6, match ((Rc::new(RefCell::new(7 ))).as_pointer(),) { (__tmp_7,) => { {let __it: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(CxxVector::begin((lengths .as_pointer() ).bind_lvalue()) )); let __last: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind_lvalue()) )); while NotEqualComparable::is_not_equal( __it.as_pointer().bind_lvalue_const(), __last.as_pointer().bind_lvalue_const(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<_, _>>::is_equal({ let __r: Value<<RandomAccessIterator<p1_different_types_Meters>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), __it.as_pointer().bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner() }, (__tmp_7 ).clone().clone().bind_lvalue_const()) { let __r: Value<<RandomAccessIterator<p1_different_types_Meters>  as PrefixIncrement>::PrefixIncrementResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); PrefixIncrement::prefix_increment(__r.as_pointer(), __it.as_pointer().bind_lvalue()); } MoveConstructible::move_constructor((__tmp_6.as_pointer()), __it.as_pointer().bind_rvalue());} } } )).bind_lvalue_const(), ((Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind_lvalue()) ))).as_pointer()).bind_lvalue_const()) )
     };
 }
 #[derive(TypeTraits)]

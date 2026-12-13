@@ -471,4 +471,10 @@ impl ConstructibleFrom<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry 
         Entry::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
+impl ConversionFunction<i64> for Reading {
+    fn convert(__return: Ptr<i64>, from: RvalueRef<Reading>) {
+        let from = from.as_pointer();
+        __return.write((({ Reading::to_i64((from).clone()) }) as i64));
+    }
+}
 pub fn __cpp2rust_init_globals() {}

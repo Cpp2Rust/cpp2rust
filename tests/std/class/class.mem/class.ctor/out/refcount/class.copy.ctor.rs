@@ -54,7 +54,7 @@ pub fn read_by_value_2(it: RandomAccessIterator<i32>) -> i32 {
         let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-        RefCell::replace(&__r, ZeroInitialization::zero_init())
+        Rc::try_unwrap(__r).ok().unwrap().into_inner()
     })
     .as_pointer()
     .read());
@@ -99,7 +99,7 @@ pub fn test_3() {
             let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
         .read())
@@ -116,7 +116,7 @@ pub fn test_3() {
                 __r.as_pointer(),
                 (moved_it.as_pointer()).bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
         .read())
@@ -127,7 +127,7 @@ pub fn test_3() {
             let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
         .read())

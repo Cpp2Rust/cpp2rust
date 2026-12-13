@@ -145,7 +145,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -238,7 +238,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -281,7 +281,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -330,7 +330,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -412,7 +412,7 @@ fn main_0() -> i32 {
                         __first.as_pointer().bind_lvalue_const(),
                         __index.as_pointer().bind_lvalue_const(),
                     );
-                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
                 })
                 .as_pointer()
             };
@@ -503,7 +503,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -595,7 +595,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -653,7 +653,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __it.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     bags.decay().offset(1).clone().bind_lvalue_const(),
                 ) {
@@ -729,7 +729,7 @@ fn main_0() -> i32 {
                                     __r.as_pointer(),
                                     __best.as_pointer().bind_lvalue_const(),
                                 );
-                                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                                Rc::try_unwrap(__r).ok().unwrap().into_inner()
                             },
                             {
                                 let __r: Value<
@@ -739,7 +739,7 @@ fn main_0() -> i32 {
                                     __r.as_pointer(),
                                     __it.as_pointer().bind_lvalue_const(),
                                 );
-                                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                                Rc::try_unwrap(__r).ok().unwrap().into_inner()
                             },
                         ) {
                             CopyAssignable::copy_assign(
@@ -821,7 +821,7 @@ fn main_0() -> i32 {
     .write(0);
     {
         temporary!(__tmp_10: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( (*( * {let __r: Value<<BidirectionalIterator<(Value<Bag>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (temporary!(__tmp_10 = Rc::new(RefCell::new(bag_map .as_pointer() .with(|__m: &Map<Bag , (Value<Bag >, Value<i32 >)>| __m.find(&bags .decay() .offset(2 ) )) )))).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 ) )
+        assert!(( (*( * {let __r: Value<<BidirectionalIterator<(Value<Bag>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (temporary!(__tmp_10 = Rc::new(RefCell::new(bag_map .as_pointer() .with(|__m: &Map<Bag , (Value<Bag >, Value<i32 >)>| __m.find(&bags .decay() .offset(2 ) )) )))).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 ) )
     };
     assert!(Cpp17EqualityComparable::is_equal(
         ((Rc::new(RefCell::new(bag_map.as_pointer().with(
@@ -902,7 +902,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -942,7 +942,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };

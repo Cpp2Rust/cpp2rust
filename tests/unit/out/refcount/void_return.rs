@@ -46,7 +46,7 @@ pub fn f1_0(first: RandomAccessIterator<i32>, last: RandomAccessIterator<i32>) {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -77,7 +77,7 @@ pub fn f1_1(mut first: Ptr<i32>, mut last: Ptr<i32>) {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };

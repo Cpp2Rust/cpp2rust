@@ -51,7 +51,7 @@ fn main_0() -> i32 {
                     __r.as_pointer(),
                     ((__begin1).clone()).bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer();
             {
@@ -67,7 +67,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             ((__begin2).clone()).bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     })
                     .as_pointer();
                     i.with_mut(|__v| {
@@ -90,7 +90,7 @@ fn main_0() -> i32 {
                     __r.as_pointer(),
                     ((__begin1).clone()).bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer();
             {
@@ -106,7 +106,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             ((__begin2).clone()).bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     })
                     .as_pointer()
                     .read());
@@ -121,7 +121,7 @@ fn main_0() -> i32 {
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
             object!(v2, (CxxVector<i32>), |v2| {
-                CopyConstructible::copy_constructor((v2.clone()), (({let __r: Value<<RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ).bind_lvalue_const())
+                CopyConstructible::copy_constructor((v2.clone()), (({let __r: Value<<RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner()}).as_pointer() ).bind_lvalue_const())
             });
             {
                 'loop_: for __begin2 in Iterator::new(
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             ((__begin2).clone()).bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     })
                     .as_pointer()
                     .read());

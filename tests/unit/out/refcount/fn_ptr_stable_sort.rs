@@ -66,7 +66,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };
@@ -111,7 +111,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };

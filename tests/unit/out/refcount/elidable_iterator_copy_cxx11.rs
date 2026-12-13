@@ -43,7 +43,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __it.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     (__tmp_0).clone().clone().bind_lvalue_const(),
                 ) {
@@ -69,7 +69,7 @@ fn main_0() -> i32 {
             let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init())
+            Rc::try_unwrap(__r).ok().unwrap().into_inner()
         })
         .as_pointer()
         .read())
@@ -99,7 +99,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             }
         };
         let __random = std::hash::RandomState::new();
@@ -133,7 +133,7 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __index.as_pointer().bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
         };

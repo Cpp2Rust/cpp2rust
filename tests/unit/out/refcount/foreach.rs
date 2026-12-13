@@ -39,7 +39,7 @@ fn main_0() -> i32 {
                     __r.as_pointer(),
                     ((__begin1).clone()).bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
             .read());

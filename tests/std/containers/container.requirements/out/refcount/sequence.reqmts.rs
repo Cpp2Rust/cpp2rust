@@ -253,7 +253,7 @@ pub fn test_3() {
                 let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
             .read())
@@ -546,5 +546,24 @@ fn main_0() -> i32 {
     ({ test_5() });
     ({ test_6() });
     return 0;
+}
+impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
+    fn convert(__return: Ptr<i64>, from: RvalueRef<p38_insert_range_by_conversion_function_Ratio>) {
+        let from = from.as_pointer();
+        __return.write(
+            (({ p38_insert_range_by_conversion_function_Ratio::to_i32((from).clone()) }) as i64),
+        );
+    }
+}
+impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
+    fn convert(
+        __return: Ptr<i32>,
+        from: RvalueRef<p38_insert_range_best_conversion_function_Level>,
+    ) {
+        let from = from.as_pointer();
+        __return.write(
+            (({ p38_insert_range_best_conversion_function_Level::to_i16((from).clone()) }) as i32),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {}

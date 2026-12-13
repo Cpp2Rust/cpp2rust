@@ -30,7 +30,7 @@ fn main_0() -> i32 {
                     __r.as_pointer(),
                     ((__begin1).clone()).bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer();
             c.with_mut(|__v| {
@@ -50,7 +50,7 @@ fn main_0() -> i32 {
                     __r.as_pointer(),
                     ((__begin1).clone()).bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer();
             printf!(b"%c\n", ((c.read()) as i32));
@@ -68,7 +68,7 @@ fn main_0() -> i32 {
                     __r.as_pointer(),
                     ((__begin1).clone()).bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
             .read());
@@ -98,7 +98,7 @@ fn main_0() -> i32 {
                     __r.as_pointer(),
                     ((__begin1).clone()).bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
             .read());

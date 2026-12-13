@@ -243,7 +243,7 @@ fn main_0() -> i32 {
                 <BidirectionalIterator<(Value<i16>, Value<u32>)> as Indirection>::IndirectionResult,
             > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
         }
         .upgrade()
         .deref())
@@ -275,7 +275,7 @@ fn main_0() -> i32 {
                 __r.as_pointer(),
                 (const_it.as_pointer()).bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
         }
         .upgrade()
         .deref())
@@ -299,7 +299,7 @@ fn main_0() -> i32 {
                 <BidirectionalIterator<(Value<i16>, Value<u32>)> as Indirection>::IndirectionResult,
             > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
         }
         .upgrade()
         .deref())
@@ -336,7 +336,7 @@ fn main_0() -> i32 {
                 __r.as_pointer(),
                 (const_it.as_pointer()).bind_lvalue_const(),
             );
-            RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
         }
         .upgrade()
         .deref())
@@ -364,7 +364,7 @@ fn main_0() -> i32 {
             <BidirectionalIterator<(Value<i16>, Value<u32>)> as Indirection>::IndirectionResult,
         > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Indirection::indirection(__r.as_pointer(), (it4.as_pointer()).bind_lvalue_const());
-        RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+        Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
     }
     .upgrade()
     .deref())
@@ -382,7 +382,7 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i16>, Value<u32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (it4 .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) == 5_u32 )
+            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i16>, Value<u32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (it4 .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 5_u32 )
         })
     );
     assert!(((p.read()) == 5_u32));
@@ -401,7 +401,7 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i16>, Value<u32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (it4 .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) == 6_u32 )
+            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i16>, Value<u32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (it4 .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 6_u32 )
         })
     );
     assert!(((p.read()) == 6_u32));
@@ -427,7 +427,7 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ( (*( (*({let __r: Value<<BidirectionalIterator<(Value<i16>, Value<u32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (const_it4 .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() .upgrade().deref()) ) .1.borrow()) == 6_u32 )
+            ( (*( (*({let __r: Value<<BidirectionalIterator<(Value<i16>, Value<u32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (const_it4 .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner()}).as_pointer() .upgrade().deref()) ) .1.borrow()) == 6_u32 )
         })
     );
     let r: Ptr<Map<i16, (Value<i16>, Value<u32>)>> = m.as_pointer();
@@ -740,7 +740,7 @@ fn main_0() -> i32 {
             m2.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<bool>)>| __m.end()),
         ) {
-            let pair : Ptr< (Value<i32>, Value<bool>) > = ({let __r: Value<<BidirectionalIterator<(Value<i32>, Value<bool>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init())}).as_pointer() ;
+            let pair : Ptr< (Value<i32>, Value<bool>) > = ({let __r: Value<<BidirectionalIterator<(Value<i32>, Value<bool>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), ((__begin1 ).clone()).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner()}).as_pointer() ;
             assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { last }) }));
             assert!(
                 ({
@@ -770,7 +770,7 @@ fn main_0() -> i32 {
     assert!(({ ((*(*inserted.borrow()).1.borrow()) as bool) }));
     assert!(
         ({
-            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*inserted.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 )
+            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*inserted.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 )
         })
     );
     let not_inserted: Value<(
@@ -788,7 +788,7 @@ fn main_0() -> i32 {
     assert!(({ !(*(*not_inserted.borrow()).1.borrow()) }));
     assert!(
         ({
-            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*not_inserted.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 )
+            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*not_inserted.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 )
         })
     );
     {
@@ -869,7 +869,7 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (hinted .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) == 7 )
+            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (hinted .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 7 )
         })
     );
     let key1: Value<i32> = Rc::new(RefCell::new(1));
@@ -896,7 +896,7 @@ fn main_0() -> i32 {
     assert!(({ !(*(*tried.borrow()).1.borrow()) }));
     assert!(
         ({
-            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*tried.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 )
+            ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*tried.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 )
         })
     );
     let key8: Value<i32> = Rc::new(RefCell::new(8));
@@ -1044,21 +1044,21 @@ fn main_0() -> i32 {
     let mr: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> = {
         let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as PrefixIncrement>::PrefixIncrementResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         PrefixIncrement::prefix_increment(__r.as_pointer(), (mi.as_pointer()).bind_lvalue());
-        RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+        Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
     };
     assert!(
         ({
-            ( ({ (( mr ) ).clone() } == { ( mi .as_pointer() )  }) ) && ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (mi .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .0.borrow()) == 4 ) )
+            ( ({ (( mr ) ).clone() } == { ( mi .as_pointer() )  }) ) && ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (mi .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .0.borrow()) == 4 ) )
         })
     );
     let md: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> = {
         let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as PrefixDecrement>::PrefixDecrementResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         PrefixDecrement::prefix_decrement(__r.as_pointer(), (mi.as_pointer()).bind_lvalue());
-        RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+        Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
     };
     assert!(
         ({
-            ( ({ (( md ) ).clone() } == { ( mi .as_pointer() )  }) ) && ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (mi .as_pointer() ).bind_lvalue_const()); RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()} .upgrade().deref() ) .0.borrow()) == 1 ) )
+            ( ({ (( md ) ).clone() } == { ( mi .as_pointer() )  }) ) && ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (mi .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .0.borrow()) == 1 ) )
         })
     );
     k = 0;

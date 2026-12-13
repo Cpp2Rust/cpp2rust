@@ -216,4 +216,18 @@ fn main_0() -> i32 {
     ({ test_4() });
     return 0;
 }
+impl ConversionFunction<i32> for p2_implicit_conversion_function_Ratio {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<p2_implicit_conversion_function_Ratio>) {
+        let from = from.as_pointer();
+        __return
+            .write((({ p2_implicit_conversion_function_Ratio::to_i32((from).clone()) }) as i32));
+    }
+}
+impl ConversionFunction<i64> for p2_implicit_conversion_function_Ratio {
+    fn convert(__return: Ptr<i64>, from: RvalueRef<p2_implicit_conversion_function_Ratio>) {
+        let from = from.as_pointer();
+        __return
+            .write((({ p2_implicit_conversion_function_Ratio::to_i32((from).clone()) }) as i64));
+    }
+}
 pub fn __cpp2rust_init_globals() {}

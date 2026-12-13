@@ -91,7 +91,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __out.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
@@ -100,7 +100,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __first.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 );
                 let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
@@ -153,7 +153,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __out.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
@@ -162,7 +162,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __first.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 );
                 let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
@@ -223,7 +223,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __out.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
@@ -232,7 +232,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __first.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 );
                 let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
@@ -295,7 +295,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __out.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<Ptr<i64> as Indirection>::IndirectionResult> =
@@ -304,7 +304,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __first.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 );
                 let __r: Value<<Ptr<i64> as PrefixIncrement>::PrefixIncrementResult> =
@@ -358,7 +358,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __out.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<Ptr<Counter> as Indirection>::IndirectionResult> =
@@ -367,7 +367,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __first.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 );
                 let __r: Value<<Ptr<Counter> as PrefixIncrement>::PrefixIncrementResult> =
@@ -422,7 +422,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __out.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                     {
                         let __r: Value<<Ptr<Counter> as Indirection>::IndirectionResult> =
@@ -431,7 +431,7 @@ fn main_0() -> i32 {
                             __r.as_pointer(),
                             __first.as_pointer().bind_lvalue_const(),
                         );
-                        RefCell::replace(&__r, ZeroInitialization::zero_init())
+                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
                     },
                 );
                 let __r: Value<<Ptr<Counter> as PrefixIncrement>::PrefixIncrementResult> =

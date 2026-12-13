@@ -169,4 +169,10 @@ impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
         p1_convertible_to_Meters::constructor_1(__return.clone(), (args.read()));
     }
 }
+impl ConversionFunction<i32> for p1_convertible_to_Ratio {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<p1_convertible_to_Ratio>) {
+        let from = from.as_pointer();
+        __return.write((({ p1_convertible_to_Ratio::to_i32((from).clone()) }) as i32));
+    }
+}
 pub fn __cpp2rust_init_globals() {}

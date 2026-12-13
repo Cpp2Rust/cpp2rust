@@ -364,4 +364,10 @@ impl ConstructibleFrom<(LvalueRef<Const<(i32, i32)>>,)> for Entry {
         Entry::constructor_2(__return, LvalueRef::bind(args));
     }
 }
+impl ConversionFunction<i64> for Reading {
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Reading>) {
+        let from = (from.as_ptr() as *mut Reading);
+        __return.write((Reading::to_i64(&(*from)) as i64));
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

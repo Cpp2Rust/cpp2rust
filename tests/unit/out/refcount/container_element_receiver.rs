@@ -58,7 +58,7 @@ pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
                         __r.as_pointer(),
                         (it.as_pointer()).bind_lvalue_const(),
                     );
-                    RefCell::replace(&__r, ZeroInitialization::zero_init())
+                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
                 })
                 .as_pointer()
                 .read());
@@ -71,7 +71,7 @@ pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
                     __r.as_pointer(),
                     (it.as_pointer()).bind_lvalue(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init()).as_pointer()
+                Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
             };
         }
     }
@@ -157,7 +157,7 @@ fn main_0() -> i32 {
                     ))
                     .bind_lvalue_const(),
                 );
-                RefCell::replace(&__r, ZeroInitialization::zero_init())
+                Rc::try_unwrap(__r).ok().unwrap().into_inner()
             })
             .as_pointer()
             .read())
