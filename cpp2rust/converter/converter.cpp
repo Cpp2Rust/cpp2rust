@@ -542,36 +542,20 @@ void Converter::EmitRequirementImpls() {
   if (!requirements_) {
     return;
   }
-  std::vector<std::vector<const clang::FunctionDecl *>> impls;
-  std::map<std::vector<const void *>, size_t> impl_index;
   for (const auto *method : *requirements_) {
     if (!RuleRegistry::GetEnclosingRequirement(method) ||
         RuleRegistry::IsOptionalClause(method)) {
       continue;
     }
-    auto types = RuleRegistry::GetRequirementTypes(method);
-    auto *self = types.front()->getAsTagDecl();
+    auto *self =
+        RuleRegistry::GetRequirementTypes(method).front()->getAsTagDecl();
     if (!self || !IsUserDefinedDecl(self)) {
       continue;
     }
-    std::vector<const void *> key{
-        RuleRegistry::GetEnclosingRequirement(method)};
-    for (auto type : types) {
-      key.push_back(type.getCanonicalType().getAsOpaquePtr());
-    }
-    auto [it, inserted] = impl_index.emplace(std::move(key), impls.size());
-    if (inserted) {
-      impls.emplace_back();
-    }
-    impls[it->second].push_back(method);
-  }
-  for (const auto &methods : impls) {
-    StrCat(GetRequirementImplHeader(methods.front()));
+    StrCat(GetRequirementImplHeader(method));
     PushBrace impl_brace(*this);
-    EmitRequirementAliases(methods.front());
-    for (const auto *method : methods) {
-      EmitRequirementMethod(method);
-    }
+    EmitRequirementAliases(method);
+    EmitRequirementMethod(method);
   }
 }
 
@@ -625,49 +609,6 @@ Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
       GetRequirementTraitPath(method, GetRequirementTraitArgs(method)),
       GetUnboxedTypeAsString(
           RuleRegistry::GetRequirementTypes(method).front()));
-}
-
-const clang::FunctionDecl *
-Converter::GetRequirementImplMethod(const clang::FunctionDecl *callee) {
-  auto types = RuleRegistry::GetRequirementTypes(callee);
-  types.front() = types.front().getNonReferenceType().getUnqualifiedType();
-  for (const auto *method : *requirements_) {
-    if (method->getPrimaryTemplate() == callee->getPrimaryTemplate() &&
-        llvm::equal(types, RuleRegistry::GetRequirementTypes(method),
-                    [](clang::QualType a, clang::QualType b) {
-                      return a.getCanonicalType() == b.getCanonicalType();
-                    })) {
-      return method;
-    }
-  }
-  llvm::report_fatal_error(
-      llvm::Twine("requirement call without an instantiated impl: ") +
-      callee->getQualifiedNameAsString());
-}
-
-void Converter::ConvertRequirementCall(clang::CallExpr *expr) {
-  auto *method = GetRequirementImplMethod(expr->getDirectCallee());
-  assert(!method->getTemplateInstantiationPattern()->isVariadic() &&
-         method->getNumParams() == expr->getNumArgs());
-  auto info = CollectCallInfo(expr);
-  for (auto *param : method->parameters()) {
-    info.markers.push_back(
-        param->getType()->isReferenceType()
-            ? GetReferenceMarker(param->getType()->isRValueReferenceType())
-            : nullptr);
-  }
-  bool block = !*keyword_unsafe_ || HoistsArgs(info);
-  PushParen outer(*this, block);
-  PushBrace brace(*this, block);
-  EmitHoistedArgs(info);
-  std::vector<std::string> inferred(GetRequirementTraitArgs(method).size(),
-                                    "_");
-  StrCat(std::format(
-      "<{} as {}>::{}",
-      GetUnboxedTypeAsString(RuleRegistry::GetRequirementTypes(method).front()),
-      GetRequirementTraitPath(method, std::move(inferred)),
-      method->getName().str()));
-  EmitArgList(info);
 }
 
 void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
@@ -3075,9 +3016,6 @@ Converter::ConvertCallExpr(clang::CallExpr *expr) {
     // Calls to other operators are converted by VisitCallExpr.
     assert(IsUserOperatorCall(opcall));
     ConvertUserOperatorCall(opcall);
-  } else if (auto *direct = expr->getDirectCallee();
-             direct && RuleRegistry::GetEnclosingRequirement(direct)) {
-    ConvertRequirementCall(expr);
   } else {
     ConvertGenericCallExpr(expr);
   }

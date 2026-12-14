@@ -447,11 +447,6 @@ public:
 
   std::string GetRequirementImplHeader(const clang::FunctionDecl *method);
 
-  const clang::FunctionDecl *
-  GetRequirementImplMethod(const clang::FunctionDecl *callee);
-
-  void ConvertRequirementCall(clang::CallExpr *expr);
-
   void EmitRequirementAliases(const clang::FunctionDecl *method);
 
   void EmitRequirementMethod(const clang::FunctionDecl *method);
