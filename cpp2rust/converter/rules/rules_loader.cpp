@@ -415,12 +415,13 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
   const auto &index = is_cxx ? CxxIndex() : CIndex();
   unsigned standard = is_cxx ? CxxStandard(opts) : 0;
   auto common = index.getString("common");
+  std::string includes;
   std::string out;
   if (loaded_rules.insert("common").second) {
     if (is_cxx) {
-      out += "#include <type_traits>\n#include <utility>\n";
+      includes += "#include <type_traits>\n#include <utility>\n";
       if (standard >= 20) {
-        out += "#include <compare>\n";
+        includes += "#include <compare>\n";
       }
     }
     if (!common->empty()) {
@@ -471,7 +472,7 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
     log() << ' ' << name;
   }
   log() << '\n';
-  return requirements.Text() + out;
+  return includes + requirements.Text() + out;
 }
 
 class RequirementInstantiator {
