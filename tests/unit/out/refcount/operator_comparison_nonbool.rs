@@ -201,16 +201,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<X> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<<Ptr<X> as Subscripting<isize>>::SubscriptingResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -253,16 +247,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Mixed> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<<Ptr<Mixed> as Subscripting<isize>>::SubscriptingResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -322,16 +310,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Boolish> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<<Ptr<Boolish> as Subscripting<isize>>::SubscriptingResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -370,23 +352,10 @@ fn main_0() -> i32 {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        {
-                            let __r: Value<<Ptr<RefInt> as Indirection>::IndirectionResult> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Indirection::indirection(
-                                __r.as_pointer(),
-                                __it.as_pointer().bind_lvalue_const(),
-                            );
-                            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                        },
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         ri2.as_pointer().clone().bind_lvalue_const(),
                     ) {
-                        let __r: Value<<Ptr<RefInt> as PrefixIncrement>::PrefixIncrementResult> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        PrefixIncrement::prefix_increment(
-                            __r.as_pointer(),
-                            __it.as_pointer().bind_lvalue(),
-                        );
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
                     MoveConstructible::move_constructor(
                         (__v.as_pointer()),

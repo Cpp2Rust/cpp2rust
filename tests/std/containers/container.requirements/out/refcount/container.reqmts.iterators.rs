@@ -22,24 +22,13 @@ pub fn test_0() {
         MoveConstructible::move_constructor((dst.clone()), (src.as_pointer()).bind_rvalue())
     });
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
             == (CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize)))
     );
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer()
-        .read())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+            .as_pointer()
+            .read())
             == 1)
     );
 }
@@ -63,30 +52,14 @@ pub fn test_1() {
         (src.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
             == (CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize)))
     );
-    {
-        let __r: Value<<RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PrefixIncrement::prefix_increment(__r.as_pointer(), (it.as_pointer()).bind_lvalue());
-        Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
-    };
+    PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer()
-        .read())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+            .as_pointer()
+            .read())
             == 2)
     );
 }
@@ -118,33 +91,16 @@ pub fn test_2() {
         (b.as_pointer()).bind_lvalue(),
     );
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it_a.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer())
+        (((Indirection::indirection((it_a.as_pointer()).bind_lvalue_const())).as_pointer())
             == (CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize)))
     );
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it_b.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer())
+        (((Indirection::indirection((it_b.as_pointer()).bind_lvalue_const())).as_pointer())
             == (CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize)))
     );
-    ({
-        let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Indirection::indirection(__r.as_pointer(), (it_a.as_pointer()).bind_lvalue_const());
-        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-    })
-    .as_pointer()
-    .write(10);
+    (Indirection::indirection((it_a.as_pointer()).bind_lvalue_const()))
+        .as_pointer()
+        .write(10);
     assert!(((CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize).read()) == 10));
 }
 pub fn main() {

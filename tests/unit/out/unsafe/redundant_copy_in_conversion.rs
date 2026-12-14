@@ -23,13 +23,7 @@ pub unsafe fn sink_0(it: ParameterObject<BidirectionalIterator<(i32, i32)>>) -> 
             .bind_lvalue_const(),
         )
     } {
-        (*{
-            let mut __r: <BidirectionalIterator<(i32, i32)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1
+        (*Indirection::indirection((it).bind_lvalue_const()).as_ptr()).1
     } else {
         0
     };
@@ -114,13 +108,8 @@ unsafe fn main_0() -> i32 {
         CopyConstructible::copy_constructor((const_middle), (&mut middle).bind_lvalue_const())
     });
     assert!(
-        ((*(({
-            let mut __r: <RandomAccessIterator<u32> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut const_middle).bind_lvalue_const());
-            __r
-        })
-        .as_ptr() as *const u32))
+        ((*((Indirection::indirection((&mut const_middle).bind_lvalue_const())).as_ptr()
+            as *const u32))
             == (8_u32))
     );
     assert!(Cpp17EqualityComparable::is_equal(

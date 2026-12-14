@@ -437,16 +437,12 @@ impl
 impl ThreeWayComparable for p4_user_three_way_elements_Version {
     type Category = libcc2rs::StrongOrdering;
     unsafe fn three_way(
-        __return: *mut libcc2rs::StrongOrdering,
         a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
         b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    ) {
+    ) -> libcc2rs::StrongOrdering {
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(p4_user_three_way_elements_Version::operator_cmp(
-            &raw const (*a),
-            b,
-        ));
+        p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b)
     }
 }
 impl

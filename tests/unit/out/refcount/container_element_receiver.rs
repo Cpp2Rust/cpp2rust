@@ -55,28 +55,11 @@ pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                total += (({
-                    let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection(
-                        __r.as_pointer(),
-                        (it.as_pointer()).bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
-                .as_pointer()
-                .read());
+                total += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+                    .as_pointer()
+                    .read());
             }
-            {
-                let __r: Value<
-                    <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult,
-                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PrefixIncrement::prefix_increment(
-                    __r.as_pointer(),
-                    (it.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
-            };
+            PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
         }
     }
     return ({ total } + {
@@ -141,29 +124,23 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((({
-                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    __r.as_pointer(),
-                    (temporary!(
-                        __tmp_2,
-                        (__tmp_2.as_pointer()).write(CxxVector::begin(
-                            (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-                                (__tmp_3,) => {
-                                    ({
-                                        (*m.borrow_mut())
-                                            .subscript_move(__tmp_3, || CxxVector::zero_init())
-                                    })
-                                }
-                            })
-                            .bind_lvalue()
-                        ))
+            (((Indirection::indirection(
+                (temporary!(
+                    __tmp_2,
+                    (__tmp_2.as_pointer()).write(CxxVector::begin(
+                        (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+                            (__tmp_3,) => {
+                                ({
+                                    (*m.borrow_mut())
+                                        .subscript_move(__tmp_3, || CxxVector::zero_init())
+                                })
+                            }
+                        })
+                        .bind_lvalue()
                     ))
-                    .bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
+                ))
+                .bind_lvalue_const()
+            ))
             .as_pointer()
             .read())
                 == 8)

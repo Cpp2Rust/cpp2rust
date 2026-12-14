@@ -97,7 +97,9 @@ pub fn test_1() {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let f : Ptr< p18_copy_insertable_only_Fixed > = ({let __r: Value<<RandomAccessIterator<p18_copy_insertable_only_Fixed>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (__begin1 .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner()}).as_pointer() ;
+            let f: Ptr<p18_copy_insertable_only_Fixed> =
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!((f.with(|__s| __s.v) == 1));
         }
     }

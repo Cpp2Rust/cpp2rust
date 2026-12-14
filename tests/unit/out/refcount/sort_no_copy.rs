@@ -143,16 +143,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Tracked> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<<Ptr<Tracked> as Subscripting<isize>>::SubscriptingResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -243,17 +237,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Tracked> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<Tracked> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -294,17 +281,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Tracked> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<Tracked> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -351,17 +331,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Tracked> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<Tracked> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -434,17 +407,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Tracked> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<Tracked> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -532,16 +498,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Bag> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<<Ptr<Bag> as Subscripting<isize>>::SubscriptingResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -632,17 +592,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<Bag> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<Bag> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -700,25 +653,10 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    {
-                        let __r: Value<
-                            <RandomAccessIterator<Bag> as Indirection>::IndirectionResult,
-                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Indirection::indirection(
-                            __r.as_pointer(),
-                            __it.as_pointer().bind_lvalue_const(),
-                        );
-                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                    },
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     bags.decay().offset(1).clone().bind_lvalue_const(),
                 ) {
-                    let __r: Value<
-                        <RandomAccessIterator<Bag> as PrefixIncrement>::PrefixIncrementResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PrefixIncrement::prefix_increment(
-                        __r.as_pointer(),
-                        __it.as_pointer().bind_lvalue(),
-                    );
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
                 MoveConstructible::move_constructor(
                     (__tmp_16.as_pointer()),
@@ -772,51 +710,21 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    let __r: Value<
-                        <RandomAccessIterator<Bag> as PrefixIncrement>::PrefixIncrementResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PrefixIncrement::prefix_increment(
-                        __r.as_pointer(),
-                        __it.as_pointer().bind_lvalue(),
-                    );
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) {
                         if LessThanComparable::is_less(
-                            {
-                                let __r: Value<
-                                    <RandomAccessIterator<Bag> as Indirection>::IndirectionResult,
-                                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Indirection::indirection(
-                                    __r.as_pointer(),
-                                    __best.as_pointer().bind_lvalue_const(),
-                                );
-                                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                            },
-                            {
-                                let __r: Value<
-                                    <RandomAccessIterator<Bag> as Indirection>::IndirectionResult,
-                                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Indirection::indirection(
-                                    __r.as_pointer(),
-                                    __it.as_pointer().bind_lvalue_const(),
-                                );
-                                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                            },
+                            Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         ) {
                             CopyAssignable::copy_assign(
                                 __best.as_pointer(),
                                 __it.as_pointer().bind_lvalue_const(),
                             );
                         }
-                        let __r: Value<
-                            <RandomAccessIterator<Bag> as PrefixIncrement>::PrefixIncrementResult,
-                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        PrefixIncrement::prefix_increment(
-                            __r.as_pointer(),
-                            __it.as_pointer().bind_lvalue(),
-                        );
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
                 }
                 MoveConstructible::move_constructor(
@@ -884,7 +792,25 @@ fn main_0() -> i32 {
     .write(0);
     {
         temporary!(__tmp_28: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( (*( * {let __r: Value<<BidirectionalIterator<(Value<Bag>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (temporary!(__tmp_28, (__tmp_28.as_pointer()).write(bag_map .as_pointer() .with(|__m: &Map<Bag , (Value<Bag >, Value<i32 >)>| __m.find(&bags .decay() .offset(2 ) ))) )).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == 2 ) )
+        assert!(
+            ((*(*Indirection::indirection(
+                (temporary!(
+                    __tmp_28,
+                    (__tmp_28.as_pointer()).write(bag_map.as_pointer().with(
+                        |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
+                            __m.find(&bags.decay().offset(2))
+                        }
+                    ))
+                ))
+                .bind_lvalue_const()
+            )
+            .as_pointer()
+            .upgrade()
+            .deref())
+            .1
+            .borrow())
+                == 2)
+        )
     };
     {
         temporary!(__tmp_29: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -971,17 +897,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<MoveOnly> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<MoveOnly> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
@@ -1019,17 +938,10 @@ fn main_0() -> i32 {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<MoveOnly> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<MoveOnly> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();

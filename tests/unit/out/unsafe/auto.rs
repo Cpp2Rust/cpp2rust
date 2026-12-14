@@ -32,13 +32,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut elem: i32 = (*(({
-                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
-                __r
-            })
-            .as_ptr() as *mut i32));
+            let mut elem: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32));
             sum += elem;
         }
     }

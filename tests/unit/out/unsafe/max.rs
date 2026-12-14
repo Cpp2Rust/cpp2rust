@@ -135,32 +135,18 @@ unsafe fn main_0() -> i32 {
                 __it.bind_lvalue_const(),
                 __last.bind_lvalue_const(),
             ) {
-                let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
-                    ZeroInitialization::zero_init();
-                PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 while NotEqualComparable::is_not_equal(
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
                     if LessThanComparable::is_less(
-                        {
-                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, (max).bind_lvalue_const());
-                            __r
-                        },
-                        {
-                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection((max).bind_lvalue_const()),
+                        Indirection::indirection(__it.bind_lvalue_const()),
                     ) {
                         CopyAssignable::copy_assign((max), __it.bind_lvalue_const());
                     }
-                    let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
             }
         }

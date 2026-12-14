@@ -51,17 +51,9 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let v2: Ptr<CxxVector<i32>> = ({
-                let __r: Value<
-                    <RandomAccessIterator<CxxVector<i32>> as Indirection>::IndirectionResult,
-                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    __r.as_pointer(),
-                    (__begin1.as_pointer()).bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer();
+            let v2: Ptr<CxxVector<i32>> =
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2
                     .clone())
@@ -73,17 +65,9 @@ fn main_0() -> i32 {
                     (__begin2.as_pointer()).bind_lvalue(),
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
-                    let i: Ptr<i32> = ({
-                        let __r: Value<
-                            <RandomAccessIterator<i32> as Indirection>::IndirectionResult,
-                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Indirection::indirection(
-                            __r.as_pointer(),
-                            (__begin2.as_pointer()).bind_lvalue_const(),
-                        );
-                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                    })
-                    .as_pointer();
+                    let i: Ptr<i32> =
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
+                            .as_pointer();
                     i.with_mut(|__v| {
                         __v.prefix_inc();
                     });
@@ -104,17 +88,9 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let v2: Ptr<CxxVector<i32>> = ({
-                let __r: Value<
-                    <RandomAccessIterator<CxxVector<i32>> as Indirection>::IndirectionResult,
-                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    __r.as_pointer(),
-                    (__begin1.as_pointer()).bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer();
+            let v2: Ptr<CxxVector<i32>> =
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2
                     .clone())
@@ -126,18 +102,10 @@ fn main_0() -> i32 {
                     (__begin2.as_pointer()).bind_lvalue(),
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
-                    let mut i: i32 = (({
-                        let __r: Value<
-                            <RandomAccessIterator<i32> as Indirection>::IndirectionResult,
-                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Indirection::indirection(
-                            __r.as_pointer(),
-                            (__begin2.as_pointer()).bind_lvalue_const(),
-                        );
-                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                    })
-                    .as_pointer()
-                    .read());
+                    let mut i: i32 =
+                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
+                            .as_pointer()
+                            .read());
                     printf!(b"%d\n", (i + 3));
                 }
             }
@@ -157,7 +125,12 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             object!(v2, (CxxVector<i32>), |v2| {
-                CopyConstructible::copy_constructor((v2.clone()), (({let __r: Value<<RandomAccessIterator<CxxVector<i32>>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (__begin1 .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner()}).as_pointer() ).bind_lvalue_const())
+                CopyConstructible::copy_constructor(
+                    (v2.clone()),
+                    ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                        .as_pointer())
+                    .bind_lvalue_const(),
+                )
             });
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2
@@ -170,18 +143,10 @@ fn main_0() -> i32 {
                     (__begin2.as_pointer()).bind_lvalue(),
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
-                    let mut i: i32 = (({
-                        let __r: Value<
-                            <RandomAccessIterator<i32> as Indirection>::IndirectionResult,
-                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Indirection::indirection(
-                            __r.as_pointer(),
-                            (__begin2.as_pointer()).bind_lvalue_const(),
-                        );
-                        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                    })
-                    .as_pointer()
-                    .read());
+                    let mut i: i32 =
+                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
+                            .as_pointer()
+                            .read());
                     printf!(b"%d\n", i);
                 }
             }

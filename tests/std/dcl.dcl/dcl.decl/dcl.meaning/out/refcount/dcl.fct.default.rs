@@ -279,17 +279,10 @@ pub fn test_20() {
             let __n: isize = __distance.as_pointer().read();
             let __at = |__i: isize| -> Ptr<i32> {
                 let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                ({
-                    let __r: Value<
-                        <RandomAccessIterator<i32> as Subscripting<isize>>::SubscriptingResult,
-                    > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Subscripting::subscripting(
-                        __r.as_pointer(),
-                        __first.as_pointer().bind_lvalue_const(),
-                        __index.as_pointer().bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
+                Subscripting::subscripting(
+                    __first.as_pointer().bind_lvalue_const(),
+                    __index.as_pointer().bind_lvalue_const(),
+                )
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();

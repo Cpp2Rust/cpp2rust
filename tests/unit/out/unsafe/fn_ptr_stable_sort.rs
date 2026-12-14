@@ -66,7 +66,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Item {
-                ({ let mut __r: <RandomAccessIterator<Item>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, __first.bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -116,7 +117,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Item {
-                ({ let mut __r: <RandomAccessIterator<Item>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, __first.bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {

@@ -50,14 +50,9 @@ pub fn test_1() {
 }
 pub fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
     let it = it.as_pointer();
-    return (({
-        let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Indirection::indirection(__r.as_pointer(), ((it).clone()).bind_lvalue_const());
-        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-    })
-    .as_pointer()
-    .read());
+    return ((Indirection::indirection(((it).clone()).bind_lvalue_const()))
+        .as_pointer()
+        .read());
 }
 pub fn test_3() {
     temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
@@ -96,42 +91,24 @@ pub fn test_3() {
         )
     };
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer()
-        .read())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+            .as_pointer()
+            .read())
             == 7)
     );
     object!(moved_it, (RandomAccessIterator<i32>), |moved_it| {
         MoveConstructible::move_constructor((moved_it.clone()), (it.as_pointer()).bind_rvalue())
     });
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(
-                __r.as_pointer(),
-                (moved_it.as_pointer()).bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer()
-        .read())
+        (((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const()))
+            .as_pointer()
+            .read())
             == 7)
     );
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer()
-        .read())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+            .as_pointer()
+            .read())
             == 7)
     );
 }

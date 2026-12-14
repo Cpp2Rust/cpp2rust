@@ -267,14 +267,9 @@ pub fn test_3() {
                     )
                 }))
                 .bind_lvalue_const()
-            )) && ((({
-                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer()
-            .read())
+            )) && (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+                .as_pointer()
+                .read())
                 == 4)
         )
     };

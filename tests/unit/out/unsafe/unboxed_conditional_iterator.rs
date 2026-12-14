@@ -75,15 +75,10 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             __it.bind_lvalue_const(),
                             __last.bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
-                            {
-                                let mut __r: <RandomAccessIterator<u32>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                                Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                                __r
-                            },
+                            Indirection::indirection(__it.bind_lvalue_const()),
                             (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
                         ) {
-                            let mut __r: <RandomAccessIterator<u32>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                            PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
                         }
                         MoveConstructible::move_constructor((it), __it.bind_rvalue());
                     }
@@ -157,20 +152,10 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
             )
         } {
             'for_body: {
-                s += (*(({
-                    let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                        ZeroInitialization::zero_init();
-                    Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
-                    __r
-                })
-                .as_ptr() as *mut i32));
+                s += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                    as *mut i32));
             }
-            {
-                let mut __r: <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult =
-                    ZeroInitialization::zero_init();
-                PrefixIncrement::prefix_increment(&raw mut __r, (&mut it).bind_lvalue());
-                __r.as_ptr()
-            };
+            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }
     }
     return s;

@@ -335,20 +335,14 @@ pub fn test_12() {
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((({
-                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    __r.as_pointer(),
-                    (temporary!(
-                        __tmp_0,
-                        (__tmp_0.as_pointer())
-                            .write(CxxVector::begin_const((v.as_pointer()).bind_lvalue_const()))
-                    ))
-                    .bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
+            (((Indirection::indirection(
+                (temporary!(
+                    __tmp_0,
+                    (__tmp_0.as_pointer())
+                        .write(CxxVector::begin_const((v.as_pointer()).bind_lvalue_const()))
+                ))
+                .bind_lvalue_const()
+            ))
             .as_pointer()
             .read())
                 == 1)

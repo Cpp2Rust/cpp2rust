@@ -143,7 +143,7 @@ impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
 impl ConversionFunction<i32> for p1_convertible_to_Ratio {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<p1_convertible_to_Ratio>) {
         let from = (from.as_ptr() as *mut p1_convertible_to_Ratio);
-        __return.write((p1_convertible_to_Ratio::to_i32(&(*from)) as i32));
+        __return.write(p1_convertible_to_Ratio::to_i32(&(*from)));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

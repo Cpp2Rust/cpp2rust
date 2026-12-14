@@ -245,13 +245,8 @@ pub unsafe fn test_3() {
                     )
                 ))
                 .bind_lvalue_const()
-            )) && ((*(({
-                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
-                __r
-            })
-            .as_ptr() as *mut i32))
+            )) && ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                as *mut i32))
                 == (4))
         )
     };

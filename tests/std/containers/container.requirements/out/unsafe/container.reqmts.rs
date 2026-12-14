@@ -249,20 +249,13 @@ pub unsafe fn test_12() {
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((*(({
-                let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    &raw mut __r,
-                    (temporary!(
-                        __tmp_0,
-                        (&raw mut __tmp_0)
-                            .write(CxxVector::begin_const((&mut v).bind_lvalue_const()))
-                    ))
-                    .bind_lvalue_const(),
-                );
-                __r
-            })
+            ((*((Indirection::indirection(
+                (temporary!(
+                    __tmp_0,
+                    (&raw mut __tmp_0).write(CxxVector::begin_const((&mut v).bind_lvalue_const()))
+                ))
+                .bind_lvalue_const()
+            ))
             .as_ptr() as *const i32))
                 == (1))
         )

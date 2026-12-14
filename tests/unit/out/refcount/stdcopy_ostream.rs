@@ -54,20 +54,12 @@ fn main_0() -> i32 {
                         let __c: Value<i8> = Rc::new(RefCell::new(0));
                         let __r: Value<
                             <RandomAccessIterator<i8> as Indirection>::IndirectionResult,
-                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        Indirection::indirection(
-                            __r.as_pointer(),
+                        > = Rc::new(RefCell::new(Indirection::indirection(
                             __it.as_pointer().bind_lvalue_const(),
-                        );
+                        )));
                         ConvertibleTo::convert(__c.as_pointer(), __r.as_pointer().bind_rvalue());
                         __bytes.push(__c.as_pointer().read() as u8);
-                        let __r: Value<
-                            <RandomAccessIterator<i8> as PrefixIncrement>::PrefixIncrementResult,
-                        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        PrefixIncrement::prefix_increment(
-                            __r.as_pointer(),
-                            __it.as_pointer().bind_lvalue(),
-                        );
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
                     __tmp_4.with(|__out| {
                         let mut __out: &::std::fs::File = __out;

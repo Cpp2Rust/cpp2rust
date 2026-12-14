@@ -46,13 +46,7 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
     let it = (it.as_ptr() as *mut RandomAccessIterator<i32>);
-    return (*(({
-        let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-            ZeroInitialization::zero_init();
-        Indirection::indirection(&raw mut __r, (it).bind_lvalue_const());
-        __r
-    })
-    .as_ptr() as *mut i32));
+    return (*((Indirection::indirection((it).bind_lvalue_const())).as_ptr() as *mut i32));
 }
 pub unsafe fn test_3() {
     temporary!(__tmp_0: [ i32 ; 3] = ZeroInitialization::zero_init());
@@ -86,36 +80,18 @@ pub unsafe fn test_3() {
         )
     };
     assert!(
-        ((*(({
-            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
-            __r
-        })
-        .as_ptr() as *mut i32))
+        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             == (7))
     );
     object!(moved_it, (RandomAccessIterator<i32>), |moved_it| {
         MoveConstructible::move_constructor((moved_it), (&mut it).bind_rvalue())
     });
     assert!(
-        ((*(({
-            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut moved_it).bind_lvalue_const());
-            __r
-        })
-        .as_ptr() as *mut i32))
+        ((*((Indirection::indirection((&mut moved_it).bind_lvalue_const())).as_ptr() as *mut i32))
             == (7))
     );
     assert!(
-        ((*(({
-            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
-            __r
-        })
-        .as_ptr() as *mut i32))
+        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             == (7))
     );
 }

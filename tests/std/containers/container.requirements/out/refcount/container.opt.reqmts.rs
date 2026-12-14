@@ -477,15 +477,12 @@ impl
 impl ThreeWayComparable for p4_user_three_way_elements_Version {
     type Category = libcc2rs::StrongOrdering;
     fn three_way(
-        __return: Ptr<libcc2rs::StrongOrdering>,
         a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
         b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    ) {
+    ) -> libcc2rs::StrongOrdering {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(
-            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
-        );
+        ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) })
     }
 }
 impl

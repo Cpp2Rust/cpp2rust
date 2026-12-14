@@ -29,12 +29,7 @@ fn main_0() -> i32 {
     assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
     object!(it, (RandomAccessIterator<bool>), |it| (it.clone())
         .write(CxxVector::begin((v1.as_pointer()).bind_lvalue())));
-    let mut r2: Ptr<bool> = {
-        let __r: Value<<RandomAccessIterator<bool> as Indirection>::IndirectionResult> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-        Rc::try_unwrap(__r).ok().unwrap().into_inner()
-    };
+    let mut r2: Ptr<bool> = Indirection::indirection((it.as_pointer()).bind_lvalue_const());
     {
         r2.write(true);
         (r2).clone()

@@ -26,20 +26,25 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&sentinel.as_pointer()))
         )
     );
-    let mut p: Ptr<i32> = ((*{
-        let __r: Value<
-            <BidirectionalIterator<(Value<i32>, Value<i32>)> as Indirection>::IndirectionResult,
-        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-        Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
-    }
-    .upgrade()
-    .deref())
+    let mut p: Ptr<i32> = ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        .as_pointer()
+        .upgrade()
+        .deref())
     .1
     .as_pointer());
     assert!(
         ({
-            ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (it .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == (*sentinel.borrow()) ) ) && ( ! ( Ptr::<i8 >::from_string_literal(b"iterator does not have correct value before insert" ) ).is_null() )
+            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
+                == (*sentinel.borrow()))
+                && (!(Ptr::<i8>::from_string_literal(
+                    b"iterator does not have correct value before insert",
+                ))
+                .is_null())
         })
     );
     assert!(
@@ -73,12 +78,32 @@ fn main_0() -> i32 {
     }
     assert!(
         ({
-            ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (it .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) != 0 ) ) && ( ! ( Ptr::<i8 >::from_string_literal(b"in refcount, iterator points to index 0 instead of sentinel" ) ).is_null() )
+            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
+                != 0)
+                && (!(Ptr::<i8>::from_string_literal(
+                    b"in refcount, iterator points to index 0 instead of sentinel",
+                ))
+                .is_null())
         })
     );
     assert!(
         ({
-            ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (it .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == (*sentinel.borrow()) ) ) && ( ! ( Ptr::<i8 >::from_string_literal(b"iterator does not have correct value after insert" ) ).is_null() )
+            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
+                == (*sentinel.borrow()))
+                && (!(Ptr::<i8>::from_string_literal(
+                    b"iterator does not have correct value after insert",
+                ))
+                .is_null())
         })
     );
     assert!(
@@ -90,15 +115,10 @@ fn main_0() -> i32 {
                 .is_null())
         })
     );
-    (*(*{
-        let __r: Value<
-            <BidirectionalIterator<(Value<i32>, Value<i32>)> as Indirection>::IndirectionResult,
-        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Indirection::indirection(__r.as_pointer(), (it.as_pointer()).bind_lvalue_const());
-        Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
-    }
-    .upgrade()
-    .deref())
+    (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        .as_pointer()
+        .upgrade()
+        .deref())
     .1
     .borrow_mut()) = 57005;
     assert!(((({ (*m.borrow_mut()).subscript(sentinel.as_pointer(), || 0_i32) }).read()) == 57005));
@@ -126,7 +146,9 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let pair : Ptr< (Value<i32>, Value<i32>) > = ({let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (__begin1 .as_pointer() ).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner()}).as_pointer() ;
+            let pair: Ptr<(Value<i32>, Value<i32>)> =
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { prev }) }));
             prev = (*(*pair.upgrade().deref()).0.borrow());
         }

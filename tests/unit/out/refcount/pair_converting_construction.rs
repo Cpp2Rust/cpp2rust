@@ -640,7 +640,7 @@ impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
 impl ConversionFunction<i32> for Meters {
     fn convert(__return: Ptr<i32>, from: RvalueRef<Meters>) {
         let from = from.as_pointer();
-        __return.write((({ Meters::to_i32((from).clone()) }) as i32));
+        __return.write(({ Meters::to_i32((from).clone()) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

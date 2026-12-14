@@ -41,13 +41,9 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let i: *const (i32, f64) = &(*(({
-                let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
-                __r
-            })
-            .as_ptr() as *mut (i32, f64)));
+            let i: *const (i32, f64) =
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (i32, f64)));
             sum += (*i).1;
         }
     }
@@ -62,12 +58,9 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match (((({
-                let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
-                __r
-            })
+            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
+                (&mut __begin1).bind_lvalue_const()
+            ))
             .as_ptr() as *mut (i32, f64))
                 as *const (i32, f64)),)
             {
@@ -99,12 +92,9 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match (((({
-                let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
-                __r
-            })
+            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
+                (&mut __begin1).bind_lvalue_const()
+            ))
             .as_ptr() as *mut (i32, f64))
                 as *const (i32, f64)),)
             {
@@ -136,13 +126,9 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let i: *const (i32, f64) = &(*(({
-                let mut __r: <BidirectionalIterator<(i32, f64)> as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, (&mut __begin1).bind_lvalue_const());
-                __r
-            })
-            .as_ptr() as *mut (i32, f64)));
+            let i: *const (i32, f64) =
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (i32, f64)));
             assert!((((*i).1) != (-1_i32 as f64)));
         }
     }

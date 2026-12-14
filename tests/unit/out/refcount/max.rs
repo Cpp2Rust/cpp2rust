@@ -141,47 +141,21 @@ fn main_0() -> i32 {
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PrefixIncrement::prefix_increment(
-                    __r.as_pointer(),
-                    __it.as_pointer().bind_lvalue(),
-                );
+                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
                     if LessThanComparable::is_less(
-                        {
-                            let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Indirection::indirection(
-                                __r.as_pointer(),
-                                __best.as_pointer().bind_lvalue_const(),
-                            );
-                            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                        },
-                        {
-                            let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Indirection::indirection(
-                                __r.as_pointer(),
-                                __it.as_pointer().bind_lvalue_const(),
-                            );
-                            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                        },
+                        Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     ) {
                         CopyAssignable::copy_assign(
                             __best.as_pointer(),
                             __it.as_pointer().bind_lvalue_const(),
                         );
                     }
-                    let __r: Value<<Ptr<i32> as PrefixIncrement>::PrefixIncrementResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PrefixIncrement::prefix_increment(
-                        __r.as_pointer(),
-                        __it.as_pointer().bind_lvalue(),
-                    );
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
             }
             MoveConstructible::move_constructor((max.clone()), __best.as_pointer().bind_rvalue());

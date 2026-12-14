@@ -91,25 +91,11 @@ unsafe fn main_0() -> i32 {
                     __last.bind_lvalue_const(),
                 ) {
                     <i32 as AssignableFrom<_>>::assign_from(
-                        {
-                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __out.bind_lvalue_const());
-                            __r
-                        },
-                        {
-                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __first.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
                     );
-                    let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __first.bind_lvalue());
-                    let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __out.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
                 MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
             };
@@ -142,23 +128,11 @@ unsafe fn main_0() -> i32 {
                     __last.bind_lvalue_const(),
                 ) {
                     <i64 as AssignableFrom<_>>::assign_from(
-                        {
-                            let mut __r: <RandomAccessIterator<i64>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __out.bind_lvalue_const());
-                            __r
-                        },
-                        {
-                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __first.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
                     );
-                    let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __first.bind_lvalue());
-                    let mut __r: <RandomAccessIterator<i64>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __out.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
                 MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
             };
@@ -203,23 +177,11 @@ unsafe fn main_0() -> i32 {
                     __last.bind_lvalue_const(),
                 ) {
                     <Degrees as AssignableFrom<_>>::assign_from(
-                        {
-                            let mut __r: <RandomAccessIterator<Degrees>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __out.bind_lvalue_const());
-                            __r
-                        },
-                        {
-                            let mut __r: <*mut i32 as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __first.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
                     );
-                    let mut __r: <*mut i32 as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __first.bind_lvalue());
-                    let mut __r: <RandomAccessIterator<Degrees>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __out.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
                 MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
             };
@@ -257,23 +219,11 @@ unsafe fn main_0() -> i32 {
                     __last.bind_lvalue_const(),
                 ) {
                     <f64 as AssignableFrom<_>>::assign_from(
-                        {
-                            let mut __r: <RandomAccessIterator<f64>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __out.bind_lvalue_const());
-                            __r
-                        },
-                        {
-                            let mut __r: <*mut i64 as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __first.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
                     );
-                    let mut __r: <*mut i64 as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __first.bind_lvalue());
-                    let mut __r: <RandomAccessIterator<f64>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __out.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
                 MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
             };
@@ -308,23 +258,11 @@ unsafe fn main_0() -> i32 {
                     __last.bind_lvalue_const(),
                 ) {
                     <Tally as AssignableFrom<_>>::assign_from(
-                        {
-                            let mut __r: <RandomAccessIterator<Tally>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __out.bind_lvalue_const());
-                            __r
-                        },
-                        {
-                            let mut __r: <*mut Counter as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __first.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
                     );
-                    let mut __r: <*mut Counter as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __first.bind_lvalue());
-                    let mut __r: <RandomAccessIterator<Tally>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __out.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
                 MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
             };
@@ -360,23 +298,11 @@ unsafe fn main_0() -> i32 {
                     __last.bind_lvalue_const(),
                 ) {
                     <Tally as AssignableFrom<_>>::assign_from(
-                        {
-                            let mut __r: <RandomAccessIterator<Tally>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __out.bind_lvalue_const());
-                            __r
-                        },
-                        {
-                            let mut __r: <*const Counter as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __first.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
                     );
-                    let mut __r: <*const Counter as PrefixIncrement>::PrefixIncrementResult =
-                        ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __first.bind_lvalue());
-                    let mut __r: <RandomAccessIterator<Tally>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __out.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
                 MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
             };

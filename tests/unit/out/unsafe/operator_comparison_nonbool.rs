@@ -218,17 +218,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut X {
-                ({
-                    let mut __r: <*mut X as Subscripting<isize>>::SubscriptingResult =
-                        ZeroInitialization::zero_init();
-                    Subscripting::subscripting(
-                        &raw mut __r,
-                        __first.bind_lvalue_const(),
-                        (&__i).bind_lvalue_const(),
-                    );
-                    __r
-                })
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -284,17 +275,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Mixed {
-                ({
-                    let mut __r: <*mut Mixed as Subscripting<isize>>::SubscriptingResult =
-                        ZeroInitialization::zero_init();
-                    Subscripting::subscripting(
-                        &raw mut __r,
-                        __first.bind_lvalue_const(),
-                        (&__i).bind_lvalue_const(),
-                    );
-                    __r
-                })
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -379,17 +361,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Boolish {
-                ({
-                    let mut __r: <*mut Boolish as Subscripting<isize>>::SubscriptingResult =
-                        ZeroInitialization::zero_init();
-                    Subscripting::subscripting(
-                        &raw mut __r,
-                        __first.bind_lvalue_const(),
-                        (&__i).bind_lvalue_const(),
-                    );
-                    __r
-                })
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -442,17 +415,10 @@ unsafe fn main_0() -> i32 {
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        {
-                            let mut __r: <*mut RefInt as Indirection>::IndirectionResult =
-                                ZeroInitialization::zero_init();
-                            Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                            __r
-                        },
+                        Indirection::indirection(__it.bind_lvalue_const()),
                         (&ri2).bind_lvalue_const(),
                     ) {
-                        let mut __r: <*mut RefInt as PrefixIncrement>::PrefixIncrementResult =
-                            ZeroInitialization::zero_init();
-                        PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
                     MoveConstructible::move_constructor((&raw mut __v), __it.bind_rvalue());
                 };

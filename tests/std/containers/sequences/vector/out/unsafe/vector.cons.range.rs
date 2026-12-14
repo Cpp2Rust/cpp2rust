@@ -332,26 +332,18 @@ impl ConstructibleFrom<(LvalueRef<(i32, i32)>,)> for Foo {
 }
 impl Indirection<LvalueRef<Const<p10_input_iterators_Input>>> for p10_input_iterators_Input {
     type IndirectionResult = LvalueRef<i32>;
-    unsafe fn indirection(
-        __return: *mut LvalueRef<i32>,
-        a: LvalueRef<Const<p10_input_iterators_Input>>,
-    ) {
+    unsafe fn indirection(a: LvalueRef<Const<p10_input_iterators_Input>>) -> LvalueRef<i32> {
         let a = (a.as_ptr() as *const p10_input_iterators_Input);
-        __return.write(LvalueRef::bind(
-            &mut (*p10_input_iterators_Input::operator_deref(&raw const (*a))),
-        ));
+        LvalueRef::bind(&mut (*p10_input_iterators_Input::operator_deref(&raw const (*a))))
     }
 }
 impl PrefixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterators_Input {
     type PrefixIncrementResult = LvalueRef<p10_input_iterators_Input>;
     unsafe fn prefix_increment(
-        __return: *mut LvalueRef<p10_input_iterators_Input>,
         a: LvalueRef<p10_input_iterators_Input>,
-    ) {
+    ) -> LvalueRef<p10_input_iterators_Input> {
         let a = (a.as_ptr() as *mut p10_input_iterators_Input);
-        __return.write(LvalueRef::bind(
-            &mut (*p10_input_iterators_Input::operator_inc_2(&raw mut (*a))),
-        ));
+        LvalueRef::bind(&mut (*p10_input_iterators_Input::operator_inc_2(&raw mut (*a))))
     }
 }
 impl PostfixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterators_Input {
@@ -372,13 +364,12 @@ impl Indirection<LvalueRef<Const<p10_non_trivial_input_iterators_Input>>>
 {
     type IndirectionResult = LvalueRef<i32>;
     unsafe fn indirection(
-        __return: *mut LvalueRef<i32>,
         a: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-    ) {
+    ) -> LvalueRef<i32> {
         let a = (a.as_ptr() as *const p10_non_trivial_input_iterators_Input);
-        __return.write(LvalueRef::bind(
+        LvalueRef::bind(
             &mut (*p10_non_trivial_input_iterators_Input::operator_deref(&raw const (*a))),
-        ));
+        )
     }
 }
 impl PrefixIncrement<LvalueRef<p10_non_trivial_input_iterators_Input>>
@@ -386,13 +377,12 @@ impl PrefixIncrement<LvalueRef<p10_non_trivial_input_iterators_Input>>
 {
     type PrefixIncrementResult = LvalueRef<p10_non_trivial_input_iterators_Input>;
     unsafe fn prefix_increment(
-        __return: *mut LvalueRef<p10_non_trivial_input_iterators_Input>,
         a: LvalueRef<p10_non_trivial_input_iterators_Input>,
-    ) {
+    ) -> LvalueRef<p10_non_trivial_input_iterators_Input> {
         let a = (a.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
-        __return.write(LvalueRef::bind(
+        LvalueRef::bind(
             &mut (*p10_non_trivial_input_iterators_Input::operator_inc_6(&raw mut (*a))),
-        ));
+        )
     }
 }
 impl PostfixIncrement<LvalueRef<p10_non_trivial_input_iterators_Input>>

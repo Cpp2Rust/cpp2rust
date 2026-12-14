@@ -571,7 +571,7 @@ impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
 impl ConversionFunction<i32> for Meters {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Meters>) {
         let from = (from.as_ptr() as *mut Meters);
-        __return.write((Meters::to_i32(&(*from)) as i32));
+        __return.write(Meters::to_i32(&(*from)));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

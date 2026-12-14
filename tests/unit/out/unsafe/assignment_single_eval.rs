@@ -1869,13 +1869,7 @@ pub unsafe fn test_stable_containers_58() {
         .write(CxxVector::begin((&mut v).bind_lvalue())));
     let mut iterator_value: u32 = ((match (
         { 1_u32 },
-        &mut (*(({
-            let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut it).bind_lvalue_const());
-            __r
-        })
-        .as_ptr() as *mut i32)),
+        &mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)),
     ) {
         (__tmp_153, __tmp_154) => {
             (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;

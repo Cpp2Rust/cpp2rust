@@ -37,17 +37,10 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut elem: i32 = (({
-                let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    __r.as_pointer(),
-                    (__begin1.as_pointer()).bind_lvalue_const(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-            })
-            .as_pointer()
-            .read());
+            let mut elem: i32 =
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer()
+                    .read());
             sum += elem;
         }
     }

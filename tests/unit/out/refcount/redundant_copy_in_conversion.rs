@@ -30,15 +30,10 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
             .bind_lvalue_const(),
         )
     } {
-        (*(*{
-            let __r: Value<
-                <BidirectionalIterator<(Value<i32>, Value<i32>)> as Indirection>::IndirectionResult,
-            > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(__r.as_pointer(), ((it).clone()).bind_lvalue_const());
-            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
-        }
-        .upgrade()
-        .deref())
+        (*(*Indirection::indirection(((it).clone()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
         .1
         .borrow())
     } else {
@@ -162,17 +157,9 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ((({
-            let __r: Value<<RandomAccessIterator<u32> as Indirection>::IndirectionResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(
-                __r.as_pointer(),
-                (const_middle.as_pointer()).bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__r).ok().unwrap().into_inner()
-        })
-        .as_pointer()
-        .read())
+        (((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const()))
+            .as_pointer()
+            .read())
             == 8_u32)
     );
     assert!(Cpp17EqualityComparable::is_equal(

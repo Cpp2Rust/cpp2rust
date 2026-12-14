@@ -46,32 +46,26 @@ pub unsafe fn test_0() {
         temporary!(__tmp_3: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         temporary!(__tmp_4: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         temporary!(__tmp_0: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_0, match ((temporary!(__tmp_2 = table28_equal_operator_Ticket { number : 7 , } ) as *const table28_equal_operator_Ticket ),) { (__tmp_1,) => { {let __it = (temporary!(__tmp_3, (&raw mut __tmp_3).write(CxxVector::begin((& mut tickets ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_4, (&raw mut __tmp_4).write(CxxVector::end((& mut tickets ).bind_lvalue())) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !Cpp17EqualityComparable::is_equal( { let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, (&( * __tmp_1 ) ).bind_lvalue_const(), ) { let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } MoveConstructible::move_constructor((&raw mut __tmp_0), __it.bind_rvalue());} } } )).bind_lvalue_const()); __r.as_ptr()} ) . number ) == ( 7 ) ) )
-    };
-    {
-        temporary!(__tmp_7: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
-        temporary!(__tmp_8: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(
-            Cpp17EqualityComparable::is_equal(
+            (((*Indirection::indirection(
                 (temporary!(
-                    __tmp_5,
-                    match ((&mut (table28_equal_operator_Ticket { number: 5 })
-                        as *const table28_equal_operator_Ticket),)
-                    {
-                        (__tmp_6,) => {
+                    __tmp_0,
+                    match (
+                        (temporary!(__tmp_2 = table28_equal_operator_Ticket { number: 7 })
+                            as *const table28_equal_operator_Ticket),
+                    ) {
+                        (__tmp_1,) => {
                             {
                                 let __it = (temporary!(
-                                    __tmp_7,
-                                    (&raw mut __tmp_7)
+                                    __tmp_3,
+                                    (&raw mut __tmp_3)
                                         .write(CxxVector::begin((&mut tickets).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
                                 let __last = (temporary!(
-                                    __tmp_8,
-                                    (&raw mut __tmp_8)
+                                    __tmp_4,
+                                    (&raw mut __tmp_4)
                                         .write(CxxVector::end((&mut tickets).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
@@ -80,44 +74,77 @@ pub unsafe fn test_0() {
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    {
-                                        let mut __r: <RandomAccessIterator<
-                                            table28_equal_operator_Ticket,
-                                        > as Indirection>::IndirectionResult =
-                                            ZeroInitialization::zero_init();
-                                        Indirection::indirection(
-                                            &raw mut __r,
-                                            __it.bind_lvalue_const(),
-                                        );
-                                        __r
-                                    },
-                                    (&(*__tmp_6)).bind_lvalue_const(),
+                                    Indirection::indirection(__it.bind_lvalue_const()),
+                                    (&(*__tmp_1)).bind_lvalue_const(),
                                 ) {
-                                    let mut __r: <RandomAccessIterator<
-                                        table28_equal_operator_Ticket,
-                                    > as PrefixIncrement>::PrefixIncrementResult =
-                                        ZeroInitialization::zero_init();
-                                    PrefixIncrement::prefix_increment(
-                                        &raw mut __r,
-                                        __it.bind_lvalue(),
-                                    );
+                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
                                 MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_5),
+                                    (&raw mut __tmp_0),
                                     __it.bind_rvalue(),
                                 );
                             }
                         }
                     }
                 ))
-                .bind_lvalue_const(),
-                (temporary!(
-                    __tmp_9,
-                    (&raw mut __tmp_9).write(CxxVector::end((&mut tickets).bind_lvalue()))
-                ))
                 .bind_lvalue_const()
             )
+            .as_ptr())
+            .number)
+                == (7))
         )
+    };
+    {
+        temporary!(__tmp_7: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
+        assert!(Cpp17EqualityComparable::is_equal(
+            (temporary!(
+                __tmp_5,
+                match ((&mut (table28_equal_operator_Ticket { number: 5 })
+                    as *const table28_equal_operator_Ticket),)
+                {
+                    (__tmp_6,) => {
+                        {
+                            let __it = (temporary!(
+                                __tmp_7,
+                                (&raw mut __tmp_7)
+                                    .write(CxxVector::begin((&mut tickets).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            let __last = (temporary!(
+                                __tmp_8,
+                                (&raw mut __tmp_8)
+                                    .write(CxxVector::end((&mut tickets).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            while NotEqualComparable::is_not_equal(
+                                __it.bind_lvalue_const(),
+                                __last.bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.bind_lvalue_const()),
+                                (&(*__tmp_6)).bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (&raw mut __tmp_5),
+                                __it.bind_rvalue(),
+                            );
+                        }
+                    }
+                }
+            ))
+            .bind_lvalue_const(),
+            (temporary!(
+                __tmp_9,
+                (&raw mut __tmp_9).write(CxxVector::end((&mut tickets).bind_lvalue()))
+            ))
+            .bind_lvalue_const()
+        ))
     };
     object!(
         last,
@@ -145,56 +172,24 @@ pub unsafe fn test_0() {
                     MoveConstructible::move_constructor((last), __last.bind_rvalue());
                 } else {
                     CopyConstructible::copy_constructor((last), __it.bind_lvalue_const());
-                    let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     while NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) {
                         if !Cpp17EqualityComparable::is_equal(
-                            {
-                                let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                                Indirection::indirection(&raw mut __r, (last).bind_lvalue_const());
-                                __r
-                            },
-                            {
-                                let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-                                Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                                __r
-                            },
+                            Indirection::indirection((last).bind_lvalue_const()),
+                            Indirection::indirection(__it.bind_lvalue_const()),
                         ) {
-                            let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                            PrefixIncrement::prefix_increment(&raw mut __r, (last).bind_lvalue());
+                            PrefixIncrement::prefix_increment((last).bind_lvalue());
                             <table28_equal_operator_Ticket as AssignableFrom<_>>::assign_from(
-                                {
-                                    let mut __r: <RandomAccessIterator<
-                                        table28_equal_operator_Ticket,
-                                    > as Indirection>::IndirectionResult =
-                                        ZeroInitialization::zero_init();
-                                    Indirection::indirection(
-                                        &raw mut __r,
-                                        (last).bind_lvalue_const(),
-                                    );
-                                    __r
-                                },
-                                {
-                                    let mut __r: <RandomAccessIterator<
-                                        table28_equal_operator_Ticket,
-                                    > as Indirection>::IndirectionResult =
-                                        ZeroInitialization::zero_init();
-                                    Indirection::indirection(
-                                        &raw mut __r,
-                                        __it.bind_lvalue_const(),
-                                    );
-                                    __r
-                                },
+                                Indirection::indirection((last).bind_lvalue_const()),
+                                Indirection::indirection(__it.bind_lvalue_const()),
                             );
                         }
-                        let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                        PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
-                    let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-                    PrefixIncrement::prefix_increment(&raw mut __r, (last).bind_lvalue());
+                    PrefixIncrement::prefix_increment((last).bind_lvalue());
                 }
             }
         }
@@ -204,11 +199,7 @@ pub unsafe fn test_0() {
             && (((*CxxVector::element((&mut tickets).bind_lvalue(), 1_usize)).number) == (7)))
             && (((*CxxVector::element((&mut tickets).bind_lvalue(), 2_usize)).number) == (9))
     );
-    {
-        let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, (&mut last).bind_lvalue());
-        __r.as_ptr()
-    };
+    PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     {
         temporary!(__tmp_12: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(NotEqualComparable::is_not_equal(
@@ -220,11 +211,7 @@ pub unsafe fn test_0() {
             .bind_lvalue_const()
         ))
     };
-    {
-        let mut __r: <RandomAccessIterator<table28_equal_operator_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, (&mut last).bind_lvalue());
-        __r.as_ptr()
-    };
+    PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     {
         temporary!(__tmp_13: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
@@ -306,7 +293,54 @@ pub unsafe fn test_1() {
         temporary!(__tmp_17: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
         temporary!(__tmp_18: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
         temporary!(__tmp_14: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<table28_result_convertible_to_bool_Ticket>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_14, match ((temporary!(__tmp_16 = table28_result_convertible_to_bool_Ticket { number : 9 , } ) as *const table28_result_convertible_to_bool_Ticket ),) { (__tmp_15,) => { {let __it = (temporary!(__tmp_17, (&raw mut __tmp_17).write(CxxVector::begin((& mut tickets ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_18, (&raw mut __tmp_18).write(CxxVector::end((& mut tickets ).bind_lvalue())) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !Cpp17EqualityComparable::is_equal( { let mut __r: <RandomAccessIterator<table28_result_convertible_to_bool_Ticket>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, (&( * __tmp_15 ) ).bind_lvalue_const(), ) { let mut __r: <RandomAccessIterator<table28_result_convertible_to_bool_Ticket>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } MoveConstructible::move_constructor((&raw mut __tmp_14), __it.bind_rvalue());} } } )).bind_lvalue_const()); __r.as_ptr()} ) . number ) == ( 9 ) ) )
+        assert!(
+            (((*Indirection::indirection(
+                (temporary!(
+                    __tmp_14,
+                    match ((temporary!(
+                        __tmp_16 = table28_result_convertible_to_bool_Ticket { number: 9 }
+                    )
+                        as *const table28_result_convertible_to_bool_Ticket),)
+                    {
+                        (__tmp_15,) => {
+                            {
+                                let __it = (temporary!(
+                                    __tmp_17,
+                                    (&raw mut __tmp_17)
+                                        .write(CxxVector::begin((&mut tickets).bind_lvalue()))
+                                ))
+                                .bind_parameter_object()
+                                .as_ptr();
+                                let __last = (temporary!(
+                                    __tmp_18,
+                                    (&raw mut __tmp_18)
+                                        .write(CxxVector::end((&mut tickets).bind_lvalue()))
+                                ))
+                                .bind_parameter_object()
+                                .as_ptr();
+                                while NotEqualComparable::is_not_equal(
+                                    __it.bind_lvalue_const(),
+                                    __last.bind_lvalue_const(),
+                                ) && !Cpp17EqualityComparable::is_equal(
+                                    Indirection::indirection(__it.bind_lvalue_const()),
+                                    (&(*__tmp_15)).bind_lvalue_const(),
+                                ) {
+                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                }
+                                MoveConstructible::move_constructor(
+                                    (&raw mut __tmp_14),
+                                    __it.bind_rvalue(),
+                                );
+                            }
+                        }
+                    }
+                ))
+                .bind_lvalue_const()
+            )
+            .as_ptr())
+            .number)
+                == (9))
+        )
     };
     {
         temporary!(__tmp_21: RandomAccessIterator<table28_result_convertible_to_bool_Ticket> = ZeroInitialization::zero_init());
@@ -340,24 +374,10 @@ pub unsafe fn test_1() {
                                 __it.bind_lvalue_const(),
                                 __last.bind_lvalue_const(),
                             ) && !Cpp17EqualityComparable::is_equal(
-                                {
-                                    let mut __r: <RandomAccessIterator<
-                                        table28_result_convertible_to_bool_Ticket,
-                                    > as Indirection>::IndirectionResult =
-                                        ZeroInitialization::zero_init();
-                                    Indirection::indirection(
-                                        &raw mut __r,
-                                        __it.bind_lvalue_const(),
-                                    );
-                                    __r
-                                },
+                                Indirection::indirection(__it.bind_lvalue_const()),
                                 (&(*__tmp_20)).bind_lvalue_const(),
                             ) {
-                                let mut __r: <RandomAccessIterator<
-                                    table28_result_convertible_to_bool_Ticket,
-                                > as PrefixIncrement>::PrefixIncrementResult =
-                                    ZeroInitialization::zero_init();
-                                PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
                             MoveConstructible::move_constructor(
                                 (&raw mut __tmp_19),
@@ -396,7 +416,49 @@ pub unsafe fn test_1() {
         temporary!(__tmp_27: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
         temporary!(__tmp_28: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
         temporary!(__tmp_24: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<table28_result_convertible_to_bool_Badge>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_24, match ((temporary!(__tmp_26 = 2 ) as *const i32 ),) { (__tmp_25,) => { {let __it = (temporary!(__tmp_27, (&raw mut __tmp_27).write(CxxVector::begin((& mut badges ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_28, (&raw mut __tmp_28).write(CxxVector::end((& mut badges ).bind_lvalue())) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !Cpp17EqualityComparable::is_equal( { let mut __r: <RandomAccessIterator<table28_result_convertible_to_bool_Badge>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, (&( * __tmp_25 ) ).bind_lvalue_const(), ) { let mut __r: <RandomAccessIterator<table28_result_convertible_to_bool_Badge>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } MoveConstructible::move_constructor((&raw mut __tmp_24), __it.bind_rvalue());} } } )).bind_lvalue_const()); __r.as_ptr()} ) . id ) == ( 2 ) ) )
+        assert!(
+            (((*Indirection::indirection(
+                (temporary!(
+                    __tmp_24,
+                    match ((temporary!(__tmp_26 = 2) as *const i32),) {
+                        (__tmp_25,) => {
+                            {
+                                let __it = (temporary!(
+                                    __tmp_27,
+                                    (&raw mut __tmp_27)
+                                        .write(CxxVector::begin((&mut badges).bind_lvalue()))
+                                ))
+                                .bind_parameter_object()
+                                .as_ptr();
+                                let __last = (temporary!(
+                                    __tmp_28,
+                                    (&raw mut __tmp_28)
+                                        .write(CxxVector::end((&mut badges).bind_lvalue()))
+                                ))
+                                .bind_parameter_object()
+                                .as_ptr();
+                                while NotEqualComparable::is_not_equal(
+                                    __it.bind_lvalue_const(),
+                                    __last.bind_lvalue_const(),
+                                ) && !Cpp17EqualityComparable::is_equal(
+                                    Indirection::indirection(__it.bind_lvalue_const()),
+                                    (&(*__tmp_25)).bind_lvalue_const(),
+                                ) {
+                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                }
+                                MoveConstructible::move_constructor(
+                                    (&raw mut __tmp_24),
+                                    __it.bind_rvalue(),
+                                );
+                            }
+                        }
+                    }
+                ))
+                .bind_lvalue_const()
+            )
+            .as_ptr())
+            .id) == (2))
+        )
     };
     {
         temporary!(__tmp_31: RandomAccessIterator<table28_result_convertible_to_bool_Badge> = ZeroInitialization::zero_init());
@@ -427,24 +489,10 @@ pub unsafe fn test_1() {
                                 __it.bind_lvalue_const(),
                                 __last.bind_lvalue_const(),
                             ) && !Cpp17EqualityComparable::is_equal(
-                                {
-                                    let mut __r: <RandomAccessIterator<
-                                        table28_result_convertible_to_bool_Badge,
-                                    > as Indirection>::IndirectionResult =
-                                        ZeroInitialization::zero_init();
-                                    Indirection::indirection(
-                                        &raw mut __r,
-                                        __it.bind_lvalue_const(),
-                                    );
-                                    __r
-                                },
+                                Indirection::indirection(__it.bind_lvalue_const()),
                                 (&(*__tmp_30)).bind_lvalue_const(),
                             ) {
-                                let mut __r: <RandomAccessIterator<
-                                    table28_result_convertible_to_bool_Badge,
-                                > as PrefixIncrement>::PrefixIncrementResult =
-                                    ZeroInitialization::zero_init();
-                                PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
                             MoveConstructible::move_constructor(
                                 (&raw mut __tmp_29),
@@ -553,7 +601,8 @@ pub unsafe fn test_3() {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut table29_member_operator_Version {
-                ({ let mut __r: <RandomAccessIterator<table29_member_operator_Version>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, __first.bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -595,7 +644,53 @@ pub unsafe fn test_3() {
         temporary!(__tmp_37: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         temporary!(__tmp_38: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         temporary!(__tmp_36: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<table29_member_operator_Version>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_36, {let __it = (temporary!(__tmp_37, (&raw mut __tmp_37).write(CxxVector::begin((& mut versions ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_38, (&raw mut __tmp_38).write(CxxVector::end((& mut versions ).bind_lvalue())) )).bind_parameter_object().as_ptr(); CopyConstructible::copy_constructor((&raw mut __tmp_36), __it.bind_lvalue_const()); if NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) { let mut __r: <RandomAccessIterator<table29_member_operator_Version>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) { if LessThanComparable::is_less( { let mut __r: <RandomAccessIterator<table29_member_operator_Version>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&raw mut __tmp_36).bind_lvalue_const()); __r }, { let mut __r: <RandomAccessIterator<table29_member_operator_Version>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, ) { CopyAssignable::copy_assign((&raw mut __tmp_36), __it.bind_lvalue_const()); } let mut __r: <RandomAccessIterator<table29_member_operator_Version>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } }} )).bind_lvalue_const()); __r.as_ptr()} ) . minor ) == ( 1 ) ) )
+        assert!(
+            (((*Indirection::indirection(
+                (temporary!(__tmp_36, {
+                    let __it = (temporary!(
+                        __tmp_37,
+                        (&raw mut __tmp_37).write(CxxVector::begin((&mut versions).bind_lvalue()))
+                    ))
+                    .bind_parameter_object()
+                    .as_ptr();
+                    let __last = (temporary!(
+                        __tmp_38,
+                        (&raw mut __tmp_38).write(CxxVector::end((&mut versions).bind_lvalue()))
+                    ))
+                    .bind_parameter_object()
+                    .as_ptr();
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_36),
+                        __it.bind_lvalue_const(),
+                    );
+                    if NotEqualComparable::is_not_equal(
+                        __it.bind_lvalue_const(),
+                        __last.bind_lvalue_const(),
+                    ) {
+                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                        while NotEqualComparable::is_not_equal(
+                            __it.bind_lvalue_const(),
+                            __last.bind_lvalue_const(),
+                        ) {
+                            if LessThanComparable::is_less(
+                                Indirection::indirection((&raw mut __tmp_36).bind_lvalue_const()),
+                                Indirection::indirection(__it.bind_lvalue_const()),
+                            ) {
+                                CopyAssignable::copy_assign(
+                                    (&raw mut __tmp_36),
+                                    __it.bind_lvalue_const(),
+                                );
+                            }
+                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                        }
+                    }
+                }))
+                .bind_lvalue_const()
+            )
+            .as_ptr())
+            .minor)
+                == (1))
+        )
     };
     let mut downloads: Map<
         table29_member_operator_Version,
@@ -610,7 +705,14 @@ pub unsafe fn test_3() {
     assert!(((downloads.len()) == (2_usize)));
     {
         temporary!(__tmp_39: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <BidirectionalIterator<(table29_member_operator_Version, i32)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_39, (&raw mut __tmp_39).write(downloads .begin()) )).bind_lvalue_const()); __r.as_ptr()} ) .1 ) == ( 3 ) ) )
+        assert!(
+            (((*Indirection::indirection(
+                (temporary!(__tmp_39, (&raw mut __tmp_39).write(downloads.begin())))
+                    .bind_lvalue_const()
+            )
+            .as_ptr())
+            .1) == (3))
+        )
     };
     assert!(((*downloads.subscript(&new_version, || 0_i32)) == (8)));
 }
@@ -888,7 +990,8 @@ pub unsafe fn test_6() {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut table29_result_convertible_to_bool_Priority {
-                ({ let mut __r: <RandomAccessIterator<table29_result_convertible_to_bool_Priority>  as Subscripting<isize>>::SubscriptingResult = ZeroInitialization::zero_init(); Subscripting::subscripting( &raw mut __r, __first.bind_lvalue_const(), (&__i).bind_lvalue_const(), ); __r }).as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -921,7 +1024,54 @@ pub unsafe fn test_6() {
         temporary!(__tmp_55: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_56: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_54: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
-        assert!(( ( ( * {let mut __r: <RandomAccessIterator<table29_result_convertible_to_bool_Priority>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (temporary!(__tmp_54, {let __it = (temporary!(__tmp_55, (&raw mut __tmp_55).write(CxxVector::begin((& mut priorities ).bind_lvalue())) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_56, (&raw mut __tmp_56).write(CxxVector::end((& mut priorities ).bind_lvalue())) )).bind_parameter_object().as_ptr(); CopyConstructible::copy_constructor((&raw mut __tmp_54), __it.bind_lvalue_const()); if NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) { let mut __r: <RandomAccessIterator<table29_result_convertible_to_bool_Priority>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) { if LessThanComparable::is_less( { let mut __r: <RandomAccessIterator<table29_result_convertible_to_bool_Priority>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (&raw mut __tmp_54).bind_lvalue_const()); __r }, { let mut __r: <RandomAccessIterator<table29_result_convertible_to_bool_Priority>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, __it.bind_lvalue_const()); __r }, ) { CopyAssignable::copy_assign((&raw mut __tmp_54), __it.bind_lvalue_const()); } let mut __r: <RandomAccessIterator<table29_result_convertible_to_bool_Priority>  as PrefixIncrement>::PrefixIncrementResult = ZeroInitialization::zero_init(); PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue()); } }} )).bind_lvalue_const()); __r.as_ptr()} ) . level ) == ( 5 ) ) )
+        assert!(
+            (((*Indirection::indirection(
+                (temporary!(__tmp_54, {
+                    let __it = (temporary!(
+                        __tmp_55,
+                        (&raw mut __tmp_55)
+                            .write(CxxVector::begin((&mut priorities).bind_lvalue()))
+                    ))
+                    .bind_parameter_object()
+                    .as_ptr();
+                    let __last = (temporary!(
+                        __tmp_56,
+                        (&raw mut __tmp_56).write(CxxVector::end((&mut priorities).bind_lvalue()))
+                    ))
+                    .bind_parameter_object()
+                    .as_ptr();
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_54),
+                        __it.bind_lvalue_const(),
+                    );
+                    if NotEqualComparable::is_not_equal(
+                        __it.bind_lvalue_const(),
+                        __last.bind_lvalue_const(),
+                    ) {
+                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                        while NotEqualComparable::is_not_equal(
+                            __it.bind_lvalue_const(),
+                            __last.bind_lvalue_const(),
+                        ) {
+                            if LessThanComparable::is_less(
+                                Indirection::indirection((&raw mut __tmp_54).bind_lvalue_const()),
+                                Indirection::indirection(__it.bind_lvalue_const()),
+                            ) {
+                                CopyAssignable::copy_assign(
+                                    (&raw mut __tmp_54),
+                                    __it.bind_lvalue_const(),
+                                );
+                            }
+                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                        }
+                    }
+                }))
+                .bind_lvalue_const()
+            )
+            .as_ptr())
+            .level)
+                == (5))
+        )
     };
 }
 #[repr(C)]

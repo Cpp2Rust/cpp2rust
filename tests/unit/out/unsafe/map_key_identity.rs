@@ -68,13 +68,9 @@ unsafe fn main_0() -> i32 {
     (*a).value = 11;
     object!(a_it, (BidirectionalIterator<(Key, Mapped)>), |a_it| (a_it)
         .write(distinct.find(&distinct_a)));
-    let mut a_value: *mut Mapped = (&mut (*{
-        let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-            ZeroInitialization::zero_init();
-        Indirection::indirection(&raw mut __r, (&mut a_it).bind_lvalue_const());
-        __r.as_ptr()
-    })
-    .1 as *mut Mapped);
+    let mut a_value: *mut Mapped =
+        (&mut (*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()).1
+            as *mut Mapped);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)) == (1))
             as i32))
@@ -127,24 +123,14 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     ok = ((ok as i32)
-        & (((&mut (*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut a_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1 as *mut Mapped)
+        & (((&mut (*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()).1
+            as *mut Mapped)
             == (a_value)) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut a_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1
-        .value)
+        & ((((*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr())
+            .1
+            .value)
             == (11)) as i32))
         != 0;
     ok = ((ok as i32)
@@ -167,7 +153,9 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let entry : *const (Key, Mapped) = & ( * (({let mut __r: <BidirectionalIterator<(Key, Mapped)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut __begin1 ).bind_lvalue_const()); __r}).as_ptr() as *mut (Key, Mapped) ) ) ;
+            let entry: *const (Key, Mapped) =
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (Key, Mapped)));
             if ((distinct_count) == (0_usize)) {
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (1)) && (((*entry).1.value) == (11))) as i32))
@@ -209,13 +197,9 @@ unsafe fn main_0() -> i32 {
         (BidirectionalIterator<(Key, Mapped)>),
         |first_it| (first_it).write(equivalent.find(&equivalent_a))
     );
-    let mut first_value: *mut Mapped = (&mut (*{
-        let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-            ZeroInitialization::zero_init();
-        Indirection::indirection(&raw mut __r, (&mut first_it).bind_lvalue_const());
-        __r.as_ptr()
-    })
-    .1 as *mut Mapped);
+    let mut first_value: *mut Mapped =
+        (&mut (*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1
+            as *mut Mapped);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_equivalent) + (1))) as i32))
@@ -264,25 +248,17 @@ unsafe fn main_0() -> i32 {
                 )) as i32))
                 != 0
         };
-        ok = ((ok as i32) & (((&mut (*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut first_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1 as *mut Mapped)
-            == (first_value)) as i32))
+        ok = ((ok as i32)
+            & (((&mut (*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1
+                as *mut Mapped)
+                == (first_value)) as i32))
             != 0;
-        ok = ((ok as i32) & (((((*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut first_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1
-        .value)
-            == (31))
-            && (((*second).value) == (31))) as i32))
+        ok = ((ok as i32)
+            & (((((*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr())
+                .1
+                .value)
+                == (31))
+                && (((*second).value) == (31))) as i32))
             != 0;
         let mut equivalent_count: usize = 0_usize;
         {
@@ -298,7 +274,9 @@ unsafe fn main_0() -> i32 {
                 (&mut __begin2).bind_lvalue(),
                 (&mut __end2).bind_lvalue_const(),
             ) {
-                let entry : *const (Key, Mapped) = & ( * (({let mut __r: <BidirectionalIterator<(Key, Mapped)>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init(); Indirection::indirection(&raw mut __r, (& mut __begin2 ).bind_lvalue_const()); __r}).as_ptr() as *mut (Key, Mapped) ) ) ;
+                let entry: *const (Key, Mapped) =
+                    &(*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
+                        as *mut (Key, Mapped)));
                 ok = ((ok as i32)
                     & (((((*entry).0.order) == (3)) && (((*entry).1.value) == (31))) as i32))
                     != 0;
@@ -339,24 +317,16 @@ unsafe fn main_0() -> i32 {
                 )) as i32))
                 != 0
         };
-        ok = ((ok as i32) & (((&mut (*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut first_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1 as *mut Mapped)
-            == (first_value)) as i32))
+        ok = ((ok as i32)
+            & (((&mut (*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1
+                as *mut Mapped)
+                == (first_value)) as i32))
             != 0;
-        ok = ((ok as i32) & ((((*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut first_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1
-        .value)
-            == (31)) as i32))
+        ok = ((ok as i32)
+            & ((((*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr())
+                .1
+                .value)
+                == (31)) as i32))
             != 0;
     }
     let matching_a: Key = Key {
@@ -385,13 +355,9 @@ unsafe fn main_0() -> i32 {
         (BidirectionalIterator<(Key, Mapped)>),
         |matched_it| (matched_it).write(matching.find(&matching_a))
     );
-    let mut matched_value: *mut Mapped = (&mut (*{
-        let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-            ZeroInitialization::zero_init();
-        Indirection::indirection(&raw mut __r, (&mut matched_it).bind_lvalue_const());
-        __r.as_ptr()
-    })
-    .1 as *mut Mapped);
+    let mut matched_value: *mut Mapped =
+        (&mut (*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1
+            as *mut Mapped);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_matching) + (1))) as i32))
@@ -418,24 +384,14 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     ok = ((ok as i32)
-        & (((&mut (*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut matched_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1 as *mut Mapped)
+        & (((&mut (*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1
+            as *mut Mapped)
             == (matched_value)) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut matched_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1
-        .value)
+        & ((((*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr())
+            .1
+            .value)
             == (51)) as i32))
         != 0;
     let other: *mut Mapped =
@@ -460,24 +416,14 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     ok = ((ok as i32)
-        & (((&mut (*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut matched_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1 as *mut Mapped)
+        & (((&mut (*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1
+            as *mut Mapped)
             == (matched_value)) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((*{
-            let mut __r: <BidirectionalIterator<(Key, Mapped)> as Indirection>::IndirectionResult =
-                ZeroInitialization::zero_init();
-            Indirection::indirection(&raw mut __r, (&mut matched_it).bind_lvalue_const());
-            __r.as_ptr()
-        })
-        .1
-        .value)
+        & ((((*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr())
+            .1
+            .value)
             == (51)) as i32))
         != 0;
     return if ok { 0 } else { 1 };

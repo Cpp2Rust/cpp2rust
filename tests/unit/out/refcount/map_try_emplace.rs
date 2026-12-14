@@ -157,17 +157,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut ok: bool = ((global_counter_8.with(|rc| *rc.borrow()) == 1)
         && (!(*(*global_hit_10.with(Value::clone).borrow()).1.borrow())))
-        && ((*(*{
-            let __r: Value<
-                <BidirectionalIterator<(Value<i32>, Value<i32>)> as Indirection>::IndirectionResult,
-            > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(
-                __r.as_pointer(),
-                ({ (*global_hit_10.with(Value::clone).borrow()).0.as_pointer() })
-                    .bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
-        }
+        && ((*(*Indirection::indirection(
+            ({ (*global_hit_10.with(Value::clone).borrow()).0.as_pointer() }).bind_lvalue_const(),
+        )
+        .as_pointer()
         .upgrade()
         .deref())
         .1
@@ -311,10 +304,47 @@ fn main_0() -> i32 {
                                                     };
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
-                                                        ( ( ok as i32 ) & ( ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .0.borrow()) == (*key.borrow()) ) ) as i32 ) ) != 0
+                                                        ((ok as i32)
+                                                            & (((*(*Indirection::indirection(
+                                                                ({
+                                                                    (*result.borrow())
+                                                                        .0
+                                                                        .as_pointer()
+                                                                })
+                                                                .bind_lvalue_const(),
+                                                            )
+                                                            .as_pointer()
+                                                            .upgrade()
+                                                            .deref())
+                                                            .0
+                                                            .borrow())
+                                                                == (*key.borrow()))
+                                                                as i32))
+                                                            != 0
                                                     };
                                                     ok = {
-                                                        ( ( ok as i32 ) & ( ( ( (*( * {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<i32>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .upgrade().deref() ) .1.borrow()) == ( if hit { ( 10 + (*key.borrow()) ) } else { ( initial + ( ! ( ( post != 0 ) ) as i32 ) ) } ) ) ) as i32 ) ) != 0
+                                                        ((ok as i32)
+                                                            & (((*(*Indirection::indirection(
+                                                                ({
+                                                                    (*result.borrow())
+                                                                        .0
+                                                                        .as_pointer()
+                                                                })
+                                                                .bind_lvalue_const(),
+                                                            )
+                                                            .as_pointer()
+                                                            .upgrade()
+                                                            .deref())
+                                                            .1
+                                                            .borrow())
+                                                                == (if hit {
+                                                                    (10 + (*key.borrow()))
+                                                                } else {
+                                                                    (initial
+                                                                        + (!(post != 0) as i32))
+                                                                }))
+                                                                as i32))
+                                                            != 0
                                                     };
                                                     ok = {
                                                         ((ok as i32)
@@ -416,7 +446,15 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ( ( ok as i32 ) & ( ( ( ! ( (*(*hit.borrow()) .1.borrow()) ) ) && ( ( {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<Item>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*hit.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 10 ) ) ) as i32 ) ) != 0
+        ((ok as i32)
+            & (((!(*(*hit.borrow()).1.borrow()))
+                && (Indirection::indirection(
+                    ({ (*hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                )
+                .as_pointer()
+                .with(|__s| (*__s.1.borrow()).value)
+                    == 10)) as i32))
+            != 0
     };
     let move_hit: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
@@ -496,7 +534,15 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ( ( ok as i32 ) & ( ( ( (*(*copied.borrow()) .1.borrow()) ) && ( ( {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<Item>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*copied.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 20 ) ) ) as i32 ) ) != 0
+        ((ok as i32)
+            & (((*(*copied.borrow()).1.borrow())
+                && (Indirection::indirection(
+                    ({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                )
+                .as_pointer()
+                .with(|__s| (*__s.1.borrow()).value)
+                    == 20)) as i32))
+            != 0
     };
     (*key.borrow_mut()).prefix_inc();
     let moved: Value<(
@@ -535,7 +581,16 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ( ( ok as i32 ) & ( ( ( ( (*(*moved.borrow()) .1.borrow()) ) && ( ( {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<Item>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*moved.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 20 ) ) ) && ( ( { (*source.borrow()) . value  } == - 1_i32 ) ) ) as i32 ) ) != 0
+        ((ok as i32)
+            & ((((*(*moved.borrow()).1.borrow())
+                && (Indirection::indirection(
+                    ({ (*moved.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                )
+                .as_pointer()
+                .with(|__s| (*__s.1.borrow()).value)
+                    == 20))
+                && ({ (*source.borrow()).value } == -1_i32)) as i32))
+            != 0
     };
     let refs: Value<Map<i32, (Value<i32>, Value<RefItem>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_refs =
@@ -649,7 +704,20 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ( ( ok as i32 ) & ( ( ( ( {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<RefItem>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*ref_hit.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 5 ) ) && ( ( {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<RefItem>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*ref_new.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 7 ) ) ) as i32 ) ) != 0
+        ((ok as i32)
+            & (((Indirection::indirection(
+                ({ (*ref_hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
+            )
+            .as_pointer()
+            .with(|__s| (*__s.1.borrow()).value)
+                == 5)
+                && (Indirection::indirection(
+                    ({ (*ref_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                )
+                .as_pointer()
+                .with(|__s| (*__s.1.borrow()).value)
+                    == 7)) as i32))
+            != 0
     };
     (*key.borrow_mut()) = 0;
     made_1.with(|rc| {
@@ -749,7 +817,14 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ( ( ok as i32 ) & ( ( ( {let __r: Value<<BidirectionalIterator<(Value<i32>, Value<Item>)>  as Indirection>::IndirectionResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Indirection::indirection(__r.as_pointer(), (({ (*temporary_new.borrow()) .0 .as_pointer()  })).bind_lvalue_const()); Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()} .with(|__s| (*__s .1.borrow()) . value ) == 40 ) ) as i32 ) ) != 0
+        ((ok as i32)
+            & ((Indirection::indirection(
+                ({ (*temporary_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
+            )
+            .as_pointer()
+            .with(|__s| (*__s.1.borrow()).value)
+                == 40) as i32))
+            != 0
     };
     printf!(
         b"%d %d %d %d %d\n",

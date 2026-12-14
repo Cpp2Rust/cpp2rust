@@ -77,23 +77,10 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             __it.as_pointer().bind_lvalue_const(),
                             __last.as_pointer().bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
-                            {
-                                let __r: Value<
-                                    <RandomAccessIterator<u32> as Indirection>::IndirectionResult,
-                                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Indirection::indirection(
-                                    __r.as_pointer(),
-                                    __it.as_pointer().bind_lvalue_const(),
-                                );
-                                Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                            },
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                             sigma.offset((i) as isize).clone().bind_lvalue_const(),
                         ) {
-                            let __r: Value<<RandomAccessIterator<u32>  as PrefixIncrement>::PrefixIncrementResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PrefixIncrement::prefix_increment(
-                                __r.as_pointer(),
-                                __it.as_pointer().bind_lvalue(),
-                            );
+                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
                         MoveConstructible::move_constructor(
                             (it.clone()),
@@ -173,28 +160,11 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                s += (({
-                    let __r: Value<<RandomAccessIterator<i32> as Indirection>::IndirectionResult> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection(
-                        __r.as_pointer(),
-                        (it.as_pointer()).bind_lvalue_const(),
-                    );
-                    Rc::try_unwrap(__r).ok().unwrap().into_inner()
-                })
-                .as_pointer()
-                .read());
+                s += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+                    .as_pointer()
+                    .read());
             }
-            {
-                let __r: Value<
-                    <RandomAccessIterator<i32> as PrefixIncrement>::PrefixIncrementResult,
-                > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PrefixIncrement::prefix_increment(
-                    __r.as_pointer(),
-                    (it.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__r).ok().unwrap().into_inner().as_pointer()
-            };
+            PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
         }
     }
     return s;
