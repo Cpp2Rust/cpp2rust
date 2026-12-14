@@ -36,7 +36,10 @@ pub trait LessThanComparable<
         let __r: Value<Self::Result> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::less(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        ConvertibleTo::convert(__v.as_pointer(), RvalueRef::bind(__r.as_pointer()));
+        <Self::Result as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
         __v.as_pointer().read()
     }
 }
@@ -60,7 +63,10 @@ pub trait LessThanComparableUnsafe<
             let mut __r: Self::Result = ZeroInitializationUnsafe::zero_init();
             Self::less(&raw mut __r, a, b);
             let mut __v = false;
-            ConvertibleToUnsafe::convert(&raw mut __v, RvalueRefUnsafe::bind(&raw const __r));
+            <Self::Result as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
             __v
         }
     }
@@ -80,7 +86,10 @@ pub trait Cpp17EqualityComparable<
         let __r: Value<Self::EqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::equal(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        ConvertibleTo::convert(__v.as_pointer(), RvalueRef::bind(__r.as_pointer()));
+        <Self::EqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
         __v.as_pointer().read()
     }
 }
@@ -104,7 +113,10 @@ pub trait Cpp17EqualityComparableUnsafe<
             let mut __r: Self::EqualResult = ZeroInitializationUnsafe::zero_init();
             Self::equal(&raw mut __r, a, b);
             let mut __v = false;
-            ConvertibleToUnsafe::convert(&raw mut __v, RvalueRefUnsafe::bind(&raw const __r));
+            <Self::EqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
             __v
         }
     }
@@ -124,7 +136,10 @@ pub trait NotEqualComparable<
         let __r: Value<Self::NotEqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::not_equal(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        ConvertibleTo::convert(__v.as_pointer(), RvalueRef::bind(__r.as_pointer()));
+        <Self::NotEqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
         __v.as_pointer().read()
     }
 }
@@ -148,7 +163,10 @@ pub trait NotEqualComparableUnsafe<
             let mut __r: Self::NotEqualResult = ZeroInitializationUnsafe::zero_init();
             Self::not_equal(&raw mut __r, a, b);
             let mut __v = false;
-            ConvertibleToUnsafe::convert(&raw mut __v, RvalueRefUnsafe::bind(&raw const __r));
+            <Self::NotEqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
             __v
         }
     }
@@ -882,7 +900,10 @@ pub trait GreaterThanComparable<
         let __r: Value<Self::GreaterResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::greater(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        ConvertibleTo::convert(__v.as_pointer(), RvalueRef::bind(__r.as_pointer()));
+        <Self::GreaterResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
         __v.as_pointer().read()
     }
 }
@@ -906,7 +927,10 @@ pub trait GreaterThanComparableUnsafe<
             let mut __r: Self::GreaterResult = ZeroInitializationUnsafe::zero_init();
             Self::greater(&raw mut __r, a, b);
             let mut __v = false;
-            ConvertibleToUnsafe::convert(&raw mut __v, RvalueRefUnsafe::bind(&raw const __r));
+            <Self::GreaterResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
             __v
         }
     }
@@ -926,7 +950,10 @@ pub trait LessEqualComparable<
         let __r: Value<Self::LessEqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::less_equal(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        ConvertibleTo::convert(__v.as_pointer(), RvalueRef::bind(__r.as_pointer()));
+        <Self::LessEqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
         __v.as_pointer().read()
     }
 }
@@ -950,7 +977,10 @@ pub trait LessEqualComparableUnsafe<
             let mut __r: Self::LessEqualResult = ZeroInitializationUnsafe::zero_init();
             Self::less_equal(&raw mut __r, a, b);
             let mut __v = false;
-            ConvertibleToUnsafe::convert(&raw mut __v, RvalueRefUnsafe::bind(&raw const __r));
+            <Self::LessEqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
             __v
         }
     }
@@ -970,7 +1000,10 @@ pub trait GreaterEqualComparable<
         let __r: Value<Self::GreaterEqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::greater_equal(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        ConvertibleTo::convert(__v.as_pointer(), RvalueRef::bind(__r.as_pointer()));
+        <Self::GreaterEqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
         __v.as_pointer().read()
     }
 }
@@ -994,7 +1027,10 @@ pub trait GreaterEqualComparableUnsafe<
             let mut __r: Self::GreaterEqualResult = ZeroInitializationUnsafe::zero_init();
             Self::greater_equal(&raw mut __r, a, b);
             let mut __v = false;
-            ConvertibleToUnsafe::convert(&raw mut __v, RvalueRefUnsafe::bind(&raw const __r));
+            <Self::GreaterEqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
             __v
         }
     }

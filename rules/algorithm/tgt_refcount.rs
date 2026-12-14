@@ -99,7 +99,7 @@ fn f3<
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
-    ) && !T3::is_equal(
+    ) && !Cpp17EqualityComparable::is_equal(
         {
             let __r: Value<<T1 as Indirection>::IndirectionResult> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -189,7 +189,7 @@ fn f8<
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
-            if T2::is_less(
+            if LessThanComparable::is_less(
                 {
                     let __r: Value<<T1 as Indirection>::IndirectionResult> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -255,7 +255,7 @@ fn f10<
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
-            if !T2::is_equal(
+            if !Cpp17EqualityComparable::is_equal(
                 {
                     let __r: Value<<T1 as Indirection>::IndirectionResult> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));

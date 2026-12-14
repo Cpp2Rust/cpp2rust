@@ -104,7 +104,7 @@ unsafe fn f3<
     let __it = a0.as_ptr();
     let __last = a1.as_ptr();
     while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
-        && !T3::is_equal(
+        && !Cpp17EqualityComparable::is_equal(
             {
                 let mut __r: <T1 as Indirection>::IndirectionResult =
                     ZeroInitialization::zero_init();
@@ -191,7 +191,7 @@ unsafe fn f8<
         PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
         while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
         {
-            if T2::is_less(
+            if LessThanComparable::is_less(
                 {
                     let mut __r: <T1 as Indirection>::IndirectionResult =
                         ZeroInitialization::zero_init();
@@ -237,7 +237,7 @@ unsafe fn f10<
         PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
         while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
         {
-            if !T2::is_equal(
+            if !Cpp17EqualityComparable::is_equal(
                 {
                     let mut __r: <T1 as Indirection>::IndirectionResult =
                         ZeroInitialization::zero_init();
