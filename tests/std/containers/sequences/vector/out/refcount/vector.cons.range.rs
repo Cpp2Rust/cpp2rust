@@ -456,31 +456,6 @@ impl
         let b = b.as_pointer();
         __return.write(({ p10_input_iterators_Input::operator_eq((a).clone(), (b).clone()) }));
     }
-    fn is_equal(
-        a: LvalueRef<Const<p10_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_input_iterators_Input>>,
-    ) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_8: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_8 = Rc::new(RefCell::new(
-                            ({ p10_input_iterators_Input::operator_eq((a).clone(), (b).clone(),) })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_8.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl
     NotEqualComparable<
@@ -498,31 +473,6 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ p10_input_iterators_Input::operator_ne((a).clone(), (b).clone()) }));
-    }
-    fn is_not_equal(
-        a: LvalueRef<Const<p10_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_input_iterators_Input>>,
-    ) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_9: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_9 = Rc::new(RefCell::new(
-                            ({ p10_input_iterators_Input::operator_ne((a).clone(), (b).clone(),) })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_9.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 impl
@@ -544,36 +494,6 @@ impl
             ({ p10_non_trivial_input_iterators_Input::operator_eq((a).clone(), (b).clone()) }),
         );
     }
-    fn is_equal(
-        a: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-    ) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_10: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_10 = Rc::new(RefCell::new(
-                            ({
-                                p10_non_trivial_input_iterators_Input::operator_eq(
-                                    (a).clone(),
-                                    (b).clone(),
-                                )
-                            })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_10.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl
     NotEqualComparable<
@@ -593,36 +513,6 @@ impl
         __return.write(
             ({ p10_non_trivial_input_iterators_Input::operator_ne((a).clone(), (b).clone()) }),
         );
-    }
-    fn is_not_equal(
-        a: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-    ) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_11: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_11 = Rc::new(RefCell::new(
-                            ({
-                                p10_non_trivial_input_iterators_Input::operator_ne(
-                                    (a).clone(),
-                                    (b).clone(),
-                                )
-                            })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_11.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -371,30 +371,5 @@ impl
             weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*a), b),
         ));
     }
-    unsafe fn is_less(
-        a: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-        b: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
-        let b = (b.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
-        {
-            temporary!(__tmp_0: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_0 = libcc2rs::is_lt(
-                            weak_ordering_from_user_operator_Fraction::operator_cmp(
-                                &raw const (*a),
-                                b,
-                            )
-                        )
-                    );
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
-                });
-                __v
-            }
-        }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

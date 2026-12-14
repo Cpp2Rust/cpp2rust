@@ -369,7 +369,7 @@ fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
-                    ) && !<RefInt as Cpp17EqualityComparable<_, _>>::is_equal(
+                    ) && !<RefInt>::is_equal(
                         {
                             let __r: Value<<Ptr<RefInt> as Indirection>::IndirectionResult> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -406,32 +406,6 @@ impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
         let b = b.as_pointer();
         __return.write(({ operator_lt_2({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
     }
-    fn is_less(a: LvalueRef<Const<X>>, b: LvalueRef<Const<X>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_10: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_10 = Rc::new(RefCell::new(
-                            ({
-                                operator_lt_2({ (*a.upgrade().deref()) }, {
-                                    (*b.upgrade().deref())
-                                })
-                            })
-                        ))
-                    );
-                    <i32 as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_10.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>> for Mixed {
     type Result = i32;
@@ -440,28 +414,6 @@ impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>>
         let b = b.as_pointer();
         __return.write(({ Mixed::operator_lt((a).clone(), (b).clone()) }));
     }
-    fn is_less(a: LvalueRef<Const<Mixed>>, b: LvalueRef<Const<Mixed>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_11 = Rc::new(RefCell::new(
-                            ({ Mixed::operator_lt((a).clone(), (b).clone(),) })
-                        ))
-                    );
-                    <i32 as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_11.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Boolish>>> for Boolish {
     type Result = MyBool;
@@ -469,32 +421,6 @@ impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Bool
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_7({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
-    }
-    fn is_less(a: LvalueRef<Const<Boolish>>, b: LvalueRef<Const<Boolish>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_12: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_12 = Rc::new(RefCell::new(
-                            ({
-                                operator_lt_7({ (*a.upgrade().deref()) }, {
-                                    (*b.upgrade().deref())
-                                })
-                            })
-                        ))
-                    );
-                    <MyBool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_12.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>> for RefInt {
@@ -505,20 +431,6 @@ impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>
         __return.write(LvalueRef::bind(
             ({ RefInt::operator_eq((a).clone(), (b).clone()) }),
         ));
-    }
-    fn is_equal(a: LvalueRef<RefInt>, b: LvalueRef<Const<RefInt>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            ({
-                <RefBool as ConvertibleTo<_>>::convert(
-                    __v.as_pointer(),
-                    RvalueRef::bind(({ RefInt::operator_eq((a).clone(), (b).clone()) })),
-                )
-            });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }
     }
 }
 impl ConvertibleTo<bool> for MyBool {

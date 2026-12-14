@@ -127,30 +127,5 @@ impl
         let b = b.as_pointer();
         __return.write(({ p1_erase_records_Item::operator_eq((a).clone(), (b).clone()) }));
     }
-    fn is_equal(
-        a: LvalueRef<Const<p1_erase_records_Item>>,
-        b: LvalueRef<Const<p1_erase_records_Item>>,
-    ) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_0: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(
-                            ({ p1_erase_records_Item::operator_eq((a).clone(), (b).clone(),) })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_0.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 pub fn __cpp2rust_init_globals() {}

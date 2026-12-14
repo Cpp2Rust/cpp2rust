@@ -305,28 +305,6 @@ impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for K
         let b = b.as_pointer();
         __return.write(({ Key::operator_lt((a).clone(), (b).clone()) }));
     }
-    fn is_less(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_20: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_20 = Rc::new(RefCell::new(
-                            ({ Key::operator_lt((a).clone(), (b).clone(),) })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_20.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

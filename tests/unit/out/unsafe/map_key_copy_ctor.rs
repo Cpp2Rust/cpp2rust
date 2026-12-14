@@ -249,21 +249,6 @@ impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for K
         let b = (b.as_ptr() as *const Key);
         __return.write(Key::operator_lt(&raw const (*a), b));
     }
-    unsafe fn is_less(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
-        let a = (a.as_ptr() as *const Key);
-        let b = (b.as_ptr() as *const Key);
-        {
-            temporary!(__tmp_9: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(__tmp_9 = Key::operator_lt(&raw const (*a), b,));
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_9))
-                });
-                __v
-            }
-        }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

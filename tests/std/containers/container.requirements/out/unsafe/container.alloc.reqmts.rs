@@ -405,26 +405,6 @@ impl Cpp17EqualityComparable<Alloc_int_, LvalueRef<Const<Alloc_int_>>, LvalueRef
             }),
         );
     }
-    unsafe fn is_equal(a: LvalueRef<Const<Alloc_int_>>, b: LvalueRef<Const<Alloc_int_>>) -> bool {
-        let a = (a.as_ptr() as *const Alloc_int_);
-        let b = (b.as_ptr() as *const Alloc_int_);
-        {
-            temporary!(__tmp_7: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_7 = ({
-                            let _a: *const Alloc_int_ = a;
-                            operator_eq_3(_a, b)
-                        })
-                    );
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_7))
-                });
-                __v
-            }
-        }
-    }
 }
 impl
     Cpp17EqualityComparable<
@@ -448,29 +428,6 @@ impl
             }),
         );
     }
-    unsafe fn is_equal(
-        a: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-        b: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
-        let b = (b.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
-        {
-            temporary!(__tmp_8: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_8 = ({
-                            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_  = a ;
-                            operator_eq_10(_arg0, b)
-                        })
-                    );
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_8))
-                });
-                __v
-            }
-        }
-    }
 }
 impl
     Cpp17EqualityComparable<
@@ -493,30 +450,6 @@ impl
                 operator_eq_13(_arg0, b)
             }),
         );
-    }
-    unsafe fn is_equal(
-        a: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-        b: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
-        let b = (b.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
-        {
-            temporary!(__tmp_9: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_9 = ({
-                            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ =
-                                a;
-                            operator_eq_13(_arg0, b)
-                        })
-                    );
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_9))
-                });
-                __v
-            }
-        }
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

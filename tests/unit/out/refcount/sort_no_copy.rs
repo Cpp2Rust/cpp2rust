@@ -699,7 +699,7 @@ fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
-                ) && !<Bag as Cpp17EqualityComparable<_, _>>::is_equal(
+                ) && !<Bag>::is_equal(
                     {
                         let __r: Value<
                             <RandomAccessIterator<Bag> as Indirection>::IndirectionResult,
@@ -783,7 +783,7 @@ fn main_0() -> i32 {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) {
-                        if <Bag as LessThanComparable<_, _, _>>::is_less(
+                        if <Bag>::is_less(
                             {
                                 let __r: Value<
                                     <RandomAccessIterator<Bag> as Indirection>::IndirectionResult,
@@ -1079,27 +1079,6 @@ impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Trac
         let b = b.as_pointer();
         __return.write(({ operator_lt_1((a).clone(), (b).clone()) }));
     }
-    fn is_less(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_35: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_35 =
-                            Rc::new(RefCell::new(({ operator_lt_1((a).clone(), (b).clone(),) })))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_35.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for Bag {
     type Result = bool;
@@ -1107,27 +1086,6 @@ impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for B
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_4((a).clone(), (b).clone()) }));
-    }
-    fn is_less(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_36: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_36 =
-                            Rc::new(RefCell::new(({ operator_lt_4((a).clone(), (b).clone(),) })))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_36.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag {
@@ -1137,27 +1095,6 @@ impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag
         let b = b.as_pointer();
         __return.write(({ operator_eq_5((a).clone(), (b).clone()) }));
     }
-    fn is_equal(a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_37: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_37 =
-                            Rc::new(RefCell::new(({ operator_eq_5((a).clone(), (b).clone(),) })))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_37.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl LessThanComparable<Bag, LvalueRef<Bag>, LvalueRef<Bag>> for Bag {
     type Result = bool;
@@ -1165,27 +1102,6 @@ impl LessThanComparable<Bag, LvalueRef<Bag>, LvalueRef<Bag>> for Bag {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_4((a).clone(), (b).clone()) }));
-    }
-    fn is_less(a: LvalueRef<Bag>, b: LvalueRef<Bag>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_38: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_38 =
-                            Rc::new(RefCell::new(({ operator_lt_4((a).clone(), (b).clone(),) })))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_38.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 impl LessThanComparable<MoveOnly, LvalueRef<Const<MoveOnly>>, LvalueRef<Const<MoveOnly>>>
@@ -1196,27 +1112,6 @@ impl LessThanComparable<MoveOnly, LvalueRef<Const<MoveOnly>>, LvalueRef<Const<Mo
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_3((a).clone(), (b).clone()) }));
-    }
-    fn is_less(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_39: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_39 =
-                            Rc::new(RefCell::new(({ operator_lt_3((a).clone(), (b).clone(),) })))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_39.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn __cpp2rust_init_globals() {

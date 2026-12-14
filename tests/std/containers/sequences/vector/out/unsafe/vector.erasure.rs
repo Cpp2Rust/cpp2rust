@@ -115,23 +115,5 @@ impl
         let b = (b.as_ptr() as *const p1_erase_records_Item);
         __return.write(p1_erase_records_Item::operator_eq(&raw const (*a), b));
     }
-    unsafe fn is_equal(
-        a: LvalueRef<Const<p1_erase_records_Item>>,
-        b: LvalueRef<Const<p1_erase_records_Item>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p1_erase_records_Item);
-        let b = (b.as_ptr() as *const p1_erase_records_Item);
-        {
-            temporary!(__tmp_0: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(__tmp_0 = p1_erase_records_Item::operator_eq(&raw const (*a), b,));
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
-                });
-                __v
-            }
-        }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

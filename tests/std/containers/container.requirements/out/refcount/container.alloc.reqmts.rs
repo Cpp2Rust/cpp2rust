@@ -453,27 +453,6 @@ impl Cpp17EqualityComparable<Alloc_int_, LvalueRef<Const<Alloc_int_>>, LvalueRef
         let b = b.as_pointer();
         __return.write(({ operator_eq_3((a).clone(), (b).clone()) }));
     }
-    fn is_equal(a: LvalueRef<Const<Alloc_int_>>, b: LvalueRef<Const<Alloc_int_>>) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_7: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_7 =
-                            Rc::new(RefCell::new(({ operator_eq_3((a).clone(), (b).clone(),) })))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_7.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl
     Cpp17EqualityComparable<
@@ -492,31 +471,6 @@ impl
         let b = b.as_pointer();
         __return.write(({ operator_eq_10((a).clone(), (b).clone()) }));
     }
-    fn is_equal(
-        a: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-        b: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-    ) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_8: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_8 = Rc::new(RefCell::new(
-                            ({ operator_eq_10((a).clone(), (b).clone(),) })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_8.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
 }
 impl
     Cpp17EqualityComparable<
@@ -534,31 +488,6 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_13((a).clone(), (b).clone()) }));
-    }
-    fn is_equal(
-        a: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-        b: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-    ) -> bool {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        {
-            temporary!(__tmp_9: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({
-                    temporary!(
-                        __tmp_9 = Rc::new(RefCell::new(
-                            ({ operator_eq_13((a).clone(), (b).clone(),) })
-                        ))
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        __v.as_pointer(),
-                        RvalueRef::bind(__tmp_9.as_pointer()),
-                    )
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn __cpp2rust_init_globals() {

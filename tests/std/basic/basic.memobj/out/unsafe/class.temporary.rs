@@ -2429,29 +2429,6 @@ impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Trac
             }),
         );
     }
-    unsafe fn is_less(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
-        let a = (a.as_ptr() as *const Tracked);
-        let b = (b.as_ptr() as *const Tracked);
-        {
-            temporary!(__tmp_132: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_132 = ({
-                            let _left: *const Tracked = a;
-                            operator_lt_5(_left, b)
-                        })
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_132),
-                    )
-                });
-                __v
-            }
-        }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const destroyed_0);

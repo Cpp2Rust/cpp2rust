@@ -441,7 +441,7 @@ unsafe fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
-                    ) && !<RefInt as Cpp17EqualityComparable<_, _>>::is_equal(
+                    ) && !<RefInt>::is_equal(
                         {
                             let mut __r: <*mut RefInt as Indirection>::IndirectionResult =
                                 ZeroInitialization::zero_init();
@@ -474,26 +474,6 @@ impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
             }),
         );
     }
-    unsafe fn is_less(a: LvalueRef<Const<X>>, b: LvalueRef<Const<X>>) -> bool {
-        let a = (a.as_ptr() as *const X);
-        let b = (b.as_ptr() as *const X);
-        {
-            temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_10 = ({
-                            let _a: X = (*a);
-                            operator_lt_2(_a, (*b))
-                        })
-                    );
-                    <i32 as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_10))
-                });
-                __v
-            }
-        }
-    }
 }
 impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>> for Mixed {
     type Result = i32;
@@ -501,21 +481,6 @@ impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>>
         let a = (a.as_ptr() as *const Mixed);
         let b = (b.as_ptr() as *const Mixed);
         __return.write(Mixed::operator_lt(&raw const (*a), b));
-    }
-    unsafe fn is_less(a: LvalueRef<Const<Mixed>>, b: LvalueRef<Const<Mixed>>) -> bool {
-        let a = (a.as_ptr() as *const Mixed);
-        let b = (b.as_ptr() as *const Mixed);
-        {
-            temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(__tmp_11 = Mixed::operator_lt(&raw const (*a), b,));
-                    <i32 as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_11))
-                });
-                __v
-            }
-        }
     }
 }
 impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Boolish>>> for Boolish {
@@ -534,29 +499,6 @@ impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Bool
             }),
         );
     }
-    unsafe fn is_less(a: LvalueRef<Const<Boolish>>, b: LvalueRef<Const<Boolish>>) -> bool {
-        let a = (a.as_ptr() as *const Boolish);
-        let b = (b.as_ptr() as *const Boolish);
-        {
-            temporary!(__tmp_12: MyBool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_12 = ({
-                            let _a: Boolish = (*a);
-                            operator_lt_7(_a, (*b))
-                        })
-                    );
-                    <MyBool as ConvertibleTo<_>>::convert(
-                        &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_12),
-                    )
-                });
-                __v
-            }
-        }
-    }
 }
 impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>> for RefInt {
     type EqualResult = LvalueRef<RefBool>;
@@ -570,18 +512,6 @@ impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>
         __return.write(LvalueRef::bind(
             &mut (*RefInt::operator_eq(&raw const (*a), b)),
         ));
-    }
-    unsafe fn is_equal(a: LvalueRef<RefInt>, b: LvalueRef<Const<RefInt>>) -> bool {
-        let a = (a.as_ptr() as *mut RefInt);
-        let b = (b.as_ptr() as *const RefInt);
-        {
-            let mut __v: bool = ZeroInitialization::zero_init();
-            <RefBool as ConvertibleTo<_>>::convert(
-                &raw mut __v,
-                RvalueRef::bind(&mut (*RefInt::operator_eq(&raw const (*a), b))),
-            );
-            __v
-        }
     }
 }
 impl ConvertibleTo<bool> for MyBool {

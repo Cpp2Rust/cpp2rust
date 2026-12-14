@@ -424,26 +424,6 @@ impl
         let b = (b.as_ptr() as *const p10_input_iterators_Input);
         __return.write(p10_input_iterators_Input::operator_eq(&raw const (*a), b));
     }
-    unsafe fn is_equal(
-        a: LvalueRef<Const<p10_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_input_iterators_Input>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p10_input_iterators_Input);
-        let b = (b.as_ptr() as *const p10_input_iterators_Input);
-        {
-            temporary!(__tmp_8: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_8 = p10_input_iterators_Input::operator_eq(&raw const (*a), b,)
-                    );
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_8))
-                });
-                __v
-            }
-        }
-    }
 }
 impl
     NotEqualComparable<
@@ -461,26 +441,6 @@ impl
         let a = (a.as_ptr() as *const p10_input_iterators_Input);
         let b = (b.as_ptr() as *const p10_input_iterators_Input);
         __return.write(p10_input_iterators_Input::operator_ne(&raw const (*a), b));
-    }
-    unsafe fn is_not_equal(
-        a: LvalueRef<Const<p10_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_input_iterators_Input>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p10_input_iterators_Input);
-        let b = (b.as_ptr() as *const p10_input_iterators_Input);
-        {
-            temporary!(__tmp_9: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_9 = p10_input_iterators_Input::operator_ne(&raw const (*a), b,)
-                    );
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_9))
-                });
-                __v
-            }
-        }
     }
 }
 impl
@@ -503,30 +463,6 @@ impl
             b,
         ));
     }
-    unsafe fn is_equal(
-        a: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p10_non_trivial_input_iterators_Input);
-        let b = (b.as_ptr() as *const p10_non_trivial_input_iterators_Input);
-        {
-            temporary!(__tmp_10: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_10 =
-                            p10_non_trivial_input_iterators_Input::operator_eq(&raw const (*a), b,)
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_10),
-                    )
-                });
-                __v
-            }
-        }
-    }
 }
 impl
     NotEqualComparable<
@@ -547,30 +483,6 @@ impl
             &raw const (*a),
             b,
         ));
-    }
-    unsafe fn is_not_equal(
-        a: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-        b: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const p10_non_trivial_input_iterators_Input);
-        let b = (b.as_ptr() as *const p10_non_trivial_input_iterators_Input);
-        {
-            temporary!(__tmp_11: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(
-                        __tmp_11 =
-                            p10_non_trivial_input_iterators_Input::operator_ne(&raw const (*a), b,)
-                    );
-                    <bool as ConvertibleTo<_>>::convert(
-                        &raw mut __v,
-                        RvalueRef::bind(&mut __tmp_11),
-                    )
-                });
-                __v
-            }
-        }
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -197,23 +197,5 @@ impl
         let b = (b.as_ptr() as *const ordering_Key);
         __return.write(ordering_Key::operator_lt(&raw const (*a), b));
     }
-    unsafe fn is_less(
-        a: LvalueRef<Const<ordering_Key>>,
-        b: LvalueRef<Const<ordering_Key>>,
-    ) -> bool {
-        let a = (a.as_ptr() as *const ordering_Key);
-        let b = (b.as_ptr() as *const ordering_Key);
-        {
-            temporary!(__tmp_0: bool = ZeroInitialization::zero_init());
-            {
-                let mut __v: bool = ZeroInitialization::zero_init();
-                ({
-                    temporary!(__tmp_0 = ordering_Key::operator_lt(&raw const (*a), b,));
-                    <bool as ConvertibleTo<_>>::convert(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
-                });
-                __v
-            }
-        }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

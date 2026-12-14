@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
-                ) && !<i32 as Cpp17EqualityComparable<_, _>>::is_equal(
+                ) && !<i32>::is_equal(
                     {
                         let mut __r: <RandomAccessIterator<i32> as Indirection>::IndirectionResult =
                             ZeroInitialization::zero_init();
