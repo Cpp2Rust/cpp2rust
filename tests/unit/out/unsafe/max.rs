@@ -142,7 +142,7 @@ unsafe fn main_0() -> i32 {
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    if <i32>::is_less(
+                    if LessThanComparable::is_less(
                         {
                             let mut __r: <*mut i32 as Indirection>::IndirectionResult =
                                 ZeroInitialization::zero_init();

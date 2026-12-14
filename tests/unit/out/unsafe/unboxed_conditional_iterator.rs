@@ -74,7 +74,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                         while NotEqualComparable::is_not_equal(
                             __it.bind_lvalue_const(),
                             __last.bind_lvalue_const(),
-                        ) && !<u32>::is_equal(
+                        ) && !Cpp17EqualityComparable::is_equal(
                             {
                                 let mut __r: <RandomAccessIterator<u32>  as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
                                 Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());

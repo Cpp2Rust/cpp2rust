@@ -76,7 +76,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         while NotEqualComparable::is_not_equal(
                             __it.as_pointer().bind_lvalue_const(),
                             __last.as_pointer().bind_lvalue_const(),
-                        ) && !<u32>::is_equal(
+                        ) && !Cpp17EqualityComparable::is_equal(
                             {
                                 let __r: Value<
                                     <RandomAccessIterator<u32> as Indirection>::IndirectionResult,

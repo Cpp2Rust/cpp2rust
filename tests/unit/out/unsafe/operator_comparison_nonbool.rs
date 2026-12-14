@@ -441,7 +441,7 @@ unsafe fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
-                    ) && !<RefInt>::is_equal(
+                    ) && !Cpp17EqualityComparable::is_equal(
                         {
                             let mut __r: <*mut RefInt as Indirection>::IndirectionResult =
                                 ZeroInitialization::zero_init();

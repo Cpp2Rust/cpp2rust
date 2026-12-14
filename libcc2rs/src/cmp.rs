@@ -133,7 +133,8 @@ pub trait NotEqualComparable<
     fn not_equal(__return: Ptr<Self::NotEqualResult>, a: L, b: R);
 
     fn is_not_equal(a: L, b: R) -> bool {
-        let __r: Value<Self::NotEqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __r: Value<Self::NotEqualResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::not_equal(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
         <Self::NotEqualResult as ConvertibleTo<bool>>::convert(
@@ -897,7 +898,8 @@ pub trait GreaterThanComparable<
     fn greater(__return: Ptr<Self::GreaterResult>, a: L, b: R);
 
     fn is_greater(a: L, b: R) -> bool {
-        let __r: Value<Self::GreaterResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __r: Value<Self::GreaterResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::greater(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
         <Self::GreaterResult as ConvertibleTo<bool>>::convert(
@@ -947,7 +949,8 @@ pub trait LessEqualComparable<
     fn less_equal(__return: Ptr<Self::LessEqualResult>, a: L, b: R);
 
     fn is_less_equal(a: L, b: R) -> bool {
-        let __r: Value<Self::LessEqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __r: Value<Self::LessEqualResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::less_equal(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
         <Self::LessEqualResult as ConvertibleTo<bool>>::convert(
@@ -997,7 +1000,8 @@ pub trait GreaterEqualComparable<
     fn greater_equal(__return: Ptr<Self::GreaterEqualResult>, a: L, b: R);
 
     fn is_greater_equal(a: L, b: R) -> bool {
-        let __r: Value<Self::GreaterEqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __r: Value<Self::GreaterEqualResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Self::greater_equal(__r.as_pointer(), a, b);
         let __v: Value<bool> = Rc::new(RefCell::new(false));
         <Self::GreaterEqualResult as ConvertibleTo<bool>>::convert(

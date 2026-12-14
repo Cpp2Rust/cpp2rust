@@ -699,7 +699,7 @@ fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
-                ) && !<Bag>::is_equal(
+                ) && !Cpp17EqualityComparable::is_equal(
                     {
                         let __r: Value<
                             <RandomAccessIterator<Bag> as Indirection>::IndirectionResult,
@@ -783,7 +783,7 @@ fn main_0() -> i32 {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) {
-                        if <Bag>::is_less(
+                        if LessThanComparable::is_less(
                             {
                                 let __r: Value<
                                     <RandomAccessIterator<Bag> as Indirection>::IndirectionResult,

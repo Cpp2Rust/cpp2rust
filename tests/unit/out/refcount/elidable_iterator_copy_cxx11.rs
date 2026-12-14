@@ -41,7 +41,7 @@ fn main_0() -> i32 {
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
-                ) && !<i32>::is_equal(
+                ) && !Cpp17EqualityComparable::is_equal(
                     {
                         let __r: Value<
                             <RandomAccessIterator<i32> as Indirection>::IndirectionResult,

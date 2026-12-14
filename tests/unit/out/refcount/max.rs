@@ -151,7 +151,7 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    if <i32>::is_less(
+                    if LessThanComparable::is_less(
                         {
                             let __r: Value<<Ptr<i32> as Indirection>::IndirectionResult> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));

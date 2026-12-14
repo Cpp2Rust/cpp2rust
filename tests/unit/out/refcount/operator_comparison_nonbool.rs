@@ -369,7 +369,7 @@ fn main_0() -> i32 {
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
-                    ) && !<RefInt>::is_equal(
+                    ) && !Cpp17EqualityComparable::is_equal(
                         {
                             let __r: Value<<Ptr<RefInt> as Indirection>::IndirectionResult> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
