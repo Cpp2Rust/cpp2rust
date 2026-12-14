@@ -198,8 +198,7 @@ namespace UnaryPlus {
 template <class Self, class L = const Self &>
 using UnaryPlusResult = decltype(+static_cast<L (*)()>(nullptr)());
 
-template <class Self, class L = const Self &>
-void unary_plus(L a) {
+template <class Self, class L = const Self &> void unary_plus(L a) {
   UnaryPlusResult<Self, L> t = +a;
 }
 } // namespace UnaryPlus
@@ -209,8 +208,7 @@ namespace UnaryMinus {
 template <class Self, class L = const Self &>
 using UnaryMinusResult = decltype(-static_cast<L (*)()>(nullptr)());
 
-template <class Self, class L = const Self &>
-void unary_minus(L a) {
+template <class Self, class L = const Self &> void unary_minus(L a) {
   UnaryMinusResult<Self, L> t = -a;
 }
 } // namespace UnaryMinus
@@ -220,8 +218,7 @@ namespace BitwiseNot {
 template <class Self, class L = const Self &>
 using BitwiseNotResult = decltype(~static_cast<L (*)()>(nullptr)());
 
-template <class Self, class L = const Self &>
-void bitwise_not(L a) {
+template <class Self, class L = const Self &> void bitwise_not(L a) {
   BitwiseNotResult<Self, L> t = ~a;
 }
 } // namespace BitwiseNot
@@ -253,8 +250,7 @@ namespace PostfixIncrement {
 template <class Self, class L = Self &>
 using PostfixIncrementResult = decltype(static_cast<L (*)()>(nullptr)()++);
 
-template <class Self, class L = Self &>
-void postfix_increment(L a) {
+template <class Self, class L = Self &> void postfix_increment(L a) {
   PostfixIncrementResult<Self, L> t = a++;
 }
 } // namespace PostfixIncrement
@@ -275,8 +271,7 @@ namespace PostfixDecrement {
 template <class Self, class L = Self &>
 using PostfixDecrementResult = decltype(static_cast<L (*)()>(nullptr)()--);
 
-template <class Self, class L = Self &>
-void postfix_decrement(L a) {
+template <class Self, class L = Self &> void postfix_decrement(L a) {
   PostfixDecrementResult<Self, L> t = a--;
 }
 } // namespace PostfixDecrement
