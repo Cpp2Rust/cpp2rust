@@ -41,8 +41,9 @@ pub unsafe fn typed_0() {
     assert!(((p) == (q)));
     assert!(((&mut w.arr[(1) as usize] as *mut S) < (q)));
     assert!(
-        ((((q as usize - (&mut w.arr[(0) as usize] as *mut S) as usize)
-            / ::std::mem::size_of::<S>()) as i64)
+        ((((q as ::std::primitive::isize)
+            .wrapping_sub((&mut w.arr[(0) as usize] as *mut S) as ::std::primitive::isize)
+            / ::std::mem::size_of::<S>() as ::std::primitive::isize) as i64)
             == (2_i64))
     );
     let mut v: i32 = 0;
@@ -60,7 +61,9 @@ pub unsafe fn typed_0() {
     assert!(((&mut ptrs[(1) as usize] as *mut *mut i32) < (f)));
     assert!(((f) < (&mut ptrs[(3) as usize] as *mut *mut i32)));
     assert!(
-        ((((f as usize - ptrs.as_mut_ptr() as usize) / ::std::mem::size_of::<*mut i32>()) as i64)
+        ((((f as ::std::primitive::isize)
+            .wrapping_sub(ptrs.as_mut_ptr() as ::std::primitive::isize)
+            / ::std::mem::size_of::<*mut i32>() as ::std::primitive::isize) as i64)
             == (2_i64))
     );
     let mut s: P = <P>::default();

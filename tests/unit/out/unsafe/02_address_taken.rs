@@ -21,7 +21,8 @@ unsafe fn main_0() -> i32 {
     (*(*b_ptr_ptr)) = 4;
     (*b_ptr) = (*(*b_ptr_ptr));
     let mut offset: usize =
-        ((((b_ptr as usize - b_ptr as usize) / ::std::mem::size_of::<i32>()) as i64) as usize);
+        ((((b_ptr as ::std::primitive::isize).wrapping_sub(b_ptr as ::std::primitive::isize)
+            / ::std::mem::size_of::<i32>() as ::std::primitive::isize) as i64) as usize);
     assert!(((b) == (4)));
     return 0;
 }

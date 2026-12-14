@@ -151,9 +151,11 @@ unsafe fn main_0() -> i32 {
             && ((rows[(1) as usize][(1) as usize]) == (8))
     );
     assert!(
-        (((((&mut rows[(1) as usize][(2) as usize] as *mut i32) as usize
-            - (&mut rows[(1) as usize][(0) as usize] as *mut i32) as usize)
-            / ::std::mem::size_of::<i32>()) as i64)
+        (((((&mut rows[(1) as usize][(2) as usize] as *mut i32) as ::std::primitive::isize)
+            .wrapping_sub(
+                (&mut rows[(1) as usize][(0) as usize] as *mut i32) as ::std::primitive::isize
+            )
+            / ::std::mem::size_of::<i32>() as ::std::primitive::isize) as i64)
             == (2_i64))
     );
     let mut key: [i32; 4] = [0, 4, 5, 6];

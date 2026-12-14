@@ -679,8 +679,9 @@ unsafe fn main_0() -> i32 {
     let mut sizes_end: *const usize =
         (sizes.as_ptr().add(sizes.len()) as *const u64).cast::<usize>();
     assert!(
-        ((((sizes_end as usize - sizes.as_ptr() as usize) / ::std::mem::size_of::<usize>())
-            as i64)
+        ((((sizes_end as ::std::primitive::isize)
+            .wrapping_sub(sizes.as_ptr() as ::std::primitive::isize)
+            / ::std::mem::size_of::<usize>() as ::std::primitive::isize) as i64)
             == (4_i64))
     );
     assert!(((*(sizes_end.offset(-((1) as isize)))) == (4_usize)));

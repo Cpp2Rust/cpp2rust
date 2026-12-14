@@ -15,8 +15,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut rows: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
-    return ((((rows[(1) as usize].as_mut_ptr() as usize
-        - ((&mut rows[(0) as usize][(0) as usize] as *mut i32).offset((2) as isize)) as usize)
-        / ::std::mem::size_of::<i32>()) as i64) as i32);
+    return ((((rows[(1) as usize].as_mut_ptr() as ::std::primitive::isize).wrapping_sub(
+        ((&mut rows[(0) as usize][(0) as usize] as *mut i32).offset((2) as isize))
+            as ::std::primitive::isize,
+    ) / ::std::mem::size_of::<i32>() as ::std::primitive::isize) as i64) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}
