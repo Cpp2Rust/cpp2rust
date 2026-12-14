@@ -68,8 +68,10 @@ fn main_0() -> i32 {
     ({ run_1((heap).clone()) });
     {
         let __p = heap;
-        Destructible::destroy(__p.clone());
-        __p.delete();
+        if !__p.is_null() {
+            Destructible::destroy(__p.clone());
+            __p.delete();
+        }
     };
     return 0;
 }
