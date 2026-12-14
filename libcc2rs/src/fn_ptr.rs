@@ -504,12 +504,10 @@ crate::operators!(
     is_greater = |a, b| a.with(|a| b.with(|b| a.address() > b.address())),
     is_less_equal = |a, b| a.with(|a| b.with(|b| a.address() <= b.address())),
     is_greater_equal = |a, b| a.with(|a| b.with(|b| a.address() >= b.address())),
-    three_way = |__return, a, b| -> crate::StrongOrdering {
-        __return.write(a.with(|a| {
-            b.with(|b| crate::StrongOrdering::from(a.address().cmp(&b.address())))
-        }))
+    three_way = |a, b| -> crate::StrongOrdering {
+        a.with(|a| b.with(|b| crate::StrongOrdering::from(a.address().cmp(&b.address()))))
     },
-    logical_not = |__return, a| -> bool { __return.write(a.with(FnPtr::is_null)) },
+    logical_not = |a| -> bool { a.with(FnPtr::is_null) },
 );
 
 crate::operators_unsafe!(
@@ -518,10 +516,10 @@ crate::operators_unsafe!(
     is_greater = |a, b| unsafe { (*a).address() > (*b).address() },
     is_less_equal = |a, b| unsafe { (*a).address() <= (*b).address() },
     is_greater_equal = |a, b| unsafe { (*a).address() >= (*b).address() },
-    three_way = |__return, a, b| -> crate::StrongOrdering {
-        unsafe { __return.write(crate::StrongOrdering::from((*a).address().cmp(&(*b).address()))) }
+    three_way = |a, b| -> crate::StrongOrdering {
+        unsafe { crate::StrongOrdering::from((*a).address().cmp(&(*b).address())) }
     },
-    logical_not = |__return, a| -> bool { unsafe { __return.write((*a).is_null()) } },
+    logical_not = |a| -> bool { unsafe { (*a).is_null() } },
 );
 
 impl<T: FnSig> crate::Cpp17EqualityComparable for FnPtr<T> {

@@ -22,6 +22,20 @@ macro_rules! unary_operator {
     ($($name:ident, $name_unsafe:ident, $method:ident, $result:ident, $this:ident, $kind:ident;)*) => {$(
         unary_operator!(@trait $kind $name, $name_unsafe, $method, $result, $this);
     )*};
+    (@trait direct $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $this:ident) => {
+        pub trait $name<L: RemoveCvref<Type = Self> = operand!($this Self)>: ByteRepr + Sized {
+            type $result;
+
+            fn $method(this: L) -> Self::$result;
+        }
+
+        pub trait $name_unsafe<L: RemoveCvref<Type = Self> = operand_unsafe!($this Self)>:
+            ZeroInitializationUnsafe + Sized {
+            type $result;
+
+            unsafe fn $method(this: L) -> Self::$result;
+        }
+    };
     (@trait slot $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $this:ident) => {
         pub trait $name<L: RemoveCvref<Type = Self> = operand!($this Self)>: ByteRepr + Sized {
             type $result: ByteRepr;
@@ -39,17 +53,17 @@ macro_rules! unary_operator {
 }
 
 unary_operator!(
-    Indirection, IndirectionUnsafe, indirection, IndirectionResult, const, slot;
+    Indirection, IndirectionUnsafe, indirection, IndirectionResult, const, direct;
     ClassMemberAccess, ClassMemberAccessUnsafe, class_member_access, ClassMemberAccessResult, const,
-        slot;
-    AddressOf, AddressOfUnsafe, address_of, AddressOfResult, const, slot;
+        direct;
+    AddressOf, AddressOfUnsafe, address_of, AddressOfResult, const, direct;
     UnaryPlus, UnaryPlusUnsafe, unary_plus, UnaryPlusResult, const, slot;
     UnaryMinus, UnaryMinusUnsafe, unary_minus, UnaryMinusResult, const, slot;
     BitwiseNot, BitwiseNotUnsafe, bitwise_not, BitwiseNotResult, const, slot;
-    LogicalNot, LogicalNotUnsafe, logical_not, LogicalNotResult, const, slot;
-    PrefixIncrement, PrefixIncrementUnsafe, prefix_increment, PrefixIncrementResult, mut, slot;
+    LogicalNot, LogicalNotUnsafe, logical_not, LogicalNotResult, const, direct;
+    PrefixIncrement, PrefixIncrementUnsafe, prefix_increment, PrefixIncrementResult, mut, direct;
     PostfixIncrement, PostfixIncrementUnsafe, postfix_increment, PostfixIncrementResult, mut, slot;
-    PrefixDecrement, PrefixDecrementUnsafe, prefix_decrement, PrefixDecrementResult, mut, slot;
+    PrefixDecrement, PrefixDecrementUnsafe, prefix_decrement, PrefixDecrementResult, mut, direct;
     PostfixDecrement, PostfixDecrementUnsafe, postfix_decrement, PostfixDecrementResult, mut, slot;
 );
 
@@ -59,6 +73,29 @@ macro_rules! binary_operator {
     ($($name:ident, $name_unsafe:ident, $method:ident, $result:ident, $lhs:ident, $kind:ident;)*) => {$(
         binary_operator!(@trait $kind $name, $name_unsafe, $method, $result, $lhs);
     )*};
+    (@trait direct $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $lhs:ident) => {
+        pub trait $name<
+            U: ByteRepr = Self,
+            L: RemoveCvref<Type = Self> = operand!($lhs Self),
+            R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+        >: ByteRepr + Sized
+        {
+            type $result;
+
+            fn $method(lhs: L, rhs: R) -> Self::$result;
+        }
+
+        pub trait $name_unsafe<
+            U: ZeroInitializationUnsafe = Self,
+            L: RemoveCvref<Type = Self> = operand_unsafe!($lhs Self),
+            R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+        >: ZeroInitializationUnsafe + Sized
+        {
+            type $result;
+
+            unsafe fn $method(lhs: L, rhs: R) -> Self::$result;
+        }
+    };
     (@trait slot $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $lhs:ident) => {
         pub trait $name<
             U: ByteRepr = Self,
@@ -95,32 +132,32 @@ binary_operator!(
     BitwiseAnd, BitwiseAndUnsafe, bitwise_and, BitwiseAndResult, const, slot;
     BitwiseXor, BitwiseXorUnsafe, bitwise_xor, BitwiseXorResult, const, slot;
     BitwiseOr, BitwiseOrUnsafe, bitwise_or, BitwiseOrResult, const, slot;
-    LogicalAnd, LogicalAndUnsafe, logical_and, LogicalAndResult, const, slot;
-    LogicalOr, LogicalOrUnsafe, logical_or, LogicalOrResult, const, slot;
-    Comma, CommaUnsafe, comma, CommaResult, const, slot;
+    LogicalAnd, LogicalAndUnsafe, logical_and, LogicalAndResult, const, direct;
+    LogicalOr, LogicalOrUnsafe, logical_or, LogicalOrResult, const, direct;
+    Comma, CommaUnsafe, comma, CommaResult, const, direct;
     PointerToMember, PointerToMemberUnsafe, pointer_to_member, PointerToMemberResult, const,
-        slot;
-    Subscripting, SubscriptingUnsafe, subscripting, SubscriptingResult, const, slot;
+        direct;
+    Subscripting, SubscriptingUnsafe, subscripting, SubscriptingResult, const, direct;
     MultiplicationAssignment, MultiplicationAssignmentUnsafe, multiplication_assignment,
-        MultiplicationAssignmentResult, mut, slot;
+        MultiplicationAssignmentResult, mut, direct;
     DivisionAssignment, DivisionAssignmentUnsafe, division_assignment,
-        DivisionAssignmentResult, mut, slot;
+        DivisionAssignmentResult, mut, direct;
     RemainderAssignment, RemainderAssignmentUnsafe, remainder_assignment,
-        RemainderAssignmentResult, mut, slot;
+        RemainderAssignmentResult, mut, direct;
     AdditionAssignment, AdditionAssignmentUnsafe, addition_assignment,
-        AdditionAssignmentResult, mut, slot;
+        AdditionAssignmentResult, mut, direct;
     SubtractionAssignment, SubtractionAssignmentUnsafe, subtraction_assignment,
-        SubtractionAssignmentResult, mut, slot;
+        SubtractionAssignmentResult, mut, direct;
     LeftShiftAssignment, LeftShiftAssignmentUnsafe, left_shift_assignment,
-        LeftShiftAssignmentResult, mut, slot;
+        LeftShiftAssignmentResult, mut, direct;
     RightShiftAssignment, RightShiftAssignmentUnsafe, right_shift_assignment,
-        RightShiftAssignmentResult, mut, slot;
+        RightShiftAssignmentResult, mut, direct;
     BitwiseAndAssignment, BitwiseAndAssignmentUnsafe, bitwise_and_assignment,
-        BitwiseAndAssignmentResult, mut, slot;
+        BitwiseAndAssignmentResult, mut, direct;
     BitwiseXorAssignment, BitwiseXorAssignmentUnsafe, bitwise_xor_assignment,
-        BitwiseXorAssignmentResult, mut, slot;
+        BitwiseXorAssignmentResult, mut, direct;
     BitwiseOrAssignment, BitwiseOrAssignmentUnsafe, bitwise_or_assignment,
-        BitwiseOrAssignmentResult, mut, slot;
+        BitwiseOrAssignmentResult, mut, direct;
 );
 
 macro_rules! increment_decrement {
@@ -129,9 +166,9 @@ macro_rules! increment_decrement {
             type PrefixIncrementResult = LvalueRef<$ty>;
 
             #[inline]
-            fn prefix_increment(__return: Ptr<LvalueRef<$ty>>, this: LvalueRef<$ty>) {
+            fn prefix_increment(this: LvalueRef<$ty>) -> LvalueRef<$ty> {
                 this.as_pointer().with_mut(|$v: &mut $ty| *$v = $inc);
-                __return.write(this);
+                this
             }
         }
 
@@ -151,9 +188,9 @@ macro_rules! increment_decrement {
             type PrefixDecrementResult = LvalueRef<$ty>;
 
             #[inline]
-            fn prefix_decrement(__return: Ptr<LvalueRef<$ty>>, this: LvalueRef<$ty>) {
+            fn prefix_decrement(this: LvalueRef<$ty>) -> LvalueRef<$ty> {
                 this.as_pointer().with_mut(|$v: &mut $ty| *$v = $dec);
-                __return.write(this);
+                this
             }
         }
 
@@ -177,10 +214,10 @@ macro_rules! increment_decrement_unsafe {
             type PrefixIncrementResult = LvalueRefUnsafe<$ty>;
 
             #[inline]
-            unsafe fn prefix_increment(__return: *mut LvalueRefUnsafe<$ty>, this: LvalueRefUnsafe<$ty>) {
+            unsafe fn prefix_increment(this: LvalueRefUnsafe<$ty>) -> LvalueRefUnsafe<$ty> {
                 let $v: &mut $ty = unsafe { &mut *this.as_ptr() };
                 *$v = $inc;
-                unsafe { __return.write(this) };
+                this
             }
         }
 
@@ -199,10 +236,10 @@ macro_rules! increment_decrement_unsafe {
             type PrefixDecrementResult = LvalueRefUnsafe<$ty>;
 
             #[inline]
-            unsafe fn prefix_decrement(__return: *mut LvalueRefUnsafe<$ty>, this: LvalueRefUnsafe<$ty>) {
+            unsafe fn prefix_decrement(this: LvalueRefUnsafe<$ty>) -> LvalueRefUnsafe<$ty> {
                 let $v: &mut $ty = unsafe { &mut *this.as_ptr() };
                 *$v = $dec;
-                unsafe { __return.write(this) };
+                this
             }
         }
 
@@ -243,8 +280,8 @@ impl<T: ByteRepr> Indirection for Ptr<T> {
     type IndirectionResult = LvalueRef<T>;
 
     #[inline]
-    fn indirection(__return: Ptr<LvalueRef<T>>, this: LvalueRef<Const<Ptr<T>>>) {
-        __return.write(LvalueRef::bind(this.as_pointer().with(Ptr::clone)));
+    fn indirection(this: LvalueRef<Const<Ptr<T>>>) -> LvalueRef<T> {
+        LvalueRef::bind(this.as_pointer().with(Ptr::clone))
     }
 }
 
@@ -252,14 +289,8 @@ impl<T: ByteRepr> Subscripting<isize> for Ptr<T> {
     type SubscriptingResult = LvalueRef<T>;
 
     #[inline]
-    fn subscripting(
-        __return: Ptr<LvalueRef<T>>,
-        lhs: LvalueRef<Const<Ptr<T>>>,
-        rhs: LvalueRef<Const<isize>>,
-    ) {
-        __return.write(LvalueRef::bind(
-            lhs.as_pointer().with(|p| p.offset(rhs.as_pointer().read())),
-        ));
+    fn subscripting(lhs: LvalueRef<Const<Ptr<T>>>, rhs: LvalueRef<Const<isize>>) -> LvalueRef<T> {
+        LvalueRef::bind(lhs.as_pointer().with(|p| p.offset(rhs.as_pointer().read())))
     }
 }
 
@@ -325,13 +356,12 @@ impl<T: ByteRepr> AdditionAssignment<isize> for Ptr<T> {
 
     #[inline]
     fn addition_assignment(
-        __return: Ptr<LvalueRef<Ptr<T>>>,
         lhs: LvalueRef<Ptr<T>>,
         rhs: LvalueRef<Const<isize>>,
-    ) {
+    ) -> LvalueRef<Ptr<T>> {
         let n = rhs.as_pointer().read();
         lhs.as_pointer().with_mut(|p| *p = p.offset(n));
-        __return.write(lhs);
+        lhs
     }
 }
 
@@ -340,13 +370,12 @@ impl<T: ByteRepr> SubtractionAssignment<isize> for Ptr<T> {
 
     #[inline]
     fn subtraction_assignment(
-        __return: Ptr<LvalueRef<Ptr<T>>>,
         lhs: LvalueRef<Ptr<T>>,
         rhs: LvalueRef<Const<isize>>,
-    ) {
+    ) -> LvalueRef<Ptr<T>> {
         let n = rhs.as_pointer().read();
         lhs.as_pointer().with_mut(|p| *p = p.offset(-n));
-        __return.write(lhs);
+        lhs
     }
 }
 
@@ -356,11 +385,8 @@ macro_rules! raw_pointer_operators {
             type IndirectionResult = LvalueRefUnsafe<$pointee>;
 
             #[inline]
-            unsafe fn indirection(
-                __return: *mut LvalueRefUnsafe<$pointee>,
-                this: LvalueRefUnsafe<Const<$ptr>>,
-            ) {
-                unsafe { __return.write(LvalueRefUnsafe::bind(*this.as_const_ptr())) }
+            unsafe fn indirection(this: LvalueRefUnsafe<Const<$ptr>>) -> LvalueRefUnsafe<$pointee> {
+                LvalueRefUnsafe::bind(unsafe { *this.as_const_ptr() })
             }
         }
 
@@ -369,15 +395,10 @@ macro_rules! raw_pointer_operators {
 
             #[inline]
             unsafe fn subscripting(
-                __return: *mut LvalueRefUnsafe<T>,
                 lhs: LvalueRefUnsafe<Const<$ptr>>,
                 rhs: LvalueRefUnsafe<Const<isize>>,
-            ) {
-                unsafe {
-                    __return.write(LvalueRefUnsafe::bind(
-                        (*lhs.as_const_ptr()).wrapping_offset(*rhs.as_const_ptr()),
-                    ))
-                }
+            ) -> LvalueRefUnsafe<T> {
+                LvalueRefUnsafe::bind(unsafe { (*lhs.as_const_ptr()).wrapping_offset(*rhs.as_const_ptr()) })
             }
         }
 
@@ -438,14 +459,11 @@ macro_rules! raw_pointer_operators {
 
             #[inline]
             unsafe fn addition_assignment(
-                __return: *mut LvalueRefUnsafe<$ptr>,
                 lhs: LvalueRefUnsafe<$ptr>,
                 rhs: LvalueRefUnsafe<Const<isize>>,
-            ) {
-                unsafe {
-                    *lhs.as_ptr() = (*lhs.as_ptr()).wrapping_offset(*rhs.as_const_ptr());
-                    __return.write(lhs);
-                }
+            ) -> LvalueRefUnsafe<$ptr> {
+                unsafe { *lhs.as_ptr() = (*lhs.as_ptr()).wrapping_offset(*rhs.as_const_ptr()) };
+                lhs
             }
         }
 
@@ -454,14 +472,11 @@ macro_rules! raw_pointer_operators {
 
             #[inline]
             unsafe fn subtraction_assignment(
-                __return: *mut LvalueRefUnsafe<$ptr>,
                 lhs: LvalueRefUnsafe<$ptr>,
                 rhs: LvalueRefUnsafe<Const<isize>>,
-            ) {
-                unsafe {
-                    *lhs.as_ptr() = (*lhs.as_ptr()).wrapping_offset(-*rhs.as_const_ptr());
-                    __return.write(lhs);
-                }
+            ) -> LvalueRefUnsafe<$ptr> {
+                unsafe { *lhs.as_ptr() = (*lhs.as_ptr()).wrapping_offset(-*rhs.as_const_ptr()) };
+                lhs
             }
         }
     )*};
@@ -473,8 +488,8 @@ impl<T: ByteRepr> LogicalNot for Ptr<T> {
     type LogicalNotResult = bool;
 
     #[inline]
-    fn logical_not(__return: Ptr<bool>, this: LvalueRef<Const<Ptr<T>>>) {
-        __return.write(this.as_pointer().with(Ptr::is_null));
+    fn logical_not(this: LvalueRef<Const<Ptr<T>>>) -> bool {
+        this.as_pointer().with(Ptr::is_null)
     }
 }
 
@@ -482,8 +497,8 @@ impl<T> LogicalNotUnsafe for *mut T {
     type LogicalNotResult = bool;
 
     #[inline]
-    unsafe fn logical_not(__return: *mut bool, this: LvalueRefUnsafe<Const<*mut T>>) {
-        unsafe { __return.write((*this.as_const_ptr()).is_null()) }
+    unsafe fn logical_not(this: LvalueRefUnsafe<Const<*mut T>>) -> bool {
+        unsafe { (*this.as_const_ptr()).is_null() }
     }
 }
 
@@ -491,7 +506,7 @@ impl<T> LogicalNotUnsafe for *const T {
     type LogicalNotResult = bool;
 
     #[inline]
-    unsafe fn logical_not(__return: *mut bool, this: LvalueRefUnsafe<Const<*const T>>) {
-        unsafe { __return.write((*this.as_const_ptr()).is_null()) }
+    unsafe fn logical_not(this: LvalueRefUnsafe<Const<*const T>>) -> bool {
+        unsafe { (*this.as_const_ptr()).is_null() }
     }
 }

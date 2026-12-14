@@ -17,17 +17,7 @@ unsafe fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable>(
         __first.bind_lvalue_const(),
     );
     let __at = |__i: isize| -> *mut T2 {
-        ({
-            let mut __r: <T1 as Subscripting<isize>>::SubscriptingResult =
-                ZeroInitialization::zero_init();
-            Subscripting::subscripting(
-                &raw mut __r,
-                __first.bind_lvalue_const(),
-                (&__i).bind_lvalue_const(),
-            );
-            __r
-        })
-        .as_ptr()
+        Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const()).as_ptr()
     };
     let mut __order: Vec<isize> = (0..__n).collect();
     // TODO: C++ sort calls operator< once per comparison; this calls it twice.
@@ -68,25 +58,11 @@ unsafe fn f2<
     while NotEqualComparable::is_not_equal(__first.bind_lvalue_const(), __last.bind_lvalue_const())
     {
         T4::assign_from(
-            {
-                let mut __r: <T2 as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, __out.bind_lvalue_const());
-                __r
-            },
-            {
-                let mut __r: <T1 as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, __first.bind_lvalue_const());
-                __r
-            },
+            Indirection::indirection(__out.bind_lvalue_const()),
+            Indirection::indirection(__first.bind_lvalue_const()),
         );
-        let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, __first.bind_lvalue());
-        let mut __r: <T2 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, __out.bind_lvalue());
+        PrefixIncrement::prefix_increment(__first.bind_lvalue());
+        PrefixIncrement::prefix_increment(__out.bind_lvalue());
     }
     MoveConstructible::move_constructor(ret, __out.bind_rvalue());
 }
@@ -105,18 +81,11 @@ unsafe fn f3<
     let __last = a1.as_ptr();
     while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
         && !Cpp17EqualityComparable::is_equal(
-            {
-                let mut __r: <T1 as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                __r
-            },
+            Indirection::indirection(__it.bind_lvalue_const()),
             (&a2).bind_lvalue_const(),
         )
     {
-        let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+        PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
     MoveConstructible::move_constructor(ret, __it.bind_rvalue());
 }
@@ -137,17 +106,7 @@ unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
         __first.bind_lvalue_const(),
     );
     let __at = |__i: isize| -> *mut T3 {
-        ({
-            let mut __r: <T1 as Subscripting<isize>>::SubscriptingResult =
-                ZeroInitialization::zero_init();
-            Subscripting::subscripting(
-                &raw mut __r,
-                __first.bind_lvalue_const(),
-                (&__i).bind_lvalue_const(),
-            );
-            __r
-        })
-        .as_ptr()
+        Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const()).as_ptr()
     };
     let mut __order: Vec<isize> = (0..__n).collect();
     __order.sort_by(|&__x, &__y| {
@@ -186,30 +145,16 @@ unsafe fn f8<
     let __last = a1.as_ptr();
     CopyConstructible::copy_constructor(ret, __it.bind_lvalue_const());
     if NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) {
-        let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+        PrefixIncrement::prefix_increment(__it.bind_lvalue());
         while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
         {
             if LessThanComparable::is_less(
-                {
-                    let mut __r: <T1 as Indirection>::IndirectionResult =
-                        ZeroInitialization::zero_init();
-                    Indirection::indirection(&raw mut __r, ret.bind_lvalue_const());
-                    __r
-                },
-                {
-                    let mut __r: <T1 as Indirection>::IndirectionResult =
-                        ZeroInitialization::zero_init();
-                    Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                    __r
-                },
+                Indirection::indirection(ret.bind_lvalue_const()),
+                Indirection::indirection(__it.bind_lvalue_const()),
             ) {
                 CopyAssignable::copy_assign(ret, __it.bind_lvalue_const());
             }
-            let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-                ZeroInitialization::zero_init();
-            PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+            PrefixIncrement::prefix_increment(__it.bind_lvalue());
         }
     }
 }
@@ -232,50 +177,22 @@ unsafe fn f10<
         MoveConstructible::move_constructor(ret, __last.bind_rvalue());
     } else {
         CopyConstructible::copy_constructor(ret, __it.bind_lvalue_const());
-        let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+        PrefixIncrement::prefix_increment(__it.bind_lvalue());
         while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
         {
             if !Cpp17EqualityComparable::is_equal(
-                {
-                    let mut __r: <T1 as Indirection>::IndirectionResult =
-                        ZeroInitialization::zero_init();
-                    Indirection::indirection(&raw mut __r, ret.bind_lvalue_const());
-                    __r
-                },
-                {
-                    let mut __r: <T1 as Indirection>::IndirectionResult =
-                        ZeroInitialization::zero_init();
-                    Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                    __r
-                },
+                Indirection::indirection(ret.bind_lvalue_const()),
+                Indirection::indirection(__it.bind_lvalue_const()),
             ) {
-                let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-                    ZeroInitialization::zero_init();
-                PrefixIncrement::prefix_increment(&raw mut __r, ret.bind_lvalue());
+                PrefixIncrement::prefix_increment(ret.bind_lvalue());
                 T2::assign_from(
-                    {
-                        let mut __r: <T1 as Indirection>::IndirectionResult =
-                            ZeroInitialization::zero_init();
-                        Indirection::indirection(&raw mut __r, ret.bind_lvalue_const());
-                        __r
-                    },
-                    {
-                        let mut __r: <T1 as Indirection>::IndirectionResult =
-                            ZeroInitialization::zero_init();
-                        Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                        __r
-                    },
+                    Indirection::indirection(ret.bind_lvalue_const()),
+                    Indirection::indirection(__it.bind_lvalue_const()),
                 );
             }
-            let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-                ZeroInitialization::zero_init();
-            PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+            PrefixIncrement::prefix_increment(__it.bind_lvalue());
         }
-        let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, ret.bind_lvalue());
+        PrefixIncrement::prefix_increment(ret.bind_lvalue());
     }
 }
 
@@ -292,17 +209,10 @@ unsafe fn f12<
     let __last = a1.as_ptr();
     while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) {
         T3::assign_from(
-            {
-                let mut __r: <T1 as Indirection>::IndirectionResult =
-                    ZeroInitialization::zero_init();
-                Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
-                __r
-            },
+            Indirection::indirection(__it.bind_lvalue_const()),
             (&a2).bind_lvalue_const(),
         );
-        let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+        PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
 }
 
@@ -320,13 +230,10 @@ where
     let mut __bytes: Vec<u8> = Vec::new();
     while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) {
         let mut __c: libc::c_char = 0;
-        let mut __r: <T1 as Indirection>::IndirectionResult = ZeroInitialization::zero_init();
-        Indirection::indirection(&raw mut __r, __it.bind_lvalue_const());
+        let mut __r = Indirection::indirection(__it.bind_lvalue_const());
         ConvertibleTo::convert(&raw mut __c, (&raw mut __r).bind_rvalue());
         __bytes.push(__c as u8);
-        let mut __r: <T1 as PrefixIncrement>::PrefixIncrementResult =
-            ZeroInitialization::zero_init();
-        PrefixIncrement::prefix_increment(&raw mut __r, __it.bind_lvalue());
+        PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
     __out.write_all(&__bytes);
     a2
@@ -381,16 +288,7 @@ unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(
         __first.bind_lvalue_const(),
     );
     let __at = |__i: isize| -> LvalueRef<T2> {
-        {
-            let mut __r: <T1 as Subscripting<isize>>::SubscriptingResult =
-                ZeroInitialization::zero_init();
-            Subscripting::subscripting(
-                &raw mut __r,
-                __first.bind_lvalue_const(),
-                (&__i).bind_lvalue_const(),
-            );
-            __r
-        }
+        Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
     };
     for __i in (1..__n).rev() {
         let __j = libc::rand() as isize % (__i + 1);

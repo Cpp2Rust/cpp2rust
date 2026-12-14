@@ -1139,14 +1139,7 @@ bool UsesReturnSlot(clang::QualType type) {
 
 bool RequirementBuildsInStorage(const clang::FunctionDecl *method) {
   auto *body = clang::cast<clang::CompoundStmt>(method->getBody());
-  if (clang::isa<clang::DeclStmt>(body->body_front())) {
-    return true;
-  }
-  auto result = method->getReturnType();
-  auto pattern = method->getTemplateInstantiationPattern()->getReturnType();
-  return (pattern->isDependentType() && !pattern->isReferenceType()) ||
-         (!result->isVoidType() && !result->isReferenceType() &&
-          !result.isTriviallyCopyableType(method->getASTContext()));
+  return clang::isa<clang::DeclStmt>(body->body_front());
 }
 
 bool IsReturnSlotCall(const clang::Expr *expr) {

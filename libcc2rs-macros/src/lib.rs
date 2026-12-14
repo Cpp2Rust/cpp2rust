@@ -120,8 +120,8 @@ pub fn assign_unsafe(input: TokenStream) -> TokenStream {
 //         is_equal = |a, b| { /* bool(a == b) */ },
 //         not_equal = |__return, a, b| -> T { /* write a != b to __return */ },
 //         is_not_equal = |a, b| { /* bool(a != b) */ },
-//         three_way = |__return, a, b| -> std_strong_ordering { /* write a <=> b to __return */ },
-//         prefix_increment = |__return, a| -> LvalueRef<S> { /* write ++a to __return */ },
+//         three_way = |a, b| -> std_strong_ordering { /* a <=> b */ },
+//         prefix_increment = |a| -> LvalueRef<S> { /* ++a */ },
 //         addition = |a, b| -> S { /* a + b */ },
 //         ...
 //     );

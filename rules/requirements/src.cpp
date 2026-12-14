@@ -7,8 +7,8 @@ namespace cpp2rust_requirements {
 
 // [meta.rel]/5: To test() { return declval<From>(); }
 namespace ConvertibleTo {
-template <class Self, class To> To convert(Self &&from) {
-  return static_cast<Self &&>(from);
+template <class Self, class To> void convert(Self &&from) {
+  To t = static_cast<Self &&>(from);
 }
 } // namespace ConvertibleTo
 
@@ -16,8 +16,8 @@ template <class Self, class To> To convert(Self &&from) {
 namespace ConversionFunction {
 template <class Self, class To>
 auto convert(Self &&from)
-    -> decltype(static_cast<To>(static_cast<Self &&>(from))) {
-  return static_cast<To>(static_cast<Self &&>(from));
+    -> decltype(void(static_cast<To>(static_cast<Self &&>(from)))) {
+  To t(static_cast<Self &&>(from));
 }
 } // namespace ConversionFunction
 
@@ -30,8 +30,8 @@ using EqualResult = decltype(static_cast<L (*)()>(nullptr)() ==
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto equal(L a, R b) -> EqualResult<Self, U, L, R> {
-  return a == b;
+void equal(L a, R b) {
+  EqualResult<Self, U, L, R> t = a == b;
 }
 
 namespace optional_clauses {
@@ -53,8 +53,8 @@ using NotEqualResult = decltype(static_cast<L (*)()>(nullptr)() !=
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto not_equal(L a, R b) -> NotEqualResult<Self, U, L, R> {
-  return a != b;
+void not_equal(L a, R b) {
+  NotEqualResult<Self, U, L, R> t = a != b;
 }
 
 namespace optional_clauses {
@@ -76,8 +76,8 @@ using Result =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto less(L a, R b) -> Result<Self, U, L, R> {
-  return a < b;
+void less(L a, R b) {
+  Result<Self, U, L, R> t = a < b;
 }
 
 namespace optional_clauses {
@@ -99,8 +99,8 @@ using GreaterResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto greater(L a, R b) -> GreaterResult<Self, U, L, R> {
-  return a > b;
+void greater(L a, R b) {
+  GreaterResult<Self, U, L, R> t = a > b;
 }
 
 namespace optional_clauses {
@@ -122,8 +122,8 @@ using LessEqualResult = decltype(static_cast<L (*)()>(nullptr)() <=
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto less_equal(L a, R b) -> LessEqualResult<Self, U, L, R> {
-  return a <= b;
+void less_equal(L a, R b) {
+  LessEqualResult<Self, U, L, R> t = a <= b;
 }
 
 namespace optional_clauses {
@@ -145,8 +145,8 @@ using GreaterEqualResult = decltype(static_cast<L (*)()>(nullptr)() >=
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto greater_equal(L a, R b) -> GreaterEqualResult<Self, U, L, R> {
-  return a >= b;
+void greater_equal(L a, R b) {
+  GreaterEqualResult<Self, U, L, R> t = a >= b;
 }
 
 namespace optional_clauses {
@@ -199,8 +199,8 @@ template <class Self, class L = const Self &>
 using UnaryPlusResult = decltype(+static_cast<L (*)()>(nullptr)());
 
 template <class Self, class L = const Self &>
-auto unary_plus(L a) -> UnaryPlusResult<Self, L> {
-  return +a;
+void unary_plus(L a) {
+  UnaryPlusResult<Self, L> t = +a;
 }
 } // namespace UnaryPlus
 
@@ -210,8 +210,8 @@ template <class Self, class L = const Self &>
 using UnaryMinusResult = decltype(-static_cast<L (*)()>(nullptr)());
 
 template <class Self, class L = const Self &>
-auto unary_minus(L a) -> UnaryMinusResult<Self, L> {
-  return -a;
+void unary_minus(L a) {
+  UnaryMinusResult<Self, L> t = -a;
 }
 } // namespace UnaryMinus
 
@@ -221,8 +221,8 @@ template <class Self, class L = const Self &>
 using BitwiseNotResult = decltype(~static_cast<L (*)()>(nullptr)());
 
 template <class Self, class L = const Self &>
-auto bitwise_not(L a) -> BitwiseNotResult<Self, L> {
-  return ~a;
+void bitwise_not(L a) {
+  BitwiseNotResult<Self, L> t = ~a;
 }
 } // namespace BitwiseNot
 
@@ -254,8 +254,8 @@ template <class Self, class L = Self &>
 using PostfixIncrementResult = decltype(static_cast<L (*)()>(nullptr)()++);
 
 template <class Self, class L = Self &>
-auto postfix_increment(L a) -> PostfixIncrementResult<Self, L> {
-  return a++;
+void postfix_increment(L a) {
+  PostfixIncrementResult<Self, L> t = a++;
 }
 } // namespace PostfixIncrement
 
@@ -276,8 +276,8 @@ template <class Self, class L = Self &>
 using PostfixDecrementResult = decltype(static_cast<L (*)()>(nullptr)()--);
 
 template <class Self, class L = Self &>
-auto postfix_decrement(L a) -> PostfixDecrementResult<Self, L> {
-  return a--;
+void postfix_decrement(L a) {
+  PostfixDecrementResult<Self, L> t = a--;
 }
 } // namespace PostfixDecrement
 
@@ -290,8 +290,8 @@ using MultiplicationResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto multiplication(L a, R b) -> MultiplicationResult<Self, U, L, R> {
-  return a * b;
+void multiplication(L a, R b) {
+  MultiplicationResult<Self, U, L, R> t = a * b;
 }
 } // namespace Multiplication
 
@@ -304,8 +304,8 @@ using DivisionResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto division(L a, R b) -> DivisionResult<Self, U, L, R> {
-  return a / b;
+void division(L a, R b) {
+  DivisionResult<Self, U, L, R> t = a / b;
 }
 } // namespace Division
 
@@ -318,8 +318,8 @@ using RemainderResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto remainder(L a, R b) -> RemainderResult<Self, U, L, R> {
-  return a % b;
+void remainder(L a, R b) {
+  RemainderResult<Self, U, L, R> t = a % b;
 }
 } // namespace Remainder
 
@@ -332,8 +332,8 @@ using AdditionResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto addition(L a, R b) -> AdditionResult<Self, U, L, R> {
-  return a + b;
+void addition(L a, R b) {
+  AdditionResult<Self, U, L, R> t = a + b;
 }
 } // namespace Addition
 
@@ -346,8 +346,8 @@ using SubtractionResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto subtraction(L a, R b) -> SubtractionResult<Self, U, L, R> {
-  return a - b;
+void subtraction(L a, R b) {
+  SubtractionResult<Self, U, L, R> t = a - b;
 }
 } // namespace Subtraction
 
@@ -360,8 +360,8 @@ using LeftShiftResult = decltype(static_cast<L (*)()>(nullptr)()
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto left_shift(L a, R b) -> LeftShiftResult<Self, U, L, R> {
-  return a << b;
+void left_shift(L a, R b) {
+  LeftShiftResult<Self, U, L, R> t = a << b;
 }
 } // namespace LeftShift
 
@@ -374,8 +374,8 @@ using RightShiftResult = decltype(static_cast<L (*)()>(nullptr)() >>
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto right_shift(L a, R b) -> RightShiftResult<Self, U, L, R> {
-  return a >> b;
+void right_shift(L a, R b) {
+  RightShiftResult<Self, U, L, R> t = a >> b;
 }
 } // namespace RightShift
 
@@ -388,8 +388,8 @@ using BitwiseAndResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto bitwise_and(L a, R b) -> BitwiseAndResult<Self, U, L, R> {
-  return a & b;
+void bitwise_and(L a, R b) {
+  BitwiseAndResult<Self, U, L, R> t = a & b;
 }
 } // namespace BitwiseAnd
 
@@ -402,8 +402,8 @@ using BitwiseXorResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto bitwise_xor(L a, R b) -> BitwiseXorResult<Self, U, L, R> {
-  return a ^ b;
+void bitwise_xor(L a, R b) {
+  BitwiseXorResult<Self, U, L, R> t = a ^ b;
 }
 } // namespace BitwiseXor
 
@@ -416,8 +416,8 @@ using BitwiseOrResult =
 
 template <class Self, class U = Self, class L = const Self &,
           class R = const U &>
-auto bitwise_or(L a, R b) -> BitwiseOrResult<Self, U, L, R> {
-  return a | b;
+void bitwise_or(L a, R b) {
+  BitwiseOrResult<Self, U, L, R> t = a | b;
 }
 } // namespace BitwiseOr
 

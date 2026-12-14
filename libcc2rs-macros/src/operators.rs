@@ -90,16 +90,16 @@ macro_rules! operators {
 }
 
 const OPERATORS: &[Operator] = operators!(
-    "indirection", "Indirection", "IndirectionResult", Const, false, true;
-    "class_member_access", "ClassMemberAccess", "ClassMemberAccessResult", Const, false, true;
-    "address_of", "AddressOf", "AddressOfResult", Const, false, true;
+    "indirection", "Indirection", "IndirectionResult", Const, false, false;
+    "class_member_access", "ClassMemberAccess", "ClassMemberAccessResult", Const, false, false;
+    "address_of", "AddressOf", "AddressOfResult", Const, false, false;
     "unary_plus", "UnaryPlus", "UnaryPlusResult", Const, false, true;
     "unary_minus", "UnaryMinus", "UnaryMinusResult", Const, false, true;
     "bitwise_not", "BitwiseNot", "BitwiseNotResult", Const, false, true;
-    "logical_not", "LogicalNot", "LogicalNotResult", Const, false, true;
-    "prefix_increment", "PrefixIncrement", "PrefixIncrementResult", Mut, false, true;
+    "logical_not", "LogicalNot", "LogicalNotResult", Const, false, false;
+    "prefix_increment", "PrefixIncrement", "PrefixIncrementResult", Mut, false, false;
     "postfix_increment", "PostfixIncrement", "PostfixIncrementResult", Mut, false, true;
-    "prefix_decrement", "PrefixDecrement", "PrefixDecrementResult", Mut, false, true;
+    "prefix_decrement", "PrefixDecrement", "PrefixDecrementResult", Mut, false, false;
     "postfix_decrement", "PostfixDecrement", "PostfixDecrementResult", Mut, false, true;
     "multiplication", "Multiplication", "MultiplicationResult", Const, true, true;
     "division", "Division", "DivisionResult", Const, true, true;
@@ -111,21 +111,21 @@ const OPERATORS: &[Operator] = operators!(
     "bitwise_and", "BitwiseAnd", "BitwiseAndResult", Const, true, true;
     "bitwise_xor", "BitwiseXor", "BitwiseXorResult", Const, true, true;
     "bitwise_or", "BitwiseOr", "BitwiseOrResult", Const, true, true;
-    "logical_and", "LogicalAnd", "LogicalAndResult", Const, true, true;
-    "logical_or", "LogicalOr", "LogicalOrResult", Const, true, true;
-    "comma", "Comma", "CommaResult", Const, true, true;
-    "pointer_to_member", "PointerToMember", "PointerToMemberResult", Const, true, true;
-    "subscripting", "Subscripting", "SubscriptingResult", Const, true, true;
-    "multiplication_assignment", "MultiplicationAssignment", "MultiplicationAssignmentResult", Mut, true, true;
-    "division_assignment", "DivisionAssignment", "DivisionAssignmentResult", Mut, true, true;
-    "remainder_assignment", "RemainderAssignment", "RemainderAssignmentResult", Mut, true, true;
-    "addition_assignment", "AdditionAssignment", "AdditionAssignmentResult", Mut, true, true;
-    "subtraction_assignment", "SubtractionAssignment", "SubtractionAssignmentResult", Mut, true, true;
-    "left_shift_assignment", "LeftShiftAssignment", "LeftShiftAssignmentResult", Mut, true, true;
-    "right_shift_assignment", "RightShiftAssignment", "RightShiftAssignmentResult", Mut, true, true;
-    "bitwise_and_assignment", "BitwiseAndAssignment", "BitwiseAndAssignmentResult", Mut, true, true;
-    "bitwise_xor_assignment", "BitwiseXorAssignment", "BitwiseXorAssignmentResult", Mut, true, true;
-    "bitwise_or_assignment", "BitwiseOrAssignment", "BitwiseOrAssignmentResult", Mut, true, true;
+    "logical_and", "LogicalAnd", "LogicalAndResult", Const, true, false;
+    "logical_or", "LogicalOr", "LogicalOrResult", Const, true, false;
+    "comma", "Comma", "CommaResult", Const, true, false;
+    "pointer_to_member", "PointerToMember", "PointerToMemberResult", Const, true, false;
+    "subscripting", "Subscripting", "SubscriptingResult", Const, true, false;
+    "multiplication_assignment", "MultiplicationAssignment", "MultiplicationAssignmentResult", Mut, true, false;
+    "division_assignment", "DivisionAssignment", "DivisionAssignmentResult", Mut, true, false;
+    "remainder_assignment", "RemainderAssignment", "RemainderAssignmentResult", Mut, true, false;
+    "addition_assignment", "AdditionAssignment", "AdditionAssignmentResult", Mut, true, false;
+    "subtraction_assignment", "SubtractionAssignment", "SubtractionAssignmentResult", Mut, true, false;
+    "left_shift_assignment", "LeftShiftAssignment", "LeftShiftAssignmentResult", Mut, true, false;
+    "right_shift_assignment", "RightShiftAssignment", "RightShiftAssignmentResult", Mut, true, false;
+    "bitwise_and_assignment", "BitwiseAndAssignment", "BitwiseAndAssignmentResult", Mut, true, false;
+    "bitwise_xor_assignment", "BitwiseXorAssignment", "BitwiseXorAssignmentResult", Mut, true, false;
+    "bitwise_or_assignment", "BitwiseOrAssignment", "BitwiseOrAssignmentResult", Mut, true, false;
 );
 
 // method = |params| [-> T] body
@@ -455,7 +455,7 @@ impl Expander<'_> {
                     "expected -> Category",
                 ));
             };
-            let (form, function) = self.function(method, Some(ty), &quote!(Self))?;
+            let (form, function) = self.function(method, None, &quote!(Self))?;
             return Ok(Some((
                 form,
                 quote! {

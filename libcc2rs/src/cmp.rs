@@ -1324,27 +1324,22 @@ impl_greater_equal_comparable_unsafe!(
 );
 
 pub trait ThreeWayComparable: EqualityComparable + PartiallyOrderedWith<Self> {
-    type Category: Into<crate::PartialOrdering> + ByteRepr + ZeroInitialization;
+    type Category: Into<crate::PartialOrdering>;
 
-    fn three_way(
-        __return: Ptr<Self::Category>,
-        a: LvalueRef<Const<Self>>,
-        b: LvalueRef<Const<Self>>,
-    );
+    fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::Category;
 }
 
 pub trait ThreeWayComparableUnsafe:
     EqualityComparableUnsafe + PartiallyOrderedWithUnsafe<Self>
 {
-    type Category: Into<crate::PartialOrdering> + ZeroInitializationUnsafe;
+    type Category: Into<crate::PartialOrdering>;
 
     /// # Safety
     /// `a` and `b` must refer to live values.
     unsafe fn three_way(
-        __return: *mut Self::Category,
         a: LvalueRefUnsafe<Const<Self>>,
         b: LvalueRefUnsafe<Const<Self>>,
-    );
+    ) -> Self::Category;
 }
 
 pub trait ThreeWayComparableWith<
@@ -1354,13 +1349,9 @@ pub trait ThreeWayComparableWith<
         + PartiallyOrderedWith<Self>,
 >: ThreeWayComparable + WeaklyEqualityComparableWith<U> + PartiallyOrderedWith<U>
 {
-    type CategoryWith: Into<crate::PartialOrdering> + ByteRepr + ZeroInitialization;
+    type CategoryWith: Into<crate::PartialOrdering>;
 
-    fn three_way_with(
-        __return: Ptr<Self::CategoryWith>,
-        a: LvalueRef<Const<Self>>,
-        b: LvalueRef<Const<U>>,
-    );
+    fn three_way_with(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::CategoryWith;
 }
 
 pub trait ThreeWayComparableWithUnsafe<
@@ -1371,26 +1362,21 @@ pub trait ThreeWayComparableWithUnsafe<
 >:
     ThreeWayComparableUnsafe + WeaklyEqualityComparableWithUnsafe<U> + PartiallyOrderedWithUnsafe<U>
 {
-    type CategoryWith: Into<crate::PartialOrdering> + ZeroInitializationUnsafe;
+    type CategoryWith: Into<crate::PartialOrdering>;
 
     /// # Safety
     /// `a` and `b` must refer to live values.
     unsafe fn three_way_with(
-        __return: *mut Self::CategoryWith,
         a: LvalueRefUnsafe<Const<Self>>,
         b: LvalueRefUnsafe<Const<U>>,
-    );
+    ) -> Self::CategoryWith;
 }
 
 impl<T: ThreeWayComparable> ThreeWayComparableWith<T> for T {
     type CategoryWith = T::Category;
 
-    fn three_way_with(
-        __return: Ptr<Self::CategoryWith>,
-        a: LvalueRef<Const<Self>>,
-        b: LvalueRef<Const<Self>>,
-    ) {
-        T::three_way(__return, a, b)
+    fn three_way_with(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::CategoryWith {
+        T::three_way(a, b)
     }
 }
 
@@ -1398,11 +1384,10 @@ impl<T: ThreeWayComparableUnsafe> ThreeWayComparableWithUnsafe<T> for T {
     type CategoryWith = T::Category;
 
     unsafe fn three_way_with(
-        __return: *mut Self::CategoryWith,
         a: LvalueRefUnsafe<Const<Self>>,
         b: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { T::three_way(__return, a, b) }
+    ) -> Self::CategoryWith {
+        unsafe { T::three_way(a, b) }
     }
 }
 
@@ -1418,12 +1403,11 @@ macro_rules! impl_three_way_comparable {
             type Category = $crate::$category;
 
             fn three_way(
-                __return: $crate::Ptr<Self::Category>,
                 a: $crate::LvalueRef<$crate::Const<Self>>,
                 b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) {
+            ) -> Self::Category {
                 let (a, b) = (a.as_pointer(), b.as_pointer());
-                __return.write(a.with(|a| b.with(|b| $crate::$category::from($order::$compare(a, b)))));
+                a.with(|a| b.with(|b| $crate::$category::from($order::$compare(a, b))))
             }
         }
     )*};
@@ -1438,12 +1422,11 @@ macro_rules! impl_three_way_comparable_unsafe {
             type Category = $crate::$category;
 
             unsafe fn three_way(
-                __return: *mut Self::Category,
                 a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
                 b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) {
+            ) -> Self::Category {
                 let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
-                unsafe { __return.write($crate::$category::from($order::$compare(&*a, &*b))) }
+                unsafe { $crate::$category::from($order::$compare(&*a, &*b)) }
             }
         }
     )*};
@@ -1453,7 +1436,7 @@ macro_rules! impl_three_way_comparable_unsafe {
 // three_way_comparable, and otherwise with < in both directions, giving a
 // weak_ordering. IsThreeWayComparable selects the implementation.
 pub trait SynthThreeWay<T: ByteRepr> {
-    type Result: Into<PartialOrdering> + From<StrongOrdering> + Copy + ByteRepr + ZeroInitialization;
+    type Result: Into<PartialOrdering> + From<StrongOrdering> + Copy;
 
     fn synth_three_way(t: LvalueRef<Const<T>>, u: LvalueRef<Const<T>>) -> Self::Result;
 }
@@ -1465,9 +1448,7 @@ where
     type Result = T::Category;
 
     fn synth_three_way(t: LvalueRef<Const<T>>, u: LvalueRef<Const<T>>) -> T::Category {
-        let __r: Value<T::Category> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        T::three_way(__r.as_pointer(), t, u);
-        Rc::try_unwrap(__r).ok().unwrap().into_inner()
+        T::three_way(t, u)
     }
 }
 
@@ -1487,7 +1468,7 @@ impl<T: LessThanComparable> SynthThreeWay<T> for FalseType {
 }
 
 pub trait SynthThreeWayUnsafe<T> {
-    type Result: Into<PartialOrdering> + From<StrongOrdering> + Copy + ZeroInitializationUnsafe;
+    type Result: Into<PartialOrdering> + From<StrongOrdering> + Copy;
 
     /// # Safety
     /// `t` and `u` must refer to live values.
@@ -1507,11 +1488,7 @@ where
         t: LvalueRefUnsafe<Const<T>>,
         u: LvalueRefUnsafe<Const<T>>,
     ) -> T::Category {
-        unsafe {
-            let mut __r: T::Category = ZeroInitializationUnsafe::zero_init();
-            T::three_way(&raw mut __r, t, u);
-            __r
-        }
+        unsafe { T::three_way(t, u) }
     }
 }
 

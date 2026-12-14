@@ -1,7 +1,6 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::{
@@ -13,8 +12,7 @@ use crate::{
     PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
     PrefixIncrement, PrefixIncrementUnsafe, Ptr, RemoveCvref, Subscripting, SubscriptingUnsafe,
     Subtraction, SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
-    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitialization,
-    ZeroInitializationUnsafe,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitializationUnsafe,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -23,7 +21,7 @@ pub trait CppIterator<T: ByteRepr>:
     + Destructible
     + Swappable
     + ByteRepr
-    + Indirection<IndirectionResult: RemoveCvref<Type = T> + ZeroInitialization>
+    + Indirection<IndirectionResult: RemoveCvref<Type = T>>
     + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
     + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -35,7 +33,7 @@ impl<I, T: ByteRepr> CppIterator<T> for I where
         + Destructible
         + Swappable
         + ByteRepr
-        + Indirection<IndirectionResult: RemoveCvref<Type = T> + ZeroInitialization>
+        + Indirection<IndirectionResult: RemoveCvref<Type = T>>
         + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
         + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -182,7 +180,7 @@ pub trait CppIteratorUnsafe<T>:
     + CopyAssignableUnsafe
     + DestructibleUnsafe
     + SwappableUnsafe
-    + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T> + ZeroInitializationUnsafe>
+    + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T>>
     + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
     + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
@@ -193,7 +191,7 @@ impl<I, T> CppIteratorUnsafe<T> for I where
         + CopyAssignableUnsafe
         + DestructibleUnsafe
         + SwappableUnsafe
-        + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T> + ZeroInitializationUnsafe>
+        + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T>>
         + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
         + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
@@ -265,9 +263,9 @@ macro_rules! step_operators {
     (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
         crate::operators!(
             <T: ByteRepr> $ty,
-            $prefix_fn = |__return, this| -> LvalueRef<Self> {
+            $prefix_fn = |this| -> LvalueRef<Self> {
                 this.with_mut(|$it: &mut Self| $step);
-                __return.write(LvalueRef::bind(this));
+                LvalueRef::bind(this)
             },
             $postfix_fn = |__return, this| -> Self {
                 <Self as CopyConstructible>::copy_constructor(__return, LvalueRef::bind(this.clone()));
@@ -287,10 +285,10 @@ macro_rules! step_operators_unsafe {
     (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
         crate::operators_unsafe!(
             <T> $ty,
-            $prefix_fn = |__return, this| -> LvalueRefUnsafe<Self> {
+            $prefix_fn = |this| -> LvalueRefUnsafe<Self> {
                 let $it: &mut Self = unsafe { &mut *this };
                 $step;
-                unsafe { __return.write(LvalueRefUnsafe::bind(this)) };
+                LvalueRefUnsafe::bind(this)
             },
             $postfix_fn = |__return, this| -> Self {
                 unsafe {
@@ -310,9 +308,7 @@ macro_rules! bidirectional_operators {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
         crate::operators!(
             <T: ByteRepr> $ty,
-            indirection = |__return, this| -> LvalueRef<T> {
-                __return.write(LvalueRef::bind(this.with(|$it: &Self| $deref)));
-            },
+            indirection = |this| -> LvalueRef<T> { LvalueRef::bind(this.with(|$it: &Self| $deref)) },
         );
 
         step_operators!(increment $ty, |$it| $next);
@@ -325,9 +321,9 @@ macro_rules! bidirectional_operators_unsafe {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
         crate::operators_unsafe!(
             <T> $ty,
-            indirection = |__return, this| -> LvalueRefUnsafe<T> {
+            indirection = |this| -> LvalueRefUnsafe<T> {
                 let $it: &Self = unsafe { &*this };
-                unsafe { __return.write(LvalueRefUnsafe::bind($deref)) };
+                LvalueRefUnsafe::bind($deref)
             },
         );
 
@@ -663,15 +659,15 @@ bidirectional_operators!(
 crate::operators!(
     <T: ByteRepr> RandomAccessIterator<T>,
     isize,
-    addition_assignment = |__return, lhs, rhs| -> LvalueRef<Self> {
+    addition_assignment = |lhs, rhs| -> LvalueRef<Self> {
         let n = rhs.read();
         lhs.with_mut(|it| *it = it.advanced(n));
-        __return.write(LvalueRef::bind(lhs));
+        LvalueRef::bind(lhs)
     },
-    subtraction_assignment = |__return, lhs, rhs| -> LvalueRef<Self> {
+    subtraction_assignment = |lhs, rhs| -> LvalueRef<Self> {
         let n = rhs.read();
         lhs.with_mut(|it| *it = it.advanced(-n));
-        __return.write(LvalueRef::bind(lhs));
+        LvalueRef::bind(lhs)
     },
     addition = |__return, lhs, rhs| -> Self {
         let n = rhs.read();
@@ -681,9 +677,9 @@ crate::operators!(
         let n = rhs.read();
         __return.write(lhs.with(|it| it.advanced(-n)));
     },
-    subscripting = |__return, lhs, rhs| -> LvalueRef<T> {
+    subscripting = |lhs, rhs| -> LvalueRef<T> {
         let n = rhs.read();
-        __return.write(LvalueRef::bind(lhs.with(|it| it.advanced(n).pointer())));
+        LvalueRef::bind(lhs.with(|it| it.advanced(n).pointer()))
     },
 );
 
@@ -706,20 +702,20 @@ bidirectional_operators_unsafe!(
 crate::operators_unsafe!(
     <T> RandomAccessIteratorUnsafe<T>,
     isize,
-    addition_assignment = |__return, lhs, rhs| -> LvalueRefUnsafe<Self> {
+    addition_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
         unsafe { *lhs = (*lhs).advanced(*rhs) };
-        unsafe { __return.write(LvalueRefUnsafe::bind(lhs)) };
+        LvalueRefUnsafe::bind(lhs)
     },
-    subtraction_assignment = |__return, lhs, rhs| -> LvalueRefUnsafe<Self> {
+    subtraction_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
         unsafe { *lhs = (*lhs).advanced(-*rhs) };
-        unsafe { __return.write(LvalueRefUnsafe::bind(lhs)) };
+        LvalueRefUnsafe::bind(lhs)
     },
     addition = |__return, lhs, rhs| -> Self { unsafe { __return.write((*lhs).advanced(*rhs)) } },
     subtraction = |__return, lhs, rhs| -> Self {
         unsafe { __return.write((*lhs).advanced(-*rhs)) }
     },
-    subscripting = |__return, lhs, rhs| -> LvalueRefUnsafe<T> {
-        unsafe { __return.write(LvalueRefUnsafe::bind((*lhs).advanced(*rhs).pointer())) }
+    subscripting = |lhs, rhs| -> LvalueRefUnsafe<T> {
+        LvalueRefUnsafe::bind(unsafe { (*lhs).advanced(*rhs) }.pointer())
     },
 );
 
@@ -823,21 +819,14 @@ impl<I: ByteRepr, S: ByteRepr> Iterator<I, S> {
 
 impl<I, S> std::iter::Iterator for Iterator<I, S>
 where
-    I: PrefixIncrement<PrefixIncrementResult: ZeroInitialization>
-        + crate::NotEqualComparable<S>
-        + ByteRepr,
+    I: PrefixIncrement + crate::NotEqualComparable<S> + ByteRepr,
     S: ByteRepr,
 {
     type Item = ();
 
     fn next(&mut self) -> Option<()> {
         if std::mem::replace(&mut self.started, true) {
-            let __r: Value<<I as PrefixIncrement>::PrefixIncrementResult> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PrefixIncrement::prefix_increment(
-                crate::AsPointer::as_pointer(&__r),
-                LvalueRef::<I>::bind(self.begin.as_pointer()),
-            );
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(self.begin.as_pointer()));
         }
         if !crate::NotEqualComparable::is_not_equal(
             LvalueRef::<Const<I>>::bind(self.begin.as_pointer()),
@@ -867,8 +856,7 @@ impl<I, S> IteratorUnsafe<I, S> {
 
 impl<I, S> std::iter::Iterator for IteratorUnsafe<I, S>
 where
-    I: PrefixIncrementUnsafe<PrefixIncrementResult: ZeroInitializationUnsafe>
-        + crate::NotEqualComparableUnsafe<S>,
+    I: PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
     S: crate::ZeroInitializationUnsafe,
 {
     type Item = ();
@@ -876,9 +864,7 @@ where
     fn next(&mut self) -> Option<()> {
         unsafe {
             if std::mem::replace(&mut self.started, true) {
-                let mut __r: <I as PrefixIncrementUnsafe>::PrefixIncrementResult =
-                    ZeroInitializationUnsafe::zero_init();
-                PrefixIncrementUnsafe::prefix_increment(&raw mut __r, self.begin);
+                PrefixIncrementUnsafe::prefix_increment(self.begin);
             }
             if !crate::NotEqualComparableUnsafe::is_not_equal(
                 LvalueRefUnsafe::<Const<I>>::bind(self.begin.as_ptr()),
