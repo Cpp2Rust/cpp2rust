@@ -65,8 +65,10 @@ unsafe fn main_0() -> i32 {
     c = (c).wrapping_add((2 as i32) as usize);
     assert!(((*c) == (40)));
     assert!(
-        ((((c as usize - (&mut s.coords[(0) as usize] as *mut i32) as usize)
-            / ::std::mem::size_of::<i32>()) as i64)
+        ((((c as usize)
+            .wrapping_sub((&mut s.coords[(0) as usize] as *mut i32) as usize)
+            .cast_signed()
+            / ::std::mem::size_of::<i32>().cast_signed()) as i64)
             == (3_i64))
     );
     assert!(((*c.offset((-1_i32) as isize)) == (30)));

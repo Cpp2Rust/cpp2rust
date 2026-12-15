@@ -2028,6 +2028,8 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
   PushBrace brace(*this);
   StrCat(keyword::kLet, "__p", token::kAssign, ToString(expr->getArgument()),
          token::kSemiColon);
+  StrCat("if !__p.is_null()");
+  PushBrace not_null(*this);
   if (expr->isArrayForm()) {
     StrCat("for __i in (0..__p.len()).rev() { "
            "Destructible::destroy(__p.offset(__i as isize)); }");

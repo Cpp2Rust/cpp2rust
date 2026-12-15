@@ -20,8 +20,9 @@ unsafe fn main_0() -> i32 {
     let mut b_ptr_ptr: *mut *mut i32 = (&mut b_ptr as *mut *mut i32);
     (*(*b_ptr_ptr)) = 4;
     (*b_ptr) = (*(*b_ptr_ptr));
-    let mut offset: usize =
-        ((((b_ptr as usize - b_ptr as usize) / ::std::mem::size_of::<i32>()) as i64) as usize);
+    let mut offset: usize = ((((b_ptr as usize).wrapping_sub(b_ptr as usize).cast_signed()
+        / ::std::mem::size_of::<i32>().cast_signed()) as i64)
+        as usize);
     assert!(((b) == (4)));
     return 0;
 }
