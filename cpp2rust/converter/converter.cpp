@@ -3693,22 +3693,23 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
       {
         PushParen inner(*this);
         Convert(lhs);
-        StrCat(keyword::kAs, "::std::primitive::isize");
+        StrCat(keyword::kAs, "usize");
       }
-      // The byte difference is signed even if addresses straddle isize::MAX.
       StrCat(token::kDot, "wrapping_sub");
       {
         PushParen arg(*this);
         Convert(rhs);
-        StrCat(keyword::kAs, "::std::primitive::isize");
+        StrCat(keyword::kAs, "usize");
       }
+      // Interpret the wrapping byte difference as signed before division.
+      StrCat(".cast_signed()");
       // GNU C measures differences between void pointers in bytes.
       if (!lhs_type->isVoidPointerType()) {
         StrCat(token::kDiv);
         auto pointee_type_as_string = ConvertPointeeType(lhs_type);
         auto size_of_as_string =
             std::format("::std::mem::size_of::<{}>()", pointee_type_as_string);
-        StrCat(size_of_as_string, keyword::kAs, "::std::primitive::isize");
+        StrCat(size_of_as_string, ".cast_signed()");
       }
     }
     ConvertCast(type);

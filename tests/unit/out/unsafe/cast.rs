@@ -103,8 +103,8 @@ pub unsafe fn compare_physical_1() {
     assert!(((p1) <= (p1)));
     assert!(((p1.offset((1) as isize)) == (p2)));
     assert!(
-        ((((p2 as ::std::primitive::isize).wrapping_sub(p1 as ::std::primitive::isize)
-            / ::std::mem::size_of::<i32>() as ::std::primitive::isize) as i64)
+        ((((p2 as usize).wrapping_sub(p1 as usize).cast_signed()
+            / ::std::mem::size_of::<i32>().cast_signed()) as i64)
             == (1_i64))
     );
     assert!(
@@ -121,14 +121,17 @@ pub unsafe fn compare_physical_1() {
                 as *mut i32))
     );
     assert!(
-        ((((p2 as ::std::primitive::isize).wrapping_sub(a.as_mut_ptr() as ::std::primitive::isize)
-            / ::std::mem::size_of::<i32>() as ::std::primitive::isize) as i64)
+        ((((p2 as usize)
+            .wrapping_sub(a.as_mut_ptr() as usize)
+            .cast_signed()
+            / ::std::mem::size_of::<i32>().cast_signed()) as i64)
             == (2_i64))
     );
     assert!(
-        ((((a.as_mut_ptr().offset((4) as isize) as ::std::primitive::isize)
-            .wrapping_sub(p1 as ::std::primitive::isize)
-            / ::std::mem::size_of::<i32>() as ::std::primitive::isize) as i64)
+        ((((a.as_mut_ptr().offset((4) as isize) as usize)
+            .wrapping_sub(p1 as usize)
+            .cast_signed()
+            / ::std::mem::size_of::<i32>().cast_signed()) as i64)
             == (3_i64))
     );
     let mut pb: *mut i32 = ((b.as_mut_ptr() as usize) as *mut i32);

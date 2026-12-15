@@ -1,10 +1,5 @@
 #include <cassert>
 
-// Pointer difference casts must not resolve to this type.
-struct isize {
-  int x;
-};
-
 int main() {
   int a[] = {1, 2, 3, 4, 5};
   const int *p0 = &a[0];

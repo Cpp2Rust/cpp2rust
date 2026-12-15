@@ -18,18 +18,9 @@ unsafe fn main_0() -> i32 {
     let mut p: *mut ::libc::c_void = ((&mut a[(1) as usize] as *mut i32) as *mut ::libc::c_void);
     let mut q: *mut ::libc::c_void = ((&mut a[(3) as usize] as *mut i32) as *mut ::libc::c_void);
     let mut r: *const ::libc::c_void = (q).cast_const();
-    assert!(
-        ((((p as ::std::primitive::isize).wrapping_sub(q as ::std::primitive::isize)) as i64)
-            == (-8_i32 as i64))
-    );
-    assert!(
-        ((((r as ::std::primitive::isize).wrapping_sub(p as ::std::primitive::isize)) as i64)
-            == (8_i64))
-    );
-    assert!(
-        ((((p as ::std::primitive::isize).wrapping_sub(p as ::std::primitive::isize)) as i64)
-            == (0_i64))
-    );
+    assert!(((((p as usize).wrapping_sub(q as usize).cast_signed()) as i64) == (-8_i32 as i64)));
+    assert!(((((r as usize).wrapping_sub(p as usize).cast_signed()) as i64) == (8_i64)));
+    assert!(((((p as usize).wrapping_sub(p as usize).cast_signed()) as i64) == (0_i64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}
