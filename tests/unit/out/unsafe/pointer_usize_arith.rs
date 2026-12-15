@@ -22,11 +22,11 @@ unsafe fn main_0() -> i32 {
     assert!(((*r) == (13)));
     let mut s: *mut i32 = r.offset(-((2) as isize));
     assert!(((*s) == (11)));
-    let mut diff: isize =
-        (((r as usize - p as usize) / ::std::mem::size_of::<i32>()) as i64 as isize);
+    let mut diff: isize = (((r as usize).wrapping_sub(p as usize).cast_signed()
+        / ::std::mem::size_of::<i32>().cast_signed()) as i64 as isize);
     assert!(((diff) == (3_isize)));
-    let mut idx: usize =
-        ((((r as usize - p as usize) / ::std::mem::size_of::<i32>()) as i64) as usize);
+    let mut idx: usize = ((((r as usize).wrapping_sub(p as usize).cast_signed()
+        / ::std::mem::size_of::<i32>().cast_signed()) as i64) as usize);
     assert!(((idx) == (3_usize)));
     let mut q2: *mut i32 = p;
     q2.prefix_inc();
@@ -69,14 +69,14 @@ unsafe fn main_0() -> i32 {
     let mut bp: *mut u8 = bytes.as_mut_ptr();
     let mut bq: *mut u8 = bp.offset((4) as isize);
     assert!((((*bq) as i32) == (4)));
-    let mut bdiff: isize =
-        (((bq as usize - bp as usize) / ::std::mem::size_of::<u8>()) as i64 as isize);
+    let mut bdiff: isize = (((bq as usize).wrapping_sub(bp as usize).cast_signed()
+        / ::std::mem::size_of::<u8>().cast_signed()) as i64 as isize);
     assert!(((bdiff) == (4_isize)));
     let mut cp: *const i32 = (arr.as_mut_ptr()).cast_const();
     let mut cq: *const i32 = cp.offset((2) as isize);
     assert!(((*cq) == (12)));
-    let mut cdiff: isize =
-        (((cq as usize - cp as usize) / ::std::mem::size_of::<i32>()) as i64 as isize);
+    let mut cdiff: isize = (((cq as usize).wrapping_sub(cp as usize).cast_signed()
+        / ::std::mem::size_of::<i32>().cast_signed()) as i64 as isize);
     assert!(((cdiff) == (2_isize)));
     let mut n: usize = 3_usize;
     let mut q5: *mut i32 = arr.as_mut_ptr().offset((n) as isize);

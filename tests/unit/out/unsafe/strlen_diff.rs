@@ -12,8 +12,8 @@ pub unsafe fn strlen_0(mut s: *const libc::c_char) -> usize {
     'loop_: while ((*s) != 0) {
         s.prefix_inc();
     }
-    return ((((s as usize - begin as usize) / ::std::mem::size_of::<libc::c_char>()) as i64)
-        as usize);
+    return ((((s as usize).wrapping_sub(begin as usize).cast_signed()
+        / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64) as usize);
 }
 pub fn main() {
     unsafe {
