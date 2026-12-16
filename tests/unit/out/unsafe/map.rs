@@ -399,13 +399,17 @@ unsafe fn main_0() -> i32 {
             match ((temporary!(__tmp_20 = (4, 5)) as *mut (i32, i32)),) {
                 (__tmp_19,) => {
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(&raw mut __v)).0, (&raw mut (*__tmp_19).0,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(&raw mut __v)).0,
+                            ((&raw mut (*__tmp_19).0).bind_rvalue(),),
+                        );
                         __return.write((*__arg0));
                     };
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(&raw mut __v)).1, (&raw mut (*__tmp_19).1,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(&raw mut __v)).1,
+                            ((&raw mut (*__tmp_19).1).bind_rvalue(),),
+                        );
                         __return.write((*__arg0));
                     };
                 }

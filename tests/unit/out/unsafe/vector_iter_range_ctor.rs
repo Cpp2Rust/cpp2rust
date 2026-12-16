@@ -265,13 +265,17 @@ unsafe fn main_0() -> i32 {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     {
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).0,
+                                ((&raw const (*__arg0).0).bind_lvalue_const(),),
+                            );
                             __return.write((*__arg0));
                         };
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).1,
+                                ((&raw const (*__arg0).1).bind_lvalue_const(),),
+                            );
                             __return.write((*__arg0));
                         };
                     };
@@ -312,7 +316,7 @@ unsafe fn main_0() -> i32 {
                                         .write(CxxVector::begin((&mut v6).bind_lvalue()))
                                 ))
                                 .bind_lvalue_const(),
-                                (&1_isize).bind_lvalue_const()
+                                (&raw const 1_isize).bind_lvalue_const()
                             )
                         ))
                         .bind_lvalue_const()
@@ -326,13 +330,17 @@ unsafe fn main_0() -> i32 {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     {
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).0,
+                                ((&raw const (*__arg0).0).bind_lvalue_const(),),
+                            );
                             __return.write((*__arg0));
                         };
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).1,
+                                ((&raw const (*__arg0).1).bind_lvalue_const(),),
+                            );
                             __return.write((*__arg0));
                         };
                     };

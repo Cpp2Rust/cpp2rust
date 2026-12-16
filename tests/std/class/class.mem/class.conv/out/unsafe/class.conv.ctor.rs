@@ -66,11 +66,17 @@ pub unsafe fn test_1() {
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |copied| {
             {
-                let (__return, (__arg0,)) = (&raw mut (*(copied)).0, (&raw const source.0,));
+                let (__return, (__arg0,)) = (
+                    &raw mut (*(copied)).0,
+                    ((&raw const source.0).bind_lvalue_const(),),
+                );
                 p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*__arg0));
             };
             {
-                let (__return, (__arg0,)) = (&raw mut (*(copied)).1, (&raw const source.1,));
+                let (__return, (__arg0,)) = (
+                    &raw mut (*(copied)).1,
+                    ((&raw const source.1).bind_lvalue_const(),),
+                );
                 __return.write(((*__arg0) as i64));
             };
         }
@@ -84,16 +90,20 @@ pub unsafe fn test_1() {
             match ((temporary!(__tmp_1 = (6, 7)) as *mut (i32, i32)),) {
                 (__tmp_0,) => {
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(moved)).0, (&raw mut (*__tmp_0).0,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(moved)).0,
+                            ((&raw mut (*__tmp_0).0).bind_rvalue(),),
+                        );
                         p1_implicit_conversion_by_constructor_Meters::constructor_1(
                             __return,
                             (*__arg0),
                         );
                     };
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(moved)).1, (&raw mut (*__tmp_0).1,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(moved)).1,
+                            ((&raw mut (*__tmp_0).1).bind_rvalue(),),
+                        );
                         __return.write(((*__arg0) as i64));
                     };
                 }
@@ -128,13 +138,17 @@ pub unsafe fn test_2() {
             match ((temporary!(__tmp_3 = (5, 6)) as *mut (i32, i32)),) {
                 (__tmp_2,) => {
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(converted)).0, (&raw mut (*__tmp_2).0,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(converted)).0,
+                            ((&raw mut (*__tmp_2).0).bind_rvalue(),),
+                        );
                         p2_explicit_constructor_Celsius::constructor_1(__return, (*__arg0));
                     };
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(converted)).1, (&raw mut (*__tmp_2).1,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(converted)).1,
+                            ((&raw mut (*__tmp_2).1).bind_rvalue(),),
+                        );
                         __return.write((*__arg0));
                     };
                 }

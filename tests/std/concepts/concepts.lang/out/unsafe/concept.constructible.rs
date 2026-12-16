@@ -49,11 +49,17 @@ pub unsafe fn test_0() {
         ((p1_constructible_from_Meters, i32)),
         |converted| {
             {
-                let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
+                let (__return, (__arg0,)) = (
+                    &raw mut (*(converted)).0,
+                    ((&raw mut source.0).bind_lvalue(),),
+                );
                 p1_constructible_from_Meters::constructor_1(__return, (*__arg0));
             };
             {
-                let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
+                let (__return, (__arg0,)) = (
+                    &raw mut (*(converted)).1,
+                    ((&raw mut source.1).bind_lvalue(),),
+                );
                 __return.write(p1_constructible_from_Ratio::to_i32(&raw const (*__arg0)));
             };
         }

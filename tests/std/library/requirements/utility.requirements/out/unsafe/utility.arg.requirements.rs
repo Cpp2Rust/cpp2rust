@@ -85,7 +85,7 @@ pub unsafe fn test_0() {
                                     Indirection::indirection(__it.bind_lvalue_const())
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                    (&(*__tmp_1)).bind_lvalue_const(),
+                                    (&raw const (*__tmp_1)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
@@ -138,7 +138,7 @@ pub unsafe fn test_0() {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_6)).bind_lvalue_const(),
+                                (&raw const (*__tmp_6)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -418,7 +418,7 @@ pub unsafe fn test_1() {
                                     Indirection::indirection(__it.bind_lvalue_const())
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                    (&(*__tmp_17)).bind_lvalue_const(),
+                                    (&raw const (*__tmp_17)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
@@ -472,7 +472,7 @@ pub unsafe fn test_1() {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_22)).bind_lvalue_const(),
+                                (&raw const (*__tmp_22)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -541,7 +541,7 @@ pub unsafe fn test_1() {
                                     Indirection::indirection(__it.bind_lvalue_const())
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                    (&(*__tmp_27)).bind_lvalue_const(),
+                                    (&raw const (*__tmp_27)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
@@ -591,7 +591,7 @@ pub unsafe fn test_1() {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_32)).bind_lvalue_const(),
+                                (&raw const (*__tmp_32)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -708,8 +708,11 @@ pub unsafe fn test_3() {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut table29_member_operator_Version {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -1234,8 +1237,11 @@ pub unsafe fn test_6() {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut table29_result_convertible_to_bool_Priority {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {

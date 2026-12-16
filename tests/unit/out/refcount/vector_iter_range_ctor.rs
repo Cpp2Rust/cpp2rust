@@ -311,14 +311,20 @@ fn main_0() -> i32 {
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.0.as_pointer()),
-                                ((*__arg0.upgrade().deref()).0.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .0
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
                             __return.write((__arg0.read()));
                         };
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.1.as_pointer()),
-                                ((*__arg0.upgrade().deref()).1.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .1
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
                             __return.write((__arg0.read()));
                         };
@@ -414,14 +420,20 @@ fn main_0() -> i32 {
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.0.as_pointer()),
-                                ((*__arg0.upgrade().deref()).0.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .0
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
                             __return.write((__arg0.read()));
                         };
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.1.as_pointer()),
-                                ((*__arg0.upgrade().deref()).1.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .1
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
                             __return.write((__arg0.read()));
                         };

@@ -373,7 +373,7 @@ pub unsafe fn test_6() {
                                         .write(CxxVector::begin((&mut v).bind_lvalue()))
                                 ))
                                 .bind_lvalue_const(),
-                                (&1_isize).bind_lvalue_const()
+                                (&raw const 1_isize).bind_lvalue_const()
                             )
                         ))
                         .bind_lvalue_const()
@@ -394,7 +394,7 @@ pub unsafe fn test_6() {
                                         .write(CxxVector::begin((&mut v).bind_lvalue()))
                                 ))
                                 .bind_lvalue_const(),
-                                (&3_isize).bind_lvalue_const()
+                                (&raw const 3_isize).bind_lvalue_const()
                             )
                         ))
                         .bind_lvalue_const()

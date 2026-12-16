@@ -106,14 +106,14 @@ pub fn test_1() {
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer(),),
+                ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
             __return.write(({ p2_implicit_conversion_function_Ratio::to_i32((__arg0).clone()) }));
         };
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer(),),
+                ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
             __return.write(
                 (({ p2_implicit_conversion_function_Ratio::to_i32((__arg0).clone()) }) as i64),

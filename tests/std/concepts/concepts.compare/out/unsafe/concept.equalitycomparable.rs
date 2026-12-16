@@ -183,7 +183,7 @@ pub unsafe fn test_3() {
                         Indirection::indirection(__it.bind_lvalue_const())
                             .as_ptr()
                             .bind_lvalue_const(),
-                        (&(*__tmp_4)).bind_lvalue_const(),
+                        (&raw const (*__tmp_4)).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
@@ -238,7 +238,7 @@ pub unsafe fn test_3() {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_10)).bind_lvalue_const(),
+                                (&raw const (*__tmp_10)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }

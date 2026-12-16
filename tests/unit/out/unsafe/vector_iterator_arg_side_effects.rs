@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
         .write(CxxVector::end((&mut w).bind_lvalue())));
     let ra: *mut RandomAccessIterator<i32> = &mut (*SubtractionAssignment::subtraction_assignment(
         (&mut a).bind_lvalue(),
-        (&3_isize).bind_lvalue_const(),
+        (&raw const 3_isize).bind_lvalue_const(),
     )
     .as_ptr());
     assert!(
@@ -124,7 +124,7 @@ unsafe fn main_0() -> i32 {
     );
     let rd: *mut RandomAccessIterator<i32> = &mut (*AdditionAssignment::addition_assignment(
         (&mut a).bind_lvalue(),
-        (&2_isize).bind_lvalue_const(),
+        (&raw const 2_isize).bind_lvalue_const(),
     )
     .as_ptr());
     assert!(

@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
                     {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         (*__lhs) = (*__arg0);
                     };
@@ -133,7 +133,7 @@ unsafe fn main_0() -> i32 {
                     {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         (*__lhs) = ((*__arg0) as i64);
                     };
@@ -185,7 +185,7 @@ unsafe fn main_0() -> i32 {
                     {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         (*__lhs) = {
                             let mut __v: Degrees = ZeroInitialization::zero_init();
@@ -234,7 +234,7 @@ unsafe fn main_0() -> i32 {
                     {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         (*__lhs) = ((*__arg0) as f64);
                     };
@@ -276,7 +276,7 @@ unsafe fn main_0() -> i32 {
                     {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         Tally::operator_assign_1(&raw mut (*__lhs), __arg0);
                     };
@@ -319,7 +319,7 @@ unsafe fn main_0() -> i32 {
                     {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         Tally::operator_assign_2(&raw mut (*__lhs), __arg0);
                     };

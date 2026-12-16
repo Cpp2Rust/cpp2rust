@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection(__it.bind_lvalue_const())
                         .as_ptr()
                         .bind_lvalue_const(),
-                    (&(*__tmp_0)).bind_lvalue_const(),
+                    (&raw const (*__tmp_0)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
@@ -138,7 +138,7 @@ unsafe fn main_0() -> i32 {
                                         Indirection::indirection(__it.bind_lvalue_const())
                                             .as_ptr()
                                             .bind_lvalue_const(),
-                                        (&(*__tmp_6)).bind_lvalue_const(),
+                                        (&raw const (*__tmp_6)).bind_lvalue_const(),
                                     ) {
                                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                     }
@@ -189,7 +189,7 @@ unsafe fn main_0() -> i32 {
                                             .write(CxxVector::begin((&mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
-                                    (&2_isize).bind_lvalue_const()
+                                    (&raw const 2_isize).bind_lvalue_const()
                                 )
                             ))
                             .bind_parameter_object()
@@ -207,7 +207,7 @@ unsafe fn main_0() -> i32 {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_11)).bind_lvalue_const(),
+                                (&raw const (*__tmp_11)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -229,7 +229,7 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_16).write(CxxVector::begin((&mut w).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&3_isize).bind_lvalue_const()
+                    (&raw const 3_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const()
@@ -257,7 +257,7 @@ unsafe fn main_0() -> i32 {
                                             .write(CxxVector::begin((&mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
-                                    (&2_isize).bind_lvalue_const()
+                                    (&raw const 2_isize).bind_lvalue_const()
                                 )
                             ))
                             .bind_parameter_object()
@@ -275,7 +275,7 @@ unsafe fn main_0() -> i32 {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_18)).bind_lvalue_const(),
+                                (&raw const (*__tmp_18)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -319,7 +319,7 @@ unsafe fn main_0() -> i32 {
                                             .write(CxxVector::begin((&mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
-                                    (&2_isize).bind_lvalue_const()
+                                    (&raw const 2_isize).bind_lvalue_const()
                                 )
                             ))
                             .bind_parameter_object()
@@ -334,7 +334,7 @@ unsafe fn main_0() -> i32 {
                                             .write(CxxVector::begin((&mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
-                                    (&4_isize).bind_lvalue_const()
+                                    (&raw const 4_isize).bind_lvalue_const()
                                 )
                             ))
                             .bind_parameter_object()
@@ -346,7 +346,7 @@ unsafe fn main_0() -> i32 {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_24)).bind_lvalue_const(),
+                                (&raw const (*__tmp_24)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -368,7 +368,7 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_30).write(CxxVector::begin((&mut w).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&4_isize).bind_lvalue_const()
+                    (&raw const 4_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const()
@@ -413,7 +413,7 @@ unsafe fn main_0() -> i32 {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&(*__tmp_32)).bind_lvalue_const(),
+                                (&raw const (*__tmp_32)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -435,7 +435,7 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_36).write(CxxVector::begin((&mut p).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&1_isize).bind_lvalue_const()
+                    (&raw const 1_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const()

@@ -96,8 +96,7 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         __lhs.write((__arg0.read()));
                     };
@@ -148,8 +147,7 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         __lhs.write(((__arg0.read()) as i64));
                     };
@@ -207,8 +205,7 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         let __rhs = {
                             let __v: Value<Degrees> =
@@ -274,8 +271,7 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         __lhs.write(((__arg0.read()) as f64));
                     };
@@ -325,8 +321,7 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         Tally::operator_assign_1((__lhs).clone(), (__arg0).clone());
                     };
@@ -378,8 +373,7 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         Tally::operator_assign_2((__lhs).clone(), (__arg0).clone());
                     };

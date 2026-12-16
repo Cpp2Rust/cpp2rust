@@ -107,11 +107,17 @@ pub unsafe fn test_2() {
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).0,
+                ((&raw mut source.0).bind_rvalue(),),
+            );
             __return.write(((*__arg0) as i64));
         };
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).1,
+                ((&raw mut source.1).bind_rvalue(),),
+            );
             __return.write((*__arg0).take());
         };
     });
@@ -152,11 +158,11 @@ pub unsafe fn test_3() {
         std::mem::DropGuard::new(&raw mut target, |__p| unsafe { Destructible::destroy(__p) });
     {
         {
-            let (__lhs, __arg0) = (&raw mut target.0, &raw mut source.0);
+            let (__lhs, __arg0) = (&raw mut target.0, (&raw mut source.0).bind_rvalue());
             (*__lhs) = ((*__arg0) as i64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut target.1, &raw mut source.1);
+            let (__lhs, __arg0) = (&raw mut target.1, (&raw mut source.1).bind_rvalue());
             {
                 (*__lhs) = (*__arg0).take();
             };
@@ -191,20 +197,20 @@ pub unsafe fn test_4() {
     let mut c: (i32, i32) = (2, 0);
     assert!(
         !(Cpp17EqualityComparable::is_equal(
-            (&a.0).bind_lvalue_const(),
-            (&b.0).bind_lvalue_const()
+            (&raw const a.0).bind_lvalue_const(),
+            (&raw const b.0).bind_lvalue_const()
         ) && Cpp17EqualityComparable::is_equal(
-            (&a.1).bind_lvalue_const(),
-            (&b.1).bind_lvalue_const(),
+            (&raw const a.1).bind_lvalue_const(),
+            (&raw const b.1).bind_lvalue_const(),
         ))
     );
     assert!(
         !(!(Cpp17EqualityComparable::is_equal(
-            (&a.0).bind_lvalue_const(),
-            (&a.0).bind_lvalue_const()
+            (&raw const a.0).bind_lvalue_const(),
+            (&raw const a.0).bind_lvalue_const()
         ) && Cpp17EqualityComparable::is_equal(
-            (&a.1).bind_lvalue_const(),
-            (&a.1).bind_lvalue_const(),
+            (&raw const a.1).bind_lvalue_const(),
+            (&raw const a.1).bind_lvalue_const(),
         )))
     );
     assert!(LessThanComparable::is_less(
@@ -292,21 +298,21 @@ pub unsafe fn test_7() {
     let mut to_y: (LvalueRef<i32>, i32) = ((&mut y).bind_lvalue(), 0);
     assert!(
         Cpp17EqualityComparable::is_equal(
-            (&to_x.0).bind_lvalue_const(),
-            (&to_y.0).bind_lvalue_const()
+            (&raw const to_x.0).bind_lvalue_const(),
+            (&raw const to_y.0).bind_lvalue_const()
         ) && Cpp17EqualityComparable::is_equal(
-            (&to_x.1).bind_lvalue_const(),
-            (&to_y.1).bind_lvalue_const(),
+            (&raw const to_x.1).bind_lvalue_const(),
+            (&raw const to_y.1).bind_lvalue_const(),
         )
     );
     y = 5;
     assert!(
         !(Cpp17EqualityComparable::is_equal(
-            (&to_x.0).bind_lvalue_const(),
-            (&to_y.0).bind_lvalue_const()
+            (&raw const to_x.0).bind_lvalue_const(),
+            (&raw const to_y.0).bind_lvalue_const()
         ) && Cpp17EqualityComparable::is_equal(
-            (&to_x.1).bind_lvalue_const(),
-            (&to_y.1).bind_lvalue_const(),
+            (&raw const to_x.1).bind_lvalue_const(),
+            (&raw const to_y.1).bind_lvalue_const(),
         ))
     );
 }

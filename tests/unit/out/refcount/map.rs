@@ -917,14 +917,14 @@ fn main_0() -> i32 {
                             {
                                 let (__return, (__arg0,)) = (
                                     (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
-                                    ((*__tmp_73.upgrade().deref()).0.as_pointer(),),
+                                    ((*__tmp_73.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                                 );
                                 __return.write((__arg0.read()));
                             };
                             {
                                 let (__return, (__arg0,)) = (
                                     (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
-                                    ((*__tmp_73.upgrade().deref()).1.as_pointer(),),
+                                    ((*__tmp_73.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                                 );
                                 __return.write((__arg0.read()));
                             };

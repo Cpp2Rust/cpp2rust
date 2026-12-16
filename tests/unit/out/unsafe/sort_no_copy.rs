@@ -168,8 +168,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -281,8 +284,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -338,8 +344,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -392,8 +401,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -451,7 +463,7 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_9).write(CxxVector::begin((&mut vec_).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&1_isize).bind_lvalue_const()
+                    (&raw const 1_isize).bind_lvalue_const()
                 )
             ))
             .bind_parameter_object()
@@ -469,8 +481,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -563,8 +578,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Bag {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -663,8 +681,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Bag {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -733,7 +754,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection(__it.bind_lvalue_const())
                         .as_ptr()
                         .bind_lvalue_const(),
-                    (&bags[(1) as usize]).bind_lvalue_const(),
+                    (&raw const bags[(1) as usize]).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
@@ -749,7 +770,7 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_20).write(CxxVector::begin((&mut bag_vec).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&1_isize).bind_lvalue_const()
+                    (&raw const 1_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const()
@@ -812,7 +833,7 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_25).write(CxxVector::begin((&mut bag_vec).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&2_isize).bind_lvalue_const()
+                    (&raw const 2_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const()
@@ -945,8 +966,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut MoveOnly {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -1000,8 +1024,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut MoveOnly {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {

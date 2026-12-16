@@ -78,7 +78,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             Indirection::indirection(__it.bind_lvalue_const())
                                 .as_ptr()
                                 .bind_lvalue_const(),
-                            (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
+                            (&raw const (*sigma.offset((i) as isize))).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.bind_lvalue());
                         }

@@ -178,8 +178,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Lt {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -246,7 +249,7 @@ unsafe fn main_0() -> i32 {
                         Indirection::indirection(__it.bind_lvalue_const())
                             .as_ptr()
                             .bind_lvalue_const(),
-                        (&two).bind_lvalue_const(),
+                        (&raw const two).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
@@ -284,7 +287,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection(__it.bind_lvalue_const())
                         .as_ptr()
                         .bind_lvalue_const(),
-                    (&nine).bind_lvalue_const(),
+                    (&raw const nine).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
@@ -329,8 +332,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Cmp {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -387,7 +393,7 @@ unsafe fn main_0() -> i32 {
                         Indirection::indirection(__it.bind_lvalue_const())
                             .as_ptr()
                             .bind_lvalue_const(),
-                        (&three).bind_lvalue_const(),
+                        (&raw const three).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
@@ -430,8 +436,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Free {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -485,7 +494,7 @@ unsafe fn main_0() -> i32 {
                         Indirection::indirection(__it.bind_lvalue_const())
                             .as_ptr()
                             .bind_lvalue_const(),
-                        (&ftwo).bind_lvalue_const(),
+                        (&raw const ftwo).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }

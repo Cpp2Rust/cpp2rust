@@ -170,7 +170,7 @@ unsafe fn main_0() -> i32 {
                                         .write(CxxVector::begin((&mut v2).bind_lvalue()))
                                 ))
                                 .bind_lvalue_const(),
-                                (&1_isize).bind_lvalue_const()
+                                (&raw const 1_isize).bind_lvalue_const()
                             )
                         ))
                         .bind_lvalue_const()
@@ -234,7 +234,7 @@ unsafe fn main_0() -> i32 {
                                         .write(CxxVector::begin((&mut v2).bind_lvalue()))
                                 ))
                                 .bind_lvalue_const(),
-                                (&2_isize).bind_lvalue_const()
+                                (&raw const 2_isize).bind_lvalue_const()
                             )
                         ))
                         .bind_lvalue_const()
@@ -373,7 +373,7 @@ unsafe fn main_0() -> i32 {
                                                 ))
                                             ))
                                             .bind_lvalue_const(),
-                                            (&1_isize).bind_lvalue_const()
+                                            (&raw const 1_isize).bind_lvalue_const()
                                         )
                                     ))
                                     .bind_lvalue_const()
@@ -662,7 +662,7 @@ unsafe fn main_0() -> i32 {
                                     .write(CxxVector::begin((&mut v16).bind_lvalue()))
                             ))
                             .bind_lvalue_const(),
-                            (&1_isize).bind_lvalue_const()
+                            (&raw const 1_isize).bind_lvalue_const()
                         )
                     ))
                     .bind_lvalue_const()
@@ -733,7 +733,7 @@ unsafe fn main_0() -> i32 {
                                         .write(CxxVector::begin((&mut longs).bind_lvalue()))
                                 ))
                                 .bind_lvalue_const(),
-                                (&1_isize).bind_lvalue_const()
+                                (&raw const 1_isize).bind_lvalue_const()
                             )
                         ))
                         .bind_lvalue_const()

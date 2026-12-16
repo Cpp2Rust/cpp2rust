@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection(__it.bind_lvalue_const())
                         .as_ptr()
                         .bind_lvalue_const(),
-                    (&(*__tmp_0)).bind_lvalue_const(),
+                    (&raw const (*__tmp_0)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
@@ -87,7 +87,10 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> LvalueRef<i32> {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
             };
             for __i in (1..__n).rev() {
                 let __j = libc::rand() as isize % (__i + 1);
@@ -118,8 +121,11 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut i32 {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
+                Subscripting::subscripting(
+                    __first.bind_lvalue_const(),
+                    (&raw const __i).bind_lvalue_const(),
+                )
+                .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {

@@ -132,14 +132,14 @@ pub fn test_1() {
                     {
                         let (__return, (__arg0,)) = (
                             (converted.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).0.as_pointer(),),
+                            ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                         );
                         p1_convertible_to_Meters::constructor_1(__return.clone(), (__arg0.read()));
                     };
                     {
                         let (__return, (__arg0,)) = (
                             (converted.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).1.as_pointer(),),
+                            ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                         );
                         __return.write(({ p1_convertible_to_Ratio::to_i32((__arg0).clone()) }));
                     };
@@ -163,14 +163,14 @@ pub fn test_2() {
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer(),),
+                ((*source.borrow()).0.as_pointer().bind_lvalue(),),
             );
             __return.write(((__arg0.read()) as i64));
         };
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer(),),
+                ((*source.borrow()).1.as_pointer().bind_lvalue(),),
             );
             __return.write(((__arg0.read()) as i32));
         };
@@ -194,14 +194,14 @@ pub fn test_2() {
                 {
                     let (__return, (__arg0,)) = (
                         (flags.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).0.as_pointer(),),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     __return.write(((__arg0.read()) != 0));
                 };
                 {
                     let (__return, (__arg0,)) = (
                         (flags.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).1.as_pointer(),),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                     __return.write(((__arg0.read()) as f64));
                 };
