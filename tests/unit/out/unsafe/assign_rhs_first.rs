@@ -20,7 +20,8 @@ pub unsafe fn advance_1() -> i32 {
 pub struct S {
     pub ptr: *mut i32,
 }
-pub unsafe fn by_ref_2(r: *mut *mut i32) {
+pub unsafe fn by_ref_2(r: LvalueRef<*mut i32>) {
+    let r = (r.as_ptr() as *mut *mut i32);
     (*(*r).offset((1) as isize)) += advance_1();
 }
 pub fn main() {
@@ -42,7 +43,7 @@ unsafe fn main_0() -> i32 {
     assert!(((q) == (a.as_mut_ptr().offset((3) as isize))) && ((a[(4) as usize]) == (15)));
     (*(*pq).offset((1) as isize)) = advance_1();
     assert!(((q) == (a.as_mut_ptr().offset((4) as isize))) && ((a[(5) as usize]) == (10)));
-    by_ref_2(&mut q);
+    by_ref_2(LvalueRef::bind(&mut q));
     assert!(((q) == (a.as_mut_ptr().offset((5) as isize))) && ((a[(6) as usize]) == (17)));
     let mut s: S = S {
         ptr: a.as_mut_ptr(),

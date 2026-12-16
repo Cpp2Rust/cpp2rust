@@ -10,8 +10,9 @@ use std::rc::Rc;
 pub unsafe fn bar_0() -> i32 {
     return 1;
 }
-pub unsafe fn foo_1(x: *mut i32) -> *mut i32 {
-    return x;
+pub unsafe fn foo_1(x: LvalueRef<i32>) -> LvalueRef<i32> {
+    let x = (x.as_ptr() as *mut i32);
+    return LvalueRef::bind(x);
 }
 pub fn main() {
     unsafe {
@@ -21,9 +22,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 5;
-    let mut y: i32 = (*foo_1(&mut x));
-    let z: *mut i32 = foo_1(&mut x);
-    assert!((((((*foo_1(&mut x,)) + (*foo_1(&mut y,))) + (*foo_1(z,))) + (bar_0())) == (16)));
+    let mut y: i32 = (*((foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32));
+    let z: *mut i32 = ((foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32);
+    assert!(
+        (((((*((foo_1(LvalueRef::bind(&mut x,))).as_ptr() as *mut i32))
+            + (*((foo_1(LvalueRef::bind(&mut y,))).as_ptr() as *mut i32)))
+            + (*((foo_1(LvalueRef::bind(z,))).as_ptr() as *mut i32)))
+            + (bar_0()))
+            == (16))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

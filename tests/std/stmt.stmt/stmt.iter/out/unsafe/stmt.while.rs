@@ -24,7 +24,11 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(
+        this: LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
+    ) -> bool {
+        let this =
+            (this.as_ptr() as *const p2_condition_variable_created_each_iteration_ConvertsToBool);
         return (((*this).value) != (0));
     }
 }
@@ -41,9 +45,9 @@ pub unsafe fn test_2() {
             condition,
             p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
-        if !(p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
+        if !(p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(LvalueRef::bind(
             &raw const condition,
-        )) {
+        ))) {
             break;
         }
         iterations.prefix_inc();
@@ -75,7 +79,10 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(
+        this: LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const p2_continue_destroys_condition_variable_ConvertsToBool);
         return (((*this).value) != (0));
     }
 }
@@ -93,8 +100,9 @@ pub unsafe fn test_5() {
             condition,
             p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
-        if !(p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&raw const condition))
-        {
+        if !(p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(LvalueRef::bind(
+            &raw const condition,
+        ))) {
             break;
         }
         remaining.prefix_dec();

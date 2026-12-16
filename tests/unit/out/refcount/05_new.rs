@@ -17,7 +17,8 @@ pub struct A {}
 #[byte_size(1)]
 pub struct D {}
 impl D {
-    pub fn operator_call(this: Ptr<Self>, mut ptr: Ptr<A>) {
+    pub fn operator_call(this: LvalueRef<Const<D>>, mut ptr: Ptr<A>) {
+        let this = this.as_pointer();
         ptr.delete();
     }
 }
@@ -34,7 +35,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         D::operator_call(
-            temporary!(__tmp_0 = Rc::new(RefCell::new(<D>::default()))),
+            LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(<D>::default())))),
             Ptr::alloc(<A>::default()),
         )
     };

@@ -23,7 +23,8 @@ impl Owner {
         (&raw mut (*this).p).write((*o).p);
         (*o).p = std::ptr::null_mut();
     }
-    pub unsafe fn take(this: *mut Self) -> FnPtr<fn() -> i32> {
+    pub unsafe fn take(this: LvalueRef<Owner>) -> FnPtr<fn() -> i32> {
+        let this = (this.as_ptr() as *mut Owner);
         return lambda!(
             {
                 let self_: Owner = {
@@ -96,7 +97,7 @@ unsafe fn main_0() -> i32 {
     consume.call();
     assert!(((total) == (7)));
     object!(o2, Owner::constructor_1(9));
-    let mut t: FnPtr<fn() -> i32> = Owner::take(&raw mut o2);
+    let mut t: FnPtr<fn() -> i32> = Owner::take(LvalueRef::bind(&raw mut o2));
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
     assert!((o2.p).is_null());
     assert!(((t.call()) == (9)));

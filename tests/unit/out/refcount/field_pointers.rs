@@ -57,13 +57,16 @@ pub struct Outer {
     pub buf: Box<[i32]>,
 }
 impl Outer {
-    pub fn next(this: Ptr<Self>) -> i32 {
+    pub fn next(this: LvalueRef<Outer>) -> i32 {
+        let this = this.as_pointer();
         return (array_elem!(this, buf, field!(this, x).with_mut(|__v| __v.postfix_inc())).read());
     }
-    pub fn sum(this: Ptr<Self>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Outer>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
     }
-    pub fn push(this: Ptr<Self>, mut k: i32) {
+    pub fn push(this: LvalueRef<Outer>, mut k: i32) {
+        let this = this.as_pointer();
         CxxVector::push_back_rvalue(
             (field_ptr!(this, v)).bind_lvalue(),
             ((Rc::new(RefCell::new((k + this.with(|__s| __s.x))))).as_pointer()).bind_rvalue(),
@@ -156,19 +159,19 @@ fn main_0() -> i32 {
             })
     );
     (*o.borrow_mut()).x = 0;
-    let mut first: i32 = ({ Outer::next(o.as_pointer()) });
+    let mut first: i32 = ({ Outer::next(LvalueRef::bind(o.as_pointer())) });
     assert!((first == 0) && ({ (*o.borrow()).x } == 1));
     let __rhs = ({ (*o.borrow()).inner.a } + ({ bump_1((o.as_pointer())) }));
     (*o.borrow_mut()).x = __rhs;
     assert!(({ (*o.borrow()).x } == 4));
-    ({ Outer::push(o.as_pointer(), { (*o.borrow()).inner.a }) });
+    ({ Outer::push(LvalueRef::bind(o.as_pointer()), { (*o.borrow()).inner.a }) });
     assert!(
         (CxxVector::size((field_ptr!(o.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
             && ((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), 0_usize)
                 .read())
                 == 7)
     );
-    assert!((({ Outer::sum(o.as_pointer(),) }) == 7));
+    assert!((({ Outer::sum(LvalueRef::bind(o.as_pointer()),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));
     {
         let mut __tmp_0 = {

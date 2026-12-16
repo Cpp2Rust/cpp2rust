@@ -15,13 +15,17 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub unsafe fn operator_lt(this: *const Self, o: *const Lt) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Lt>>, o: LvalueRef<Const<Lt>>) -> bool {
+        let this = (this.as_ptr() as *const Lt);
+        let o = (o.as_ptr() as *const Lt);
         return (((*this).v) < ((*o).v));
     }
 }
 operators!(
     Lt,
-    is_less = |__lhs, __rhs| { Lt::operator_lt(&raw const (*__lhs), __rhs,) },
+    is_less = |__lhs, __rhs| {
+        Lt::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+    },
 );
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -31,14 +35,20 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub unsafe fn operator_eq(this: *const Self, o: *const Eq) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Eq>>, o: LvalueRef<Const<Eq>>) -> bool {
+        let this = (this.as_ptr() as *const Eq);
+        let o = (o.as_ptr() as *const Eq);
         return (((*this).v) == ((*o).v));
     }
 }
 operators!(
     Eq,
-    is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| {
+        Eq::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(Eq::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs)))
+    },
 );
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -49,25 +59,54 @@ pub struct Cmp {
     pub v: i32,
 }
 impl Cmp {
-    pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> libcc2rs::StrongOrdering {
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Cmp>>,
+        o: LvalueRef<Const<Cmp>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = (this.as_ptr() as *const Cmp);
+        let o = (o.as_ptr() as *const Cmp);
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).v), &((*o).v)));
     }
-    pub unsafe fn operator_eq(this: *const Self, o: *const Cmp) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Cmp>>, o: LvalueRef<Const<Cmp>>) -> bool {
+        let this = (this.as_ptr() as *const Cmp);
+        let o = (o.as_ptr() as *const Cmp);
         return (((*this).v) == ((*o).v));
     }
 }
 operators!(
     Cmp,
-    is_equal = |__lhs, __rhs| { Cmp::operator_eq(&raw const (*__lhs), __rhs,) },
-    is_not_equal = |__lhs, __rhs| { !(Cmp::operator_eq(&raw const (*__lhs), __rhs,)) },
-    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater = |__lhs, __rhs| { libcc2rs::is_gt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_less_equal =
-        |__lhs, __rhs| { libcc2rs::is_lteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
-    is_greater_equal =
-        |__lhs, __rhs| { libcc2rs::is_gteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_equal = |__lhs, __rhs| {
+        Cmp::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(Cmp::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs)))
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(Cmp::operator_cmp(
+            LvalueRef::bind(&raw const (*__lhs)),
+            LvalueRef::bind(__rhs),
+        ))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(Cmp::operator_cmp(
+            LvalueRef::bind(&raw const (*__lhs)),
+            LvalueRef::bind(__rhs),
+        ))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(Cmp::operator_cmp(
+            LvalueRef::bind(&raw const (*__lhs)),
+            LvalueRef::bind(__rhs),
+        ))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(Cmp::operator_cmp(
+            LvalueRef::bind(&raw const (*__lhs)),
+            LvalueRef::bind(__rhs),
+        ))
+    },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Cmp::operator_cmp(&raw const (*__lhs), __rhs)
+        Cmp::operator_cmp(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
     },
 );
 #[repr(C)]
@@ -77,37 +116,31 @@ operators!(
 pub struct Free {
     pub v: i32,
 }
-operators!(
-    Free,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Free = __lhs;
-            operator_eq_0(_a, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _a: *const Free = __lhs;
-            operator_eq_0(_a, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Free = __lhs;
-            operator_lt_1(_a, __rhs)
-        })
-    },
-);
-pub unsafe fn operator_lt_1(a: *const Free, b: *const Free) -> bool {
+operators!( Free , is_equal = |__lhs, __rhs| { ( { let _a: *const Free  = __lhs ; operator_eq_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Free  = __lhs ; operator_eq_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , is_less = |__lhs, __rhs| { ( { let _a: *const Free  = __lhs ; operator_lt_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+pub unsafe fn operator_lt_1(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
+    let a = (a.as_ptr() as *const Free);
+    let b = (b.as_ptr() as *const Free);
     return (((*a).v) < ((*b).v));
 }
-pub unsafe fn operator_eq_0(a: *const Free, b: *const Free) -> bool {
+pub unsafe fn operator_eq_0(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
+    let a = (a.as_ptr() as *const Free);
+    let b = (b.as_ptr() as *const Free);
     return (((*a).v) == ((*b).v));
 }
-pub unsafe fn operator_eq_2(a: *const Wrapped_int_, b: *const Wrapped_int_) -> bool {
+pub unsafe fn operator_eq_2(
+    a: LvalueRef<Const<Wrapped_int_>>,
+    b: LvalueRef<Const<Wrapped_int_>>,
+) -> bool {
+    let a = (a.as_ptr() as *const Wrapped_int_);
+    let b = (b.as_ptr() as *const Wrapped_int_);
     return (((*a).v) == ((*b).v));
 }
-pub unsafe fn operator_lt_3(a: *const Wrapped_int_, b: *const Wrapped_int_) -> bool {
+pub unsafe fn operator_lt_3(
+    a: LvalueRef<Const<Wrapped_int_>>,
+    b: LvalueRef<Const<Wrapped_int_>>,
+) -> bool {
+    let a = (a.as_ptr() as *const Wrapped_int_);
+    let b = (b.as_ptr() as *const Wrapped_int_);
     return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
@@ -117,27 +150,7 @@ pub unsafe fn operator_lt_3(a: *const Wrapped_int_, b: *const Wrapped_int_) -> b
 pub struct Wrapped_int_ {
     pub v: i32,
 }
-operators!(
-    Wrapped_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Wrapped_int_ = __lhs;
-            operator_eq_2(_a, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _a: *const Wrapped_int_ = __lhs;
-            operator_eq_2(_a, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Wrapped_int_ = __lhs;
-            operator_lt_3(_a, __rhs)
-        })
-    },
-);
+operators!( Wrapped_int_ , is_equal = |__lhs, __rhs| { ( { let _a: *const Wrapped_int_  = __lhs ; operator_eq_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Wrapped_int_  = __lhs ; operator_eq_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , is_less = |__lhs, __rhs| { ( { let _a: *const Wrapped_int_  = __lhs ; operator_lt_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

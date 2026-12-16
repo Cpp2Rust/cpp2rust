@@ -56,7 +56,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -84,8 +85,8 @@ impl Destructible for AssertsDtorCountAtExit {
         assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
     }
 }
-pub fn instance_4() -> Ptr<LifetimeTracked> {
-    return t_5.with(|v| v.as_pointer());
+pub fn instance_4() -> LvalueRef<LifetimeTracked> {
+    return LvalueRef::bind(t_5.with(|v| v.as_pointer()));
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
@@ -117,21 +118,21 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
-    ({ LifetimeTracked::use_(({ instance_4() })) });
+    ({ LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer())) });
     ({ b_use_7() });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
-    assert!((({ instance_4() }).with(|__s| __s.uses) == 2));
-    assert!((({ instance_4() }) == ({ b_address_8() })));
+    assert!((({ instance_4() }).as_pointer().with(|__s| __s.uses) == 2));
+    assert!(((({ instance_4() }).as_pointer()) == ({ b_address_8() })));
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
     return 0;
 }
 pub fn b_use_7() {
-    ({ LifetimeTracked::use_(({ instance_4() })) });
+    ({ LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer())) });
 }
 pub fn b_address_8() -> Ptr<LifetimeTracked> {
-    return ({ instance_4() });
+    return (({ instance_4() }).as_pointer());
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

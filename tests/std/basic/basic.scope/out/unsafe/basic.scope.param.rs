@@ -22,7 +22,14 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
         assert!(((amount) == (14)));
         assert!((((*this).amount) == (5)));
     }
-    pub unsafe fn add(this: *const Self, mut amount: i32) -> i32 {
+    pub unsafe fn add(
+        this: LvalueRef<
+            Const<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>,
+        >,
+        mut amount: i32,
+    ) -> i32 {
+        let this = (this.as_ptr()
+            as *const p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter);
         return (((*this).amount) + (amount));
     }
 }
@@ -34,7 +41,7 @@ pub unsafe fn test_0() {
     assert!(((object.amount) == (5)));
     assert!(
         ((p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
-            &raw const object,
+            LvalueRef::bind(&raw const object),
             20,
         )) == (25))
     );

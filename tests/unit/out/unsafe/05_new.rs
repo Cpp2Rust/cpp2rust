@@ -18,7 +18,8 @@ pub struct A {}
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct D {}
 impl D {
-    pub unsafe fn operator_call(this: *const Self, mut ptr: *const A) {
+    pub unsafe fn operator_call(this: LvalueRef<Const<D>>, mut ptr: *const A) {
+        let this = (this.as_ptr() as *const D);
         {
             let __p = ptr;
             if !__p.is_null() {
@@ -52,7 +53,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: D = ZeroInitialization::zero_init());
         D::operator_call(
-            &(*(temporary!(__tmp_0 = <D>::default()))),
+            LvalueRef::bind(&(*(temporary!(__tmp_0 = <D>::default())))),
             (Box::leak(Box::new(<A>::default())) as *mut A).cast_const(),
         )
     };

@@ -26,7 +26,8 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub unsafe fn set(this: *mut Self, mut p: *mut Data) {
+    pub unsafe fn set(this: LvalueRef<Holder>, mut p: *mut Data) {
+        let this = (this.as_ptr() as *mut Holder);
         (*this).data = if p.is_null() {
             None
         } else {
@@ -75,7 +76,7 @@ unsafe fn main_0() -> i32 {
         .v) == (3))
     );
     Holder::set(
-        &raw mut h,
+        LvalueRef::bind(&raw mut h),
         (Box::leak(Box::new(Data { v: 4 })) as *mut Data),
     );
     assert!(

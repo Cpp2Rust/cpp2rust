@@ -24,21 +24,46 @@ pub struct p1_each_relation_is_an_operator_Score {
     pub points: i32,
 }
 impl p1_each_relation_is_an_operator_Score {
-    pub fn operator_eq(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.points) } == { other.with(|__s| __s.points) });
     }
-    pub fn operator_lt(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
+    pub fn operator_lt(
+        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.points) } < { other.with(|__s| __s.points) });
     }
-    pub fn operator_gt(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
+    pub fn operator_gt(
+        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         (*greater_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.points) } > { other.with(|__s| __s.points) });
     }
-    pub fn operator_le(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
+    pub fn operator_le(
+        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         (*less_equal_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.points) } <= { other.with(|__s| __s.points) });
     }
-    pub fn operator_ge(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
+    pub fn operator_ge(
+        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         (*greater_equal_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
     }
@@ -46,22 +71,52 @@ impl p1_each_relation_is_an_operator_Score {
 operators!(
     p1_each_relation_is_an_operator_Score,
     is_equal = |__lhs, __rhs| {
-        ({ p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_each_relation_is_an_operator_Score::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        !({ p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        !({
+            p1_each_relation_is_an_operator_Score::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_less = |__lhs, __rhs| {
-        ({ p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_each_relation_is_an_operator_Score::operator_lt(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_greater = |__lhs, __rhs| {
-        ({ p1_each_relation_is_an_operator_Score::operator_gt((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_each_relation_is_an_operator_Score::operator_gt(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_less_equal = |__lhs, __rhs| {
-        ({ p1_each_relation_is_an_operator_Score::operator_le((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_each_relation_is_an_operator_Score::operator_le(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_greater_equal = |__lhs, __rhs| {
-        ({ p1_each_relation_is_an_operator_Score::operator_ge((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_each_relation_is_an_operator_Score::operator_ge(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 pub fn test_3() {
@@ -75,32 +130,50 @@ pub fn test_3() {
         }));
     assert!(
         ({
-            p1_each_relation_is_an_operator_Score::operator_lt(low.as_pointer(), high.as_pointer())
+            p1_each_relation_is_an_operator_Score::operator_lt(
+                LvalueRef::bind(low.as_pointer()),
+                LvalueRef::bind(high.as_pointer()),
+            )
         })
     );
     assert!(
         ({
-            p1_each_relation_is_an_operator_Score::operator_gt(high.as_pointer(), low.as_pointer())
+            p1_each_relation_is_an_operator_Score::operator_gt(
+                LvalueRef::bind(high.as_pointer()),
+                LvalueRef::bind(low.as_pointer()),
+            )
         })
     );
     assert!(
         ({
-            p1_each_relation_is_an_operator_Score::operator_le(low.as_pointer(), high.as_pointer())
+            p1_each_relation_is_an_operator_Score::operator_le(
+                LvalueRef::bind(low.as_pointer()),
+                LvalueRef::bind(high.as_pointer()),
+            )
         })
     );
     assert!(
         ({
-            p1_each_relation_is_an_operator_Score::operator_le(low.as_pointer(), low.as_pointer())
+            p1_each_relation_is_an_operator_Score::operator_le(
+                LvalueRef::bind(low.as_pointer()),
+                LvalueRef::bind(low.as_pointer()),
+            )
         })
     );
     assert!(
         ({
-            p1_each_relation_is_an_operator_Score::operator_ge(high.as_pointer(), low.as_pointer())
+            p1_each_relation_is_an_operator_Score::operator_ge(
+                LvalueRef::bind(high.as_pointer()),
+                LvalueRef::bind(low.as_pointer()),
+            )
         })
     );
     assert!(
         !({
-            p1_each_relation_is_an_operator_Score::operator_ge(low.as_pointer(), high.as_pointer())
+            p1_each_relation_is_an_operator_Score::operator_ge(
+                LvalueRef::bind(low.as_pointer()),
+                LvalueRef::bind(high.as_pointer()),
+            )
         })
     );
     assert!((greater_calls_0.with(|rc| *rc.borrow()) == 1));
@@ -117,13 +190,20 @@ pub struct p1_relations_from_three_way_Level {
     pub depth: i32,
 }
 impl p1_relations_from_three_way_Level {
-    pub fn operator_eq(this: Ptr<Self>, other: Ptr<p1_relations_from_three_way_Level>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<p1_relations_from_three_way_Level>>,
+        other: LvalueRef<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.depth) } == { other.with(|__s| __s.depth) });
     }
     pub fn operator_cmp(
-        this: Ptr<Self>,
-        other: Ptr<p1_relations_from_three_way_Level>,
+        this: LvalueRef<Const<p1_relations_from_three_way_Level>>,
+        other: LvalueRef<Const<p1_relations_from_three_way_Level>>,
     ) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
@@ -133,33 +213,68 @@ impl p1_relations_from_three_way_Level {
 operators!(
     p1_relations_from_three_way_Level,
     is_equal = |__lhs, __rhs| {
-        ({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_relations_from_three_way_Level::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        !({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        !({
+            p1_relations_from_three_way_Level::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
         )
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
         )
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
         )
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
         )
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 pub fn test_4() {
@@ -169,38 +284,50 @@ pub fn test_4() {
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 5 }));
     assert!(libcc2rs::is_lt(
         ({
-            p1_relations_from_three_way_Level::operator_cmp(shallow.as_pointer(), deep.as_pointer())
+            p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(shallow.as_pointer()),
+                LvalueRef::bind(deep.as_pointer()),
+            )
         })
     ));
     assert!(libcc2rs::is_gt(
         ({
-            p1_relations_from_three_way_Level::operator_cmp(deep.as_pointer(), shallow.as_pointer())
-        })
-    ));
-    assert!(libcc2rs::is_lteq(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(shallow.as_pointer(), deep.as_pointer())
+            p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(deep.as_pointer()),
+                LvalueRef::bind(shallow.as_pointer()),
+            )
         })
     ));
     assert!(libcc2rs::is_lteq(
         ({
             p1_relations_from_three_way_Level::operator_cmp(
-                shallow.as_pointer(),
-                shallow.as_pointer(),
+                LvalueRef::bind(shallow.as_pointer()),
+                LvalueRef::bind(deep.as_pointer()),
+            )
+        })
+    ));
+    assert!(libcc2rs::is_lteq(
+        ({
+            p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(shallow.as_pointer()),
+                LvalueRef::bind(shallow.as_pointer()),
             )
         })
     ));
     assert!(libcc2rs::is_gteq(
         ({
-            p1_relations_from_three_way_Level::operator_cmp(deep.as_pointer(), shallow.as_pointer())
+            p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(deep.as_pointer()),
+                LvalueRef::bind(shallow.as_pointer()),
+            )
         })
     ));
     assert!(
         !(libcc2rs::is_gteq(
             ({
                 p1_relations_from_three_way_Level::operator_cmp(
-                    shallow.as_pointer(),
-                    deep.as_pointer(),
+                    LvalueRef::bind(shallow.as_pointer()),
+                    LvalueRef::bind(deep.as_pointer()),
                 )
             })
         ))
@@ -219,18 +346,22 @@ pub struct p1_operator_preferred_over_three_way_Level {
 }
 impl p1_operator_preferred_over_three_way_Level {
     pub fn operator_cmp(
-        this: Ptr<Self>,
-        other: Ptr<p1_operator_preferred_over_three_way_Level>,
+        this: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
+        other: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
     ) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
         ));
     }
     pub fn operator_gt(
-        this: Ptr<Self>,
-        other: Ptr<p1_operator_preferred_over_three_way_Level>,
+        this: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
+        other: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
     ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         (*greater_calls_5.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
     }
@@ -241,8 +372,8 @@ operators!(
         libcc2rs::is_lt(
             ({
                 p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -250,8 +381,8 @@ operators!(
     is_greater = |__lhs, __rhs| {
         ({
             p1_operator_preferred_over_three_way_Level::operator_gt(
-                (__lhs).clone(),
-                (__rhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -259,8 +390,8 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -269,8 +400,8 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -288,8 +419,8 @@ pub fn test_6() {
     assert!(
         ({
             p1_operator_preferred_over_three_way_Level::operator_gt(
-                deep.as_pointer(),
-                shallow.as_pointer(),
+                LvalueRef::bind(deep.as_pointer()),
+                LvalueRef::bind(shallow.as_pointer()),
             )
         })
     );
@@ -297,16 +428,16 @@ pub fn test_6() {
     assert!(libcc2rs::is_lt(
         ({
             p1_operator_preferred_over_three_way_Level::operator_cmp(
-                shallow.as_pointer(),
-                deep.as_pointer(),
+                LvalueRef::bind(shallow.as_pointer()),
+                LvalueRef::bind(deep.as_pointer()),
             )
         })
     ));
     assert!(libcc2rs::is_gteq(
         ({
             p1_operator_preferred_over_three_way_Level::operator_cmp(
-                deep.as_pointer(),
-                shallow.as_pointer(),
+                LvalueRef::bind(deep.as_pointer()),
+                LvalueRef::bind(shallow.as_pointer()),
             )
         })
     ));
@@ -321,20 +452,40 @@ pub struct p1_some_relations_Deadline {
     pub day: i32,
 }
 impl p1_some_relations_Deadline {
-    pub fn operator_gt(this: Ptr<Self>, other: Ptr<p1_some_relations_Deadline>) -> bool {
+    pub fn operator_gt(
+        this: LvalueRef<Const<p1_some_relations_Deadline>>,
+        other: LvalueRef<Const<p1_some_relations_Deadline>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.day) } > { other.with(|__s| __s.day) });
     }
-    pub fn operator_le(this: Ptr<Self>, other: Ptr<p1_some_relations_Deadline>) -> bool {
+    pub fn operator_le(
+        this: LvalueRef<Const<p1_some_relations_Deadline>>,
+        other: LvalueRef<Const<p1_some_relations_Deadline>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.day) } <= { other.with(|__s| __s.day) });
     }
 }
 operators!(
     p1_some_relations_Deadline,
     is_greater = |__lhs, __rhs| {
-        ({ p1_some_relations_Deadline::operator_gt((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_some_relations_Deadline::operator_gt(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_less_equal = |__lhs, __rhs| {
-        ({ p1_some_relations_Deadline::operator_le((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_some_relations_Deadline::operator_le(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
@@ -343,10 +494,38 @@ pub fn test_7() {
         Rc::new(RefCell::new(p1_some_relations_Deadline { day: 3 }));
     let late: Value<p1_some_relations_Deadline> =
         Rc::new(RefCell::new(p1_some_relations_Deadline { day: 9 }));
-    assert!(({ p1_some_relations_Deadline::operator_gt(late.as_pointer(), early.as_pointer(),) }));
-    assert!(!({ p1_some_relations_Deadline::operator_gt(early.as_pointer(), late.as_pointer(),) }));
-    assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), late.as_pointer(),) }));
-    assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), early.as_pointer(),) }));
+    assert!(
+        ({
+            p1_some_relations_Deadline::operator_gt(
+                LvalueRef::bind(late.as_pointer()),
+                LvalueRef::bind(early.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        !({
+            p1_some_relations_Deadline::operator_gt(
+                LvalueRef::bind(early.as_pointer()),
+                LvalueRef::bind(late.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            p1_some_relations_Deadline::operator_le(
+                LvalueRef::bind(early.as_pointer()),
+                LvalueRef::bind(late.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            p1_some_relations_Deadline::operator_le(
+                LvalueRef::bind(early.as_pointer()),
+                LvalueRef::bind(early.as_pointer()),
+            )
+        })
+    );
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -357,10 +536,20 @@ pub struct p1_one_direction_with_other_type_Temperature {
     pub degrees: i32,
 }
 impl p1_one_direction_with_other_type_Temperature {
-    pub fn operator_lt(this: Ptr<Self>, other: Ptr<i32>) -> bool {
+    pub fn operator_lt(
+        this: LvalueRef<Const<p1_one_direction_with_other_type_Temperature>>,
+        other: LvalueRef<Const<i32>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.degrees) } < { (other.read()) });
     }
-    pub fn operator_ge(this: Ptr<Self>, other: Ptr<i32>) -> bool {
+    pub fn operator_ge(
+        this: LvalueRef<Const<p1_one_direction_with_other_type_Temperature>>,
+        other: LvalueRef<Const<i32>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.degrees) } >= { (other.read()) });
     }
 }
@@ -370,16 +559,16 @@ operators!(
     is_less = |__lhs, __rhs| {
         ({
             p1_one_direction_with_other_type_Temperature::operator_lt(
-                (__lhs).clone(),
-                (__rhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
     is_greater_equal = |__lhs, __rhs| {
         ({
             p1_one_direction_with_other_type_Temperature::operator_ge(
-                (__lhs).clone(),
-                (__rhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -396,8 +585,8 @@ pub fn test_8() {
             ({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(0)));
                 p1_one_direction_with_other_type_Temperature::operator_lt(
-                    cold.as_pointer(),
-                    __tmp_0.as_pointer(),
+                    LvalueRef::bind(cold.as_pointer()),
+                    LvalueRef::bind(__tmp_0.as_pointer()),
                 )
             })
         )
@@ -408,8 +597,8 @@ pub fn test_8() {
             !({
                 temporary!(__tmp_1 = Rc::new(RefCell::new(-10_i32)));
                 p1_one_direction_with_other_type_Temperature::operator_lt(
-                    cold.as_pointer(),
-                    __tmp_1.as_pointer(),
+                    LvalueRef::bind(cold.as_pointer()),
+                    LvalueRef::bind(__tmp_1.as_pointer()),
                 )
             })
         )
@@ -420,8 +609,8 @@ pub fn test_8() {
             ({
                 temporary!(__tmp_2 = Rc::new(RefCell::new(-5_i32)));
                 p1_one_direction_with_other_type_Temperature::operator_ge(
-                    cold.as_pointer(),
-                    __tmp_2.as_pointer(),
+                    LvalueRef::bind(cold.as_pointer()),
+                    LvalueRef::bind(__tmp_2.as_pointer()),
                 )
             })
         )
@@ -432,8 +621,8 @@ pub fn test_8() {
             !({
                 temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
                 p1_one_direction_with_other_type_Temperature::operator_ge(
-                    cold.as_pointer(),
-                    __tmp_3.as_pointer(),
+                    LvalueRef::bind(cold.as_pointer()),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
                 )
             })
         )

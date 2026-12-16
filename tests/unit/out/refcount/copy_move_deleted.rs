@@ -115,7 +115,8 @@ impl VecHolder {
 pub fn bump_0(mut p: Ptr<NoCopy>) {
     field!(p, v).with_mut(|__v| __v.postfix_inc());
 }
-pub fn bump_ref_1(r: Ptr<Immovable>) {
+pub fn bump_ref_1(r: LvalueRef<Immovable>) {
+    let r = r.as_pointer();
     field!(r, v).with_mut(|__v| __v.postfix_inc());
 }
 pub fn main() {
@@ -141,7 +142,7 @@ fn main_0() -> i32 {
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::default()));
     (*im.borrow_mut()).v = 4;
-    ({ bump_ref_1(im.as_pointer()) });
+    ({ bump_ref_1(LvalueRef::bind(im.as_pointer())) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
     assert!((pim.with(|__s| __s.v) == 5));
     object!(c, (Container), |c| {

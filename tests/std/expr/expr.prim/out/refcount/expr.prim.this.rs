@@ -76,9 +76,11 @@ pub struct p1_this_is_a_copy_of_the_pointer_Node {
 }
 impl p1_this_is_a_copy_of_the_pointer_Node {
     pub fn advance(
-        this: Ptr<Self>,
-        cursor: Ptr<Ptr<p1_this_is_a_copy_of_the_pointer_Node>>,
+        this: LvalueRef<p1_this_is_a_copy_of_the_pointer_Node>,
+        cursor: LvalueRef<Ptr<p1_this_is_a_copy_of_the_pointer_Node>>,
     ) -> i32 {
+        let this = this.as_pointer();
+        let cursor = cursor.as_pointer();
         cursor.write(this.with(|__s| __s.next.clone()));
         return this.with(|__s| __s.value);
     }
@@ -99,8 +101,8 @@ pub fn test_2() {
     assert!(
         (({
             p1_this_is_a_copy_of_the_pointer_Node::advance(
-                { (*cursor.borrow()).clone() },
-                cursor.as_pointer(),
+                LvalueRef::bind({ (*cursor.borrow()).clone() }),
+                LvalueRef::bind(cursor.as_pointer()),
             )
         }) == 1)
     );

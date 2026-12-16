@@ -64,7 +64,11 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
 impl p9_static_member_hides_namespace_variable_HasStaticStep {
-    pub fn advance(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn advance(
+        this: LvalueRef<p9_static_member_hides_namespace_variable_HasStaticStep>,
+        mut amount: i32,
+    ) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
         };
@@ -86,7 +90,7 @@ pub fn test_11() {
     assert!(
         (({
             p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-                object.as_pointer(),
+                LvalueRef::bind(object.as_pointer()),
                 step_10.with(|rc| *rc.borrow()),
             )
         }) == 5)
@@ -95,14 +99,17 @@ pub fn test_11() {
     assert!(
         (({
             p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-                object.as_pointer(),
+                LvalueRef::bind(object.as_pointer()),
                 step_10.with(|rc| *rc.borrow()),
             )
         }) == 11)
     );
     assert!(
         (({
-            p9_static_member_hides_namespace_variable_HasStaticStep::advance(object.as_pointer(), 2)
+            p9_static_member_hides_namespace_variable_HasStaticStep::advance(
+                LvalueRef::bind(object.as_pointer()),
+                2,
+            )
         }) == 13)
     );
     assert!((step_9.with(|rc| *rc.borrow()) == 100));
@@ -153,7 +160,8 @@ impl p9_evaluated_each_time_called_Account {
     fn twice(mut value: i32) -> i32 {
         return (2 * value);
     }
-    pub fn deposit(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn deposit(this: LvalueRef<p9_evaluated_each_time_called_Account>, mut amount: i32) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, balance).with_mut(|__v| *__v = *__v + amount)
         };
@@ -200,7 +208,7 @@ pub fn test_17() {
     assert!(
         (({
             p9_evaluated_each_time_called_Account::deposit(
-                account.as_pointer(),
+                LvalueRef::bind(account.as_pointer()),
                 (({
                     p9_evaluated_each_time_called_Account::twice(base_15.with(|rc| *rc.borrow()))
                 }) + (anon_16_kBonus as i32)),
@@ -211,14 +219,18 @@ pub fn test_17() {
     assert!(
         (({
             p9_evaluated_each_time_called_Account::deposit(
-                account.as_pointer(),
+                LvalueRef::bind(account.as_pointer()),
                 (({
                     p9_evaluated_each_time_called_Account::twice(base_15.with(|rc| *rc.borrow()))
                 }) + (anon_16_kBonus as i32)),
             )
         }) == 32)
     );
-    assert!((({ p9_evaluated_each_time_called_Account::deposit(account.as_pointer(), 3,) }) == 35));
+    assert!(
+        (({
+            p9_evaluated_each_time_called_Account::deposit(LvalueRef::bind(account.as_pointer()), 3)
+        }) == 35)
+    );
 }
 pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     return (a + b);
@@ -233,7 +245,9 @@ impl p9_not_part_of_the_type_Scale {
         return (a * b);
     }
 }
-pub fn descending_19(a: Ptr<i32>, b: Ptr<i32>) -> bool {
+pub fn descending_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ (a.read()) } > { (b.read()) });
 }
 pub fn test_20() {
@@ -289,9 +303,12 @@ pub fn test_20() {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if descending_19.call(__a.clone(), __b.clone()) {
+                if descending_19.call(
+                    __a.clone().bind_lvalue_const(),
+                    __b.clone().bind_lvalue_const(),
+                ) {
                     std::cmp::Ordering::Less
-                } else if descending_19.call(__b, __a) {
+                } else if descending_19.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -308,24 +325,12 @@ pub fn test_20() {
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ({
-                temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
-                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
-                descending_19(__tmp_2.as_pointer(), __tmp_3.as_pointer())
-            })
-        )
+        assert!(( { temporary!(__tmp_2 = Rc::new(RefCell::new(1 ))); temporary!(__tmp_3 = Rc::new(RefCell::new(0 ))); descending_19 ( LvalueRef ::bind ( __tmp_2.as_pointer() , ) LvalueRef ::bind ( __tmp_3.as_pointer() , ) ) } ) )
     };
     {
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            !({
-                temporary!(__tmp_4 = Rc::new(RefCell::new(-1_i32)));
-                temporary!(__tmp_5 = Rc::new(RefCell::new(0)));
-                descending_19(__tmp_4.as_pointer(), __tmp_5.as_pointer())
-            })
-        )
+        assert!(! ( ( { temporary!(__tmp_4 = Rc::new(RefCell::new(- 1_i32 ))); temporary!(__tmp_5 = Rc::new(RefCell::new(0 ))); descending_19 ( LvalueRef ::bind ( __tmp_4.as_pointer() , ) LvalueRef ::bind ( __tmp_5.as_pointer() , ) ) } ) ) )
     };
 }
 pub fn main() {

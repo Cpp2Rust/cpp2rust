@@ -185,8 +185,9 @@ impl p2_explicit_constructor_and_conversion_function_Target {
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
     pub unsafe fn to_p2_explicit_constructor_and_conversion_function_Target(
-        this: *const Self,
+        this: LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source>>,
     ) -> p2_explicit_constructor_and_conversion_function_Target {
+        let this = (this.as_ptr() as *const p2_explicit_constructor_and_conversion_function_Source);
         return {
             let mut __v: p2_explicit_constructor_and_conversion_function_Target =
                 ZeroInitialization::zero_init();
@@ -205,7 +206,7 @@ pub unsafe fn test_3() {
         ))
     );
     assert!(((direct.from) == (1)));
-    let mut copied : p2_explicit_constructor_and_conversion_function_Target = p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( &raw const source , ) ;
+    let mut copied : p2_explicit_constructor_and_conversion_function_Target = p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( LvalueRef::bind(&raw const source ) , ) ;
     assert!(((copied.from) == (2)));
 }
 pub fn main() {

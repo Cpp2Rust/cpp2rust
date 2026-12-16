@@ -153,7 +153,8 @@ thread_local!(
     pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> =
         Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
 );
-pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
+pub fn check_14(outer: LvalueRef<Const<p6_2_zero_initialized_class_Outer>>) {
+    let outer = outer.as_pointer();
     assert!(((outer.with(|__s| __s.letter) as i32) == (('\0' as i8) as i32)));
     assert!((outer.with(|__s| __s.inner.number) == 0));
     assert!((outer.with(|__s| __s.inner.real) == 0_f64));
@@ -180,13 +181,13 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
     }
 }
 pub fn test_15() {
-    ({ check_14(static_outer_13.with(|v| v.as_pointer())) });
+    ({ check_14(LvalueRef::bind(static_outer_13.with(|v| v.as_pointer()))) });
     let value_outer: Value<p6_2_zero_initialized_class_Outer> =
         Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
-    ({ check_14(value_outer.as_pointer()) });
+    ({ check_14(LvalueRef::bind(value_outer.as_pointer())) });
     let mut heap_outer: Ptr<p6_2_zero_initialized_class_Outer> =
         Ptr::alloc(<p6_2_zero_initialized_class_Outer>::default());
-    ({ check_14((heap_outer).clone()) });
+    ({ check_14(LvalueRef::bind((heap_outer).clone())) });
     heap_outer.delete();
 }
 #[derive(TypeTraits)]

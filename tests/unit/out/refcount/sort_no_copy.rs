@@ -53,19 +53,20 @@ impl MoveAssignable for Tracked {
         return (this).clone();
     }
 }
-operators!(
-    Tracked,
-    is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },
-);
+operators!( Tracked , is_less = |__lhs, __rhs| { ( { operator_lt_1 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
 impl Default for Tracked {
     fn default() -> Self {
         { Tracked { v: 0 } }
     }
 }
-pub fn operator_lt_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
+pub fn operator_lt_1(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
-pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
+pub fn greater_2(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
@@ -84,11 +85,10 @@ impl MoveOnly {
         field!(this, v).write(v);
     }
 }
-operators!(
-    MoveOnly,
-    is_less = |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
-);
-pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
+operators!( MoveOnly , is_less = |__lhs, __rhs| { ( { operator_lt_3 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
+pub fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
@@ -108,17 +108,17 @@ impl Bag {
         DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
 }
-operators!(
-    Bag,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_4((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_5((__lhs).clone(), (__rhs).clone(),) }) },
-);
-pub fn operator_lt_5(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+operators!( Bag , is_equal = |__lhs, __rhs| { ( { operator_eq_4 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , is_less = |__lhs, __rhs| { ( { operator_lt_5 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
+pub fn operator_lt_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ CxxVector::size((field_ptr!(a, items)).bind_lvalue_const()) } < {
         CxxVector::size((field_ptr!(b, items)).bind_lvalue_const())
     });
 }
-pub fn operator_eq_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+pub fn operator_eq_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ CxxVector::size((field_ptr!(a, items)).bind_lvalue_const()) } == {
         CxxVector::size((field_ptr!(b, items)).bind_lvalue_const())
     });
@@ -304,9 +304,12 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if greater_2.call(__a.clone(), __b.clone()) {
+                if greater_2.call(
+                    __a.clone().bind_lvalue_const(),
+                    __b.clone().bind_lvalue_const(),
+                ) {
                     std::cmp::Ordering::Less
-                } else if greater_2.call(__b, __a) {
+                } else if greater_2.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -351,33 +354,9 @@ fn main_0() -> i32 {
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x);
-                let __b = __at(__y);
-                if FnPtr::<fn(Ptr<Tracked>, Ptr<Tracked>) -> bool>::new(
-                    |a: Ptr<Tracked>, b: Ptr<Tracked>| -> bool {
-                        {
-                            return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
-                        }
-                    },
-                )
-                .call(__a.clone(), __b.clone())
-                {
-                    std::cmp::Ordering::Less
-                } else if FnPtr::<fn(Ptr<Tracked>, Ptr<Tracked>) -> bool>::new(
-                    |a: Ptr<Tracked>, b: Ptr<Tracked>| -> bool {
-                        {
-                            return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
-                        }
-                    },
-                )
-                .call(__b, __a)
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
+            __order.sort_by(|&__x, &__y| { let __a = __at(__x); let __b = __at(__y); if FnPtr::<fn(LvalueRef<Const<Tracked >>,LvalueRef<Const<Tracked >>,) -> bool >::new ( | a: LvalueRef<Const<Tracked >>, b: LvalueRef<Const<Tracked >>, | -> bool { { let a = a.as_pointer(); let b = b.as_pointer(); return ({ a.with(|__s| __s . v )  } < { b.with(|__s| __s . v )  }) ;
+} } ) .call( __a.clone().bind_lvalue_const(), __b.clone().bind_lvalue_const(), ) { std::cmp::Ordering::Less } else if FnPtr::<fn(LvalueRef<Const<Tracked >>,LvalueRef<Const<Tracked >>,) -> bool >::new ( | a: LvalueRef<Const<Tracked >>, b: LvalueRef<Const<Tracked >>, | -> bool { { let a = a.as_pointer(); let b = b.as_pointer(); return ({ a.with(|__s| __s . v )  } < { b.with(|__s| __s . v )  }) ;
+} } ) .call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
             reorder(__order, __at);
         }
     };
@@ -430,9 +409,12 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if greater_2.call(__a.clone(), __b.clone()) {
+                if greater_2.call(
+                    __a.clone().bind_lvalue_const(),
+                    __b.clone().bind_lvalue_const(),
+                ) {
                     std::cmp::Ordering::Less
-                } else if greater_2.call(__b, __a) {
+                } else if greater_2.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -964,33 +946,9 @@ fn main_0() -> i32 {
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x);
-                let __b = __at(__y);
-                if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
-                    |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
-                        {
-                            return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
-                        }
-                    },
-                )
-                .call(__a.clone(), __b.clone())
-                {
-                    std::cmp::Ordering::Less
-                } else if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
-                    |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
-                        {
-                            return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
-                        }
-                    },
-                )
-                .call(__b, __a)
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
+            __order.sort_by(|&__x, &__y| { let __a = __at(__x); let __b = __at(__y); if FnPtr::<fn(LvalueRef<Const<MoveOnly >>,LvalueRef<Const<MoveOnly >>,) -> bool >::new ( | a: LvalueRef<Const<MoveOnly >>, b: LvalueRef<Const<MoveOnly >>, | -> bool { { let a = a.as_pointer(); let b = b.as_pointer(); return ({ a.with(|__s| __s . v )  } > { b.with(|__s| __s . v )  }) ;
+} } ) .call( __a.clone().bind_lvalue_const(), __b.clone().bind_lvalue_const(), ) { std::cmp::Ordering::Less } else if FnPtr::<fn(LvalueRef<Const<MoveOnly >>,LvalueRef<Const<MoveOnly >>,) -> bool >::new ( | a: LvalueRef<Const<MoveOnly >>, b: LvalueRef<Const<MoveOnly >>, | -> bool { { let a = a.as_pointer(); let b = b.as_pointer(); return ({ a.with(|__s| __s . v )  } > { b.with(|__s| __s . v )  }) ;
+} } ) .call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
             reorder(__order, __at);
         }
     };

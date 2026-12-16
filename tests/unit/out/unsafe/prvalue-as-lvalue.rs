@@ -7,8 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn foo_0(a: *const i32) -> *const i32 {
-    return a;
+pub unsafe fn foo_0(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
+    let a = (a.as_ptr() as *const i32);
+    return LvalueRef::bind(a);
 }
 pub fn main() {
     unsafe {
@@ -19,7 +20,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: i32 = 1;
     let mut pa: *mut i32 = (&mut a as *mut i32);
-    let b: *const i32 = foo_0(&(*pa));
+    let b: *const i32 = ((foo_0(LvalueRef::bind(&(*pa)))).as_ptr() as *const i32);
     assert!(((*b) == (1)));
     return 0;
 }

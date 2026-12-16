@@ -56,7 +56,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -114,8 +115,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct HasInlineMembers {}
 impl HasInlineMembers {
-    pub fn instance() -> Ptr<LifetimeTracked> {
-        return local_6.with(|v| v.as_pointer());
+    pub fn instance() -> LvalueRef<LifetimeTracked> {
+        return LvalueRef::bind(local_6.with(|v| v.as_pointer()));
     }
 }
 thread_local!(
@@ -137,26 +138,39 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ LifetimeTracked::use_(shared_5.with(|v| v.as_pointer())) });
-    ({ LifetimeTracked::use_(({ HasInlineMembers::instance() })) });
+    ({ LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer()))) });
+    ({
+        LifetimeTracked::use_(LvalueRef::bind(
+            ({ HasInlineMembers::instance() }).as_pointer(),
+        ))
+    });
     ({ b_use_7() });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
     assert!(({ (*shared_5.with(Value::clone).borrow()).uses } == 2));
-    assert!((({ HasInlineMembers::instance() }).with(|__s| __s.uses) == 2));
+    assert!(
+        (({ HasInlineMembers::instance() })
+            .as_pointer()
+            .with(|__s| __s.uses)
+            == 2)
+    );
     assert!(((shared_5.with(|v| v.as_pointer())) == ({ b_shared_address_8() })));
-    assert!((({ HasInlineMembers::instance() }) == ({ b_instance_address_9() })));
+    assert!(((({ HasInlineMembers::instance() }).as_pointer()) == ({ b_instance_address_9() })));
     assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
     return 0;
 }
 pub fn b_use_7() {
-    ({ LifetimeTracked::use_(shared_5.with(|v| v.as_pointer())) });
-    ({ LifetimeTracked::use_(({ HasInlineMembers::instance() })) });
+    ({ LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer()))) });
+    ({
+        LifetimeTracked::use_(LvalueRef::bind(
+            ({ HasInlineMembers::instance() }).as_pointer(),
+        ))
+    });
 }
 pub fn b_shared_address_8() -> Ptr<LifetimeTracked> {
     return (shared_5.with(|v| v.as_pointer()));
 }
 pub fn b_instance_address_9() -> Ptr<LifetimeTracked> {
-    return ({ HasInlineMembers::instance() });
+    return (({ HasInlineMembers::instance() }).as_pointer());
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

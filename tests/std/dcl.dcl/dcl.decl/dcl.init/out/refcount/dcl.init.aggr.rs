@@ -154,7 +154,8 @@ pub fn make_braced_2(__return: Ptr<p4_2_elements_from_initializer_clauses_Pair>,
     };
     return;
 }
-pub fn sum_3(pair: Ptr<p4_2_elements_from_initializer_clauses_Pair>) -> i32 {
+pub fn sum_3(pair: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Pair>>) -> i32 {
+    let pair = pair.as_pointer();
     return ({ pair.with(|__s| __s.first.value) } + { pair.with(|__s| __s.second.value) });
 }
 pub fn test_4() {
@@ -235,7 +236,7 @@ pub fn test_4() {
                         12,
                     );
                 });
-                sum_3(__tmp_1.as_pointer())
+                sum_3(LvalueRef::bind(__tmp_1.as_pointer()))
             }) == 23)
         )
     };

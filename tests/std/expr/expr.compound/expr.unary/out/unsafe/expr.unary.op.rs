@@ -39,24 +39,30 @@ pub struct p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemb
 }
 impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     pub unsafe fn add(
-        self_: *const p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember,
+        self_: LvalueRef<
+            Const<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+        >,
         mut amount: i32,
     ) -> i32 {
+        let self_ = (self_.as_ptr()
+            as *const p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember);
         return (((*self_).base) + (amount));
     }
 }
 pub unsafe fn test_3() {
     let mut function_pointer: Option<
         unsafe fn(
-            *const p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember,
+            LvalueRef<
+                Const<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+            >,
             i32,
         ) -> i32,
     > = (Some(p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add));
     let mut object: p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember =
         p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 };
-    assert!((((function_pointer).unwrap()(&object, 4,)) == (7)));
+    assert!(( ( ( function_pointer ) .unwrap() ( LvalueRef ::bind ( & object , ) 4 , ) ) == ( 7 ) ) );
     object.base = 5;
-    assert!((((function_pointer).unwrap()(&object, 1,)) == (6)));
+    assert!(( ( ( function_pointer ) .unwrap() ( LvalueRef ::bind ( & object , ) 1 , ) ) == ( 6 ) ) );
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -66,10 +72,18 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     pub value: i32,
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
-    pub unsafe fn parenthesized(this: *mut Self) -> *mut i32 {
+    pub unsafe fn parenthesized(
+        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
+    ) -> *mut i32 {
+        let this = (this.as_ptr()
+            as *mut p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember);
         return (&mut ((*this).value) as *mut i32);
     }
-    pub unsafe fn unqualified(this: *mut Self) -> *mut i32 {
+    pub unsafe fn unqualified(
+        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
+    ) -> *mut i32 {
+        let this = (this.as_ptr()
+            as *mut p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember);
         return (&mut (*this).value as *mut i32);
     }
 }
@@ -80,7 +94,7 @@ pub unsafe fn test_4() {
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember { value: 4 };
     let mut p: *mut i32 =
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
-            &raw mut first,
+            LvalueRef::bind(&raw mut first),
         );
     assert!(((p) == (&mut first.value as *mut i32)));
     (*p) = 5;
@@ -88,7 +102,7 @@ pub unsafe fn test_4() {
     assert!(((second.value) == (4)));
     let mut q: *mut i32 =
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
-            &raw mut second,
+            LvalueRef::bind(&raw mut second),
         );
     assert!(((q) == (&mut second.value as *mut i32)));
     (*q) = 6;

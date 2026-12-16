@@ -49,7 +49,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
+    pub fn call(this: LvalueRef<Holder__lambda_at_lambda_as_field_cpp_39_12__>, mut x: i32) -> i32 {
+        let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
@@ -66,7 +67,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
+    pub fn call(this: LvalueRef<Holder__lambda_at_lambda_as_field_cpp_51_12__>, mut x: i32) -> i32 {
+        let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
@@ -150,7 +152,11 @@ fn main_0() -> i32 {
             calls: 0,
         },
     ));
-    assert!((({ Holder__lambda_at_lambda_as_field_cpp_39_12__::call(n.as_pointer(), 2,) }) == 3));
+    assert!(
+        (({
+            Holder__lambda_at_lambda_as_field_cpp_39_12__::call(LvalueRef::bind(n.as_pointer()), 2)
+        }) == 3)
+    );
     assert!(({ (*n.borrow()).calls } == 1));
     let cleaned: Value<i32> = Rc::new(RefCell::new(0));
     {
@@ -185,8 +191,16 @@ fn main_0() -> i32 {
         },
     ));
     (*factor.borrow_mut()) = 100;
-    assert!((({ Holder__lambda_at_lambda_as_field_cpp_51_12__::call(h.as_pointer(), 2,) }) == 6));
-    assert!((({ Holder__lambda_at_lambda_as_field_cpp_51_12__::call(h.as_pointer(), 5,) }) == 15));
+    assert!(
+        (({
+            Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(h.as_pointer()), 2)
+        }) == 6)
+    );
+    assert!(
+        (({
+            Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(h.as_pointer()), 5)
+        }) == 15)
+    );
     assert!(({ (*h.borrow()).calls } == 2));
     let w: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         ({

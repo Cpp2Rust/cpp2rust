@@ -15,10 +15,12 @@ pub struct p1_as_const_Counter {
     pub value: i32,
 }
 impl p1_as_const_Counter {
-    pub fn get_1(this: Ptr<Self>) -> i32 {
+    pub fn get_1(this: LvalueRef<p1_as_const_Counter>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.value) + 1);
     }
-    pub fn get_2(this: Ptr<Self>) -> i32 {
+    pub fn get_2(this: LvalueRef<Const<p1_as_const_Counter>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }
 }
@@ -33,8 +35,8 @@ pub fn test_0() {
     assert!(({ (pointer).clone() } == { (number.as_pointer()) }));
     let counter: Value<p1_as_const_Counter> =
         Rc::new(RefCell::new(p1_as_const_Counter { value: 5 }));
-    assert!((({ p1_as_const_Counter::get_2(counter.as_pointer(),) }) == 5));
-    assert!((({ p1_as_const_Counter::get_1(counter.as_pointer(),) }) == 6));
+    assert!((({ p1_as_const_Counter::get_2(LvalueRef::bind(counter.as_pointer()),) }) == 5));
+    assert!((({ p1_as_const_Counter::get_1(LvalueRef::bind(counter.as_pointer()),) }) == 6));
 }
 pub fn main() {
     __cpp2rust_init_globals();

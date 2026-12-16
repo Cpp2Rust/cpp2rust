@@ -39,9 +39,10 @@ pub fn Neg_2(mut z1: Complex) -> Complex {
 }
 pub fn fft_3(
     __return: Ptr<Option<Value<Box<[Complex]>>>>,
-    a: Ptr<Option<Value<Box<[Complex]>>>>,
+    a: LvalueRef<Option<Value<Box<[Complex]>>>>,
     mut N: i32,
 ) {
+    let a = a.as_pointer();
     let y: Value<Option<Value<Box<[Complex]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..(N as usize))
@@ -126,10 +127,10 @@ pub fn fft_3(
         }
     }
     object!(y0, (Option<Value<Box<[Complex]>>>), |y0| ({
-        fft_3(y0.clone(), A0.as_pointer(), (N / 2))
+        fft_3(y0.clone(), LvalueRef::bind(A0.as_pointer())(N / 2))
     }));
     object!(y1, (Option<Value<Box<[Complex]>>>), |y1| ({
-        fft_3(y1.clone(), A1.as_pointer(), (N / 2))
+        fft_3(y1.clone(), LvalueRef::bind(A1.as_pointer())(N / 2))
     }));
     {
         let mut k: i32 = 0;
@@ -226,9 +227,7 @@ fn main_0() -> i32 {
             i.postfix_inc();
         }
     }
-    object!(b, (Option<Value<Box<[Complex]>>>), |b| ({
-        fft_3(b.clone(), a.as_pointer(), N)
-    }));
+    object!(b, (Option<Value<Box<[Complex]>>> ), |b| ( { fft_3 ( b.clone() , LvalueRef ::bind ( a .as_pointer() , ) N , ) } ) );
     let reals: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
         RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
     ))));

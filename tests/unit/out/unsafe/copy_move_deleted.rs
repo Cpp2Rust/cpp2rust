@@ -108,7 +108,8 @@ impl VecHolder {
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
     (*p).v.postfix_inc();
 }
-pub unsafe fn bump_ref_1(r: *mut Immovable) {
+pub unsafe fn bump_ref_1(r: LvalueRef<Immovable>) {
+    let r = (r.as_ptr() as *mut Immovable);
     (*r).v.postfix_inc();
 }
 pub fn main() {
@@ -133,7 +134,7 @@ unsafe fn main_0() -> i32 {
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;
-    bump_ref_1(&mut im);
+    bump_ref_1(LvalueRef::bind(&mut im));
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
     assert!((((*pim).v) == (5)));
     object!(c, (Container), |c| {

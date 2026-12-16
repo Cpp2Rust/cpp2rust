@@ -50,7 +50,8 @@ pub unsafe fn bump_ptr_7(mut p: *mut i32) {
 pub unsafe fn bump_decayed_8(a: *mut [i32; 3]) {
     bump_ptr_7((*a).as_mut_ptr());
 }
-pub unsafe fn fill_and_sum_9(a: *mut [i32; 3], mut v: i32, out: *mut i32) {
+pub unsafe fn fill_and_sum_9(a: *mut [i32; 3], mut v: i32, out: LvalueRef<i32>) {
+    let out = (out.as_ptr() as *mut i32);
     fill_3(a, v);
     (*out) = sum_twice_4(a);
 }
@@ -103,7 +104,7 @@ unsafe fn main_0() -> i32 {
     assert!(((sum_2(&arr,)) == (21)));
     assert!(((sum_twice_4(&arr,)) == (42)));
     let mut out: i32 = 0;
-    fill_and_sum_9(&mut arr, 2, &mut out);
+    fill_and_sum_9(&mut arr, 2, LvalueRef::bind(&mut out));
     assert!(((out) == (12)));
     assert!(((arr[(0) as usize]) == (2)));
     let lit: *const [libc::c_char; 5] = &std::mem::transmute(*b"beta\0");

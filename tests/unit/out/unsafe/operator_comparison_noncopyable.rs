@@ -7,10 +7,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn operator_eq_0(x: *const S, y: *const S) -> bool {
+pub unsafe fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
+    let x = (x.as_ptr() as *const S);
+    let y = (y.as_ptr() as *const S);
     return (((*x).data_) == ((*y).data_));
 }
-pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
+pub unsafe fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
+    let x = (x.as_ptr() as *const S);
+    let y = (y.as_ptr() as *const S);
     return (((*x).data_) < ((*y).data_));
 }
 #[repr(C)]
@@ -28,21 +32,7 @@ impl S {
         (&raw mut (*this).data_).write(data);
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_eq_0(_x, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_lt_1(_x, __rhs)
-        })
-    },
-);
+operators!( S , is_equal = |__lhs, __rhs| { ( { let _x: *const S  = __lhs ; operator_eq_0 ( LvalueRef ::bind ( _x , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_less = |__lhs, __rhs| { ( { let _x: *const S  = __lhs ; operator_lt_1 ( LvalueRef ::bind ( _x , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -53,24 +43,9 @@ unsafe fn main_0() -> i32 {
     object!(a, S::constructor_1(1));
     object!(b, S::constructor_1(2));
     object!(c, S::constructor_1(1));
-    assert!(
-        ({
-            let _x: *const S = &a;
-            operator_eq_0(_x, &c)
-        })
-    );
-    assert!(
-        ({
-            let _x: *const S = &a;
-            operator_lt_1(_x, &b)
-        })
-    );
-    assert!(
-        !({
-            let _x: *const S = &b;
-            operator_lt_1(_x, &a)
-        })
-    );
+    assert!(( { let _x: *const S  = & a ; operator_eq_0 ( LvalueRef ::bind ( _x , ) LvalueRef ::bind ( & c , ) ) } ) );
+    assert!(( { let _x: *const S  = & a ; operator_lt_1 ( LvalueRef ::bind ( _x , ) LvalueRef ::bind ( & b , ) ) } ) );
+    assert!(! ( ( ( { let _x: *const S  = & b ; operator_lt_1 ( LvalueRef ::bind ( _x , ) LvalueRef ::bind ( & a , ) ) } ) ) ) );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

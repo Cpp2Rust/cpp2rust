@@ -18,7 +18,8 @@ pub struct Guard {
     pub digit: i32,
 }
 impl Guard {
-    pub fn to_bool(this: Ptr<Self>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Guard>>) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.digit) != 0);
     }
 }
@@ -27,7 +28,8 @@ impl Destructible for Guard {
         printf!(b"%d ", this.with(|__s| __s.digit));
     }
 }
-pub fn step_0(i: Ptr<i32>) {
+pub fn step_0(i: LvalueRef<i32>) {
+    let i = i.as_pointer();
     printf!(b"9 ");
     i.with_mut(|__v| {
         __v.prefix_inc();
@@ -55,7 +57,7 @@ fn main_0() -> i32 {
                     break 'for_body;
                 }
             }
-            ({ step_0(i.as_pointer()) });
+            ({ step_0(LvalueRef::bind(i.as_pointer())) });
         }
     }
     printf!(b"\nbreak: ");
@@ -69,7 +71,7 @@ fn main_0() -> i32 {
                 });
                 break 'loop_;
             }
-            ({ step_0(i.as_pointer()) });
+            ({ step_0(LvalueRef::bind(i.as_pointer())) });
         }
     }
     printf!(b"\nnested for: ");
@@ -94,12 +96,12 @@ fn main_0() -> i32 {
                             }
                             break 'loop_;
                         }
-                        ({ step_0(j.as_pointer()) });
+                        ({ step_0(LvalueRef::bind(j.as_pointer())) });
                     }
                 }
                 break 'for_body;
             }
-            ({ step_0(i.as_pointer()) });
+            ({ step_0(LvalueRef::bind(i.as_pointer())) });
         }
     }
     printf!(b"\ninner while/do/range: ");
@@ -153,7 +155,7 @@ fn main_0() -> i32 {
                 }
                 break 'for_body;
             }
-            ({ step_0(i.as_pointer()) });
+            ({ step_0(LvalueRef::bind(i.as_pointer())) });
         }
     }
     printf!(b"\ncondition: ");
@@ -164,7 +166,7 @@ fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(__p.as_pointer())
             });
-            if !({ Guard::to_bool(condition.as_pointer()) }) {
+            if !({ Guard::to_bool(LvalueRef::bind(condition.as_pointer())) }) {
                 break;
             }
             'for_body: {
@@ -195,7 +197,7 @@ fn main_0() -> i32 {
                     Destructible::destroy(__p.as_pointer())
                 });
             }
-            ({ step_0(i.as_pointer()) });
+            ({ step_0(LvalueRef::bind(i.as_pointer())) });
         }
     }
     printf!(b"\nno increment: ");

@@ -51,24 +51,20 @@ impl MoveAssignable for Tracked {
         return &mut (*this);
     }
 }
-operators!(
-    Tracked,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Tracked = __lhs;
-            operator_lt_1(_a, __rhs)
-        })
-    },
-);
+operators!( Tracked , is_less = |__lhs, __rhs| { ( { let _a: *const Tracked  = __lhs ; operator_lt_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
 impl Default for Tracked {
     fn default() -> Self {
         unsafe { Tracked { v: 0 } }
     }
 }
-pub unsafe fn operator_lt_1(a: *const Tracked, b: *const Tracked) -> bool {
+pub unsafe fn operator_lt_1(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+    let a = (a.as_ptr() as *const Tracked);
+    let b = (b.as_ptr() as *const Tracked);
     return (((*a).v) < ((*b).v));
 }
-pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
+pub unsafe fn greater_2(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+    let a = (a.as_ptr() as *const Tracked);
+    let b = (b.as_ptr() as *const Tracked);
     return (((*a).v) > ((*b).v));
 }
 #[repr(C)]
@@ -86,16 +82,10 @@ impl MoveOnly {
         (&raw mut (*this).v).write(v);
     }
 }
-operators!(
-    MoveOnly,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const MoveOnly = __lhs;
-            operator_lt_3(_a, __rhs)
-        })
-    },
-);
-pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
+operators!( MoveOnly , is_less = |__lhs, __rhs| { ( { let _a: *const MoveOnly  = __lhs ; operator_lt_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+pub unsafe fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
+    let a = (a.as_ptr() as *const MoveOnly);
+    let b = (b.as_ptr() as *const MoveOnly);
     return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
@@ -113,26 +103,16 @@ impl Bag {
         DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
-operators!(
-    Bag,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_eq_4(_a, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_lt_5(_a, __rhs)
-        })
-    },
-);
-pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
+operators!( Bag , is_equal = |__lhs, __rhs| { ( { let _a: *const Bag  = __lhs ; operator_eq_4 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_less = |__lhs, __rhs| { ( { let _a: *const Bag  = __lhs ; operator_lt_5 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+pub unsafe fn operator_lt_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = (a.as_ptr() as *const Bag);
+    let b = (b.as_ptr() as *const Bag);
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         < (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
-pub unsafe fn operator_eq_4(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_eq_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = (a.as_ptr() as *const Bag);
+    let b = (b.as_ptr() as *const Bag);
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         == (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
@@ -343,12 +323,16 @@ unsafe fn main_0() -> i32 {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const Tracked;
+                let __b = __at(__y) as *const Tracked;
+                if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool)
-                    .call(__b, __a)
+                } else if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -396,33 +380,9 @@ unsafe fn main_0() -> i32 {
                     .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if FnPtr::<fn(*const Tracked, *const Tracked) -> bool>::new(
-                    |a: *const Tracked, b: *const Tracked| -> bool {
-                        unsafe {
-                            return (((*a).v) < ((*b).v));
-                        }
-                    },
-                )
-                .call(__a, __b)
-                {
-                    std::cmp::Ordering::Less
-                } else if FnPtr::<fn(*const Tracked, *const Tracked) -> bool>::new(
-                    |a: *const Tracked, b: *const Tracked| -> bool {
-                        unsafe {
-                            return (((*a).v) < ((*b).v));
-                        }
-                    },
-                )
-                .call(__b, __a)
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
+            __order.sort_by(|&__x, &__y| { let __a = __at(__x) as *const Tracked ; let __b = __at(__y) as *const Tracked ; if FnPtr::<fn(LvalueRef<Const<Tracked >>,LvalueRef<Const<Tracked >>,) -> bool >::new ( | a: LvalueRef<Const<Tracked >>, b: LvalueRef<Const<Tracked >>, | -> bool { unsafe { let a = (a.as_ptr() as *const Tracked ); let b = (b.as_ptr() as *const Tracked ); return ( ( ( * a ) . v ) < ( ( * b ) . v ) ) ;
+} } ) .call(__a.bind_lvalue_const(), __b.bind_lvalue_const()) { std::cmp::Ordering::Less } else if FnPtr::<fn(LvalueRef<Const<Tracked >>,LvalueRef<Const<Tracked >>,) -> bool >::new ( | a: LvalueRef<Const<Tracked >>, b: LvalueRef<Const<Tracked >>, | -> bool { unsafe { let a = (a.as_ptr() as *const Tracked ); let b = (b.as_ptr() as *const Tracked ); return ( ( ( * a ) . v ) < ( ( * b ) . v ) ) ;
+} } ) .call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
             let __values: Vec<_> = __order
                 .iter()
                 .map(|&__i| std::ptr::read(__at(__i)))
@@ -474,12 +434,16 @@ unsafe fn main_0() -> i32 {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const Tracked;
+                let __b = __at(__y) as *const Tracked;
+                if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool)
-                    .call(__b, __a)
+                } else if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -1004,33 +968,9 @@ unsafe fn main_0() -> i32 {
                     .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
-                    |a: *const MoveOnly, b: *const MoveOnly| -> bool {
-                        unsafe {
-                            return (((*a).v) > ((*b).v));
-                        }
-                    },
-                )
-                .call(__a, __b)
-                {
-                    std::cmp::Ordering::Less
-                } else if FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
-                    |a: *const MoveOnly, b: *const MoveOnly| -> bool {
-                        unsafe {
-                            return (((*a).v) > ((*b).v));
-                        }
-                    },
-                )
-                .call(__b, __a)
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
+            __order.sort_by(|&__x, &__y| { let __a = __at(__x) as *const MoveOnly ; let __b = __at(__y) as *const MoveOnly ; if FnPtr::<fn(LvalueRef<Const<MoveOnly >>,LvalueRef<Const<MoveOnly >>,) -> bool >::new ( | a: LvalueRef<Const<MoveOnly >>, b: LvalueRef<Const<MoveOnly >>, | -> bool { unsafe { let a = (a.as_ptr() as *const MoveOnly ); let b = (b.as_ptr() as *const MoveOnly ); return ( ( ( * a ) . v ) > ( ( * b ) . v ) ) ;
+} } ) .call(__a.bind_lvalue_const(), __b.bind_lvalue_const()) { std::cmp::Ordering::Less } else if FnPtr::<fn(LvalueRef<Const<MoveOnly >>,LvalueRef<Const<MoveOnly >>,) -> bool >::new ( | a: LvalueRef<Const<MoveOnly >>, b: LvalueRef<Const<MoveOnly >>, | -> bool { unsafe { let a = (a.as_ptr() as *const MoveOnly ); let b = (b.as_ptr() as *const MoveOnly ); return ( ( ( * a ) . v ) > ( ( * b ) . v ) ) ;
+} } ) .call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
             let __values: Vec<_> = __order
                 .iter()
                 .map(|&__i| std::ptr::read(__at(__i)))

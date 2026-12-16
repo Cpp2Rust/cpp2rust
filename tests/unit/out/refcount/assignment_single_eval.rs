@@ -1391,22 +1391,24 @@ thread_local!(
 #[byte_size(1)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub fn get_1_0(this: Ptr<Self>) -> Ptr<u32> {
-        return selected_values_34.with(|v| v.decay()).offset(
+    pub fn get_1_0(this: LvalueRef<IndexedBinding>) -> LvalueRef<u32> {
+        let this = this.as_pointer();
+        return LvalueRef::bind(selected_values_34.with(|v| v.decay()).offset(
             ({
                 let __idx0 = (0) as usize;
                 selected_values_34.with(|rc| rc.borrow()[__idx0])
             }),
-        );
+        ));
     }
 }
 pub fn test_binding_35() {
     let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
     let __decomp_36: Ptr<IndexedBinding> = owner.as_pointer();
-    let value: Ptr<u32> = ({ IndexedBinding::get_1_0((__decomp_36).clone()) });
+    let value: Ptr<u32> =
+        ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer();
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            ({ IndexedBinding::get_1_0((__decomp_36).clone()) })
+            ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer()
         }) {
             (__tmp_101, __tmp_102) => __tmp_102.with_mut(|__tmp_102| {
                 (*__tmp_102) = (*__tmp_102).wrapping_add(__tmp_101);

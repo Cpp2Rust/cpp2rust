@@ -92,7 +92,8 @@ pub fn pick_4(__return: Ptr<p7_1_class_prvalue_operands_S>, mut first: bool) {
     };
     return;
 }
-pub fn read_5(s: Ptr<p7_1_class_prvalue_operands_S>) -> i32 {
+pub fn read_5(s: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) -> i32 {
+    let s = s.as_pointer();
     return s.with(|__s| __s.value);
 }
 #[derive(
@@ -217,7 +218,7 @@ pub fn test_6() {
                         ({ make_3(__tmp_4.as_pointer(), 17) });
                     }
                 );
-                read_5(__tmp_4.as_pointer())
+                read_5(LvalueRef::bind(__tmp_4.as_pointer()))
             }) == 17)
         )
     };

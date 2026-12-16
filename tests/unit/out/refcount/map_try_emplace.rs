@@ -53,9 +53,10 @@ impl Default for Item {
         { Item { value: 0 } }
     }
 }
-pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
+pub fn argument_4(item: LvalueRef<Item>) -> LvalueRef<Item> {
+    let item = item.as_pointer();
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-    return (item).clone();
+    return LvalueRef::bind((item).clone());
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -87,9 +88,10 @@ impl Default for RefItem {
         { RefItem { value: 0 } }
     }
 }
-pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {
+pub fn reference_5(counter: LvalueRef<i32>) -> LvalueRef<i32> {
+    let counter = counter.as_pointer();
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-    return (counter).clone();
+    return LvalueRef::bind((counter).clone());
 }
 thread_local!(
     pub static global_map_6: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
@@ -414,7 +416,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
-        match (({ argument_4(source.as_pointer()) }),) {
+        match (({ argument_4(LvalueRef::bind(source.as_pointer())) }).as_pointer(),) {
             (__tmp_9,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
@@ -460,7 +462,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
-        match (({ argument_4(source.as_pointer()) }),) {
+        match (({ argument_4(LvalueRef::bind(source.as_pointer())) }).as_pointer(),) {
             (__tmp_10,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
@@ -502,7 +504,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
-        match (({ argument_4(source.as_pointer()) }),) {
+        match (({ argument_4(LvalueRef::bind(source.as_pointer())) }).as_pointer(),) {
             (__tmp_11,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
@@ -549,7 +551,7 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
-        match (({ argument_4(source.as_pointer()) }),) {
+        match (({ argument_4(LvalueRef::bind(source.as_pointer())) }).as_pointer(),) {
             (__tmp_12,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
@@ -630,7 +632,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            ({ reference_5(counter.as_pointer()) }),
+            ({ reference_5(LvalueRef::bind(counter.as_pointer())) }).as_pointer(),
             temporary!(__tmp_17 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_15, __tmp_16) => {
@@ -670,7 +672,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         temporary!(__tmp_20: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            ({ reference_5(counter.as_pointer()) }),
+            ({ reference_5(LvalueRef::bind(counter.as_pointer())) }).as_pointer(),
             temporary!(__tmp_20 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_18, __tmp_19) => {

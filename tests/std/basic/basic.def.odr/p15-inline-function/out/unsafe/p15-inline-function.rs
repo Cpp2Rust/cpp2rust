@@ -42,7 +42,8 @@ impl LifetimeTracked {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
-    pub unsafe fn use_(this: *const Self) {
+    pub unsafe fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+        let this = (this.as_ptr() as *const LifetimeTracked);
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
@@ -69,8 +70,8 @@ impl Destructible for AssertsDtorCountAtExit {
         );
     }
 }
-pub unsafe fn instance_4() -> *mut LifetimeTracked {
-    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5));
+pub unsafe fn instance_4() -> LvalueRef<LifetimeTracked> {
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5)));
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -103,21 +104,25 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)));
-    LifetimeTracked::use_(&raw const (*instance_4()));
+    LifetimeTracked::use_(LvalueRef::bind(
+        &raw const (*((instance_4()).as_ptr() as *mut LifetimeTracked)),
+    ));
     b_use_7();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
-    assert!((((*instance_4()).uses) == (2)));
-    assert!(((instance_4()) == (b_address_8())));
+    assert!((((*((instance_4()).as_ptr() as *mut LifetimeTracked)).uses) == (2)));
+    assert!((((instance_4()).as_ptr() as *mut LifetimeTracked) == (b_address_8())));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) == (0)));
     return 0;
 }
 pub unsafe fn b_use_7() {
-    LifetimeTracked::use_(&raw const (*instance_4()));
+    LifetimeTracked::use_(LvalueRef::bind(
+        &raw const (*((instance_4()).as_ptr() as *mut LifetimeTracked)),
+    ));
 }
 pub unsafe fn b_address_8() -> *mut LifetimeTracked {
-    return (instance_4());
+    return ((instance_4()).as_ptr() as *mut LifetimeTracked);
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);

@@ -16,7 +16,8 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn get(this: Ptr<Self>) -> i32 {
+    pub fn get(this: LvalueRef<Const<S>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.v);
     }
 }
@@ -71,10 +72,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    assert!((({ S::get(s.as_pointer(),) }) == 1));
-    ({ S::set(s.as_pointer(), 4) });
-    assert!((({ S::get(s.as_pointer(),) }) == 4));
-    assert!((({ S::add(s.as_pointer(), 2,) }) == 6));
+    assert!((({ S::get(LvalueRef::bind(s.as_pointer()),) }) == 1));
+    ({ S::set(LvalueRef::bind(s.as_pointer()), 4) });
+    assert!((({ S::get(LvalueRef::bind(s.as_pointer()),) }) == 4));
+    assert!((({ S::add(LvalueRef::bind(s.as_pointer()), 2,) }) == 6));
     object!(m, M::constructor_1(2));
     object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
     assert!(({ (*n.borrow()).v } == 2));
@@ -128,12 +129,14 @@ impl Destructible for S {
     fn destroy(this: Ptr<Self>) {}
 }
 impl S {
-    pub fn set(this: Ptr<Self>, mut x: i32) {
+    pub fn set(this: LvalueRef<S>, mut x: i32) {
+        let this = this.as_pointer();
         field!(this, v).write(x);
     }
 }
 impl S {
-    pub fn add(this: Ptr<Self>, mut x: i32) -> i32 {
+    pub fn add(this: LvalueRef<S>, mut x: i32) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v + x)
         };

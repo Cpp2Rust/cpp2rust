@@ -38,14 +38,16 @@ pub struct T {
     pub v: CxxVector<i32>,
 }
 impl T {
-    pub unsafe fn size(this: *const Self) -> i32 {
+    pub unsafe fn size(this: LvalueRef<Const<T>>) -> i32 {
+        let this = (this.as_ptr() as *const T);
         return ((CxxVector::size((&(*this).v).bind_lvalue_const())) as i32);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
-pub unsafe fn sum_0(s: *const S) -> i32 {
+pub unsafe fn sum_0(s: LvalueRef<Const<S>>) -> i32 {
+    let s = (s.as_ptr() as *const S);
     return ((((CxxVector::size((&(*s).v).bind_lvalue_const())) as i32) + ((*s).n[(0) as usize]))
         + ((*s).n[(1) as usize]));
 }
@@ -57,7 +59,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(2));
-    assert!(((sum_0(&s,)) == (7)));
+    assert!(((sum_0(LvalueRef::bind(&s,))) == (7)));
     assert!(((shuffle_1(3,)) == (10)));
     object!(t, (T), |t| {
         Constructor::constructor(
@@ -68,7 +70,7 @@ unsafe fn main_0() -> i32 {
             ),
         );
     });
-    assert!(((T::size(&raw const t,)) == (2)));
+    assert!(((T::size(LvalueRef::bind(&raw const t),)) == (2)));
     return 0;
 }
 impl S {}
@@ -99,9 +101,10 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
-        (((T::size(&raw const t,)) == (0)) && ((T::size(&raw const u,)) == (0)))
-            && ((T::size(&raw const w,)) == (1))
+        (((T::size(LvalueRef::bind(&raw const t),)) == (0))
+            && ((T::size(LvalueRef::bind(&raw const u),)) == (0)))
+            && ((T::size(LvalueRef::bind(&raw const w),)) == (1))
     );
-    return sum_0(&c);
+    return sum_0(LvalueRef::bind(&c));
 }
 pub unsafe fn __cpp2rust_init_globals() {}

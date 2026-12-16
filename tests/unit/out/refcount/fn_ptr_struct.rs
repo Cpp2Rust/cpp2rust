@@ -56,7 +56,8 @@ impl MoveOnly {
         field!(this, data_).write(x.with(|__s| __s.data_));
         field!(x, data_).write(0);
     }
-    pub fn get(this: Ptr<Self>) -> i32 {
+    pub fn get(this: LvalueRef<Const<MoveOnly>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.data_);
     }
 }
@@ -66,7 +67,10 @@ pub fn make_move_only_2(__return: Ptr<MoveOnly>) {
 }
 pub fn scale_move_only_3(__return: Ptr<MoveOnly>, x: ParameterObject<MoveOnly>) {
     let x = x.as_pointer();
-    MoveOnly::constructor_1(__return.clone(), (({ MoveOnly::get((x).clone()) }) * 10));
+    MoveOnly::constructor_1(
+        __return.clone(),
+        (({ MoveOnly::get(LvalueRef::bind((x).clone())) }) * 10),
+    );
     return;
 }
 pub fn main() {
@@ -100,7 +104,7 @@ fn main_0() -> i32 {
     assert!(({ (h1.cb).clone() } == { (h2.cb).clone() }));
     let mut mk: FnPtr<fn(Ptr<MoveOnly>)> = FnPtr::<fn(Ptr<MoveOnly>)>::new(make_move_only_2);
     object!(m, (MoveOnly), |m| ({ mk.call(m.clone(),) }));
-    assert!((({ MoveOnly::get(m.as_pointer(),) }) == 4));
+    assert!((({ MoveOnly::get(LvalueRef::bind(m.as_pointer()),) }) == 4));
     let mut sc: FnPtr<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)> =
         FnPtr::<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)>::new(scale_move_only_3);
     object!(n, (MoveOnly), |n| {
@@ -113,8 +117,8 @@ fn main_0() -> i32 {
             sc.call(n.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
         })
     });
-    assert!((({ MoveOnly::get(n.as_pointer(),) }) == 40));
-    assert!((({ MoveOnly::get(m.as_pointer(),) }) == 0));
+    assert!((({ MoveOnly::get(LvalueRef::bind(n.as_pointer()),) }) == 40));
+    assert!((({ MoveOnly::get(LvalueRef::bind(m.as_pointer()),) }) == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

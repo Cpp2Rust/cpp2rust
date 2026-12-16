@@ -91,7 +91,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -264,7 +265,7 @@ pub fn test_13() {
     ({ LifetimeTracked::reset() });
     let r: Ptr<LifetimeTracked> = global_12.with(|v| v.as_pointer());
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::new(|| {
-        ({ LifetimeTracked::use_((global_12.with(|v| v.as_pointer()))) });
+        ({ LifetimeTracked::use_(LvalueRef::bind((global_12.with(|v| v.as_pointer())))) });
     })));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     ({ (*f.borrow()).call() });
@@ -286,7 +287,7 @@ pub fn test_14() {
             }));
         },
         || {
-            ({ LifetimeTracked::use_(r.as_pointer()) });
+            ({ LifetimeTracked::use_(LvalueRef::bind(r.as_pointer())) });
         }
     )));
     let _dtor_f =
@@ -463,14 +464,17 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub n: i32,
 }
 impl p7_member_access_captures_this_HasMemberUsedInLambda {
-    pub fn makeLambda(this: Ptr<Self>) -> FnPtr<fn() -> i32> {
+    pub fn makeLambda(
+        this: LvalueRef<p7_member_access_captures_this_HasMemberUsedInLambda>,
+    ) -> FnPtr<fn() -> i32> {
+        let this = this.as_pointer();
         return lambda!(
             {
                 let this_: Value<Ptr<p7_member_access_captures_this_HasMemberUsedInLambda>> =
                     Rc::new(RefCell::new((this).clone()));
             },
             || -> i32 {
-                ({ LifetimeTracked::use_({ field_ptr!((*this_.borrow()), x) }) });
+                ({ LifetimeTracked::use_(LvalueRef::bind({ field_ptr!((*this_.borrow()), x) })) });
                 return (*this_.borrow()).with(|__s| __s.n);
             }
         );
@@ -487,7 +491,11 @@ pub fn test_22() {
         p7_member_access_captures_this_HasMemberUsedInLambda::constructor_1()
     );
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(
-        ({ p7_member_access_captures_this_HasMemberUsedInLambda::makeLambda(c.as_pointer()) }),
+        ({
+            p7_member_access_captures_this_HasMemberUsedInLambda::makeLambda(LvalueRef::bind(
+                c.as_pointer(),
+            ))
+        }),
     ));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     assert!(({ (({ (*f.borrow()).call() }) == 1) }));
@@ -508,7 +516,10 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    pub fn sizer(this: Ptr<Self>) -> FnPtr<fn() -> usize> {
+    pub fn sizer(
+        this: LvalueRef<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
+    ) -> FnPtr<fn() -> usize> {
+        let this = this.as_pointer();
         return FnPtr::<fn() -> usize>::new(|| -> usize {
             {
                 return 4usize;
@@ -526,7 +537,11 @@ pub fn test_23() {
         p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::constructor_1()
     );
     let f: Value<FnPtr<fn() -> usize>> = Rc::new(RefCell::new(
-        ({ p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::sizer(c.as_pointer()) }),
+        ({
+            p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::sizer(LvalueRef::bind(
+                c.as_pointer(),
+            ))
+        }),
     ));
     assert!(({ (({ (*f.borrow()).call() }) == 4usize) }));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
@@ -605,7 +620,8 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn read_30(object: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) -> i32 {
+pub fn read_30(object: LvalueRef<Const<p9_unused_copy_constructor_HasUndefinedCopyCtor>>) -> i32 {
+    let object = object.as_pointer();
     return object.with(|__s| __s.value);
 }
 pub fn test_31() {
@@ -613,7 +629,7 @@ pub fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!((({ read_30(a.as_pointer(),) }) == 3));
+    assert!((({ read_30(LvalueRef::bind(a.as_pointer(),)) }) == 3));
     assert!((ctor_calls_29.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(

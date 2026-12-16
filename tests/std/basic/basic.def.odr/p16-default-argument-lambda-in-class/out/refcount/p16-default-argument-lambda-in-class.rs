@@ -56,7 +56,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -90,14 +91,17 @@ impl Destructible for AssertsDtorCountAtExit {
 #[byte_size(1)]
 pub struct X {}
 impl X {
-    pub fn h(this: Ptr<Self>, mut cond: bool, mut p: FnPtr<fn()>) {
+    pub fn h(this: LvalueRef<X>, mut cond: bool, mut p: FnPtr<fn()>) {
+        let this = this.as_pointer();
         if cond {
             ({
                 X::h(
-                    this.clone(),
+                    LvalueRef::bind(this.clone()),
                     false,
                     FnPtr::<fn()>::new(|| {
-                        ({ LifetimeTracked::use_(local_4.with(|v| v.as_pointer())) });
+                        ({
+                            LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer())))
+                        });
                     }),
                 )
             });
@@ -139,10 +143,10 @@ fn main_0() -> i32 {
     let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
     ({
         X::h(
-            x.as_pointer(),
+            LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
-                ({ LifetimeTracked::use_(local_4.with(|v| v.as_pointer())) });
+                ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
             }),
         )
     });
@@ -157,10 +161,10 @@ pub fn b_call_6() {
     let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
     ({
         X::h(
-            x.as_pointer(),
+            LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
-                ({ LifetimeTracked::use_(local_4.with(|v| v.as_pointer())) });
+                ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
             }),
         )
     });

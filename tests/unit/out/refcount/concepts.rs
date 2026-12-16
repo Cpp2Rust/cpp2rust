@@ -17,7 +17,8 @@ const _: () = assert!(
 #[byte_size(1)]
 pub struct Sized {}
 impl Sized {
-    pub fn size(this: Ptr<Self>) -> i32 {
+    pub fn size(this: LvalueRef<Sized>) -> i32 {
+        let this = this.as_pointer();
         return 4;
     }
 }

@@ -61,7 +61,11 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
 impl p9_static_member_hides_namespace_variable_HasStaticStep {
-    pub unsafe fn advance(this: *mut Self, mut amount: i32) -> i32 {
+    pub unsafe fn advance(
+        this: LvalueRef<p9_static_member_hides_namespace_variable_HasStaticStep>,
+        mut amount: i32,
+    ) -> i32 {
+        let this = (this.as_ptr() as *mut p9_static_member_hides_namespace_variable_HasStaticStep);
         (*this).total += amount;
         return (*this).total;
     }
@@ -79,20 +83,22 @@ pub unsafe fn test_11() {
         <p9_static_member_hides_namespace_variable_HasStaticStep>::default();
     assert!(
         ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-            &raw mut object,
+            LvalueRef::bind(&raw mut object),
             (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
         )) == (5))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)) = 6;
     assert!(
         ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-            &raw mut object,
+            LvalueRef::bind(&raw mut object),
             (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
         )) == (11))
     );
     assert!(
-        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(&raw mut object, 2,))
-            == (13))
+        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
+            LvalueRef::bind(&raw mut object),
+            2,
+        )) == (13))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_9)) == (100)));
 }
@@ -137,7 +143,11 @@ impl p9_evaluated_each_time_called_Account {
     unsafe fn twice(mut value: i32) -> i32 {
         return ((2) * (value));
     }
-    pub unsafe fn deposit(this: *mut Self, mut amount: i32) -> i32 {
+    pub unsafe fn deposit(
+        this: LvalueRef<p9_evaluated_each_time_called_Account>,
+        mut amount: i32,
+    ) -> i32 {
+        let this = (this.as_ptr() as *mut p9_evaluated_each_time_called_Account);
         (*this).balance += amount;
         return (*this).balance;
     }
@@ -180,7 +190,7 @@ pub unsafe fn test_17() {
         <p9_evaluated_each_time_called_Account>::default();
     assert!(
         ((p9_evaluated_each_time_called_Account::deposit(
-            &raw mut account,
+            LvalueRef::bind(&raw mut account),
             ((p9_evaluated_each_time_called_Account::twice(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
             )) + (anon_16_kBonus as i32)),
@@ -189,13 +199,16 @@ pub unsafe fn test_17() {
     p9_evaluated_each_time_called_Account::set_base(1);
     assert!(
         ((p9_evaluated_each_time_called_Account::deposit(
-            &raw mut account,
+            LvalueRef::bind(&raw mut account),
             ((p9_evaluated_each_time_called_Account::twice(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
             )) + (anon_16_kBonus as i32)),
         )) == (32))
     );
-    assert!(((p9_evaluated_each_time_called_Account::deposit(&raw mut account, 3,)) == (35)));
+    assert!(
+        ((p9_evaluated_each_time_called_Account::deposit(LvalueRef::bind(&raw mut account), 3,))
+            == (35))
+    );
 }
 pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
     return ((a) + (b));
@@ -210,7 +223,9 @@ impl p9_not_part_of_the_type_Scale {
         return ((a) * (b));
     }
 }
-pub unsafe fn descending_19(a: *const i32, b: *const i32) -> bool {
+pub unsafe fn descending_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+    let a = (a.as_ptr() as *const i32);
+    let b = (b.as_ptr() as *const i32);
     return ((*a) > (*b));
 }
 pub unsafe fn test_20() {
@@ -258,12 +273,16 @@ pub unsafe fn test_20() {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const i32;
+                let __b = __at(__y) as *const i32;
+                if (descending_19
+                    as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (descending_19 as unsafe fn(*const i32, *const i32) -> bool)
-                    .call(__b, __a)
+                } else if (descending_19
+                    as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -287,24 +306,12 @@ pub unsafe fn test_20() {
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-        assert!(
-            ({
-                temporary!(__tmp_2 = 1);
-                temporary!(__tmp_3 = 0);
-                descending_19(&mut __tmp_2, &mut __tmp_3)
-            })
-        )
+        assert!(( { temporary!(__tmp_2 = 1 ); temporary!(__tmp_3 = 0 ); descending_19 ( LvalueRef ::bind ( & mut __tmp_2 , ) LvalueRef ::bind ( & mut __tmp_3 , ) ) } ) )
     };
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        assert!(
-            !({
-                temporary!(__tmp_4 = -1_i32);
-                temporary!(__tmp_5 = 0);
-                descending_19(&mut __tmp_4, &mut __tmp_5)
-            })
-        )
+        assert!(! ( ( { temporary!(__tmp_4 = - 1_i32 ); temporary!(__tmp_5 = 0 ); descending_19 ( LvalueRef ::bind ( & mut __tmp_4 , ) LvalueRef ::bind ( & mut __tmp_5 , ) ) } ) ) )
     };
 }
 pub fn main() {

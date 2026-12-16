@@ -18,7 +18,8 @@ pub struct Guard {
     pub digit: i32,
 }
 impl Guard {
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Guard>>) -> bool {
+        let this = (this.as_ptr() as *const Guard);
         return (((*this).digit) != (0));
     }
 }
@@ -27,7 +28,8 @@ impl Destructible for Guard {
         libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
     }
 }
-pub unsafe fn step_0(i: *mut i32) {
+pub unsafe fn step_0(i: LvalueRef<i32>) {
+    let i = (i.as_ptr() as *mut i32);
     libc::printf(c"9 ".as_ptr() as *const libc::c_char);
     (*i).prefix_inc();
 }
@@ -55,7 +57,7 @@ unsafe fn main_0() -> i32 {
                     break 'for_body;
                 }
             }
-            step_0(&mut i);
+            step_0(LvalueRef::bind(&mut i));
         }
     }
     libc::printf(c"\nbreak: ".as_ptr() as *const libc::c_char);
@@ -69,7 +71,7 @@ unsafe fn main_0() -> i32 {
                 });
                 break 'loop_;
             }
-            step_0(&mut i);
+            step_0(LvalueRef::bind(&mut i));
         }
     }
     libc::printf(c"\nnested for: ".as_ptr() as *const libc::c_char);
@@ -95,12 +97,12 @@ unsafe fn main_0() -> i32 {
                             }
                             break 'loop_;
                         }
-                        step_0(&mut j);
+                        step_0(LvalueRef::bind(&mut j));
                     }
                 }
                 break 'for_body;
             }
-            step_0(&mut i);
+            step_0(LvalueRef::bind(&mut i));
         }
     }
     libc::printf(c"\ninner while/do/range: ".as_ptr() as *const libc::c_char);
@@ -153,7 +155,7 @@ unsafe fn main_0() -> i32 {
                 }
                 break 'for_body;
             }
-            step_0(&mut i);
+            step_0(LvalueRef::bind(&mut i));
         }
     }
     libc::printf(c"\ncondition: ".as_ptr() as *const libc::c_char);
@@ -164,7 +166,7 @@ unsafe fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
                 Destructible::destroy(__p)
             });
-            if !(Guard::to_bool(&raw const condition)) {
+            if !(Guard::to_bool(LvalueRef::bind(&raw const condition))) {
                 break;
             }
             'for_body: {
@@ -195,7 +197,7 @@ unsafe fn main_0() -> i32 {
                     Destructible::destroy(__p)
                 });
             }
-            step_0(&mut i);
+            step_0(LvalueRef::bind(&mut i));
         }
     }
     libc::printf(c"\nno increment: ".as_ptr() as *const libc::c_char);

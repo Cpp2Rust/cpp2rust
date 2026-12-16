@@ -84,7 +84,8 @@ impl S_NoDefault_ {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-    pub unsafe fn get(this: *const Self, mut t: NoDefault) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<S_NoDefault_>>, mut t: NoDefault) -> i32 {
+        let this = (this.as_ptr() as *const S_NoDefault_);
         return (((*this).v) + (t.v));
     }
 }
@@ -133,7 +134,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(s, S_NoDefault_::constructor_1(1));
     assert!(
-        ((S_NoDefault_::get(&raw const s, {
+        ((S_NoDefault_::get(LvalueRef::bind(&raw const s), {
             let mut __v: NoDefault = ZeroInitialization::zero_init();
             NoDefault::constructor_1(&raw mut __v, 4);
             __v

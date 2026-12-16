@@ -10,7 +10,8 @@ use std::rc::Rc;
 pub unsafe fn set_0(mut p: *mut i32, mut v: i32) {
     (*p) = v;
 }
-pub unsafe fn inc_1(r: *mut i32) {
+pub unsafe fn inc_1(r: LvalueRef<i32>) {
+    let r = (r.as_ptr() as *mut i32);
     (*r).prefix_inc();
 }
 #[repr(C)]
@@ -21,7 +22,8 @@ pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn total_2(v: *const CxxVector<i32>) -> i32 {
+pub unsafe fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let v = (v.as_ptr() as *const CxxVector<i32>);
     let mut s: i32 = 0;
     {
         object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
@@ -93,7 +95,7 @@ unsafe fn main_0() -> i32 {
     set_0((&mut addr as *mut i32), 5);
     assert!(((addr) == (5)));
     let mut ref_: i32 = 1;
-    inc_1(&mut ref_);
+    inc_1(LvalueRef::bind(&mut ref_));
     let alias: *mut i32 = &mut ref_;
     (*alias).postfix_inc();
     assert!(((ref_) == (3)));
@@ -118,7 +120,7 @@ unsafe fn main_0() -> i32 {
     let mut decayed: [i32; 3] = [1, 2, 3];
     assert!(((sum_3((decayed.as_mut_ptr()).cast_const(), 3,)) == (6)));
     let mut elem_ref: [i32; 2] = [1, 1];
-    inc_1(&mut elem_ref[(0) as usize]);
+    inc_1(LvalueRef::bind(&mut elem_ref[(0) as usize]));
     assert!(((elem_ref[(0) as usize]) == (2)));
     let mut p: *mut i32 = (&mut addr as *mut i32);
     p = (&mut elem[(0) as usize] as *mut i32);
@@ -186,7 +188,7 @@ unsafe fn main_0() -> i32 {
         (by_ref),
         (2_usize, (&mut (3)).bind_lvalue_const())
     ));
-    assert!(((total_2(&by_ref,)) == (6)));
+    assert!(((total_2(LvalueRef::bind(&by_ref,))) == (6)));
     object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
         Constructor::constructor((elem_ptr), (2_usize, (&mut (0)).bind_lvalue_const()))
     });

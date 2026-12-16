@@ -47,7 +47,8 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub fn inc(this: Ptr<Self>) {
+    pub fn inc(this: LvalueRef<Counter>) {
+        let this = this.as_pointer();
         field!(this, n).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -64,13 +65,15 @@ impl Default for Counter {
 pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
     p.write(v);
 }
-pub fn get_1(c: Ptr<Cookie>) -> i32 {
+pub fn get_1(c: LvalueRef<Const<Cookie>>) -> i32 {
+    let c = c.as_pointer();
     return c.with(|__s| __s.x);
 }
 pub fn first_2(mut p: Ptr<i32>) -> i32 {
     return (elem!(p, 0).read());
 }
-pub fn consume_3(cookie: Ptr<Cookie>) -> i32 {
+pub fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
+    let cookie = cookie.as_pointer();
     let mut c: Cookie = (*cookie.upgrade().deref()).clone();
     let mut sum: i32 = 0;
     {
@@ -104,14 +107,14 @@ fn main_0() -> i32 {
     (*cookie.borrow_mut()).in_ = in_.decay();
     (*cookie.borrow_mut()).inner.a = 1;
     (*cookie.borrow_mut()).inner.b = 3;
-    assert!((({ consume_3(cookie.as_pointer(),) }) == 23));
+    assert!((({ consume_3(LvalueRef::bind(cookie.as_pointer(),)) }) == 23));
     assert!(
         ({
             (((*data.borrow())[(0) as usize] == 22) && ((*data.borrow())[(1) as usize] == 22))
                 && ((*data.borrow())[(3) as usize] == 8)
         })
     );
-    assert!((({ get_1(cookie.as_pointer(),) }) == 2));
+    assert!((({ get_1(LvalueRef::bind(cookie.as_pointer(),)) }) == 2));
     let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = (local.a * 2);
@@ -121,7 +124,7 @@ fn main_0() -> i32 {
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
     let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::default()));
-    ({ Counter::inc(counter.as_pointer()) });
+    ({ Counter::inc(LvalueRef::bind(counter.as_pointer())) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;
 }

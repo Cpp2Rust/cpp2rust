@@ -284,7 +284,8 @@ pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut CxxVector<Pair>) {
     })
     .second += 1;
 }
-pub unsafe fn emplace_addr_11(values: *mut CxxVector<i32>) -> *mut i32 {
+pub unsafe fn emplace_addr_11(values: LvalueRef<CxxVector<i32>>) -> *mut i32 {
+    let values = (values.as_ptr() as *mut CxxVector<i32>);
     return ({
         let mut __init: i32 = 9;
         let __elem = CxxVector::emplace_back(
@@ -336,8 +337,9 @@ pub unsafe fn emplace_self_reads_12(
         &mut *__elem
     };
 }
-pub unsafe fn emplace_ref_self_read_13(values: *mut CxxVector<i64>) -> *mut i64 {
-    return {
+pub unsafe fn emplace_ref_self_read_13(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
+    let values = (values.as_ptr() as *mut CxxVector<i64>);
+    return LvalueRef::bind({
         let mut __init: i64 = (*CxxVector::front((values).bind_lvalue()));
         let __elem = CxxVector::emplace_back(
             (values).bind_lvalue(),
@@ -345,7 +347,7 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut CxxVector<i64>) -> *mut i64 
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
-    };
+    });
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -495,8 +497,9 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
 }
 pub unsafe fn push_addresses_19(
     mut dest: *mut CxxVector<*mut Chunk>,
-    chunks: *mut CxxVector<Chunk>,
+    chunks: LvalueRef<CxxVector<Chunk>>,
 ) {
+    let chunks = (chunks.as_ptr() as *mut CxxVector<Chunk>);
     {
         object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
             (__begin1).write(CxxVector::begin((chunks).bind_lvalue()))
@@ -672,7 +675,7 @@ unsafe fn main_0() -> i32 {
         &mut *__elem
     };
     (*r) = 5;
-    let mut q: *mut i32 = emplace_addr_11(&mut ints);
+    let mut q: *mut i32 = emplace_addr_11(LvalueRef::bind(&mut ints));
     (*q) += 1;
     assert!(
         (((CxxVector::size((&mut ints).bind_lvalue_const())) == (3_usize))
@@ -726,7 +729,8 @@ unsafe fn main_0() -> i32 {
         (&mut self_values as *mut CxxVector<i64>),
         (&mut self_pairs as *mut CxxVector<Pair>),
     );
-    (*emplace_ref_self_read_13(&mut self_values)) += 1_i64;
+    (*((emplace_ref_self_read_13(LvalueRef::bind(&mut self_values))).as_ptr() as *mut i64)) +=
+        1_i64;
     assert!(
         (((CxxVector::size((&mut self_values).bind_lvalue_const())) == (3_usize))
             && ((*CxxVector::element((&mut self_values).bind_lvalue(), 1_usize)) == (1_i64)))
@@ -805,7 +809,10 @@ unsafe fn main_0() -> i32 {
     object!(pointers, (CxxVector<*mut Chunk>), |pointers| {
         DefaultConstructible::default_constructor((pointers))
     });
-    push_addresses_19((&mut pointers as *mut CxxVector<*mut Chunk>), &mut chunks);
+    push_addresses_19(
+        (&mut pointers as *mut CxxVector<*mut Chunk>),
+        LvalueRef::bind(&mut chunks),
+    );
     assert!(
         (((CxxVector::size((&mut pointers).bind_lvalue_const())) == (3_usize))
             && ((*CxxVector::element((&mut pointers).bind_lvalue(), 0_usize))

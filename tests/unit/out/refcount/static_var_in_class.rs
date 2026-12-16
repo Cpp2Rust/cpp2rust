@@ -15,7 +15,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct C {}
 impl C {
-    pub fn get(this: Ptr<Self>) -> i32 {
+    pub fn get(this: LvalueRef<C>) -> i32 {
+        let this = this.as_pointer();
         return inner_const_0.with(|rc| *rc.borrow());
     }
 }
@@ -43,7 +44,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
-    assert!((({ C::get(c.as_pointer(),) }) == 1));
+    assert!((({ C::get(LvalueRef::bind(c.as_pointer()),) }) == 1));
     assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
     let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
     let mut p: Ptr<S> = (s.as_pointer());

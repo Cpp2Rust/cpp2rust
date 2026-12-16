@@ -145,7 +145,8 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         }
     }
 }
-pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
+pub fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
+    let v = v.as_pointer();
     let mut s: i32 = 0;
     {
         object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
@@ -205,7 +206,7 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    assert!((({ sum_4(v.as_pointer(),) }) == 6));
+    assert!((({ sum_4(LvalueRef::bind(v.as_pointer(),)) }) == 6));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

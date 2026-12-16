@@ -22,7 +22,8 @@ impl Tracker {
         field!(this, tag).write(tag);
         printf!(b"construct %d\n", tag);
     }
-    pub fn touch(this: Ptr<Self>) {
+    pub fn touch(this: LvalueRef<Const<Tracker>>) {
+        let this = this.as_pointer();
         printf!(b"touch %d\n", this.with(|__s| __s.tag));
     }
 }
@@ -72,10 +73,14 @@ thread_local!(
     };
 );
 pub fn never_called_1() {
-    ({ Tracker::touch(never_constructed_2.with(|v| v.as_pointer())) });
+    ({
+        Tracker::touch(LvalueRef::bind(
+            never_constructed_2.with(|v| v.as_pointer()),
+        ))
+    });
 }
 pub fn test_3() {
-    ({ Tracker::touch(global_0.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(LvalueRef::bind(global_0.with(|v| v.as_pointer()))) });
 }
 thread_local!(
     static never_constructed_2: Value<Tracker> = {
@@ -90,8 +95,8 @@ thread_local!(
         __static
     };
 );
-pub fn local_static_during_global_init_4() -> Ptr<Tracker> {
-    return during_init_5.with(|v| v.as_pointer());
+pub fn local_static_during_global_init_4() -> LvalueRef<Const<Tracker>> {
+    return LvalueRef::bind(during_init_5.with(|v| v.as_pointer()));
 }
 thread_local!(
     pub static before_6: Value<Tracker> = {
@@ -112,7 +117,10 @@ thread_local!(
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(
                 __v.as_pointer(),
-                (({ local_static_during_global_init_4() }).with(|__s| __s.tag) + 1),
+                (({ local_static_during_global_init_4() })
+                    .as_pointer()
+                    .with(|__s| __s.tag)
+                    + 1),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
@@ -181,14 +189,18 @@ thread_local!(
     };
 );
 pub fn run_local_static_12() {
-    ({ Tracker::touch(during_main_13.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(LvalueRef::bind(during_main_13.with(|v| v.as_pointer()))) });
 }
 pub fn test_14() {
     ({ run_local_static_12() });
     ({ run_local_static_12() });
-    ({ Tracker::touch(({ local_static_during_global_init_4() })) });
+    ({
+        Tracker::touch(LvalueRef::bind(
+            ({ local_static_during_global_init_4() }).as_pointer(),
+        ))
+    });
     printf!(b"trivial %d\n", { trivial_9.with(|rc| *rc.borrow()).value });
-    ({ Tracker::touch(member_10.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(LvalueRef::bind(member_10.with(|v| v.as_pointer()))) });
     printf!(
         b"captured %d\n",
         ({ (*capturing_11.with(Value::clone).borrow()).call() })

@@ -17,7 +17,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn sum(this: Ptr<Self>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Point>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
     }
 }
@@ -42,14 +43,16 @@ impl Holder {
         DefaultConstructible::default_constructor((field_ptr!(this, points)));
     }
 }
-pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
+pub fn push_and_index_0(v: LvalueRef<CxxVector<i32>>) -> i32 {
+    let v = v.as_pointer();
     CxxVector::push_back_rvalue(
         ((v).clone()).bind_lvalue(),
         ((Rc::new(RefCell::new(42))).as_pointer()).bind_rvalue(),
     );
     return (((CxxVector::size(((v).clone()).bind_lvalue_const())) as i32) - 1);
 }
-pub fn sum_ref_1(v: Ptr<CxxVector<i32>>) -> i32 {
+pub fn sum_ref_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let v = v.as_pointer();
     let mut s: i32 = 0;
     {
         let mut i: usize = 0_usize;
@@ -106,14 +109,14 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
-            (({ push_and_index_0(v.as_pointer(),) }) as usize)
+            (({ push_and_index_0(LvalueRef::bind(v.as_pointer(),)) }) as usize)
         )
         .read())
             == 42)
     );
     CxxVector::element(
         (v.as_pointer()).bind_lvalue(),
-        (({ push_and_index_0(v.as_pointer()) }) as usize),
+        (({ push_and_index_0(LvalueRef::bind(v.as_pointer())) }) as usize),
     )
     .write(5);
     assert!(
@@ -123,7 +126,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<i32> = (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize));
     p.write(9);
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) == 9));
-    assert!((({ sum_ref_1(v.as_pointer(),) }) == ((((3 + 0) + 9) + 42) + 5)));
+    assert!((({ sum_ref_1(LvalueRef::bind(v.as_pointer(),)) }) == ((((3 + 0) + 9) + 42) + 5)));
     object!(h, Holder::constructor_1());
     CxxVector::resize((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 2_usize);
     CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 1_usize).write(6);
@@ -142,10 +145,10 @@ fn main_0() -> i32 {
     );
     assert!(
         (({
-            Point::sum(CxxVector::element(
+            Point::sum(LvalueRef::bind(CxxVector::element(
                 (field_ptr!(h.as_pointer(), points)).bind_lvalue(),
                 0_usize,
-            ))
+            )))
         }) == 6)
     );
     let mut hp: Ptr<Holder> = (h.as_pointer());

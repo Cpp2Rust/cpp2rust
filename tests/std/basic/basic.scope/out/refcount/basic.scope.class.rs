@@ -19,13 +19,21 @@ pub struct p1_member_hides_namespace_variable_HasBalance {
     pub balance: i32,
 }
 impl p1_member_hides_namespace_variable_HasBalance {
-    pub fn deposit(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn deposit(
+        this: LvalueRef<p1_member_hides_namespace_variable_HasBalance>,
+        mut amount: i32,
+    ) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, balance).with_mut(|__v| *__v = *__v + amount)
         };
         return this.with(|__s| __s.balance);
     }
-    pub fn deposit_globally(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn deposit_globally(
+        this: LvalueRef<p1_member_hides_namespace_variable_HasBalance>,
+        mut amount: i32,
+    ) -> i32 {
+        let this = this.as_pointer();
         balance_0.with(|rc| *rc.borrow_mut() += amount);
         return balance_0.with(|rc| *rc.borrow());
     }
@@ -43,14 +51,21 @@ pub fn test_1() {
         <p1_member_hides_namespace_variable_HasBalance>::default(),
     ));
     assert!(
-        (({ p1_member_hides_namespace_variable_HasBalance::deposit(object.as_pointer(), 3,) })
-            == 10)
+        (({
+            p1_member_hides_namespace_variable_HasBalance::deposit(
+                LvalueRef::bind(object.as_pointer()),
+                3,
+            )
+        }) == 10)
     );
     assert!(({ (*object.borrow()).balance } == 10));
     assert!((balance_0.with(|rc| *rc.borrow()) == 50));
     assert!(
         (({
-            p1_member_hides_namespace_variable_HasBalance::deposit_globally(object.as_pointer(), 4)
+            p1_member_hides_namespace_variable_HasBalance::deposit_globally(
+                LvalueRef::bind(object.as_pointer()),
+                4,
+            )
         }) == 54)
     );
     assert!(({ (*object.borrow()).balance } == 10));
@@ -85,7 +100,11 @@ thread_local!(
     pub static total_4: Value<i32> = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
 );
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn add(
+        this: LvalueRef<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>,
+        mut amount: i32,
+    ) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, held).with_mut(|__v| *__v = *__v + amount)
         };
@@ -100,7 +119,10 @@ pub fn test_5() {
     );
     assert!(
         (({
-            p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(object.as_pointer(), 4)
+            p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(
+                LvalueRef::bind(object.as_pointer()),
+                4,
+            )
         }) == 5)
     );
     assert!((total_4.with(|rc| *rc.borrow()) == 13));

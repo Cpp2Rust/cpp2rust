@@ -38,7 +38,8 @@ pub unsafe fn next_3() -> i32 {
 pub unsafe fn lazy_4(mut x: i32) -> i32 {
     return x;
 }
-pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
+pub unsafe fn by_ref_5(b: LvalueRef<Const<Bar>>) -> i32 {
+    let b = (b.as_ptr() as *const Bar);
     return (*b).v;
 }
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
@@ -48,7 +49,8 @@ pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new
         __v
     }
 });
-pub unsafe fn by_global_ref_7(b: *const Bar) -> i32 {
+pub unsafe fn by_global_ref_7(b: LvalueRef<Const<Bar>>) -> i32 {
+    let b = (b.as_ptr() as *const Bar);
     return (*b).v;
 }
 pub unsafe fn shifted_8(mut x: i32, mut y: i32) -> i32 {
@@ -112,7 +114,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_2, Bar::constructor_1(&raw mut __tmp_2, 7));
-                by_ref_5(&mut __tmp_2)
+                by_ref_5(LvalueRef::bind(&mut __tmp_2))
             }) == (7))
         )
     };
@@ -121,20 +123,21 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_3, Bar::constructor_1(&raw mut __tmp_3, 3));
-                by_ref_5(&mut __tmp_3)
+                by_ref_5(LvalueRef::bind(&mut __tmp_3))
             }) == (3))
         )
     };
     assert!(
-        ((by_global_ref_7(&(*std::cell::LazyCell::force_mut(&mut *&raw mut global_bar_6)),))
-            == (9))
+        ((by_global_ref_7(LvalueRef::bind(
+            &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_bar_6)),
+        ))) == (9))
     );
     {
         temporary!(__tmp_4: Bar = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_4, Bar::constructor_1(&raw mut __tmp_4, 4));
-                by_global_ref_7(&mut __tmp_4)
+                by_global_ref_7(LvalueRef::bind(&mut __tmp_4))
             }) == (4))
         )
     };

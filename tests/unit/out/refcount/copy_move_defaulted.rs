@@ -247,7 +247,9 @@ impl Holder {
         field!(this, p).write(None);
     }
 }
-pub fn same_0(a: Ptr<Explicit>, b: Ptr<Explicit>) -> bool {
+pub fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ((({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) })
         && ({ a.with(|__s| __s.inner.x) } == { b.with(|__s| __s.inner.x) }))
         && ({ (array_elem!(a, arr, 0).read()) } == { (array_elem!(b, arr, 0).read()) }))
@@ -544,25 +546,15 @@ fn main_0() -> i32 {
     let d: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_d =
         std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    assert!(
-        (({ same_0(b.as_pointer(), a.as_pointer(),) })
-            && ({ same_0(c.as_pointer(), a.as_pointer(),) }))
-            && ({ same_0(d.as_pointer(), a.as_pointer(),) })
-    );
+    assert!(( ( ( { same_0 ( LvalueRef ::bind ( b .as_pointer() , ) LvalueRef ::bind ( a .as_pointer() , ) ) } ) ) && ( ( { same_0 ( LvalueRef ::bind ( c .as_pointer() , ) LvalueRef ::bind ( a .as_pointer() , ) ) } ) ) ) && ( ( { same_0 ( LvalueRef ::bind ( d .as_pointer() , ) LvalueRef ::bind ( a .as_pointer() , ) ) } ) ) );
     object!(e, Explicit::constructor_1(2));
     object!(f, Explicit::constructor_1(3));
     assign!(e = b);
     assign!(f = RvalueRef(c));
-    assert!(
-        ({ same_0(e.as_pointer(), b.as_pointer(),) })
-            && ({ same_0(f.as_pointer(), c.as_pointer(),) })
-    );
+    assert!(( ( { same_0 ( LvalueRef ::bind ( e .as_pointer() , ) LvalueRef ::bind ( b .as_pointer() , ) ) } ) ) && ( ( { same_0 ( LvalueRef ::bind ( f .as_pointer() , ) LvalueRef ::bind ( c .as_pointer() , ) ) } ) ) );
     object!(g, Explicit::constructor_1(4));
     assign!(g = *assign!(e = f));
-    assert!(
-        ({ same_0(g.as_pointer(), f.as_pointer(),) })
-            && ({ same_0(e.as_pointer(), f.as_pointer(),) })
-    );
+    assert!(( ( { same_0 ( LvalueRef ::bind ( g .as_pointer() , ) LvalueRef ::bind ( f .as_pointer() , ) ) } ) ) && ( ( { same_0 ( LvalueRef ::bind ( e .as_pointer() , ) LvalueRef ::bind ( f .as_pointer() , ) ) } ) ) );
     let mut i: Implicit = Implicit {
         v: 5,
         inner: Inner { x: 50 },

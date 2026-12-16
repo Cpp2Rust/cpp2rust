@@ -56,7 +56,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -111,7 +112,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ LifetimeTracked::use_(member_4.with(|v| v.as_pointer())) });
+    ({ LifetimeTracked::use_(LvalueRef::bind(member_4.with(|v| v.as_pointer()))) });
     ({ b_use_int_6() });
     ({ b_use_long_7() });
     assert!(({ (*member_4.with(Value::clone).borrow()).uses } == 2));
@@ -122,10 +123,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn b_use_int_6() {
-    ({ LifetimeTracked::use_(member_4.with(|v| v.as_pointer())) });
+    ({ LifetimeTracked::use_(LvalueRef::bind(member_4.with(|v| v.as_pointer()))) });
 }
 pub fn b_use_long_7() {
-    ({ LifetimeTracked::use_(member_5.with(|v| v.as_pointer())) });
+    ({ LifetimeTracked::use_(LvalueRef::bind(member_5.with(|v| v.as_pointer()))) });
 }
 pub fn b_int_address_8() -> Ptr<LifetimeTracked> {
     return (member_4.with(|v| v.as_pointer()));

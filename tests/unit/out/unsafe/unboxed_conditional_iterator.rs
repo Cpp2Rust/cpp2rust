@@ -137,7 +137,8 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         }
     }
 }
-pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
+pub unsafe fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
+    let v = (v.as_ptr() as *mut CxxVector<i32>);
     let mut s: i32 = 0;
     {
         object!(it, (RandomAccessIterator<i32>), |it| (it)
@@ -190,7 +191,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    assert!(((sum_4(&mut v,)) == (6)));
+    assert!(((sum_4(LvalueRef::bind(&mut v,))) == (6)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

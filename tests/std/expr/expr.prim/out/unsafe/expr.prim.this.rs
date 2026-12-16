@@ -66,9 +66,11 @@ pub struct p1_this_is_a_copy_of_the_pointer_Node {
 }
 impl p1_this_is_a_copy_of_the_pointer_Node {
     pub unsafe fn advance(
-        this: *mut Self,
-        cursor: *mut *mut p1_this_is_a_copy_of_the_pointer_Node,
+        this: LvalueRef<p1_this_is_a_copy_of_the_pointer_Node>,
+        cursor: LvalueRef<*mut p1_this_is_a_copy_of_the_pointer_Node>,
     ) -> i32 {
+        let this = (this.as_ptr() as *mut p1_this_is_a_copy_of_the_pointer_Node);
+        let cursor = (cursor.as_ptr() as *mut *mut p1_this_is_a_copy_of_the_pointer_Node);
         (*cursor) = (*this).next;
         return (*this).value;
     }
@@ -87,7 +89,10 @@ pub unsafe fn test_2() {
     assert!(
         (({
             let _cursor: *mut *mut p1_this_is_a_copy_of_the_pointer_Node = &mut cursor;
-            p1_this_is_a_copy_of_the_pointer_Node::advance(&raw mut (*cursor), _cursor)
+            p1_this_is_a_copy_of_the_pointer_Node::advance(
+                LvalueRef::bind(&raw mut (*cursor)),
+                LvalueRef::bind(_cursor),
+            )
         }) == (1))
     );
     assert!(((cursor) == (&mut second as *mut p1_this_is_a_copy_of_the_pointer_Node)));

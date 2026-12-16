@@ -14,52 +14,14 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_eq_0(_a, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_ne_1(_a, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_lt_2(_a, __rhs)
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_gt_3(_a, __rhs)
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_le_4(_a, __rhs)
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_ge_5(_a, __rhs)
-        })
-    },
-);
+operators!( S , is_equal = |__lhs, __rhs| { ( { let _a: *const S  = __lhs ; operator_eq_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ( { let _a: *const S  = __lhs ; operator_ne_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_less = |__lhs, __rhs| { ( { let _a: *const S  = __lhs ; operator_lt_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_greater = |__lhs, __rhs| { ( { let _a: *const S  = __lhs ; operator_gt_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_less_equal = |__lhs, __rhs| { ( { let _a: *const S  = __lhs ; operator_le_4 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_greater_equal = |__lhs, __rhs| { ( { let _a: *const S  = __lhs ; operator_ge_5 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
 operators!(
     S,
     i32,
     is_less = |__lhs, __rhs| {
         ({
             let _a: *const S = __lhs;
-            operator_lt_6(_a, (*__rhs))
+            operator_lt_6(LvalueRef::bind(_a)(*__rhs))
         })
     },
 );
@@ -69,32 +31,46 @@ operators!(
     is_less = |__lhs, __rhs| {
         ({
             let _a: i32 = (*__lhs);
-            operator_lt_7(_a, __rhs)
+            operator_lt_7(_a, LvalueRef::bind(__rhs))
         })
     },
 );
-pub unsafe fn operator_eq_0(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_eq_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) == ((*b).v));
 }
-pub unsafe fn operator_ne_1(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_ne_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) != ((*b).v));
 }
-pub unsafe fn operator_lt_2(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_lt_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) < ((*b).v));
 }
-pub unsafe fn operator_gt_3(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_gt_3(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) > ((*b).v));
 }
-pub unsafe fn operator_le_4(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_le_4(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) <= ((*b).v));
 }
-pub unsafe fn operator_ge_5(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_ge_5(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) >= ((*b).v));
 }
-pub unsafe fn operator_lt_6(a: *const S, mut b: i32) -> bool {
+pub unsafe fn operator_lt_6(a: LvalueRef<Const<S>>, mut b: i32) -> bool {
+    let a = (a.as_ptr() as *const S);
     return (((*a).v) < (b));
 }
-pub unsafe fn operator_lt_7(mut a: i32, b: *const S) -> bool {
+pub unsafe fn operator_lt_7(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
+    let b = (b.as_ptr() as *const S);
     return ((a) < ((*b).v));
 }
 #[repr(C)]
@@ -186,55 +162,15 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
     let mut c: S = S { v: 1 };
-    assert!(
-        ({
-            let _a: *const S = &a;
-            operator_eq_0(_a, &c)
-        })
-    );
-    assert!(
-        ({
-            let _a: *const S = &a;
-            operator_ne_1(_a, &b)
-        })
-    );
-    assert!(
-        ({
-            let _a: *const S = &a;
-            operator_lt_2(_a, &b)
-        })
-    );
-    assert!(
-        ({
-            let _a: *const S = &b;
-            operator_gt_3(_a, &a)
-        })
-    );
-    assert!(
-        ({
-            let _a: *const S = &a;
-            operator_le_4(_a, &c)
-        })
-    );
-    assert!(
-        ({
-            let _a: *const S = &a;
-            operator_ge_5(_a, &c)
-        })
-    );
-    assert!(
-        !({
-            let _a: *const S = &b;
-            operator_lt_2(_a, &a)
-        })
-    );
-    assert!(
-        ({
-            let _a: *const S = &a;
-            operator_lt_6(_a, 5)
-        })
-    );
-    assert!(operator_lt_7(0, &a,));
+    assert!(( { let _a: *const S  = & a ; operator_eq_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & c , ) ) } ) );
+    assert!(( { let _a: *const S  = & a ; operator_ne_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) );
+    assert!(( { let _a: *const S  = & a ; operator_lt_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) );
+    assert!(( { let _a: *const S  = & b ; operator_gt_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & a , ) ) } ) );
+    assert!(( { let _a: *const S  = & a ; operator_le_4 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & c , ) ) } ) );
+    assert!(( { let _a: *const S  = & a ; operator_ge_5 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & c , ) ) } ) );
+    assert!(! ( ( ( { let _a: *const S  = & b ; operator_lt_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & a , ) ) } ) ) ) );
+    assert!(( { let _a: *const S  = & a ; operator_lt_6 ( LvalueRef ::bind ( _a , ) 5 , ) } ) );
+    assert!(operator_lt_7(0, LvalueRef::bind(&a,)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

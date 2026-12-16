@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn take_0(p: Ptr<Ptr<i8>>) -> i8 {
+pub fn take_0(p: RvalueRef<Ptr<i8>>) -> i8 {
+    let p = p.as_pointer();
     elem!((p.read()), 0).write(9_i8);
     let mut c: i8 = (elem!((p.read()), 0).read());
     (p.read()).delete();
@@ -29,7 +30,7 @@ fn main_0() -> i32 {
                     (0..4_usize).map(|_| 0_i8).collect::<Box<[i8]>>()
                 )))
             );
-            take_0(__tmp_0.as_pointer())
+            take_0(RvalueRef::bind(__tmp_0.as_pointer()))
         })
     };
     return 0;

@@ -31,7 +31,8 @@ pub fn apply_3(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
     return ({ (*f.borrow()).call(x) });
 }
-pub fn by_ref_4(v: Ptr<i32>) -> i32 {
+pub fn by_ref_4(v: LvalueRef<Const<i32>>) -> i32 {
+    let v = v.as_pointer();
     return ((v.read()) * 2);
 }
 thread_local!(
@@ -44,7 +45,7 @@ thread_local!(
                     temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     ({
                         temporary!(__tmp_0 = Rc::new(RefCell::new((x + 1))));
-                        by_ref_4(__tmp_0.as_pointer())
+                        by_ref_4(LvalueRef::bind(__tmp_0.as_pointer()))
                     })
                 };
             }

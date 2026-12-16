@@ -42,21 +42,28 @@ pub struct p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemb
 }
 impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     pub fn add(
-        self_: Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+        self_: LvalueRef<
+            Const<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+        >,
         mut amount: i32,
     ) -> i32 {
+        let self_ = self_.as_pointer();
         return ({ self_.with(|__s| __s.base) } + { amount });
     }
 }
 pub fn test_3() {
     let mut function_pointer: FnPtr<
         fn(
-            Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+            LvalueRef<
+                Const<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+            >,
             i32,
         ) -> i32,
     > = (FnPtr::<
         fn(
-            Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+            LvalueRef<
+                Const<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+            >,
             i32,
         ) -> i32,
     >::new(p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add));
@@ -64,9 +71,9 @@ pub fn test_3() {
         Rc::new(RefCell::new(
             p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 },
         ));
-    assert!((({ function_pointer.call(object.as_pointer(), 4,) }) == 7));
+    assert!(( ( { function_pointer .call ( LvalueRef ::bind ( object .as_pointer() , ) 4 , ) } ) == 7 ) );
     (*object.borrow_mut()).base = 5;
-    assert!((({ function_pointer.call(object.as_pointer(), 1,) }) == 6));
+    assert!(( ( { function_pointer .call ( LvalueRef ::bind ( object .as_pointer() , ) 1 , ) } ) == 6 ) );
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -77,10 +84,16 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     pub value: i32,
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
-    pub fn parenthesized(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn parenthesized(
+        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
+    ) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (field_ptr!(this, value));
     }
-    pub fn unqualified(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn unqualified(
+        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
+    ) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (field_ptr!(this, value));
     }
 }
@@ -95,7 +108,7 @@ pub fn test_4() {
         ));
     let mut p: Ptr<i32> = ({
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
-            first.as_pointer(),
+            LvalueRef::bind(first.as_pointer()),
         )
     });
     assert!(({ (p).clone() } == { (field_ptr!(first.as_pointer(), value)) }));
@@ -104,7 +117,7 @@ pub fn test_4() {
     assert!(({ (*second.borrow()).value } == 4));
     let mut q: Ptr<i32> = ({
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
-            second.as_pointer(),
+            LvalueRef::bind(second.as_pointer()),
         )
     });
     assert!(({ (q).clone() } == { (field_ptr!(second.as_pointer(), value)) }));

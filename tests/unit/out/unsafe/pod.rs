@@ -16,7 +16,8 @@ pub struct POD {
     pub x2: i32,
     pub x3: i32,
 }
-pub unsafe fn PODIncrement_0(pod: *mut POD) {
+pub unsafe fn PODIncrement_0(pod: LvalueRef<POD>) {
+    let pod = (pod.as_ptr() as *mut POD);
     (*pod).x1 += 1;
     (*pod).x2 += 2;
     (*pod).x3 += 3;
@@ -38,7 +39,7 @@ unsafe fn main_0() -> i32 {
         x2: p1.x2,
         x3: p1.x3,
     };
-    PODIncrement_0(&mut p2);
+    PODIncrement_0(LvalueRef::bind(&mut p2));
     assert!(((((p2.x1) + (p2.x2)) + (p2.x3)) == (39)));
     return 0;
 }

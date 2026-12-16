@@ -23,15 +23,18 @@ impl StructWithCtor {
         (*this).x1_.prefix_inc();
         (*this).x2_.prefix_dec();
     }
-    pub unsafe fn x1(this: *const Self) -> *const i32 {
-        return &(*this).x1_;
+    pub unsafe fn x1(this: LvalueRef<Const<StructWithCtor>>) -> LvalueRef<Const<i32>> {
+        let this = (this.as_ptr() as *const StructWithCtor);
+        return LvalueRef::bind(&(*this).x1_);
     }
-    pub unsafe fn x2(this: *const Self) -> *const i32 {
-        return &(*this).x2_;
+    pub unsafe fn x2(this: LvalueRef<Const<StructWithCtor>>) -> LvalueRef<Const<i32>> {
+        let this = (this.as_ptr() as *const StructWithCtor);
+        return LvalueRef::bind(&(*this).x2_);
     }
 }
-pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
-    return x;
+pub unsafe fn foo_0(x: LvalueRef<i32>) -> LvalueRef<i32> {
+    let x = (x.as_ptr() as *mut i32);
+    return LvalueRef::bind(x);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -71,9 +74,13 @@ unsafe fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let mut x: i32 = 3;
     assert!(
-        (((*foo_0(&mut x,)) == (3))
-            && ((*StructWithCtor::x1(&raw const struct_with_ctor,)) == (2)))
-            && ((*StructWithCtor::x2(&raw const struct_with_ctor,)) == (1))
+        (((*((foo_0(LvalueRef::bind(&mut x,))).as_ptr() as *mut i32)) == (3))
+            && ((*((StructWithCtor::x1(LvalueRef::bind(&raw const struct_with_ctor),)).as_ptr()
+                as *const i32))
+                == (2)))
+            && ((*((StructWithCtor::x2(LvalueRef::bind(&raw const struct_with_ctor),)).as_ptr()
+                as *const i32))
+                == (1))
     );
     object!(p, Ptr_::constructor_1());
     assert!(((p.v1.v) == (11)));

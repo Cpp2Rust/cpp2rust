@@ -30,12 +30,14 @@ impl Alloc_int_ {
     pub unsafe fn constructor_2(this: *mut Self, mut id: i32) {
         (&raw mut (*this).id).write(id);
     }
-    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
+    pub unsafe fn allocate(this: LvalueRef<Alloc_int_>, mut n: usize) -> *mut i32 {
+        let this = (this.as_ptr() as *mut Alloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[((*this).id) as usize]
             .prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
+    pub unsafe fn deallocate(this: LvalueRef<Alloc_int_>, mut p: *mut i32, mut n: usize) {
+        let this = (this.as_ptr() as *mut Alloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[((*this).id) as usize]
             .prefix_inc();
         {
@@ -50,21 +52,7 @@ impl Alloc_int_ {
         };
     }
 }
-operators!(
-    Alloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Alloc_int_ = __lhs;
-            operator_eq_3(_a, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _a: *const Alloc_int_ = __lhs;
-            operator_eq_3(_a, __rhs)
-        })
-    },
-);
+operators!( Alloc_int_ , is_equal = |__lhs, __rhs| { ( { let _a: *const Alloc_int_  = __lhs ; operator_eq_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Alloc_int_  = __lhs ; operator_eq_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , );
 impl Default for Alloc_int_ {
     fn default() -> Self {
         unsafe {
@@ -74,7 +62,12 @@ impl Default for Alloc_int_ {
         }
     }
 }
-pub unsafe fn operator_eq_3(a: *const Alloc_int_, b: *const Alloc_int_) -> bool {
+pub unsafe fn operator_eq_3(
+    a: LvalueRef<Const<Alloc_int_>>,
+    b: LvalueRef<Const<Alloc_int_>>,
+) -> bool {
+    let a = (a.as_ptr() as *const Alloc_int_);
+    let b = (b.as_ptr() as *const Alloc_int_);
     return (((*a).id) == ((*b).id));
 }
 pub unsafe fn test_4() {
@@ -235,11 +228,20 @@ pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     pub id: i32,
 }
 impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
-    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
+    pub unsafe fn allocate(
+        this: LvalueRef<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
+        mut n: usize,
+    ) -> *mut i32 {
+        let this = (this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut always_equal_allocations_9)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
+    pub unsafe fn deallocate(
+        this: LvalueRef<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
+        mut p: *mut i32,
+        mut n: usize,
+    ) {
+        let this = (this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
         {
             let __p = p;
             if !__p.is_null() {
@@ -255,30 +257,18 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-operators!(
-    p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
-            operator_eq_10(_arg0, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
-            operator_eq_10(_arg0, __rhs)
-        })
-    },
-);
+operators!( p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ , is_equal = |__lhs, __rhs| { ( { let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_  = __lhs ; operator_eq_10 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_  = __lhs ; operator_eq_10 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , );
 impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     fn default() -> Self {
         unsafe { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
     }
 }
 pub unsafe fn operator_eq_10(
-    _a0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    _a1: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
+    _a0: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+    _a1: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
 ) -> bool {
+    let _a0 = (_a0.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+    let _a1 = (_a1.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
     return true;
 }
 pub unsafe fn test_11() {
@@ -313,11 +303,20 @@ pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
 #[is_always_equal]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
-    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
+    pub unsafe fn allocate(
+        this: LvalueRef<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
+        mut n: usize,
+    ) -> *mut i32 {
+        let this = (this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut n: usize) {
+    pub unsafe fn deallocate(
+        this: LvalueRef<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
+        mut p: *mut i32,
+        mut n: usize,
+    ) {
+        let this = (this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_);
         {
             let __p = p;
             if !__p.is_null() {
@@ -330,25 +329,13 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         };
     }
 }
-operators!(
-    p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
-            operator_eq_13(_arg0, __rhs)
-        })
-    },
-);
+operators!( p91_move_assignment_empty_allocator_EmptyAlloc_int_ , is_equal = |__lhs, __rhs| { ( { let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_  = __lhs ; operator_eq_13 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_  = __lhs ; operator_eq_13 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , );
 pub unsafe fn operator_eq_13(
-    _a0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    _a1: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
+    _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+    _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
 ) -> bool {
+    let _a0 = (_a0.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+    let _a1 = (_a1.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
     return true;
 }
 pub unsafe fn test_14() {
@@ -400,19 +387,7 @@ pub unsafe fn test_15() {
     {
         temporary!(__tmp_5: Alloc_int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_6: Alloc_int_ = ZeroInitialization::zero_init());
-        assert!(
-            ({
-                temporary!(
-                    __tmp_5,
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_5),
-                        CxxVector::get_allocator((&mut u).bind_lvalue_const())
-                    )
-                );
-                temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
-                operator_eq_3(&mut __tmp_5, &mut __tmp_6)
-            })
-        )
+        assert!(( { temporary!(__tmp_5, CopyConstructible::copy_constructor((&raw mut __tmp_5), CxxVector::get_allocator((& mut u ).bind_lvalue_const())) ); temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7 ) ); operator_eq_3 ( LvalueRef ::bind ( & mut __tmp_5 , ) LvalueRef ::bind ( & mut __tmp_6 , ) ) } ) )
     };
 }
 pub fn main() {

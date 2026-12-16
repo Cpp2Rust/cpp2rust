@@ -208,7 +208,9 @@ impl Holder {
         (&raw mut (*this).p).write(None);
     }
 }
-pub unsafe fn same_0(a: *const Explicit, b: *const Explicit) -> bool {
+pub unsafe fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
+    let a = (a.as_ptr() as *const Explicit);
+    let b = (b.as_ptr() as *const Explicit);
     return (((((*a).v) == ((*b).v)) && (((*a).inner.x) == ((*b).inner.x)))
         && (((*a).arr[(0) as usize]) == ((*b).arr[(0) as usize])))
         && (((*a).arr[(1) as usize]) == ((*b).arr[(1) as usize]));
@@ -490,15 +492,15 @@ unsafe fn main_0() -> i32 {
     let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { Destructible::destroy(__p) });
     let mut d: Explicit = a.clone();
     let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe { Destructible::destroy(__p) });
-    assert!(((same_0(&b, &a,)) && (same_0(&c, &a,))) && (same_0(&d, &a,)));
+    assert!(( ( same_0 ( LvalueRef ::bind ( & b , ) LvalueRef ::bind ( & a , ) ) ) && ( same_0 ( LvalueRef ::bind ( & c , ) LvalueRef ::bind ( & a , ) ) ) ) && ( same_0 ( LvalueRef ::bind ( & d , ) LvalueRef ::bind ( & a , ) ) ) );
     object!(e, Explicit::constructor_1(2));
     object!(f, Explicit::constructor_1(3));
     assign!(e = b);
     assign!(f = RvalueRef(c));
-    assert!((same_0(&e, &b,)) && (same_0(&f, &c,)));
+    assert!(( same_0 ( LvalueRef ::bind ( & e , ) LvalueRef ::bind ( & b , ) ) ) && ( same_0 ( LvalueRef ::bind ( & f , ) LvalueRef ::bind ( & c , ) ) ) );
     object!(g, Explicit::constructor_1(4));
     assign!(g = (*assign!(e = f)));
-    assert!((same_0(&g, &f,)) && (same_0(&e, &f,)));
+    assert!(( same_0 ( LvalueRef ::bind ( & g , ) LvalueRef ::bind ( & f , ) ) ) && ( same_0 ( LvalueRef ::bind ( & e , ) LvalueRef ::bind ( & f , ) ) ) );
     let mut i: Implicit = Implicit {
         v: 5,
         inner: Inner { x: 50 },

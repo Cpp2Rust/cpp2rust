@@ -9,10 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn foo_0(mut x: u32) {
     x = (x).wrapping_add(1_u32);
 }
-pub fn bar_1(x: Ptr<u32>) {
+pub fn bar_1(x: LvalueRef<u32>) {
+    let x = x.as_pointer();
     x.write((x.read()).wrapping_add(1_u32));
 }
-pub fn inc_2(x: Ptr<i32>) {
+pub fn inc_2(x: LvalueRef<i32>) {
+    let x = x.as_pointer();
     x.with_mut(|__v| __v.postfix_inc());
 }
 #[derive(TypeTraits)]
@@ -157,11 +159,11 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_18: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            bar_1(
+            bar_1(LvalueRef::bind(
                 match (temporary!(__tmp_18 = Rc::new(RefCell::new(2_i16))),) {
                     (__tmp_17,) => ({ (*m.borrow_mut()).subscript_move(__tmp_17, || 0_u32) }),
                 },
-            )
+            ))
         })
     };
     assert!(
@@ -1321,11 +1323,11 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_110: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
-                inc_2(
+                inc_2(LvalueRef::bind(
                     match (temporary!(__tmp_110 = Rc::new(RefCell::new(3_i64))),) {
                         (__tmp_109,) => ({ (*t.borrow_mut()).subscript_move(__tmp_109, || 0_i32) }),
                     },
-                )
+                ))
             })
         };
         Swappable::swap(

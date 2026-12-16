@@ -59,7 +59,8 @@ pub struct Holder {
     pub ys: CxxVector<i32>,
 }
 impl Holder {
-    pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
+    pub fn extract(this: RvalueRef<Holder>, __return: Ptr<Holder>) {
+        let this = this.as_pointer();
         {
             MoveConstructible::move_constructor(
                 (field_ptr!(__return.clone(), xs)),
@@ -114,7 +115,7 @@ fn main_0() -> i32 {
         );
     });
     object!(__decomp_3, (Holder), |__decomp_3| ({
-        Holder::extract(h.as_pointer(), __decomp_3.clone())
+        Holder::extract(RvalueRef::bind(h.as_pointer()), __decomp_3.clone())
     }));
     assert!(
         (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue_const()) == 3_usize)

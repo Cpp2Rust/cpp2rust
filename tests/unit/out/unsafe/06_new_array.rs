@@ -7,7 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn take_0(p: *mut *mut libc::c_char) -> libc::c_char {
+pub unsafe fn take_0(p: RvalueRef<*mut libc::c_char>) -> libc::c_char {
+    let p = (p.as_ptr() as *mut *mut libc::c_char);
     (*(*p).offset((0) as isize)) = (9 as libc::c_char);
     let mut c: libc::c_char = (*(*p).offset((0) as isize));
     {
@@ -54,7 +55,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .as_mut_ptr()
             );
-            take_0(&mut __tmp_0)
+            take_0(RvalueRef::bind(&mut __tmp_0))
         })
     };
     return 0;

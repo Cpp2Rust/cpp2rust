@@ -43,14 +43,16 @@ impl Default for Item {
     }
 }
 pub fn receiver_2(
-    m: Ptr<Map<i32, (Value<i32>, Value<Item>)>>,
-) -> Ptr<Map<i32, (Value<i32>, Value<Item>)>> {
+    m: LvalueRef<Map<i32, (Value<i32>, Value<Item>)>>,
+) -> LvalueRef<Map<i32, (Value<i32>, Value<Item>)>> {
+    let m = m.as_pointer();
     (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
-    return (m).clone();
+    return LvalueRef::bind((m).clone());
 }
-pub fn place_3(n: Ptr<i32>) -> Ptr<i32> {
+pub fn place_3(n: LvalueRef<i32>) -> LvalueRef<i32> {
+    let n = n.as_pointer();
     (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
-    return (n).clone();
+    return LvalueRef::bind((n).clone());
 }
 thread_local!(
     pub static temporary_calls_4: Value<i32> = Rc::new(RefCell::new(0));
@@ -124,8 +126,9 @@ impl Owner {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
     }
-    pub fn value(this: Ptr<Self>) -> Ptr<i32> {
-        return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
+    pub fn value(this: LvalueRef<Owner>) -> LvalueRef<Const<i32>> {
+        let this = this.as_pointer();
+        return LvalueRef::bind(field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n));
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
@@ -428,9 +431,9 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            ({ receiver_2(m.as_pointer()) }),
+            ({ receiver_2(LvalueRef::bind(m.as_pointer())) }).as_pointer(),
             {
-                let __tmp_12 = ({ place_3(counter.as_pointer()) });
+                let __tmp_12 = ({ place_3(LvalueRef::bind(counter.as_pointer())) }).as_pointer();
                 __tmp_12.with_mut(|__v| {
                     __v.prefix_inc();
                 });
@@ -2534,11 +2537,12 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_141: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (({
-                                        Owner::value(temporary!(
+                                        Owner::value(LvalueRef::bind(temporary!(
                                             __tmp_141,
                                             Owner::constructor_1(__tmp_141.as_pointer())
-                                        ))
-                                    }),)
+                                        )))
+                                    })
+                                    .as_pointer(),)
                                     {
                                         (__tmp_140,) => {
                                             let (__it, __inserted) = Map::emplace(

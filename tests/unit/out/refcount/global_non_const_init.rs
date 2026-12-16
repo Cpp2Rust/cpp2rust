@@ -119,8 +119,8 @@ impl Singleton {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn instance() -> Ptr<Singleton> {
-        return s_15.with(|v| v.as_pointer());
+    pub fn instance() -> LvalueRef<Singleton> {
+        return LvalueRef::bind(s_15.with(|v| v.as_pointer()));
     }
 }
 impl Default for Singleton {
@@ -168,10 +168,17 @@ fn main_0() -> i32 {
     assert!(({ inline_member_11.with(|rc| *rc.borrow()).v } == 5));
     assert!((({ local_static_12() }) == 7));
     assert!((({ local_static_12() }) == 7));
-    field!(({ Singleton::instance() }), hits).with_mut(|__v| __v.postfix_inc());
-    field!(({ Singleton::instance() }), hits).with_mut(|__v| __v.postfix_inc());
-    assert!((({ Singleton::instance() }).with(|__s| __s.hits) == 2));
-    assert!((({ Singleton::instance() }) == ({ Singleton::instance() })));
+    field!(({ Singleton::instance() }).as_pointer(), hits).with_mut(|__v| __v.postfix_inc());
+    field!(({ Singleton::instance() }).as_pointer(), hits).with_mut(|__v| __v.postfix_inc());
+    assert!(
+        (({ Singleton::instance() })
+            .as_pointer()
+            .with(|__s| __s.hits)
+            == 2)
+    );
+    assert!(
+        ((({ Singleton::instance() }).as_pointer()) == (({ Singleton::instance() }).as_pointer()))
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

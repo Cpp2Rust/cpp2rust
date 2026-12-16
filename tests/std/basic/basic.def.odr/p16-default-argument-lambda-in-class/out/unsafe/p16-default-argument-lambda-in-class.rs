@@ -42,7 +42,8 @@ impl LifetimeTracked {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
-    pub unsafe fn use_(this: *const Self) {
+    pub unsafe fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+        let this = (this.as_ptr() as *const LifetimeTracked);
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
@@ -75,15 +76,16 @@ impl Destructible for AssertsDtorCountAtExit {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X {}
 impl X {
-    pub unsafe fn h(this: *mut Self, mut cond: bool, mut p: Option<unsafe fn()>) {
+    pub unsafe fn h(this: LvalueRef<X>, mut cond: bool, mut p: Option<unsafe fn()>) {
+        let this = (this.as_ptr() as *mut X);
         if cond {
             X::h(
-                this,
+                LvalueRef::bind(this),
                 false,
                 Some(|| unsafe {
-                    LifetimeTracked::use_(
+                    LifetimeTracked::use_(LvalueRef::bind(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
-                    );
+                    ));
                 }),
             );
         } else {
@@ -124,12 +126,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)));
     let mut x: X = <X>::default();
     X::h(
-        &raw mut x,
+        LvalueRef::bind(&raw mut x),
         true,
         Some(|| unsafe {
-            LifetimeTracked::use_(
+            LifetimeTracked::use_(LvalueRef::bind(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
-            );
+            ));
         }),
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
@@ -142,12 +144,12 @@ unsafe fn main_0() -> i32 {
 pub unsafe fn b_call_6() {
     let mut x: X = <X>::default();
     X::h(
-        &raw mut x,
+        LvalueRef::bind(&raw mut x),
         true,
         Some(|| unsafe {
-            LifetimeTracked::use_(
+            LifetimeTracked::use_(LvalueRef::bind(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
-            );
+            ));
         }),
     );
 }

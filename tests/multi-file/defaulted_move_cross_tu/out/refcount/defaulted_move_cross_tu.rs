@@ -48,14 +48,16 @@ pub struct T {
     pub v: CxxVector<i32>,
 }
 impl T {
-    pub fn size(this: Ptr<Self>) -> i32 {
+    pub fn size(this: LvalueRef<Const<T>>) -> i32 {
+        let this = this.as_pointer();
         return ((CxxVector::size((field_ptr!(this, v)).bind_lvalue_const())) as i32);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-pub fn sum_0(s: Ptr<S>) -> i32 {
+pub fn sum_0(s: LvalueRef<Const<S>>) -> i32 {
+    let s = s.as_pointer();
     return ({
         ({ ((CxxVector::size((field_ptr!(s, v)).bind_lvalue_const())) as i32) } + {
             (array_elem!(s, n, 0).read())
@@ -68,7 +70,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1(2));
-    assert!((({ sum_0(s.as_pointer(),) }) == 7));
+    assert!((({ sum_0(LvalueRef::bind(s.as_pointer(),)) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     object!(t, (T), |t| {
         Constructor::constructor(
@@ -81,7 +83,7 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         );
     });
-    assert!((({ T::size(t.as_pointer(),) }) == 2));
+    assert!((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 2));
     return 0;
 }
 impl S {}
@@ -118,9 +120,10 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
-        ((({ T::size(t.as_pointer(),) }) == 0) && (({ T::size(u.as_pointer(),) }) == 0))
-            && (({ T::size(w.as_pointer(),) }) == 1)
+        ((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 0)
+            && (({ T::size(LvalueRef::bind(u.as_pointer()),) }) == 0))
+            && (({ T::size(LvalueRef::bind(w.as_pointer()),) }) == 1)
     );
-    return ({ sum_0(c.as_pointer()) });
+    return ({ sum_0(LvalueRef::bind(c.as_pointer())) });
 }
 pub fn __cpp2rust_init_globals() {}

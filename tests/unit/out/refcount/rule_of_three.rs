@@ -89,7 +89,8 @@ impl CopyAssignable for Buffer {
         return (this).clone();
     }
 }
-pub fn sum_2(b: Ptr<Buffer>) -> i32 {
+pub fn sum_2(b: LvalueRef<Const<Buffer>>) -> i32 {
+    let b = b.as_pointer();
     let mut s: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -121,8 +122,8 @@ fn main_0() -> i32 {
         assert!((alive_0.with(|rc| *rc.borrow()) == 3) && (copies_1.with(|rc| *rc.borrow()) == 2));
         assign!(c = c);
         assert!((copies_1.with(|rc| *rc.borrow()) == 2));
-        assert!((({ sum_2(a.as_pointer(),) }) == 6));
-        assert!((({ sum_2(b.as_pointer(),) }) == 106));
+        assert!((({ sum_2(LvalueRef::bind(a.as_pointer(),)) }) == 6));
+        assert!((({ sum_2(LvalueRef::bind(b.as_pointer(),)) }) == 106));
         object!(d, Buffer::constructor_2(LvalueRef::bind(a.as_pointer())));
         assert!((alive_0.with(|rc| *rc.borrow()) == 4) && (copies_1.with(|rc| *rc.borrow()) == 3));
         assert!(

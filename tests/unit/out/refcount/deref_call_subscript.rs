@@ -19,15 +19,15 @@ thread_local!(
         __static
     };
 );
-pub fn get_1() -> Ptr<CxxVector<u8>> {
-    return g_0.with(|v| v.as_pointer());
+pub fn get_1() -> LvalueRef<CxxVector<u8>> {
+    return LvalueRef::bind(g_0.with(|v| v.as_pointer()));
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).write(4_u8);
+    CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), 1_usize).write(4_u8);
     let v: Value<Option<Value<CxxVector<u8>>>> = Rc::new(RefCell::new(
         {
             let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
@@ -39,7 +39,10 @@ fn main_0() -> i32 {
     let _dtor_v =
         std::mem::DropGuard::new(v.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), 2_usize).write(5_u8);
-    assert!((((CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).read()) as i32) == 4));
+    assert!(
+        (((CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), 1_usize).read()) as i32)
+            == 4)
+    );
     assert!(
         (((CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), 2_usize).read())
             as i32)
