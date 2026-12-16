@@ -433,7 +433,7 @@ fn impl_memberwise(
                     let src = src.#object();
                     #(unsafe {
                         #tr::#method(
-                            ::libcc2rs::LvalueRefUnsafe::bind(&raw mut (*this.as_ptr()).#members),
+                            ::libcc2rs::ReferenceBinding::bind_lvalue(&raw mut (*this.as_ptr()).#members),
                             #marker::bind(#src_field (*src).#members),
                         )
                     };)*
@@ -484,7 +484,7 @@ fn impl_memberwise(
             ) -> ::libcc2rs::LvalueRef<Self> {
                 let src = src.as_pointer();
                 #(#tr::#method(
-                    ::libcc2rs::LvalueRef::bind(::libcc2rs::field_ptr!(this.as_pointer(), #members)),
+                    ::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #members)),
                     #marker::bind(::libcc2rs::field_ptr!(src, #members)),
                 );)*
                 this

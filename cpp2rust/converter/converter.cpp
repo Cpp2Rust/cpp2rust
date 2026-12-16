@@ -2684,28 +2684,31 @@ void Converter::EmitArgList(const CallInfo &info) {
       StrCat(GetReferenceMarker(ca.param_type->isRValueReferenceType()),
              "::bind");
     }
-    PushParen bind_paren(*this, bind);
-    switch (ca.kind) {
-    case Kind::Hoisted:
-      StrCat(ca.param_name);
-      break;
-    case Kind::Materialized:
-      if (UsesReturnSlot(ca.param_type)) {
-        StrCat(std::format("{}::bind({})", GetParameterObjectMarker(),
-                           ca.ref_temp_name));
-      } else {
-        StrCat(ca.ref_temp_name);
-      }
-      break;
-    case Kind::Inline: {
-      StrCat(ConvertArg(info.expr,
-                        [&] { ConvertParamTy(ca.param_type, ca.expr); }));
+    {
+      PushParen bind_paren(*this, bind);
+      switch (ca.kind) {
+      case Kind::Hoisted:
+        StrCat(ca.param_name);
+        break;
+      case Kind::Materialized:
+        if (UsesReturnSlot(ca.param_type)) {
+          StrCat(std::format("{}::bind({})", GetParameterObjectMarker(),
+                             ca.ref_temp_name));
+        } else {
+          StrCat(ca.ref_temp_name);
+        }
+        break;
+      case Kind::Inline: {
+        StrCat(ConvertArg(info.expr,
+                          [&] { ConvertParamTy(ca.param_type, ca.expr); }));
 
-      if (info.is_libc_passthrough) {
-        StrCat(std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
+        if (info.is_libc_passthrough) {
+          StrCat(
+              std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
+        }
+        break;
       }
-      break;
-    }
+      }
     }
 
     StrCat(token::kComma);
