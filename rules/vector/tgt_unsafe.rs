@@ -322,8 +322,7 @@ unsafe fn f103<
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0.as_ptr(), a1);
-    &mut *a0.as_ptr()
+    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f104<T1, T2>(
@@ -344,8 +343,7 @@ unsafe fn f105<
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    CopyAssignable::copy_assign(a0.as_ptr(), a1);
-    &mut *a0.as_ptr()
+    &mut *CopyAssignable::copy_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f106<

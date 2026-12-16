@@ -119,7 +119,7 @@ fn f25<T1: ByteRepr, T2: ByteRepr>(
 where
     Map<T1, (Value<T1>, Value<T2>)>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0.as_pointer(), a1)
+    MoveAssignable::move_assign(a0, a1).as_pointer()
 }
 
 fn f26<
@@ -156,7 +156,7 @@ fn f29<T1: ByteRepr, T2: ByteRepr>(
 }
 
 fn f67<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
-    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     init: cpp_type!(
         "typename std::map<T1, T2, T3, T4>::value_type",
         (Value<T1>, Value<T2>)
@@ -165,7 +165,7 @@ fn f67<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     Value<bool>,
 ) {
-    let (__it, __inserted) = Map::emplace(a0, &init.0.as_pointer(), || init);
+    let (__it, __inserted) = Map::emplace(a0.as_pointer(), &init.0.as_pointer(), || init);
     (
         Rc::new(RefCell::new(__it)),
         Rc::new(RefCell::new(__inserted)),
@@ -174,7 +174,7 @@ fn f67<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
 
 fn f68<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     init: cpp_type!(
         "typename std::map<T1, T2, T3, T4>::value_type",
@@ -182,18 +182,18 @@ fn f68<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     ),
 ) {
     let _ = a1;
-    ret.write(Map::emplace(a0, &init.0.as_pointer(), || init).0)
+    ret.write(Map::emplace(a0.as_pointer(), &init.0.as_pointer(), || init).0)
 }
 
 fn f73<T1: LessThanComparable + ZeroInitialization + CopyConstructible + ByteRepr, T2: ByteRepr>(
-    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
     init: T2,
 ) -> (
     Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     Value<bool>,
 ) {
-    let (__it, __inserted) = Map::emplace(a0, &a1, || {
+    let (__it, __inserted) = Map::emplace(a0.as_pointer(), &a1, || {
         (
             Rc::new(RefCell::new(copy_constructed(a1.clone()))),
             Rc::new(RefCell::new(init)),

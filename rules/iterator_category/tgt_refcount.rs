@@ -42,11 +42,11 @@ fn f2<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: RvalueRef<T1>) {
 }
 
 fn f3<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: LvalueRef<Const<T1>>) -> Ptr<T1> {
-    CopyAssignable::copy_assign(a0.as_pointer(), a1)
+    CopyAssignable::copy_assign(a0, a1).as_pointer()
 }
 
 fn f4<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -> Ptr<T1> {
-    MoveAssignable::move_assign(a0.as_pointer(), a1)
+    MoveAssignable::move_assign(a0, a1).as_pointer()
 }
 
 fn f5<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T2> {

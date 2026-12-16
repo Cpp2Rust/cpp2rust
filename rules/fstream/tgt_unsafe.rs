@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use libcc2rs::unsafe_model::*;
+
 fn t1() -> ::std::fs::File {
     ::std::fs::File::open("").unwrap()
 }
@@ -33,8 +35,8 @@ fn f2(a0: *mut ::std::fs::File) -> *mut ::std::fs::File {
     a0
 }
 
-fn f3(a0: *mut ::std::fs::File) -> *mut ::std::fs::File {
-    a0
+fn f3(a0: LvalueRef<::std::fs::File>) -> *mut ::std::fs::File {
+    a0.as_ptr()
 }
 
 fn f4(a0: *const ::std::fs::File) -> *mut ::std::fs::File {
