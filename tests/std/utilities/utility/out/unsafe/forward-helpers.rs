@@ -11,7 +11,7 @@ pub unsafe fn test_0() {
     let mut value: i32 = 1;
     let mut forwarded: i32 = value;
     assert!(((forwarded) == (1)));
-    let lvalue: *mut i32 = &raw mut value;
+    let lvalue: *mut i32 = &mut value;
     (*lvalue) = 2;
     assert!(((value) == (2)));
 }
@@ -51,23 +51,23 @@ impl p6_forward_like_Holder {
     }
 }
 pub unsafe fn take_1(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    p6_forward_like_Movable::constructor_2(__return, LvalueRef::bind(&raw const (*self_).member));
+    p6_forward_like_Movable::constructor_2(__return, LvalueRef::bind(&(*self_).member));
     return;
 }
 pub unsafe fn take_2(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    p6_forward_like_Movable::constructor_3(__return, RvalueRef::bind(&raw mut (*self_).member));
+    p6_forward_like_Movable::constructor_3(__return, RvalueRef::bind(&mut (*self_).member));
     return;
 }
 pub unsafe fn test_3() {
     object!(holder, p6_forward_like_Holder::constructor_1());
     object!(copied, (p6_forward_like_Movable), |copied| take_1(
         copied,
-        &raw mut holder,
+        &mut holder,
     ));
     assert!(((copied.value) == (1)) && ((holder.member.value) == (1)));
     object!(moved, (p6_forward_like_Movable), |moved| take_2(
         moved,
-        &raw mut holder,
+        &mut holder,
     ));
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
@@ -93,16 +93,15 @@ pub unsafe fn test_4() {
     let mut moved: i32 = number;
     assert!(((moved) == (1)) && ((number) == (1)));
     let mut target: i32 = 2;
-    let mut pointer: *mut i32 = (&raw mut target as *mut i32);
+    let mut pointer: *mut i32 = (&mut target as *mut i32);
     let mut moved_pointer: *mut i32 = pointer;
     assert!(
-        ((moved_pointer) == (&raw mut target as *mut i32))
-            && ((pointer) == (&raw mut target as *mut i32))
+        ((moved_pointer) == (&mut target as *mut i32)) && ((pointer) == (&mut target as *mut i32))
     );
     object!(source, p9_move_Movable::constructor_1(3));
     object!(
         destination,
-        p9_move_Movable::constructor_2(RvalueRef::bind(&raw mut source))
+        p9_move_Movable::constructor_2(RvalueRef::bind(&mut source))
     );
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
     object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
@@ -115,12 +114,9 @@ pub unsafe fn test_4() {
     .to_vec();
     let _dtor_text =
         std::mem::DropGuard::new(&raw mut text, |__p| unsafe { Destructible::destroy(__p) });
-    CxxVector::push_back_rvalue(
-        (&raw mut strings).bind_lvalue(),
-        (&raw mut text).bind_rvalue(),
-    );
+    CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
-        (*CxxVector::element((&raw mut strings).bind_lvalue(), 0_usize)) == {
+        (*CxxVector::element((&mut strings).bind_lvalue(), 0_usize)) == {
             std::slice::from_raw_parts(
                 c"text".as_ptr(),
                 (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
@@ -179,12 +175,12 @@ pub unsafe fn make_6(
 pub unsafe fn test_7() {
     object!(a, p10_forward_in_template_A::constructor_1(1));
     object!(copied, (p10_forward_in_template_A), |copied| make_5(
-        copied, &raw mut a,
+        copied, &mut a,
     ));
     assert!((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0)));
     assert!(((a.value) == (1)));
     object!(moved, (p10_forward_in_template_A), |moved| make_6(
-        moved, &raw mut a,
+        moved, &mut a,
     ));
     assert!((((moved.value) == (1)) && ((moved.copies) == (0))) && ((moved.moves) == (1)));
     assert!(((a.value) == (0)));
@@ -254,7 +250,7 @@ pub unsafe fn test_8() {
     );
     object!(
         moved,
-        p11_move_if_noexcept_NoexceptMove::constructor_3(RvalueRef::bind(&raw mut moved_from))
+        p11_move_if_noexcept_NoexceptMove::constructor_3(RvalueRef::bind(&mut moved_from))
     );
     assert!(((moved.value) == (1)) && ((moved_from.value) == (0)));
     object!(
@@ -263,7 +259,7 @@ pub unsafe fn test_8() {
     );
     object!(
         copied,
-        p11_move_if_noexcept_ThrowingMove::constructor_2(LvalueRef::bind(&raw const copied_from))
+        p11_move_if_noexcept_ThrowingMove::constructor_2(LvalueRef::bind(&copied_from))
     );
     assert!(((copied.value) == (2)) && ((copied_from.value) == (2)));
 }

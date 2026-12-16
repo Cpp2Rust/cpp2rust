@@ -34,15 +34,15 @@ pub unsafe fn test_1() {
             value: 3,
         };
     let mut outer: *mut p1_own_address_in_initializer_SelfLinked =
-        (&raw mut node as *mut p1_own_address_in_initializer_SelfLinked);
+        (&mut node as *mut p1_own_address_in_initializer_SelfLinked);
     {
         let mut node: p1_own_address_in_initializer_SelfLinked =
             <p1_own_address_in_initializer_SelfLinked>::default();
         node = p1_own_address_in_initializer_SelfLinked {
-            next: (&raw mut node as *mut p1_own_address_in_initializer_SelfLinked),
+            next: (&mut node as *mut p1_own_address_in_initializer_SelfLinked),
             value: 7,
         };
-        assert!(((node.next) == (&raw mut node as *mut p1_own_address_in_initializer_SelfLinked)));
+        assert!(((node.next) == (&mut node as *mut p1_own_address_in_initializer_SelfLinked)));
         assert!(((node.next) != (outer)));
         assert!((((*node.next).value) == (7)));
     }
@@ -117,8 +117,8 @@ pub unsafe fn test_7() {
         let mut __begin1: *mut i32 = values.as_mut_ptr();
         let mut __end1: *mut i32 = values.as_mut_ptr().offset((3_i64) as isize);
         'loop_: for _ in Iterator::new(
-            (&raw mut __begin1).bind_lvalue(),
-            (&raw mut __end1).bind_lvalue_const(),
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let mut values: i32 = (*__begin1);
             values *= 2;

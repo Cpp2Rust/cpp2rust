@@ -80,14 +80,13 @@ pub unsafe fn test_5() {
     let mut value_padded: p6_2_zero_initialized_padding_Padded =
         <p6_2_zero_initialized_padding_Padded>::default();
     check_zero_bytes_4(
-        ((&raw mut value_padded as *mut p6_2_zero_initialized_padding_Padded) as *const u8),
+        ((&mut value_padded as *mut p6_2_zero_initialized_padding_Padded) as *const u8),
         (::std::mem::size_of::<p6_2_zero_initialized_padding_Padded>() as u64),
     );
     let mut value_holds_padded: p6_2_zero_initialized_padding_HoldsPadded =
         <p6_2_zero_initialized_padding_HoldsPadded>::default();
     check_zero_bytes_4(
-        ((&raw mut value_holds_padded as *mut p6_2_zero_initialized_padding_HoldsPadded)
-            as *const u8),
+        ((&mut value_holds_padded as *mut p6_2_zero_initialized_padding_HoldsPadded) as *const u8),
         (::std::mem::size_of::<p6_2_zero_initialized_padding_HoldsPadded>() as u64),
     );
     let mut heap_padded: *mut p6_2_zero_initialized_padding_Padded =

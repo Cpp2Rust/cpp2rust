@@ -27,17 +27,17 @@ unsafe fn main_0() -> i32 {
     let b: *const i32 = {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         foo_0(
-            &raw const (*Indirection::indirection(
+            &(*Indirection::indirection(
                 (temporary!(
                     __tmp_0,
-                    (&raw mut __tmp_0).write(CxxVector::begin((&raw mut v).bind_lvalue()))
+                    (&raw mut __tmp_0).write(CxxVector::begin((&mut v).bind_lvalue()))
                 ))
                 .bind_lvalue_const(),
             )
             .as_ptr()),
         )
     };
-    CxxVector::clear((&raw mut v).bind_lvalue());
+    CxxVector::clear((&mut v).bind_lvalue());
     return (*b);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

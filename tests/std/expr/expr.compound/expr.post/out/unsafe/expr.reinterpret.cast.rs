@@ -9,8 +9,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut value: i32 = 5;
-    let mut ptr: *mut i32 = (&raw mut value as *mut i32);
-    let mut ptr_ptr: *mut *mut i32 = (&raw mut ptr as *mut *mut i32);
+    let mut ptr: *mut i32 = (&mut value as *mut i32);
+    let mut ptr_ptr: *mut *mut i32 = (&mut ptr as *mut *mut i32);
     let mut converted: *const *const i32 = (ptr_ptr as *const *const i32);
     assert!(((converted) == (ptr_ptr as *const *const i32)));
     assert!(((*converted) == ((ptr).cast_const())));
@@ -71,7 +71,7 @@ pub unsafe fn test_2() {
             second: 4,
         };
     assert!(
-        ((*(&raw mut obj as *mut p10_2_data_member_round_trip_HasTwoInts)
+        ((*(&mut obj as *mut p10_2_data_member_round_trip_HasTwoInts)
             .wrapping_byte_offset((back).offset())
             .cast::<i32>())
             == (4))

@@ -28,7 +28,7 @@ impl Owner {
             {
                 let self_: Owner = {
                     let mut __v: Owner = ZeroInitialization::zero_init();
-                    Owner::constructor_3(&raw mut __v, RvalueRef::bind(&raw mut (*this)));
+                    Owner::constructor_3(&raw mut __v, RvalueRef::bind(&mut (*this)));
                     __v
                 };
             },
@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v: Owner = ZeroInitialization::zero_init();
-                Owner::constructor_3(&raw mut __v, RvalueRef::bind(&raw mut o));
+                Owner::constructor_3(&raw mut __v, RvalueRef::bind(&mut o));
                 __v
             };
         },
@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
                 Owner::constructor_1(&raw mut __v, 7);
                 __v
             };
-            let total: *mut i32 = &raw mut total;
+            let total: *mut i32 = &mut total;
         },
         || {
             (*total) += (*h.p);

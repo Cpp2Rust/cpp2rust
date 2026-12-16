@@ -212,7 +212,7 @@ pub unsafe fn test_4() {
                         12,
                     );
                 });
-                sum_3(&raw mut __tmp_1)
+                sum_3(&mut __tmp_1)
             }) == (23))
         )
     };
@@ -507,7 +507,7 @@ pub unsafe fn test_7() {
                         16,
                     );
                 });
-                second_of_6(&raw mut __tmp_3)
+                second_of_6(&mut __tmp_3)
             }) == (16))
         )
     };

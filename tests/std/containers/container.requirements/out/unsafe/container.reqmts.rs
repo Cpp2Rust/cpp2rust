@@ -102,10 +102,10 @@ pub unsafe fn test_6() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 1;
     {
         object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v)) );
-        CxxVector::reserve((&raw mut v).bind_lvalue(), 4_usize);
-        CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-        CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
-        CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
+        CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
+        CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+        CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
+        CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
         assert!(
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(1) as usize])
                 == (1))
@@ -122,10 +122,10 @@ pub unsafe fn test_6() {
 pub unsafe fn test_7() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 2;
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v)) );
-    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 3;
-    object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| CopyConstructible::copy_constructor((w), (&raw mut v ).bind_lvalue_const()) );
-    assert!(((*CxxVector::element((&raw mut w).bind_lvalue(), 0_usize)) == (1)));
+    object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| CopyConstructible::copy_constructor((w), (& mut v ).bind_lvalue_const()) );
+    assert!(((*CxxVector::element((&mut w).bind_lvalue(), 0_usize)) == (1)));
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(2) as usize]) == (2))
     );
@@ -136,16 +136,16 @@ pub unsafe fn test_7() {
 pub unsafe fn test_8() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 4;
     object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v)) );
-    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 5;
-    object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| MoveConstructible::move_constructor((w), (&raw mut v ).bind_rvalue()) );
+    object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| MoveConstructible::move_constructor((w), (& mut v ).bind_rvalue()) );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(4) as usize]) == (1))
     );
-    CxxVector::push_back_rvalue((&raw mut w).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut w).bind_lvalue(), (&mut (2)).bind_rvalue());
     assert!(
-        ((*CxxVector::element((&raw mut w).bind_lvalue(), 0_usize)) == (1))
-            && ((*CxxVector::element((&raw mut w).bind_lvalue(), 1_usize)) == (2))
+        ((*CxxVector::element((&mut w).bind_lvalue(), 0_usize)) == (1))
+            && ((*CxxVector::element((&mut w).bind_lvalue(), 1_usize)) == (2))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(4) as usize]) == (2))
@@ -157,21 +157,21 @@ pub unsafe fn test_8() {
 pub unsafe fn test_9() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 6;
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a)) );
-    CxxVector::push_back_rvalue((&raw mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 7;
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b)) );
-    CxxVector::push_back_rvalue((&raw mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
-    CxxVector::push_back_rvalue((&raw mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
     {
         CopyAssignable::copy_assign(
-            (&raw mut a).bind_lvalue().as_ptr(),
-            (&raw mut b).bind_lvalue_const(),
+            (&mut a).bind_lvalue().as_ptr(),
+            (&mut b).bind_lvalue_const(),
         );
-        &mut *(&raw mut a).bind_lvalue().as_ptr()
+        &mut *(&mut a).bind_lvalue().as_ptr()
     };
     assert!(
-        ((*CxxVector::element((&raw mut a).bind_lvalue(), 0_usize)) == (2))
-            && ((*CxxVector::element((&raw mut a).bind_lvalue(), 1_usize)) == (3))
+        ((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2))
+            && ((*CxxVector::element((&mut a).bind_lvalue(), 1_usize)) == (3))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[(6) as usize]) == (1))
@@ -186,21 +186,21 @@ pub unsafe fn test_9() {
 pub unsafe fn test_10() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 8;
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a)) );
-    CxxVector::push_back_rvalue((&raw mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 9;
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b)) );
-    CxxVector::push_back_rvalue((&raw mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
-    CxxVector::push_back_rvalue((&raw mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
     {
         CopyAssignable::copy_assign(
-            (&raw mut a).bind_lvalue().as_ptr(),
-            (&raw mut b).bind_lvalue_const(),
+            (&mut a).bind_lvalue().as_ptr(),
+            (&mut b).bind_lvalue_const(),
         );
-        &mut *(&raw mut a).bind_lvalue().as_ptr()
+        &mut *(&mut a).bind_lvalue().as_ptr()
     };
     assert!(
-        ((*CxxVector::element((&raw mut a).bind_lvalue(), 0_usize)) == (2))
-            && ((*CxxVector::element((&raw mut a).bind_lvalue(), 1_usize)) == (3))
+        ((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2))
+            && ((*CxxVector::element((&mut a).bind_lvalue(), 1_usize)) == (3))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(8) as usize]) == (2))
@@ -215,27 +215,24 @@ pub unsafe fn test_10() {
 pub unsafe fn test_11() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 10;
     object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a)) );
-    CxxVector::push_back_rvalue((&raw mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut a).bind_lvalue(), (&mut (1)).bind_rvalue());
     (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) = 11;
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b)) );
-    CxxVector::push_back_rvalue((&raw mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
-    let mut p: *mut i32 = CxxVector::data((&raw mut b).bind_lvalue());
+    CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
+    let mut p: *mut i32 = CxxVector::data((&mut b).bind_lvalue());
     {
-        MoveAssignable::move_assign(
-            (&raw mut a).bind_lvalue().as_ptr(),
-            (&raw mut b).bind_rvalue(),
-        );
-        &mut *(&raw mut a).bind_lvalue().as_ptr()
+        MoveAssignable::move_assign((&mut a).bind_lvalue().as_ptr(), (&mut b).bind_rvalue());
+        &mut *(&mut a).bind_lvalue().as_ptr()
     };
-    assert!(((CxxVector::data((&raw mut a).bind_lvalue())) == (p)));
-    assert!(((*CxxVector::element((&raw mut a).bind_lvalue(), 0_usize)) == (2)));
+    assert!(((CxxVector::data((&mut a).bind_lvalue())) == (p)));
+    assert!(((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2)));
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[(10) as usize]) == (1))
     );
-    CxxVector::push_back_rvalue((&raw mut a).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut a).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(
-        ((*CxxVector::element((&raw mut a).bind_lvalue(), 0_usize)) == (2))
-            && ((*CxxVector::element((&raw mut a).bind_lvalue(), 1_usize)) == (3))
+        ((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2))
+            && ((*CxxVector::element((&mut a).bind_lvalue(), 1_usize)) == (3))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[(10) as usize]) == (1))
@@ -258,8 +255,7 @@ pub unsafe fn test_12() {
             ((*Indirection::indirection(
                 (temporary!(
                     __tmp_0,
-                    (&raw mut __tmp_0)
-                        .write(CxxVector::begin_const((&raw mut v).bind_lvalue_const()))
+                    (&raw mut __tmp_0).write(CxxVector::begin_const((&mut v).bind_lvalue_const()))
                 ))
                 .bind_lvalue_const()
             )
@@ -279,16 +275,16 @@ pub unsafe fn test_12() {
                     (temporary!(
                         __tmp_2,
                         (&raw mut __tmp_2)
-                            .write(CxxVector::begin_const((&raw mut v).bind_lvalue_const()))
+                            .write(CxxVector::begin_const((&mut v).bind_lvalue_const()))
                     ))
                     .bind_lvalue_const(),
-                    (&raw const 2_isize).bind_lvalue_const()
+                    (&2_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_3,
-                (&raw mut __tmp_3).write(CxxVector::end_const((&raw mut v).bind_lvalue_const()))
+                (&raw mut __tmp_3).write(CxxVector::end_const((&mut v).bind_lvalue_const()))
             ))
             .bind_lvalue_const()
         ))
@@ -302,14 +298,12 @@ pub unsafe fn test_12() {
         assert!(Cpp17EqualityComparable::is_equal(
             (temporary!(
                 __tmp_4,
-                (&raw mut __tmp_4)
-                    .write(CxxVector::begin_const((&raw mut empty).bind_lvalue_const()))
+                (&raw mut __tmp_4).write(CxxVector::begin_const((&mut empty).bind_lvalue_const()))
             ))
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_5,
-                (&raw mut __tmp_5)
-                    .write(CxxVector::end_const((&raw mut empty).bind_lvalue_const()))
+                (&raw mut __tmp_5).write(CxxVector::end_const((&mut empty).bind_lvalue_const()))
             ))
             .bind_lvalue_const()
         ))
@@ -324,13 +318,13 @@ pub unsafe fn test_13() {
         )
     ));
     assert!(
-        ((CxxVector::max_size((&raw mut v).bind_lvalue_const()))
-            >= (CxxVector::size((&raw mut v).bind_lvalue_const())))
+        ((CxxVector::max_size((&mut v).bind_lvalue_const()))
+            >= (CxxVector::size((&mut v).bind_lvalue_const())))
     );
     {
         temporary!(__tmp_6: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((CxxVector::max_size((&raw mut v).bind_lvalue_const()))
+            ((CxxVector::max_size((&mut v).bind_lvalue_const()))
                 == (CxxVector::max_size(
                     (temporary!(
                         __tmp_6,

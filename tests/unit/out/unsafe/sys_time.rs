@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn test_time_0() {
     let mut t1: ::libc::time_t = libc::time(std::ptr::null_mut());
     let mut t2: ::libc::time_t = (0 as ::libc::time_t);
-    let mut t3: ::libc::time_t = libc::time((&raw mut t2 as *mut ::libc::time_t));
+    let mut t3: ::libc::time_t = libc::time((&mut t2 as *mut ::libc::time_t));
     assert!(((t1) > (1500000000 as ::libc::time_t)));
     assert!(((t2) == (t3)));
     assert!(((t3) >= (t1)));
@@ -19,8 +19,8 @@ pub unsafe fn print_tm_1(mut t: ::libc::time_t) {
     let mut tm: ::libc::tm = std::mem::zeroed();
     assert!(
         (!((libc::gmtime_r(
-            (&raw mut t as *mut ::libc::time_t).cast_const(),
-            (&raw mut tm as *mut ::libc::tm)
+            (&mut t as *mut ::libc::time_t).cast_const(),
+            (&mut tm as *mut ::libc::tm)
         ))
         .is_null()))
     );
@@ -58,8 +58,8 @@ pub unsafe fn print_local_tm_3(mut t: ::libc::time_t) {
     let mut tm: ::libc::tm = std::mem::zeroed();
     assert!(
         (!((libc::localtime_r(
-            (&raw mut t as *mut ::libc::time_t).cast_const(),
-            (&raw mut tm as *mut ::libc::tm)
+            (&mut t as *mut ::libc::time_t).cast_const(),
+            (&mut tm as *mut ::libc::tm)
         ))
         .is_null()))
     );
@@ -93,8 +93,8 @@ pub unsafe fn test_strftime_5() {
     let mut tm: ::libc::tm = std::mem::zeroed();
     assert!(
         (!((libc::gmtime_r(
-            (&raw mut t as *mut ::libc::time_t).cast_const(),
-            (&raw mut tm as *mut ::libc::tm)
+            (&mut t as *mut ::libc::time_t).cast_const(),
+            (&mut tm as *mut ::libc::tm)
         ))
         .is_null()))
     );
@@ -104,7 +104,7 @@ pub unsafe fn test_strftime_5() {
             buf.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 64]>(),
             (c"%Y-%m-%d %H:%M:%S".as_ptr().cast_mut()).cast_const(),
-            (&raw mut tm as *mut ::libc::tm).cast_const()
+            (&mut tm as *mut ::libc::tm).cast_const()
         )) > (0_usize))
     );
     libc::printf(
@@ -116,7 +116,7 @@ pub unsafe fn test_strftime_5() {
             buf.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 64]>(),
             (c"%a, %d %b %Y %T".as_ptr().cast_mut()).cast_const(),
-            (&raw mut tm as *mut ::libc::tm).cast_const()
+            (&mut tm as *mut ::libc::tm).cast_const()
         )) > (0_usize))
     );
     libc::printf(
@@ -128,7 +128,7 @@ pub unsafe fn test_strftime_5() {
             buf.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 64]>(),
             (c"day %j 100%%".as_ptr().cast_mut()).cast_const(),
-            (&raw mut tm as *mut ::libc::tm).cast_const()
+            (&mut tm as *mut ::libc::tm).cast_const()
         )) > (0_usize))
     );
     libc::printf(
@@ -140,7 +140,7 @@ pub unsafe fn test_strftime_5() {
             buf.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 64]>(),
             (c"%e".as_ptr().cast_mut()).cast_const(),
-            (&raw mut tm as *mut ::libc::tm).cast_const()
+            (&mut tm as *mut ::libc::tm).cast_const()
         )) > (0_usize))
     );
     libc::printf(
@@ -152,7 +152,7 @@ pub unsafe fn test_strftime_5() {
             buf.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 64]>(),
             (c"\xff%Y\xc3\xa9".as_ptr().cast_mut()).cast_const(),
-            (&raw mut tm as *mut ::libc::tm).cast_const()
+            (&mut tm as *mut ::libc::tm).cast_const()
         )) == (7_usize))
     );
     assert!(
@@ -167,7 +167,7 @@ pub unsafe fn test_strftime_5() {
             small.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 4]>(),
             (c"%Y-%m-%d".as_ptr().cast_mut()).cast_const(),
-            (&raw mut tm as *mut ::libc::tm).cast_const()
+            (&mut tm as *mut ::libc::tm).cast_const()
         )) == (0_usize))
     );
 }

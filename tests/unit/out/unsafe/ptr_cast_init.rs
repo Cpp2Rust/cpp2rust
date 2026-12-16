@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*u.offset((0) as isize)) as i32) == ('h' as i32)));
     assert!((((*u.offset((1) as isize)) as i32) == ('i' as i32)));
     let mut h: header = header { tag: 7, size: 32 };
-    let mut hp: *mut header = (&raw mut h as *mut header);
+    let mut hp: *mut header = (&mut h as *mut header);
     let mut v: *mut view = (hp as *mut view);
     assert!((((*v).tag) == (7)));
     let mut data: [libc::c_char; 3] = std::mem::transmute(*b"hi\0");

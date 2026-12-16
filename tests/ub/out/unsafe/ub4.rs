@@ -21,7 +21,7 @@ unsafe fn main_0() -> i32 {
     let mut x1: i32 = 1;
     if (x1 != 0) {
         let mut x2: i32 = -1_i32;
-        out = smaller_0(&raw mut x1, &raw mut x2);
+        out = smaller_0(&mut x1, &mut x2);
     }
     return (*out);
 }

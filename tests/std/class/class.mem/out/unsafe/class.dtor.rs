@@ -174,7 +174,7 @@ pub unsafe fn array_temporary_7() {
                         2,
                     );
                 });
-                id_of_2(&raw mut __tmp_0, 1)
+                id_of_2(&mut __tmp_0, 1)
             }) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (0))
         )

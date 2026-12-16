@@ -17,8 +17,8 @@ unsafe fn main_0() -> i32 {
     let mut a0: f64 = 3.14_f64;
     let mut a1: f64 = 2.71_f64;
     {
-        let __a: *const _ = &raw mut a0;
-        let __b: *const _ = &raw mut a1;
+        let __a: *const _ = &mut a0;
+        let __b: *const _ = &mut a1;
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
             __b
         } else {

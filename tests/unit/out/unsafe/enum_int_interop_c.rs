@@ -209,10 +209,9 @@ unsafe fn main_0() -> i32 {
             .offset((0) as isize)) as i32)
             == ('b' as i32))
     );
-    let mut pp: *mut *const libc::c_char =
-        (&raw mut names[(idx) as usize] as *mut *const libc::c_char);
+    let mut pp: *mut *const libc::c_char = (&mut names[(idx) as usize] as *mut *const libc::c_char);
     assert!((((*(*pp).offset((0) as isize)) as i32) == ('g' as i32)));
-    let mut pe: *mut Entry = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))
+    let mut pe: *mut Entry = (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_3))
         [(idx) as usize] as *mut Entry);
     assert!((((*pe).opt as u32) == ((Option_OPT_A as i32) as u32)));
     return 0;

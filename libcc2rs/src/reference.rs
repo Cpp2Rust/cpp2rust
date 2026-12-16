@@ -640,7 +640,7 @@ macro_rules! reference_binding_unsafe {
     )*};
 }
 
-reference_binding_unsafe!(*const T => *mut T);
+reference_binding_unsafe!(*const T => *mut T, &T => &mut T);
 
 pub trait CvUnsafe {
     type Object;
@@ -715,6 +715,24 @@ impl<T> Clone for ParameterObjectUnsafe<T> {
 impl<T> Copy for ParameterObjectUnsafe<T> {}
 
 impl<T> ParameterObjectBinding for *const T {
+    type ParameterObject = ParameterObjectUnsafe<T>;
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObjectUnsafe<T> {
+        ParameterObjectUnsafe::bind(self)
+    }
+}
+
+impl<T> ParameterObjectBinding for &T {
+    type ParameterObject = ParameterObjectUnsafe<T>;
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObjectUnsafe<T> {
+        ParameterObjectUnsafe::bind(self)
+    }
+}
+
+impl<T> ParameterObjectBinding for &mut T {
     type ParameterObject = ParameterObjectUnsafe<T>;
 
     #[inline]

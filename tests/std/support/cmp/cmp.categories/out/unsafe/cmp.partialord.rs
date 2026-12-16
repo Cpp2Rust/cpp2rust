@@ -8,9 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let less: *const libcc2rs::PartialOrdering = &raw const (libcc2rs::PARTIAL_ORDERING_LESS);
-    let unordered: *const libcc2rs::PartialOrdering =
-        &raw const (libcc2rs::PARTIAL_ORDERING_UNORDERED);
+    let less: *const libcc2rs::PartialOrdering = &(libcc2rs::PARTIAL_ORDERING_LESS);
+    let unordered: *const libcc2rs::PartialOrdering = &(libcc2rs::PARTIAL_ORDERING_UNORDERED);
     assert!(
         ((less)
             == (&raw const (libcc2rs::PARTIAL_ORDERING_LESS) as *const libcc2rs::PartialOrdering))

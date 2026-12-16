@@ -55,20 +55,20 @@ unsafe fn main_0() -> i32 {
     object!(c, S::constructor_1(1));
     assert!(
         ({
-            let _x: *const S = &raw const a;
-            operator_eq_0(_x, &raw const c)
+            let _x: *const S = &a;
+            operator_eq_0(_x, &c)
         })
     );
     assert!(
         ({
-            let _x: *const S = &raw const a;
-            operator_lt_1(_x, &raw const b)
+            let _x: *const S = &a;
+            operator_lt_1(_x, &b)
         })
     );
     assert!(
         !({
-            let _x: *const S = &raw const b;
-            operator_lt_1(_x, &raw const a)
+            let _x: *const S = &b;
+            operator_lt_1(_x, &a)
         })
     );
     return 0;

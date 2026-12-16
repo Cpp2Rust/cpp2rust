@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
                     break 'for_body;
                 }
             }
-            step_0(&raw mut i);
+            step_0(&mut i);
         }
     }
     libc::printf(c"\nbreak: ".as_ptr() as *const libc::c_char);
@@ -69,7 +69,7 @@ unsafe fn main_0() -> i32 {
                 });
                 break 'loop_;
             }
-            step_0(&raw mut i);
+            step_0(&mut i);
         }
     }
     libc::printf(c"\nnested for: ".as_ptr() as *const libc::c_char);
@@ -95,12 +95,12 @@ unsafe fn main_0() -> i32 {
                             }
                             break 'loop_;
                         }
-                        step_0(&raw mut j);
+                        step_0(&mut j);
                     }
                 }
                 break 'for_body;
             }
-            step_0(&raw mut i);
+            step_0(&mut i);
         }
     }
     libc::printf(c"\ninner while/do/range: ".as_ptr() as *const libc::c_char);
@@ -137,8 +137,8 @@ unsafe fn main_0() -> i32 {
                     let mut __begin2: *mut i32 = values.as_mut_ptr();
                     let mut __end2: *mut i32 = values.as_mut_ptr().offset((2_i64) as isize);
                     'loop_: for _ in Iterator::new(
-                        (&raw mut __begin2).bind_lvalue(),
-                        (&raw mut __end2).bind_lvalue_const(),
+                        (&mut __begin2).bind_lvalue(),
+                        (&mut __end2).bind_lvalue_const(),
                     ) {
                         let mut value: i32 = (*__begin2);
                         let mut inner: Guard = Guard { digit: value };
@@ -153,7 +153,7 @@ unsafe fn main_0() -> i32 {
                 }
                 break 'for_body;
             }
-            step_0(&raw mut i);
+            step_0(&mut i);
         }
     }
     libc::printf(c"\ncondition: ".as_ptr() as *const libc::c_char);
@@ -195,7 +195,7 @@ unsafe fn main_0() -> i32 {
                     Destructible::destroy(__p)
                 });
             }
-            step_0(&raw mut i);
+            step_0(&mut i);
         }
     }
     libc::printf(c"\nno increment: ".as_ptr() as *const libc::c_char);

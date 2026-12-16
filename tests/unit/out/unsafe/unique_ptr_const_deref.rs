@@ -48,8 +48,8 @@ unsafe fn main_0() -> i32 {
             h.val = (*(temporary!(__tmp_0 = Some(Box::new(10))))).take();
         }
     };
-    write_val_1((&raw mut h as *mut Holder).cast_const(), 42);
-    assert!(((read_val_0((&raw mut h as *mut Holder).cast_const(),)) == (42)));
+    write_val_1((&mut h as *mut Holder).cast_const(), 42);
+    assert!(((read_val_0((&mut h as *mut Holder).cast_const(),)) == (42)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -199,7 +199,7 @@ impl CopyAssignable for Tracked {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
         let o = (o.as_ptr() as *const Tracked);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 impl Default for Tracked {
@@ -216,7 +216,7 @@ pub unsafe fn by_value_2(c: ParameterObject<Counted>) -> i32 {
 }
 pub unsafe fn make_3(__return: *mut Counted, mut v: i32) {
     object!(c, Counted::constructor_1(v));
-    Counted::constructor_2(__return, LvalueRef::bind(&raw const c));
+    Counted::constructor_2(__return, LvalueRef::bind(&c));
     return;
 }
 #[repr(C)]
@@ -266,9 +266,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, Counted::constructor_1(1));
-    object!(b, Counted::constructor_2(LvalueRef::bind(&raw const a)));
-    object!(c, Counted::constructor_2(LvalueRef::bind(&raw const a)));
-    object!(d, Counted::constructor_2(LvalueRef::bind(&raw const a)));
+    object!(b, Counted::constructor_2(LvalueRef::bind(&a)));
+    object!(c, Counted::constructor_2(LvalueRef::bind(&a)));
+    object!(d, Counted::constructor_2(LvalueRef::bind(&a)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
     {
@@ -277,9 +277,9 @@ unsafe fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_0,
-                    Counted::constructor_2(&raw mut __tmp_0, LvalueRef::bind(&raw const a))
+                    Counted::constructor_2(&raw mut __tmp_0, LvalueRef::bind(&a))
                 );
-                by_value_2(ParameterObject::bind(&raw mut __tmp_0))
+                by_value_2(ParameterObject::bind(&mut __tmp_0))
             }) == (1))
         )
     };
@@ -291,7 +291,7 @@ unsafe fn main_0() -> i32 {
     assert!(((f.v) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
     object!(g, Counted::constructor_1(7));
-    object!(h, Counted::constructor_2(LvalueRef::bind(&raw const g)));
+    object!(h, Counted::constructor_2(LvalueRef::bind(&g)));
     assert!(((h.v) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (6)));
     object!(hold, (Holder), |hold| {
@@ -302,7 +302,7 @@ unsafe fn main_0() -> i32 {
         };
     });
     object!(hold2, (Holder), |hold2| {
-        <Holder as CopyConstructible>::copy_constructor(hold2, LvalueRef::bind(&raw const hold))
+        <Holder as CopyConstructible>::copy_constructor(hold2, LvalueRef::bind(&hold))
     });
     assert!(
         (((hold2.c.v) == (8)) && ((hold2.arr[(0) as usize].v) == (9)))
@@ -312,48 +312,42 @@ unsafe fn main_0() -> i32 {
     object!(vec_, (CxxVector<Counted>), |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
-    CxxVector::push_back(
-        (&raw mut vec_).bind_lvalue(),
-        (&raw mut a).bind_lvalue_const(),
-    );
-    assert!((((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (1)));
+    CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut a).bind_lvalue_const());
+    assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
     object!(i1, Ignored::constructor_1(1));
-    object!(i2, Ignored::constructor_2(LvalueRef::bind(&raw const i1)));
+    object!(i2, Ignored::constructor_2(LvalueRef::bind(&i1)));
     assert!(((i1.v) == (1)) && ((i2.v) == (-1_i32)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (11)));
     object!(o, (Owner), |o| {
         Box_int_::constructor_1(&raw mut (*o).box_, 3);
     });
     object!(o2, (Owner), |o2| {
-        <Owner as MoveConstructible>::move_constructor(o2, RvalueRef::bind(&raw mut o))
+        <Owner as MoveConstructible>::move_constructor(o2, RvalueRef::bind(&mut o))
     });
     assert!(((o2.box_.val) == (3)));
     object!(ol1, OutOfLine::constructor_1(5));
-    object!(
-        ol2,
-        OutOfLine::constructor_2(LvalueRef::bind(&raw const ol1))
-    );
+    object!(ol2, OutOfLine::constructor_2(LvalueRef::bind(&ol1)));
     assert!(((ol2.v) == (105)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (12)));
     let mut n: NonConst = <NonConst>::default();
-    object!(n1, NonConst::constructor_2(LvalueRef::bind(&raw mut n)));
+    object!(n1, NonConst::constructor_2(LvalueRef::bind(&mut n)));
     let cn: NonConst = <NonConst>::default();
-    object!(n2, NonConst::constructor_3(LvalueRef::bind(&raw const cn)));
+    object!(n2, NonConst::constructor_3(LvalueRef::bind(&cn)));
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
     let mut t1: Tracked = <Tracked>::default();
-    object!(t2, Tracked::constructor_2(LvalueRef::bind(&raw const t1)));
+    object!(t2, Tracked::constructor_2(LvalueRef::bind(&t1)));
     assign!(t2 = t1);
     assert!(((t1.copied_from) == (2)));
     let ct: Tracked = <Tracked>::default();
-    object!(t3, Tracked::constructor_2(LvalueRef::bind(&raw const ct)));
-    touch_1((&raw const ct as *const Tracked));
+    object!(t3, Tracked::constructor_2(LvalueRef::bind(&ct)));
+    touch_1((&ct as *const Tracked));
     assert!(((ct.copied_from) == (2)));
     let mut before: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(der, Derived::constructor_1());
     object!(der2, (Derived), |der2| {
-        <Derived as CopyConstructible>::copy_constructor(der2, LvalueRef::bind(&raw const der))
+        <Derived as CopyConstructible>::copy_constructor(der2, LvalueRef::bind(&der))
     });
     assert!(
         ((der2.c.v) == (20))
@@ -370,12 +364,12 @@ unsafe fn main_0() -> i32 {
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(
                     __tmp_1,
-                    (&raw mut __tmp_1).write(CxxVector::begin((&raw mut vec_).bind_lvalue()))
+                    (&raw mut __tmp_1).write(CxxVector::begin((&mut vec_).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_2,
-                    (&raw mut __tmp_2).write(CxxVector::end((&raw mut vec_).bind_lvalue()))
+                    (&raw mut __tmp_2).write(CxxVector::end((&mut vec_).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
                 |__dst, __src| {
@@ -387,46 +381,45 @@ unsafe fn main_0() -> i32 {
         }
     });
     assert!(
-        (((*CxxVector::element((&raw mut range).bind_lvalue(), 0_usize)).v) == (1))
+        (((*CxxVector::element((&mut range).bind_lvalue(), 0_usize)).v) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (2)))
     );
     object!(selfs, (CxxVector<SelfPtr>), |selfs| {
         DefaultConstructible::default_constructor((selfs))
     });
-    CxxVector::reserve((&raw mut selfs).bind_lvalue(), 2_usize);
+    CxxVector::reserve((&mut selfs).bind_lvalue(), 2_usize);
     {
         temporary!(__tmp_3: SelfPtr = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&raw mut selfs).bind_lvalue(),
+            (&mut selfs).bind_lvalue(),
             (temporary!(__tmp_3, SelfPtr::constructor_1(&raw mut __tmp_3))).bind_rvalue(),
         )
     };
     object!(self_src, SelfPtr::constructor_1());
     CxxVector::push_back(
-        (&raw mut selfs).bind_lvalue(),
-        (&raw mut self_src).bind_lvalue_const(),
+        (&mut selfs).bind_lvalue(),
+        (&mut self_src).bind_lvalue_const(),
     );
     assert!(
-        (((*CxxVector::element((&raw mut selfs).bind_lvalue(), 0_usize)).self_)
-            == (&raw mut (*CxxVector::element((&raw mut selfs).bind_lvalue(), 0_usize))
-                as *mut SelfPtr))
-            && (((*CxxVector::element((&raw mut selfs).bind_lvalue(), 1_usize)).self_)
-                == (&raw mut (*CxxVector::element((&raw mut selfs).bind_lvalue(), 1_usize))
+        (((*CxxVector::element((&mut selfs).bind_lvalue(), 0_usize)).self_)
+            == (&mut (*CxxVector::element((&mut selfs).bind_lvalue(), 0_usize)) as *mut SelfPtr))
+            && (((*CxxVector::element((&mut selfs).bind_lvalue(), 1_usize)).self_)
+                == (&mut (*CxxVector::element((&mut selfs).bind_lvalue(), 1_usize))
                     as *mut SelfPtr))
     );
     object!(temps, (CxxVector<Counted>), |temps| {
         DefaultConstructible::default_constructor((temps))
     });
-    CxxVector::reserve((&raw mut temps).bind_lvalue(), 1_usize);
+    CxxVector::reserve((&mut temps).bind_lvalue(), 1_usize);
     {
         temporary!(__tmp_4: Counted = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&raw mut temps).bind_lvalue(),
+            (&mut temps).bind_lvalue(),
             (temporary!(__tmp_4, Counted::constructor_1(&raw mut __tmp_4, 30))).bind_rvalue(),
         )
     };
     assert!(
-        (((*CxxVector::element((&raw mut temps).bind_lvalue(), 0_usize)).v) == (30))
+        (((*CxxVector::element((&mut temps).bind_lvalue(), 0_usize)).v) == (30))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3)))
     );
     return 0;

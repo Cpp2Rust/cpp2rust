@@ -62,19 +62,19 @@ unsafe fn main_0() -> i32 {
     let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
     object!(__decomp_3, (Two), |__decomp_3| {
-        <Two as CopyConstructible>::copy_constructor(__decomp_3, LvalueRef::bind(&raw const t))
+        <Two as CopyConstructible>::copy_constructor(__decomp_3, LvalueRef::bind(&t))
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (base_moves)));
     assert!(((__decomp_3.a.v) == (101)));
     assert!(((__decomp_3.b.v) == (102)));
-    let __decomp_4: *mut Two = &raw mut t;
+    let __decomp_4: *mut Two = &mut t;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
     assert!((((*__decomp_4).a.v) == (1)));
     (*__decomp_4).a.v = 50;
     assert!(((t.a.v) == (50)));
     object!(__decomp_5, (Two), |__decomp_5| {
-        <Two as MoveConstructible>::move_constructor(__decomp_5, RvalueRef::bind(&raw mut t))
+        <Two as MoveConstructible>::move_constructor(__decomp_5, RvalueRef::bind(&mut t))
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
     assert!(((__decomp_5.a.v) == (1050)));
@@ -118,11 +118,11 @@ unsafe fn main_0() -> i32 {
     object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).0,
-            (&raw const (*&raw mut p).0).bind_lvalue_const(),
+            (&raw const (*&mut p).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).1,
-            (&raw const (*&raw mut p).1).bind_lvalue_const(),
+            (&raw const (*&mut p).1).bind_lvalue_const(),
         );
     });
     let x: *mut Elem = &mut *__decomp_7.get_mut::<0>();

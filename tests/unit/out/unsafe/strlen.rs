@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
         ('o' as libc::c_char),
         ('\0' as libc::c_char),
     ];
-    assert!(((strlen_0((&raw mut string[(0) as usize] as *mut libc::c_char),)) == (5_u32)));
+    assert!(((strlen_0((&mut string[(0) as usize] as *mut libc::c_char),)) == (5_u32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

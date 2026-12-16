@@ -18,9 +18,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 1;
-    let mut p: *mut i32 = (&raw mut x as *mut i32);
-    null_0((&raw mut p as *mut *mut i32));
-    let r: *mut i32 = &raw mut (*p);
+    let mut p: *mut i32 = (&mut x as *mut i32);
+    null_0((&mut p as *mut *mut i32));
+    let r: *mut i32 = &mut (*p);
     return (*r);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

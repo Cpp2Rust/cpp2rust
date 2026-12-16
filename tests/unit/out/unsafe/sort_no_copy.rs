@@ -41,14 +41,14 @@ impl CopyAssignable for Tracked {
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 impl MoveAssignable for Tracked {
     unsafe fn move_assign(this: *mut Self, o: RvalueRef<Tracked>) -> *mut Tracked {
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 operators!(
@@ -129,12 +129,12 @@ operators!(
     },
 );
 pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
-    return ((CxxVector::size((&raw const (*a).items).bind_lvalue_const()))
-        < (CxxVector::size((&raw const (*b).items).bind_lvalue_const())));
+    return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
+        < (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
 pub unsafe fn operator_eq_4(a: *const Bag, b: *const Bag) -> bool {
-    return ((CxxVector::size((&raw const (*a).items).bind_lvalue_const()))
-        == (CxxVector::size((&raw const (*b).items).bind_lvalue_const())));
+    return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
+        == (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
 pub fn main() {
     unsafe {
@@ -168,11 +168,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -208,7 +205,7 @@ unsafe fn main_0() -> i32 {
     object!(vec_, (CxxVector<Tracked>), |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
-    CxxVector::reserve((&raw mut vec_).bind_lvalue(), 4_usize);
+    CxxVector::reserve((&mut vec_).bind_lvalue(), 4_usize);
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -216,7 +213,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut vec_).bind_lvalue(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -229,7 +226,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut vec_).bind_lvalue(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -242,7 +239,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut vec_).bind_lvalue(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -255,7 +252,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut vec_).bind_lvalue(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -267,13 +264,13 @@ unsafe fn main_0() -> i32 {
         {
             let __first = (temporary!(
                 __tmp_2,
-                (&raw mut __tmp_2).write(CxxVector::begin((&raw mut vec_).bind_lvalue()))
+                (&raw mut __tmp_2).write(CxxVector::begin((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_3,
-                (&raw mut __tmp_3).write(CxxVector::end((&raw mut vec_).bind_lvalue()))
+                (&raw mut __tmp_3).write(CxxVector::end((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -284,11 +281,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -315,10 +309,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (1))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 1_usize)).v) == (2)))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 2_usize)).v) == (7)))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 3_usize)).v) == (8))
+        (((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 2_usize)).v) == (7)))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (8))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
@@ -327,13 +321,13 @@ unsafe fn main_0() -> i32 {
         {
             let __first = (temporary!(
                 __tmp_4,
-                (&raw mut __tmp_4).write(CxxVector::begin((&raw mut vec_).bind_lvalue()))
+                (&raw mut __tmp_4).write(CxxVector::begin((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_5,
-                (&raw mut __tmp_5).write(CxxVector::end((&raw mut vec_).bind_lvalue()))
+                (&raw mut __tmp_5).write(CxxVector::end((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -344,11 +338,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -374,8 +365,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (8))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 3_usize)).v) == (1))
+        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
@@ -384,13 +375,13 @@ unsafe fn main_0() -> i32 {
         {
             let __first = (temporary!(
                 __tmp_6,
-                (&raw mut __tmp_6).write(CxxVector::begin((&raw mut vec_).bind_lvalue()))
+                (&raw mut __tmp_6).write(CxxVector::begin((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_7,
-                (&raw mut __tmp_7).write(CxxVector::end((&raw mut vec_).bind_lvalue()))
+                (&raw mut __tmp_7).write(CxxVector::end((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -401,11 +392,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -445,8 +433,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (1))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 3_usize)).v) == (8))
+        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (8))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
@@ -460,17 +448,17 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_8),
                     (temporary!(
                         __tmp_9,
-                        (&raw mut __tmp_9).write(CxxVector::begin((&raw mut vec_).bind_lvalue()))
+                        (&raw mut __tmp_9).write(CxxVector::begin((&mut vec_).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&raw const 1_isize).bind_lvalue_const()
+                    (&1_isize).bind_lvalue_const()
                 )
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_10,
-                (&raw mut __tmp_10).write(CxxVector::end((&raw mut vec_).bind_lvalue()))
+                (&raw mut __tmp_10).write(CxxVector::end((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -481,11 +469,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Tracked {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -511,9 +496,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (1))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 1_usize)).v) == (8)))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 3_usize)).v) == (2))
+        ((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (8)))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (2))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bags: [Bag; 3] = ZeroInitialization::zero_init();
@@ -529,7 +514,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut bags[(0) as usize].items).bind_lvalue(),
+            (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -542,7 +527,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut bags[(0) as usize].items).bind_lvalue(),
+            (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -555,7 +540,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut bags[(2) as usize].items).bind_lvalue(),
+            (&mut bags[(2) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -578,11 +563,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Bag {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -609,10 +591,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::empty((&raw mut bags[(0) as usize].items).bind_lvalue_const()))
-            && ((CxxVector::size((&raw mut bags[(1) as usize].items).bind_lvalue_const()))
+        ((CxxVector::empty((&mut bags[(0) as usize].items).bind_lvalue_const()))
+            && ((CxxVector::size((&mut bags[(1) as usize].items).bind_lvalue_const()))
                 == (1_usize)))
-            && ((CxxVector::size((&raw mut bags[(2) as usize].items).bind_lvalue_const()))
+            && ((CxxVector::size((&mut bags[(2) as usize].items).bind_lvalue_const()))
                 == (2_usize))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -626,8 +608,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut (*CxxVector::element((&raw mut bag_vec).bind_lvalue(), 1_usize)).items)
-                .bind_lvalue(),
+            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -640,8 +621,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut (*CxxVector::element((&raw mut bag_vec).bind_lvalue(), 1_usize)).items)
-                .bind_lvalue(),
+            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -654,8 +634,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut (*CxxVector::element((&raw mut bag_vec).bind_lvalue(), 2_usize)).items)
-                .bind_lvalue(),
+            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -667,13 +646,13 @@ unsafe fn main_0() -> i32 {
         {
             let __first = (temporary!(
                 __tmp_14,
-                (&raw mut __tmp_14).write(CxxVector::begin((&raw mut bag_vec).bind_lvalue()))
+                (&raw mut __tmp_14).write(CxxVector::begin((&mut bag_vec).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_15,
-                (&raw mut __tmp_15).write(CxxVector::end((&raw mut bag_vec).bind_lvalue()))
+                (&raw mut __tmp_15).write(CxxVector::end((&mut bag_vec).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -684,11 +663,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Bag {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -716,14 +692,14 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((CxxVector::empty(
-            (&raw mut (*CxxVector::element((&raw mut bag_vec).bind_lvalue(), 0_usize)).items)
+            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize)).items)
                 .bind_lvalue_const()
         )) && ((CxxVector::size(
-            (&raw mut (*CxxVector::element((&raw mut bag_vec).bind_lvalue(), 1_usize)).items)
+            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
                 .bind_lvalue_const()
         )) == (1_usize)))
             && (((*CxxVector::element(
-                (&raw mut (*CxxVector::element((&raw mut bag_vec).bind_lvalue(), 2_usize)).items)
+                (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
                     .bind_lvalue(),
                 1_usize
             ))
@@ -740,13 +716,13 @@ unsafe fn main_0() -> i32 {
             (temporary!(__tmp_16, {
                 let __it = (temporary!(
                     __tmp_17,
-                    (&raw mut __tmp_17).write(CxxVector::begin((&raw mut bag_vec).bind_lvalue()))
+                    (&raw mut __tmp_17).write(CxxVector::begin((&mut bag_vec).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
                 let __last = (temporary!(
                     __tmp_18,
-                    (&raw mut __tmp_18).write(CxxVector::end((&raw mut bag_vec).bind_lvalue()))
+                    (&raw mut __tmp_18).write(CxxVector::end((&mut bag_vec).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -757,7 +733,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection(__it.bind_lvalue_const())
                         .as_ptr()
                         .bind_lvalue_const(),
-                    (&raw const bags[(1) as usize]).bind_lvalue_const(),
+                    (&bags[(1) as usize]).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
@@ -770,11 +746,10 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_19),
                     (temporary!(
                         __tmp_20,
-                        (&raw mut __tmp_20)
-                            .write(CxxVector::begin((&raw mut bag_vec).bind_lvalue()))
+                        (&raw mut __tmp_20).write(CxxVector::begin((&mut bag_vec).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&raw const 1_isize).bind_lvalue_const()
+                    (&1_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const()
@@ -790,13 +765,13 @@ unsafe fn main_0() -> i32 {
             (temporary!(__tmp_21, {
                 let __it = (temporary!(
                     __tmp_22,
-                    (&raw mut __tmp_22).write(CxxVector::begin((&raw mut bag_vec).bind_lvalue()))
+                    (&raw mut __tmp_22).write(CxxVector::begin((&mut bag_vec).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
                 let __last = (temporary!(
                     __tmp_23,
-                    (&raw mut __tmp_23).write(CxxVector::end((&raw mut bag_vec).bind_lvalue()))
+                    (&raw mut __tmp_23).write(CxxVector::end((&mut bag_vec).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -834,11 +809,10 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_24),
                     (temporary!(
                         __tmp_25,
-                        (&raw mut __tmp_25)
-                            .write(CxxVector::begin((&raw mut bag_vec).bind_lvalue()))
+                        (&raw mut __tmp_25).write(CxxVector::begin((&mut bag_vec).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                    (&raw const 2_isize).bind_lvalue_const()
+                    (&2_isize).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const()
@@ -846,25 +820,25 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (({
-            let __a: *const _ = &raw mut bags[(0) as usize];
-            let __b: *const _ = &raw mut bags[(2) as usize];
+            let __a: *const _ = &mut bags[(0) as usize];
+            let __b: *const _ = &mut bags[(2) as usize];
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
                 __a
             }
-        }) == ((&raw mut bags[(0) as usize] as *mut Bag).cast_const()))
+        }) == ((&mut bags[(0) as usize] as *mut Bag).cast_const()))
     );
     assert!(
         (({
-            let __a: *const _ = &raw mut bags[(0) as usize];
-            let __b: *const _ = &raw mut bags[(2) as usize];
+            let __a: *const _ = &mut bags[(0) as usize];
+            let __b: *const _ = &mut bags[(2) as usize];
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
                 __a
             }
-        }) == ((&raw mut bags[(2) as usize] as *mut Bag).cast_const()))
+        }) == ((&mut bags[(2) as usize] as *mut Bag).cast_const()))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bag_map: Map<Bag, (Bag, i32)> = Map::new();
@@ -872,11 +846,11 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(__p)
     });
     (*bag_map.subscript_move(
-        &mut *CxxVector::element((&raw mut bag_vec).bind_lvalue(), 2_usize),
+        &mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize),
         || 0_i32,
     )) = 2;
     (*bag_map.subscript_move(
-        &mut *CxxVector::element((&raw mut bag_vec).bind_lvalue(), 0_usize),
+        &mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize),
         || 0_i32,
     )) = 0;
     {
@@ -916,7 +890,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut moves).bind_lvalue(),
+            (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -929,7 +903,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut moves).bind_lvalue(),
+            (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -942,7 +916,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut moves).bind_lvalue(),
+            (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -954,13 +928,13 @@ unsafe fn main_0() -> i32 {
         {
             let __first = (temporary!(
                 __tmp_29,
-                (&raw mut __tmp_29).write(CxxVector::begin((&raw mut moves).bind_lvalue()))
+                (&raw mut __tmp_29).write(CxxVector::begin((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_30,
-                (&raw mut __tmp_30).write(CxxVector::end((&raw mut moves).bind_lvalue()))
+                (&raw mut __tmp_30).write(CxxVector::end((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -971,11 +945,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut MoveOnly {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -1002,9 +973,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*CxxVector::element((&raw mut moves).bind_lvalue(), 0_usize)).v) == (1))
-            && (((*CxxVector::element((&raw mut moves).bind_lvalue(), 1_usize)).v) == (2)))
-            && (((*CxxVector::element((&raw mut moves).bind_lvalue(), 2_usize)).v) == (3))
+        ((((*CxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v) == (3))
     );
     {
         temporary!(__tmp_31: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
@@ -1012,13 +983,13 @@ unsafe fn main_0() -> i32 {
         {
             let __first = (temporary!(
                 __tmp_31,
-                (&raw mut __tmp_31).write(CxxVector::begin((&raw mut moves).bind_lvalue()))
+                (&raw mut __tmp_31).write(CxxVector::begin((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_32,
-                (&raw mut __tmp_32).write(CxxVector::end((&raw mut moves).bind_lvalue()))
+                (&raw mut __tmp_32).write(CxxVector::end((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -1029,11 +1000,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut MoveOnly {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -1073,9 +1041,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*CxxVector::element((&raw mut moves).bind_lvalue(), 0_usize)).v) == (3))
-            && (((*CxxVector::element((&raw mut moves).bind_lvalue(), 1_usize)).v) == (2)))
-            && (((*CxxVector::element((&raw mut moves).bind_lvalue(), 2_usize)).v) == (1))
+        ((((*CxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v) == (3))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*CxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v) == (1))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }

@@ -54,7 +54,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .as_mut_ptr()
             );
-            take_0(&raw mut __tmp_0)
+            take_0(&mut __tmp_0)
         })
     };
     return 0;

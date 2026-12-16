@@ -21,8 +21,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((libc::getsockname(
             fd,
-            ((&raw mut ssloc as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut slen as *mut libc::socklen_t)
+            ((&mut ssloc as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut slen as *mut libc::socklen_t)
         )) == (-1_i32))
     );
     let mut sin: ::libc::sockaddr_in = std::mem::zeroed();
@@ -31,8 +31,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((libc::getsockname(
             fd,
-            ((&raw mut sin as *mut ::libc::sockaddr_in) as *mut libc::sockaddr),
-            (&raw mut inlen as *mut libc::socklen_t)
+            ((&mut sin as *mut ::libc::sockaddr_in) as *mut libc::sockaddr),
+            (&mut inlen as *mut libc::socklen_t)
         )) == (-1_i32))
     );
     return 0;

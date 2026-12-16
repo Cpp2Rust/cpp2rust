@@ -110,58 +110,40 @@ pub unsafe fn test_0() {
             day: 1,
         };
     assert!(libcc2rs::is_lt(
-        (p1_memberwise_in_declaration_order_Date::operator_cmp(
-            &raw const earlier,
-            &raw const later_day,
-        ))
+        (p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, &later_day,))
     ));
     assert!(libcc2rs::is_gt(
-        (p1_memberwise_in_declaration_order_Date::operator_cmp(
-            &raw const later_year,
-            &raw const later_day,
-        ))
+        (p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const later_year, &later_day,))
     ));
     assert!(libcc2rs::is_eq(
         ({
-            let _arg0: *const p1_memberwise_in_declaration_order_Date = &raw const earlier;
+            let _arg0: *const p1_memberwise_in_declaration_order_Date = &earlier;
             p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, _arg0)
         })
     ));
     assert!(libcc2rs::is_lt(
-        p1_memberwise_in_declaration_order_Date::operator_cmp(
-            &raw const earlier,
-            &raw const later_day,
-        )
+        p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, &later_day,)
     ));
     assert!(libcc2rs::is_gt(
-        p1_memberwise_in_declaration_order_Date::operator_cmp(
-            &raw const later_year,
-            &raw const earlier,
-        )
+        p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const later_year, &earlier,)
     ));
     assert!(libcc2rs::is_lteq(
         ({
-            let _arg0: *const p1_memberwise_in_declaration_order_Date = &raw const earlier;
+            let _arg0: *const p1_memberwise_in_declaration_order_Date = &earlier;
             p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, _arg0)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        p1_memberwise_in_declaration_order_Date::operator_cmp(
-            &raw const later_year,
-            &raw const later_day,
-        )
+        p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const later_year, &later_day,)
     ));
     assert!(
         ({
-            let _arg0: *const p1_memberwise_in_declaration_order_Date = &raw const earlier;
+            let _arg0: *const p1_memberwise_in_declaration_order_Date = &earlier;
             p1_memberwise_in_declaration_order_Date::operator_eq(&raw const earlier, _arg0)
         })
     );
     assert!(
-        !(p1_memberwise_in_declaration_order_Date::operator_eq(
-            &raw const earlier,
-            &raw const later_day,
-        ))
+        !(p1_memberwise_in_declaration_order_Date::operator_eq(&raw const earlier, &later_day,))
     );
 }
 #[repr(C)]
@@ -250,22 +232,22 @@ pub unsafe fn test_1() {
         value: 2.5_f64,
     };
     let mut order: libcc2rs::PartialOrdering =
-        p2_common_comparison_category_Reading::operator_cmp(&raw const low, &raw const high);
+        p2_common_comparison_category_Reading::operator_cmp(&raw const low, &high);
     assert!(libcc2rs::is_lt(order));
     assert!(libcc2rs::is_lt(
-        p2_common_comparison_category_Reading::operator_cmp(&raw const low, &raw const high,)
+        p2_common_comparison_category_Reading::operator_cmp(&raw const low, &high,)
     ));
     assert!(libcc2rs::is_gt(
-        p2_common_comparison_category_Reading::operator_cmp(&raw const high, &raw const low,)
+        p2_common_comparison_category_Reading::operator_cmp(&raw const high, &low,)
     ));
     assert!(libcc2rs::is_lteq(
         ({
-            let _arg0: *const p2_common_comparison_category_Reading = &raw const low;
+            let _arg0: *const p2_common_comparison_category_Reading = &low;
             p2_common_comparison_category_Reading::operator_cmp(&raw const low, _arg0)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        p2_common_comparison_category_Reading::operator_cmp(&raw const high, &raw const low,)
+        p2_common_comparison_category_Reading::operator_cmp(&raw const high, &low,)
     ));
 }
 #[repr(C)]
@@ -331,39 +313,27 @@ pub unsafe fn test_2() {
             denominator: 3,
         };
     assert!(libcc2rs::is_eq(
-        (weak_ordering_from_user_operator_Fraction::operator_cmp(
-            &raw const half,
-            &raw const two_quarters,
-        ))
+        (weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const half, &two_quarters,))
     ));
     assert!(libcc2rs::is_lt(
-        (weak_ordering_from_user_operator_Fraction::operator_cmp(
-            &raw const third,
-            &raw const half,
-        ))
+        (weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const third, &half,))
     ));
     assert!(libcc2rs::is_lt(
-        weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const third, &raw const half,)
+        weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const third, &half,)
     ));
     assert!(libcc2rs::is_gt(
-        weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const half, &raw const third,)
+        weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const half, &third,)
     ));
     assert!(libcc2rs::is_lteq(
-        weak_ordering_from_user_operator_Fraction::operator_cmp(
-            &raw const half,
-            &raw const two_quarters,
-        )
+        weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const half, &two_quarters,)
     ));
     assert!(libcc2rs::is_gteq(
-        weak_ordering_from_user_operator_Fraction::operator_cmp(
-            &raw const half,
-            &raw const two_quarters,
-        )
+        weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const half, &two_quarters,)
     ));
     assert!(
         (((*{
-            let __a: *const _ = &raw mut third;
-            let __b: *const _ = &raw mut half;
+            let __a: *const _ = &mut third;
+            let __b: *const _ = &mut half;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
@@ -375,8 +345,8 @@ pub unsafe fn test_2() {
     );
     assert!(
         (((*{
-            let __a: *const _ = &raw mut third;
-            let __b: *const _ = &raw mut half;
+            let __a: *const _ = &mut third;
+            let __b: *const _ = &mut half;
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
@@ -447,52 +417,46 @@ pub unsafe fn test_3() {
     let mut overlapping: partial_ordering_from_user_operator_Interval =
         partial_ordering_from_user_operator_Interval { low: 2, high: 6 };
     assert!(libcc2rs::is_lt(
-        partial_ordering_from_user_operator_Interval::operator_cmp(
-            &raw const early,
-            &raw const late,
-        )
+        partial_ordering_from_user_operator_Interval::operator_cmp(&raw const early, &late,)
     ));
     assert!(libcc2rs::is_gt(
-        partial_ordering_from_user_operator_Interval::operator_cmp(
-            &raw const late,
-            &raw const early,
-        )
+        partial_ordering_from_user_operator_Interval::operator_cmp(&raw const late, &early,)
     ));
     assert!(libcc2rs::is_lteq(
         ({
-            let _other: *const partial_ordering_from_user_operator_Interval = &raw const early;
+            let _other: *const partial_ordering_from_user_operator_Interval = &early;
             partial_ordering_from_user_operator_Interval::operator_cmp(&raw const early, _other)
         })
     ));
     assert!(
         !(libcc2rs::is_lt(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const early,
-            &raw const overlapping,
+            &overlapping,
         )))
     );
     assert!(
         !(libcc2rs::is_gt(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const early,
-            &raw const overlapping,
+            &overlapping,
         )))
     );
     assert!(
         !(libcc2rs::is_lteq(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const early,
-            &raw const overlapping,
+            &overlapping,
         )))
     );
     assert!(
         !(libcc2rs::is_gteq(partial_ordering_from_user_operator_Interval::operator_cmp(
             &raw const early,
-            &raw const overlapping,
+            &overlapping,
         )))
     );
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
             (partial_ordering_from_user_operator_Interval::operator_cmp(
                 &raw const early,
-                &raw const overlapping,
+                &overlapping,
             )),
         );
         let __b = libcc2rs::PartialOrdering::from((libcc2rs::PARTIAL_ORDERING_UNORDERED));

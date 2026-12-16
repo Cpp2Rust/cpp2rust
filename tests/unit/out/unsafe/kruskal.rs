@@ -17,7 +17,7 @@ pub struct Edge {
     pub weight: f64,
 }
 pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end: i32) -> i32 {
-    let pivot: *mut Edge = &raw mut (*(*arr)
+    let pivot: *mut Edge = &mut (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)
         .add((start as usize)));
@@ -309,7 +309,7 @@ impl Graph {
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
     ({
-        let _arr: *mut Option<Box<[Edge]>> = &raw mut (*graph).edges;
+        let _arr: *mut Option<Box<[Edge]>> = &mut (*graph).edges;
         let _end: i32 = (((*graph).E) - (1));
         quicksort_1(_arr, 0, _end)
     });
@@ -427,7 +427,7 @@ unsafe fn main_0() -> i32 {
         v: 3,
         weight: 5_f64,
     };
-    let mut total_weight: f64 = MSTKruskal_2(&raw mut graph);
+    let mut total_weight: f64 = MSTKruskal_2(&mut graph);
     assert!(((total_weight) == (19_f64)));
     return 0;
 }

@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
                         )
                         .to_vec()
                     );
-                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&raw mut __tmp_1))
+                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
                 })
             ))
             .as_ptr()),
@@ -109,7 +109,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        ((*fn2_1(&raw const s)).as_ptr()),
+        ((*fn2_1(&s)).as_ptr()),
     );
     log_to_2(c_stdout(), c"%s %d\n".as_ptr(), c"runtime".as_ptr(), 4);
     log_to_3(c_stderr(), c"%d\n".as_ptr(), 5);
@@ -120,7 +120,7 @@ unsafe fn main_0() -> i32 {
         (-6_i32 as i64),
     );
     let mut fp: *mut ::libc::FILE = c_stdout();
-    put_5(&raw mut (*fp), c"value\n".as_ptr());
+    put_5(&mut (*fp), c"value\n".as_ptr());
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
     libc::printf(
         c"\xff%s|%c|%.1s|%5s\n".as_ptr() as *const libc::c_char,
@@ -135,7 +135,7 @@ unsafe fn main_0() -> i32 {
         (bytes),
     );
     libc::printf(c"no newline, ".as_ptr() as *const libc::c_char);
-    put_5(&raw mut (*fp), c"then fputs\n".as_ptr());
+    put_5(&mut (*fp), c"then fputs\n".as_ptr());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

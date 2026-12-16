@@ -78,9 +78,9 @@ unsafe fn main_0() -> i32 {
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
                 let _a: *const CxxVector<i32> =
-                    &raw const (*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values;
+                    &(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values;
                 let _b: *const CxxVector<i32> =
-                    &raw const (*(temporary!(__tmp_1, make_0(&raw mut __tmp_1,))))
+                    &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1,))))
                         .inner
                         .values;
                 two_1(_a, _b)

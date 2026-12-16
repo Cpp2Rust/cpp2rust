@@ -354,14 +354,14 @@ pub struct RefInt {
 }
 impl RefInt {
     pub unsafe fn operator_eq(this: *const Self, _a0: *const RefInt) -> *mut RefBool {
-        return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8));
+        return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8));
     }
 }
 operators!(
     RefInt,
     equal = |__return, __lhs, __rhs| -> LvalueRef<RefBool> {
         __return.write(LvalueRef::bind(
-            &raw mut (*RefInt::operator_eq(&raw const (*__lhs), __rhs)),
+            &mut (*RefInt::operator_eq(&raw const (*__lhs), __rhs)),
         ));
     },
     is_equal = |__lhs, __rhs| {
@@ -438,11 +438,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut X {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -474,12 +471,12 @@ unsafe fn main_0() -> i32 {
     );
     let mut p: Custom = Custom { v: 5 };
     let mut q: Custom = Custom { v: 2 };
-    let mut r: Result = Custom::operator_cmp(&raw const p, &raw const q);
+    let mut r: Result = Custom::operator_cmp(&raw const p, &q);
     assert!(((r.r) == (3)));
     let mut m: Mixed = Mixed { v: 4 };
     let mut n: Mixed = Mixed { v: 4 };
-    assert!(((Mixed::operator_eq(&raw const m, &raw const n,)) == (9)));
-    assert!((((Mixed::operator_cmp(&raw const m, &raw const n,)).r) == (0)));
+    assert!(((Mixed::operator_eq(&raw const m, &n,)) == (9)));
+    assert!((((Mixed::operator_cmp(&raw const m, &n,)).r) == (0)));
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
         temporary!(__tmp_4: *mut Mixed = ZeroInitialization::zero_init());
@@ -498,11 +495,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Mixed {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -534,7 +528,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (({
-            let _o: *const Mixed = &raw const ms[(1) as usize];
+            let _o: *const Mixed = &ms[(1) as usize];
             Mixed::operator_lt(&raw const ms[(0) as usize], _o)
         }) == (8))
     );
@@ -587,11 +581,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut Boolish {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -624,7 +615,7 @@ unsafe fn main_0() -> i32 {
     let mut ri1: RefInt = RefInt { v: 1 };
     let mut ri2: RefInt = RefInt { v: 2 };
     assert!(RefBool::to_bool(
-        &raw const (*RefInt::operator_eq(&raw const ri1, &raw const ri2,)),
+        &raw const (*RefInt::operator_eq(&raw const ri1, &ri2,)),
     ));
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     {
@@ -647,7 +638,7 @@ unsafe fn main_0() -> i32 {
                         Indirection::indirection(__it.bind_lvalue_const())
                             .as_ptr()
                             .bind_lvalue_const(),
-                        (&raw const ri2).bind_lvalue_const(),
+                        (&ri2).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }

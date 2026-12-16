@@ -17,8 +17,8 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (4)).bind_rvalue());
-    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (7)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (4)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (7)).bind_rvalue());
     object!(it, (RandomAccessIterator<i32>), |it| {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -27,13 +27,13 @@ unsafe fn main_0() -> i32 {
             (__tmp_0,) => {
                 let __it = (temporary!(
                     __tmp_2,
-                    (&raw mut __tmp_2).write(CxxVector::begin((&raw mut v).bind_lvalue()))
+                    (&raw mut __tmp_2).write(CxxVector::begin((&mut v).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
                 let __last = (temporary!(
                     __tmp_3,
-                    (&raw mut __tmp_3).write(CxxVector::end((&raw mut v).bind_lvalue()))
+                    (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
                     Indirection::indirection(__it.bind_lvalue_const())
                         .as_ptr()
                         .bind_lvalue_const(),
-                    (&raw const (*__tmp_0)).bind_lvalue_const(),
+                    (&(*__tmp_0)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
@@ -55,28 +55,28 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(NotEqualComparable::is_not_equal(
-            (&raw mut it).bind_lvalue_const(),
+            (&mut it).bind_lvalue_const(),
             (temporary!(
                 __tmp_4,
-                (&raw mut __tmp_4).write(CxxVector::end((&raw mut v).bind_lvalue()))
+                (&raw mut __tmp_4).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
     };
-    assert!(((*Indirection::indirection((&raw mut it).bind_lvalue_const()).as_ptr()) == (7)));
+    assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     {
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
                 __tmp_5,
-                (&raw mut __tmp_5).write(CxxVector::begin((&raw mut v).bind_lvalue()))
+                (&raw mut __tmp_5).write(CxxVector::begin((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_6,
-                (&raw mut __tmp_6).write(CxxVector::end((&raw mut v).bind_lvalue()))
+                (&raw mut __tmp_6).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -87,10 +87,7 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> LvalueRef<i32> {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
             };
             for __i in (1..__n).rev() {
                 let __j = libc::rand() as isize % (__i + 1);
@@ -104,13 +101,13 @@ unsafe fn main_0() -> i32 {
         {
             let __first = (temporary!(
                 __tmp_7,
-                (&raw mut __tmp_7).write(CxxVector::begin((&raw mut v).bind_lvalue()))
+                (&raw mut __tmp_7).write(CxxVector::begin((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_8,
-                (&raw mut __tmp_8).write(CxxVector::end((&raw mut v).bind_lvalue()))
+                (&raw mut __tmp_8).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -121,11 +118,8 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut i32 {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -152,8 +146,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)) == (4))
-            && ((*CxxVector::element((&raw mut v).bind_lvalue(), 1_usize)) == (7))
+        ((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (4))
+            && ((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (7))
     );
     return 0;
 }

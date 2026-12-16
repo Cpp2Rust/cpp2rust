@@ -24,7 +24,7 @@ unsafe fn main_0() -> i32 {
         p: std::ptr::null_mut(),
         x: 42,
     };
-    touch_0((&raw mut c as *mut container));
+    touch_0((&mut c as *mut container));
     assert!(((c.x) == (42)));
     assert!(((c.p).is_null()));
     return 0;

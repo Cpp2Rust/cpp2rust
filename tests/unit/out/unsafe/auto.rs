@@ -20,20 +20,20 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut sum: i32 = 0;
     {
         object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
-            .write(CxxVector::begin((&raw mut v).bind_lvalue())));
+            .write(CxxVector::begin((&mut v).bind_lvalue())));
         object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1)
-            .write(CxxVector::end((&raw mut v).bind_lvalue())));
+            .write(CxxVector::end((&mut v).bind_lvalue())));
         'loop_: for _ in Iterator::new(
-            (&raw mut __begin1).bind_lvalue(),
-            (&raw mut __end1).bind_lvalue_const(),
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
         ) {
             let mut elem: i32 =
-                (*Indirection::indirection((&raw mut __begin1).bind_lvalue_const()).as_ptr());
+                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
             sum += elem;
         }
     }

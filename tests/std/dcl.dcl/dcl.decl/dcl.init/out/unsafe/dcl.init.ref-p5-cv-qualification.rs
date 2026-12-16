@@ -9,15 +9,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut x: i32 = 1;
-    let read_only: *const i32 = &raw const x;
-    let unstable: *mut i32 = &raw mut x;
-    let read_only_unstable: *const i32 = &raw const x;
+    let read_only: *const i32 = &x;
+    let unstable: *mut i32 = &mut x;
+    let read_only_unstable: *const i32 = &x;
     (*unstable) = 2;
     assert!(((*read_only) == (2)));
     assert!(((*read_only_unstable) == (2)));
-    assert!(((read_only) == ((&raw mut x as *mut i32).cast_const())));
-    assert!(((unstable) == (&raw mut x as *mut i32)));
-    assert!(((read_only_unstable) == ((&raw mut x as *mut i32).cast_const())));
+    assert!(((read_only) == ((&mut x as *mut i32).cast_const())));
+    assert!(((unstable) == (&mut x as *mut i32)));
+    assert!(((read_only_unstable) == ((&mut x as *mut i32).cast_const())));
 }
 pub unsafe fn which_1(_a0: *mut i32) -> i32 {
     return 1;
@@ -36,10 +36,10 @@ pub unsafe fn test_5() {
     let read_only: i32 = 0;
     let mut unstable: i32 = 0;
     let read_only_unstable: i32 = 0;
-    assert!(((which_1(&raw mut plain,)) == (1)));
-    assert!(((which_2(&raw const read_only,)) == (2)));
-    assert!(((which_3(&raw mut unstable,)) == (3)));
-    assert!(((which_4(&raw const read_only_unstable,)) == (4)));
+    assert!(((which_1(&mut plain,)) == (1)));
+    assert!(((which_2(&read_only,)) == (2)));
+    assert!(((which_3(&mut unstable,)) == (3)));
+    assert!(((which_4(&read_only_unstable,)) == (4)));
 }
 pub fn main() {
     unsafe {

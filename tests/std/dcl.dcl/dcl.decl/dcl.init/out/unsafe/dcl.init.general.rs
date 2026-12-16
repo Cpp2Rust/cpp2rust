@@ -160,14 +160,14 @@ pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
     }
 }
 pub unsafe fn test_15() {
-    check_14(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13)));
+    check_14(&(*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13)));
     let mut value_outer: p6_2_zero_initialized_class_Outer =
         <p6_2_zero_initialized_class_Outer>::default();
-    check_14(&raw const value_outer);
+    check_14(&value_outer);
     let mut heap_outer: *mut p6_2_zero_initialized_class_Outer =
         (Box::leak(Box::new(<p6_2_zero_initialized_class_Outer>::default()))
             as *mut p6_2_zero_initialized_class_Outer);
-    check_14(&raw const (*heap_outer));
+    check_14(&(*heap_outer));
     {
         let __p = heap_outer;
         if !__p.is_null() {

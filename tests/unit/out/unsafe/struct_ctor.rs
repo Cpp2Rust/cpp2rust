@@ -24,10 +24,10 @@ impl StructWithCtor {
         (*this).x2_.prefix_dec();
     }
     pub unsafe fn x1(this: *const Self) -> *const i32 {
-        return &raw const (*this).x1_;
+        return &(*this).x1_;
     }
     pub unsafe fn x2(this: *const Self) -> *const i32 {
-        return &raw const (*this).x2_;
+        return &(*this).x2_;
     }
 }
 pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let mut x: i32 = 3;
     assert!(
-        (((*foo_0(&raw mut x,)) == (3))
+        (((*foo_0(&mut x,)) == (3))
             && ((*StructWithCtor::x1(&raw const struct_with_ctor,)) == (2)))
             && ((*StructWithCtor::x2(&raw const struct_with_ctor,)) == (1))
     );

@@ -51,9 +51,9 @@ pub unsafe fn by_value_5(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
 pub unsafe fn by_ref_6(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     let mut f: FnPtr<fn()> = lambda!(
         {
-            let t_0: *mut i32 = &raw mut t_0;
-            let t_1: *mut i32 = &raw mut t_1;
-            let t_2: *mut i32 = &raw mut t_2;
+            let t_0: *mut i32 = &mut t_0;
+            let t_1: *mut i32 = &mut t_1;
+            let t_2: *mut i32 = &mut t_2;
         },
         || {
             {

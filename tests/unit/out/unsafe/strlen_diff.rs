@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
         ('g' as libc::c_char),
         ('\0' as libc::c_char),
     ];
-    assert!(((strlen_0((&raw const s[(0) as usize] as *const libc::c_char),)) == (6_usize)));
+    assert!(((strlen_0((&s[(0) as usize] as *const libc::c_char),)) == (6_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -28,7 +28,7 @@ pub unsafe fn check_buf_0(
         ((libc::getsockname(
             fd,
             (buf as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     let mut copied: u32 = (if ((cap) < (actual)) { cap } else { actual } as u32);
@@ -63,8 +63,7 @@ pub unsafe fn check_name_1(mut family: i32) {
     assert!(((fd) >= (0)));
     let mut full: libc::sockaddr_storage = std::mem::zeroed();
     {
-        let mut __tmp_2 =
-            { ((&raw mut full as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut full as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
         let byte_0 = __tmp_2 as *mut u8;
         for offset in 0..::std::mem::size_of::<libc::sockaddr_storage>() {
             *byte_0.offset(offset as isize) = 165 as u8;
@@ -76,8 +75,8 @@ pub unsafe fn check_name_1(mut family: i32) {
     assert!(
         ((libc::getsockname(
             fd,
-            ((&raw mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((full.ss_family as i32) == (family)));
@@ -110,7 +109,7 @@ pub unsafe fn check_name_1(mut family: i32) {
                         _buf,
                         _size,
                         capacities[(i) as usize],
-                        ((&raw mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
+                        ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
                         actual,
                     )
                 });
@@ -126,7 +125,7 @@ pub unsafe fn check_name_1(mut family: i32) {
                     small,
                     size,
                     capacities[(i) as usize],
-                    ((&raw mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
+                    ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
                     actual,
                 );
                 c_free((small as *mut ::libc::c_void));

@@ -26,14 +26,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v2: usize = 0_usize;
-    out_param_0((&raw mut v2 as *mut usize));
+    out_param_0((&mut v2 as *mut usize));
     assert!(((v2) == (4_usize)));
     let mut pidx: usize = 0_usize;
-    assert!(((parse_1(1, (&raw mut pidx as *mut usize),)) == (1)));
+    assert!(((parse_1(1, (&mut pidx as *mut usize),)) == (1)));
     assert!(((pidx) == (3_usize)));
     let mut sv: usize = 7_usize;
-    let mut sp: *mut usize = (&raw mut sv as *mut usize);
-    let mut spp: *mut *mut usize = (&raw mut sp as *mut *mut usize);
+    let mut sp: *mut usize = (&mut sv as *mut usize);
+    let mut spp: *mut *mut usize = (&mut sp as *mut *mut usize);
     assert!(((*(*spp)) == (7_usize)));
     return 0;
 }

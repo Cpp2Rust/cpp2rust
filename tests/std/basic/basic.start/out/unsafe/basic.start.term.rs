@@ -96,7 +96,7 @@ static mut never_constructed_2: std::cell::LazyCell<Tracker> =
         }
     });
 pub unsafe fn local_static_during_global_init_4() -> *const Tracker {
-    return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut during_init_5));
+    return &(*std::cell::LazyCell::force_mut(&mut *&raw mut during_init_5));
 }
 pub static mut before_6: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {

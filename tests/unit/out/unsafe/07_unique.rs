@@ -30,7 +30,7 @@ unsafe fn main_0() -> i32 {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     (*f_ptr1) = 10;
-    let mut f_ptr2: *mut i32 = (&raw mut (*f
+    let mut f_ptr2: *mut i32 = (&mut (*f
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         as *mut i32);
@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_1,
                 ({
                     temporary!(__tmp_2 = f.take());
-                    fn_0(&raw mut __tmp_1, ParameterObject::bind(&raw mut __tmp_2))
+                    fn_0(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
                 })
             )))
             .take();

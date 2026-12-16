@@ -217,28 +217,28 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 5 };
-    let cs: *const S = &raw const s;
+    let cs: *const S = &s;
     assert!(S::operator_eq(&raw const (*cs), 5,));
     assert!(S::operator_ne(&raw const (*cs), 4,));
     assert!(S::operator_lt(&raw const (*cs), 6,));
     assert!(S::operator_gt(&raw const (*cs), 4.5_f64,));
     assert!(S::operator_le(&raw const (*cs), 5_i64,));
     assert!(S::operator_ge(&raw const (*cs), c"3".as_ptr(),));
-    assert!(operator_eq_0(5, &raw const s,));
-    assert!(operator_ne_1(4, &raw const s,));
-    assert!(operator_lt_2(4, &raw const s,));
-    assert!(operator_gt_3(5.5_f64, &raw const s,));
-    assert!(operator_le_4(5_i64, &raw const s,));
-    assert!(operator_ge_6(c"7".as_ptr(), &raw const s,));
+    assert!(operator_eq_0(5, &s,));
+    assert!(operator_ne_1(4, &s,));
+    assert!(operator_lt_2(4, &s,));
+    assert!(operator_gt_3(5.5_f64, &s,));
+    assert!(operator_le_4(5_i64, &s,));
+    assert!(operator_ge_6(c"7".as_ptr(), &s,));
     assert!(
         ({
-            let _a: *mut S = &raw mut s;
+            let _a: *mut S = &mut s;
             operator_lt_5(_a, 7)
         })
     );
     assert!(
         !({
-            let _a: *mut S = &raw mut s;
+            let _a: *mut S = &mut s;
             operator_lt_5(_a, 6)
         })
     );

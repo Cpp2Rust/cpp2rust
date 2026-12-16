@@ -10,8 +10,7 @@ use std::rc::Rc;
 pub unsafe fn check_name_0(mut fd: i32, mut path: *const libc::c_char) {
     let mut full: libc::sockaddr_storage = std::mem::zeroed();
     {
-        let mut __tmp_0 =
-            { ((&raw mut full as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
+        let mut __tmp_0 = { ((&mut full as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
         let byte_0 = __tmp_0 as *mut u8;
         for offset in 0..::std::mem::size_of::<libc::sockaddr_storage>() {
             *byte_0.offset(offset as isize) = 165 as u8;
@@ -23,8 +22,8 @@ pub unsafe fn check_name_0(mut fd: i32, mut path: *const libc::c_char) {
     assert!(
         ((libc::getsockname(
             fd,
-            ((&raw mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut actual as *mut libc::socklen_t)
+            ((&mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut actual as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((full.ss_family as i32) == (1)));
@@ -42,7 +41,7 @@ pub unsafe fn check_name_0(mut fd: i32, mut path: *const libc::c_char) {
             (({
                 let mut __tmp_1 = { libc::strlen(path) };
                 let sa = core::slice::from_raw_parts(
-                    ((*((&raw mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr_un))
+                    ((*((&mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr_un))
                         .sun_path
                         .as_mut_ptr() as *const ::libc::c_void) as *const u8,
                     __tmp_1,
@@ -105,7 +104,7 @@ pub unsafe fn check_name_0(mut fd: i32, mut path: *const libc::c_char) {
                     ((libc::getsockname(
                         fd,
                         (out.as_mut_ptr() as *mut libc::sockaddr),
-                        (&raw mut len as *mut libc::socklen_t)
+                        (&mut len as *mut libc::socklen_t)
                     )) == (0))
                 );
                 assert!(((len) == (actual)));
@@ -122,8 +121,8 @@ pub unsafe fn check_name_0(mut fd: i32, mut path: *const libc::c_char) {
                             __tmp_3,
                         );
                         let sb = core::slice::from_raw_parts(
-                            ((&raw mut full as *mut libc::sockaddr_storage)
-                                as *const ::libc::c_void) as *const u8,
+                            ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void)
+                                as *const u8,
                             __tmp_3,
                         );
                         let mut diff = 0_i32;
@@ -162,8 +161,7 @@ unsafe fn main_0() -> i32 {
     check_name_0(fd, std::ptr::null());
     let mut addr: libc::sockaddr_storage = std::mem::zeroed();
     {
-        let mut __tmp_4 =
-            { ((&raw mut addr as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
+        let mut __tmp_4 = { ((&mut addr as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
         let byte_0 = __tmp_4 as *mut u8;
         for offset in 0..::std::mem::size_of::<libc::sockaddr_storage>() {
             *byte_0.offset(offset as isize) = 0 as u8;
@@ -175,12 +173,12 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((libc::getsockname(
             fd,
-            ((&raw mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     let mut un: *mut libc::sockaddr_un =
-        ((&raw mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr_un);
+        ((&mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr_un);
     {
         let mut __tmp_5 = { ((*un).sun_path.as_mut_ptr() as *mut ::libc::c_void) };
         if ::std::mem::size_of::<[libc::c_char; 17]>() != 0 {
@@ -195,7 +193,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((libc::bind(
             fd,
-            ((&raw mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
+            ((&mut addr as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
             (((::std::mem::offset_of!(libc::sockaddr_un, sun_path) as usize)
                 .wrapping_add(libc::strlen(((*un).sun_path.as_mut_ptr()).cast_const())))
                 as libc::socklen_t)

@@ -25,15 +25,12 @@ unsafe fn main_0() -> i32 {
         {
             let v: CxxVector<i32> = {
                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
-                CopyConstructible::copy_constructor(
-                    (&raw mut __v),
-                    (&raw mut v).bind_lvalue_const(),
-                );
+                CopyConstructible::copy_constructor((&raw mut __v), (&mut v).bind_lvalue_const());
                 __v
             };
         },
         || -> i32 {
-            return ((CxxVector::size((&raw mut v).bind_lvalue_const())) as i32);
+            return ((CxxVector::size((&mut v).bind_lvalue_const())) as i32);
         }
     );
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });

@@ -8,9 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let l: *const libcc2rs::StrongOrdering = &raw const (libcc2rs::STRONG_ORDERING_LESS);
-    let e: *const libcc2rs::StrongOrdering = &raw const (libcc2rs::STRONG_ORDERING_EQUAL);
-    let g: *const libcc2rs::StrongOrdering = &raw const (libcc2rs::STRONG_ORDERING_GREATER);
+    let l: *const libcc2rs::StrongOrdering = &(libcc2rs::STRONG_ORDERING_LESS);
+    let e: *const libcc2rs::StrongOrdering = &(libcc2rs::STRONG_ORDERING_EQUAL);
+    let g: *const libcc2rs::StrongOrdering = &(libcc2rs::STRONG_ORDERING_GREATER);
     assert!(
         ((l) == (&raw const (libcc2rs::STRONG_ORDERING_LESS) as *const libcc2rs::StrongOrdering))
     );

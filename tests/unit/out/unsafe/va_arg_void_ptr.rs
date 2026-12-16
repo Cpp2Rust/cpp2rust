@@ -56,19 +56,19 @@ unsafe fn main_0() -> i32 {
     let mut payload: i32 = 7;
     assert!(
         ((registry_update_0(
-            (&raw mut r as *mut registry),
+            (&mut r as *mut registry),
             field_FIELD_SLOT,
-            Box::new([(&raw mut payload as *mut i32).into(),])
+            Box::new([(&mut payload as *mut i32).into(),])
         )) == (0))
     );
     assert!(
         ((registry_update_0(
-            (&raw mut r as *mut registry),
+            (&mut r as *mut registry),
             field_FIELD_LEVEL,
             Box::new([(5_i64).into(),])
         )) == (0))
     );
-    assert!(((r.slot) == ((&raw mut payload as *mut i32) as *mut ::libc::c_void)));
+    assert!(((r.slot) == ((&mut payload as *mut i32) as *mut ::libc::c_void)));
     assert!(((*(r.slot as *mut i32)) == (7)));
     assert!(((r.level) == (5_i64)));
     return 0;

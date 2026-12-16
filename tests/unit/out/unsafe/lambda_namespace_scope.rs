@@ -39,7 +39,7 @@ pub static mut twice_next_5: std::cell::LazyCell<FnPtr<fn(i32) -> i32>> =
                     temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
                     ({
                         temporary!(__tmp_0 = ((x) + (1)));
-                        by_ref_4(&raw mut __tmp_0)
+                        by_ref_4(&mut __tmp_0)
                     })
                 };
             }

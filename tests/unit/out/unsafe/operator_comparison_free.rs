@@ -188,53 +188,53 @@ unsafe fn main_0() -> i32 {
     let mut c: S = S { v: 1 };
     assert!(
         ({
-            let _a: *const S = &raw const a;
-            operator_eq_0(_a, &raw const c)
+            let _a: *const S = &a;
+            operator_eq_0(_a, &c)
         })
     );
     assert!(
         ({
-            let _a: *const S = &raw const a;
-            operator_ne_1(_a, &raw const b)
+            let _a: *const S = &a;
+            operator_ne_1(_a, &b)
         })
     );
     assert!(
         ({
-            let _a: *const S = &raw const a;
-            operator_lt_2(_a, &raw const b)
+            let _a: *const S = &a;
+            operator_lt_2(_a, &b)
         })
     );
     assert!(
         ({
-            let _a: *const S = &raw const b;
-            operator_gt_3(_a, &raw const a)
+            let _a: *const S = &b;
+            operator_gt_3(_a, &a)
         })
     );
     assert!(
         ({
-            let _a: *const S = &raw const a;
-            operator_le_4(_a, &raw const c)
+            let _a: *const S = &a;
+            operator_le_4(_a, &c)
         })
     );
     assert!(
         ({
-            let _a: *const S = &raw const a;
-            operator_ge_5(_a, &raw const c)
+            let _a: *const S = &a;
+            operator_ge_5(_a, &c)
         })
     );
     assert!(
         !({
-            let _a: *const S = &raw const b;
-            operator_lt_2(_a, &raw const a)
+            let _a: *const S = &b;
+            operator_lt_2(_a, &a)
         })
     );
     assert!(
         ({
-            let _a: *const S = &raw const a;
+            let _a: *const S = &a;
             operator_lt_6(_a, 5)
         })
     );
-    assert!(operator_lt_7(0, &raw const a,));
+    assert!(operator_lt_7(0, &a,));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

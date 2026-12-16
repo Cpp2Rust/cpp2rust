@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<Elem>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::reserve((&raw mut v).bind_lvalue(), 4_usize);
+    CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
@@ -55,20 +55,20 @@ unsafe fn main_0() -> i32 {
         {
             let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert_rvalue(
-                (&raw mut v).bind_lvalue(),
+                (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_0),
                         (temporary!(
                             __tmp_1,
-                            (&raw mut __tmp_1).write(CxxVector::end((&raw mut v).bind_lvalue()))
+                            (&raw mut __tmp_1).write(CxxVector::end((&mut v).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
                 ))
                 .bind_parameter_object(),
-                (&raw mut a).bind_rvalue(),
+                (&mut a).bind_rvalue(),
             ));
         }
     };
@@ -78,28 +78,28 @@ unsafe fn main_0() -> i32 {
         {
             let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert(
-                (&raw mut v).bind_lvalue(),
+                (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_2),
                         (temporary!(
                             __tmp_3,
-                            (&raw mut __tmp_3).write(CxxVector::end((&raw mut v).bind_lvalue()))
+                            (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
                 ))
                 .bind_parameter_object(),
-                (&raw mut b).bind_lvalue_const(),
+                (&mut b).bind_lvalue_const(),
             ));
         }
     };
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && (((*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)).v) == (1)))
-        && (((*CxxVector::element((&raw mut v).bind_lvalue(), 1_usize)).v) == (2));
-    let mut pa: *mut Elem = (&raw mut a as *mut Elem);
+        && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
+        && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (2));
+    let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),

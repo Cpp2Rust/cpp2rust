@@ -25,10 +25,10 @@ impl S {
         return Overload_kConstOverload;
     }
     pub unsafe fn value_ref_3(this: *mut Self) -> *mut i32 {
-        return &raw mut (*this).v;
+        return &mut (*this).v;
     }
     pub unsafe fn value_ref_4(this: *const Self) -> *const i32 {
-        return &raw const (*this).v;
+        return &(*this).v;
     }
 }
 pub unsafe fn g_0(_a0: *mut S) -> Overload {
@@ -47,15 +47,15 @@ unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 7 };
     assert!(((S::f_1(&raw mut s,) as i32) == (Overload_kMutableOverload as i32)));
     assert!(((S::f_2(&raw const s,) as i32) == (Overload_kConstOverload as i32)));
-    assert!(((g_0(&raw mut s,) as i32) == (Overload_kMutableOverload as i32)));
-    assert!(((g_1(&raw const s,) as i32) == (Overload_kConstOverload as i32)));
+    assert!(((g_0(&mut s,) as i32) == (Overload_kMutableOverload as i32)));
+    assert!(((g_1(&s,) as i32) == (Overload_kConstOverload as i32)));
     (*S::value_ref_3(&raw mut s)) = 9;
     assert!(((s.v) == (9)));
     assert!(((*S::value_ref_4(&raw const s,)) == (9)));
-    let cs: *const S = &raw const s;
+    let cs: *const S = &s;
     assert!(((S::f_2(&raw const (*cs),) as i32) == (Overload_kConstOverload as i32)));
     assert!((((*cs).v) == (9)));
-    let mut p: *mut S = (&raw mut s as *mut S);
+    let mut p: *mut S = (&mut s as *mut S);
     (*p).v = 11;
     assert!(((s.v) == (11)));
     assert!(((S::f_1(&raw mut (*p),) as i32) == (Overload_kMutableOverload as i32)));

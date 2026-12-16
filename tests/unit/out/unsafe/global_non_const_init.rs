@@ -107,7 +107,7 @@ impl Singleton {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn instance() -> *mut Singleton {
-        return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
+        return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
     }
 }
 impl Default for Singleton {

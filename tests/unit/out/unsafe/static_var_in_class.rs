@@ -43,7 +43,7 @@ unsafe fn main_0() -> i32 {
     assert!(((C::get(&raw mut c,)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
     let mut s: S = <S>::default();
-    let mut p: *mut S = (&raw mut s as *mut S);
+    let mut p: *mut S = (&mut s as *mut S);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
     assert!(((anon_3_kValue as i32) == (3)));

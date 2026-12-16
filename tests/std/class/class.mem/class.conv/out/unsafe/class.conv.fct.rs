@@ -90,7 +90,7 @@ pub unsafe fn test_1() {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(converted)).0,
-                ((&raw const source.0).bind_lvalue_const(),),
+                ((&source.0).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
             __return.write(p2_implicit_conversion_function_Ratio::to_i32(
@@ -100,7 +100,7 @@ pub unsafe fn test_1() {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(converted)).1,
-                ((&raw const source.1).bind_lvalue_const(),),
+                ((&source.1).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
             __return.write(
@@ -205,7 +205,7 @@ pub struct p1_conversion_function_to_reference_Holder {
 }
 impl p1_conversion_function_to_reference_Holder {
     pub unsafe fn to_pmuti32(this: *mut Self) -> *mut i32 {
-        return &raw mut (*this).value;
+        return &mut (*this).value;
     }
 }
 pub unsafe fn test_4() {

@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
     factor = 100;
     assert!(((scale.call(4,)) == (12)));
     let mut slot: i32 = 7;
-    let mut p: *mut i32 = (&raw mut slot as *mut i32);
+    let mut p: *mut i32 = (&mut slot as *mut i32);
     let mut read_ptr: FnPtr<fn() -> i32> = lambda!(
         {
             let p: *mut i32 = p;
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
             let k: i32 = k;
         },
         |mut x: i32| -> i32 {
-            return ((x) + (read_0(&raw const k)));
+            return ((x) + (read_0(&k)));
         }
     );
     assert!(((by_copy_used.call(1,)) == (4)));
@@ -94,13 +94,13 @@ unsafe fn main_0() -> i32 {
             let k: i32 = k;
         },
         |mut x: i32| -> i32 {
-            return ((x) + (read_0(&raw const k)));
+            return ((x) + (read_0(&k)));
         }
     );
     assert!(((implicit_used.call(1,)) == (4)));
     let mut by_ref: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let k: *const i32 = &raw const k;
+            let k: *const i32 = &k;
         },
         |mut x: i32| -> i32 {
             return ((x) + (3));

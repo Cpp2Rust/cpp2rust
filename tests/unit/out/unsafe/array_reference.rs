@@ -85,58 +85,58 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((len_0(&raw const std::mem::transmute(*b"beta\0"),)) == (4)));
+    assert!(((len_0(&std::mem::transmute(*b"beta\0"),)) == (4)));
     let mut buf: [libc::c_char; 5] = std::mem::transmute(*b"abcd\0");
-    assert!(((len_0(&raw const buf,)) == (4)));
+    assert!(((len_0(&buf,)) == (4)));
     let mut arr: [i32; 3] = [1, 2, 3];
-    assert!(((sum_2(&raw const arr,)) == (6)));
+    assert!(((sum_2(&arr,)) == (6)));
     {
         temporary!(__tmp_0: [ i32 ; 3] = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0 = [1, 2, 3,]);
-                sum_2(&raw mut __tmp_0)
+                sum_2(&mut __tmp_0)
             }) == (6))
         )
     };
-    fill_3(&raw mut arr, 7);
-    assert!(((sum_2(&raw const arr,)) == (21)));
-    assert!(((sum_twice_4(&raw const arr,)) == (42)));
+    fill_3(&mut arr, 7);
+    assert!(((sum_2(&arr,)) == (21)));
+    assert!(((sum_twice_4(&arr,)) == (42)));
     let mut out: i32 = 0;
-    fill_and_sum_9(&raw mut arr, 2, &raw mut out);
+    fill_and_sum_9(&mut arr, 2, &mut out);
     assert!(((out) == (12)));
     assert!(((arr[(0) as usize]) == (2)));
-    let lit: *const [libc::c_char; 5] = &raw const std::mem::transmute(*b"beta\0");
+    let lit: *const [libc::c_char; 5] = &std::mem::transmute(*b"beta\0");
     assert!(((len_0(lit,)) == (4)));
     assert!(
-        (((*pick_10(&raw const std::mem::transmute(*b"beta\0"),))[(0) as usize] as i32)
+        (((*pick_10(&std::mem::transmute(*b"beta\0"),))[(0) as usize] as i32)
             == (('b' as libc::c_char) as i32))
     );
-    assert!(((len_0(pick_10(&raw const buf,),)) == (4)));
+    assert!(((len_0(pick_10(&buf,),)) == (4)));
     let mut pts: [Point; 2] = [Point { x: 1, y: 2 }, Point { x: 3, y: 4 }];
-    assert!(((sum_points_11(&raw const pts,)) == (10)));
-    shift_points_12(&raw mut pts, 10);
+    assert!(((sum_points_11(&pts,)) == (10)));
+    shift_points_12(&mut pts, 10);
     assert!(((pts[(0) as usize].x) == (11)));
     assert!(((pts[(1) as usize].y) == (14)));
-    assert!(((sum_points_11(&raw const pts,)) == (30)));
-    assert!(((sum_decayed_6(&raw const arr,)) == (sum_2(&raw const arr,))));
-    bump_decayed_8(&raw mut arr);
+    assert!(((sum_points_11(&pts,)) == (30)));
+    assert!(((sum_decayed_6(&arr,)) == (sum_2(&arr,))));
+    bump_decayed_8(&mut arr);
     assert!(((arr[(0) as usize]) == (3)));
     let mut names: [*const libc::c_char; 2] = [c"ab".as_ptr(), c"cde".as_ptr()];
-    assert!(((total_len_13(&raw mut names,)) == (5)));
+    assert!(((total_len_13(&mut names,)) == (5)));
     let mut rows: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
     let mut p: *mut [i32; 3] = rows.as_mut_ptr();
     p.prefix_inc();
-    assert!((((*p).as_mut_ptr()) == (&raw mut rows[(1) as usize][(0) as usize] as *mut i32)));
-    let r: *mut [i32; 3] = &raw mut (*p);
+    assert!((((*p).as_mut_ptr()) == (&mut rows[(1) as usize][(0) as usize] as *mut i32)));
+    let r: *mut [i32; 3] = &mut (*p);
     assert!((((*r)[(0) as usize]) == (4)));
     assert!(((sum_2(r,)) == (15)));
-    assert!(((sum_2(&raw const (*p),)) == (15)));
+    assert!(((sum_2(&(*p),)) == (15)));
     let mut q: *mut [i32; 3] = rows.as_mut_ptr();
-    assert!(((sum_2(&raw const (*q.offset((1) as isize)),)) == (15)));
+    assert!(((sum_2(&(*q.offset((1) as isize)),)) == (15)));
     assert!(
         (((*q.offset((1) as isize)).as_mut_ptr())
-            == (&raw mut rows[(1) as usize][(0) as usize] as *mut i32))
+            == (&mut rows[(1) as usize][(0) as usize] as *mut i32))
     );
     (*q.offset((1) as isize))[(2) as usize] = 8;
     assert!(
@@ -151,8 +151,8 @@ unsafe fn main_0() -> i32 {
             && ((rows[(1) as usize][(1) as usize]) == (8))
     );
     assert!(
-        (((((&raw mut rows[(1) as usize][(2) as usize] as *mut i32) as usize)
-            .wrapping_sub((&raw mut rows[(1) as usize][(0) as usize] as *mut i32) as usize)
+        (((((&mut rows[(1) as usize][(2) as usize] as *mut i32) as usize)
+            .wrapping_sub((&mut rows[(1) as usize][(0) as usize] as *mut i32) as usize)
             .cast_signed()
             / ::std::mem::size_of::<i32>().cast_signed()) as i64)
             == (2_i64))
@@ -161,7 +161,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&raw mut key[(1) as usize] as *mut i32) as *const ::libc::c_void) as *const u8,
+                ((&mut key[(1) as usize] as *mut i32) as *const ::libc::c_void) as *const u8,
                 ::std::mem::size_of::<[i32; 3]>(),
             );
             let sb = core::slice::from_raw_parts(
@@ -182,7 +182,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&raw mut key[(1) as usize] as *mut i32) as *const ::libc::c_void) as *const u8,
+                ((&mut key[(1) as usize] as *mut i32) as *const ::libc::c_void) as *const u8,
                 ::std::mem::size_of::<[i32; 3]>(),
             );
             let sb = core::slice::from_raw_parts(

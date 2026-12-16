@@ -36,7 +36,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((libc::stat(
                 (c"unlink-\xff.tmp".as_ptr().cast_mut()).cast_const(),
-                (&raw mut st as *mut ::libc::stat)
+                (&mut st as *mut ::libc::stat)
             )) == (0))
                 && ((st.st_size) == (0 as ::libc::off_t)))
         );
@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
         assert!(((libc::unlink((c"unlink-\xfe.tmp".as_ptr().cast_mut()).cast_const())) == (0)));
     }
     assert!(
-        (((libc::stat(sibling, (&raw mut st as *mut ::libc::stat))) == (0))
+        (((libc::stat(sibling, (&mut st as *mut ::libc::stat))) == (0))
             && ((st.st_size) == (8 as ::libc::off_t)))
     );
     assert!(((libc::unlink(sibling)) == (0)));

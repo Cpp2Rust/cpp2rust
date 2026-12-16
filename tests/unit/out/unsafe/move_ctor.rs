@@ -118,7 +118,7 @@ pub unsafe fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
 }
 pub unsafe fn make_1(__return: *mut MoveOnly, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));
-    MoveOnly::constructor_3(__return, RvalueRef::bind(&raw mut m));
+    MoveOnly::constructor_3(__return, RvalueRef::bind(&mut m));
     return;
 }
 pub fn main() {
@@ -129,13 +129,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, MoveOnly::constructor_1(1));
-    object!(b, MoveOnly::constructor_3(RvalueRef::bind(&raw mut a)));
+    object!(b, MoveOnly::constructor_3(RvalueRef::bind(&mut a)));
     assert!(((b.v) == (1)));
     assert!(((a.v) == (0)));
-    object!(c, MoveOnly::constructor_3(RvalueRef::bind(&raw mut b)));
+    object!(c, MoveOnly::constructor_3(RvalueRef::bind(&mut b)));
     assert!(((c.v) == (1)));
     assert!(((b.v) == (0)));
-    object!(d, MoveOnly::constructor_3(RvalueRef::bind(&raw mut c)));
+    object!(d, MoveOnly::constructor_3(RvalueRef::bind(&mut c)));
     assert!(((d.v) == (1)));
     assert!(((c.v) == (0)));
     object!(e, (MoveOnly), |e| make_1(e, 5,));
@@ -145,7 +145,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_0, MoveOnly::constructor_1(&raw mut __tmp_0, 6));
-                by_value_0(ParameterObject::bind(&raw mut __tmp_0))
+                by_value_0(ParameterObject::bind(&mut __tmp_0))
             }) == (6))
         )
     };
@@ -155,9 +155,9 @@ unsafe fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_1,
-                    MoveOnly::constructor_3(&raw mut __tmp_1, RvalueRef::bind(&raw mut e))
+                    MoveOnly::constructor_3(&raw mut __tmp_1, RvalueRef::bind(&mut e))
                 );
-                by_value_0(ParameterObject::bind(&raw mut __tmp_1))
+                by_value_0(ParameterObject::bind(&mut __tmp_1))
             }) == (5))
         )
     };
@@ -168,40 +168,37 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_2: MoveOnly = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&raw mut vec_).bind_lvalue(),
+            (&mut vec_).bind_lvalue(),
             (temporary!(__tmp_2, MoveOnly::constructor_1(&raw mut __tmp_2, 7))).bind_rvalue(),
         )
     };
     object!(f, MoveOnly::constructor_1(8));
-    CxxVector::push_back_rvalue((&raw mut vec_).bind_lvalue(), (&raw mut f).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut f).bind_rvalue());
     assert!(
-        (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (7))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 1_usize)).v) == (8))
+        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (7))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (8))
     );
     assert!(((f.v) == (0)));
     let mut m: ConstMove = <ConstMove>::default();
-    object!(m1, ConstMove::constructor_2(RvalueRef::bind(&raw mut m)));
+    object!(m1, ConstMove::constructor_2(RvalueRef::bind(&mut m)));
     let cm: ConstMove = <ConstMove>::default();
-    object!(m2, ConstMove::constructor_3(RvalueRef::bind(&raw const cm)));
+    object!(m2, ConstMove::constructor_3(RvalueRef::bind(&cm)));
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     object!(t, ThrowingMove::constructor_1(1));
-    object!(
-        t1,
-        ThrowingMove::constructor_2(LvalueRef::bind(&raw const t))
-    );
+    object!(t1, ThrowingMove::constructor_2(LvalueRef::bind(&t)));
     assert!(((t1.v) == (1)));
     assert!(((t1.copies) == (1)));
     assert!(((t1.moves) == (0)));
     assert!(((t.v) == (1)));
     object!(n, NoexceptMove::constructor_1(2));
-    object!(n1, NoexceptMove::constructor_3(RvalueRef::bind(&raw mut n)));
+    object!(n1, NoexceptMove::constructor_3(RvalueRef::bind(&mut n)));
     assert!(((n1.v) == (2)));
     assert!(((n1.copies) == (0)));
     assert!(((n1.moves) == (1)));
     assert!(((n.v) == (0)));
     object!(g, MoveOnly::constructor_1(3));
-    object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&raw mut g)));
+    object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&mut g)));
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
     object!(nv, (CxxVector<NoexceptMove>), |nv| {
@@ -210,14 +207,14 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_3: NoexceptMove = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&raw mut nv).bind_lvalue(),
+            (&mut nv).bind_lvalue(),
             (temporary!(__tmp_3, NoexceptMove::constructor_1(&raw mut __tmp_3, 4))).bind_rvalue(),
         )
     };
     assert!(
-        ((((*CxxVector::element((&raw mut nv).bind_lvalue(), 0_usize)).v) == (4))
-            && (((*CxxVector::element((&raw mut nv).bind_lvalue(), 0_usize)).moves) == (1)))
-            && (((*CxxVector::element((&raw mut nv).bind_lvalue(), 0_usize)).copies) == (0))
+        ((((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).v) == (4))
+            && (((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).moves) == (1)))
+            && (((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).copies) == (0))
     );
     return 0;
 }

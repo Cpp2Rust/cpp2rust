@@ -35,8 +35,8 @@ unsafe fn main_0() -> i32 {
     let mut p: *mut S = (c_malloc(::std::mem::size_of::<S>()) as *mut S);
     assert!((!((p).is_null())));
     {
-        let mut __tmp_0 = { ((&raw mut (*p).x as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_1 = { ((&raw mut src as *mut S) as *const ::libc::c_void) };
+        let mut __tmp_0 = { ((&mut (*p).x as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_1 = { ((&mut src as *mut S) as *const ::libc::c_void) };
         if ::std::mem::size_of::<S>() != 0 {
             ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, ::std::mem::size_of::<S>())
         }
@@ -48,8 +48,8 @@ unsafe fn main_0() -> i32 {
     );
     let mut n: In = In { a: 5_i16, b: 6_i16 };
     {
-        let mut __tmp_2 = { ((&raw mut (*p).in_ as *mut In) as *mut ::libc::c_void) };
-        let mut __tmp_3 = { ((&raw mut n as *mut In) as *const ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut (*p).in_ as *mut In) as *mut ::libc::c_void) };
+        let mut __tmp_3 = { ((&mut n as *mut In) as *const ::libc::c_void) };
         if ::std::mem::size_of::<In>() != 0 {
             ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, ::std::mem::size_of::<In>())
         }
@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
         ((((((*p).x) == (1)) && (((*p).in_.a as i32) == (5))) && (((*p).in_.b as i32) == (6)))
             && (((*p).z) == (4)))
     );
-    let mut bz: *mut u8 = ((&raw mut (*p).z as *mut i32) as *mut u8);
+    let mut bz: *mut u8 = ((&mut (*p).z as *mut i32) as *mut u8);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (4)) {

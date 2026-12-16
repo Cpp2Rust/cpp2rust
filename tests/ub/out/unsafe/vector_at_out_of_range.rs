@@ -21,8 +21,8 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    let mut idx: usize = CxxVector::size((&raw mut v).bind_lvalue_const());
-    let mut p: *mut i32 = (&mut *CxxVector::at((&raw mut v).bind_lvalue(), idx));
+    let mut idx: usize = CxxVector::size((&mut v).bind_lvalue_const());
+    let mut p: *mut i32 = (&mut *CxxVector::at((&mut v).bind_lvalue(), idx));
     return (((p).is_null()) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -61,13 +61,13 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
     let mut c: S = S { v: 1 };
-    assert!(S::operator_eq(&raw const a, &raw const c,));
-    assert!(S::operator_ne(&raw const a, &raw const b,));
-    assert!(S::operator_lt_3(&raw const a, &raw const b,));
-    assert!(S::operator_gt(&raw const b, &raw const a,));
-    assert!(S::operator_le(&raw const a, &raw const c,));
-    assert!(S::operator_ge(&raw const a, &raw const c,));
-    assert!(!(S::operator_lt_3(&raw const b, &raw const a,)));
+    assert!(S::operator_eq(&raw const a, &c,));
+    assert!(S::operator_ne(&raw const a, &b,));
+    assert!(S::operator_lt_3(&raw const a, &b,));
+    assert!(S::operator_gt(&raw const b, &a,));
+    assert!(S::operator_le(&raw const a, &c,));
+    assert!(S::operator_ge(&raw const a, &c,));
+    assert!(!(S::operator_lt_3(&raw const b, &a,)));
     assert!(S::operator_lt_7(&raw const a, 5,));
     return 0;
 }

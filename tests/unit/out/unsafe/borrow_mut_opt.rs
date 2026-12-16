@@ -28,12 +28,12 @@ pub unsafe fn convert_without_rhs_0() {
         ('b' as libc::c_char),
         ('c' as libc::c_char),
     ];
-    let mut p1: *const i32 = (&raw mut x as *mut i32).cast_const();
+    let mut p1: *const i32 = (&mut x as *mut i32).cast_const();
     let mut c: libc::c_char = arr2[(*p1) as usize];
     c = arr2[(*p1) as usize];
-    let mut p2: *mut i32 = (&raw mut x as *mut i32);
+    let mut p2: *mut i32 = (&mut x as *mut i32);
     (*p2) = 1;
-    let r: *mut i32 = &raw mut x;
+    let r: *mut i32 = &mut x;
     (*r) = 1;
 }
 pub unsafe fn convert_with_rhs_1() {
@@ -45,13 +45,13 @@ pub unsafe fn convert_with_rhs_1() {
     arr[(y) as usize] = ((y) + (1));
     arr[(x) as usize] = ((x) + (1));
     arr[(x) as usize] = ((arr[(y) as usize]) + (1));
-    let z: *mut i32 = &raw mut x;
+    let z: *mut i32 = &mut x;
     x += (*z);
     y += (*z);
-    let mut p: *mut i32 = (&raw mut x as *mut i32);
+    let mut p: *mut i32 = (&mut x as *mut i32);
     x += (*p);
     y += (*p);
-    p = (&raw mut arr[(0) as usize] as *mut i32);
+    p = (&mut arr[(0) as usize] as *mut i32);
     arr[(0) as usize] = (*p);
     (*z) += x;
     (*z) += y;

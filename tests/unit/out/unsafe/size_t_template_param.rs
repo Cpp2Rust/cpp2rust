@@ -55,7 +55,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a1: [usize; 3] = [1_usize, 2_usize, 3_usize];
-    assert!(((array_ref_0(&raw mut *(&raw mut a1).cast::<[u64; 3]>(),)) == (3_u64)));
+    assert!(((array_ref_0(&mut *(&raw mut a1).cast::<[u64; 3]>(),)) == (3_u64)));
     assert!(((a1[(0) as usize]) == (2_usize)));
     let mut a2: [usize; 2] = [4_usize, 5_usize];
     object!(
@@ -68,9 +68,7 @@ unsafe fn main_0() -> i32 {
     let mut v1: usize = 6_usize;
     object!(
         rc,
-        RefCtor_unsigned_long_::constructor_1(LvalueRef::bind(
-            &raw const *(&raw const v1).cast::<u64>()
-        ))
+        RefCtor_unsigned_long_::constructor_1(LvalueRef::bind(&*(&raw const v1).cast::<u64>()))
     );
     assert!(((rc.v) == (7_u64)));
     assert!(((neg_ll_1()) == (-9000000_i32 as i64)));

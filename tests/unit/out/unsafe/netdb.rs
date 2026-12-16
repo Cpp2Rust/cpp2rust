@@ -22,8 +22,8 @@ pub unsafe fn test_ipv4_literal_0() {
         ((libc::getaddrinfo(
             (c"127.0.0.1".as_ptr().cast_mut()).cast_const(),
             (c"8080".as_ptr().cast_mut()).cast_const(),
-            (&raw mut hints as *mut ::libc::addrinfo).cast_const(),
-            (&raw mut res as *mut *mut ::libc::addrinfo)
+            (&mut hints as *mut ::libc::addrinfo).cast_const(),
+            (&mut res as *mut *mut ::libc::addrinfo)
         )) == (0))
     );
     assert!((!((res).is_null())));
@@ -37,7 +37,7 @@ pub unsafe fn test_ipv4_literal_0() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&raw mut (*sin).sin_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
+                ((&mut (*sin).sin_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
                     as *const u8,
                 2_usize,
             );
@@ -59,7 +59,7 @@ pub unsafe fn test_ipv4_literal_0() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&raw mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
+                ((&mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
                     as *const u8,
                 4_usize,
             );
@@ -94,8 +94,8 @@ pub unsafe fn test_ipv6_literal_1() {
         ((libc::getaddrinfo(
             (c"::1".as_ptr().cast_mut()).cast_const(),
             (c"443".as_ptr().cast_mut()).cast_const(),
-            (&raw mut hints as *mut ::libc::addrinfo).cast_const(),
-            (&raw mut res as *mut *mut ::libc::addrinfo)
+            (&mut hints as *mut ::libc::addrinfo).cast_const(),
+            (&mut res as *mut *mut ::libc::addrinfo)
         )) == (0))
     );
     assert!((!((res).is_null())));
@@ -108,7 +108,7 @@ pub unsafe fn test_ipv6_literal_1() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&raw mut (*sin6).sin6_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
+                ((&mut (*sin6).sin6_port as *mut ::libc::in_port_t) as *const ::libc::c_void)
                     as *const u8,
                 2_usize,
             );
@@ -133,7 +133,7 @@ pub unsafe fn test_ipv6_literal_1() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&raw mut (*sin6).sin6_addr as *mut ::libc::in6_addr) as *const ::libc::c_void)
+                ((&mut (*sin6).sin6_addr as *mut ::libc::in6_addr) as *const ::libc::c_void)
                     as *const u8,
                 16_usize,
             );
@@ -160,7 +160,7 @@ pub unsafe fn test_null_hints_2() {
             (c"127.0.0.1".as_ptr().cast_mut()).cast_const(),
             (c"80".as_ptr().cast_mut()).cast_const(),
             std::ptr::null(),
-            (&raw mut res as *mut *mut ::libc::addrinfo)
+            (&mut res as *mut *mut ::libc::addrinfo)
         )) == (0))
     );
     assert!((!((res).is_null())));
@@ -170,7 +170,7 @@ pub unsafe fn test_null_hints_2() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                ((&raw mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
+                ((&mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
                     as *const u8,
                 4_usize,
             );

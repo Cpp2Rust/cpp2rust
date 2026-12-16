@@ -48,7 +48,7 @@ impl S {
     }
     pub unsafe fn operator_inc_8(this: *mut Self) -> *mut S {
         (*this).v.prefix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
     pub unsafe fn operator_post_inc_9(this: *mut Self, mut _a0: i32) -> S {
         let mut old: S = (*this);
@@ -57,7 +57,7 @@ impl S {
     }
     pub unsafe fn operator_dec_10(this: *mut Self) -> *mut S {
         (*this).v.prefix_dec();
-        return &raw mut (*this);
+        return &mut (*this);
     }
     pub unsafe fn operator_post_dec_11(this: *mut Self, mut _a0: i32) -> S {
         let mut old: S = (*this);
@@ -74,13 +74,13 @@ operators!(
         __return.write(S::operator_neg_7(&raw const (*__lhs)));
     },
     prefix_increment = |__lhs| -> LvalueRef<S> {
-        (LvalueRef::bind(&raw mut (*S::operator_inc_8(&raw mut (*__lhs)))))
+        (LvalueRef::bind(&mut (*S::operator_inc_8(&raw mut (*__lhs)))))
     },
     postfix_increment = |__return, __lhs| -> S {
         __return.write(S::operator_post_inc_9(&raw mut (*__lhs), 0));
     },
     prefix_decrement = |__lhs| -> LvalueRef<S> {
-        (LvalueRef::bind(&raw mut (*S::operator_dec_10(&raw mut (*__lhs)))))
+        (LvalueRef::bind(&mut (*S::operator_dec_10(&raw mut (*__lhs)))))
     },
     postfix_decrement = |__return, __lhs| -> S {
         __return.write(S::operator_post_dec_11(&raw mut (*__lhs), 0));
@@ -110,11 +110,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 7 };
     let mut b: S = S { v: 2 };
-    assert!((((S::operator_add_1(&raw const a, &raw const b,)).v) == (9)));
-    assert!((((S::operator_sub_2(&raw const a, &raw const b,)).v) == (5)));
-    assert!((((S::operator_mul(&raw const a, &raw const b,)).v) == (14)));
-    assert!((((S::operator_div(&raw const a, &raw const b,)).v) == (3)));
-    assert!((((S::operator_rem(&raw const a, &raw const b,)).v) == (1)));
+    assert!((((S::operator_add_1(&raw const a, &b,)).v) == (9)));
+    assert!((((S::operator_sub_2(&raw const a, &b,)).v) == (5)));
+    assert!((((S::operator_mul(&raw const a, &b,)).v) == (14)));
+    assert!((((S::operator_div(&raw const a, &b,)).v) == (3)));
+    assert!((((S::operator_rem(&raw const a, &b,)).v) == (1)));
     assert!((((S::operator_pos_6(&raw const a,)).v) == (7)));
     assert!((((S::operator_neg_7(&raw const a,)).v) == (-7_i32)));
     assert!((((*S::operator_inc_8(&raw mut a,)).v) == (8)));
@@ -130,7 +130,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             ((({
                 temporary!(__tmp_0 = S { v: 4 });
-                S::operator_add_1(&(*(temporary!(__tmp_1 = S { v: 3 }))), &raw mut __tmp_0)
+                S::operator_add_1(&(*(temporary!(__tmp_1 = S { v: 3 }))), &mut __tmp_0)
             })
             .v) == (7))
         )

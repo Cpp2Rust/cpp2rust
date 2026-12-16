@@ -14,14 +14,14 @@ pub unsafe fn next_0(mut pp: *mut *mut i32, calls: *mut i32) -> *mut *mut i32 {
 pub unsafe fn test_1() {
     let mut a: i32 = 1;
     let mut b: i32 = 42;
-    let r: *mut i32 = match ({ b }, (&raw mut a as *mut i32)) {
+    let r: *mut i32 = match ({ b }, (&mut a as *mut i32)) {
         (__tmp_1, __tmp_0) => {
             __tmp_0.write(__tmp_1);
             __tmp_0
         }
     };
-    assert!(((r) == (&raw mut a as *mut i32)));
-    (*(match ({ b }, (&raw mut a as *mut i32)) {
+    assert!(((r) == (&mut a as *mut i32)));
+    (*(match ({ b }, (&mut a as *mut i32)) {
         (__tmp_3, __tmp_2) => {
             __tmp_2.write(__tmp_3);
             __tmp_2
@@ -29,7 +29,7 @@ pub unsafe fn test_1() {
     })) = 5;
     assert!(((a) == (5)));
     assert!(((b) == (42)));
-    (*(match ({ 2 }, (&raw mut a as *mut i32)) {
+    (*(match ({ 2 }, (&mut a as *mut i32)) {
         (__tmp_5, __tmp_4) => {
             __tmp_4.write((*__tmp_4) + __tmp_5);
             __tmp_4
@@ -37,14 +37,14 @@ pub unsafe fn test_1() {
     })) *= 3;
     assert!(((a) == (21)));
     let mut c: i32 = 0;
-    (*(match ({ b }, (&raw mut c as *mut i32)) {
+    (*(match ({ b }, (&mut c as *mut i32)) {
         (__tmp_7, __tmp_6) => {
             __tmp_6.write(__tmp_7);
             __tmp_6
         }
     })) = 3;
     assert!(((c) == (3)));
-    (*(match ({ 1 }, (&raw mut c as *mut i32)) {
+    (*(match ({ 1 }, (&mut c as *mut i32)) {
         (__tmp_9, __tmp_8) => {
             __tmp_8.write((*__tmp_8) - __tmp_9);
             __tmp_8
@@ -53,10 +53,7 @@ pub unsafe fn test_1() {
     assert!(((c) == (12)));
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut i: i32 = 0;
-    (*(match (
-        { 9 },
-        (&raw mut arr[(i.postfix_inc()) as usize] as *mut i32),
-    ) {
+    (*(match ({ 9 }, (&mut arr[(i.postfix_inc()) as usize] as *mut i32)) {
         (__tmp_11, __tmp_10) => {
             __tmp_10.write(__tmp_11);
             __tmp_10
@@ -68,7 +65,7 @@ pub unsafe fn test_1() {
     let mut p: *mut i32 = arr.as_mut_ptr();
     match (
         { 1 },
-        &mut (*(match ({ 1 }, (&raw mut p as *mut *mut i32)) {
+        &mut (*(match ({ 1 }, (&mut p as *mut *mut i32)) {
             (__tmp_13, __tmp_12) => {
                 __tmp_12.write((*__tmp_12).offset((__tmp_13 as isize)));
                 __tmp_12
@@ -82,10 +79,7 @@ pub unsafe fn test_1() {
     assert!(((p) == (arr.as_mut_ptr().offset((2) as isize))));
     let mut q: *mut i32 = arr.as_mut_ptr();
     let mut calls: i32 = 0;
-    match (
-        { 1 },
-        &mut (*next_0((&raw mut q as *mut *mut i32), &raw mut calls)),
-    ) {
+    match ({ 1 }, &mut (*next_0((&mut q as *mut *mut i32), &mut calls))) {
         (__tmp_16, __tmp_17) => {
             (*__tmp_17) = (*__tmp_17).offset((__tmp_16 as isize));
         }

@@ -80,17 +80,17 @@ pub unsafe fn test_2() {
     };
     let mut first: p1_this_is_a_copy_of_the_pointer_Node = p1_this_is_a_copy_of_the_pointer_Node {
         value: 1,
-        next: (&raw mut second as *mut p1_this_is_a_copy_of_the_pointer_Node),
+        next: (&mut second as *mut p1_this_is_a_copy_of_the_pointer_Node),
     };
     let mut cursor: *mut p1_this_is_a_copy_of_the_pointer_Node =
-        (&raw mut first as *mut p1_this_is_a_copy_of_the_pointer_Node);
+        (&mut first as *mut p1_this_is_a_copy_of_the_pointer_Node);
     assert!(
         (({
-            let _cursor: *mut *mut p1_this_is_a_copy_of_the_pointer_Node = &raw mut cursor;
+            let _cursor: *mut *mut p1_this_is_a_copy_of_the_pointer_Node = &mut cursor;
             p1_this_is_a_copy_of_the_pointer_Node::advance(&raw mut (*cursor), _cursor)
         }) == (1))
     );
-    assert!(((cursor) == (&raw mut second as *mut p1_this_is_a_copy_of_the_pointer_Node)));
+    assert!(((cursor) == (&mut second as *mut p1_this_is_a_copy_of_the_pointer_Node)));
 }
 pub fn main() {
     unsafe {

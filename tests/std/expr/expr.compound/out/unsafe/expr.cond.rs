@@ -40,7 +40,7 @@ pub unsafe fn test_1() {
             ) as isize)))
     );
     assert!(
-        ((*(&raw mut obj as *mut p7_4_pointer_to_member_and_null_HasTwoInts)
+        ((*(&mut obj as *mut p7_4_pointer_to_member_and_null_HasTwoInts)
             .wrapping_byte_offset((second_or_null_0(true,)).offset())
             .cast::<i32>())
             == (4))
@@ -210,7 +210,7 @@ pub unsafe fn test_6() {
                         make_3(&raw mut __tmp_4, 17);
                     }
                 );
-                read_5(&raw mut __tmp_4)
+                read_5(&mut __tmp_4)
             }) == (17))
         )
     };

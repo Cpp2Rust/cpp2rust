@@ -67,14 +67,14 @@ pub unsafe fn test_0() {
                                 let __it = (temporary!(
                                     __tmp_3,
                                     (&raw mut __tmp_3)
-                                        .write(CxxVector::begin((&raw mut tickets).bind_lvalue()))
+                                        .write(CxxVector::begin((&mut tickets).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
                                 let __last = (temporary!(
                                     __tmp_4,
                                     (&raw mut __tmp_4)
-                                        .write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                                        .write(CxxVector::end((&mut tickets).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
@@ -85,7 +85,7 @@ pub unsafe fn test_0() {
                                     Indirection::indirection(__it.bind_lvalue_const())
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                    (&raw const (*__tmp_1)).bind_lvalue_const(),
+                                    (&(*__tmp_1)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
@@ -120,14 +120,14 @@ pub unsafe fn test_0() {
                             let __it = (temporary!(
                                 __tmp_7,
                                 (&raw mut __tmp_7)
-                                    .write(CxxVector::begin((&raw mut tickets).bind_lvalue()))
+                                    .write(CxxVector::begin((&mut tickets).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
                                 __tmp_8,
                                 (&raw mut __tmp_8)
-                                    .write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                                    .write(CxxVector::end((&mut tickets).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
@@ -138,7 +138,7 @@ pub unsafe fn test_0() {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&raw const (*__tmp_6)).bind_lvalue_const(),
+                                (&(*__tmp_6)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -153,7 +153,7 @@ pub unsafe fn test_0() {
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_9,
-                (&raw mut __tmp_9).write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                (&raw mut __tmp_9).write(CxxVector::end((&mut tickets).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
@@ -167,13 +167,13 @@ pub unsafe fn test_0() {
             {
                 let __it = (temporary!(
                     __tmp_10,
-                    (&raw mut __tmp_10).write(CxxVector::begin((&raw mut tickets).bind_lvalue()))
+                    (&raw mut __tmp_10).write(CxxVector::begin((&mut tickets).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
                 let __last = (temporary!(
                     __tmp_11,
-                    (&raw mut __tmp_11).write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                    (&raw mut __tmp_11).write(CxxVector::end((&mut tickets).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -210,30 +210,30 @@ pub unsafe fn test_0() {
         }
     );
     assert!(
-        ((((*CxxVector::element((&raw mut tickets).bind_lvalue(), 0_usize)).number) == (4))
-            && (((*CxxVector::element((&raw mut tickets).bind_lvalue(), 1_usize)).number) == (7)))
-            && (((*CxxVector::element((&raw mut tickets).bind_lvalue(), 2_usize)).number) == (9))
+        ((((*CxxVector::element((&mut tickets).bind_lvalue(), 0_usize)).number) == (4))
+            && (((*CxxVector::element((&mut tickets).bind_lvalue(), 1_usize)).number) == (7)))
+            && (((*CxxVector::element((&mut tickets).bind_lvalue(), 2_usize)).number) == (9))
     );
-    PrefixIncrement::prefix_increment((&raw mut last).bind_lvalue()).as_ptr();
+    PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     {
         temporary!(__tmp_12: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(NotEqualComparable::is_not_equal(
-            (&raw mut last).bind_lvalue_const(),
+            (&mut last).bind_lvalue_const(),
             (temporary!(
                 __tmp_12,
-                (&raw mut __tmp_12).write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                (&raw mut __tmp_12).write(CxxVector::end((&mut tickets).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
     };
-    PrefixIncrement::prefix_increment((&raw mut last).bind_lvalue()).as_ptr();
+    PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     {
         temporary!(__tmp_13: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
-            (&raw mut last).bind_lvalue_const(),
+            (&mut last).bind_lvalue_const(),
             (temporary!(
                 __tmp_13,
-                (&raw mut __tmp_13).write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                (&raw mut __tmp_13).write(CxxVector::end((&mut tickets).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
@@ -400,14 +400,14 @@ pub unsafe fn test_1() {
                                 let __it = (temporary!(
                                     __tmp_19,
                                     (&raw mut __tmp_19)
-                                        .write(CxxVector::begin((&raw mut tickets).bind_lvalue()))
+                                        .write(CxxVector::begin((&mut tickets).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
                                 let __last = (temporary!(
                                     __tmp_20,
                                     (&raw mut __tmp_20)
-                                        .write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                                        .write(CxxVector::end((&mut tickets).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
@@ -418,7 +418,7 @@ pub unsafe fn test_1() {
                                     Indirection::indirection(__it.bind_lvalue_const())
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                    (&raw const (*__tmp_17)).bind_lvalue_const(),
+                                    (&(*__tmp_17)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
@@ -454,14 +454,14 @@ pub unsafe fn test_1() {
                             let __it = (temporary!(
                                 __tmp_23,
                                 (&raw mut __tmp_23)
-                                    .write(CxxVector::begin((&raw mut tickets).bind_lvalue()))
+                                    .write(CxxVector::begin((&mut tickets).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
                                 __tmp_24,
                                 (&raw mut __tmp_24)
-                                    .write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                                    .write(CxxVector::end((&mut tickets).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
@@ -472,7 +472,7 @@ pub unsafe fn test_1() {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&raw const (*__tmp_22)).bind_lvalue_const(),
+                                (&(*__tmp_22)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -487,7 +487,7 @@ pub unsafe fn test_1() {
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_25,
-                (&raw mut __tmp_25).write(CxxVector::end((&raw mut tickets).bind_lvalue()))
+                (&raw mut __tmp_25).write(CxxVector::end((&mut tickets).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
@@ -523,14 +523,14 @@ pub unsafe fn test_1() {
                                 let __it = (temporary!(
                                     __tmp_29,
                                     (&raw mut __tmp_29)
-                                        .write(CxxVector::begin((&raw mut badges).bind_lvalue()))
+                                        .write(CxxVector::begin((&mut badges).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
                                 let __last = (temporary!(
                                     __tmp_30,
                                     (&raw mut __tmp_30)
-                                        .write(CxxVector::end((&raw mut badges).bind_lvalue()))
+                                        .write(CxxVector::end((&mut badges).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
@@ -541,7 +541,7 @@ pub unsafe fn test_1() {
                                     Indirection::indirection(__it.bind_lvalue_const())
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                    (&raw const (*__tmp_27)).bind_lvalue_const(),
+                                    (&(*__tmp_27)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
@@ -573,14 +573,14 @@ pub unsafe fn test_1() {
                             let __it = (temporary!(
                                 __tmp_33,
                                 (&raw mut __tmp_33)
-                                    .write(CxxVector::begin((&raw mut badges).bind_lvalue()))
+                                    .write(CxxVector::begin((&mut badges).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
                                 __tmp_34,
                                 (&raw mut __tmp_34)
-                                    .write(CxxVector::end((&raw mut badges).bind_lvalue()))
+                                    .write(CxxVector::end((&mut badges).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
@@ -591,7 +591,7 @@ pub unsafe fn test_1() {
                                 Indirection::indirection(__it.bind_lvalue_const())
                                     .as_ptr()
                                     .bind_lvalue_const(),
-                                (&raw const (*__tmp_32)).bind_lvalue_const(),
+                                (&(*__tmp_32)).bind_lvalue_const(),
                             ) {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
@@ -606,7 +606,7 @@ pub unsafe fn test_1() {
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_35,
-                (&raw mut __tmp_35).write(CxxVector::end((&raw mut badges).bind_lvalue()))
+                (&raw mut __tmp_35).write(CxxVector::end((&mut badges).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
@@ -644,8 +644,8 @@ pub unsafe fn test_3() {
         table29_member_operator_Version { major: 2, minor: 0 };
     assert!(
         (((*{
-            let __a: *const _ = &raw mut old_version;
-            let __b: *const _ = &raw mut new_version;
+            let __a: *const _ = &mut old_version;
+            let __b: *const _ = &mut new_version;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
@@ -657,8 +657,8 @@ pub unsafe fn test_3() {
     );
     assert!(
         (((*{
-            let __a: *const _ = &raw mut old_version;
-            let __b: *const _ = &raw mut new_version;
+            let __a: *const _ = &mut old_version;
+            let __b: *const _ = &mut new_version;
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
@@ -691,13 +691,13 @@ pub unsafe fn test_3() {
         {
             let __first = (temporary!(
                 __tmp_36,
-                (&raw mut __tmp_36).write(CxxVector::begin((&raw mut versions).bind_lvalue()))
+                (&raw mut __tmp_36).write(CxxVector::begin((&mut versions).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_37,
-                (&raw mut __tmp_37).write(CxxVector::end((&raw mut versions).bind_lvalue()))
+                (&raw mut __tmp_37).write(CxxVector::end((&mut versions).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -708,11 +708,8 @@ pub unsafe fn test_3() {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut table29_member_operator_Version {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -739,16 +736,16 @@ pub unsafe fn test_3() {
         }
     };
     assert!(
-        (((*CxxVector::element((&raw mut versions).bind_lvalue(), 0_usize)).major) == (1))
-            && (((*CxxVector::element((&raw mut versions).bind_lvalue(), 0_usize)).minor) == (9))
+        (((*CxxVector::element((&mut versions).bind_lvalue(), 0_usize)).major) == (1))
+            && (((*CxxVector::element((&mut versions).bind_lvalue(), 0_usize)).minor) == (9))
     );
     assert!(
-        (((*CxxVector::element((&raw mut versions).bind_lvalue(), 1_usize)).major) == (2))
-            && (((*CxxVector::element((&raw mut versions).bind_lvalue(), 1_usize)).minor) == (0))
+        (((*CxxVector::element((&mut versions).bind_lvalue(), 1_usize)).major) == (2))
+            && (((*CxxVector::element((&mut versions).bind_lvalue(), 1_usize)).minor) == (0))
     );
     assert!(
-        (((*CxxVector::element((&raw mut versions).bind_lvalue(), 2_usize)).major) == (2))
-            && (((*CxxVector::element((&raw mut versions).bind_lvalue(), 2_usize)).minor) == (1))
+        (((*CxxVector::element((&mut versions).bind_lvalue(), 2_usize)).major) == (2))
+            && (((*CxxVector::element((&mut versions).bind_lvalue(), 2_usize)).minor) == (1))
     );
     {
         temporary!(__tmp_39: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
@@ -759,15 +756,13 @@ pub unsafe fn test_3() {
                 (temporary!(__tmp_38, {
                     let __it = (temporary!(
                         __tmp_39,
-                        (&raw mut __tmp_39)
-                            .write(CxxVector::begin((&raw mut versions).bind_lvalue()))
+                        (&raw mut __tmp_39).write(CxxVector::begin((&mut versions).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
                     let __last = (temporary!(
                         __tmp_40,
-                        (&raw mut __tmp_40)
-                            .write(CxxVector::end((&raw mut versions).bind_lvalue()))
+                        (&raw mut __tmp_40).write(CxxVector::end((&mut versions).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
@@ -995,8 +990,8 @@ pub unsafe fn test_5() {
                 temporary!(__tmp_42 = table29_other_operator_shapes_Weight { grams: 3 });
                 temporary!(__tmp_43 = table29_other_operator_shapes_Weight { grams: 5 });
                 (*{
-                    let __a: *const _ = (&raw mut __tmp_42);
-                    let __b: *const _ = (&raw mut __tmp_43);
+                    let __a: *const _ = (&mut __tmp_42);
+                    let __b: *const _ = (&mut __tmp_43);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1016,8 +1011,8 @@ pub unsafe fn test_5() {
                 temporary!(__tmp_44 = table29_other_operator_shapes_Height { millimeters: 30 });
                 temporary!(__tmp_45 = table29_other_operator_shapes_Height { millimeters: 50 });
                 (*{
-                    let __a: *const _ = (&raw mut __tmp_44);
-                    let __b: *const _ = (&raw mut __tmp_45);
+                    let __a: *const _ = (&mut __tmp_44);
+                    let __b: *const _ = (&mut __tmp_45);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1037,8 +1032,8 @@ pub unsafe fn test_5() {
                 temporary!(__tmp_46 = table29_other_operator_shapes_Depth { millimeters: 7 });
                 temporary!(__tmp_47 = table29_other_operator_shapes_Depth { millimeters: 4 });
                 (*{
-                    let __a: *const _ = (&raw mut __tmp_46);
-                    let __b: *const _ = (&raw mut __tmp_47);
+                    let __a: *const _ = (&mut __tmp_46);
+                    let __b: *const _ = (&mut __tmp_47);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1058,8 +1053,8 @@ pub unsafe fn test_5() {
                 temporary!(__tmp_48 = table29_other_operator_shapes_Length { meters: 2 });
                 temporary!(__tmp_49 = table29_other_operator_shapes_Length { meters: 9 });
                 (*{
-                    let __a: *const _ = (&raw mut __tmp_48);
-                    let __b: *const _ = (&raw mut __tmp_49);
+                    let __a: *const _ = (&mut __tmp_48);
+                    let __b: *const _ = (&mut __tmp_49);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1166,8 +1161,8 @@ pub unsafe fn test_6() {
                 temporary!(__tmp_51 = table29_result_convertible_to_bool_Priority { level: 2 });
                 temporary!(__tmp_52 = table29_result_convertible_to_bool_Priority { level: 6 });
                 (*{
-                    let __a: *const _ = (&raw mut __tmp_51);
-                    let __b: *const _ = (&raw mut __tmp_52);
+                    let __a: *const _ = (&mut __tmp_51);
+                    let __b: *const _ = (&mut __tmp_52);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1187,8 +1182,8 @@ pub unsafe fn test_6() {
                 temporary!(__tmp_53 = table29_result_convertible_to_bool_Priority { level: 2 });
                 temporary!(__tmp_54 = table29_result_convertible_to_bool_Priority { level: 6 });
                 (*{
-                    let __a: *const _ = (&raw mut __tmp_53);
-                    let __b: *const _ = (&raw mut __tmp_54);
+                    let __a: *const _ = (&mut __tmp_53);
+                    let __b: *const _ = (&mut __tmp_54);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1222,13 +1217,13 @@ pub unsafe fn test_6() {
         {
             let __first = (temporary!(
                 __tmp_55,
-                (&raw mut __tmp_55).write(CxxVector::begin((&raw mut priorities).bind_lvalue()))
+                (&raw mut __tmp_55).write(CxxVector::begin((&mut priorities).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_56,
-                (&raw mut __tmp_56).write(CxxVector::end((&raw mut priorities).bind_lvalue()))
+                (&raw mut __tmp_56).write(CxxVector::end((&mut priorities).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -1239,11 +1234,8 @@ pub unsafe fn test_6() {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut table29_result_convertible_to_bool_Priority {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -1269,9 +1261,9 @@ pub unsafe fn test_6() {
             }
         }
     };
-    assert!((((*CxxVector::element((&raw mut priorities).bind_lvalue(), 0_usize)).level) == (1)));
-    assert!((((*CxxVector::element((&raw mut priorities).bind_lvalue(), 1_usize)).level) == (3)));
-    assert!((((*CxxVector::element((&raw mut priorities).bind_lvalue(), 2_usize)).level) == (5)));
+    assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), 0_usize)).level) == (1)));
+    assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), 1_usize)).level) == (3)));
+    assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), 2_usize)).level) == (5)));
     {
         temporary!(__tmp_58: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_59: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
@@ -1282,14 +1274,13 @@ pub unsafe fn test_6() {
                     let __it = (temporary!(
                         __tmp_58,
                         (&raw mut __tmp_58)
-                            .write(CxxVector::begin((&raw mut priorities).bind_lvalue()))
+                            .write(CxxVector::begin((&mut priorities).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
                     let __last = (temporary!(
                         __tmp_59,
-                        (&raw mut __tmp_59)
-                            .write(CxxVector::end((&raw mut priorities).bind_lvalue()))
+                        (&raw mut __tmp_59).write(CxxVector::end((&mut priorities).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
@@ -1360,35 +1351,35 @@ pub unsafe fn test_7() {
     let mut high_later: (pairs_spec_p3_members_order_pairs_Rank, i32) =
         ((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 5);
     assert!(LessThanComparable::is_less(
-        (&raw mut low).bind_lvalue_const(),
-        (&raw mut high).bind_lvalue_const()
+        (&mut low).bind_lvalue_const(),
+        (&mut high).bind_lvalue_const()
     ));
     assert!(LessThanComparable::is_less(
-        (&raw mut high).bind_lvalue_const(),
-        (&raw mut high_later).bind_lvalue_const()
+        (&mut high).bind_lvalue_const(),
+        (&mut high_later).bind_lvalue_const()
     ));
     assert!(LessThanComparable::is_less(
-        (&raw mut low).bind_lvalue_const(),
-        (&raw mut high_later).bind_lvalue_const()
+        (&mut low).bind_lvalue_const(),
+        (&mut high_later).bind_lvalue_const()
     ));
     assert!(!LessThanComparable::is_less(
-        (&raw mut high).bind_lvalue_const(),
-        (&raw mut low).bind_lvalue_const()
+        (&mut high).bind_lvalue_const(),
+        (&mut low).bind_lvalue_const()
     ));
     assert!(!LessThanComparable::is_less(
-        (&raw mut high_later).bind_lvalue_const(),
-        (&raw mut high).bind_lvalue_const()
+        (&mut high_later).bind_lvalue_const(),
+        (&mut high).bind_lvalue_const()
     ));
     assert!(
         !(LessThanComparable::is_less(
-            (&raw mut high).bind_lvalue_const(),
-            (&raw mut low).bind_lvalue_const()
+            (&mut high).bind_lvalue_const(),
+            (&mut low).bind_lvalue_const()
         ))
     );
     assert!(
         (((*{
-            let __a: *const _ = &raw mut low;
-            let __b: *const _ = &raw mut high;
+            let __a: *const _ = &mut low;
+            let __b: *const _ = &mut high;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {

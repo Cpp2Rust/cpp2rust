@@ -40,12 +40,12 @@ impl Tally {
     pub unsafe fn operator_assign_1(this: *mut Self, c: *mut Counter) -> *mut Tally {
         (*this).seen = (*c).hits.postfix_inc();
         (*this).mutated = true;
-        return &raw mut (*this);
+        return &mut (*this);
     }
     pub unsafe fn operator_assign_2(this: *mut Self, c: *const Counter) -> *mut Tally {
         (*this).seen = (*c).hits;
         (*this).mutated = false;
-        return &raw mut (*this);
+        return &mut (*this);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -123,7 +123,7 @@ unsafe fn main_0() -> i32 {
                     .as_ptr();
                 let __out = (temporary!(
                     __tmp_5,
-                    (&raw mut __tmp_5).write(CxxVector::begin((&raw mut widened).bind_lvalue()))
+                    (&raw mut __tmp_5).write(CxxVector::begin((&mut widened).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -147,8 +147,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*CxxVector::element((&raw mut widened).bind_lvalue(), 0_usize)) == (1_i64))
-            && ((*CxxVector::element((&raw mut widened).bind_lvalue(), 2_usize)) == (3_i64))
+        ((*CxxVector::element((&mut widened).bind_lvalue(), 0_usize)) == (1_i64))
+            && ((*CxxVector::element((&mut widened).bind_lvalue(), 2_usize)) == (3_i64))
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_6: Degrees = ZeroInitialization::zero_init());
@@ -176,8 +176,7 @@ unsafe fn main_0() -> i32 {
                     .as_ptr();
                 let __out = (temporary!(
                     __tmp_9,
-                    (&raw mut __tmp_9)
-                        .write(CxxVector::begin((&raw mut constructed).bind_lvalue()))
+                    (&raw mut __tmp_9).write(CxxVector::begin((&mut constructed).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -205,9 +204,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*CxxVector::element((&raw mut constructed).bind_lvalue(), 0_usize)).value) == (1))
-            && (((*CxxVector::element((&raw mut constructed).bind_lvalue(), 2_usize)).value)
-                == (3))
+        (((*CxxVector::element((&mut constructed).bind_lvalue(), 0_usize)).value) == (1))
+            && (((*CxxVector::element((&mut constructed).bind_lvalue(), 2_usize)).value) == (3))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, (CxxVector<f64>), |floating| {
@@ -228,7 +226,7 @@ unsafe fn main_0() -> i32 {
                     .as_ptr();
                 let __out = (temporary!(
                     __tmp_12,
-                    (&raw mut __tmp_12).write(CxxVector::begin((&raw mut floating).bind_lvalue()))
+                    (&raw mut __tmp_12).write(CxxVector::begin((&mut floating).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -251,7 +249,7 @@ unsafe fn main_0() -> i32 {
             };
         }
     };
-    assert!(((*CxxVector::element((&raw mut floating).bind_lvalue(), 1_usize)) == (8_f64)));
+    assert!(((*CxxVector::element((&mut floating).bind_lvalue(), 1_usize)) == (8_f64)));
     let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
     object!(tallies, (CxxVector<Tally>), |tallies| {
         Constructor::constructor((tallies), (2_usize,))
@@ -271,7 +269,7 @@ unsafe fn main_0() -> i32 {
                     .as_ptr();
                 let __out = (temporary!(
                     __tmp_15,
-                    (&raw mut __tmp_15).write(CxxVector::begin((&raw mut tallies).bind_lvalue()))
+                    (&raw mut __tmp_15).write(CxxVector::begin((&mut tallies).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -295,8 +293,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*CxxVector::element((&raw mut tallies).bind_lvalue(), 0_usize)).mutated)
-            && (((*CxxVector::element((&raw mut tallies).bind_lvalue(), 1_usize)).seen) == (2)))
+        (((*CxxVector::element((&mut tallies).bind_lvalue(), 0_usize)).mutated)
+            && (((*CxxVector::element((&mut tallies).bind_lvalue(), 1_usize)).seen) == (2)))
             && ((counters[(1) as usize].hits) == (3))
     );
     let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
@@ -315,7 +313,7 @@ unsafe fn main_0() -> i32 {
                     .as_ptr();
                 let __out = (temporary!(
                     __tmp_18,
-                    (&raw mut __tmp_18).write(CxxVector::begin((&raw mut tallies).bind_lvalue()))
+                    (&raw mut __tmp_18).write(CxxVector::begin((&mut tallies).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -339,8 +337,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((!((*CxxVector::element((&raw mut tallies).bind_lvalue(), 0_usize)).mutated))
-            && (((*CxxVector::element((&raw mut tallies).bind_lvalue(), 1_usize)).seen) == (3)))
+        ((!((*CxxVector::element((&mut tallies).bind_lvalue(), 0_usize)).mutated))
+            && (((*CxxVector::element((&mut tallies).bind_lvalue(), 1_usize)).seen) == (3)))
             && ((counters[(1) as usize].hits) == (3))
     );
     return 0;

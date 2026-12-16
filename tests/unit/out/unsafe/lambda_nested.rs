@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 10;
     let mut outer: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let x: *mut i32 = &raw mut x;
+            let x: *mut i32 = &mut x;
         },
         |mut y: i32| -> i32 {
             let mut inner: FnPtr<fn(i32) -> i32> = lambda!(

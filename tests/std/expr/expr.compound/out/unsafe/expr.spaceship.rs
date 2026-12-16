@@ -111,8 +111,8 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     let mut values: [i32; 3] = [10, 20, 30];
-    let mut first: *mut i32 = (&raw mut values[(0) as usize] as *mut i32);
-    let mut last: *mut i32 = (&raw mut values[(2) as usize] as *mut i32);
+    let mut first: *mut i32 = (&mut values[(0) as usize] as *mut i32);
+    let mut last: *mut i32 = (&mut values[(2) as usize] as *mut i32);
     let mut order: libcc2rs::StrongOrdering =
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(first), &(last)));
     assert!(libcc2rs::is_lt(order));

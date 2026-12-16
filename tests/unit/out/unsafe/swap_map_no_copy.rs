@@ -41,14 +41,14 @@ impl CopyAssignable for Tracked {
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 impl MoveAssignable for Tracked {
     unsafe fn move_assign(this: *mut Self, o: RvalueRef<Tracked>) -> *mut Tracked {
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 impl Default for Tracked {
@@ -147,7 +147,7 @@ impl CopyAssignable for CopyOnly {
         let o = (o.as_ptr() as *const CopyOnly);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)).prefix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 #[repr(C)]
@@ -192,7 +192,7 @@ impl CopyAssignable for Moved {
         let o = (o.as_ptr() as *const Moved);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 impl MoveAssignable for Moved {
@@ -201,7 +201,7 @@ impl MoveAssignable for Moved {
         (*this).v = (*o).v;
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_4)).prefix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
 }
 impl Destructible for Moved {
@@ -256,7 +256,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(a, Tracked::constructor_2(1));
     object!(b, Tracked::constructor_2(2));
-    Swappable::swap((&raw mut a).bind_lvalue(), (&raw mut b).bind_lvalue());
+    Swappable::swap((&mut a).bind_lvalue(), (&mut b).bind_lvalue());
     assert!(((a.v) == (2)) && ((b.v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: Map<i32, (i32, Tracked)> = Map::new();
@@ -305,7 +305,7 @@ unsafe fn main_0() -> i32 {
             && (((*m1.subscript_move(&mut (2), || <Tracked>::default_constructed())).v) == (10))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    Swappable::swap((&raw mut m1).bind_lvalue(), (&raw mut m2).bind_lvalue());
+    Swappable::swap((&mut m1).bind_lvalue(), (&mut m2).bind_lvalue());
     assert!(
         ((m1.len()) == (1_usize))
             && (((*m1.subscript_move(&mut (3), || <Tracked>::default_constructed())).v) == (30))
@@ -323,13 +323,13 @@ unsafe fn main_0() -> i32 {
         Tracked::constructor_2(&raw mut (*&raw mut arr)[2], 3);
     };
     Swappable::swap(
-        (&raw mut arr[(0) as usize]).bind_lvalue(),
-        (&raw mut arr[(2) as usize]).bind_lvalue(),
+        (&mut arr[(0) as usize]).bind_lvalue(),
+        (&mut arr[(2) as usize]).bind_lvalue(),
     );
     assert!(((arr[(0) as usize].v) == (3)) && ((arr[(2) as usize].v) == (1)));
     Swappable::swap(
-        (&raw mut arr[(1) as usize]).bind_lvalue(),
-        (&raw mut arr[(1) as usize]).bind_lvalue(),
+        (&mut arr[(1) as usize]).bind_lvalue(),
+        (&mut arr[(1) as usize]).bind_lvalue(),
     );
     assert!(((arr[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -343,7 +343,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut vec_).bind_lvalue(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -356,19 +356,19 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&raw mut vec_).bind_lvalue(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
     Swappable::swap(
-        (&mut *CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).bind_lvalue(),
-        (&mut *CxxVector::element((&raw mut vec_).bind_lvalue(), 1_usize)).bind_lvalue(),
+        (&mut *CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).bind_lvalue(),
+        (&mut *CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).bind_lvalue(),
     );
     assert!(
-        (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (5))
-            && (((*CxxVector::element((&raw mut vec_).bind_lvalue(), 1_usize)).v) == (4))
+        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (5))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (4))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut pairs: [Pair; 2] = ZeroInitialization::zero_init();
@@ -387,21 +387,21 @@ unsafe fn main_0() -> i32 {
         Tracked::constructor_2(&raw mut (*p).y, 11);
     });
     Swappable::swap(
-        (&raw mut pairs[(0) as usize].x).bind_lvalue(),
-        (&raw mut p.y).bind_lvalue(),
+        (&mut pairs[(0) as usize].x).bind_lvalue(),
+        (&mut p.y).bind_lvalue(),
     );
     assert!(((pairs[(0) as usize].x.v) == (11)) && ((p.y.v) == (6)));
     Swappable::swap(
-        (&raw mut pairs[(0) as usize]).bind_lvalue(),
-        (&raw mut pairs[(1) as usize]).bind_lvalue(),
+        (&mut pairs[(0) as usize]).bind_lvalue(),
+        (&mut pairs[(1) as usize]).bind_lvalue(),
     );
     assert!(((pairs[(0) as usize].x.v) == (8)) && ((pairs[(1) as usize].x.v) == (11)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    Swappable::swap((&raw mut p.x).bind_lvalue(), (&raw mut p.y).bind_lvalue());
+    Swappable::swap((&mut p.x).bind_lvalue(), (&mut p.y).bind_lvalue());
     assert!(((p.x.v) == (6)) && ((p.y.v) == (10)));
     Swappable::swap(
-        (&raw mut pairs[(0) as usize].x).bind_lvalue(),
-        (&raw mut pairs[(1) as usize].y).bind_lvalue(),
+        (&mut pairs[(0) as usize].x).bind_lvalue(),
+        (&mut pairs[(1) as usize].y).bind_lvalue(),
     );
     assert!(((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -409,13 +409,13 @@ unsafe fn main_0() -> i32 {
     arrays.a[(0) as usize].v = 1;
     arrays.b[(1) as usize].v = 2;
     Swappable::swap(
-        (&raw mut arrays.a[(0) as usize]).bind_lvalue(),
-        (&raw mut arrays.b[(1) as usize]).bind_lvalue(),
+        (&mut arrays.a[(0) as usize]).bind_lvalue(),
+        (&mut arrays.b[(1) as usize]).bind_lvalue(),
     );
     assert!(((arrays.a[(0) as usize].v) == (2)) && ((arrays.b[(1) as usize].v) == (1)));
     Swappable::swap(
-        (&raw mut arrays.a[(0) as usize]).bind_lvalue(),
-        (&raw mut arrays.a[(1) as usize]).bind_lvalue(),
+        (&mut arrays.a[(0) as usize]).bind_lvalue(),
+        (&mut arrays.a[(1) as usize]).bind_lvalue(),
     );
     assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -429,7 +429,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -442,7 +442,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -455,7 +455,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -463,38 +463,38 @@ unsafe fn main_0() -> i32 {
     };
     Swappable::swap(
         (&mut *CxxVector::element(
-            (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
             1_usize,
         ))
             .bind_lvalue(),
         (&mut *CxxVector::element(
-            (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
             0_usize,
         ))
             .bind_lvalue(),
     );
     assert!(
         (((*CxxVector::element(
-            (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
             1_usize
         ))
         .v) == (3))
             && (((*CxxVector::element(
-                (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+                (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
                 0_usize
             ))
             .v) == (2))
     );
     Swappable::swap(
-        (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
-        (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
     );
     assert!(
         ((CxxVector::size(
-            (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 0_usize)).bind_lvalue_const()
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue_const()
         )) == (1_usize))
             && (((*CxxVector::element(
-                (&mut *CxxVector::element((&raw mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+                (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
                 0_usize
             ))
             .v) == (2))
@@ -526,8 +526,8 @@ unsafe fn main_0() -> i32 {
         })
     };
     Swappable::swap(
-        (&raw mut maps[(0) as usize]).bind_lvalue(),
-        (&raw mut maps[(1) as usize]).bind_lvalue(),
+        (&mut maps[(0) as usize]).bind_lvalue(),
+        (&mut maps[(1) as usize]).bind_lvalue(),
     );
     assert!(
         ((maps[(0) as usize].len()) == (1_usize))
@@ -544,7 +544,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(c1, CopyOnly::constructor_1(1));
     object!(c2, CopyOnly::constructor_1(2));
-    Swappable::swap((&raw mut c1).bind_lvalue(), (&raw mut c2).bind_lvalue());
+    Swappable::swap((&mut c1).bind_lvalue(), (&mut c2).bind_lvalue());
     assert!(((c1.v) == (2)) && ((c2.v) == (1)));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (3))
@@ -554,7 +554,7 @@ unsafe fn main_0() -> i32 {
         CopyOnly::constructor_1(&raw mut (*cp).x, 3);
         CopyOnly::constructor_1(&raw mut (*cp).y, 4);
     });
-    Swappable::swap((&raw mut cp.x).bind_lvalue(), (&raw mut cp.y).bind_lvalue());
+    Swappable::swap((&mut cp.x).bind_lvalue(), (&mut cp.y).bind_lvalue());
     assert!(((cp.x.v) == (4)) && ((cp.y.v) == (3)));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (6))
@@ -568,8 +568,8 @@ unsafe fn main_0() -> i32 {
     let _dtor_carr =
         std::mem::DropGuard::new(&raw mut carr, |__p| unsafe { Destructible::destroy(__p) });
     Swappable::swap(
-        (&raw mut carr[(0) as usize]).bind_lvalue(),
-        (&raw mut carr[(1) as usize]).bind_lvalue(),
+        (&mut carr[(0) as usize]).bind_lvalue(),
+        (&mut carr[(1) as usize]).bind_lvalue(),
     );
     assert!(((carr[(0) as usize].v) == (6)) && ((carr[(1) as usize].v) == (5)));
     assert!(
@@ -578,14 +578,14 @@ unsafe fn main_0() -> i32 {
     );
     object!(mv1, Moved::constructor_1(1));
     object!(mv2, Moved::constructor_1(2));
-    Swappable::swap((&raw mut mv1).bind_lvalue(), (&raw mut mv2).bind_lvalue());
+    Swappable::swap((&mut mv1).bind_lvalue(), (&mut mv2).bind_lvalue());
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
     assert!(swapped_once_6());
     object!(mp, (MovedPair), |mp| {
         Moved::constructor_1(&raw mut (*mp).x, 3);
         Moved::constructor_1(&raw mut (*mp).y, 4);
     });
-    Swappable::swap((&raw mut mp.x).bind_lvalue(), (&raw mut mp.y).bind_lvalue());
+    Swappable::swap((&mut mp.x).bind_lvalue(), (&mut mp.y).bind_lvalue());
     assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
     assert!(swapped_once_6());
     let mut marr: [Moved; 2] = ZeroInitialization::zero_init();
@@ -596,12 +596,12 @@ unsafe fn main_0() -> i32 {
     let _dtor_marr =
         std::mem::DropGuard::new(&raw mut marr, |__p| unsafe { Destructible::destroy(__p) });
     Swappable::swap(
-        (&raw mut marr[(0) as usize]).bind_lvalue(),
-        (&raw mut marr[(1) as usize]).bind_lvalue(),
+        (&mut marr[(0) as usize]).bind_lvalue(),
+        (&mut marr[(1) as usize]).bind_lvalue(),
     );
     assert!(((marr[(0) as usize].v) == (6)) && ((marr[(1) as usize].v) == (5)));
     assert!(swapped_once_6());
-    Swappable::swap((&raw mut mv1).bind_lvalue(), (&raw mut mv1).bind_lvalue());
+    Swappable::swap((&mut mv1).bind_lvalue(), (&mut mv1).bind_lvalue());
     assert!(((mv1.v) == (2)));
     assert!(swapped_once_6());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -615,7 +615,7 @@ unsafe fn main_0() -> i32 {
     };
     let _dtor_o2 =
         std::mem::DropGuard::new(&raw mut o2, |__p| unsafe { Destructible::destroy(__p) });
-    Swappable::swap((&raw mut o1).bind_lvalue(), (&raw mut o2).bind_lvalue());
+    Swappable::swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());
     assert!(
         ((*o1
             .p

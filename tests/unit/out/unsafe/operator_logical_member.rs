@@ -44,15 +44,15 @@ unsafe fn main_0() -> i32 {
     assert!(!(S::operator_not(&raw const t,)));
     assert!(
         ({
-            let _o: *const S = &raw const t;
+            let _o: *const S = &t;
             S::operator_and(&raw const t, _o)
         })
     );
-    assert!(!(S::operator_and(&raw const t, &raw const f,)));
-    assert!(S::operator_or(&raw const t, &raw const f,));
+    assert!(!(S::operator_and(&raw const t, &f,)));
+    assert!(S::operator_or(&raw const t, &f,));
     assert!(
         !({
-            let _o: *const S = &raw const f;
+            let _o: *const S = &f;
             S::operator_or(&raw const f, _o)
         })
     );

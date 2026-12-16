@@ -54,8 +54,8 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
     let mut e: Slot = <Slot>::default();
     e.tag = Tag_enum_T_REF;
-    e.payload.handle = ((&raw mut x as *mut i32) as *mut ::libc::c_void);
-    assert!(((e.payload.handle) == ((&raw mut x as *mut i32) as *mut ::libc::c_void)));
+    e.payload.handle = ((&mut x as *mut i32) as *mut ::libc::c_void);
+    assert!(((e.payload.handle) == ((&mut x as *mut i32) as *mut ::libc::c_void)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

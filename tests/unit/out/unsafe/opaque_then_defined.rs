@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
         next: std::ptr::null_mut(),
     };
     let mut l: list = list {
-        head: (&raw mut n as *mut node),
+        head: (&mut n as *mut node),
         size: 1,
     };
     assert!((((*l.head).value) == (42)));

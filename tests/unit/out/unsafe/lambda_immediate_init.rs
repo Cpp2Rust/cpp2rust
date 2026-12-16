@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
     let mut a: i32 = 2;
     let c: i32 = lambda!(
         {
-            let a: *mut i32 = &raw mut a;
+            let a: *mut i32 = &mut a;
         },
         || -> i32 {
             (*a).postfix_inc();

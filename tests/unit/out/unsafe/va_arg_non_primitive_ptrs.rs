@@ -62,7 +62,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((dispatch_0(
             (opt_OPT_STRING_OUT as i32),
-            Box::new([(&raw mut s as *mut *const libc::c_char).into(),])
+            Box::new([(&mut s as *mut *const libc::c_char).into(),])
         )) == (1))
     );
     assert!((!((s).is_null())));
@@ -80,14 +80,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((dispatch_0(
             (opt_OPT_NODE as i32),
-            Box::new([(&raw mut head as *mut node).into(),])
+            Box::new([(&mut head as *mut node).into(),])
         )) == (42))
     );
-    let mut outp: *mut node = (&raw mut head as *mut node);
+    let mut outp: *mut node = (&mut head as *mut node);
     assert!(
         ((dispatch_0(
             (opt_OPT_NODE_OUT as i32),
-            Box::new([(&raw mut outp as *mut *mut node).into(),])
+            Box::new([(&mut outp as *mut *mut node).into(),])
         )) == (2))
     );
     assert!(((outp).is_null()));

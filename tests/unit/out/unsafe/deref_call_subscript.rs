@@ -21,7 +21,7 @@ pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::ne
     }
 });
 pub unsafe fn get_1() -> *mut CxxVector<u8> {
-    return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_0));
+    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_0));
 }
 pub fn main() {
     unsafe {

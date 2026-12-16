@@ -27,37 +27,37 @@ unsafe fn main_0() -> i32 {
     let mut s3: S = S { a: 1, b: 3 };
     assert!(
         ({
-            let _x: *const S = &raw const s1;
-            operator_eq_0(_x, &raw const s2)
+            let _x: *const S = &s1;
+            operator_eq_0(_x, &s2)
         })
     );
     assert!(
         ({
-            let _x: *const S = &raw const s1;
-            operator_ne_1(_x, &raw const s3)
+            let _x: *const S = &s1;
+            operator_ne_1(_x, &s3)
         })
     );
     assert!(
         !({
-            let _x: *const S = &raw const s1;
-            operator_eq_0(_x, &raw const s3)
+            let _x: *const S = &s1;
+            operator_eq_0(_x, &s3)
         })
     );
     assert!(
         ({
-            let _x: *const S = &raw const s1;
-            operator_lt_2(_x, &raw const s3)
+            let _x: *const S = &s1;
+            operator_lt_2(_x, &s3)
         })
     );
     assert!(
         !({
-            let _x: *const S = &raw const s3;
-            operator_lt_2(_x, &raw const s1)
+            let _x: *const S = &s3;
+            operator_lt_2(_x, &s1)
         })
     );
-    assert!(((compare_3(&raw const s1, &raw const s3,)) == (-1_i32)));
-    assert!(((compare_3(&raw const s3, &raw const s1,)) == (1)));
-    assert!(((compare_3(&raw const s1, &raw const s2,)) == (0)));
+    assert!(((compare_3(&s1, &s3,)) == (-1_i32)));
+    assert!(((compare_3(&s3, &s1,)) == (1)));
+    assert!(((compare_3(&s1, &s2,)) == (0)));
     return 0;
 }
 pub unsafe fn operator_eq_0(x: *const S, y: *const S) -> bool {

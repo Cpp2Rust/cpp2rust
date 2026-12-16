@@ -15,7 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut list: *mut libc::ifaddrs = std::ptr::null_mut();
-    assert!(((libc::getifaddrs((&raw mut list as *mut *mut libc::ifaddrs))) == (0)));
+    assert!(((libc::getifaddrs((&mut list as *mut *mut libc::ifaddrs))) == (0)));
     assert!((!((list).is_null())));
     let mut found_loopback: i32 = 0;
     let mut ifa: *mut libc::ifaddrs = std::ptr::null_mut();
@@ -33,7 +33,7 @@ unsafe fn main_0() -> i32 {
             let mut lo_be: [u8; 4] = [127_u8, 0_u8, 0_u8, 1_u8];
             if (({
                 let sa = core::slice::from_raw_parts(
-                    ((&raw mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
+                    ((&mut (*sin).sin_addr as *mut ::libc::in_addr) as *const ::libc::c_void)
                         as *const u8,
                     4_usize,
                 );
@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
                 assert!(
                     (({
                         let sa = core::slice::from_raw_parts(
-                            ((&raw mut (*mask).sin_addr as *mut ::libc::in_addr)
+                            ((&mut (*mask).sin_addr as *mut ::libc::in_addr)
                                 as *const ::libc::c_void) as *const u8,
                             4_usize,
                         );

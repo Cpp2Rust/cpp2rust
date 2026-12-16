@@ -25,7 +25,7 @@ unsafe fn main_0() -> i32 {
     let mut base: i32 = 10;
     let mut add_base: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let base: *mut i32 = &raw mut base;
+            let base: *mut i32 = &mut base;
         },
         |mut x: i32| -> i32 {
             return ((x) + (*base));
@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
     let mut s: S = S { x: 1, y: 2 };
     let mut sum: FnPtr<fn() -> i32> = lambda!(
         {
-            let s: *mut S = &raw mut s;
+            let s: *mut S = &mut s;
         },
         || -> i32 {
             return (((*s).x) + ((*s).y));
@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     let mut bump: FnPtr<fn()> = lambda!(
         {
-            let counter: *mut i32 = &raw mut counter;
+            let counter: *mut i32 = &mut counter;
         },
         || {
             (*counter).postfix_inc();
@@ -61,7 +61,7 @@ unsafe fn main_0() -> i32 {
     let mut arr: [u16; 4] = [3_u16, 1_u16, 2_u16, 0_u16];
     let mut swap: FnPtr<fn(usize, usize)> = lambda!(
         {
-            let arr: *mut [u16; 4] = &raw mut arr;
+            let arr: *mut [u16; 4] = &mut arr;
         },
         |mut i: usize, mut j: usize| {
             let mut t: u16 = (*arr)[(j)];
@@ -75,7 +75,7 @@ unsafe fn main_0() -> i32 {
     let mut total: i32 = 0;
     let mut add: FnPtr<fn(i32)> = lambda!(
         {
-            let t: *mut i32 = &raw mut total;
+            let t: *mut i32 = &mut total;
         },
         |mut x: i32| {
             (*t) += x;
@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
     assert!(((total) == (5)));
     let mut set_y: FnPtr<fn(i32)> = lambda!(
         {
-            let y: *mut i32 = &raw mut s.y;
+            let y: *mut i32 = &mut s.y;
         },
         |mut v: i32| {
             (*y) = v;

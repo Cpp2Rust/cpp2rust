@@ -137,9 +137,9 @@ unsafe fn main_0() -> i32 {
         let __range = 2_usize
             ..::std::cmp::min(
                 2_usize + 5_usize,
-                (*(&raw mut s2 as *const Vec<libc::c_char>)).len() - 1,
+                (*(&mut s2 as *const Vec<libc::c_char>)).len() - 1,
             );
-        let mut __tmp1 = (&*(&raw mut s2 as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (&*(&mut s2 as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -169,9 +169,9 @@ unsafe fn main_0() -> i32 {
                         Some(idx) => idx,
                         None => usize::MAX,
                     },
-                (*(&raw mut s1 as *const Vec<libc::c_char>)).len() - 1,
+                (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
             );
-        let mut __tmp1 = (&*(&raw mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -316,9 +316,9 @@ unsafe fn main_0() -> i32 {
         let __range = 5_usize
             ..::std::cmp::min(
                 5_usize + 3_usize,
-                (*(&raw mut result as *const Vec<libc::c_char>)).len() - 1,
+                (*(&mut result as *const Vec<libc::c_char>)).len() - 1,
             );
-        let mut __tmp1 = (&*(&raw mut result as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (&*(&mut result as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -333,9 +333,9 @@ unsafe fn main_0() -> i32 {
         let __range = 0_usize
             ..::std::cmp::min(
                 0_usize + 5_usize,
-                (*(&raw mut result as *const Vec<libc::c_char>)).len() - 1,
+                (*(&mut result as *const Vec<libc::c_char>)).len() - 1,
             );
-        let mut __tmp1 = (&*(&raw mut result as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (&*(&mut result as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -352,9 +352,9 @@ unsafe fn main_0() -> i32 {
         let __range = 0_usize
             ..::std::cmp::min(
                 0_usize + 15_usize,
-                (*(&raw mut result as *const Vec<libc::c_char>)).len() - 1,
+                (*(&mut result as *const Vec<libc::c_char>)).len() - 1,
             );
-        let mut __tmp1 = (&*(&raw mut result as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (&*(&mut result as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -469,7 +469,7 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(__p)
     });
     let mut output_data: *mut u8 =
-        ((&raw mut string_to_cast[(0_usize)] as *mut libc::c_char) as *mut libc::c_char as *mut u8);
+        ((&mut string_to_cast[(0_usize)] as *mut libc::c_char) as *mut libc::c_char as *mut u8);
     assert!((((*output_data) as i32) == (('c' as libc::c_char) as i32)));
     assert!((((*output_data.offset((1) as isize)) as i32) == (('a' as libc::c_char) as i32)));
     assert!((((*output_data.offset((2) as isize)) as i32) == (('s' as libc::c_char) as i32)));
@@ -484,9 +484,9 @@ unsafe fn main_0() -> i32 {
         let __range = __tmp_0
             ..::std::cmp::min(
                 __tmp_0 + 2_usize,
-                (*(&raw mut s1 as *const Vec<libc::c_char>)).len() - 1,
+                (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
             );
-        let mut __tmp1 = (&*(&raw mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -503,9 +503,9 @@ unsafe fn main_0() -> i32 {
             let __range = 1_usize
                 ..::std::cmp::min(
                     1_usize + substr_count.postfix_inc(),
-                    (*(&raw mut s1 as *const Vec<libc::c_char>)).len() - 1,
+                    (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
                 );
-            let mut __tmp1 = (&*(&raw mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
+            let mut __tmp1 = (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
             __tmp1.push(0);
             __tmp1
         };
@@ -521,7 +521,7 @@ unsafe fn main_0() -> i32 {
         {
             once = match ((temporary!(
                 __tmp_2,
-                counted_string_0(&raw mut __tmp_2, &raw mut receiver_calls,)
+                counted_string_0(&raw mut __tmp_2, &mut receiver_calls,)
             ) as *const Vec<libc::c_char>),)
             {
                 (__tmp_1,) => {
@@ -550,14 +550,14 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_target =
         std::mem::DropGuard::new(&raw mut target, |__p| unsafe { Destructible::destroy(__p) });
-    match ((counted_ref_1(&raw mut target, &raw mut ref_calls) as *mut Vec<libc::c_char>),) {
+    match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
         (__tmp_3,) => {
             (*__tmp_3).pop();
             (*__tmp_3).resize((1_usize) as usize, 0);
             (*__tmp_3).push(0)
         }
     };
-    (*match ((counted_ref_1(&raw mut target, &raw mut ref_calls) as *mut Vec<libc::c_char>),) {
+    (*match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
         (__tmp_4,) => {
             if 0_usize >= (*__tmp_4).len() - 1 {
                 panic!("out of bounds access")
@@ -593,7 +593,7 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(__p)
     });
     let mut target_index: i32 = 0;
-    match ((&raw mut targets[(target_index.postfix_inc()) as usize] as *mut Vec<libc::c_char>),) {
+    match ((&mut targets[(target_index.postfix_inc()) as usize] as *mut Vec<libc::c_char>),) {
         (__tmp_6,) => {
             (*__tmp_6).pop();
             (*__tmp_6).resize((1_usize) as usize, 0);
@@ -673,7 +673,7 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_self_ =
         std::mem::DropGuard::new(&raw mut self_, |__p| unsafe { Destructible::destroy(__p) });
-    let mut self_ptr: *mut Vec<libc::c_char> = (&raw mut self_ as *mut Vec<libc::c_char>);
+    let mut self_ptr: *mut Vec<libc::c_char> = (&mut self_ as *mut Vec<libc::c_char>);
     {
         self_.splice(
             self_.len() - 1..self_.len() - 1,

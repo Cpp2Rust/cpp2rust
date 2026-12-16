@@ -29,11 +29,11 @@ unsafe fn main_0() -> i32 {
     object!(__decomp_2, ((i32, i32)), |__decomp_2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_2)).0,
-            (&raw const (*&raw mut p).0).bind_lvalue_const(),
+            (&raw const (*&mut p).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_2)).1,
-            (&raw const (*&raw mut p).1).bind_lvalue_const(),
+            (&raw const (*&mut p).1).bind_lvalue_const(),
         );
     });
     let a: *mut i32 = &mut *__decomp_2.get_mut::<0>();
@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*a) == (10)));
     assert!(((*b) == (2)));
     assert!(((p.0) == (1)));
-    let __decomp_3: *mut (i32, i32) = &raw mut p;
+    let __decomp_3: *mut (i32, i32) = &mut p;
     let x: *mut i32 = &mut *(*__decomp_3).get_mut::<0>();
     let y: *mut i32 = &mut *(*__decomp_3).get_mut::<1>();
     (*x) = 3;

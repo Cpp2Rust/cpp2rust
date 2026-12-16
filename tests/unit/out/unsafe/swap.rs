@@ -31,11 +31,11 @@ unsafe fn main_0() -> i32 {
     let mut a: i32 = 1;
     let mut b: i32 = 2;
     let mut c: i32 = identity_0(local);
-    let mut p: *mut i32 = (&raw mut a as *mut i32);
-    p = (&raw mut (b) as *mut i32);
-    p = (&raw mut a as *mut i32);
-    swap_by_ptr_1(p, (&raw mut b as *mut i32));
-    swap_by_ref_2(&raw mut a, &raw mut c);
+    let mut p: *mut i32 = (&mut a as *mut i32);
+    p = (&mut (b) as *mut i32);
+    p = (&mut a as *mut i32);
+    swap_by_ptr_1(p, (&mut b as *mut i32));
+    swap_by_ref_2(&mut a, &mut c);
     assert!(((c) == (2)));
     return 0;
 }

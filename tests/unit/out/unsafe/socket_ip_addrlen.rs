@@ -18,8 +18,8 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::getsockname(
             receiver,
-            ((&raw mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((len) == (expected)));
@@ -27,8 +27,8 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::getsockname(
             receiver,
-            ((&raw mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((len) == (expected)));
@@ -37,15 +37,15 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::getsockname(
             receiver,
-            ((&raw mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((len) == (expected)));
     assert!(
         ((libc::connect(
             sender,
-            ((&raw mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
+            ((&mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr).cast_const(),
             len
         )) == (0))
     );
@@ -54,8 +54,8 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::getpeername(
             sender,
-            ((&raw mut peer as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut peer as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((len) == (expected)));
@@ -63,13 +63,11 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
         (({
             let mut __tmp_0 = { (expected as usize) };
             let sa = core::slice::from_raw_parts(
-                ((&raw mut local as *mut libc::sockaddr_storage) as *const ::libc::c_void)
-                    as *const u8,
+                ((&mut local as *mut libc::sockaddr_storage) as *const ::libc::c_void) as *const u8,
                 __tmp_0,
             );
             let sb = core::slice::from_raw_parts(
-                ((&raw mut peer as *mut libc::sockaddr_storage) as *const ::libc::c_void)
-                    as *const u8,
+                ((&mut peer as *mut libc::sockaddr_storage) as *const ::libc::c_void) as *const u8,
                 __tmp_0,
             );
             let mut diff = 0_i32;
@@ -87,7 +85,7 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::send(
             sender,
-            ((&raw mut sent as *mut libc::c_char) as *const ::libc::c_void),
+            ((&mut sent as *mut libc::c_char) as *const ::libc::c_void),
             1_usize,
             0
         )) == (1_isize))
@@ -97,11 +95,11 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::recvfrom(
             receiver,
-            ((&raw mut received as *mut libc::c_char) as *mut ::libc::c_void),
+            ((&mut received as *mut libc::c_char) as *mut ::libc::c_void),
             1_usize,
             0,
-            ((&raw mut from as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut from as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (1_isize))
     );
     assert!(((len) == (expected)));
@@ -110,8 +108,8 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::getsockname(
             sender,
-            ((&raw mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut local as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((len) == (expected)));
@@ -119,13 +117,11 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
         (({
             let mut __tmp_1 = { (expected as usize) };
             let sa = core::slice::from_raw_parts(
-                ((&raw mut local as *mut libc::sockaddr_storage) as *const ::libc::c_void)
-                    as *const u8,
+                ((&mut local as *mut libc::sockaddr_storage) as *const ::libc::c_void) as *const u8,
                 __tmp_1,
             );
             let sb = core::slice::from_raw_parts(
-                ((&raw mut from as *mut libc::sockaddr_storage) as *const ::libc::c_void)
-                    as *const u8,
+                ((&mut from as *mut libc::sockaddr_storage) as *const ::libc::c_void) as *const u8,
                 __tmp_1,
             );
             let mut diff = 0_i32;
@@ -142,7 +138,7 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::send(
             sender,
-            ((&raw mut sent as *mut libc::c_char) as *const ::libc::c_void),
+            ((&mut sent as *mut libc::c_char) as *const ::libc::c_void),
             1_usize,
             0
         )) == (1_isize))
@@ -150,7 +146,7 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::recvfrom(
             receiver,
-            ((&raw mut received as *mut libc::c_char) as *mut ::libc::c_void),
+            ((&mut received as *mut libc::c_char) as *mut ::libc::c_void),
             1_usize,
             0,
             std::ptr::null_mut(),
@@ -163,7 +159,7 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::send(
             sender,
-            ((&raw mut sent as *mut libc::c_char) as *const ::libc::c_void),
+            ((&mut sent as *mut libc::c_char) as *const ::libc::c_void),
             1_usize,
             0
         )) == (1_isize))
@@ -171,11 +167,11 @@ pub unsafe fn check_name_0(mut addr: *mut libc::sockaddr, mut expected: libc::so
     assert!(
         ((libc::recvfrom(
             receiver,
-            ((&raw mut received as *mut libc::c_char) as *mut ::libc::c_void),
+            ((&mut received as *mut libc::c_char) as *mut ::libc::c_void),
             1_usize,
             0,
             std::ptr::null_mut(),
-            (&raw mut len as *mut libc::socklen_t)
+            (&mut len as *mut libc::socklen_t)
         )) == (1_isize))
     );
     assert!(((len) == (77 as libc::socklen_t)));
@@ -192,7 +188,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut in_: ::libc::sockaddr_in = std::mem::zeroed();
     {
-        let mut __tmp_2 = { ((&raw mut in_ as *mut ::libc::sockaddr_in) as *mut ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut in_ as *mut ::libc::sockaddr_in) as *mut ::libc::c_void) };
         let byte_0 = __tmp_2 as *mut u8;
         for offset in 0..::std::mem::size_of::<::libc::sockaddr_in>() {
             *byte_0.offset(offset as isize) = 0 as u8;
@@ -203,7 +199,7 @@ unsafe fn main_0() -> i32 {
     in_.sin_addr.s_addr = ((u32::to_be(2130706433_u32)) as ::libc::in_addr_t);
     ({
         let _addr: *mut libc::sockaddr =
-            ((&raw mut in_ as *mut ::libc::sockaddr_in) as *mut libc::sockaddr);
+            ((&mut in_ as *mut ::libc::sockaddr_in) as *mut libc::sockaddr);
         let _expected: libc::socklen_t =
             (::std::mem::size_of::<::libc::sockaddr_in>() as libc::socklen_t);
         check_name_0(_addr, _expected)
@@ -216,8 +212,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((libc::getsockname(
             fd,
-            ((&raw mut in6 as *mut ::libc::sockaddr_in6) as *mut libc::sockaddr),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut in6 as *mut ::libc::sockaddr_in6) as *mut libc::sockaddr),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((len as usize) == (::std::mem::size_of::<::libc::sockaddr_in6>())));

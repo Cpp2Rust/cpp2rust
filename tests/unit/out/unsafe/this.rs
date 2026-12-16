@@ -40,14 +40,14 @@ impl S {
         }
     }
     pub unsafe fn returns_this_reference(this: *mut Self) -> *mut S {
-        return &raw mut (*this);
+        return &mut (*this);
     }
     pub unsafe fn returns_this_pointer(this: *mut Self) -> *mut S {
         return this;
     }
     pub unsafe fn inc(this: *mut Self) -> *mut S {
         (*this).a_.postfix_inc();
-        return &raw mut (*this);
+        return &mut (*this);
     }
     pub unsafe fn set_from_this(this: *mut Self) {
         (*this).a_ = (((*this).a_) + (1));
@@ -65,7 +65,7 @@ impl S {
         bump_0(this);
     }
     pub unsafe fn cref(this: *const Self) -> *const S {
-        return &raw const (*this);
+        return &(*this);
     }
     pub unsafe fn is(this: *const Self, mut o: *const S) -> bool {
         return ((o) == (this));
@@ -139,7 +139,7 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (7)));
     assert!(((S::twice(&raw mut s,)) == (14)));
     S::link(&raw mut s);
-    assert!(((s.self__) == (&raw mut s as *mut S)));
+    assert!(((s.self__) == (&mut s as *mut S)));
     (*s.self__).a_.postfix_inc();
     assert!(((s.a_) == (8)));
     S::bump_me(&raw mut s);
@@ -151,11 +151,11 @@ unsafe fn main_0() -> i32 {
     object!(t, S::constructor_1(0));
     assert!(
         ({
-            let _o: *const S = (&raw mut s as *mut S).cast_const();
+            let _o: *const S = (&mut s as *mut S).cast_const();
             S::is(&raw const s, _o)
         })
     );
-    assert!(!(S::is(&raw const s, (&raw mut t as *mut S).cast_const(),)));
+    assert!(!(S::is(&raw const s, (&mut t as *mut S).cast_const(),)));
     let mut p: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
         S::constructor_1(__p, 1);
@@ -181,28 +181,26 @@ unsafe fn main_0() -> i32 {
     assert!((s.self__).is_null());
     assert!(
         ((({
-            let _other: *mut S = (&raw mut s as *mut S);
+            let _other: *mut S = (&mut s as *mut S);
             S::copy_if_different(&raw mut s, _other)
         }) as i32)
             == (false as i32))
     );
     assert!(
         ((({
-            let _other: *const S = (&raw mut s as *mut S).cast_const();
+            let _other: *const S = (&mut s as *mut S).cast_const();
             S::copy_if_different_const(&raw mut s, _other)
         }) as i32)
             == (false as i32))
     );
     object!(other, S::constructor_1(22));
-    assert!(
-        ((S::copy_if_different(&raw mut s, (&raw mut other as *mut S),) as i32) == (true as i32))
-    );
+    assert!(((S::copy_if_different(&raw mut s, (&mut other as *mut S),) as i32) == (true as i32)));
     assert!(((s.a_) == (other.a_)));
     assert!(((s.self__) == (other.self__)));
-    object!(u, S::constructor_2(1, (&raw mut s as *mut S)));
-    assert!(((u.self__) == (&raw mut s as *mut S)));
+    object!(u, S::constructor_2(1, (&mut s as *mut S)));
+    assert!(((u.self__) == (&mut s as *mut S)));
     object!(s_const, S::constructor_1(100));
-    object!(u1, S::constructor_3(1, (&raw const s_const as *const S)));
+    object!(u1, S::constructor_3(1, (&s_const as *const S)));
     assert!((u1.self__).is_null());
     return 0;
 }

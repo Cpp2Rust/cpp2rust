@@ -38,39 +38,38 @@ pub unsafe fn test_0() {
             third: 6,
         };
     assert!(
-        ((*(&raw mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
+        ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
             .wrapping_byte_offset((members[(0) as usize]).offset())
             .cast::<i32>())
             == (6))
     );
     assert!(
-        ((*(&raw mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
+        ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
             .wrapping_byte_offset((members[(1) as usize]).offset())
             .cast::<i32>())
             == (4))
     );
     assert!(
-        ((*(&raw mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
+        ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
             .wrapping_byte_offset((members[(2) as usize]).offset())
             .cast::<i32>())
             == (5))
     );
     let mut element: *mut DataMemberPointer = members.as_mut_ptr();
     assert!(
-        ((element.offset((1) as isize))
-            == (&raw mut members[(1) as usize] as *mut DataMemberPointer))
+        ((element.offset((1) as isize)) == (&mut members[(1) as usize] as *mut DataMemberPointer))
     );
     assert!(
-        ((*(&raw mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
+        ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
             .wrapping_byte_offset((*element.offset((1) as isize)).offset())
             .cast::<i32>())
             == (4))
     );
     element.prefix_inc();
     element.prefix_inc();
-    assert!(((element) == (&raw mut members[(2) as usize] as *mut DataMemberPointer)));
+    assert!(((element) == (&mut members[(2) as usize] as *mut DataMemberPointer)));
     assert!(
-        ((*(&raw mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
+        ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
             .wrapping_byte_offset((*element).offset())
             .cast::<i32>())
             == (5))
@@ -80,7 +79,7 @@ pub unsafe fn test_0() {
         third
     ) as isize);
     assert!(
-        ((*(&raw mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
+        ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
             .wrapping_byte_offset((*element).offset())
             .cast::<i32>())
             == (6))

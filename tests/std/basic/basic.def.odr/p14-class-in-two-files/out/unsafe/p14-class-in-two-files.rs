@@ -100,7 +100,7 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
 pub struct HasInlineMembers {}
 impl HasInlineMembers {
     pub unsafe fn instance() -> *mut LifetimeTracked {
-        return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut local_6));
+        return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut local_6));
     }
 }
 static mut local_6: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {

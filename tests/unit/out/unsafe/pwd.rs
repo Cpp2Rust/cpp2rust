@@ -31,13 +31,13 @@ pub unsafe fn test_getpwuid_r_2() {
     assert!(
         ((libc::getpwuid_r(
             libc::geteuid(),
-            (&raw mut pw as *mut ::libc::passwd),
+            (&mut pw as *mut ::libc::passwd),
             buf.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 4096]>(),
-            (&raw mut result as *mut *mut ::libc::passwd)
+            (&mut result as *mut *mut ::libc::passwd)
         )) == (0))
     );
-    assert!(((result) == (&raw mut pw as *mut ::libc::passwd)));
+    assert!(((result) == (&mut pw as *mut ::libc::passwd)));
     assert!(((pw.pw_uid) == (libc::geteuid())));
     assert!(((libc::strlen((pw.pw_name).cast_const())) > (0_usize)));
     let mut pw2: *mut ::libc::passwd = libc::getpwuid(libc::geteuid());
@@ -55,10 +55,10 @@ pub unsafe fn test_getpwuid_r_erange_3() {
     assert!(
         ((libc::getpwuid_r(
             libc::geteuid(),
-            (&raw mut pw as *mut ::libc::passwd),
+            (&mut pw as *mut ::libc::passwd),
             tiny.as_mut_ptr(),
             ::std::mem::size_of::<[libc::c_char; 1]>(),
-            (&raw mut result as *mut *mut ::libc::passwd)
+            (&mut result as *mut *mut ::libc::passwd)
         )) == (libc::ERANGE))
     );
     assert!(((result).is_null()));

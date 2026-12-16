@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
             s,
             libc::SOL_SOCKET,
             libc::SO_KEEPALIVE,
-            ((&raw mut on as *mut i32) as *const ::libc::c_void),
+            ((&mut on as *mut i32) as *const ::libc::c_void),
             (::std::mem::size_of::<i32>() as libc::socklen_t)
         )) == (0))
     );
@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
             s,
             libc::IPPROTO_TCP,
             libc::TCP_NODELAY,
-            ((&raw mut on as *mut i32) as *const ::libc::c_void),
+            ((&mut on as *mut i32) as *const ::libc::c_void),
             (::std::mem::size_of::<i32>() as libc::socklen_t)
         )) == (0))
     );
@@ -42,8 +42,8 @@ unsafe fn main_0() -> i32 {
             s,
             libc::SOL_SOCKET,
             libc::SO_ERROR,
-            ((&raw mut err as *mut i32) as *mut ::libc::c_void),
-            (&raw mut len as *mut libc::socklen_t)
+            ((&mut err as *mut i32) as *mut ::libc::c_void),
+            (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
     assert!(((err) == (0)));

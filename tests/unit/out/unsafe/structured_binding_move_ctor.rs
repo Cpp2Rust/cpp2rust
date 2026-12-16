@@ -54,11 +54,11 @@ impl Holder {
         {
             MoveConstructible::move_constructor(
                 (&raw mut (*__return).xs),
-                (&raw mut (*this).xs).bind_rvalue(),
+                (&mut (*this).xs).bind_rvalue(),
             );
             MoveConstructible::move_constructor(
                 (&raw mut (*__return).ys),
-                (&raw mut (*this).ys).bind_rvalue(),
+                (&mut (*this).ys).bind_rvalue(),
             );
         };
         return;
@@ -76,10 +76,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(m, Movable::constructor_1(3, 4));
-    object!(
-        __decomp_2,
-        Movable::constructor_3(RvalueRef::bind(&raw mut m))
-    );
+    object!(__decomp_2, Movable::constructor_3(RvalueRef::bind(&mut m)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(((__decomp_2.x) == (3)));
@@ -105,12 +102,12 @@ unsafe fn main_0() -> i32 {
     object!(__decomp_3, (Holder), |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,
     ));
-    assert!(((CxxVector::size((&raw mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
-    assert!(((CxxVector::size((&raw mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
-    assert!(((*CxxVector::element((&raw mut __decomp_3.xs).bind_lvalue(), 2_usize)) == (3)));
-    assert!(((*CxxVector::element((&raw mut __decomp_3.ys).bind_lvalue(), 0_usize)) == (4)));
-    assert!(CxxVector::empty((&raw mut h.xs).bind_lvalue_const()));
-    assert!(CxxVector::empty((&raw mut h.ys).bind_lvalue_const()));
+    assert!(((CxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
+    assert!(((*CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), 2_usize)) == (3)));
+    assert!(((*CxxVector::element((&mut __decomp_3.ys).bind_lvalue(), 0_usize)) == (4)));
+    assert!(CxxVector::empty((&mut h.xs).bind_lvalue_const()));
+    assert!(CxxVector::empty((&mut h.ys).bind_lvalue_const()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

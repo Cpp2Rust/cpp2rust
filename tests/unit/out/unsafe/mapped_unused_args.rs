@@ -20,7 +20,7 @@ pub static mut global_array_3: std::cell::LazyCell<[i32; 1]> =
     std::cell::LazyCell::new(|| unsafe { std::array::from_fn::<_, 1, _>(|_| 0_i32) });
 pub unsafe fn global_pick_4() -> *mut [i32; 1] {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_2)).prefix_inc();
-    return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_3));
+    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_3));
 }
 pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     match ((global_pick_4() as *const [i32; 1]),) {
@@ -54,8 +54,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut a: [i32; 1] = std::array::from_fn::<_, 1, _>(|_| 0_i32);
     let mut calls: i32 = 0;
-    let mut n: usize = match ((pick_1(&raw mut a, (&raw mut calls as *mut i32)) as *const [i32; 1]),)
-    {
+    let mut n: usize = match ((pick_1(&mut a, (&mut calls as *mut i32)) as *const [i32; 1]),) {
         (__tmp_1,) => 1,
     };
     libc::printf(
@@ -65,8 +64,8 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     let mut result: i64 = {
-        let mut __tmp_2 = { (bump_0((&raw mut calls as *mut i32), 1) as i64) };
-        let mut __tmp_3 = { (bump_0((&raw mut calls as *mut i32), 2) as i64) };
+        let mut __tmp_2 = { (bump_0((&mut calls as *mut i32), 1) as i64) };
+        let mut __tmp_3 = { (bump_0((&mut calls as *mut i32), 2) as i64) };
         __tmp_2
     };
     libc::printf(
@@ -79,7 +78,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_5: [i32; 3] = ZeroInitialization::zero_init());
         n = match ((temporary!(
             __tmp_5,
-            make_array_6(&raw mut __tmp_5, (&raw mut calls as *mut i32),)
+            make_array_6(&raw mut __tmp_5, (&mut calls as *mut i32),)
         ) as *const [i32; 3]),)
         {
             (__tmp_4,) => 3,
@@ -92,7 +91,7 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     let mut nan: f32 = {
-        let mut __tmp_6 = { tag_7((&raw mut calls as *mut i32)) };
+        let mut __tmp_6 = { tag_7((&mut calls as *mut i32)) };
         f32::NAN
     };
     libc::printf(
@@ -102,8 +101,8 @@ unsafe fn main_0() -> i32 {
     );
     calls = 2;
     result = {
-        let mut __tmp_7 = { (read_calls_8((&raw mut calls as *mut i32)) as i64) };
-        let mut __tmp_8 = { (bump_0((&raw mut calls as *mut i32), 2) as i64) };
+        let mut __tmp_7 = { (read_calls_8((&mut calls as *mut i32)) as i64) };
+        let mut __tmp_8 = { (bump_0((&mut calls as *mut i32), 2) as i64) };
         __tmp_7
     };
     libc::printf(

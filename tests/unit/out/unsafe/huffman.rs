@@ -72,7 +72,7 @@ impl MinHeap {
             left: std::ptr::null_mut(),
             right: std::ptr::null_mut(),
         };
-        return (&raw mut (*(*this)
+        return (&mut (*(*this)
             .alloc
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
@@ -124,14 +124,14 @@ impl MinHeap {
         }
         if ((smallest) != (idx)) {
             ({
-                let _a: *mut MinHeapNode = &raw mut (*(*(*this)
+                let _a: *mut MinHeapNode = &mut (*(*(*this)
                     .arr
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| {
                         s.as_ptr() as *mut *mut MinHeapNode
                     })
                     .add((smallest as usize))));
-                let _b: *mut MinHeapNode = &raw mut (*(*(*this)
+                let _b: *mut MinHeapNode = &mut (*(*(*this)
                     .arr
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| {
@@ -414,7 +414,7 @@ pub unsafe fn HuffmanCodes_5(
         std::mem::DropGuard::new(&raw mut out, |__p| unsafe { Destructible::destroy(__p) });
     let mut top: i32 = 0;
     let mut next: i32 = 0;
-    CollectCodes_4(root, &raw mut arr, top, &raw mut out, &raw mut next);
+    CollectCodes_4(root, &mut arr, top, &mut out, &mut next);
     __return.write(out.take());
     return;
 }
@@ -463,10 +463,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     object!(out, (Option<Box<[i32]>>), |out| HuffmanCodes_5(
-        out,
-        &raw mut data,
-        &raw mut freq,
-        size,
+        out, &mut data, &mut freq, size,
     ));
     assert!(
         ((((((*out

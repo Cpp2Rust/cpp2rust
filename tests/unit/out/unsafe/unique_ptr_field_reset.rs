@@ -58,7 +58,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     h.n = 1;
-    let mut hp: *mut Holder = (&raw mut h as *mut Holder);
+    let mut hp: *mut Holder = (&mut h as *mut Holder);
     {
         let mut __tmp_0 = { (Box::leak(Box::new(Data { v: 3 })) as *mut Data) };
         (*hp).data = if __tmp_0.is_null() {
@@ -98,7 +98,7 @@ unsafe fn main_0() -> i32 {
         .v) == (5))
     );
     match (
-        (&raw mut (*pick_holder_1(hp)).data as *mut Option<Box<Data>>),
+        (&mut (*pick_holder_1(hp)).data as *mut Option<Box<Data>>),
         { make_data_2(6) },
     ) {
         (__tmp_1, mut __tmp_2) => {

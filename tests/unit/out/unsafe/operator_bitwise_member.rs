@@ -79,9 +79,9 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 12_u32 };
     let mut b: S = S { v: 10_u32 };
     assert!((((S::operator_bitnot(&raw const a,)).v) == (!12_u32)));
-    assert!((((S::operator_bitand(&raw const a, &raw const b,)).v) == (8_u32)));
-    assert!((((S::operator_bitor(&raw const a, &raw const b,)).v) == (14_u32)));
-    assert!((((S::operator_bitxor(&raw const a, &raw const b,)).v) == (6_u32)));
+    assert!((((S::operator_bitand(&raw const a, &b,)).v) == (8_u32)));
+    assert!((((S::operator_bitor(&raw const a, &b,)).v) == (14_u32)));
+    assert!((((S::operator_bitxor(&raw const a, &b,)).v) == (6_u32)));
     assert!((((S::operator_shl(&raw const a, 2,)).v) == (48_u32)));
     assert!((((S::operator_shr(&raw const a, 2,)).v) == (3_u32)));
     return 0;

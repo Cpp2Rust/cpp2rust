@@ -39,11 +39,8 @@ pub unsafe fn f1_0(
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut i32 {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -89,11 +86,8 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
                 __first.bind_lvalue_const(),
             );
             let __at = |__i: isize| -> *mut i32 {
-                Subscripting::subscripting(
-                    __first.bind_lvalue_const(),
-                    (&raw const __i).bind_lvalue_const(),
-                )
-                .as_ptr()
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
@@ -141,15 +135,15 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_4,
-                (&raw mut __tmp_4).write(CxxVector::begin((&raw mut v).bind_lvalue()))
+                (&raw mut __tmp_4).write(CxxVector::begin((&mut v).bind_lvalue()))
             );
             temporary!(
                 __tmp_5,
-                (&raw mut __tmp_5).write(CxxVector::end((&raw mut v).bind_lvalue()))
+                (&raw mut __tmp_5).write(CxxVector::end((&mut v).bind_lvalue()))
             );
             f1_0(
-                ParameterObject::bind(&raw mut __tmp_4),
-                ParameterObject::bind(&raw mut __tmp_5),
+                ParameterObject::bind(&mut __tmp_4),
+                ParameterObject::bind(&mut __tmp_5),
             )
         })
     };

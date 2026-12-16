@@ -159,10 +159,10 @@ unsafe fn main_0() -> i32 {
             let _p2: i32 = n;
             matmul_1(
                 m3,
-                ParameterObject::bind(&raw mut __tmp_3),
+                ParameterObject::bind(&mut __tmp_3),
                 _n1,
                 _p1,
-                ParameterObject::bind(&raw mut __tmp_4),
+                ParameterObject::bind(&mut __tmp_4),
                 _n2,
                 _p2,
             )

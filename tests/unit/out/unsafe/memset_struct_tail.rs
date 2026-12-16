@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
     };
     (*p).keep = 7;
     {
-        let mut __tmp_1 = { ((&raw mut (*p).a as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_1 = { ((&mut (*p).a as *mut i32) as *mut ::libc::c_void) };
         let byte_0 = __tmp_1 as *mut u8;
         for offset in 0..(::std::mem::size_of::<S>() as usize)
             .wrapping_sub((::std::mem::offset_of!(S, a) as usize))
@@ -54,7 +54,7 @@ unsafe fn main_0() -> i32 {
     (*p).c[(0) as usize] = (('x' as i32) as libc::c_char);
     (*p).last = 3;
     {
-        let mut __tmp_2 = { ((&raw mut (*p).b as *mut i64) as *mut ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut (*p).b as *mut i64) as *mut ::libc::c_void) };
         let byte_0 = __tmp_2 as *mut u8;
         for offset in 0..(::std::mem::offset_of!(S, last) as usize)
             .wrapping_sub((::std::mem::offset_of!(S, b) as usize))

@@ -33,11 +33,11 @@ unsafe fn main_0() -> i32 {
         __tmp_0
     };
     (*s).after = 2;
-    (*((&raw mut (*s).mask as *mut [u8; 4]) as *mut u8)) = 7_u8;
+    (*((&mut (*s).mask as *mut [u8; 4]) as *mut u8)) = 7_u8;
     let mut out: [u8; 4] = [0_u8; 4];
     {
         let mut __tmp_1 = { (out.as_mut_ptr() as *mut ::libc::c_void) };
-        let mut __tmp_2 = { ((&raw mut (*s).mask as *mut [u8; 4]) as *const ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut (*s).mask as *mut [u8; 4]) as *const ::libc::c_void) };
         if ::std::mem::size_of::<[u8; 4]>() != 0 {
             ::std::ptr::copy_nonoverlapping(__tmp_2, __tmp_1, ::std::mem::size_of::<[u8; 4]>())
         }

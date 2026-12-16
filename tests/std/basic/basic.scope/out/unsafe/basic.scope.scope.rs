@@ -189,7 +189,7 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
 pub unsafe fn test_12() {
     let mut object: p3_2_const_qualified_member_is_distinct_HasConstOverload =
         <p3_2_const_qualified_member_is_distinct_HasConstOverload>::default();
-    let view: *const p3_2_const_qualified_member_is_distinct_HasConstOverload = &raw const object;
+    let view: *const p3_2_const_qualified_member_is_distinct_HasConstOverload = &object;
     assert!(
         ((p3_2_const_qualified_member_is_distinct_HasConstOverload::get_1(&raw mut object,))
             == (1))
@@ -245,7 +245,7 @@ pub unsafe fn test_15() {
         <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default();
     assert!(
         ((p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
-            &raw mut object,
+            &mut object,
             1,
         )) == (11))
     );
@@ -345,7 +345,7 @@ pub unsafe fn test_19() {
     let mut object: p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
         <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::default();
     let view: *const p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
-        &raw const object;
+        &object;
     assert!(
         ((p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload::get_1_int(
             &raw mut object,
@@ -515,7 +515,7 @@ pub unsafe fn test_45() {
     assert!(((describe_43(amount,)) == (13)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_41)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_42)) == (0)));
-    assert!(((describe_44((&raw mut amount as *mut i32),)) == (23)));
+    assert!(((describe_44((&mut amount as *mut i32),)) == (23)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_41)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_42)) == (1)));
 }
@@ -536,7 +536,7 @@ pub unsafe fn test_50() {
     assert!(((describe_48(amount,)) == (13)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_46)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_47)) == (0)));
-    assert!(((describe_49((&raw mut amount as *mut i32),)) == (23)));
+    assert!(((describe_49((&mut amount as *mut i32),)) == (23)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_46)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_47)) == (1)));
 }

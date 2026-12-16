@@ -321,7 +321,7 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     if (!isRead()) {
       Temporary temporary;
       temporary.ref =
-          TemporaryValuePointer(std::format("({})", *inline_value), type);
+          TemporaryPointer(std::format("({})", *inline_value), type, false);
       temporary.expression = temporary.ref;
       borrows_ = outer_borrows;
       return temporary;
@@ -392,13 +392,9 @@ std::string Converter::TemporaryValue(clang::Expr *init,
 }
 
 std::string Converter::TemporaryPointer(std::string_view name, clang::QualType,
-                                        bool) {
-  return std::format("&raw mut {}", name);
-}
-
-std::string Converter::TemporaryValuePointer(std::string_view value,
-                                             clang::QualType) {
-  return std::format("&mut {}", value);
+                                        bool is_static) {
+  return is_static ? std::format("& mut *& raw mut {}", name)
+                   : std::format("& mut {}", name);
 }
 
 std::string Converter::TemporaryReferencePointer(std::string pointer,
@@ -4128,7 +4124,7 @@ void Converter::ConvertDeclRefValue(clang::Expr *expr, clang::ValueDecl *decl) {
   }
 
   if (!type->getAs<clang::ReferenceType>() && isAddrOf()) {
-    StrCat("&raw", type.isConstQualified() ? keyword::kConst : keyword_mut_, str);
+    StrCat(token::kRef, type.isConstQualified() ? "" : keyword_mut_, str);
     MarkFresh();
     return;
   }
@@ -4177,8 +4173,8 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
     // A pointer to the element is a reference to it.
     std::optional<PushExprKind> place;
     if (isAddrOf()) {
-      StrCat("&raw", expr->getType().isConstQualified() ? keyword::kConst
-                                                        : keyword_mut_);
+      StrCat(token::kRef,
+             expr->getType().isConstQualified() ? "" : keyword_mut_);
       place.emplace(*this, ExprKind::LValue);
     }
 
@@ -4313,8 +4309,8 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
     if (is_reference_type || RuleRegistry::ReturnsPointer(ctx_, expr)) {
       MarkNotFresh();
     } else {
-      StrCat("&raw", expr->getType().isConstQualified() ? keyword::kConst
-                                                        : keyword_mut_);
+      StrCat(token::kRef,
+             expr->getType().isConstQualified() ? "" : keyword_mut_);
       MarkFresh();
     }
     StrCat(str);
@@ -5821,7 +5817,10 @@ void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
       Convert(inner);
       return;
     }
-    StrCat("&raw", IsMut(qual_type) ? keyword_mut_ : keyword::kConst);
+    StrCat(token::kRef);
+    if (IsMut(qual_type)) {
+      StrCat(keyword_mut_);
+    }
   }
   PushExprKind push(*this,
                     IsReferenceType(expr) || qual_type->isFunctionPointerType()
@@ -5917,7 +5916,7 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
   }
   std::optional<PushExprKind> place;
   if (isAddrOf()) {
-    StrCat("&raw", type.isConstQualified() ? keyword::kConst : keyword_mut_);
+    StrCat(token::kRef, type.isConstQualified() ? "" : keyword_mut_);
     place.emplace(*this, ExprKind::LValue);
   }
   Convert(base->IgnoreImpCasts());
@@ -6577,7 +6576,11 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
     Convert(expr);
   } else {
     bool is_const = pointer_type->getPointeeType().isConstQualified();
-    StrCat("&raw", is_const ? keyword::kConst : keyword_mut_);
+    if (IsGlobalVar(expr)) {
+      StrCat("&raw", is_const ? keyword::kConst : keyword_mut_);
+    } else {
+      StrCat(token::kRef, is_const ? "" : keyword_mut_);
+    }
     PushExprKind push(*this, ExprKind::LValue);
     Convert(expr);
     ConvertCast(pointer_type);
