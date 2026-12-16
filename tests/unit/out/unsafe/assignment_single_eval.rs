@@ -289,7 +289,7 @@ pub unsafe fn test_comma_3() {
         { 5_u32 },
         &mut (*({
             i.prefix_inc();
-            &mut x
+            &raw mut x
         })),
     ) {
         (__tmp_30, __tmp_31) => {
@@ -305,7 +305,7 @@ pub unsafe fn test_comma_3() {
         { 2_u32 },
         &mut (*({
             i.prefix_inc();
-            &mut x
+            &raw mut x
         })),
     ) {
         (__tmp_32, __tmp_33) => {
@@ -323,7 +323,7 @@ pub unsafe fn test_comma_3() {
         { 99_u32 },
         &mut (*({
             i.prefix_inc();
-            &mut x
+            &raw mut x
         })),
     ) {
         (__tmp_34, __tmp_35) => {
@@ -337,7 +337,7 @@ pub unsafe fn test_comma_3() {
         (result as i32),
         (x as i32),
     );
-    let mut p: *mut u32 = (&mut x as *mut u32);
+    let mut p: *mut u32 = (&raw mut x as *mut u32);
     match (
         { 5_u32 },
         &mut (*({
@@ -398,7 +398,7 @@ pub unsafe fn test_comma_4() {
         { 5 },
         &mut (*({
             i.prefix_inc();
-            &mut x
+            &raw mut x
         })),
     ) {
         (__tmp_42, __tmp_43) => {
@@ -414,7 +414,7 @@ pub unsafe fn test_comma_4() {
         { 2 },
         &mut (*({
             i.prefix_inc();
-            &mut x
+            &raw mut x
         })),
     ) {
         (__tmp_44, __tmp_45) => {
@@ -432,7 +432,7 @@ pub unsafe fn test_comma_4() {
         { 99_i16 },
         &mut (*({
             i.prefix_inc();
-            &mut x
+            &raw mut x
         })),
     ) {
         (__tmp_46, __tmp_47) => {
@@ -446,7 +446,7 @@ pub unsafe fn test_comma_4() {
         (result as i32),
         (x as i32),
     );
-    let mut p: *mut i16 = (&mut x as *mut i16);
+    let mut p: *mut i16 = (&raw mut x as *mut i16);
     match (
         { 5 },
         &mut (*({
@@ -503,7 +503,14 @@ pub unsafe fn test_comma_4() {
 pub unsafe fn test_reference_members_5() {
     let mut index: u32 = 0_u32;
     let mut other: u32 = 77_u32;
-    let mut a: [Slot_6; 2] = [Slot_6 { value: &mut index }, Slot_6 { value: &mut other }];
+    let mut a: [Slot_6; 2] = [
+        Slot_6 {
+            value: &raw mut index,
+        },
+        Slot_6 {
+            value: &raw mut other,
+        },
+    ];
     (*a[(index) as usize].value) = (*a[(index) as usize].value).wrapping_add(1_u32);
     libc::printf(
         c"reference void %d %d\n".as_ptr() as *const libc::c_char,
@@ -581,7 +588,14 @@ pub unsafe fn test_reference_members_5() {
 pub unsafe fn test_reference_members_7() {
     let mut index: i16 = 0_i16;
     let mut other: i16 = 77_i16;
-    let mut a: [Slot_8; 2] = [Slot_8 { value: &mut index }, Slot_8 { value: &mut other }];
+    let mut a: [Slot_8; 2] = [
+        Slot_8 {
+            value: &raw mut index,
+        },
+        Slot_8 {
+            value: &raw mut other,
+        },
+    ];
     (*a[(index) as usize].value) = (((*a[(index) as usize].value) as i32) + 1) as i16;
     libc::printf(
         c"reference void %d %d\n".as_ptr() as *const libc::c_char,
@@ -659,7 +673,14 @@ pub unsafe fn test_reference_members_7() {
 pub unsafe fn test_reference_members_9() {
     let mut index: i32 = 0;
     let mut other: i32 = 77;
-    let mut a: [Slot_10; 2] = [Slot_10 { value: &mut index }, Slot_10 { value: &mut other }];
+    let mut a: [Slot_10; 2] = [
+        Slot_10 {
+            value: &raw mut index,
+        },
+        Slot_10 {
+            value: &raw mut other,
+        },
+    ];
     (*a[(index) as usize].value) += 1;
     libc::printf(
         c"reference void %d %d\n".as_ptr() as *const libc::c_char,
@@ -757,7 +778,7 @@ pub struct Slot_10 {
 }
 pub unsafe fn test_pointer_elements_11() {
     let mut index: i32 = 0;
-    let mut ptrs: [*mut i32; 2] = [(&mut index as *mut i32), (&mut index as *mut i32)];
+    let mut ptrs: [*mut i32; 2] = [(&raw mut index as *mut i32), (&raw mut index as *mut i32)];
     (*ptrs[(index) as usize]) = 1;
     (*ptrs[(index) as usize]) -= 1;
     let mut result: i32 = (match ({ 1 }, &mut (*ptrs[(index) as usize])) {
@@ -771,13 +792,13 @@ pub unsafe fn test_pointer_elements_11() {
         (index),
         (result),
     );
-    let mut self_: *mut i32 = (&mut index as *mut i32);
+    let mut self_: *mut i32 = (&raw mut index as *mut i32);
     (*self_.offset(((index) - (1)) as isize)) = 0;
     (*self_.offset((index) as isize)) += 2;
     let mut holder: Holder_12 = Holder_12 {
-        p: (&mut index as *mut i32),
+        p: (&raw mut index as *mut i32),
     };
-    let mut h: *mut Holder_12 = (&mut holder as *mut Holder_12);
+    let mut h: *mut Holder_12 = (&raw mut holder as *mut Holder_12);
     (*(*h).p.offset(((index) - (2)) as isize)) = 3;
     libc::printf(
         c"pointer offsets %d\n".as_ptr() as *const libc::c_char,
@@ -803,11 +824,12 @@ pub struct Holder_12 {
 pub unsafe fn test_reference_pointer_13() {
     let mut p: *mut Node_14 = std::ptr::null_mut();
     let mut q: *mut Node_14 = std::ptr::null_mut();
-    let mut first: Node_14 = Node_14 { link: &mut p };
-    let mut second: Node_14 = Node_14 { link: &mut q };
-    p = (&mut first as *mut Node_14);
-    q = (&mut first as *mut Node_14);
-    let mut result: *mut Node_14 = (match ({ (&mut second as *mut Node_14) }, &mut (*(*p).link)) {
+    let mut first: Node_14 = Node_14 { link: &raw mut p };
+    let mut second: Node_14 = Node_14 { link: &raw mut q };
+    p = (&raw mut first as *mut Node_14);
+    q = (&raw mut first as *mut Node_14);
+    let mut result: *mut Node_14 = (match ({ (&raw mut second as *mut Node_14) }, &mut (*(*p).link))
+    {
         (__tmp_80, __tmp_81) => {
             (*__tmp_81) = __tmp_80;
             (*__tmp_81).clone()
@@ -815,8 +837,8 @@ pub unsafe fn test_reference_pointer_13() {
     });
     libc::printf(
         c"reference pointer %d %d\n".as_ptr() as *const libc::c_char,
-        (((p) == (&mut second as *mut Node_14)) as i32),
-        (((result) == (&mut second as *mut Node_14)) as i32),
+        (((p) == (&raw mut second as *mut Node_14)) as i32),
+        (((result) == (&raw mut second as *mut Node_14)) as i32),
     );
 }
 #[repr(C)]
@@ -829,7 +851,14 @@ pub struct Node_14 {
 pub unsafe fn test_reference_subfields_15() {
     let mut index: Index_16 = Index_16 { value: 0_u32 };
     let mut other: Index_16 = Index_16 { value: 77_u32 };
-    let mut a: [Slot_17; 2] = [Slot_17 { ref_: &mut index }, Slot_17 { ref_: &mut other }];
+    let mut a: [Slot_17; 2] = [
+        Slot_17 {
+            ref_: &raw mut index,
+        },
+        Slot_17 {
+            ref_: &raw mut other,
+        },
+    ];
     let mut result: u32 = (match ({ 1_u32 }, &mut ((*a[(index.value) as usize].ref_).value)) {
         (__tmp_82, __tmp_83) => {
             (*__tmp_83) = (*__tmp_83).wrapping_add(__tmp_82);
@@ -859,7 +888,14 @@ pub unsafe fn test_reference_subfields_15() {
 pub unsafe fn test_reference_subfields_18() {
     let mut index: Index_19 = Index_19 { value: 0_i16 };
     let mut other: Index_19 = Index_19 { value: 77_i16 };
-    let mut a: [Slot_20; 2] = [Slot_20 { ref_: &mut index }, Slot_20 { ref_: &mut other }];
+    let mut a: [Slot_20; 2] = [
+        Slot_20 {
+            ref_: &raw mut index,
+        },
+        Slot_20 {
+            ref_: &raw mut other,
+        },
+    ];
     let mut result: i16 = (match ({ 1 }, &mut ((*a[(index.value) as usize].ref_).value)) {
         (__tmp_86, __tmp_87) => {
             (*__tmp_87) = (((*__tmp_87) as i32) + __tmp_86) as i16;
@@ -916,11 +952,11 @@ pub struct Slot_20 {
 }
 pub unsafe fn test_captured_alias_21() {
     let mut x: i16 = 10_i16;
-    let mut p: *mut i16 = (&mut x as *mut i16);
+    let mut p: *mut i16 = (&raw mut x as *mut i16);
     let mut f: FnPtr<fn() -> i16> = lambda!(
         {
-            let x: *mut i16 = &mut x;
-            let p: *mut *mut i16 = &mut p;
+            let x: *mut i16 = &raw mut x;
+            let p: *mut *mut i16 = &raw mut p;
         },
         || -> i16 {
             return ({
@@ -1020,7 +1056,7 @@ pub unsafe fn test_borrows_29() {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut promoted_30)) as i32),
     );
     let mut aliased: i16 = 10_i16;
-    let mut alias: *mut i16 = (&mut aliased as *mut i16);
+    let mut alias: *mut i16 = (&raw mut aliased as *mut i16);
     assigned = (({
         let __tmp_92 = {
             (*alias) = (-1_i32 as i16);
@@ -1092,7 +1128,7 @@ pub unsafe fn test_borrows_29() {
                 local = 99;
                 local
             };
-            let _stored: *const i32 = (&mut local as *mut i32).cast_const();
+            let _stored: *const i32 = (&raw mut local as *mut i32).cast_const();
             observe_24(_assigned, _stored)
         }),
     );
@@ -1103,7 +1139,7 @@ pub unsafe fn test_borrows_29() {
                 local += 5;
                 local
             };
-            let _stored: *const i32 = (&mut local as *mut i32).cast_const();
+            let _stored: *const i32 = (&raw mut local as *mut i32).cast_const();
             observe_24(_assigned, _stored)
         }),
     );
@@ -1115,7 +1151,7 @@ pub unsafe fn test_borrows_29() {
                 record.value = 99;
                 record.value
             };
-            let _stored: *const i32 = (&mut record.value as *mut i32).cast_const();
+            let _stored: *const i32 = (&raw mut record.value as *mut i32).cast_const();
             observe_24(_assigned, _stored)
         }),
     );
@@ -1126,20 +1162,20 @@ pub unsafe fn test_borrows_29() {
                 record.value += 5;
                 record.value
             };
-            let _stored: *const i32 = (&mut record.value as *mut i32).cast_const();
+            let _stored: *const i32 = (&raw mut record.value as *mut i32).cast_const();
             observe_24(_assigned, _stored)
         }),
     );
     let mut first: Link_33 = <Link_33>::default();
     first = Link_33 {
-        next: (&mut first as *mut Link_33),
+        next: (&raw mut first as *mut Link_33),
     };
     let mut second: Link_33 = Link_33 {
-        next: (&mut first as *mut Link_33),
+        next: (&raw mut first as *mut Link_33),
     };
-    let selector: *mut *mut Link_33 = &mut first.next;
+    let selector: *mut *mut Link_33 = &raw mut first.next;
     let mut selected: *mut Link_33 = (match (
-        { (&mut second as *mut Link_33) },
+        { (&raw mut second as *mut Link_33) },
         &mut ((*(*selector)).next),
     ) {
         (__tmp_95, __tmp_96) => {
@@ -1149,8 +1185,8 @@ pub unsafe fn test_borrows_29() {
     });
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (((selected) == (&mut second as *mut Link_33)) as i32),
-        (((first.next) == (&mut second as *mut Link_33)) as i32),
+        (((selected) == (&raw mut second as *mut Link_33)) as i32),
+        (((first.next) == (&raw mut second as *mut Link_33)) as i32),
     );
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
@@ -1161,7 +1197,7 @@ pub unsafe fn test_borrows_29() {
         ({
             let _assigned: i32 = match (
                 { 99 },
-                &mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)),
+                &mut (*CxxVector::element((&raw mut values).bind_lvalue(), 0_usize)),
             ) {
                 (__tmp_97, __tmp_98) => {
                     (*__tmp_98) = __tmp_97;
@@ -1169,7 +1205,8 @@ pub unsafe fn test_borrows_29() {
                 }
             };
             let _stored: *const i32 =
-                (&mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) as *mut i32)
+                (&raw mut (*CxxVector::element((&raw mut values).bind_lvalue(), 0_usize))
+                    as *mut i32)
                     .cast_const();
             observe_24(_assigned, _stored)
         }),
@@ -1179,7 +1216,7 @@ pub unsafe fn test_borrows_29() {
         ({
             let _assigned: i32 = match (
                 { 5 },
-                &mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)),
+                &mut (*CxxVector::element((&raw mut values).bind_lvalue(), 0_usize)),
             ) {
                 (__tmp_99, __tmp_100) => {
                     (*__tmp_100) = (*__tmp_100) + __tmp_99;
@@ -1187,7 +1224,8 @@ pub unsafe fn test_borrows_29() {
                 }
             };
             let _stored: *const i32 =
-                (&mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) as *mut i32)
+                (&raw mut (*CxxVector::element((&raw mut values).bind_lvalue(), 0_usize))
+                    as *mut i32)
                     .cast_const();
             observe_24(_assigned, _stored)
         }),
@@ -1218,14 +1256,14 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 pub struct IndexedBinding {}
 impl IndexedBinding {
     pub unsafe fn get_1_0(this: *mut Self) -> *mut u32 {
-        return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))
+        return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))[(0) as usize])
                 as usize];
     }
 }
 pub unsafe fn test_binding_35() {
     let mut owner: IndexedBinding = <IndexedBinding>::default();
-    let __decomp_36: *mut IndexedBinding = &mut owner;
+    let __decomp_36: *mut IndexedBinding = &raw mut owner;
     let value: *mut u32 = IndexedBinding::get_1_0(&raw mut (*__decomp_36));
     let mut result: u32 = (match (
         { 1_u32 },
@@ -1259,7 +1297,7 @@ pub static mut initializer_result_39: std::cell::LazyCell<u32> =
         })
     });
 pub unsafe fn test_alias_scopes_40(mut parameter: i16) {
-    let mut p: *mut i16 = (&mut parameter as *mut i16);
+    let mut p: *mut i16 = (&raw mut parameter as *mut i16);
     let mut result: i16 = ({
         let __tmp_104 = {
             (*p) = (-1_i32 as i16);
@@ -1276,7 +1314,7 @@ pub unsafe fn test_alias_scopes_40(mut parameter: i16) {
     let mut local: i16 = 10_i16;
     let mut mutate: FnPtr<fn() -> f64> = lambda!(
         {
-            let local: *mut i16 = &mut local;
+            let local: *mut i16 = &raw mut local;
         },
         || -> f64 {
             (*local) = (-1_i32 as i16);
@@ -1720,7 +1758,7 @@ pub unsafe fn test_stable_containers_58() {
     ));
     match (
         { (key as i32) },
-        &mut (*CxxVector::element((&mut buf).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&raw mut buf).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_136, __tmp_137) => {
             (*__tmp_137) = (((*__tmp_137) as i32) ^ __tmp_136) as u8;
@@ -1746,7 +1784,7 @@ pub unsafe fn test_stable_containers_58() {
     });
     match (
         { 1_u32 },
-        &mut (*CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&raw mut owner.counts).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_138, __tmp_139) => {
             (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
@@ -1762,7 +1800,7 @@ pub unsafe fn test_stable_containers_58() {
             (2_usize, (&mut (10_u32)).bind_lvalue_const()),
         )
     });
-    let vr: *mut CxxVector<u32> = &mut vector_values;
+    let vr: *mut CxxVector<u32> = &raw mut vector_values;
     match (
         { 1_u32 },
         &mut (*CxxVector::element((vr).bind_lvalue(), (k as usize))),
@@ -1780,7 +1818,7 @@ pub unsafe fn test_stable_containers_58() {
     ));
     match (
         { 1_u32 },
-        &mut ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
+        &mut ((*CxxVector::element((&raw mut ps).bind_lvalue(), (k as usize))).u),
     ) {
         (__tmp_142, __tmp_143) => {
             (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
@@ -1788,7 +1826,7 @@ pub unsafe fn test_stable_containers_58() {
     };
     let mut compound: i32 = (match (
         { 1 },
-        &mut (*CxxVector::element((&mut v).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&raw mut v).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_144, __tmp_145) => {
             (*__tmp_145) = (*__tmp_145) + __tmp_144;
@@ -1797,7 +1835,7 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut simple: i32 = (match (
         { 2 },
-        &mut (*CxxVector::element((&mut v).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&raw mut v).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_146, __tmp_147) => {
             (*__tmp_147) = __tmp_146;
@@ -1806,7 +1844,7 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut member: i32 = (match (
         { 4 },
-        &mut ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).f),
+        &mut ((*CxxVector::element((&raw mut ps).bind_lvalue(), (k as usize))).f),
     ) {
         (__tmp_148, __tmp_149) => {
             (*__tmp_149) = __tmp_148;
@@ -1833,7 +1871,7 @@ pub unsafe fn test_stable_containers_58() {
     let mut nested: i32 = (match (
         { 5 },
         &mut (*CxxVector::element(
-            (&mut *CxxVector::element((&mut g).bind_lvalue(), (k as usize))).bind_lvalue(),
+            (&mut *CxxVector::element((&raw mut g).bind_lvalue(), (k as usize))).bind_lvalue(),
             (k as usize),
         )),
     ) {
@@ -1853,12 +1891,12 @@ pub unsafe fn test_stable_containers_58() {
     });
     libc::printf(
         c"containers %u %u %d %u %u %u %d %d %d %d %u\n".as_ptr() as *const libc::c_char,
-        ((*CxxVector::element((&mut buf).bind_lvalue(), (k as usize))) as u32),
+        ((*CxxVector::element((&raw mut buf).bind_lvalue(), (k as usize))) as u32),
         (a[(k as usize)]),
         (s[(k as usize)] as i32),
-        (*CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
+        (*CxxVector::element((&raw mut owner.counts).bind_lvalue(), (k as usize))),
         (*CxxVector::element((vr).bind_lvalue(), (k as usize))),
-        ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
+        ((*CxxVector::element((&raw mut ps).bind_lvalue(), (k as usize))).u),
         (compound),
         (simple),
         (member),
@@ -1866,10 +1904,10 @@ pub unsafe fn test_stable_containers_58() {
         (indirect),
     );
     object!(it, (RandomAccessIterator<i32>), |it| (it)
-        .write(CxxVector::begin((&mut v).bind_lvalue())));
+        .write(CxxVector::begin((&raw mut v).bind_lvalue())));
     let mut iterator_value: u32 = ((match (
         { 1_u32 },
-        &mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()),
+        &mut (*Indirection::indirection((&raw mut it).bind_lvalue_const()).as_ptr()),
     ) {
         (__tmp_153, __tmp_154) => {
             (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;
@@ -1916,7 +1954,7 @@ pub struct Pair_60 {
 }
 pub unsafe fn test_library_call_61() {
     let mut n: i32 = 0;
-    let mut p: *mut i32 = (&mut n as *mut i32);
+    let mut p: *mut i32 = (&raw mut n as *mut i32);
     n = ((((libc::puts(c"library call".as_ptr())) >= (0)) as i32) + (1));
     libc::printf(c"library call %d\n".as_ptr() as *const libc::c_char, (*p));
 }
@@ -1968,7 +2006,7 @@ unsafe fn main_0() -> i32 {
         (a[(1) as usize]),
         (row_value),
     );
-    let alias: *mut i32 = &mut a[(0) as usize];
+    let alias: *mut i32 = &raw mut a[(0) as usize];
     (*alias) = 0;
     value = (match ({ 1 }, &mut (a[(*alias) as usize])) {
         (__tmp_157, __tmp_158) => {
@@ -1983,7 +2021,7 @@ unsafe fn main_0() -> i32 {
         (a[(1) as usize]),
     );
     let mut pointer: *mut i32 = a.as_mut_ptr();
-    let reference: *mut [i32; 2] = &mut a;
+    let reference: *mut [i32; 2] = &raw mut a;
     value = ({
         (*pointer.offset((index) as isize)) = 66;
         (*pointer.offset((index) as isize))
@@ -2049,7 +2087,7 @@ unsafe fn main_0() -> i32 {
         (owner.values[(1) as usize]),
     );
     let mut alias_selector: Index_62 = Index_62 { value: 0 };
-    let mut member_alias: *mut i32 = (&mut alias_selector.value as *mut i32);
+    let mut member_alias: *mut i32 = (&raw mut alias_selector.value as *mut i32);
     value = (match (
         { 1 },
         &mut (*member_alias.offset((alias_selector.value) as isize)),
@@ -2065,7 +2103,7 @@ unsafe fn main_0() -> i32 {
         (alias_selector.value),
     );
     let mut self_index: i32 = 0;
-    let mut self_: *mut i32 = (&mut self_index as *mut i32);
+    let mut self_: *mut i32 = (&raw mut self_index as *mut i32);
     value = (match ({ 1 }, &mut (*self_.offset((self_index) as isize))) {
         (__tmp_163, __tmp_164) => {
             (*__tmp_164) = __tmp_163;
@@ -2078,11 +2116,11 @@ unsafe fn main_0() -> i32 {
         (self_index),
     );
     let mut captured_index: i32 = 0;
-    let mut captured_pointer: *mut i32 = (&mut captured_index as *mut i32);
+    let mut captured_pointer: *mut i32 = (&raw mut captured_index as *mut i32);
     let mut assign_captured: FnPtr<fn() -> i32> = lambda!(
         {
-            let captured_pointer: *mut *mut i32 = &mut captured_pointer;
-            let captured_index: *mut i32 = &mut captured_index;
+            let captured_pointer: *mut *mut i32 = &raw mut captured_pointer;
+            let captured_index: *mut i32 = &raw mut captured_index;
         },
         || -> i32 {
             return (match (
@@ -2119,7 +2157,7 @@ unsafe fn main_0() -> i32 {
     test_comma_3();
     test_comma_4();
     let mut values: [u32; 2] = [10_u32, 20_u32];
-    let ref_: *mut [u32; 2] = &mut values;
+    let ref_: *mut [u32; 2] = &raw mut values;
     let mut i: i32 = 0;
     let mut result: u32 = (match (
         { 5_u32 },

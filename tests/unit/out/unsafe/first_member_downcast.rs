@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
     assert!((!((d).is_null())));
     (*d).head.kind = 3;
     (*d).value = 7_usize;
-    let mut b: *mut base = (&mut (*d).head as *mut base);
+    let mut b: *mut base = (&raw mut (*d).head as *mut base);
     let mut back: *mut derived = (b as *mut derived);
     assert!(((back) == (d)));
     assert!((((*back).value) == (7_usize)));

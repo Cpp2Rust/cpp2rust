@@ -197,7 +197,7 @@ pub unsafe fn test_11() {
         p4_1_pure_virtual_without_definition_OverridesPureVirtual::constructor_1()
     );
     let mut p: *mut dyn p4_1_pure_virtual_without_definition_HasPureVirtual =
-        (&mut d as *mut p4_1_pure_virtual_without_definition_OverridesPureVirtual);
+        (&raw mut d as *mut p4_1_pure_virtual_without_definition_OverridesPureVirtual);
     (*p).f();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_10)) == (1)));
 }
@@ -217,7 +217,8 @@ pub static mut global_12: std::cell::LazyCell<LifetimeTracked> =
     });
 pub unsafe fn test_13() {
     LifetimeTracked::reset();
-    let r: *mut LifetimeTracked = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_12));
+    let r: *mut LifetimeTracked =
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_12));
     let mut f: FnPtr<fn()> = FnPtr::<fn()>::new(|| unsafe {
         LifetimeTracked::use_(
             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_12)),
@@ -232,7 +233,7 @@ pub unsafe fn test_13() {
 pub unsafe fn test_14() {
     LifetimeTracked::reset();
     object!(t, LifetimeTracked::constructor_1());
-    let r: *mut LifetimeTracked = &mut t;
+    let r: *mut LifetimeTracked = &raw mut t;
     let mut f: FnPtr<fn()> = lambda!(
         {
             let r: LifetimeTracked = {
@@ -259,10 +260,10 @@ pub unsafe fn test_15() {
             let n: i32 = n;
         },
         || -> *const i32 {
-            return (&n as *const i32);
+            return (&raw const n as *const i32);
         }
     );
-    assert!(((f.call()) != (&n as *const i32)));
+    assert!(((f.call()) != (&raw const n as *const i32)));
     assert!(((*f.call()) == (5)));
 }
 pub unsafe fn test_16() {
@@ -272,12 +273,15 @@ pub unsafe fn test_16() {
         {
             let k: HasConstexprCtor = {
                 let mut __v: HasConstexprCtor = ZeroInitialization::zero_init();
-                HasConstexprCtor::constructor_2(&raw mut __v, LvalueRef::bind(&k));
+                HasConstexprCtor::constructor_2(&raw mut __v, LvalueRef::bind(&raw const k));
                 __v
             };
         },
         || -> i32 {
-            object!(c, HasConstexprCtor::constructor_2(LvalueRef::bind(&k)));
+            object!(
+                c,
+                HasConstexprCtor::constructor_2(LvalueRef::bind(&raw const k))
+            );
             return c.m;
         }
     );
@@ -341,7 +345,7 @@ pub unsafe fn test_19() {
                     ZeroInitialization::zero_init();
                 p5_2_mutable_subobject_is_odr_used_HasMutableMember::constructor_2(
                     &raw mut __v,
-                    LvalueRef::bind(&k),
+                    LvalueRef::bind(&raw const k),
                 );
                 __v
             };
@@ -379,7 +383,7 @@ pub unsafe fn test_20() {
             LifetimeTracked::constructor_1(&raw mut (*p).b);
         }
     );
-    let __decomp_21: *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers = &mut p;
+    let __decomp_21: *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers = &raw mut p;
     let mut f: FnPtr<fn() -> usize> = FnPtr::<fn() -> usize>::new(|| -> usize {
         unsafe {
             return ::std::mem::size_of::<LifetimeTracked>();
@@ -543,7 +547,7 @@ pub unsafe fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!(((read_30(&a,)) == (3)));
+    assert!(((read_30(&raw const a,)) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)) == (1)));
 }
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });

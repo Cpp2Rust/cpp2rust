@@ -15,13 +15,12 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, Pointer<Const<u64 >>)]
+#[constructor(constructor_1, *const u64 )]
 pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub unsafe fn constructor_1(this: *mut Self, p: Pointer<Const<u64>>) {
-        let mut p = (p.as_ptr() as *const u64);
+    pub unsafe fn constructor_1(this: *mut Self, mut p: *const u64) {
         (&raw mut (*this).v).write((*p.offset((1) as isize)));
     }
 }
@@ -56,20 +55,22 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a1: [usize; 3] = [1_usize, 2_usize, 3_usize];
-    assert!(((array_ref_0(&mut *(&raw mut a1).cast::<[u64; 3]>(),)) == (3_u64)));
+    assert!(((array_ref_0(&raw mut *(&raw mut a1).cast::<[u64; 3]>(),)) == (3_u64)));
     assert!(((a1[(0) as usize]) == (2_usize)));
     let mut a2: [usize; 2] = [4_usize, 5_usize];
     object!(
         pc,
-        PtrCtor_unsigned_long_::constructor_1(Pointer::bind(
+        PtrCtor_unsigned_long_::constructor_1(
             ((a2.as_mut_ptr()).cast_const() as *const usize).cast::<u64>()
-        ))
+        )
     );
     assert!(((pc.v) == (5_u64)));
     let mut v1: usize = 6_usize;
     object!(
         rc,
-        RefCtor_unsigned_long_::constructor_1(LvalueRef::bind(&*(&raw const v1).cast::<u64>()))
+        RefCtor_unsigned_long_::constructor_1(LvalueRef::bind(
+            &raw const *(&raw const v1).cast::<u64>()
+        ))
     );
     assert!(((rc.v) == (7_u64)));
     assert!(((neg_ll_1()) == (-9000000_i32 as i64)));

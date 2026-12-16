@@ -55,39 +55,39 @@ unsafe fn main_0() -> i32 {
     let mut f: S = S { v: 0 };
     assert!(
         ({
-            let _a: *const S = &f;
+            let _a: *const S = &raw const f;
             operator_not_0(_a)
         })
     );
     assert!(
         !({
-            let _a: *const S = &t;
+            let _a: *const S = &raw const t;
             operator_not_0(_a)
         })
     );
     assert!(
         ({
-            let _a: *const S = &t;
-            let _b: *const S = &t;
+            let _a: *const S = &raw const t;
+            let _b: *const S = &raw const t;
             operator_and_1(_a, _b)
         })
     );
     assert!(
         !({
-            let _a: *const S = &t;
-            operator_and_1(_a, &f)
+            let _a: *const S = &raw const t;
+            operator_and_1(_a, &raw const f)
         })
     );
     assert!(
         ({
-            let _a: *const S = &t;
-            operator_or_2(_a, &f)
+            let _a: *const S = &raw const t;
+            operator_or_2(_a, &raw const f)
         })
     );
     assert!(
         !({
-            let _a: *const S = &f;
-            let _b: *const S = &f;
+            let _a: *const S = &raw const f;
+            let _b: *const S = &raw const f;
             operator_or_2(_a, _b)
         })
     );

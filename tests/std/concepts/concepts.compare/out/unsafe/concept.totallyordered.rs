@@ -83,27 +83,29 @@ pub unsafe fn test_3() {
         p1_each_relation_is_an_operator_Score { points: 20 };
     assert!(p1_each_relation_is_an_operator_Score::operator_lt(
         &raw const low,
-        &high,
+        &raw const high,
     ));
     assert!(p1_each_relation_is_an_operator_Score::operator_gt(
         &raw const high,
-        &low,
+        &raw const low,
     ));
     assert!(p1_each_relation_is_an_operator_Score::operator_le(
         &raw const low,
-        &high,
+        &raw const high,
     ));
     assert!(
         ({
-            let _other: *const p1_each_relation_is_an_operator_Score = &low;
+            let _other: *const p1_each_relation_is_an_operator_Score = &raw const low;
             p1_each_relation_is_an_operator_Score::operator_le(&raw const low, _other)
         })
     );
     assert!(p1_each_relation_is_an_operator_Score::operator_ge(
         &raw const high,
-        &low,
+        &raw const low,
     ));
-    assert!(!(p1_each_relation_is_an_operator_Score::operator_ge(&raw const low, &high,)));
+    assert!(
+        !(p1_each_relation_is_an_operator_Score::operator_ge(&raw const low, &raw const high,))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)) == (2)));
@@ -175,27 +177,27 @@ pub unsafe fn test_4() {
     let mut deep: p1_relations_from_three_way_Level =
         p1_relations_from_three_way_Level { depth: 5 };
     assert!(libcc2rs::is_lt(
-        p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,)
+        p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &raw const deep,)
     ));
     assert!(libcc2rs::is_gt(
-        p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,)
+        p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &raw const shallow,)
     ));
     assert!(libcc2rs::is_lteq(
-        p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,)
+        p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &raw const deep,)
     ));
     assert!(libcc2rs::is_lteq(
         ({
-            let _other: *const p1_relations_from_three_way_Level = &shallow;
+            let _other: *const p1_relations_from_three_way_Level = &raw const shallow;
             p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, _other)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,)
+        p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &raw const shallow,)
     ));
     assert!(
         !(libcc2rs::is_gteq(p1_relations_from_three_way_Level::operator_cmp(
             &raw const shallow,
-            &deep,
+            &raw const deep,
         )))
     );
 }
@@ -257,14 +259,20 @@ pub unsafe fn test_6() {
         p1_operator_preferred_over_three_way_Level { depth: 5 };
     assert!(p1_operator_preferred_over_three_way_Level::operator_gt(
         &raw const deep,
-        &shallow,
+        &raw const shallow,
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
     assert!(libcc2rs::is_lt(
-        p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const shallow, &deep,)
+        p1_operator_preferred_over_three_way_Level::operator_cmp(
+            &raw const shallow,
+            &raw const deep,
+        )
     ));
     assert!(libcc2rs::is_gteq(
-        p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const deep, &shallow,)
+        p1_operator_preferred_over_three_way_Level::operator_cmp(
+            &raw const deep,
+            &raw const shallow,
+        )
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
 }
@@ -296,16 +304,16 @@ pub unsafe fn test_7() {
     let mut late: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 9 };
     assert!(p1_some_relations_Deadline::operator_gt(
         &raw const late,
-        &early,
+        &raw const early,
     ));
-    assert!(!(p1_some_relations_Deadline::operator_gt(&raw const early, &late,)));
+    assert!(!(p1_some_relations_Deadline::operator_gt(&raw const early, &raw const late,)));
     assert!(p1_some_relations_Deadline::operator_le(
         &raw const early,
-        &late,
+        &raw const late,
     ));
     assert!(
         ({
-            let _other: *const p1_some_relations_Deadline = &early;
+            let _other: *const p1_some_relations_Deadline = &raw const early;
             p1_some_relations_Deadline::operator_le(&raw const early, _other)
         })
     );
@@ -346,7 +354,7 @@ pub unsafe fn test_8() {
                 temporary!(__tmp_0 = 0);
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     &raw const cold,
-                    &mut __tmp_0,
+                    &raw mut __tmp_0,
                 )
             })
         )
@@ -358,7 +366,7 @@ pub unsafe fn test_8() {
                 temporary!(__tmp_1 = -10_i32);
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     &raw const cold,
-                    &mut __tmp_1,
+                    &raw mut __tmp_1,
                 )
             })
         )
@@ -370,7 +378,7 @@ pub unsafe fn test_8() {
                 temporary!(__tmp_2 = -5_i32);
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     &raw const cold,
-                    &mut __tmp_2,
+                    &raw mut __tmp_2,
                 )
             })
         )
@@ -382,7 +390,7 @@ pub unsafe fn test_8() {
                 temporary!(__tmp_3 = 0);
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     &raw const cold,
-                    &mut __tmp_3,
+                    &raw mut __tmp_3,
                 )
             })
         )

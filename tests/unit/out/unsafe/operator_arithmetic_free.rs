@@ -34,7 +34,7 @@ operators!(
     },
     prefix_increment = |__lhs| -> LvalueRef<S> {
         (LvalueRef::bind(
-            &mut (*({
+            &raw mut (*({
                 let _a: *mut S = __lhs;
                 operator_inc_2(_a)
             })),
@@ -50,7 +50,7 @@ operators!(
     },
     prefix_decrement = |__lhs| -> LvalueRef<S> {
         (LvalueRef::bind(
-            &mut (*({
+            &raw mut (*({
                 let _a: *mut S = __lhs;
                 operator_dec_4(_a)
             })),
@@ -199,63 +199,63 @@ unsafe fn main_0() -> i32 {
     let mut b: S = S { v: 2 };
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_add_9(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_add_9(_a, &raw const b)
         })
         .v) == (9))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_sub_10(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_sub_10(_a, &raw const b)
         })
         .v) == (5))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_mul_6(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_mul_6(_a, &raw const b)
         })
         .v) == (14))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_div_7(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_div_7(_a, &raw const b)
         })
         .v) == (3))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_rem_8(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_rem_8(_a, &raw const b)
         })
         .v) == (1))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
+            let _a: *const S = &raw const a;
             operator_pos_0(_a)
         })
         .v) == (7))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
+            let _a: *const S = &raw const a;
             operator_neg_1(_a)
         })
         .v) == (-7_i32))
     );
     assert!(
         (((*({
-            let _a: *mut S = &mut a;
+            let _a: *mut S = &raw mut a;
             operator_inc_2(_a)
         }))
         .v) == (8))
     );
     assert!(
         ((({
-            let _a: *mut S = &mut a;
+            let _a: *mut S = &raw mut a;
             operator_post_inc_3(_a, 0)
         })
         .v) == (8))
@@ -263,14 +263,14 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (9)));
     assert!(
         (((*({
-            let _a: *mut S = &mut a;
+            let _a: *mut S = &raw mut a;
             operator_dec_4(_a)
         }))
         .v) == (8))
     );
     assert!(
         ((({
-            let _a: *mut S = &mut a;
+            let _a: *mut S = &raw mut a;
             operator_post_dec_5(_a, 0)
         })
         .v) == (8))
@@ -278,12 +278,12 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (7)));
     assert!(
         ((({
-            let _a: *const S = &a;
+            let _a: *const S = &raw const a;
             operator_add_11(_a, 1)
         })
         .v) == (8))
     );
-    assert!((((operator_add_12(1, &a,)).v) == (8)));
+    assert!((((operator_add_12(1, &raw const a,)).v) == (8)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

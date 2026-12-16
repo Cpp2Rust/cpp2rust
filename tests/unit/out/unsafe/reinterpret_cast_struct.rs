@@ -25,7 +25,7 @@ unsafe fn main_0() -> i32 {
     let mut p: Point = <Point>::default();
     p.x = 67305985;
     p.y = 134678021;
-    let mut bytes: *mut u8 = ((&mut p as *mut Point) as *mut u8);
+    let mut bytes: *mut u8 = ((&raw mut p as *mut Point) as *mut u8);
     assert!((((*bytes.offset((0) as isize)) as i32) == (1)));
     assert!((((*bytes.offset((3) as isize)) as i32) == (4)));
     assert!((((*bytes.offset((4) as isize)) as i32) == (5)));

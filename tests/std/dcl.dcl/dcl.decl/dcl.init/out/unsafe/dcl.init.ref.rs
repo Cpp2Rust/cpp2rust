@@ -9,11 +9,11 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut x: i32 = 1;
-    let plain: *mut i32 = &mut x;
-    let read_only: *const i32 = &x;
+    let plain: *mut i32 = &raw mut x;
+    let read_only: *const i32 = &raw const x;
     (*plain) = 2;
     assert!(((*read_only) == (2)));
-    assert!(((read_only) == ((&mut x as *mut i32).cast_const())));
+    assert!(((read_only) == ((&raw mut x as *mut i32).cast_const())));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -53,18 +53,18 @@ pub unsafe fn which_5(_a0: *mut i32) -> i32 {
 pub unsafe fn test_6() {
     let mut x: i32 = 0;
     let y: i32 = 0;
-    assert!(((which_3(&mut x,)) == (1)));
-    assert!(((which_4(&y,)) == (2)));
+    assert!(((which_3(&raw mut x,)) == (1)));
+    assert!(((which_4(&raw const y,)) == (2)));
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_4 = 5);
-                which_5(&mut __tmp_4)
+                which_5(&raw mut __tmp_4)
             }) == (3))
         )
     };
-    assert!(((which_5(&mut x,)) == (3)));
+    assert!(((which_5(&raw mut x,)) == (3)));
 }
 pub unsafe fn which_7(_a0: *const i32) -> i32 {
     return 1;
@@ -74,24 +74,24 @@ pub unsafe fn which_8(_a0: *mut i32) -> i32 {
 }
 pub unsafe fn test_9() {
     let mut x: i32 = 0;
-    assert!(((which_7(&x,)) == (1)));
-    assert!(((which_8(&mut x,)) == (2)));
+    assert!(((which_7(&raw const x,)) == (1)));
+    assert!(((which_8(&raw mut x,)) == (2)));
     {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_5 = 3);
-                which_8(&mut __tmp_5)
+                which_8(&raw mut __tmp_5)
             }) == (2))
         )
     };
 }
 pub unsafe fn test_10() {
     let mut x: i32 = 1;
-    let moved: *mut i32 = &mut x;
+    let moved: *mut i32 = &raw mut x;
     (*moved) = 6;
     assert!(((x) == (6)));
-    assert!(((moved) == (&mut x as *mut i32)));
+    assert!(((moved) == (&raw mut x as *mut i32)));
 }
 pub fn main() {
     unsafe {

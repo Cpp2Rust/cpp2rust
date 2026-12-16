@@ -15,8 +15,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: [i32; 4] = [0_i32; 4];
-    let mut p: *mut ::libc::c_void = ((&mut a[(1) as usize] as *mut i32) as *mut ::libc::c_void);
-    let mut q: *mut ::libc::c_void = ((&mut a[(3) as usize] as *mut i32) as *mut ::libc::c_void);
+    let mut p: *mut ::libc::c_void =
+        ((&raw mut a[(1) as usize] as *mut i32) as *mut ::libc::c_void);
+    let mut q: *mut ::libc::c_void =
+        ((&raw mut a[(3) as usize] as *mut i32) as *mut ::libc::c_void);
     let mut r: *const ::libc::c_void = (q).cast_const();
     assert!(((((p as usize).wrapping_sub(q as usize).cast_signed()) as i64) == (-8_i32 as i64)));
     assert!(((((r as usize).wrapping_sub(p as usize).cast_signed()) as i64) == (8_i64)));

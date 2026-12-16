@@ -68,7 +68,7 @@ impl S {
         mut f: Option<unsafe fn(*mut i32)>,
         mut x: i32,
     ) -> i32 {
-        (f).unwrap()((&mut x as *mut i32));
+        (f).unwrap()((&raw mut x as *mut i32));
         return (((*this).base) + (x));
     }
     pub unsafe fn apply_11(
@@ -76,7 +76,7 @@ impl S {
         mut f: Option<unsafe fn(*mut i32, i32)>,
         mut x: i32,
     ) -> i32 {
-        (f).unwrap()((&mut x as *mut i32), 10);
+        (f).unwrap()((&raw mut x as *mut i32), 10);
         return (((*this).base) + (x));
     }
     pub unsafe fn apply_12(
@@ -148,13 +148,13 @@ unsafe fn main_0() -> i32 {
     assert!(((S::plain_4(&raw const s, 1,)) == (101)));
     assert!(((S::plain_5(&raw const s, 1_i64,)) == (102)));
     let mut y: i32 = 1;
-    assert!(((S::take_6(&raw const s, &mut y,)) == (102)));
+    assert!(((S::take_6(&raw const s, &raw mut y,)) == (102)));
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0 = 5);
-                S::take_7(&raw const s, &mut __tmp_0)
+                S::take_7(&raw const s, &raw mut __tmp_0)
             }) == (107))
         )
     };
@@ -163,7 +163,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_1 = (1, 2));
-                S::pick_8(&raw const s, ParameterObject::bind(&mut __tmp_1))
+                S::pick_8(&raw const s, ParameterObject::bind(&raw mut __tmp_1))
             }) == (101))
         )
     };
@@ -172,7 +172,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_2 = (1, 2_i64));
-                S::pick_9(&raw const s, ParameterObject::bind(&mut __tmp_2))
+                S::pick_9(&raw const s, ParameterObject::bind(&raw mut __tmp_2))
             }) == (102))
         )
     };
@@ -187,9 +187,9 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_3 = (1, 2_i64));
                 S::combine_13(
                     &raw const s,
-                    &mut __tmp_3,
+                    &raw mut __tmp_3,
                     Some(twice_2),
-                    (&c as *const i32),
+                    (&raw const c as *const i32),
                     4_u64,
                 )
             }) == (112))
@@ -203,9 +203,9 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_4 = (1, 2));
                 S::combine_14(
                     &raw const s,
-                    &mut __tmp_4,
+                    &raw mut __tmp_4,
                     Some(add_1),
-                    (&mut z as *mut i32),
+                    (&raw mut z as *mut i32),
                     5_u64,
                 )
             }) == (107))
@@ -213,11 +213,11 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((z) == (6)));
     let mut a: Access_S_ = <Access_S_>::default();
-    let mut cs: *const S = (&mut s as *mut S).cast_const();
-    let cr: *const S = &s;
-    assert!(((Access_S_::get_1(&raw mut a, (&mut s as *mut S),)) == (100)));
+    let mut cs: *const S = (&raw mut s as *mut S).cast_const();
+    let cr: *const S = &raw const s;
+    assert!(((Access_S_::get_1(&raw mut a, (&raw mut s as *mut S),)) == (100)));
     assert!(((Access_S_::get_2(&raw mut a, cs,)) == (101)));
-    assert!(((Access_S_::ref_3(&raw mut a, &mut s,)) == (102)));
+    assert!(((Access_S_::ref_3(&raw mut a, &raw mut s,)) == (102)));
     assert!(((Access_S_::ref_4(&raw mut a, cr,)) == (103)));
     let mut b: Box_ = Box_ { v: 4 };
     assert!(((b.v) == (4)));

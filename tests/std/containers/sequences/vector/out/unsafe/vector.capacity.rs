@@ -31,17 +31,17 @@ pub unsafe fn test_0() {
         (v),
         (1_usize,)
     ));
-    (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v = 5;
-    (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).w = 9;
-    CxxVector::resize((&mut v).bind_lvalue(), 0_usize);
-    CxxVector::resize((&mut v).bind_lvalue(), 2_usize);
+    (*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)).v = 5;
+    (*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)).w = 9;
+    CxxVector::resize((&raw mut v).bind_lvalue(), 0_usize);
+    CxxVector::resize((&raw mut v).bind_lvalue(), 2_usize);
     assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (0))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).w) == (7))
+        (((*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)).v) == (0))
+            && (((*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)).w) == (7))
     );
     assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (0))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).w) == (7))
+        (((*CxxVector::element((&raw mut v).bind_lvalue(), 1_usize)).v) == (0))
+            && (((*CxxVector::element((&raw mut v).bind_lvalue(), 1_usize)).w) == (7))
     );
 }
 #[repr(C)]
@@ -64,39 +64,40 @@ pub unsafe fn test_1() {
         )
     });
     CxxVector::resize_value(
-        (&mut v).bind_lvalue(),
+        (&raw mut v).bind_lvalue(),
         4_usize,
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue_const(),
+        (&mut *CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)).bind_lvalue_const(),
     );
-    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)));
+    assert!(((CxxVector::size((&raw mut v).bind_lvalue_const())) == (4_usize)));
     {
         object!(
             __begin1,
             (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
-            |__begin1| (__begin1).write(CxxVector::begin((&mut v).bind_lvalue()))
+            |__begin1| (__begin1).write(CxxVector::begin((&raw mut v).bind_lvalue()))
         );
         object!(
             __end1,
             (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
-            |__end1| (__end1).write(CxxVector::end((&mut v).bind_lvalue()))
+            |__end1| (__end1).write(CxxVector::end((&raw mut v).bind_lvalue()))
         );
         'loop_: for _ in Iterator::new(
-            (&mut __begin1).bind_lvalue(),
-            (&mut __end1).bind_lvalue_const(),
+            (&raw mut __begin1).bind_lvalue(),
+            (&raw mut __end1).bind_lvalue_const(),
         ) {
             let f: *const p18_copy_insertable_only_Fixed =
-                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &raw const (*Indirection::indirection((&raw mut __begin1).bind_lvalue_const())
+                    .as_ptr());
             assert!((((*f).v) == (1)));
         }
     }
     CxxVector::resize_value(
-        (&mut v).bind_lvalue(),
+        (&raw mut v).bind_lvalue(),
         2_usize,
         (&mut (p18_copy_insertable_only_Fixed { v: 9 })).bind_lvalue_const(),
     );
     assert!(
-        ((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (1))
+        ((CxxVector::size((&raw mut v).bind_lvalue_const())) == (2_usize))
+            && (((*CxxVector::element((&raw mut v).bind_lvalue(), 1_usize)).v) == (1))
     );
 }
 pub fn main() {

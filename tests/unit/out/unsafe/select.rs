@@ -17,11 +17,11 @@ unsafe fn main_0() -> i32 {
     let mut fds: [i32; 2] = [0_i32; 2];
     assert!(((libc::pipe(fds.as_mut_ptr())) == (0)));
     let mut rset: ::libc::fd_set = std::mem::zeroed::<::libc::fd_set>();
-    libc::FD_ZERO((&mut rset as *mut ::libc::fd_set));
-    libc::FD_SET(fds[(0) as usize], (&mut rset as *mut ::libc::fd_set));
+    libc::FD_ZERO((&raw mut rset as *mut ::libc::fd_set));
+    libc::FD_SET(fds[(0) as usize], (&raw mut rset as *mut ::libc::fd_set));
     let mut tv: ::libc::timeval = std::mem::zeroed();
     {
-        let mut __tmp_0 = { ((&mut tv as *mut ::libc::timeval) as *mut ::libc::c_void) };
+        let mut __tmp_0 = { ((&raw mut tv as *mut ::libc::timeval) as *mut ::libc::c_void) };
         let byte_0 = __tmp_0 as *mut u8;
         for offset in 0..::std::mem::size_of::<::libc::timeval>() {
             *byte_0.offset(offset as isize) = 0 as u8;
@@ -32,16 +32,16 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((libc::select(
             ((fds[(0) as usize]) + (1)),
-            (&mut rset as *mut ::libc::fd_set),
+            (&raw mut rset as *mut ::libc::fd_set),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-            (&mut tv as *mut ::libc::timeval)
+            (&raw mut tv as *mut ::libc::timeval)
         )) == (0))
     );
     assert!(
         !(libc::FD_ISSET(
             fds[(0) as usize],
-            (&mut rset as *mut ::libc::fd_set).cast_const()
+            (&raw mut rset as *mut ::libc::fd_set).cast_const()
         ) as i32
             != 0)
     );
@@ -52,22 +52,22 @@ unsafe fn main_0() -> i32 {
             1_usize
         )) == (1_isize))
     );
-    libc::FD_ZERO((&mut rset as *mut ::libc::fd_set));
-    libc::FD_SET(fds[(0) as usize], (&mut rset as *mut ::libc::fd_set));
+    libc::FD_ZERO((&raw mut rset as *mut ::libc::fd_set));
+    libc::FD_SET(fds[(0) as usize], (&raw mut rset as *mut ::libc::fd_set));
     tv.tv_sec = (1 as ::libc::time_t);
     assert!(
         ((libc::select(
             ((fds[(0) as usize]) + (1)),
-            (&mut rset as *mut ::libc::fd_set),
+            (&raw mut rset as *mut ::libc::fd_set),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-            (&mut tv as *mut ::libc::timeval)
+            (&raw mut tv as *mut ::libc::timeval)
         )) == (1))
     );
     assert!(
         (libc::FD_ISSET(
             fds[(0) as usize],
-            (&mut rset as *mut ::libc::fd_set).cast_const()
+            (&raw mut rset as *mut ::libc::fd_set).cast_const()
         ) as i32
             != 0)
     );

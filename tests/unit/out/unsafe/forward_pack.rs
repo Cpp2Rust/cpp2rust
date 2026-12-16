@@ -123,14 +123,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     assert!(((forward_pack_4()) == (0)));
     object!(a, Tracked::constructor_1(1));
-    assert!(((forward_pack_5(&mut a,)) == (Overload_kLvalueOverload as i32)));
+    assert!(((forward_pack_5(&raw mut a,)) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
     {
         temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 2));
-                forward_pack_6(&mut __tmp_0)
+                forward_pack_6(&raw mut __tmp_0)
             }) == (Overload_kRvalueOverload as i32))
         )
     };
@@ -142,7 +142,7 @@ unsafe fn main_0() -> i32 {
             (({
                 temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 4));
                 temporary!(__tmp_2 = 5);
-                forward_pack_7(&mut a, &mut __tmp_1, &mut i, &mut __tmp_2)
+                forward_pack_7(&raw mut a, &raw mut __tmp_1, &raw mut i, &raw mut __tmp_2)
             }) == (1234))
         )
     };
@@ -153,7 +153,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_3, Tracked::constructor_1(&raw mut __tmp_3, 7));
-            forward_pack_into_ctor_8(p, &mut lhs, &mut __tmp_3)
+            forward_pack_into_ctor_8(p, &raw mut lhs, &raw mut __tmp_3)
         })
     });
     assert!(((p.a.v) == (6)));

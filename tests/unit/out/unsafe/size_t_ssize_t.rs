@@ -19,14 +19,14 @@ pub unsafe fn sub_signed_2(mut a: isize, mut b: isize) -> isize {
 pub unsafe fn size_t_in_rules_3() {
     let mut s: [usize; 2] = [1_usize, 2_usize];
     Swappable::swap(
-        ((&mut s[(0) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
-        ((&mut s[(1) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
+        ((&raw mut s[(0) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
+        ((&raw mut s[(1) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
     );
     let mut a: usize = 1_usize;
     let mut b: usize = 2_usize;
     Swappable::swap(
-        ((&mut a as *mut usize).cast::<u64>()).bind_lvalue(),
-        ((&mut b as *mut usize).cast::<u64>()).bind_lvalue(),
+        ((&raw mut a as *mut usize).cast::<u64>()).bind_lvalue(),
+        ((&raw mut b as *mut usize).cast::<u64>()).bind_lvalue(),
     );
     assert!(((s[(0) as usize]) == (2_usize)) && ((a) == (2_usize)));
     let mut src: [i32; 3] = [1, 2, 3];
@@ -56,6 +56,7 @@ pub unsafe fn size_t_in_rules_3() {
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
                             Indirection::indirection(__first.bind_lvalue_const()),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         (*__lhs) = ((*__arg0) as u64);
                     };
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
@@ -69,7 +70,7 @@ pub unsafe fn size_t_in_rules_3() {
     let mut ar: [u64; 3] = [1_u64, 2_u64, 3_u64];
     object!(ar2, ([u64; 3]), |ar2| CopyConstructible::copy_constructor(
         (ar2),
-        (&raw const *&mut ar).bind_lvalue_const()
+        (&raw const *&raw mut ar).bind_lvalue_const()
     ));
     {
         for __i in 0..3 {
@@ -95,7 +96,7 @@ pub unsafe fn size_t_in_rules_3() {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     (*m.subscript_move(&mut (1_u64), || 0_u64)) = 2_u64;
     let mut key: usize = 3_usize;
-    (*m.subscript_move((&mut key as *mut usize).cast::<u64>(), || 0_u64)) = 4_u64;
+    (*m.subscript_move((&raw mut key as *mut usize).cast::<u64>(), || 0_u64)) = 4_u64;
     {
         temporary!(__tmp_3: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         temporary!(__tmp_4: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
@@ -127,11 +128,13 @@ pub unsafe fn size_t_in_rules_3() {
                 {
                     let (__return, (__arg0,)) =
                         (&raw mut (*(p2)).0, ((&raw mut (*__tmp_6).0).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 };
                 {
                     let (__return, (__arg0,)) =
                         (&raw mut (*(p2)).1, ((&raw mut (*__tmp_6).1).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 };
             }
@@ -142,21 +145,25 @@ pub unsafe fn size_t_in_rules_3() {
         {
             let (__return, (__arg0,)) =
                 (&raw mut (*(p3)).0, ((&raw const pi.0).bind_lvalue_const(),));
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             __return.write(((*__arg0) as u64));
         };
         {
             let (__return, (__arg0,)) =
                 (&raw mut (*(p3)).1, ((&raw const pi.1).bind_lvalue_const(),));
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             __return.write(((*__arg0) as u64));
         };
     });
     {
         {
             let (__lhs, __arg0) = (&raw mut p.0, (&raw const pi.0).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as u64);
         };
         {
             let (__lhs, __arg0) = (&raw mut p.1, (&raw const pi.1).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as u64);
         };
     };
@@ -166,10 +173,12 @@ pub unsafe fn size_t_in_rules_3() {
             (__tmp_8,) => {
                 {
                     let (__lhs, __arg0) = (&raw mut p.0, (&raw mut (*__tmp_8).0).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as u64);
                 };
                 {
                     let (__lhs, __arg0) = (&raw mut p.1, (&raw mut (*__tmp_8).1).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as u64);
                 };
             }
@@ -214,21 +223,21 @@ pub unsafe fn size_t_in_rules_3() {
         (v),
         (3_usize,)
     ));
-    CxxVector::resize((&mut v).bind_lvalue(), 5_usize);
+    CxxVector::resize((&raw mut v).bind_lvalue(), 5_usize);
     {
         temporary!(__tmp_12: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         temporary!(__tmp_11: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::erase(
-                (&mut v).bind_lvalue(),
+                (&raw mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_11,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_11),
                         (temporary!(
                             __tmp_12,
-                            (&raw mut __tmp_12).write(CxxVector::begin((&mut v).bind_lvalue()))
+                            (&raw mut __tmp_12).write(CxxVector::begin((&raw mut v).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
@@ -251,24 +260,25 @@ pub unsafe fn size_t_in_rules_3() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 },
             );
         }
     });
     assert!(
-        ((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
-            && ((*CxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (2_u64))
+        ((CxxVector::size((&raw mut v).bind_lvalue_const())) == (4_usize))
+            && ((*CxxVector::element((&raw mut v2).bind_lvalue(), 1_usize)) == (2_u64))
     );
     let mut k: usize = 9_usize;
     CxxVector::push_back(
-        (&mut v).bind_lvalue(),
+        (&raw mut v).bind_lvalue(),
         (&mut (k as u64)).bind_lvalue_const(),
     );
     {
         let mut __init: u64 = (k as u64);
         let __elem = CxxVector::emplace_back(
-            (&mut v).bind_lvalue(),
+            (&raw mut v).bind_lvalue(),
             (RvalueRef::<u64>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -280,13 +290,13 @@ pub unsafe fn size_t_in_rules_3() {
         {
             let __it = (temporary!(
                 __tmp_15,
-                (&raw mut __tmp_15).write(CxxVector::begin((&mut v).bind_lvalue()))
+                (&raw mut __tmp_15).write(CxxVector::begin((&raw mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_16,
-                (&raw mut __tmp_16).write(CxxVector::end((&mut v).bind_lvalue()))
+                (&raw mut __tmp_16).write(CxxVector::end((&raw mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -299,6 +309,7 @@ pub unsafe fn size_t_in_rules_3() {
                         Indirection::indirection(__it.bind_lvalue_const()).as_ptr(),
                         (&raw const (k as u64)).bind_lvalue_const(),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *const u64);
                     (*__lhs) = (*__arg0);
                 };
                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -306,16 +317,16 @@ pub unsafe fn size_t_in_rules_3() {
         }
     };
     Swappable::swap(
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
-        ((&mut k as *mut usize).cast::<u64>()).bind_lvalue(),
+        (&mut *CxxVector::element((&raw mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
+        ((&raw mut k as *mut usize).cast::<u64>()).bind_lvalue(),
     );
     let mut big: usize = {
         temporary!(__tmp_17: u64 = ZeroInitialization::zero_init());
         (({
             temporary!(__tmp_17 = (k as u64));
             (*{
-                let __a: *const _ = &mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize);
-                let __b: *const _ = &mut __tmp_17;
+                let __a: *const _ = &mut *CxxVector::element((&raw mut v).bind_lvalue(), 1_usize);
+                let __b: *const _ = &raw mut __tmp_17;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -325,9 +336,10 @@ pub unsafe fn size_t_in_rules_3() {
         }) as usize)
     };
     let elem: *mut usize =
-        &mut *(&raw mut (*CxxVector::element((&mut v).bind_lvalue(), 2_usize))).cast::<usize>();
+        &raw mut *(&raw mut (*CxxVector::element((&raw mut v).bind_lvalue(), 2_usize)))
+            .cast::<usize>();
     (*elem) = k;
-    k = ((*CxxVector::back((&mut v).bind_lvalue())) as usize);
+    k = ((*CxxVector::back((&raw mut v).bind_lvalue())) as usize);
     m2.emplace(((k as u64), (k as u64)));
     {
         temporary!(__tmp_18: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
@@ -342,7 +354,8 @@ pub unsafe fn size_t_in_rules_3() {
         )
     };
     (*m2.subscript(&(k as u64), || 0_u64)) = (big as u64);
-    let mv: *mut usize = &mut *(&raw mut (*m2.subscript(&(k as u64), || 0_u64))).cast::<usize>();
+    let mv: *mut usize =
+        &raw mut *(&raw mut (*m2.subscript(&(k as u64), || 0_u64))).cast::<usize>();
     (*mv) = 1_usize;
     ar3[(0_usize)] = (k as u64);
     k = (ar3[(1_usize)] as usize);
@@ -366,14 +379,15 @@ pub unsafe fn size_t_in_rules_3() {
         {
             let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert(
-                (&mut v3).bind_lvalue(),
+                (&raw mut v3).bind_lvalue(),
                 (temporary!(
                     __tmp_19,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_19),
                         (temporary!(
                             __tmp_20,
-                            (&raw mut __tmp_20).write(CxxVector::begin((&mut v3).bind_lvalue()))
+                            (&raw mut __tmp_20)
+                                .write(CxxVector::begin((&raw mut v3).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
@@ -384,7 +398,7 @@ pub unsafe fn size_t_in_rules_3() {
         }
     };
     CxxVector::resize_value(
-        (&mut v3).bind_lvalue(),
+        (&raw mut v3).bind_lvalue(),
         5_usize,
         (&mut (k as u64)).bind_lvalue_const(),
     );
@@ -397,13 +411,13 @@ pub unsafe fn size_t_in_rules_3() {
             (temporary!(__tmp_21, {
                 let __it = (temporary!(
                     __tmp_22,
-                    (&raw mut __tmp_22).write(CxxVector::begin((&mut v3).bind_lvalue()))
+                    (&raw mut __tmp_22).write(CxxVector::begin((&raw mut v3).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
                 let __last = (temporary!(
                     __tmp_23,
-                    (&raw mut __tmp_23).write(CxxVector::end((&mut v3).bind_lvalue()))
+                    (&raw mut __tmp_23).write(CxxVector::end((&raw mut v3).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -423,13 +437,13 @@ pub unsafe fn size_t_in_rules_3() {
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_24,
-                (&raw mut __tmp_24).write(CxxVector::end((&mut v3).bind_lvalue()))
+                (&raw mut __tmp_24).write(CxxVector::end((&raw mut v3).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
     };
     assert!(
-        (((CxxVector::size((&mut v3).bind_lvalue_const())) == (5_usize)) && ((big) >= (k)))
+        (((CxxVector::size((&raw mut v3).bind_lvalue_const())) == (5_usize)) && ((big) >= (k)))
             && (((pk.1) as usize) == (k))
     );
     object!(ci, (RandomAccessIterator<u64>), |ci| {
@@ -438,12 +452,12 @@ pub unsafe fn size_t_in_rules_3() {
             (ci),
             (temporary!(
                 __tmp_25,
-                (&raw mut __tmp_25).write(CxxVector::begin((&mut v).bind_lvalue()))
+                (&raw mut __tmp_25).write(CxxVector::begin((&raw mut v).bind_lvalue()))
             ))
             .bind_lvalue_const(),
         )
     });
-    assert!(((*Indirection::indirection((&mut ci).bind_lvalue_const()).as_ptr()) == (9_u64)));
+    assert!(((*Indirection::indirection((&raw mut ci).bind_lvalue_const()).as_ptr()) == (9_u64)));
 }
 pub fn main() {
     unsafe {
@@ -498,8 +512,8 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_26 = (sz as u64));
             temporary!(__tmp_27 = (::std::mem::size_of::<i64>() as u64).wrapping_add(ul));
             (*{
-                let __a: *const _ = &mut __tmp_26;
-                let __b: *const _ = &mut __tmp_27;
+                let __a: *const _ = &raw mut __tmp_26;
+                let __b: *const _ = &raw mut __tmp_27;
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -513,8 +527,8 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_28 = (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)));
             (*{
-                let __a: *const _ = &mut __tmp_28;
-                let __b: *const _ = &mut ul;
+                let __a: *const _ = &raw mut __tmp_28;
+                let __b: *const _ = &raw mut ul;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -532,8 +546,8 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_29 = (sz as u64));
             temporary!(__tmp_30 = (4_usize as u64));
             (*{
-                let __a: *const _ = &mut __tmp_29;
-                let __b: *const _ = &mut __tmp_30;
+                let __a: *const _ = &raw mut __tmp_29;
+                let __b: *const _ = &raw mut __tmp_30;
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -595,8 +609,8 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_31 = (sd as i64));
             temporary!(__tmp_32 = (sm as i64));
             (*{
-                let __a: *const _ = &mut __tmp_31;
-                let __b: *const _ = &mut __tmp_32;
+                let __a: *const _ = &raw mut __tmp_31;
+                let __b: *const _ = &raw mut __tmp_32;
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -612,8 +626,8 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_33 = (sd as i64));
             temporary!(__tmp_34 = (sm as i64));
             (*{
-                let __a: *const _ = &mut __tmp_33;
-                let __b: *const _ = &mut __tmp_34;
+                let __a: *const _ = &raw mut __tmp_33;
+                let __b: *const _ = &raw mut __tmp_34;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -648,8 +662,8 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_35 = 1_u64);
                 temporary!(__tmp_36 = (mx as u64));
                 (*{
-                    let __a: *const _ = &mut __tmp_35;
-                    let __b: *const _ = &mut __tmp_36;
+                    let __a: *const _ = &raw mut __tmp_35;
+                    let __b: *const _ = &raw mut __tmp_36;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -662,8 +676,8 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_37 = (mx as u64));
                 temporary!(__tmp_38 = ((mx).wrapping_sub(3_usize) as u64));
                 (*{
-                    let __a: *const _ = &mut __tmp_37;
-                    let __b: *const _ = &mut __tmp_38;
+                    let __a: *const _ = &raw mut __tmp_37;
+                    let __b: *const _ = &raw mut __tmp_38;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -691,9 +705,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*(sizes_end.offset(-((1) as isize)))) == (4_usize)));
     let mut set: ::libc::fd_set = std::mem::zeroed::<::libc::fd_set>();
-    libc::FD_ZERO((&mut set as *mut ::libc::fd_set));
-    libc::FD_SET(3, (&mut set as *mut ::libc::fd_set));
-    assert!((libc::FD_ISSET(3, (&mut set as *mut ::libc::fd_set).cast_const()) as i32 != 0));
+    libc::FD_ZERO((&raw mut set as *mut ::libc::fd_set));
+    libc::FD_SET(3, (&raw mut set as *mut ::libc::fd_set));
+    assert!((libc::FD_ISSET(3, (&raw mut set as *mut ::libc::fd_set).cast_const()) as i32 != 0));
     (*libcc2rs::cpp2rust_errno_unsafe()) = 42;
     assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (42)));
     assert!(((u32::from_be(u32::to_be(7_u32))) == (7_u32)));

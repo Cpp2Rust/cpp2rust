@@ -43,14 +43,14 @@ unsafe fn main_0() -> i32 {
                 (0).into(),
                 (10).into(),
                 (1).into(),
-                (&mut x as *mut i32).into(),
+                (&raw mut x as *mut i32).into(),
                 (0).into(),
                 (20).into(),
             ])
         )) == (130))
     );
     let mut y: i32 = 50;
-    assert!(((mixed_args_0(1, Box::new([(1).into(), (&mut y as *mut i32).into(),]))) == (50)));
+    assert!(((mixed_args_0(1, Box::new([(1).into(), (&raw mut y as *mut i32).into(),]))) == (50)));
     assert!(
         ((mixed_args_0(
             2,

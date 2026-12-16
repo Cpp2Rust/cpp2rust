@@ -30,22 +30,22 @@ impl Chain {
     }
     pub unsafe fn add_4(this: *mut Self, mut n: i32) -> *mut Chain {
         (*this).v += n;
-        return &mut (*this);
+        return &raw mut (*this);
     }
     pub unsafe fn add_5(this: *mut Self, mut n: i32) -> *mut Chain {
         (*this).v += n;
-        return &mut (*this);
+        return &raw mut (*this);
     }
     pub unsafe fn take(this: *mut Self, __return: *mut Chain) {
-        Chain::constructor_3(__return, RvalueRef::bind(&mut (*this)));
+        Chain::constructor_3(__return, RvalueRef::bind(&raw mut (*this)));
         return;
     }
     pub unsafe fn copy(this: *const Self, __return: *mut Chain) {
-        Chain::constructor_2(__return, LvalueRef::bind(&(*this)));
+        Chain::constructor_2(__return, LvalueRef::bind(&raw const (*this)));
         return;
     }
     pub unsafe fn self_(this: *mut Self) -> *mut Chain {
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 pub unsafe fn consume_0(c: ParameterObject<Chain>) -> i32 {
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
                         RvalueRef::bind(Chain::self_(&raw mut g,))
                     )
                 );
-                consume_0(ParameterObject::bind(&mut __tmp_1))
+                consume_0(ParameterObject::bind(&raw mut __tmp_1))
             }) == (21))
         )
     };

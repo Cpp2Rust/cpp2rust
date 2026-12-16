@@ -53,6 +53,7 @@ pub unsafe fn test_0() {
                     &raw mut (*(converted)).0,
                     ((&raw mut source.0).bind_lvalue(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *mut i32);
                 p1_constructible_from_Meters::constructor_1(__return, (*__arg0));
             };
             {
@@ -60,6 +61,7 @@ pub unsafe fn test_0() {
                     &raw mut (*(converted)).1,
                     ((&raw mut source.1).bind_lvalue(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *mut p1_constructible_from_Ratio);
                 __return.write(p1_constructible_from_Ratio::to_i32(&raw const (*__arg0)));
             };
         }
@@ -105,7 +107,7 @@ pub unsafe fn test_1() {
     );
     object!(
         copy,
-        p1_copy_constructible_NonConstCopy::constructor_2(LvalueRef::bind(&mut original))
+        p1_copy_constructible_NonConstCopy::constructor_2(LvalueRef::bind(&raw mut original))
     );
     assert!(((copy.value) == (2)));
 }

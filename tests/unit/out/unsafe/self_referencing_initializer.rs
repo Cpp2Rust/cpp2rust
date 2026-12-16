@@ -59,40 +59,40 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut list: list_head = <list_head>::default();
     list = list_head {
-        next: (&mut list as *mut list_head),
+        next: (&raw mut list as *mut list_head),
     };
-    assert!(((list.next) == (&mut list as *mut list_head)));
+    assert!(((list.next) == (&raw mut list as *mut list_head)));
     let mut n: node = <node>::default();
     n = node {
         value: 42,
-        value_ptr: (&mut n.value as *mut i32),
+        value_ptr: (&raw mut n.value as *mut i32),
     };
-    assert!(((n.value_ptr) == (&mut n.value as *mut i32)));
+    assert!(((n.value_ptr) == (&raw mut n.value as *mut i32)));
     (*n.value_ptr) = 7;
     assert!(((n.value) == (7)));
     let mut arr: [list_head; 2] = [<list_head>::default(); 2];
     arr = [
         list_head {
-            next: (&mut arr[(1) as usize] as *mut list_head),
+            next: (&raw mut arr[(1) as usize] as *mut list_head),
         },
         list_head {
-            next: (&mut arr[(0) as usize] as *mut list_head),
+            next: (&raw mut arr[(0) as usize] as *mut list_head),
         },
     ];
-    assert!(((arr[(0) as usize].next) == (&mut arr[(1) as usize] as *mut list_head)));
-    assert!(((arr[(1) as usize].next) == (&mut arr[(0) as usize] as *mut list_head)));
+    assert!(((arr[(0) as usize].next) == (&raw mut arr[(1) as usize] as *mut list_head)));
+    assert!(((arr[(1) as usize].next) == (&raw mut arr[(0) as usize] as *mut list_head)));
     let mut d: node_with_defaults = <node_with_defaults>::default();
     d = node_with_defaults {
-        next: (&mut d as *mut node_with_defaults),
+        next: (&raw mut d as *mut node_with_defaults),
         value: 3,
     };
-    assert!(((d.next) == (&mut d as *mut node_with_defaults)));
+    assert!(((d.next) == (&raw mut d as *mut node_with_defaults)));
     assert!(((d.value) == (3)));
     let mut called: list_head = <list_head>::default();
     called = list_head {
-        next: init_0((&mut called as *mut list_head)),
+        next: init_0((&raw mut called as *mut list_head)),
     };
-    assert!(((called.next) == (&mut called as *mut list_head)));
+    assert!(((called.next) == (&raw mut called as *mut list_head)));
     let mut size: usize = ::std::mem::size_of::<usize>();
     assert!(((size) == (::std::mem::size_of::<usize>())));
     return 0;

@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
                         3
                     )
                 );
-                f_0(ParameterObject::bind(&mut __tmp_0))
+                f_0(ParameterObject::bind(&raw mut __tmp_0))
             }) == (3_usize))
         )
     };
@@ -53,17 +53,17 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxVector::size((&raw mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))
-            + (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)))
-            + (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)))
+        ((((*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize))
+            + (*CxxVector::element((&raw mut v).bind_lvalue(), 1_usize)))
+            + (*CxxVector::element((&raw mut v).bind_lvalue(), 2_usize)))
             == (15))
     );
     temporary!(__tmp_2: [ i32 ; 2] = ZeroInitialization::zero_init());
     let mut l: CxxInitializerList<i32> =
         CxxInitializerList::new((temporary!(__tmp_2 = [7, 8,]) as *const i32), 2);
-    assert!(((CxxInitializerList::size((&mut l).bind_lvalue_const())) == (2_usize)));
+    assert!(((CxxInitializerList::size((&raw mut l).bind_lvalue_const())) == (2_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -15,7 +15,7 @@ pub unsafe fn size_of_2(mut i: i32) -> usize {
 }
 pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
-    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize];
+    return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize];
 }
 #[repr(C)]
 #[derive(
@@ -72,11 +72,11 @@ unsafe fn main_0() -> i32 {
     let mut x2: i32 = 2;
     let mut x3: i32 = 10;
     let mut x4: i32 = 20;
-    let mut p1: *mut i32 = (&mut x1 as *mut i32);
-    let mut p2: *mut i32 = (&mut x2 as *mut i32);
+    let mut p1: *mut i32 = (&raw mut x1 as *mut i32);
+    let mut p2: *mut i32 = (&raw mut x2 as *mut i32);
     let mut r1: i32 = (*{
-        let __a: *const _ = &mut x1;
-        let __b: *const _ = &mut x2;
+        let __a: *const _ = &raw mut x1;
+        let __b: *const _ = &raw mut x2;
         if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
             __b
         } else {
@@ -84,8 +84,8 @@ unsafe fn main_0() -> i32 {
         }
     });
     let mut r2: i32 = (*{
-        let __a: *const _ = &mut x3;
-        let __b: *const _ = &mut x4;
+        let __a: *const _ = &raw mut x3;
+        let __b: *const _ = &raw mut x4;
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
             __b
         } else {
@@ -94,7 +94,7 @@ unsafe fn main_0() -> i32 {
     });
     let mut r3: i32 = (*{
         let __a: *const _ = p1;
-        let __b: *const _ = &mut x2;
+        let __b: *const _ = &raw mut x2;
         if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
             __b
         } else {
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
     });
     let mut r4: i32 = (*{
         let __a: *const _ = p2;
-        let __b: *const _ = &mut x3;
+        let __b: *const _ = &raw mut x3;
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
             __b
         } else {
@@ -117,8 +117,8 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_0 = 30);
             temporary!(__tmp_1 = 40);
             (*{
-                let __a: *const _ = &mut __tmp_0;
-                let __b: *const _ = &mut __tmp_1;
+                let __a: *const _ = &raw mut __tmp_0;
+                let __b: *const _ = &raw mut __tmp_1;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -251,7 +251,7 @@ unsafe fn main_0() -> i32 {
                         temporary!(__tmp_14 = (largest as u64));
                         (*match ((temporary!(__tmp_13 = (size_of_2(i,) as u64)) as *const u64),) {
                             (__tmp_12,) => {
-                                let __a: *const _ = &mut __tmp_14;
+                                let __a: *const _ = &raw mut __tmp_14;
                                 let __b: *const _ = __tmp_12;
                                 if LessThanComparable::is_less(
                                     __a.bind_lvalue_const(),

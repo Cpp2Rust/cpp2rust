@@ -356,6 +356,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             );
@@ -382,6 +383,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as u64));
                 },
             );
@@ -408,6 +410,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as i32));
                 },
             );
@@ -436,6 +439,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             );
@@ -468,6 +472,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             );

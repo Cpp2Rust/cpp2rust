@@ -22,25 +22,26 @@ pub unsafe fn test_0() {
             let mut __v: RandomAccessIterator<(Option<Box<i32>>, i32)> =
                 ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert_rvalue(
-                (&mut pairs).bind_lvalue(),
+                (&raw mut pairs).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_0),
                         (temporary!(
                             __tmp_1,
-                            (&raw mut __tmp_1).write(CxxVector::end((&mut pairs).bind_lvalue()))
+                            (&raw mut __tmp_1)
+                                .write(CxxVector::end((&raw mut pairs).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
                 ))
                 .bind_parameter_object(),
-                (&mut source).bind_rvalue(),
+                (&raw mut source).bind_rvalue(),
             ));
         }
     };
     assert!(
-        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+        ((*(*CxxVector::element((&raw mut pairs).bind_lvalue(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
@@ -57,9 +58,12 @@ pub unsafe fn test_1() {
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
-    CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
+    CxxVector::push_back_rvalue(
+        (&raw mut pairs).bind_lvalue(),
+        (&raw mut source).bind_rvalue(),
+    );
     assert!(
-        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+        ((*(*CxxVector::element((&raw mut pairs).bind_lvalue(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))

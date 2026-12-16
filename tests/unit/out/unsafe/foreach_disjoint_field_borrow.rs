@@ -32,18 +32,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    CxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut s.v).bind_lvalue(), (&mut (1)).bind_rvalue());
     {
         object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
-            .write(CxxVector::begin((&mut s.v).bind_lvalue())));
+            .write(CxxVector::begin((&raw mut s.v).bind_lvalue())));
         object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1)
-            .write(CxxVector::end((&mut s.v).bind_lvalue())));
+            .write(CxxVector::end((&raw mut s.v).bind_lvalue())));
         'loop_: for _ in Iterator::new(
-            (&mut __begin1).bind_lvalue(),
-            (&mut __end1).bind_lvalue_const(),
+            (&raw mut __begin1).bind_lvalue(),
+            (&raw mut __end1).bind_lvalue_const(),
         ) {
             let mut e: i32 =
-                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                (*Indirection::indirection((&raw mut __begin1).bind_lvalue_const()).as_ptr());
             s.a.postfix_inc();
         }
     }

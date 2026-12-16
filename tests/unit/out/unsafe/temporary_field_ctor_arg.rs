@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
         H::constructor_1(
             h,
-            LvalueRef::bind(&(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values),
+            LvalueRef::bind(&raw const (*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values),
         )
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last));

@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
         {
             let c: Counted = {
                 let mut __v: Counted = ZeroInitialization::zero_init();
-                Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
+                Counted::constructor_2(&raw mut __v, LvalueRef::bind(&raw const c));
                 __v
             };
         },
@@ -103,12 +103,12 @@ unsafe fn main_0() -> i32 {
                 {
                     let c: Counted = {
                         let mut __v: Counted = ZeroInitialization::zero_init();
-                        Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
+                        Counted::constructor_2(&raw mut __v, LvalueRef::bind(&raw const c));
                         __v
                     };
                 },
                 |__return: *mut Counted| {
-                    Counted::constructor_2(__return, LvalueRef::bind(&c));
+                    Counted::constructor_2(__return, LvalueRef::bind(&raw const c));
                     return;
                 }
             )
@@ -125,7 +125,7 @@ unsafe fn main_0() -> i32 {
                 for __tmp_1 in 0..2 {
                     Counted::constructor_2(
                         &raw mut (*&raw mut __v)[__tmp_1],
-                        LvalueRef::bind(&arr[(__tmp_1)]),
+                        LvalueRef::bind(&raw const arr[(__tmp_1)]),
                     );
                 }
                 __v

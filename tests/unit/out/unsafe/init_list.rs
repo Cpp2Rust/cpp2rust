@@ -29,7 +29,7 @@ pub struct Holder {
 impl Holder {
     pub unsafe fn operator_assign_1(this: *mut Self, o: *mut Pair) -> *mut Holder {
         (*this).p = (*o);
-        return &mut (*this);
+        return &raw mut (*this);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
@@ -83,14 +83,14 @@ unsafe fn main_0() -> i32 {
                 __tmp_0 =
                     CxxInitializerList::new((temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32), 4)
             );
-            f_0(ParameterObject::bind(&mut __tmp_0))
+            f_0(ParameterObject::bind(&raw mut __tmp_0))
         })
     };
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
-    Holder::operator_assign_1(&raw mut h, &mut p);
+    Holder::operator_assign_1(&raw mut h, &raw mut p);
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
-    assert!(((sum_1(&p,)) == (3)));
+    assert!(((sum_1(&raw const p,)) == (3)));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;

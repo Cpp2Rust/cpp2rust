@@ -24,10 +24,10 @@ pub struct Y {
 }
 impl Y {
     pub unsafe fn foo(this: *mut Self) -> *mut X {
-        return &mut (*this).x;
+        return &raw mut (*this).x;
     }
     pub unsafe fn ptr(this: *mut Self) -> *mut X {
-        return (&mut (*this).x as *mut X);
+        return (&raw mut (*this).x as *mut X);
     }
 }
 pub fn main() {
@@ -45,13 +45,13 @@ unsafe fn main_0() -> i32 {
     x2 = x1;
     x3 = ((x1) + (5));
     x4 = ((x3) + (x2));
-    let mut p1: *mut i32 = (&mut x1 as *mut i32);
-    p1 = (&mut x2 as *mut i32);
+    let mut p1: *mut i32 = (&raw mut x1 as *mut i32);
+    p1 = (&raw mut x2 as *mut i32);
     (*p1) = x1;
     (*p1) = (((x1) + (x4)) + (1));
     let mut x5: i32 = (*p1);
     let mut x6: i32 = (((*p1) + (x3)) + (5));
-    let r: *mut i32 = &mut x1;
+    let r: *mut i32 = &raw mut x1;
     (*r) = 5;
     (*r) = ((*p1) + (5));
     let mut x7: i32 = (*r);
@@ -60,12 +60,12 @@ unsafe fn main_0() -> i32 {
     let mut x: X = X { x: 1 };
     let mut y: Y = Y {
         x: X { x: 0 },
-        p: (&mut x as *mut X),
+        p: (&raw mut x as *mut X),
     };
     y.x.x = 5;
     (*Y::foo(&raw mut y)).x = 1;
     (*y.p).x = 10;
-    let mut p3: *mut Y = (&mut y as *mut Y);
+    let mut p3: *mut Y = (&raw mut y as *mut Y);
     (*(*p3).p).x = 100;
     (*Y::ptr(&raw mut y)).x = 1;
     (*Y::ptr(&raw mut y)).x = 50;

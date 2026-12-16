@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0(mut p: *mut i32) -> *mut i32 {
-    return (&mut (*p.offset((5) as isize)) as *mut i32);
+    return (&raw mut (*p.offset((5) as isize)) as *mut i32);
 }
 pub fn main() {
     unsafe {
@@ -28,7 +28,8 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut out: i32 = (*foo_0((&mut (*p1.offset((1) as isize)) as *mut i32)).offset((3) as isize));
+    let mut out: i32 =
+        (*foo_0((&raw mut (*p1.offset((1) as isize)) as *mut i32)).offset((3) as isize));
     {
         let __p = p1;
         if !__p.is_null() {

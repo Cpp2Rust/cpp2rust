@@ -99,19 +99,19 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (2)));
     let mut storage: i32 = 11;
-    let mut p: *mut i32 = (&mut storage as *mut i32);
+    let mut p: *mut i32 = (&raw mut storage as *mut i32);
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut h: Holder = Holder { field: 17 };
-    let mut hp: *mut Holder = (&mut h as *mut Holder);
+    let mut hp: *mut Holder = (&raw mut h as *mut Holder);
     object!(nt, NonTrivial::constructor_1());
-    unused_ref_param_1(&nt);
-    unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
+    unused_ref_param_1(&raw const nt);
+    unused_ptr_param_2((&raw mut nt as *mut NonTrivial).cast_const());
     let mut g: NonCopyable = NonCopyable {
         value: Some(Box::new(9)),
     };
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
     ();
-    unused_noncopyable_param_5(&g);
+    unused_noncopyable_param_5(&raw const g);
     assert!(
         ((*g.value
             .as_deref()

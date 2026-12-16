@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
         ((((*(*t).a.as_mut_ptr().add((0) as usize)).id) == (10))
             && (((*(*t).a.as_mut_ptr().add((1) as usize)).w) == (20)))
     );
-    let mut tail: *mut E = ((&mut (*t.offset((1) as isize)) as *mut T) as *mut T as *mut E);
+    let mut tail: *mut E = ((&raw mut (*t.offset((1) as isize)) as *mut T) as *mut T as *mut E);
     assert!(((tail) == ((*t).a.as_mut_ptr().add((1) as usize))));
     (*tail.offset((0) as isize)).id = 30;
     (*t).cap = 4;

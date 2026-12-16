@@ -40,10 +40,10 @@ unsafe fn main_0() -> i32 {
         let mut __begin1: *mut Pair = arr.as_mut_ptr();
         let mut __end1: *mut Pair = arr.as_mut_ptr().offset((3_i64) as isize);
         'loop_: for _ in Iterator::new(
-            (&mut __begin1).bind_lvalue(),
-            (&mut __end1).bind_lvalue_const(),
+            (&raw mut __begin1).bind_lvalue(),
+            (&raw mut __end1).bind_lvalue_const(),
         ) {
-            let __decomp_0: *mut Pair = &mut (*__begin1);
+            let __decomp_0: *mut Pair = &raw mut (*__begin1);
             (*__decomp_0).first += (*__decomp_0).second;
         }
     }
@@ -53,8 +53,8 @@ unsafe fn main_0() -> i32 {
         let mut __begin1: *mut Pair = arr.as_mut_ptr();
         let mut __end1: *mut Pair = arr.as_mut_ptr().offset((3_i64) as isize);
         'loop_: for _ in Iterator::new(
-            (&mut __begin1).bind_lvalue(),
-            (&mut __end1).bind_lvalue_const(),
+            (&raw mut __begin1).bind_lvalue(),
+            (&raw mut __end1).bind_lvalue_const(),
         ) {
             let mut __decomp_1: Pair = (*__begin1);
             __decomp_1.first = 0;
@@ -68,10 +68,10 @@ unsafe fn main_0() -> i32 {
         let mut __begin1: *mut Pair = arr.as_mut_ptr();
         let mut __end1: *mut Pair = arr.as_mut_ptr().offset((3_i64) as isize);
         'loop_: for _ in Iterator::new(
-            (&mut __begin1).bind_lvalue(),
-            (&mut __end1).bind_lvalue_const(),
+            (&raw mut __begin1).bind_lvalue(),
+            (&raw mut __end1).bind_lvalue_const(),
         ) {
-            let __decomp_2: *const Pair = &(*__begin1);
+            let __decomp_2: *const Pair = &raw const (*__begin1);
             sum += (((*__decomp_2).first) * ((*__decomp_2).second));
         }
     }

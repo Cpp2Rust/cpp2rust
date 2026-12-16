@@ -39,14 +39,20 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
     arr[(0) as usize].tag = 7;
     CxxVector::push_back_rvalue(
-        (&mut arr[(1) as usize].data).bind_lvalue(),
+        (&raw mut arr[(1) as usize].data).bind_lvalue(),
         (&mut (42)).bind_rvalue(),
     );
     assert!(((arr[(0) as usize].tag) == (7)));
-    assert!(((CxxVector::size((&mut arr[(1) as usize].data).bind_lvalue_const())) == (1_usize)));
-    assert!(((*CxxVector::element((&mut arr[(1) as usize].data).bind_lvalue(), 0_usize)) == (42)));
+    assert!(
+        ((CxxVector::size((&raw mut arr[(1) as usize].data).bind_lvalue_const())) == (1_usize))
+    );
+    assert!(
+        ((*CxxVector::element((&raw mut arr[(1) as usize].data).bind_lvalue(), 0_usize)) == (42))
+    );
     assert!(((arr[(2) as usize].tag) == (0)));
-    assert!(((CxxVector::size((&mut arr[(2) as usize].data).bind_lvalue_const())) == (0_usize)));
+    assert!(
+        ((CxxVector::size((&raw mut arr[(2) as usize].data).bind_lvalue_const())) == (0_usize))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

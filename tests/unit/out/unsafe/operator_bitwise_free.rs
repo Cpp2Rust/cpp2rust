@@ -108,42 +108,42 @@ unsafe fn main_0() -> i32 {
     let mut b: S = S { v: 10_u32 };
     assert!(
         ((({
-            let _a: *const S = &a;
+            let _a: *const S = &raw const a;
             operator_bitnot_0(_a)
         })
         .v) == (!12_u32))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_bitand_1(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_bitand_1(_a, &raw const b)
         })
         .v) == (8_u32))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_bitor_3(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_bitor_3(_a, &raw const b)
         })
         .v) == (14_u32))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
-            operator_bitxor_2(_a, &b)
+            let _a: *const S = &raw const a;
+            operator_bitxor_2(_a, &raw const b)
         })
         .v) == (6_u32))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
+            let _a: *const S = &raw const a;
             operator_shl_4(_a, 2)
         })
         .v) == (48_u32))
     );
     assert!(
         ((({
-            let _a: *const S = &a;
+            let _a: *const S = &raw const a;
             operator_shr_5(_a, 2)
         })
         .v) == (3_u32))

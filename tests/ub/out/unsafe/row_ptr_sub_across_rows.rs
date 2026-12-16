@@ -17,7 +17,7 @@ unsafe fn main_0() -> i32 {
     let mut rows: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
     return ((((rows[(1) as usize].as_mut_ptr() as usize)
         .wrapping_sub(
-            ((&mut rows[(0) as usize][(0) as usize] as *mut i32).offset((2) as isize)) as usize,
+            ((&raw mut rows[(0) as usize][(0) as usize] as *mut i32).offset((2) as isize)) as usize,
         )
         .cast_signed()
         / ::std::mem::size_of::<i32>().cast_signed()) as i64) as i32);

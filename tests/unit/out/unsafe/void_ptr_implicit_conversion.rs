@@ -20,7 +20,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut value: i32 = 41;
-    let mut opaque: *mut ::libc::c_void = ((&mut value as *mut i32) as *mut ::libc::c_void);
+    let mut opaque: *mut ::libc::c_void = ((&raw mut value as *mut i32) as *mut ::libc::c_void);
     let mut typed: *mut i32 = (opaque as *mut i32);
     assert!(((bump_0(opaque,)) == (42)));
     assert!(((*typed) == (42)));

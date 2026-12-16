@@ -37,10 +37,10 @@ unsafe fn main_0() -> i32 {
     assert!((p).is_null());
     assert!(((zero_1()) == (0_i64)));
     let mut x: i32 = 5;
-    destroy_2((&mut x as *mut i32));
+    destroy_2((&raw mut x as *mut i32));
     assert!(((x) == (5)));
     let mut pod: Pod = Pod { v: 7 };
-    destroy_3((&mut pod as *mut Pod));
+    destroy_3((&raw mut pod as *mut Pod));
     assert!(((pod.v) == (7)));
     return 0;
 }

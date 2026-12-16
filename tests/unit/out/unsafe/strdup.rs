@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
     let mut rec: record = record {
         name: std::ptr::null_mut(),
     };
-    let mut r: *mut record = (&mut rec as *mut record);
+    let mut r: *mut record = (&raw mut rec as *mut record);
     (*r).name = c_strdup(p);
     assert!((!(((*r).name).is_null())));
     assert!(((libc::strcmp(((*r).name).cast_const(), p)) == (0)));

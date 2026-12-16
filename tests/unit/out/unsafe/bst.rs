@@ -79,30 +79,30 @@ unsafe fn main_0() -> i32 {
     }));
     let _dtor_n4 =
         std::mem::DropGuard::new(&raw mut n4, |__p| unsafe { Destructible::destroy(__p) });
-    let mut ptr1: *mut node_t = (&mut (*tree.as_deref().map_or(::std::ptr::null_mut(), |v| {
+    let mut ptr1: *mut node_t = (&raw mut (*tree.as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const node_t as *mut node_t
     })) as *mut node_t);
     ptr1 = insert_1(
         ptr1,
-        (&mut (*n1.as_deref().map_or(::std::ptr::null_mut(), |v| {
+        (&raw mut (*n1.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );
     ptr1 = insert_1(
         ptr1,
-        (&mut (*n2.as_deref().map_or(::std::ptr::null_mut(), |v| {
+        (&raw mut (*n2.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );
     ptr1 = insert_1(
         ptr1,
-        (&mut (*n3.as_deref().map_or(::std::ptr::null_mut(), |v| {
+        (&raw mut (*n3.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );
     ptr1 = insert_1(
         ptr1,
-        (&mut (*n4.as_deref().map_or(::std::ptr::null_mut(), |v| {
+        (&raw mut (*n4.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const node_t as *mut node_t
         })) as *mut node_t),
     );

@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_1 = 5);
-                foo_0(&mut __tmp_1)
+                foo_0(&raw mut __tmp_1)
             }) == (5))
         )
     };

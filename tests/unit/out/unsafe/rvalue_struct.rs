@@ -30,7 +30,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s1, S::constructor_1(1, 2));
-    let s2: *mut S = &mut s1;
+    let s2: *mut S = &raw mut s1;
     assert!((((*s2).a) == (1)));
     assert!((((*s2).b) == (2)));
     return 0;

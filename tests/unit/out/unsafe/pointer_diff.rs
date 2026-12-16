@@ -15,8 +15,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: [i32; 5] = [1, 2, 3, 4, 5];
-    let mut p0: *const i32 = (&mut a[(0) as usize] as *mut i32).cast_const();
-    let mut p1: *const i32 = (&mut a[(4) as usize] as *mut i32).cast_const();
+    let mut p0: *const i32 = (&raw mut a[(0) as usize] as *mut i32).cast_const();
+    let mut p1: *const i32 = (&raw mut a[(4) as usize] as *mut i32).cast_const();
     assert!(
         ((((p1 as usize).wrapping_sub(p0 as usize).cast_signed()
             / ::std::mem::size_of::<i32>().cast_signed()) as i64)
@@ -34,8 +34,8 @@ unsafe fn main_0() -> i32 {
     );
     let mut m: [[i32; 3]; 2] = [[0; 3], [0; 3]];
     assert!(
-        (((((&mut m[(1) as usize][(0) as usize] as *mut i32) as usize)
-            .wrapping_sub((&mut m[(1) as usize][(2) as usize] as *mut i32) as usize)
+        (((((&raw mut m[(1) as usize][(0) as usize] as *mut i32) as usize)
+            .wrapping_sub((&raw mut m[(1) as usize][(2) as usize] as *mut i32) as usize)
             .cast_signed()
             / ::std::mem::size_of::<i32>().cast_signed()) as i64)
             == (-2_i32 as i64))

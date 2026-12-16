@@ -415,6 +415,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Counted::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             );

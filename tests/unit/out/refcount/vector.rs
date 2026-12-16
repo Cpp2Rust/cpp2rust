@@ -325,6 +325,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             ));
@@ -900,6 +901,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as i64));
                 },
             ))
@@ -961,6 +963,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write(((__arg0.read()) as i64));
                     },
                 ));
@@ -1000,6 +1003,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write(((__arg0.read()) as f64));
                     },
                 ));
@@ -1039,6 +1043,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         Wrapped::constructor_1(__return.clone(), (__arg0.read()));
                     },
                 ));
@@ -1096,6 +1101,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write((__arg0.read()));
                     },
                 ));

@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
             2,
             Box::new([
                 (0 as *mut ::libc::c_void).into(),
-                (&mut x as *mut i32).into(),
+                (&raw mut x as *mut i32).into(),
             ])
         )) == (42))
     );
@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
             Box::new([
                 (0 as *mut ::libc::c_void).into(),
                 (0 as *mut ::libc::c_void).into(),
-                (&mut x as *mut i32).into(),
+                (&raw mut x as *mut i32).into(),
             ])
         )) == (42))
     );

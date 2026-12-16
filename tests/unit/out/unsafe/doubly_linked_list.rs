@@ -99,7 +99,7 @@ unsafe fn main_0() -> i32 {
         next: std::ptr::null_mut(),
         prev: std::ptr::null_mut(),
     };
-    let mut head: *mut Node = (&mut n0 as *mut Node);
+    let mut head: *mut Node = (&raw mut n0 as *mut Node);
     let mut n1: Node = Node {
         val: 4,
         next: std::ptr::null_mut(),
@@ -135,13 +135,13 @@ unsafe fn main_0() -> i32 {
         next: std::ptr::null_mut(),
         prev: std::ptr::null_mut(),
     };
-    Append_2(&mut (*head), &mut n1);
-    Append_2(&mut (*head), &mut n2);
-    Append_2(&mut (*head), &mut n3);
-    Append_2(&mut (*head), &mut n4);
-    Append_2(&mut (*head), &mut n5);
-    Append_2(&mut (*head), &mut n6);
-    Append_2(&mut (*head), &mut n7);
+    Append_2(&raw mut (*head), &raw mut n1);
+    Append_2(&raw mut (*head), &raw mut n2);
+    Append_2(&raw mut (*head), &raw mut n3);
+    Append_2(&raw mut (*head), &raw mut n4);
+    Append_2(&raw mut (*head), &raw mut n5);
+    Append_2(&raw mut (*head), &raw mut n6);
+    Append_2(&raw mut (*head), &raw mut n7);
     head = Delete_3(head, 5);
     head = Delete_3(head, 0);
     head = Delete_3(head, -2_i32);

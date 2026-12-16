@@ -53,7 +53,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: i32 = 7;
-    assert!(((classify_0((&mut v as *mut i32),)) == (7)));
+    assert!(((classify_0((&raw mut v as *mut i32),)) == (7)));
     assert!(((classify_1(1_i64,)) == (2)));
     assert!(((classify_2(1,)) == (1)));
     assert!(((keep_both_3(1,)) == (2)));

@@ -25,23 +25,23 @@ impl S {
     }
 }
 pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {
-    CxxVector::push_back((v).bind_lvalue(), (&mut k).bind_lvalue_const());
+    CxxVector::push_back((v).bind_lvalue(), (&raw mut k).bind_lvalue_const());
 }
 pub unsafe fn run_1(mut h: *mut S) {
     ({
-        let _v: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
+        let _v: *mut CxxVector<i32> = (&raw mut (*h).v as *mut CxxVector<i32>);
         let _k: i32 = (*h).tag;
         add_0(_v, _k)
     });
-    let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
+    let mut pv: *mut CxxVector<i32> = (&raw mut (*h).v as *mut CxxVector<i32>);
     CxxVector::push_back_rvalue(
         (pv).bind_lvalue(),
         (&mut ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32)).bind_rvalue(),
     );
     assert!(
-        (((CxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize)) == (7)))
-            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), 1_usize)) == (1))
+        (((CxxVector::size((&raw mut (*h).v).bind_lvalue_const())) == (2_usize))
+            && ((*CxxVector::element((&raw mut (*h).v).bind_lvalue(), 0_usize)) == (7)))
+            && ((*CxxVector::element((&raw mut (*h).v).bind_lvalue(), 1_usize)) == (1))
     );
     assert!((((*h).tag) == (7)));
 }
@@ -54,7 +54,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(local, S::constructor_1());
     local.tag = 7;
-    run_1((&mut local as *mut S));
+    run_1((&raw mut local as *mut S));
     let mut heap: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
         S::constructor_1(__p);

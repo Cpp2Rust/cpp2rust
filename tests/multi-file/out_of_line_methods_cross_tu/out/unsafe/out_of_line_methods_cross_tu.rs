@@ -71,22 +71,22 @@ unsafe fn main_0() -> i32 {
     assert!(((S::get(&raw const s,)) == (4)));
     assert!(((S::add(&raw mut s, 2,)) == (6)));
     object!(m, M::constructor_1(2));
-    object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
+    object!(n, M::constructor_2(RvalueRef::bind(&raw mut m)));
     assert!(((n.v) == (2)));
-    object!(c, M::constructor_3(LvalueRef::bind(&n)));
+    object!(c, M::constructor_3(LvalueRef::bind(&raw const n)));
     assert!(((c.v) == (3)));
     assert!(((move_m_1(5,)) == (5)));
     object!(d, D::constructor_1());
     assert!(((d.n) == (0)) && ((d.p).is_null()));
     object!(derived, Derived::constructor_1(3));
-    let mut base: *mut dyn Base = (&mut derived as *mut Derived);
+    let mut base: *mut dyn Base = (&raw mut derived as *mut Derived);
     assert!((((*base).apply(5,)) == (15)));
     let mut pair: Pair = Pair {
         first: 7,
         second: 3,
     };
-    assert!(((pair_sum_2((&mut pair as *mut Pair).cast_const(),)) == (10)));
-    assert!(((pair_diff_0((&mut pair as *mut Pair).cast_const(),)) == (4)));
+    assert!(((pair_sum_2((&raw mut pair as *mut Pair).cast_const(),)) == (10)));
+    assert!(((pair_diff_0((&raw mut pair as *mut Pair).cast_const(),)) == (4)));
     return 0;
 }
 impl S {
@@ -142,7 +142,7 @@ impl Destructible for D {
 }
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
     object!(m, M::constructor_1(x));
-    object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
+    object!(n, M::constructor_2(RvalueRef::bind(&raw mut m)));
     return n.v;
 }
 impl Derived {}

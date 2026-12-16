@@ -13,10 +13,11 @@ pub unsafe fn test_s6_addr_access_0() {
         1_u8,
     ];
     let mut addr: ::libc::in6_addr = std::mem::zeroed();
-    let mut ap: *mut ::libc::in6_addr = (&mut addr as *mut ::libc::in6_addr);
+    let mut ap: *mut ::libc::in6_addr = (&raw mut addr as *mut ::libc::in6_addr);
     {
         let mut __tmp_0 = {
-            (((*(&mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *mut ::libc::c_void)
+            (((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr()
+                as *mut ::libc::c_void)
         };
         let mut __tmp_1 = { (loopback.as_ptr() as *const ::libc::c_void) };
         if 16_usize != 0 {
@@ -45,23 +46,23 @@ pub unsafe fn test_s6_addr_access_0() {
             diff
         }) == (0))
     );
-    ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(0) as usize] = 32_u8;
+    ((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr)[(0) as usize] = 32_u8;
     ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(1) as usize] = 1_u8;
     assert!(
-        (((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(0) as usize] as i32) == (32))
+        (((((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr)[(0) as usize] as i32) == (32))
             && ((((*(ap as *mut ::libc::in6_addr)).s6_addr)[(1) as usize] as i32) == (1)))
     );
-    ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] =
-        ((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) + 4) as u8;
+    ((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] =
+        ((((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) + 4) as u8;
     ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(15) as usize].postfix_inc();
-    assert!(((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) == (6)));
-    let mut bytes: *mut u8 = ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr();
+    assert!(((((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) == (6)));
+    let mut bytes: *mut u8 = ((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr();
     (*bytes.offset((2) as isize)) = 7_u8;
     assert!(((((*(ap as *mut ::libc::in6_addr)).s6_addr)[(2) as usize] as i32) == (7)));
     let mut fourth: *mut u8 =
-        (&mut ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] as *mut u8);
+        (&raw mut ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] as *mut u8);
     (*fourth) = 8_u8;
-    assert!(((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] as i32) == (8)));
+    assert!(((((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr)[(3) as usize] as i32) == (8)));
     {
         let mut __tmp_2 =
             { (((*(ap as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *mut ::libc::c_void) };
@@ -74,7 +75,7 @@ pub unsafe fn test_s6_addr_access_0() {
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
-                (((*(&mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr()
+                (((*(&raw mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr()
                     as *const ::libc::c_void) as *const u8,
                 16_usize,
             );

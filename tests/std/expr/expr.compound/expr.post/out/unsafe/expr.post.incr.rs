@@ -27,10 +27,10 @@ pub unsafe fn test_2() {
     assert!(((old) == (0)) && ((x) == (1)));
     x.postfix_inc();
     assert!(((x) == (2)));
-    let r: *mut i32 = &mut x;
+    let r: *mut i32 = &raw mut x;
     let mut via_ref: i32 = (*r).postfix_inc();
     assert!(((via_ref) == (2)) && ((x) == (3)));
-    let mut px: *mut i32 = (&mut x as *mut i32);
+    let mut px: *mut i32 = (&raw mut x as *mut i32);
     let mut via_ptr: i32 = (*px).postfix_inc();
     assert!(((via_ptr) == (3)) && ((x) == (4)));
     let mut u: u32 = !0_u32;
@@ -52,7 +52,7 @@ pub unsafe fn test_2() {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_0)) == (11))
     );
     let mut pt: Point = Point { x: 1, y: 0.5_f64 };
-    let mut pp: *mut Point = (&mut pt as *mut Point);
+    let mut pp: *mut Point = (&raw mut pt as *mut Point);
     let mut field_old: i32 = (*pp).x.postfix_inc();
     assert!(((field_old) == (1)) && ((pt.x) == (2)));
     pt.y.postfix_inc();
@@ -67,11 +67,11 @@ pub unsafe fn test_2() {
     (*p.postfix_inc()) = 7;
     assert!(((a[(1) as usize]) == (7)) && ((p) == (a.as_mut_ptr().offset((2) as isize))));
     let mut q: *mut i32 = a.as_mut_ptr();
-    let mut qq: *mut *mut i32 = (&mut q as *mut *mut i32);
+    let mut qq: *mut *mut i32 = (&raw mut q as *mut *mut i32);
     let mut q_old: *mut i32 = (*qq).postfix_inc();
     assert!(((q_old) == (a.as_mut_ptr())) && ((q) == (a.as_mut_ptr().offset((1) as isize))));
     let mut seen: i32 = 0;
-    let mut passed: i32 = take_1(x.postfix_inc(), (&mut seen as *mut i32));
+    let mut passed: i32 = take_1(x.postfix_inc(), (&raw mut seen as *mut i32));
     assert!((((passed) == (4)) && ((seen) == (4))) && ((x) == (5)));
     let mut sum: i32 = 0;
     {
@@ -105,7 +105,7 @@ pub unsafe fn test_3() {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_0)) == (10))
     );
     let mut pt: Point = Point { x: 5, y: 2_f64 };
-    let mut pp: *mut Point = (&mut pt as *mut Point);
+    let mut pp: *mut Point = (&raw mut pt as *mut Point);
     let mut field_old: i32 = (*pp).x.postfix_dec();
     assert!(((field_old) == (5)) && ((pt.x) == (4)));
     let mut a: [i32; 3] = [1, 2, 3];

@@ -63,9 +63,9 @@ pub unsafe fn run_0(mut o: *mut S) {
     assert!(((Counter::get(&raw const (*o).arr[(1) as usize],)) == (5)));
     Counter::add(&raw mut (*Counter::self_(&raw mut (*o).c)), 1);
     assert!(((Counter::get(&raw const (*o).c,)) == (3)));
-    assert!(((Counter::self_(&raw mut (*o).c,)) == (&mut (*o).c as *mut Counter)));
+    assert!(((Counter::self_(&raw mut (*o).c,)) == (&raw mut (*o).c as *mut Counter)));
     ({
-        let _other: *mut Counter = (&mut (*o).arr[(1) as usize] as *mut Counter);
+        let _other: *mut Counter = (&raw mut (*o).arr[(1) as usize] as *mut Counter);
         Counter::take(&raw mut (*o).arr[(0) as usize], _other)
     });
     assert!(
@@ -73,19 +73,19 @@ pub unsafe fn run_0(mut o: *mut S) {
             && ((Counter::get(&raw const (*o).arr[(1) as usize],)) == (0))
     );
     ({
-        let _other: *mut Counter = (&mut (*o).c as *mut Counter);
+        let _other: *mut Counter = (&raw mut (*o).c as *mut Counter);
         Counter::take(&raw mut (*o).c, _other)
     });
     assert!(((Counter::get(&raw const (*o).c,)) == (0)));
     S::bump(&raw mut (*o));
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
     CxxVector::push_back_rvalue(
-        (&mut (*o).v).bind_lvalue(),
+        (&raw mut (*o).v).bind_lvalue(),
         (&mut (Counter::get(&raw const (*o).c))).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize)) == (1))
+        ((CxxVector::size((&raw mut (*o).v).bind_lvalue_const())) == (1_usize))
+            && ((*CxxVector::element((&raw mut (*o).v).bind_lvalue(), 0_usize)) == (1))
     );
     assert!((((*o).tag) == (1)));
 }
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((&raw mut (*local).v));
     });
     local.tag = 1;
-    run_0((&mut local as *mut S));
+    run_0((&raw mut local as *mut S));
     let mut heap: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
         {

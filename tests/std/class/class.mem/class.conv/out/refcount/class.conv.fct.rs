@@ -108,6 +108,7 @@ pub fn test_1() {
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
+            let __arg0 = __arg0.as_pointer();
             __return.write(({ p2_implicit_conversion_function_Ratio::to_i32((__arg0).clone()) }));
         };
         {
@@ -115,6 +116,7 @@ pub fn test_1() {
                 (converted.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
+            let __arg0 = __arg0.as_pointer();
             __return.write(
                 (({ p2_implicit_conversion_function_Ratio::to_i32((__arg0).clone()) }) as i64),
             );

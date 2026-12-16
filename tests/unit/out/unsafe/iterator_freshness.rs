@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
         (4_usize,)
     ));
     object!(it, (RandomAccessIterator<i32>), |it| (it)
-        .write(CxxVector::begin((&mut vec_).bind_lvalue())));
+        .write(CxxVector::begin((&raw mut vec_).bind_lvalue())));
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({
@@ -30,10 +30,10 @@ unsafe fn main_0() -> i32 {
                 __tmp_0,
                 CopyConstructible::copy_constructor(
                     (&raw mut __tmp_0),
-                    (&mut it).bind_lvalue_const()
+                    (&raw mut it).bind_lvalue_const()
                 )
             );
-            foo_0(ParameterObject::bind(&mut __tmp_0))
+            foo_0(ParameterObject::bind(&raw mut __tmp_0))
         })
     };
     return 0;

@@ -37,7 +37,9 @@ pub unsafe fn test_0() {
     );
     object!(
         converted,
-        p1_template_constructor_from_own_type_Probe::constructor_2_1(LvalueRef::bind(&mut probe))
+        p1_template_constructor_from_own_type_Probe::constructor_2_1(LvalueRef::bind(
+            &raw mut probe
+        ))
     );
     assert!(((converted.value) == (23)));
 }
@@ -70,6 +72,7 @@ pub unsafe fn test_1() {
                     &raw mut (*(copied)).0,
                     ((&raw const source.0).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const i32);
                 p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*__arg0));
             };
             {
@@ -77,6 +80,7 @@ pub unsafe fn test_1() {
                     &raw mut (*(copied)).1,
                     ((&raw const source.1).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const i32);
                 __return.write(((*__arg0) as i64));
             };
         }
@@ -94,6 +98,7 @@ pub unsafe fn test_1() {
                             &raw mut (*(moved)).0,
                             ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         p1_implicit_conversion_by_constructor_Meters::constructor_1(
                             __return,
                             (*__arg0),
@@ -104,6 +109,7 @@ pub unsafe fn test_1() {
                             &raw mut (*(moved)).1,
                             ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         __return.write(((*__arg0) as i64));
                     };
                 }
@@ -142,6 +148,7 @@ pub unsafe fn test_2() {
                             &raw mut (*(converted)).0,
                             ((&raw mut (*__tmp_2).0).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         p2_explicit_constructor_Celsius::constructor_1(__return, (*__arg0));
                     };
                     {
@@ -149,6 +156,7 @@ pub unsafe fn test_2() {
                             &raw mut (*(converted)).1,
                             ((&raw mut (*__tmp_2).1).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         __return.write((*__arg0));
                     };
                 }
@@ -203,7 +211,7 @@ pub unsafe fn test_3() {
     object!(
         direct,
         p2_explicit_constructor_and_conversion_function_Target::constructor_1(LvalueRef::bind(
-            &source
+            &raw const source
         ))
     );
     assert!(((direct.from) == (1)));

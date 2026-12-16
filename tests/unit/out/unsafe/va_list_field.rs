@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    object!(guard, Guard_1::constructor_1(&mut ap));
+    object!(guard, Guard_1::constructor_1(&raw mut ap));
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -46,7 +46,7 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
     let mut cursor: Cursor_3 = Cursor_3 {
-        ap: (&mut ap as *mut *const VaArg),
+        ap: (&raw mut ap as *mut *const VaArg),
     };
     let mut total: i32 = 0;
     {

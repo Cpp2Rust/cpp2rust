@@ -15,7 +15,7 @@ pub unsafe fn sink_0(it: ParameterObject<BidirectionalIterator<(i32, i32)>>) -> 
     return if {
         temporary!(__tmp_0: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
-            (&mut cit).bind_lvalue_const(),
+            (&raw mut cit).bind_lvalue_const(),
             (temporary!(
                 __tmp_0,
                 CopyConstructible::copy_constructor((&raw mut __tmp_0), (it).bind_lvalue_const())
@@ -43,17 +43,17 @@ unsafe fn main_0() -> i32 {
     object!(it0, (BidirectionalIterator<(i32, i32)>), |it0| (it0)
         .write(m.find(&0)));
     object!(const_it, (BidirectionalIterator<(i32, i32)>), |const_it| {
-        CopyConstructible::copy_constructor((const_it), (&mut it0).bind_lvalue_const())
+        CopyConstructible::copy_constructor((const_it), (&raw mut it0).bind_lvalue_const())
     });
     let mut r: i32 = if {
         temporary!(__tmp_1: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
-            (&mut const_it).bind_lvalue_const(),
+            (&raw mut const_it).bind_lvalue_const(),
             (temporary!(
                 __tmp_1,
                 CopyConstructible::copy_constructor(
                     (&raw mut __tmp_1),
-                    (&mut end).bind_lvalue_const()
+                    (&raw mut end).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const(),
@@ -70,15 +70,15 @@ unsafe fn main_0() -> i32 {
                 __tmp_2,
                 CopyConstructible::copy_constructor(
                     (&raw mut __tmp_2),
-                    (&mut it0).bind_lvalue_const()
+                    (&raw mut it0).bind_lvalue_const()
                 )
             );
-            sink_0(ParameterObject::bind(&mut __tmp_2))
+            sink_0(ParameterObject::bind(&raw mut __tmp_2))
         })
     };
     r += if Cpp17EqualityComparable::is_equal(
-        (&mut end).bind_lvalue_const(),
-        (&mut end).bind_lvalue_const(),
+        (&raw mut end).bind_lvalue_const(),
+        (&raw mut end).bind_lvalue_const(),
     ) {
         0
     } else {
@@ -98,21 +98,22 @@ unsafe fn main_0() -> i32 {
             (middle),
             (temporary!(
                 __tmp_3,
-                (&raw mut __tmp_3).write(CxxVector::begin((&mut values).bind_lvalue()))
+                (&raw mut __tmp_3).write(CxxVector::begin((&raw mut values).bind_lvalue()))
             ))
             .bind_lvalue_const(),
             (&raw const 1_isize).bind_lvalue_const(),
         )
     });
     object!(const_middle, (RandomAccessIterator<u32>), |const_middle| {
-        CopyConstructible::copy_constructor((const_middle), (&mut middle).bind_lvalue_const())
+        CopyConstructible::copy_constructor((const_middle), (&raw mut middle).bind_lvalue_const())
     });
     assert!(
-        ((*Indirection::indirection((&mut const_middle).bind_lvalue_const()).as_ptr()) == (8_u32))
+        ((*Indirection::indirection((&raw mut const_middle).bind_lvalue_const()).as_ptr())
+            == (8_u32))
     );
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut const_middle).bind_lvalue_const(),
-        (&mut middle).bind_lvalue_const()
+        (&raw mut const_middle).bind_lvalue_const(),
+        (&raw mut middle).bind_lvalue_const()
     ));
     return 0;
 }

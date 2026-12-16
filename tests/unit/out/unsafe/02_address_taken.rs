@@ -15,9 +15,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut b: i32 = 2;
-    let mut b_ptr: *mut i32 = (&mut b as *mut i32);
+    let mut b_ptr: *mut i32 = (&raw mut b as *mut i32);
     (*b_ptr) = 3;
-    let mut b_ptr_ptr: *mut *mut i32 = (&mut b_ptr as *mut *mut i32);
+    let mut b_ptr_ptr: *mut *mut i32 = (&raw mut b_ptr as *mut *mut i32);
     (*(*b_ptr_ptr)) = 4;
     (*b_ptr) = (*(*b_ptr_ptr));
     let mut offset: usize = ((((b_ptr as usize).wrapping_sub(b_ptr as usize).cast_signed()

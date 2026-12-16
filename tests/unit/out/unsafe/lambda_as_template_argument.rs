@@ -34,7 +34,7 @@ pub unsafe fn apply_twice_6(mut fn_: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
 pub unsafe fn none_match_7(mut pred: FnPtr<fn(i32) -> bool>, mut a: i32, mut b: i32) -> bool {
     let mut neg_pred: FnPtr<fn(i32) -> bool> = lambda!(
         {
-            let pred: *mut FnPtr<fn(i32) -> bool> = &mut pred;
+            let pred: *mut FnPtr<fn(i32) -> bool> = &raw mut pred;
         },
         |mut x: i32| -> bool {
             return !((*pred).call(x));

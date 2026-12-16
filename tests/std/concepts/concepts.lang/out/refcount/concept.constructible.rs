@@ -57,6 +57,7 @@ pub fn test_0() {
                     (converted.clone()).with(|__p| __p.0.as_pointer()),
                     ((*source.borrow()).0.as_pointer().bind_lvalue(),),
                 );
+                let __arg0 = __arg0.as_pointer();
                 p1_constructible_from_Meters::constructor_1(__return.clone(), (__arg0.read()));
             };
             {
@@ -64,6 +65,7 @@ pub fn test_0() {
                     (converted.clone()).with(|__p| __p.1.as_pointer()),
                     ((*source.borrow()).1.as_pointer().bind_lvalue(),),
                 );
+                let __arg0 = __arg0.as_pointer();
                 __return.write(({ p1_constructible_from_Ratio::to_i32((__arg0).clone()) }));
             };
         }

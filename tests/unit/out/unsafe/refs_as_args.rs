@@ -8,12 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn more_refs_0(mut x1: i32, mut x2: i32, r1: *mut i32, r2: *const i32) {
-    let rx1: *const i32 = &x1;
-    let rx2: *mut i32 = &mut x2;
+    let rx1: *const i32 = &raw const x1;
+    let rx2: *mut i32 = &raw mut x2;
     let mut pr1: *const i32 = (r1).cast_const();
     let mut pr2: *const i32 = (r2);
-    let rpr1: *const i32 = &(*pr1);
-    let rpr2: *const i32 = &(*pr2);
+    let rpr1: *const i32 = &raw const (*pr1);
+    let rpr2: *const i32 = &raw const (*pr2);
     let r: *const i32 = r1;
     (*rx2) += ((((((((1) + (*rx1)) + (*rx2)) + (*pr1)) + (*pr2)) + (*rpr1)) + (*rpr2)) + (*r));
     (*r1) = (*rx2);
@@ -46,7 +46,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let x2: i32 = 2;
-    more_refs_0(3, 4, &mut x1, &x2);
+    more_refs_0(3, 4, &raw mut x1, &raw const x2);
     assert!((((x1) + (x2)) == (21)));
     let mut v: Val = Val { x: 5 };
     let mut acc: i32 = ({
@@ -71,12 +71,12 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((acc) == (40)));
     let mut y: i32 = 1;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut stored_2)) = (&mut y as *mut i32);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut stored_2)) = (&raw mut y as *mut i32);
     store_3(y);
     assert!(((y) == (2)));
     assert!(
         (({
-            let _a: *mut i32 = &mut y;
+            let _a: *mut i32 = &raw mut y;
             let _b: i32 = y;
             twice_4(_a, _b)
         }) == (4))

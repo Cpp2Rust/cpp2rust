@@ -61,9 +61,9 @@ unsafe fn main_0() -> i32 {
                             match (
                                 {
                                     receiver_0(
-                                        (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                        (&mut v as *mut CxxVector<i32>),
-                                        (&mut a as *mut i32),
+                                        (&raw mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                        (&raw mut v as *mut CxxVector<i32>),
+                                        (&raw mut a as *mut i32),
                                     )
                                 },
                                 (temporary!(
@@ -74,9 +74,10 @@ unsafe fn main_0() -> i32 {
                                             __tmp_3,
                                             hint_1(
                                                 &raw mut __tmp_3,
-                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                                (&mut v as *mut CxxVector<i32>),
-                                                (&mut b as *mut i32),
+                                                (&raw mut m
+                                                    as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                                (&raw mut v as *mut CxxVector<i32>),
+                                                (&raw mut b as *mut i32),
                                             )
                                         ))
                                         .bind_lvalue_const()
@@ -108,9 +109,10 @@ unsafe fn main_0() -> i32 {
                                             __tmp_6,
                                             hint_1(
                                                 &raw mut __tmp_6,
-                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                                (&mut v as *mut CxxVector<i32>),
-                                                (&mut b as *mut i32),
+                                                (&raw mut m
+                                                    as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                                (&raw mut v as *mut CxxVector<i32>),
+                                                (&raw mut b as *mut i32),
                                             )
                                         ))
                                         .bind_lvalue_const()
@@ -128,7 +130,7 @@ unsafe fn main_0() -> i32 {
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
                     (a),
                     (b),
-                    (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)),
+                    (*CxxVector::element((&raw mut v).bind_lvalue(), 2_usize)),
                     (*CxxVector::element_const((inserted).bind_lvalue_const(), 2_usize)),
                 );
             }

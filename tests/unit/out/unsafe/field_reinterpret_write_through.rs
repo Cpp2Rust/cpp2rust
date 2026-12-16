@@ -87,7 +87,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = ((&mut (*(s)).x as *mut i32) as *mut u8);
+        let mut fb: *mut u8 = ((&raw mut (*(s)).x as *mut i32) as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset((::std::mem::offset_of!(S, x)) as isize);
         set_bytes_0(fb, ::std::mem::size_of::<i32>(), ((16) as u8));
         assert!(
@@ -150,7 +150,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = ((&mut (*(s)).in_.a as *mut i16) as *mut u8);
+        let mut fb: *mut u8 = ((&raw mut (*(s)).in_.a as *mut i16) as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset(
             ((::std::mem::offset_of!(S, in_) as usize)
                 .wrapping_add((::std::mem::offset_of!(In, a) as usize))) as isize,
@@ -217,7 +217,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = ((&mut (*(s)).in_.b as *mut i32) as *mut u8);
+        let mut fb: *mut u8 = ((&raw mut (*(s)).in_.b as *mut i32) as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset(
             ((::std::mem::offset_of!(S, in_) as usize)
                 .wrapping_add((::std::mem::offset_of!(In, b) as usize))) as isize,
@@ -283,7 +283,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = (&mut (*(s)).bytes[(0) as usize] as *mut u8);
+        let mut fb: *mut u8 = (&raw mut (*(s)).bytes[(0) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(0_usize)) as isize);
         set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((64) as u8));
@@ -342,7 +342,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = (&mut (*(s)).bytes[(1) as usize] as *mut u8);
+        let mut fb: *mut u8 = (&raw mut (*(s)).bytes[(1) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(1_usize)) as isize);
         set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((80) as u8));
@@ -401,7 +401,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = (&mut (*(s)).bytes[(2) as usize] as *mut u8);
+        let mut fb: *mut u8 = (&raw mut (*(s)).bytes[(2) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(2_usize)) as isize);
         set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((96) as u8));
@@ -460,7 +460,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = (&mut (*(s)).bytes[(3) as usize] as *mut u8);
+        let mut fb: *mut u8 = (&raw mut (*(s)).bytes[(3) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(3_usize)) as isize);
         set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((112) as u8));
@@ -525,7 +525,8 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = ((&mut (*(s)).arr[(0) as usize] as *mut i32) as *mut i32 as *mut u8);
+        let mut fb: *mut u8 =
+            ((&raw mut (*(s)).arr[(0) as usize] as *mut i32) as *mut i32 as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset(
             ((::std::mem::offset_of!(S, arr) as usize).wrapping_add(
                 ((0_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
@@ -592,7 +593,8 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = ((&mut (*(s)).arr[(1) as usize] as *mut i32) as *mut i32 as *mut u8);
+        let mut fb: *mut u8 =
+            ((&raw mut (*(s)).arr[(1) as usize] as *mut i32) as *mut i32 as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset(
             ((::std::mem::offset_of!(S, arr) as usize).wrapping_add(
                 ((1_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
@@ -659,7 +661,8 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = ((&mut (*(s)).arr[(2) as usize] as *mut i32) as *mut i32 as *mut u8);
+        let mut fb: *mut u8 =
+            ((&raw mut (*(s)).arr[(2) as usize] as *mut i32) as *mut i32 as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset(
             ((::std::mem::offset_of!(S, arr) as usize).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
@@ -720,7 +723,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut fb: *mut u8 = ((&mut (*(s)).tail as *mut i64) as *mut u8);
+        let mut fb: *mut u8 = ((&raw mut (*(s)).tail as *mut i64) as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset((::std::mem::offset_of!(S, tail)) as isize);
         set_bytes_0(fb, ::std::mem::size_of::<i64>(), ((24) as u8));
         assert!(
@@ -782,7 +785,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     }
     check_final_2(s);
     set_bytes_0(
-        ((&mut (*s).in_ as *mut In) as *mut u8),
+        ((&raw mut (*s).in_ as *mut In) as *mut u8),
         ::std::mem::size_of::<In>(),
         33_u8,
     );
@@ -800,14 +803,14 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     (*s).in_ = in_;
     assert!(
         (all_bytes_1(
-            ((&mut (*s).in_.a as *mut i16) as *mut u8).cast_const(),
+            ((&raw mut (*s).in_.a as *mut i16) as *mut u8).cast_const(),
             ::std::mem::size_of::<i16>(),
             35_u8,
         ) != 0)
     );
     assert!(
         (all_bytes_1(
-            ((&mut (*s).in_.b as *mut i32) as *mut u8).cast_const(),
+            ((&raw mut (*s).in_.b as *mut i32) as *mut u8).cast_const(),
             ::std::mem::size_of::<i32>(),
             51_u8,
         ) != 0)
@@ -824,7 +827,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
                 == (((72340172838076673_u64 as u64).wrapping_mul((((133) as u8) as u64))) as i32)))
     );
     ({
-        let _p: *mut u8 = ((&mut (*s).arr as *mut [i32; 3]) as *mut u8);
+        let _p: *mut u8 = ((&raw mut (*s).arr as *mut [i32; 3]) as *mut u8);
         let _n: usize = ::std::mem::size_of::<[i32; 3]>();
         set_bytes_0(_p, _n, 134_u8)
     });
@@ -851,14 +854,14 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     (*s).bytes[(1) as usize] = 83_u8;
     (*s).bytes[(2) as usize] = 99_u8;
     (*s).bytes[(3) as usize] = 115_u8;
-    assert!(((*ib) == (*(((&mut (*s).bytes as *mut [u8; 4]) as *mut u8) as *mut i32))));
-    let mut v: *mut ::libc::c_void = ((&mut (*s).in_.b as *mut i32) as *mut ::libc::c_void);
+    assert!(((*ib) == (*(((&raw mut (*s).bytes as *mut [u8; 4]) as *mut u8) as *mut i32))));
+    let mut v: *mut ::libc::c_void = ((&raw mut (*s).in_.b as *mut i32) as *mut ::libc::c_void);
     (*(v as *mut i32)) = 11;
     assert!((((*s).in_.b) == (11)));
     let mut twelve: i32 = 12;
     {
-        let mut __tmp_0 = { ((&mut (*s).x as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_1 = { ((&mut twelve as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_0 = { ((&raw mut (*s).x as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_1 = { ((&raw mut twelve as *mut i32) as *const ::libc::c_void) };
         if ::std::mem::size_of::<i32>() != 0 {
             ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, ::std::mem::size_of::<i32>())
         }
@@ -866,7 +869,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     };
     assert!((((*s).x) == (12)));
     {
-        let mut __tmp_2 = { ((&mut (*s).in_.b as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_2 = { ((&raw mut (*s).in_.b as *mut i32) as *mut ::libc::c_void) };
         let byte_0 = __tmp_2 as *mut u8;
         for offset in 0..::std::mem::size_of::<i32>() {
             *byte_0.offset(offset as isize) = 51 as u8;
@@ -874,7 +877,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         __tmp_2
     };
     {
-        let mut __tmp_3 = { ((&mut (*s).x as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_3 = { ((&raw mut (*s).x as *mut i32) as *mut ::libc::c_void) };
         let byte_0 = __tmp_3 as *mut u8;
         for offset in 0..::std::mem::size_of::<i32>() {
             *byte_0.offset(offset as isize) = 19 as u8;
@@ -892,14 +895,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut local: S = <S>::default();
     {
-        let mut __tmp_4 = { ((&mut local as *mut S) as *mut ::libc::c_void) };
+        let mut __tmp_4 = { ((&raw mut local as *mut S) as *mut ::libc::c_void) };
         let byte_0 = __tmp_4 as *mut u8;
         for offset in 0..::std::mem::size_of::<S>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
         __tmp_4
     };
-    check_struct_3((&mut local as *mut S));
+    check_struct_3((&raw mut local as *mut S));
     let mut arr: [S; 2] = [<S>::default(); 2];
     {
         let mut __tmp_5 = { (arr.as_mut_ptr() as *mut ::libc::c_void) };
@@ -909,10 +912,10 @@ unsafe fn main_0() -> i32 {
         }
         __tmp_5
     };
-    check_struct_3((&mut arr[(1) as usize] as *mut S));
+    check_struct_3((&raw mut arr[(1) as usize] as *mut S));
     assert!(
         (all_bytes_1(
-            ((&mut arr[(0) as usize] as *mut S) as *mut S as *mut u8).cast_const(),
+            ((&raw mut arr[(0) as usize] as *mut S) as *mut S as *mut u8).cast_const(),
             ::std::mem::size_of::<S>(),
             0_u8,
         ) != 0)

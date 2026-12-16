@@ -162,7 +162,7 @@ pub unsafe fn test_9() {
 }
 pub unsafe fn test_10() {
     let mut depth: i32 = 1;
-    let mut outermost: *mut i32 = (&mut depth as *mut i32);
+    let mut outermost: *mut i32 = (&raw mut depth as *mut i32);
     {
         let mut depth: i32 = 2;
         (*outermost) += 10;

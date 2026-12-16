@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
         first: 3,
         second: 4,
     };
-    return (*(&mut obj as *mut HasTwoInts)
+    return (*(&raw mut obj as *mut HasTwoInts)
         .wrapping_byte_offset((pm).offset())
         .cast::<i32>());
 }

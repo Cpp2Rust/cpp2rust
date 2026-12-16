@@ -31,7 +31,7 @@ impl MoveAssignable for NoCopy {
         let o = (o.as_ptr() as *mut NoCopy);
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 #[repr(C)]
@@ -56,7 +56,7 @@ impl MoveAssignable for PrivateCopy {
         let o = (o.as_ptr() as *mut PrivateCopy);
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 impl Default for PrivateCopy {
@@ -119,36 +119,36 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
-    object!(b, NoCopy::constructor_3(RvalueRef::bind(&mut a)));
+    object!(b, NoCopy::constructor_3(RvalueRef::bind(&raw mut a)));
     assert!(((b.v) == (1)) && ((a.v) == (0)));
     assign!(a = RvalueRef(b));
     assert!(((a.v) == (1)) && ((b.v) == (0)));
-    bump_0((&mut a as *mut NoCopy));
+    bump_0((&raw mut a as *mut NoCopy));
     assert!(((a.v) == (2)));
     let mut p: PrivateCopy = <PrivateCopy>::default();
     p.v = 3;
-    object!(q, PrivateCopy::constructor_3(RvalueRef::bind(&mut p)));
+    object!(q, PrivateCopy::constructor_3(RvalueRef::bind(&raw mut p)));
     assert!(((q.v) == (3)) && ((p.v) == (0)));
     assign!(p = RvalueRef(q));
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;
-    bump_ref_1(&mut im);
-    let mut pim: *mut Immovable = (&mut im as *mut Immovable);
+    bump_ref_1(&raw mut im);
+    let mut pim: *mut Immovable = (&raw mut im as *mut Immovable);
     assert!((((*pim).v) == (5)));
     object!(c, (Container), |c| {
         NoCopy::constructor_1(&raw mut (*c).inner, 6);
         (&raw mut (*c).tag).write(7);
     });
     object!(d, (Container), |d| {
-        <Container as MoveConstructible>::move_constructor(d, RvalueRef::bind(&mut c))
+        <Container as MoveConstructible>::move_constructor(d, RvalueRef::bind(&raw mut c))
     });
     assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
     object!(h, VecHolder::constructor_1());
     object!(h2, (VecHolder), |h2| {
-        <VecHolder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&mut h))
+        <VecHolder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&raw mut h))
     });
-    assert!(((CxxVector::size((&mut h2.items).bind_lvalue_const())) == (0_usize)));
+    assert!(((CxxVector::size((&raw mut h2.items).bind_lvalue_const())) == (0_usize)));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

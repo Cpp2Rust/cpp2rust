@@ -19,21 +19,21 @@ pub struct MyContainer_int_ {
 }
 impl MyContainer_int_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return CxxVector::empty((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::empty((&raw const (*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return CxxVector::size((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::size((&raw const (*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut i32 {
-        return &mut *CxxVector::back((&mut (*this).vec_).bind_lvalue());
+        return &mut *CxxVector::back((&raw mut (*this).vec_).bind_lvalue());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        CxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
+        CxxVector::pop_back((&raw mut (*this).vec_).bind_lvalue());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const i32) {
         CxxVector::push_back(
-            (&mut (*this).vec_).bind_lvalue(),
+            (&raw mut (*this).vec_).bind_lvalue(),
             (item).bind_lvalue_const(),
         );
     }
@@ -53,21 +53,21 @@ pub struct MyContainer_char_ {
 }
 impl MyContainer_char_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return CxxVector::empty((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::empty((&raw const (*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return CxxVector::size((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::size((&raw const (*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut libc::c_char {
-        return &mut *CxxVector::back((&mut (*this).vec_).bind_lvalue());
+        return &mut *CxxVector::back((&raw mut (*this).vec_).bind_lvalue());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        CxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
+        CxxVector::pop_back((&raw mut (*this).vec_).bind_lvalue());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const libc::c_char) {
         CxxVector::push_back(
-            (&mut (*this).vec_).bind_lvalue(),
+            (&raw mut (*this).vec_).bind_lvalue(),
             (item).bind_lvalue_const(),
         );
     }
@@ -87,21 +87,21 @@ pub struct MyContainer_float_ {
 }
 impl MyContainer_float_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return CxxVector::empty((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::empty((&raw const (*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return CxxVector::size((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::size((&raw const (*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut f32 {
-        return &mut *CxxVector::back((&mut (*this).vec_).bind_lvalue());
+        return &mut *CxxVector::back((&raw mut (*this).vec_).bind_lvalue());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        CxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
+        CxxVector::pop_back((&raw mut (*this).vec_).bind_lvalue());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const f32) {
         CxxVector::push_back(
-            (&mut (*this).vec_).bind_lvalue(),
+            (&raw mut (*this).vec_).bind_lvalue(),
             (item).bind_lvalue_const(),
         );
     }
@@ -235,10 +235,10 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((ev))
     });
     CxxVector::push_back_rvalue(
-        (&mut ev).bind_lvalue(),
+        (&raw mut ev).bind_lvalue(),
         (&mut (Elem { i: 2 })).bind_rvalue(),
     );
-    assert!((((*CxxVector::element((&mut ev).bind_lvalue(), 0_usize)).i) == (2)));
+    assert!((((*CxxVector::element((&raw mut ev).bind_lvalue(), 0_usize)).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
     {
@@ -277,7 +277,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_2 = 1);
-            MyContainer_int_::push_back(&raw mut imc, &mut __tmp_2)
+            MyContainer_int_::push_back(&raw mut imc, &raw mut __tmp_2)
         })
     };
     assert!(
@@ -292,7 +292,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: libc::c_char = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_3 = ('a' as libc::c_char));
-            MyContainer_char_::push_back(&raw mut cmc, &mut __tmp_3)
+            MyContainer_char_::push_back(&raw mut cmc, &raw mut __tmp_3)
         })
     };
     assert!(
@@ -308,7 +308,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: f32 = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_4 = (1_f64 as f32));
-            MyContainer_float_::push_back(&raw mut fmc, &mut __tmp_4)
+            MyContainer_float_::push_back(&raw mut fmc, &raw mut __tmp_4)
         })
     };
     assert!(

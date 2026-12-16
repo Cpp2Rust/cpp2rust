@@ -919,6 +919,7 @@ fn main_0() -> i32 {
                                     (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
                                     ((*__tmp_73.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                                 );
+                                let __arg0 = __arg0.as_pointer();
                                 __return.write((__arg0.read()));
                             };
                             {
@@ -926,6 +927,7 @@ fn main_0() -> i32 {
                                     (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
                                     ((*__tmp_73.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                                 );
+                                let __arg0 = __arg0.as_pointer();
                                 __return.write((__arg0.read()));
                             };
                         }

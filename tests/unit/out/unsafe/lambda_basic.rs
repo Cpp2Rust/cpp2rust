@@ -64,7 +64,7 @@ unsafe fn main_0() -> i32 {
     let mut through_ptr: FnPtr<fn(i32) -> i32> =
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             unsafe {
-                let mut p: *mut i32 = (&mut x as *mut i32);
+                let mut p: *mut i32 = (&raw mut x as *mut i32);
                 (*p) = ((*p) * (2));
                 return x;
             }
@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     assert!(((through_ptr.call(4,)) == (8)));
     let mut seed: i32 = 5;
     let mut boxed: i32 = through_ptr.call(seed);
-    let mut boxed_ptr: *mut i32 = (&mut boxed as *mut i32);
+    let mut boxed_ptr: *mut i32 = (&raw mut boxed as *mut i32);
     assert!(((*boxed_ptr) == (10)));
     assert!(((seed) == (5)));
     return 0;

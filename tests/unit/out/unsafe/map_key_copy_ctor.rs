@@ -104,8 +104,8 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)))
             as i32))
         != 0;
-    (*m.subscript_move(&mut c, || 0_i32)) = 30;
-    (*m.subscript_move(&mut c, || 0_i32)) = 31;
+    (*m.subscript_move(&raw mut c, || 0_i32)) = 30;
+    (*m.subscript_move(&raw mut c, || 0_i32)) = 31;
     ok = ((ok as i32)
         & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)))
@@ -129,7 +129,7 @@ unsafe fn main_0() -> i32 {
         != 0;
     let mut first: *const Key = {
         temporary!(__tmp_4: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
-        (&(*Indirection::indirection(
+        (&raw const (*Indirection::indirection(
             (temporary!(__tmp_4, (&raw mut __tmp_4).write(m.begin()))).bind_lvalue_const(),
         )
         .as_ptr())
@@ -148,7 +148,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_6: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
         ok = ((ok as i32)
-            & (((&(*Indirection::indirection(
+            & (((&raw const (*Indirection::indirection(
                 (temporary!(__tmp_6, (&raw mut __tmp_6).write(m.find(&a)))).bind_lvalue_const(),
             )
             .as_ptr())
@@ -157,7 +157,7 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     object!(n, (Map<Key, (Key, i32)>), |n| {
-        CopyConstructible::copy_constructor((n), (&raw const *&mut m).bind_lvalue_const())
+        CopyConstructible::copy_constructor((n), (&raw const *&raw mut m).bind_lvalue_const())
     });
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
@@ -207,11 +207,12 @@ unsafe fn main_0() -> i32 {
             (__end1).write(m.end())
         });
         'loop_: for _ in Iterator::new(
-            (&mut __begin1).bind_lvalue(),
-            (&mut __end1).bind_lvalue_const(),
+            (&raw mut __begin1).bind_lvalue(),
+            (&raw mut __end1).bind_lvalue_const(),
         ) {
             let entry: *const (Key, i32) =
-                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &raw const (*Indirection::indirection((&raw mut __begin1).bind_lvalue_const())
+                    .as_ptr());
             sum += (((*entry).0.k) * ((*entry).1));
         }
     }

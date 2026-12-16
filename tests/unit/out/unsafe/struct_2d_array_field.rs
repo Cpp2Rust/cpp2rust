@@ -99,9 +99,9 @@ unsafe fn main_0() -> i32 {
     let mut copy: table = <table>::default();
     {
         let mut __tmp_0 =
-            { ((&mut copy.rows as *mut [[libc::c_char; 10]; 3]) as *mut ::libc::c_void) };
+            { ((&raw mut copy.rows as *mut [[libc::c_char; 10]; 3]) as *mut ::libc::c_void) };
         let mut __tmp_1 =
-            { ((&mut local.rows as *mut [[libc::c_char; 10]; 3]) as *const ::libc::c_void) };
+            { ((&raw mut local.rows as *mut [[libc::c_char; 10]; 3]) as *const ::libc::c_void) };
         if ::std::mem::size_of::<[[libc::c_char; 10]; 3]>() != 0 {
             ::std::ptr::copy_nonoverlapping(
                 __tmp_1,
@@ -135,8 +135,10 @@ unsafe fn main_0() -> i32 {
     ];
     let mut other: [[libc::c_char; 3]; 2] = [[(0 as libc::c_char); 3]; 2];
     {
-        let mut __tmp_2 = { ((&mut other as *mut [[libc::c_char; 3]; 2]) as *mut ::libc::c_void) };
-        let mut __tmp_3 = { ((&mut grid as *mut [[libc::c_char; 3]; 2]) as *const ::libc::c_void) };
+        let mut __tmp_2 =
+            { ((&raw mut other as *mut [[libc::c_char; 3]; 2]) as *mut ::libc::c_void) };
+        let mut __tmp_3 =
+            { ((&raw mut grid as *mut [[libc::c_char; 3]; 2]) as *const ::libc::c_void) };
         if ::std::mem::size_of::<[[libc::c_char; 3]; 2]>() != 0 {
             ::std::ptr::copy_nonoverlapping(
                 __tmp_3,

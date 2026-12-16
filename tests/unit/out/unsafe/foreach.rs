@@ -21,7 +21,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
             'for_body: {
-                CxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
+                CxxVector::push_back((&raw mut v).bind_lvalue(), (&raw mut i).bind_lvalue_const());
             }
             i.prefix_inc();
         }
@@ -29,15 +29,15 @@ unsafe fn main_0() -> i32 {
     let mut sum: i32 = 0;
     {
         object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
-            .write(CxxVector::begin((&mut v).bind_lvalue())));
+            .write(CxxVector::begin((&raw mut v).bind_lvalue())));
         object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1)
-            .write(CxxVector::end((&mut v).bind_lvalue())));
+            .write(CxxVector::end((&raw mut v).bind_lvalue())));
         'loop_: for _ in Iterator::new(
-            (&mut __begin1).bind_lvalue(),
-            (&mut __end1).bind_lvalue_const(),
+            (&raw mut __begin1).bind_lvalue(),
+            (&raw mut __end1).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                (*Indirection::indirection((&raw mut __begin1).bind_lvalue_const()).as_ptr());
             sum += x;
         }
     }

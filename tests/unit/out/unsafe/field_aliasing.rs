@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
     (*p).in_.y = 2;
     (*p).total = (((*q).in_.x) + ((*q).in_.y));
     assert!((((*q).total) == (3)));
-    let mut ip: *mut In = (&mut (*p).in_ as *mut In);
+    let mut ip: *mut In = (&raw mut (*p).in_ as *mut In);
     (*ip).x = (((*p).total) + (1));
     assert!(((((*q).in_.x) == (4)) && (((*q).in_.y) == (2))));
     (*p).arr[((*p).n) as usize] = (*p).total;
@@ -54,7 +54,7 @@ unsafe fn main_0() -> i32 {
     c_free((p as *mut ::libc::c_void));
     let mut s: Node = <Node>::default();
     s.x = 1;
-    s.self_ = (&mut s as *mut Node);
+    s.self_ = (&raw mut s as *mut Node);
     (*s.self_).x = ((s.x) + (1));
     assert!(((s.x) == (2)));
     return 0;

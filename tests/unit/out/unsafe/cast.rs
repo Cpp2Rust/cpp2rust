@@ -63,7 +63,7 @@ pub unsafe fn adjacent_arrays_0() {
             == ((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
     );
     assert!(
-        (((&mut a[(2) as usize] as *mut i32) as *mut i32 as usize)
+        (((&raw mut a[(2) as usize] as *mut i32) as *mut i32 as usize)
             == ((ia as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -84,7 +84,7 @@ pub unsafe fn adjacent_arrays_0() {
     assert!(
         ((*(((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) == (6))
     );
-    let mut pa: *mut [i32; 4] = (&mut a as *mut [i32; 4]);
+    let mut pa: *mut [i32; 4] = (&raw mut a as *mut [i32; 4]);
     assert!(((pa as usize) == (ia)));
     assert!(((*((pa as usize) as *mut i32).offset((1) as isize)) == (2)));
 }
@@ -110,8 +110,8 @@ pub unsafe fn compare_physical_1() {
     assert!(
         ((p1) == (((ia as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32))
     );
-    assert!(((p1) == (&mut a[(1) as usize] as *mut i32)));
-    assert!(((&mut a[(2) as usize] as *mut i32) == (p2)));
+    assert!(((p1) == (&raw mut a[(1) as usize] as *mut i32)));
+    assert!(((&raw mut a[(2) as usize] as *mut i32) == (p2)));
     assert!(((p1) != (a.as_mut_ptr())));
     assert!(((p1) > (a.as_mut_ptr())));
     assert!(((p2) < (a.as_mut_ptr().offset((3) as isize))));
@@ -147,8 +147,8 @@ pub unsafe fn compare_physical_1() {
 pub unsafe fn order_physical_2() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
-    let mut px: *mut i32 = (&mut x as *mut i32);
-    let mut py: *mut i32 = (&mut y as *mut i32);
+    let mut px: *mut i32 = (&raw mut x as *mut i32);
+    let mut py: *mut i32 = (&raw mut y as *mut i32);
     let mut qx: *mut i32 = ((px as usize) as *mut i32);
     let mut qy: *mut i32 = ((py as usize) as *mut i32);
     assert!((((qx) == (px)) && (!((qx) < (px)))) && (!((px) < (qx))));
@@ -217,12 +217,12 @@ pub unsafe fn order_physical_2() {
 }
 pub unsafe fn over_aligned_3() {
     let mut c: libc::c_char = ('c' as libc::c_char);
-    assert!((((&mut c as *mut libc::c_char) as usize) != (0_usize)));
+    assert!((((&raw mut c as *mut libc::c_char) as usize) != (0_usize)));
     let mut w: [Wide; 3] = [<Wide>::default(); 3];
     let mut iw: usize = (w.as_mut_ptr() as usize);
     assert!((((iw as u64).wrapping_rem((::std::mem::align_of::<Wide>() as u64))) == (0_u64)));
     assert!(
-        ((((&mut w[(1) as usize] as *mut Wide) as *mut Wide as usize).wrapping_sub(iw))
+        ((((&raw mut w[(1) as usize] as *mut Wide) as *mut Wide as usize).wrapping_sub(iw))
             == (::std::mem::size_of::<Wide>()))
     );
     let mut h: *mut Wide = Box::leak(
@@ -249,15 +249,15 @@ pub unsafe fn vector_capacity_4() {
     object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    let mut i0: usize = ((&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) as *mut i32)
-        as *mut i32 as usize);
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::reserve((&raw mut v).bind_lvalue(), 4_usize);
+    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    let mut i0: usize = ((&raw mut (*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize))
+        as *mut i32) as *mut i32 as usize);
+    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(
-        (((&mut (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) as *mut i32) as *mut i32
-            as usize)
+        (((&raw mut (*CxxVector::element((&raw mut v).bind_lvalue(), 2_usize)) as *mut i32)
+            as *mut i32 as usize)
             == ((i0 as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -265,12 +265,12 @@ pub unsafe fn vector_capacity_4() {
     assert!(
         ((*(((i0 as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) == (2))
     );
-    CxxVector::reserve((&mut v).bind_lvalue(), 100_usize);
-    let mut j0: usize = ((&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) as *mut i32)
-        as *mut i32 as usize);
+    CxxVector::reserve((&raw mut v).bind_lvalue(), 100_usize);
+    let mut j0: usize = ((&raw mut (*CxxVector::element((&raw mut v).bind_lvalue(), 0_usize))
+        as *mut i32) as *mut i32 as usize);
     assert!(
-        ((((&mut (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) as *mut i32) as *mut i32
-            as usize)
+        ((((&raw mut (*CxxVector::element((&raw mut v).bind_lvalue(), 2_usize)) as *mut i32)
+            as *mut i32 as usize)
             .wrapping_sub(j0))
             == ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
     );
@@ -283,9 +283,9 @@ pub unsafe fn vector_capacity_4() {
 }
 pub unsafe fn nested_5() {
     let mut g: Grid = <Grid>::default();
-    let mut ig: usize = ((&mut g as *mut Grid) as usize);
+    let mut ig: usize = ((&raw mut g as *mut Grid) as usize);
     assert!(
-        (((&mut g.row[(2) as usize] as *mut i32) as *mut i32 as usize)
+        (((&raw mut g.row[(2) as usize] as *mut i32) as *mut i32 as usize)
             == (((ig as u64).wrapping_add((::std::mem::offset_of!(Grid, row) as u64))).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -295,19 +295,20 @@ pub unsafe fn nested_5() {
         as *mut i32);
     (*pr) = 7;
     assert!(((g.row[(1) as usize]) == (7)));
-    assert!(((pr) == (&mut g.row[(1) as usize] as *mut i32)));
+    assert!(((pr) == (&raw mut g.row[(1) as usize] as *mut i32)));
     let mut cell: usize = (((ig as u64).wrapping_add((::std::mem::offset_of!(Grid, cells) as u64)))
         .wrapping_add(((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64))
         as usize);
     assert!(
-        (((&mut g.cells[(1) as usize][(1) as usize] as *mut i32) as *mut i32 as usize) == (cell))
+        (((&raw mut g.cells[(1) as usize][(1) as usize] as *mut i32) as *mut i32 as usize)
+            == (cell))
     );
     (*(cell as *mut i32)) = 8;
     assert!(((g.cells[(1) as usize][(1) as usize]) == (8)));
     let mut m: [[i32; 4]; 3] = [[0; 4], [0; 4], [0; 4]];
     let mut im: usize = (m.as_mut_ptr() as usize);
     assert!(
-        (((&mut m[(2) as usize][(1) as usize] as *mut i32) as *mut i32 as usize)
+        (((&raw mut m[(2) as usize][(1) as usize] as *mut i32) as *mut i32 as usize)
             == ((im as u64).wrapping_add(
                 ((9_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -317,34 +318,35 @@ pub unsafe fn nested_5() {
         as *mut i32);
     (*pm) = 42;
     assert!(((m[(1) as usize][(1) as usize]) == (42)));
-    assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
-    assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
+    assert!(((pm) == (&raw mut m[(1) as usize][(1) as usize] as *mut i32)));
+    assert!(((pm) < (&raw mut m[(2) as usize][(0) as usize] as *mut i32)));
     object!(b, Bag::constructor_1());
-    CxxVector::reserve((&mut b.items).bind_lvalue(), 4_usize);
-    CxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut (1)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut (2)).bind_rvalue());
-    let mut ib: usize = ((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 0_usize))
+    CxxVector::reserve((&raw mut b.items).bind_lvalue(), 4_usize);
+    CxxVector::push_back_rvalue((&raw mut b.items).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut b.items).bind_lvalue(), (&mut (2)).bind_rvalue());
+    let mut ib: usize = ((&raw mut (*CxxVector::element((&raw mut b.items).bind_lvalue(), 0_usize))
         as *mut i32) as *mut i32 as usize);
     assert!(
-        (((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 1_usize)) as *mut i32)
+        (((&raw mut (*CxxVector::element((&raw mut b.items).bind_lvalue(), 1_usize)) as *mut i32)
             as *mut i32 as usize)
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
-    CxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut b.items).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(
-        (((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 2_usize)) as *mut i32)
+        (((&raw mut (*CxxVector::element((&raw mut b.items).bind_lvalue(), 2_usize)) as *mut i32)
             as *mut i32 as usize)
             == ((ib as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     (*(((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 20;
-    assert!(((*CxxVector::element((&mut b.items).bind_lvalue(), 1_usize)) == (20)));
+    assert!(((*CxxVector::element((&raw mut b.items).bind_lvalue(), 1_usize)) == (20)));
     assert!(
         ((ib as *mut i32)
-            == (&mut (*CxxVector::element((&mut b.items).bind_lvalue(), 0_usize)) as *mut i32))
+            == (&raw mut (*CxxVector::element((&raw mut b.items).bind_lvalue(), 0_usize))
+                as *mut i32))
     );
-    assert!((((&mut b as *mut Bag) as usize) != (ib)));
+    assert!((((&raw mut b as *mut Bag) as usize) != (ib)));
     object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
         temporary!(__tmp_2: CxxVector<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
@@ -362,13 +364,13 @@ pub unsafe fn nested_5() {
             ),
         )
     });
-    let mut iv: usize = ((&mut (*CxxVector::element(
-        (&mut *CxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
+    let mut iv: usize = ((&raw mut (*CxxVector::element(
+        (&mut *CxxVector::element((&raw mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,
     )) as *mut i32) as *mut i32 as usize);
     assert!(
-        (((&mut (*CxxVector::element(
-            (&mut *CxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
+        (((&raw mut (*CxxVector::element(
+            (&mut *CxxVector::element((&raw mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
             2_usize
         )) as *mut i32) as *mut i32 as usize)
             == ((iv as u64).wrapping_add(
@@ -376,8 +378,8 @@ pub unsafe fn nested_5() {
             ) as usize))
     );
     assert!(
-        (((&mut (*CxxVector::element(
-            (&mut *CxxVector::element((&mut vv).bind_lvalue(), 0_usize)).bind_lvalue(),
+        (((&raw mut (*CxxVector::element(
+            (&mut *CxxVector::element((&raw mut vv).bind_lvalue(), 0_usize)).bind_lvalue(),
             0_usize
         )) as *mut i32) as *mut i32 as usize)
             != (iv))
@@ -385,7 +387,7 @@ pub unsafe fn nested_5() {
     (*(((iv as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 9;
     assert!(
         ((*CxxVector::element(
-            (&mut *CxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&raw mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
             1_usize
         )) == (9))
     );
@@ -393,17 +395,17 @@ pub unsafe fn nested_5() {
         ((((iv as u64)
             .wrapping_add(((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)))
             as *mut i32)
-            == (&mut (*CxxVector::element(
-                (&mut *CxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
+            == (&raw mut (*CxxVector::element(
+                (&mut *CxxVector::element((&raw mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
                 2_usize
             )) as *mut i32))
     );
 }
 pub unsafe fn struct_fields_6() {
     let mut pr: Pair = Pair { x: 1, y: 2 };
-    let mut ip: usize = ((&mut pr as *mut Pair) as usize);
+    let mut ip: usize = ((&raw mut pr as *mut Pair) as usize);
     assert!(
-        (((&mut pr.y as *mut i32) as usize)
+        (((&raw mut pr.y as *mut i32) as usize)
             == ((ip as u64).wrapping_add((::std::mem::offset_of!(Pair, y) as u64)) as usize))
     );
     let mut py: *mut i32 =
@@ -415,7 +417,7 @@ pub unsafe fn struct_fields_6() {
     (*pp).x = 10;
     assert!(((pr.x) == (10)));
     assert!((((*pp).y) == (20)));
-    assert!(((pp) == (&mut pr as *mut Pair)));
+    assert!(((pp) == (&raw mut pr as *mut Pair)));
 }
 pub unsafe fn heap_7() {
     let mut h: *mut i32 = Box::leak(Box::new([1, 2, 3])).as_mut_ptr();

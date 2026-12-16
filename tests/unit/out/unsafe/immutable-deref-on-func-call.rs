@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
     (*arr.offset((0) as isize)).value = 1;
     (*arr.offset((1) as isize)).value = 2;
     ({
-        let _other: *mut Item = (&mut (*arr.offset((1) as isize)) as *mut Item);
+        let _other: *mut Item = (&raw mut (*arr.offset((1) as isize)) as *mut Item);
         Item::foo(&raw mut (*arr.offset((0) as isize)), _other)
     });
     let mut result: i32 =

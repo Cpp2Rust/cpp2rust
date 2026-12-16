@@ -107,9 +107,9 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_0,
-                MoveOnly::constructor_2(&raw mut __tmp_0, RvalueRef::bind(&mut m))
+                MoveOnly::constructor_2(&raw mut __tmp_0, RvalueRef::bind(&raw mut m))
             );
-            (sc).unwrap()(n, ParameterObject::bind(&mut __tmp_0))
+            (sc).unwrap()(n, ParameterObject::bind(&raw mut __tmp_0))
         })
     });
     assert!(((MoveOnly::get(&raw const n,)) == (40)));

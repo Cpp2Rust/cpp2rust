@@ -140,7 +140,7 @@ unsafe fn main_0() -> i32 {
             Guard__lambda_at_lambda_as_field_cpp_45_13__ {
                 f: lambda!(
                     {
-                        let cleaned: *mut i32 = &mut cleaned;
+                        let cleaned: *mut i32 = &raw mut cleaned;
                     },
                     || {
                         (*cleaned).postfix_inc();
@@ -193,7 +193,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(
         m2,
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_2(RvalueRef::bind(&mut m))
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_2(RvalueRef::bind(&raw mut m))
     );
     assert!(((m2.f.call(3,)) == (6)));
     assert!(((m2.moves) == (1)));

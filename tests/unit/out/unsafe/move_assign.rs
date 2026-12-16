@@ -30,11 +30,11 @@ impl MoveAssignable for MoveOnly {
     unsafe fn move_assign(this: *mut Self, o: RvalueRef<MoveOnly>) -> *mut MoveOnly {
         let o = (o.as_ptr() as *mut MoveOnly);
         if ((this) == (o)) {
-            return &mut (*this);
+            return &raw mut (*this);
         }
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 #[repr(C)]
@@ -52,14 +52,14 @@ impl ConstMoveAssign {
         o: *mut ConstMoveAssign,
     ) -> *mut ConstMoveAssign {
         (*this).mark = (((*o).mark) + (1));
-        return &mut (*this);
+        return &raw mut (*this);
     }
     pub unsafe fn operator_assign_3(
         this: *mut Self,
         o: *const ConstMoveAssign,
     ) -> *mut ConstMoveAssign {
         (*this).mark = (((*o).mark) + (10));
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 impl Default for ConstMoveAssign {
@@ -69,7 +69,7 @@ impl Default for ConstMoveAssign {
 }
 pub unsafe fn make_0(__return: *mut MoveOnly, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));
-    MoveOnly::constructor_3(__return, RvalueRef::bind(&mut m));
+    MoveOnly::constructor_3(__return, RvalueRef::bind(&raw mut m));
     return;
 }
 pub fn main() {
@@ -111,7 +111,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((a.v) == (6)));
     ({
-        let _o: *mut MoveOnly = &mut a;
+        let _o: *mut MoveOnly = &raw mut a;
         assign!(a = RvalueRef(*_o))
     });
     assert!(((a.v) == (6)));
@@ -121,20 +121,20 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_3: MoveOnly = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
-            (&mut vec_).bind_lvalue(),
+            (&raw mut vec_).bind_lvalue(),
             (temporary!(__tmp_3, MoveOnly::constructor_1(&raw mut __tmp_3, 7))).bind_rvalue(),
         )
     };
     object!(d, MoveOnly::constructor_1(8));
-    assign!((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) = RvalueRef(d));
-    assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8)));
+    assign!((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)) = RvalueRef(d));
+    assert!((((*CxxVector::element((&raw mut vec_).bind_lvalue(), 0_usize)).v) == (8)));
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m2: ConstMoveAssign = <ConstMoveAssign>::default();
     let cm: ConstMoveAssign = <ConstMoveAssign>::default();
-    ConstMoveAssign::operator_assign_2(&raw mut m1, &mut m);
-    ConstMoveAssign::operator_assign_3(&raw mut m2, &cm);
+    ConstMoveAssign::operator_assign_2(&raw mut m1, &raw mut m);
+    ConstMoveAssign::operator_assign_3(&raw mut m2, &raw const cm);
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     return 0;

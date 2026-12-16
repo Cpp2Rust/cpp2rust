@@ -98,6 +98,7 @@ fn main_0() -> i32 {
                                 .as_pointer(),
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write((__arg0.read()));
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -149,6 +150,7 @@ fn main_0() -> i32 {
                                 .as_pointer(),
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write(((__arg0.read()) as i64));
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -207,6 +209,7 @@ fn main_0() -> i32 {
                                 .as_pointer(),
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         let __rhs = {
                             let __v: Value<Degrees> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -273,6 +276,7 @@ fn main_0() -> i32 {
                                 .as_pointer(),
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write(((__arg0.read()) as f64));
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -323,6 +327,7 @@ fn main_0() -> i32 {
                                 .as_pointer(),
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         Tally::operator_assign_1((__lhs).clone(), (__arg0).clone());
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -375,6 +380,7 @@ fn main_0() -> i32 {
                                 .as_pointer(),
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         Tally::operator_assign_2((__lhs).clone(), (__arg0).clone());
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());

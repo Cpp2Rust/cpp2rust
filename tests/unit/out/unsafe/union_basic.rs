@@ -53,8 +53,8 @@ unsafe fn main_0() -> i32 {
         __tmp_0
     };
     let mut ru: *mut basic = (buf.as_mut_ptr() as *mut basic);
-    let mut pi: *mut i32 = (&mut (*ru).i as *mut i32);
-    let mut pf: *mut f32 = (&mut (*ru).f as *mut f32);
+    let mut pi: *mut i32 = (&raw mut (*ru).i as *mut i32);
+    let mut pf: *mut f32 = (&raw mut (*ru).f as *mut f32);
     (*ru).i = 7;
     assert!(((*pi) == (7)));
     (*pi) = 1065353216;

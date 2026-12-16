@@ -70,7 +70,7 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub unsafe fn instance_4() -> *mut LifetimeTracked {
-    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5));
+    return &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5));
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {

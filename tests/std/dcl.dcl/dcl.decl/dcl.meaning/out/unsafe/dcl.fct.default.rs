@@ -236,13 +236,13 @@ pub unsafe fn test_20() {
         {
             let __first = (temporary!(
                 __tmp_0,
-                (&raw mut __tmp_0).write(CxxVector::begin((&mut values).bind_lvalue()))
+                (&raw mut __tmp_0).write(CxxVector::begin((&raw mut values).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_1,
-                (&raw mut __tmp_1).write(CxxVector::end((&mut values).bind_lvalue()))
+                (&raw mut __tmp_1).write(CxxVector::end((&raw mut values).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -282,11 +282,11 @@ pub unsafe fn test_20() {
             }
         }
     };
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) == (5)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 1_usize)) == (4)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 2_usize)) == (3)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 3_usize)) == (1)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 4_usize)) == (-1_i32)));
+    assert!(((*CxxVector::element((&raw mut values).bind_lvalue(), 0_usize)) == (5)));
+    assert!(((*CxxVector::element((&raw mut values).bind_lvalue(), 1_usize)) == (4)));
+    assert!(((*CxxVector::element((&raw mut values).bind_lvalue(), 2_usize)) == (3)));
+    assert!(((*CxxVector::element((&raw mut values).bind_lvalue(), 3_usize)) == (1)));
+    assert!(((*CxxVector::element((&raw mut values).bind_lvalue(), 4_usize)) == (-1_i32)));
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
@@ -294,7 +294,7 @@ pub unsafe fn test_20() {
             ({
                 temporary!(__tmp_2 = 1);
                 temporary!(__tmp_3 = 0);
-                descending_19(&mut __tmp_2, &mut __tmp_3)
+                descending_19(&raw mut __tmp_2, &raw mut __tmp_3)
             })
         )
     };
@@ -305,7 +305,7 @@ pub unsafe fn test_20() {
             !({
                 temporary!(__tmp_4 = -1_i32);
                 temporary!(__tmp_5 = 0);
-                descending_19(&mut __tmp_4, &mut __tmp_5)
+                descending_19(&raw mut __tmp_4, &raw mut __tmp_5)
             })
         )
     };

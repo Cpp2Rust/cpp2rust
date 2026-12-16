@@ -31,20 +31,20 @@ pub unsafe fn test_0() {
     ));
     assert!(
         (Cpp17EqualityComparable::is_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         )) && (!(NotEqualComparable::is_not_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         )))
     );
     assert!(
         (NotEqualComparable::is_not_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut c).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut c).bind_lvalue_const()
         )) && (!(Cpp17EqualityComparable::is_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut c).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut c).bind_lvalue_const()
         )))
     );
 }
@@ -94,47 +94,48 @@ pub unsafe fn test_1() {
             .bind_parameter_object(),)
     ));
     assert!(
-        ((LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut b).bind_lvalue_const()))
-            && (!(LessThanComparable::is_less(
-                (&mut b).bind_lvalue_const(),
-                (&mut a).bind_lvalue_const()
-            ))))
-            && (LessThanComparable::is_less(
-                (&mut a).bind_lvalue_const(),
-                (&mut c).bind_lvalue_const()
-            ))
+        ((LessThanComparable::is_less(
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
+        )) && (!(LessThanComparable::is_less(
+            (&raw mut b).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
+        )))) && (LessThanComparable::is_less(
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut c).bind_lvalue_const()
+        ))
     );
     assert!(
         (GreaterThanComparable::is_greater(
-            (&mut b).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
+            (&raw mut b).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
         )) && (!(GreaterThanComparable::is_greater(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         )))
     );
     assert!(
         ((LessEqualComparable::is_less_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
         )) && (LessEqualComparable::is_less_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         ))) && (!(LessEqualComparable::is_less_equal(
-            (&mut b).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
+            (&raw mut b).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
         )))
     );
     assert!(
         ((GreaterEqualComparable::is_greater_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
         )) && (GreaterEqualComparable::is_greater_equal(
-            (&mut b).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
+            (&raw mut b).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
         ))) && (!(GreaterEqualComparable::is_greater_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         )))
     );
 }
@@ -161,17 +162,17 @@ pub unsafe fn test_2() {
     ));
     assert!(
         (((LessThanComparable::is_less(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         )) && (GreaterThanComparable::is_greater(
-            (&mut b).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
+            (&raw mut b).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
         ))) && (LessEqualComparable::is_less_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         ))) && (!(GreaterEqualComparable::is_greater_equal(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
         )))
     );
 }

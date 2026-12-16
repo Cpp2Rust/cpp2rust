@@ -26,7 +26,7 @@ operators!(
     S,
     indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
         (LvalueRef::bind(
-            &mut (*({
+            &raw mut (*({
                 let _s: *mut S = __lhs;
                 operator_deref_0(_s)
             })),
@@ -43,10 +43,10 @@ operators!(
     },
 );
 pub unsafe fn operator_deref_0(s: *mut S) -> *mut Inner {
-    return &mut (*s).inner;
+    return &raw mut (*s).inner;
 }
 pub unsafe fn operator_addr_1(s: *mut S) -> *mut i32 {
-    return (&mut (*s).data[(0) as usize] as *mut i32);
+    return (&raw mut (*s).data[(0) as usize] as *mut i32);
 }
 pub fn main() {
     unsafe {
@@ -61,19 +61,19 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (((*({
-            let _s: *mut S = &mut s;
+            let _s: *mut S = &raw mut s;
             operator_deref_0(_s)
         }))
         .x) == (9))
     );
     (*({
-        let _s: *mut S = &mut s;
+        let _s: *mut S = &raw mut s;
         operator_deref_0(_s)
     }))
     .x = 10;
     assert!(((s.inner.x) == (10)));
     let mut p: *mut i32 = ({
-        let _s: *mut S = &mut s;
+        let _s: *mut S = &raw mut s;
         operator_addr_1(_s)
     });
     assert!(((*p) == (1)));

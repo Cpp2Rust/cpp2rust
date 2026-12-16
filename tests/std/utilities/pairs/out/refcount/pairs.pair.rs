@@ -128,6 +128,7 @@ pub fn test_2() {
                     (converted.clone()).with(|__p| __p.0.as_pointer()),
                     ((*source.borrow()).0.as_pointer().bind_rvalue(),),
                 );
+                let __arg0 = __arg0.as_pointer();
                 __return.write(((__arg0.read()) as i64));
             };
             {
@@ -135,6 +136,7 @@ pub fn test_2() {
                     (converted.clone()).with(|__p| __p.1.as_pointer()),
                     ((*source.borrow()).1.as_pointer().bind_rvalue(),),
                 );
+                let __arg0 = __arg0.as_pointer();
                 __return.write(__arg0.with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
             };
         }
@@ -166,6 +168,7 @@ pub fn test_3() {
                 (*target.borrow()).0.as_pointer(),
                 (*source.borrow()).0.as_pointer().bind_rvalue(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
         {
@@ -173,6 +176,7 @@ pub fn test_3() {
                 (*target.borrow()).1.as_pointer(),
                 (*source.borrow()).1.as_pointer().bind_rvalue(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.with_mut(|__b0| {
                 (*__b0) = __arg0.with_mut(|__v: &mut Option<Value<i32>>| __v.take());
             });

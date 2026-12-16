@@ -50,14 +50,14 @@ unsafe fn main_0() -> i32 {
     ctx.verbose = 1;
     ctx.last_error = 0;
     set_error_0(
-        (&mut ctx as *mut context),
+        (&raw mut ctx as *mut context),
         (c"error %d".as_ptr().cast_mut()).cast_const(),
         Box::new([(42).into()]),
     );
     assert!(((ctx.last_error) == (42)));
     ctx.verbose = 0;
     set_error_0(
-        (&mut ctx as *mut context),
+        (&raw mut ctx as *mut context),
         (c"error %d".as_ptr().cast_mut()).cast_const(),
         Box::new([(99).into()]),
     );

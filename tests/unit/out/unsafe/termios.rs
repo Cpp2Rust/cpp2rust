@@ -23,9 +23,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((fd) >= (0)));
     let mut tio: ::libc::termios = std::mem::zeroed();
-    assert!(((libc::tcgetattr(fd, (&mut tio as *mut ::libc::termios))) == (-1_i32)));
+    assert!(((libc::tcgetattr(fd, (&raw mut tio as *mut ::libc::termios))) == (-1_i32)));
     assert!(
-        ((libc::tcsetattr(fd, 0, (&mut tio as *mut ::libc::termios).cast_const())) == (-1_i32))
+        ((libc::tcsetattr(fd, 0, (&raw mut tio as *mut ::libc::termios).cast_const())) == (-1_i32))
     );
     assert!(((libc::close(fd)) == (0)));
     assert!(((libc::unlink(path)) == (0)));

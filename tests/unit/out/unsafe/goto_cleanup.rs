@@ -140,10 +140,10 @@ unsafe fn main_0() -> i32 {
     assert!(((from_switch_2(2,)) == (999)));
     let mut value: i32 = 42;
     let mut w: wrapper = wrapper {
-        item: (&mut value as *mut i32),
+        item: (&raw mut value as *mut i32),
     };
-    assert!(((via_pointer_3((&mut w as *mut wrapper), 0,)) == (42)));
-    assert!(((via_pointer_3((&mut w as *mut wrapper), 1,)) == (-1_i32)));
+    assert!(((via_pointer_3((&raw mut w as *mut wrapper), 0,)) == (42)));
+    assert!(((via_pointer_3((&raw mut w as *mut wrapper), 1,)) == (-1_i32)));
     assert!(((via_arrays_4(0,)) == (11)));
     assert!(((via_arrays_4(1,)) == (-1_i32)));
     return 0;

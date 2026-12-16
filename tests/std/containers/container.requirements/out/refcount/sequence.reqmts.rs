@@ -87,6 +87,7 @@ pub fn test_0() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(
                         (({
                             p38_insert_range_by_conversion_function_Ratio::to_i32((__arg0).clone())
@@ -152,6 +153,7 @@ pub fn test_1() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(
                         (({
                             p38_insert_range_best_conversion_function_Level::to_i16(

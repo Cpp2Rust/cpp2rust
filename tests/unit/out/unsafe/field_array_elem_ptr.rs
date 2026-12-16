@@ -58,7 +58,7 @@ unsafe fn main_0() -> i32 {
         ],
         tail: 99,
     };
-    let mut c: *mut i32 = (&mut s.coords[(1) as usize] as *mut i32);
+    let mut c: *mut i32 = (&raw mut s.coords[(1) as usize] as *mut i32);
     assert!(((*c) == (20)));
     (*c) = 21;
     assert!(((s.coords[(1) as usize]) == (21)));
@@ -66,25 +66,30 @@ unsafe fn main_0() -> i32 {
     assert!(((*c) == (40)));
     assert!(
         ((((c as usize)
-            .wrapping_sub((&mut s.coords[(0) as usize] as *mut i32) as usize)
+            .wrapping_sub((&raw mut s.coords[(0) as usize] as *mut i32) as usize)
             .cast_signed()
             / ::std::mem::size_of::<i32>().cast_signed()) as i64)
             == (3_i64))
     );
     assert!(((*c.offset((-1_i32) as isize)) == (30)));
     assert!(((sum_0((s.coords.as_mut_ptr()).cast_const(), 4,)) == (101)));
-    assert!(((sum_0((&mut s.coords[(2) as usize] as *mut i32).cast_const(), 2,)) == (70)));
-    let mut p: *mut Point = (&mut s.points[(1) as usize] as *mut Point);
+    assert!(
+        ((sum_0(
+            (&raw mut s.coords[(2) as usize] as *mut i32).cast_const(),
+            2,
+        )) == (70))
+    );
+    let mut p: *mut Point = (&raw mut s.points[(1) as usize] as *mut Point);
     assert!((((*p).x) == (3)));
     set_y_1(p.offset((1) as isize), 60);
     assert!(((s.points[(2) as usize].y) == (60)));
-    let mut py: *mut i32 = (&mut s.points[(0) as usize].y as *mut i32);
+    let mut py: *mut i32 = (&raw mut s.points[(0) as usize].y as *mut i32);
     (*py) = 7;
     assert!(((s.points[(0) as usize].y) == (7)));
-    let mut px: *mut i32 = (&mut (*(p.offset((1) as isize))).x as *mut i32);
+    let mut px: *mut i32 = (&raw mut (*(p.offset((1) as isize))).x as *mut i32);
     (*px) += 50;
     assert!(((s.points[(2) as usize].x) == (55)));
-    let mut sp: *mut Shape = (&mut s as *mut Shape);
+    let mut sp: *mut Shape = (&raw mut s as *mut Shape);
     let mut d: *mut i32 = (*sp).coords.as_mut_ptr().offset((3) as isize);
     (*d) = 41;
     assert!(((s.coords[(3) as usize]) == (41)));

@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
         b: false,
         c: 20,
     };
-    let __decomp_2: *mut Triple = &mut t;
+    let __decomp_2: *mut Triple = &raw mut t;
     (*__decomp_2).a = 11;
     (*__decomp_2).b = true;
     (*__decomp_2).c += 1;
@@ -41,12 +41,12 @@ unsafe fn main_0() -> i32 {
     assert!(((t.c) == (21)));
     t.a = 12;
     assert!((((*__decomp_2).a) == (12)));
-    let __decomp_3: *const Triple = &t;
+    let __decomp_3: *const Triple = &raw const t;
     t.c = 30;
     assert!((((*__decomp_3).a) == (12)));
     assert!((*__decomp_3).b);
     assert!((((*__decomp_3).c) == (30)));
-    assert!(((sum_0(&t,)) == (43)));
+    assert!(((sum_0(&raw const t,)) == (43)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -36,7 +36,7 @@ unsafe fn main_0() -> i32 {
     }));
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { Destructible::destroy(__p) });
     assert!(a.is_some());
-    let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
+    let mut p: *mut Point = match (&raw mut a as *mut Option<Box<dyn std::any::Any>>)
         .as_mut()
         .and_then(|__a| __a.as_mut())
         .and_then(|__b| __b.downcast_mut::<Point>())
@@ -48,7 +48,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*p).x) == (3)));
     assert!((((*p).y) == (4)));
     assert!(
-        (match (&mut a as *mut Option<Box<dyn std::any::Any>>)
+        (match (&raw mut a as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<i32>())
@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!((((*q).x) == (5)));
     assert!(
-        (((*match (&mut a as *mut Option<Box<dyn std::any::Any>>)
+        (((*match (&raw mut a as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<Point>())
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
     let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new(7));
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { Destructible::destroy(__p) });
     assert!(
-        ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
+        ((*match (&raw mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<i32>())
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
     b = None;
     assert!(!(b.is_some()));
     assert!(
-        (match (&mut b as *mut Option<Box<dyn std::any::Any>>)
+        (match (&raw mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<i32>())

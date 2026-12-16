@@ -8,8 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let less: *const libcc2rs::WeakOrdering = &(libcc2rs::WEAK_ORDERING_LESS);
-    let greater: *const libcc2rs::WeakOrdering = &(libcc2rs::WEAK_ORDERING_GREATER);
+    let less: *const libcc2rs::WeakOrdering = &raw const (libcc2rs::WEAK_ORDERING_LESS);
+    let greater: *const libcc2rs::WeakOrdering = &raw const (libcc2rs::WEAK_ORDERING_GREATER);
     assert!(
         ((less) == (&raw const (libcc2rs::WEAK_ORDERING_LESS) as *const libcc2rs::WeakOrdering))
     );

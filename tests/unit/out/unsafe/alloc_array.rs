@@ -50,13 +50,13 @@ unsafe fn main_0() -> i32 {
     let mut arr: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     let _dtor_arr =
         std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
-    All_0(&mut arr, N, 1);
+    All_0(&raw mut arr, N, 1);
     {
         temporary!(__tmp_0: Option<Box<[i32]>> = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0 = arr.take());
-                Consume_1(ParameterObject::bind(&mut __tmp_0), N)
+                Consume_1(ParameterObject::bind(&raw mut __tmp_0), N)
             }) == (10))
         )
     };

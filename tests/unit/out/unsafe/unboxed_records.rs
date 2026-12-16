@@ -95,19 +95,19 @@ unsafe fn main_0() -> i32 {
     cookie.in_ = (in_.as_mut_ptr()).cast_const();
     cookie.inner.a = 1;
     cookie.inner.b = 3;
-    assert!(((consume_3(&cookie,)) == (23)));
+    assert!(((consume_3(&raw const cookie,)) == (23)));
     assert!(
         (((data[(0) as usize]) == (22)) && ((data[(1) as usize]) == (22)))
             && ((data[(3) as usize]) == (8))
     );
-    assert!(((get_1(&cookie,)) == (2)));
+    assert!(((get_1(&raw const cookie,)) == (2)));
     let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = ((local.a) * (2));
     local.a.postfix_inc();
     assert!((((local.a) + (local.b)) == (13)));
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
-    set_0((&mut field_addr.b as *mut i32), 7);
+    set_0((&raw mut field_addr.b as *mut i32), 7);
     assert!(((field_addr.b) == (7)));
     let mut counter: Counter = <Counter>::default();
     Counter::inc(&raw mut counter);

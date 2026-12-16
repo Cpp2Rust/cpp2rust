@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
     let mut fib: FnPtr<Generic> = lambda!(
         Generic,
         {
-            let calls: *mut i32 = &mut calls;
+            let calls: *mut i32 = &raw mut calls;
         },
         |self_: *mut FnPtr<Generic>, mut n: i32| -> i32 {
             (*calls).postfix_inc();
@@ -61,7 +61,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (({
-            let _self_: *mut FnPtr<Generic> = &mut fib;
+            let _self_: *mut FnPtr<Generic> = &raw mut fib;
             fib.spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
                 .call(_self_, 6)
         }) == (8))
@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
     let mut count_down: FnPtr<Generic> = lambda!(
         Generic,
         {
-            let depth: *mut i32 = &mut depth;
+            let depth: *mut i32 = &raw mut depth;
         },
         |self_: *const FnPtr<Generic>, mut n: i32| {
             if ((n) == (0)) {
@@ -87,7 +87,7 @@ unsafe fn main_0() -> i32 {
         }
     );
     ({
-        let _self_: *const FnPtr<Generic> = &count_down;
+        let _self_: *const FnPtr<Generic> = &raw const count_down;
         count_down
             .spec::<fn(*const FnPtr<Generic>, i32)>(0)
             .call(_self_, 4)

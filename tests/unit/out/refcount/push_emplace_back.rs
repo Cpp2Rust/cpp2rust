@@ -90,6 +90,7 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write((__arg0.read()));
                     },
                 );
@@ -138,6 +139,7 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         },
                     );
@@ -420,6 +422,7 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         },
                     );
@@ -523,6 +526,7 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         },
                     );

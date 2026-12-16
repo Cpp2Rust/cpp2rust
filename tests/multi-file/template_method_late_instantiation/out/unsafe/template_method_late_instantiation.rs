@@ -37,7 +37,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut p: S_int_ = <S_int_>::default();
     S_int_::set(&raw mut p, 3);
-    assert!(((f_0((&mut p as *mut S_int_),)) == (3)));
+    assert!(((f_0((&raw mut p as *mut S_int_),)) == (3)));
     return 0;
 }
 impl S_int_ {

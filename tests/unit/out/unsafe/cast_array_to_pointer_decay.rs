@@ -41,18 +41,18 @@ unsafe fn main_0() -> i32 {
     assert!((((deref_0(a.as_mut_ptr(),)) + (strlen_1(s.as_mut_ptr(),))) == (4)));
     let mut m: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
     let mut r: Row = Row { a: [7, 8, 9] };
-    let mut row: *mut [i32; 3] = (&mut m[(1) as usize] as *mut [i32; 3]);
-    let mut field: *mut [i32; 3] = (&mut r.a as *mut [i32; 3]);
-    let mut whole: *mut [i32; 3] = (&mut m[(0) as usize] as *mut [i32; 3]);
+    let mut row: *mut [i32; 3] = (&raw mut m[(1) as usize] as *mut [i32; 3]);
+    let mut field: *mut [i32; 3] = (&raw mut r.a as *mut [i32; 3]);
+    let mut whole: *mut [i32; 3] = (&raw mut m[(0) as usize] as *mut [i32; 3]);
     assert!(
         ((((*row)[(2) as usize]) == (6)) && (((*field)[(1) as usize]) == (8)))
             && (((*whole)[(0) as usize]) == (1))
     );
     assert!(
         (((row as *mut i32) == (m[(1) as usize].as_mut_ptr())) && ((*(field as *mut i32)) == (7)))
-            && ((*((&mut r.a as *mut [i32; 3]) as *mut i32).offset((2) as isize)) == (9))
+            && ((*((&raw mut r.a as *mut [i32; 3]) as *mut i32).offset((2) as isize)) == (9))
     );
-    let mut v: *mut ::libc::c_void = ((&mut r.a as *mut [i32; 3]) as *mut ::libc::c_void);
+    let mut v: *mut ::libc::c_void = ((&raw mut r.a as *mut [i32; 3]) as *mut ::libc::c_void);
     assert!(
         ((v) == (r.a.as_mut_ptr() as *mut ::libc::c_void)) && ((v) != (row as *mut ::libc::c_void))
     );

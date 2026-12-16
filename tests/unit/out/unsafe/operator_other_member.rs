@@ -74,7 +74,7 @@ unsafe fn main_0() -> i32 {
     assert!(((S::operator_call_1(&raw const s,)) == (3)));
     assert!(((S::operator_call_2(&raw const s, 1,)) == (4)));
     assert!(((S::operator_call_3(&raw const s, 1, 2,)) == (6)));
-    assert!((((S::operator_comma(&raw const s, &t,)).v) == (34)));
+    assert!((((S::operator_comma(&raw const s, &raw const t,)).v) == (34)));
     let mut i: i32 = S::to_i32(&raw const s);
     assert!(((i) == (3)));
     assert!((((S::to_i32(&raw const s,)) + (1)) == (4)));

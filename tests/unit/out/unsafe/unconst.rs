@@ -21,16 +21,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let a: i32 = 1;
-    let mut p: *const i32 = (&a as *const i32);
+    let mut p: *const i32 = (&raw const a as *const i32);
     let mut q: *mut i32 =
         (((((p) as *const ::libc::c_void) as usize) as *mut ::libc::c_void) as *mut i32);
     assert!(((p) == ((q).cast_const())));
     let mut v: i32 = 1;
-    let cr: *const i32 = &v;
+    let cr: *const i32 = &raw const v;
     set_0((cr).cast_mut());
     assert!(((v) == (7)));
     v = 0;
-    set_through_1(&v);
+    set_through_1(&raw const v);
     assert!(((v) == (7)));
     return 0;
 }

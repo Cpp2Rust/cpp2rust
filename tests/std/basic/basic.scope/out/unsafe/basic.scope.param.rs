@@ -58,7 +58,7 @@ pub unsafe fn test_5() {
     let mut total: i32 = 0;
     let mut add_doubled: FnPtr<fn(i32) -> i32> = lambda!(
         {
-            let total: *mut i32 = &mut total;
+            let total: *mut i32 = &raw mut total;
         },
         |mut amount: i32| -> i32 {
             amount *= 2;

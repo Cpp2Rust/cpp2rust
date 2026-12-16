@@ -65,6 +65,7 @@ pub fn test_2() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_1(__return.clone(), (__arg0.read()));
                 },
             );
@@ -123,6 +124,7 @@ pub fn test_3() {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             );
@@ -221,6 +223,7 @@ pub fn test_4() {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_1(__return.clone(), (__arg0.read()));
                 },
             );
@@ -248,7 +251,7 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
-#[constructor(constructor_1, Pointer<i32 >)]
+#[constructor(constructor_1, Ptr< i32 > )]
 #[constructor(constructor_2, LvalueRef<Const<p10_non_trivial_input_iterators_Input >>)]
 #[byte_size(8)]
 pub struct p10_non_trivial_input_iterators_Input {
@@ -257,8 +260,7 @@ pub struct p10_non_trivial_input_iterators_Input {
     pub p: Ptr<i32>,
 }
 impl p10_non_trivial_input_iterators_Input {
-    pub fn constructor_1(this: Ptr<Self>, p: Pointer<i32>) {
-        let mut p = p.as_pointer();
+    pub fn constructor_1(this: Ptr<Self>, mut p: Ptr<i32>) {
         field!(this, p).write((p).clone());
         (*live_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -346,13 +348,11 @@ pub fn test_6() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     object!(
         first,
-        p10_non_trivial_input_iterators_Input::constructor_1(Pointer::bind(src.decay()))
+        p10_non_trivial_input_iterators_Input::constructor_1(src.decay())
     );
     object!(
         last,
-        p10_non_trivial_input_iterators_Input::constructor_1(Pointer::bind(
-            src.decay().offset((3) as isize)
-        ))
+        p10_non_trivial_input_iterators_Input::constructor_1(src.decay().offset((3) as isize))
     );
     object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_6: Value<p10_non_trivial_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -382,6 +382,7 @@ pub fn test_6() {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_1(__return.clone(), (__arg0.read()));
                 },
             );

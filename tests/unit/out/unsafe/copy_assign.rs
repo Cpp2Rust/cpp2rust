@@ -40,11 +40,11 @@ impl CopyAssignable for Partial {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Partial>>) -> *mut Partial {
         let o = (o.as_ptr() as *const Partial);
         if (((this).cast_const()) == (o)) {
-            return &mut (*this);
+            return &raw mut (*this);
         }
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)).prefix_inc();
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 #[repr(C)]
@@ -66,14 +66,14 @@ impl NonConstAssign {
         o: *mut NonConstAssign,
     ) -> *mut NonConstAssign {
         (*this).mark = (((*o).mark) + (1));
-        return &mut (*this);
+        return &raw mut (*this);
     }
     pub unsafe fn operator_assign_3(
         this: *mut Self,
         o: *const NonConstAssign,
     ) -> *mut NonConstAssign {
         (*this).mark = (((*o).mark) + (10));
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 impl Default for NonConstAssign {
@@ -108,7 +108,7 @@ impl CopyAssignable for RefQualified {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<RefQualified>>) -> *mut RefQualified {
         let o = (o.as_ptr() as *const RefQualified);
         (*this).mark = (((*o).mark) + (1));
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 impl Default for RefQualified {
@@ -186,12 +186,12 @@ impl CopyAssignable for ExplicitOperatorCall {
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
             CopyAssignable::copy_assign(
-                (&mut (*this).w).bind_lvalue().as_ptr(),
-                (&(*o).w).bind_lvalue_const(),
+                (&raw mut (*this).w).bind_lvalue().as_ptr(),
+                (&raw const (*o).w).bind_lvalue_const(),
             );
-            &mut *(&mut (*this).w).bind_lvalue().as_ptr()
+            &mut *(&raw mut (*this).w).bind_lvalue().as_ptr()
         };
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -224,7 +224,7 @@ impl Swapped {
         let mut t: i32 = (*this).v;
         (*this).v = (*o).v;
         (*o).v = t;
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 impl CopyAssignable for Swapped {
@@ -353,7 +353,7 @@ unsafe fn main_0() -> i32 {
     assert!(((c.v) == (2)) && ((c.keep) == (300)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     ({
-        let _o: *const Partial = &a;
+        let _o: *const Partial = &raw const a;
         assign!(a = *_o)
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
@@ -366,10 +366,10 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((a.v) == (9)) && ((a.keep) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (4)));
-    let ra: *mut Partial = &mut a;
+    let ra: *mut Partial = &raw mut a;
     assign!((*ra) = c);
     assert!(((a.v) == (2)));
-    let mut pa: *mut Partial = (&mut a as *mut Partial);
+    let mut pa: *mut Partial = (&raw mut a as *mut Partial);
     assign!((*pa) = b);
     assert!(((a.v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (6)));
@@ -389,8 +389,8 @@ unsafe fn main_0() -> i32 {
     let mut n1: NonConstAssign = <NonConstAssign>::default();
     let mut n2: NonConstAssign = <NonConstAssign>::default();
     let cn: NonConstAssign = <NonConstAssign>::default();
-    NonConstAssign::operator_assign_2(&raw mut n1, &mut n);
-    NonConstAssign::operator_assign_3(&raw mut n2, &cn);
+    NonConstAssign::operator_assign_2(&raw mut n1, &raw mut n);
+    NonConstAssign::operator_assign_3(&raw mut n2, &raw const cn);
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
     let mut r: RefQualified = <RefQualified>::default();
@@ -434,12 +434,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
-    CxxVector::push_back_rvalue((&mut e1.w).bind_lvalue(), (&mut (5)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut e1.w).bind_lvalue(), (&mut (5)).bind_rvalue());
     assign!(e2 = e1);
     assert!(
-        (((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut e2.w).bind_lvalue(), 0_usize)) == (5)))
-            && ((CxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize))
+        (((CxxVector::size((&raw mut e2.w).bind_lvalue_const())) == (1_usize))
+            && ((*CxxVector::element((&raw mut e2.w).bind_lvalue(), 0_usize)) == (5)))
+            && ((CxxVector::size((&raw mut e1.w).bind_lvalue_const())) == (1_usize))
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
@@ -448,9 +448,9 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_1,
-                Swapped::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&sw2))
+                Swapped::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&raw const sw2))
             );
-            Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&mut __tmp_1))
+            Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&raw mut __tmp_1))
         })
     };
     assert!(

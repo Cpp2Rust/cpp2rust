@@ -11,7 +11,7 @@ pub unsafe fn test_0() {
     let mut increment_twice: FnPtr<Generic> = lambda!(Generic, {}, |mut n: i32| -> i32 {
         let mut increment: FnPtr<fn()> = lambda!(
             {
-                let n: *mut i32 = &mut n;
+                let n: *mut i32 = &raw mut n;
             },
             || {
                 (*n).prefix_inc();

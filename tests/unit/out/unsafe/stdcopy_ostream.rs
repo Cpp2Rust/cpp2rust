@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
                         str.as_mut_ptr().add(str.len() - 1)
                     ))
                 ) as *mut RandomAccessIterator<libc::c_char>),
-                { &mut ofs },
+                { &raw mut ofs },
             ) {
                 (__tmp_0, __tmp_2, mut __tmp_4) => {
                     let __it = (__tmp_0).bind_parameter_object().as_ptr();

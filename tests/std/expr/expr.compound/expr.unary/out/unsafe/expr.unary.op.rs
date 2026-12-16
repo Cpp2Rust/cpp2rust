@@ -54,9 +54,9 @@ pub unsafe fn test_3() {
     > = (Some(p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add));
     let mut object: p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember =
         p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 };
-    assert!((((function_pointer).unwrap()(&object, 4,)) == (7)));
+    assert!((((function_pointer).unwrap()(&raw const object, 4,)) == (7)));
     object.base = 5;
-    assert!((((function_pointer).unwrap()(&object, 1,)) == (6)));
+    assert!((((function_pointer).unwrap()(&raw const object, 1,)) == (6)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -67,10 +67,10 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
     pub unsafe fn parenthesized(this: *mut Self) -> *mut i32 {
-        return (&mut ((*this).value) as *mut i32);
+        return (&raw mut ((*this).value) as *mut i32);
     }
     pub unsafe fn unqualified(this: *mut Self) -> *mut i32 {
-        return (&mut (*this).value as *mut i32);
+        return (&raw mut (*this).value as *mut i32);
     }
 }
 pub unsafe fn test_4() {
@@ -82,7 +82,7 @@ pub unsafe fn test_4() {
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
             &raw mut first,
         );
-    assert!(((p) == (&mut first.value as *mut i32)));
+    assert!(((p) == (&raw mut first.value as *mut i32)));
     (*p) = 5;
     assert!(((first.value) == (5)));
     assert!(((second.value) == (4)));
@@ -90,7 +90,7 @@ pub unsafe fn test_4() {
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
             &raw mut second,
         );
-    assert!(((q) == (&mut second.value as *mut i32)));
+    assert!(((q) == (&raw mut second.value as *mut i32)));
     (*q) = 6;
     assert!(((first.value) == (5)));
     assert!(((second.value) == (6)));

@@ -143,7 +143,7 @@ pub struct Gauge {
 impl Gauge {
     pub unsafe fn operator_assign_1(this: *mut Self, mut v: i32) -> *mut Gauge {
         (*this).value = ((v) * (2));
-        return &mut (*this);
+        return &raw mut (*this);
     }
 }
 #[repr(C)]
@@ -186,13 +186,12 @@ pub struct Tag {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, Pointer<Const<libc::c_char >>)]
+#[constructor(constructor_1, *const libc::c_char )]
 pub struct Name {
     pub len: i32,
 }
 impl Name {
-    pub unsafe fn constructor_1(this: *mut Self, s: Pointer<Const<libc::c_char>>) {
-        let mut s = (s.as_ptr() as *const libc::c_char);
+    pub unsafe fn constructor_1(this: *mut Self, mut s: *const libc::c_char) {
         (&raw mut (*this).len).write(0);
         'loop_: while ((*s.offset(((*this).len) as isize)) != 0) {
             (*this).len.prefix_inc();
@@ -239,6 +238,7 @@ unsafe fn main_0() -> i32 {
                         &raw mut (*(from_moved_pair)).0,
                         ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as i64));
                 };
                 {
@@ -246,6 +246,7 @@ unsafe fn main_0() -> i32 {
                         &raw mut (*(from_moved_pair)).1,
                         ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as f64));
                 };
             }
@@ -260,6 +261,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_copied_pair)).0,
                 ((&raw const ints.0).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             Celsius::constructor_1(__return, (*__arg0));
         };
         {
@@ -267,6 +269,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_copied_pair)).1,
                 ((&raw const ints.1).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             __return.write(((*__arg0) as i64));
         };
     });
@@ -279,6 +282,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_operator_pair)).0,
                 ((&raw const meters.0).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const Meters);
             __return.write(Meters::to_i32(&raw const (*__arg0)));
         };
         {
@@ -286,6 +290,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_operator_pair)).1,
                 ((&raw const meters.1).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const Meters);
             __return.write(Meters::to_i32(&raw const (*__arg0)));
         };
     });
@@ -309,6 +314,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_record_pair)).0,
                 ((&raw const celsius.0).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Label::constructor_1(__return, LvalueRef::bind(__arg0));
         };
         {
@@ -316,6 +322,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_record_pair)).1,
                 ((&raw const celsius.1).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Owner::constructor_1(__return, LvalueRef::bind(__arg0));
         };
     });
@@ -348,6 +355,7 @@ unsafe fn main_0() -> i32 {
                             &raw mut (*(from_moved_record_pair)).0,
                             ((&raw mut (*__tmp_2).0).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut Celsius);
                         Label::constructor_1(__return, LvalueRef::bind(__arg0));
                     };
                     {
@@ -355,6 +363,7 @@ unsafe fn main_0() -> i32 {
                             &raw mut (*(from_moved_record_pair)).1,
                             ((&raw mut (*__tmp_2).1).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut Celsius);
                         Owner::constructor_2(__return, RvalueRef::bind(__arg0));
                     };
                 }
@@ -373,6 +382,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*(from_by_value_pair)).0,
                     ((&raw const celsius.0).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const Celsius);
                 Holder::constructor_1(__return, (*__arg0));
             };
             {
@@ -380,6 +390,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*(from_by_value_pair)).1,
                     ((&raw const celsius.1).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const Celsius);
                 Holder::constructor_1(__return, (*__arg0));
             };
         }
@@ -412,6 +423,7 @@ unsafe fn main_0() -> i32 {
                             &raw mut (*(from_moved_by_value_pair)).0,
                             ((&raw mut (*__tmp_4).0).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut Celsius);
                         Holder::constructor_1(__return, (*__arg0));
                     };
                     {
@@ -419,6 +431,7 @@ unsafe fn main_0() -> i32 {
                             &raw mut (*(from_moved_by_value_pair)).1,
                             ((&raw mut (*__tmp_4).1).bind_rvalue(),),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut Celsius);
                         Holder::constructor_1(__return, (*__arg0));
                     };
                 }
@@ -438,6 +451,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*(from_defaulted_ctor)).0,
                     ((&raw const ints.0).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const i32);
                 Fallback::constructor_1(__return, (*__arg0));
             };
             {
@@ -445,6 +459,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*(from_defaulted_ctor)).1,
                     ((&raw const ints.1).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const i32);
                 __return.write(((*__arg0) as i64));
             };
         }
@@ -460,6 +475,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*(from_default_argument)).0,
                     ((&raw const ints.0).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const i32);
                 Span::constructor_1(__return, (*__arg0), 10);
             };
             {
@@ -467,6 +483,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*(from_default_argument)).1,
                     ((&raw const ints.1).bind_lvalue_const(),),
                 );
+                let __arg0 = (__arg0.as_ptr() as *const i32);
                 __return.write(((*__arg0) as i64));
             };
         }
@@ -477,10 +494,12 @@ unsafe fn main_0() -> i32 {
     {
         {
             let (__lhs, __arg0) = (&raw mut assigned.0, (&raw const ints.0).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             Gauge::operator_assign_1(&raw mut (*__lhs), (*__arg0));
         };
         {
             let (__lhs, __arg0) = (&raw mut assigned.1, (&raw const ints.1).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as i64);
         };
     };
@@ -493,11 +512,13 @@ unsafe fn main_0() -> i32 {
                 {
                     let (__lhs, __arg0) =
                         (&raw mut assigned.0, (&raw mut (*__tmp_6).0).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     Gauge::operator_assign_1(&raw mut (*__lhs), (*__arg0));
                 };
                 {
                     let (__lhs, __arg0) =
                         (&raw mut assigned.1, (&raw mut (*__tmp_6).1).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as i64);
                 };
             }
@@ -509,7 +530,7 @@ unsafe fn main_0() -> i32 {
     let mut forwarded_mutable_ref: (Observer, i32) = (
         {
             let mut __v: Observer = ZeroInitialization::zero_init();
-            Observer::constructor_1(&raw mut __v, LvalueRef::bind(&mut counter));
+            Observer::constructor_1(&raw mut __v, LvalueRef::bind(&raw mut counter));
             __v
         },
         0,
@@ -522,6 +543,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_template_ctor)).0,
                 ((&raw const celsius.0).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Tag::constructor_1_1(__return, LvalueRef::bind(__arg0));
         };
         {
@@ -529,6 +551,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*(from_template_ctor)).1,
                 ((&raw const celsius.1).bind_lvalue_const(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Tag::constructor_1_1(__return, LvalueRef::bind(__arg0));
         };
     });
@@ -539,12 +562,12 @@ unsafe fn main_0() -> i32 {
     let mut forwarded_records: (Label, Owner) = (
         {
             let mut __v: Label = ZeroInitialization::zero_init();
-            Label::constructor_1(&raw mut __v, LvalueRef::bind(&lvalue_source));
+            Label::constructor_1(&raw mut __v, LvalueRef::bind(&raw const lvalue_source));
             __v
         },
         {
             let mut __v: Owner = ZeroInitialization::zero_init();
-            Owner::constructor_2(&raw mut __v, RvalueRef::bind(&mut moved_source));
+            Owner::constructor_2(&raw mut __v, RvalueRef::bind(&raw mut moved_source));
             __v
         },
     );
@@ -554,12 +577,12 @@ unsafe fn main_0() -> i32 {
     let mut from_string_literals: (Name, Name) = (
         {
             let mut __v: Name = ZeroInitialization::zero_init();
-            Name::constructor_1(&raw mut __v, Pointer::bind(c"ab".as_ptr()));
+            Name::constructor_1(&raw mut __v, c"ab".as_ptr());
             __v
         },
         {
             let mut __v: Name = ZeroInitialization::zero_init();
-            Name::constructor_1(&raw mut __v, Pointer::bind(c"cde".as_ptr()));
+            Name::constructor_1(&raw mut __v, c"cde".as_ptr());
             __v
         },
     );

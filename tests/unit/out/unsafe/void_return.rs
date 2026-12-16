@@ -141,15 +141,15 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_4,
-                (&raw mut __tmp_4).write(CxxVector::begin((&mut v).bind_lvalue()))
+                (&raw mut __tmp_4).write(CxxVector::begin((&raw mut v).bind_lvalue()))
             );
             temporary!(
                 __tmp_5,
-                (&raw mut __tmp_5).write(CxxVector::end((&mut v).bind_lvalue()))
+                (&raw mut __tmp_5).write(CxxVector::end((&raw mut v).bind_lvalue()))
             );
             f1_0(
-                ParameterObject::bind(&mut __tmp_4),
-                ParameterObject::bind(&mut __tmp_5),
+                ParameterObject::bind(&raw mut __tmp_4),
+                ParameterObject::bind(&raw mut __tmp_5),
             )
         })
     };

@@ -498,7 +498,7 @@ pub fn test_22() {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
-#[constructor(constructor_1, Pointer<Const<i8 >>)]
+#[constructor(constructor_1, Ptr< i8 > )]
 #[byte_size(24)]
 pub struct p4_pointer_into_argument_temporary_Text {
     #[offset(0)]
@@ -506,8 +506,7 @@ pub struct p4_pointer_into_argument_temporary_Text {
     pub chars: CxxVector<i8>,
 }
 impl p4_pointer_into_argument_temporary_Text {
-    pub fn constructor_1(this: Ptr<Self>, chars: Pointer<Const<i8>>) {
-        let mut chars = chars.as_pointer();
+    pub fn constructor_1(this: Ptr<Self>, mut chars: Ptr<i8>) {
         {
             temporary!(__tmp_23: Value<Ptr< i8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_24: Value<Ptr< i8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -525,6 +524,7 @@ impl p4_pointer_into_argument_temporary_Text {
                         .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write((__arg0.read()));
                     },
                 );
@@ -541,7 +541,7 @@ pub fn data_of_23(text: Ptr<p4_pointer_into_argument_temporary_Text>) -> Ptr<i8>
 pub fn make_24(__return: Ptr<p4_pointer_into_argument_temporary_Text>) {
     p4_pointer_into_argument_temporary_Text::constructor_1(
         __return.clone(),
-        Pointer::bind(Ptr::<i8>::from_string_literal(b"hello")),
+        Ptr::<i8>::from_string_literal(b"hello"),
     );
     return;
 }

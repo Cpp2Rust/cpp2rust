@@ -104,15 +104,15 @@ unsafe fn main_0() -> i32 {
             (v2),
             ({
                 a = 5;
-                &mut v1
+                &raw mut v1
             })
             .bind_lvalue_const(),
         )
     });
-    CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(((a) == (5)));
-    assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
-    assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxVector::size((&raw mut v1).bind_lvalue_const())) == (2_usize)));
+    assert!(((CxxVector::size((&raw mut v2).bind_lvalue_const())) == (3_usize)));
     let mut p1: Pair = Pair {
         first: 1,
         second: 2,
@@ -129,15 +129,15 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_0 = (a as i64));
-                twice_0(&mut __tmp_0)
+                twice_0(&raw mut __tmp_0)
             }) == (10_i64))
         )
     };
     assert!(
         ((sum_1(
-            &(*({
+            &raw const (*({
                 a = 7;
-                &mut p1
+                &raw mut p1
             })),
         )) == (3))
     );

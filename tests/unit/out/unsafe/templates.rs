@@ -48,8 +48,8 @@ unsafe fn main_0() -> i32 {
     let mut y: f64 = (x as f64);
     assert!(
         (((((((foo_0(x,) as f64) + (foo_1(y,)))
-            + ((*bar_4((&mut x as *mut i32), true,)) as f64))
-            + (*bar_5((&mut y as *mut f64), true,)))
+            + ((*bar_4((&raw mut x as *mut i32), true,)) as f64))
+            + (*bar_5((&raw mut y as *mut f64), true,)))
             + (func_6(1, 2, 3,) as f64))
             + (func_7(2_f64, x, y,) as f64))
             == (68_f64))
@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut half_8)) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut half_9)) == (0.5_f64)));
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut half_10)).is_null());
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut half_10)) = (&mut x as *mut i32);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut half_10)) = (&raw mut x as *mut i32);
     assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut half_10))) == (10)));
     assert!(((pick_3()) == (1)));
     assert!(((pick_2()) == (0)));

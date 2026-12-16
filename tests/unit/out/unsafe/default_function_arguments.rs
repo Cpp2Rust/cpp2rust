@@ -80,11 +80,11 @@ unsafe fn main_0() -> i32 {
     assert!(((foo_0(1, 10,)) == (11)));
     assert!(((foo_0(1, 2,)) == (3)));
     let mut a: i32 = 0;
-    assert!(((baz_1((&mut a as *mut i32), std::ptr::null_mut(),) as i32) == (false as i32)));
+    assert!(((baz_1((&raw mut a as *mut i32), std::ptr::null_mut(),) as i32) == (false as i32)));
     assert!(
         ((({
-            let _a: *mut i32 = (&mut a as *mut i32);
-            let _b: *mut i32 = (&mut a as *mut i32);
+            let _a: *mut i32 = (&raw mut a as *mut i32);
+            let _b: *mut i32 = (&raw mut a as *mut i32);
             baz_1(_a, _b)
         }) as i32)
             == (true as i32))
@@ -112,7 +112,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_2, Bar::constructor_1(&raw mut __tmp_2, 7));
-                by_ref_5(&mut __tmp_2)
+                by_ref_5(&raw mut __tmp_2)
             }) == (7))
         )
     };
@@ -121,20 +121,21 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_3, Bar::constructor_1(&raw mut __tmp_3, 3));
-                by_ref_5(&mut __tmp_3)
+                by_ref_5(&raw mut __tmp_3)
             }) == (3))
         )
     };
     assert!(
-        ((by_global_ref_7(&(*std::cell::LazyCell::force_mut(&mut *&raw mut global_bar_6)),))
-            == (9))
+        ((by_global_ref_7(
+            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_bar_6)),
+        )) == (9))
     );
     {
         temporary!(__tmp_4: Bar = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_4, Bar::constructor_1(&raw mut __tmp_4, 4));
-                by_global_ref_7(&mut __tmp_4)
+                by_global_ref_7(&raw mut __tmp_4)
             }) == (4))
         )
     };
@@ -147,7 +148,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_5 = [4, 5, 6,]);
-                first_9(&mut __tmp_5)
+                first_9(&raw mut __tmp_5)
             }) == (4))
         )
     };

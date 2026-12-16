@@ -117,6 +117,7 @@ pub unsafe fn test_1() {
                         &raw mut (*(converted)).0,
                         ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     p1_convertible_to_Meters::constructor_1(__return, (*__arg0));
                 };
                 {
@@ -124,6 +125,7 @@ pub unsafe fn test_1() {
                         &raw mut (*(converted)).1,
                         ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *mut p1_convertible_to_Ratio);
                     __return.write(p1_convertible_to_Ratio::to_i32(&(*__arg0)));
                 };
             }
@@ -139,6 +141,7 @@ pub unsafe fn test_2() {
                 &raw mut (*(converted)).0,
                 ((&raw mut source.0).bind_lvalue(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             __return.write(((*__arg0) as i64));
         };
         {
@@ -146,6 +149,7 @@ pub unsafe fn test_2() {
                 &raw mut (*(converted)).1,
                 ((&raw mut source.1).bind_lvalue(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *mut i16);
             __return.write(((*__arg0) as i32));
         };
     });
@@ -159,6 +163,7 @@ pub unsafe fn test_2() {
                         &raw mut (*(flags)).0,
                         ((&raw mut (*__tmp_2).0).bind_rvalue(),),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) != 0));
                 };
                 {
@@ -166,6 +171,7 @@ pub unsafe fn test_2() {
                         &raw mut (*(flags)).1,
                         ((&raw mut (*__tmp_2).1).bind_rvalue(),),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as f64));
                 };
             }

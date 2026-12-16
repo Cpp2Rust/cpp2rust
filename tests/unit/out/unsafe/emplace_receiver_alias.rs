@@ -40,14 +40,15 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),),
         )
     });
-    CxxVector::reserve((&mut rows).bind_lvalue(), 2_usize);
+    CxxVector::reserve((&raw mut rows).bind_lvalue(), 2_usize);
     let mut calls: i32 = 0;
-    let mut alias: *mut CxxVector<CxxVector<i32>> = (&mut rows as *mut CxxVector<CxxVector<i32>>);
+    let mut alias: *mut CxxVector<CxxVector<i32>> =
+        (&raw mut rows as *mut CxxVector<CxxVector<i32>>);
     {
         temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
         {
-            let mut __tmp_1 = { select_rows_0(alias, (&mut calls as *mut i32)) };
+            let mut __tmp_1 = { select_rows_0(alias, (&raw mut calls as *mut i32)) };
             let mut __init: CxxVector<i32> = {
                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                 {
@@ -74,6 +75,7 @@ unsafe fn main_0() -> i32 {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = (__arg0.as_ptr() as *mut i32);
                             __return.write((*__arg0));
                         },
                     );
@@ -90,9 +92,9 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"calls=%d size=%zu last=%d\n".as_ptr() as *const libc::c_char,
         (calls),
-        (CxxVector::size((&mut rows).bind_lvalue_const())),
+        (CxxVector::size((&raw mut rows).bind_lvalue_const())),
         (*CxxVector::element(
-            (&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
+            (&mut *CxxVector::element((&raw mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
             2_usize,
         )),
     );

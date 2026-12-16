@@ -43,10 +43,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(dog, Dog::constructor_1());
-    let mut animal: *mut dyn Animal = (&mut dog as *mut Dog);
+    let mut animal: *mut dyn Animal = (&raw mut dog as *mut Dog);
     let mut eat1: bool = (*(animal).cast_const()).bark();
     object!(cat, Cat::constructor_1());
-    animal = (&mut cat as *mut Cat);
+    animal = (&raw mut cat as *mut Cat);
     let mut eat2: bool = (*(animal).cast_const()).bark();
     assert!((eat1) && (!(eat2)));
     return 0;

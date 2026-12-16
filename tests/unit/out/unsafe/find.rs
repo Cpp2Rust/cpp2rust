@@ -33,13 +33,13 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue((&raw mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
     object!(v_begin, (RandomAccessIterator<i32>), |v_begin| (v_begin)
-        .write(CxxVector::begin((&mut v).bind_lvalue())));
+        .write(CxxVector::begin((&raw mut v).bind_lvalue())));
     object!(v_end, (RandomAccessIterator<i32>), |v_end| (v_end)
-        .write(CxxVector::end((&mut v).bind_lvalue())));
+        .write(CxxVector::end((&raw mut v).bind_lvalue())));
     object!(it, (RandomAccessIterator<i32>), |it| {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_2,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_2),
-                        (&mut v_begin).bind_lvalue_const()
+                        (&raw mut v_begin).bind_lvalue_const()
                     )
                 ))
                 .bind_parameter_object()
@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_3,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_3),
-                        (&mut v_end).bind_lvalue_const()
+                        (&raw mut v_end).bind_lvalue_const()
                     )
                 ))
                 .bind_parameter_object()
@@ -82,10 +82,10 @@ unsafe fn main_0() -> i32 {
     let mut v_result_true: bool = {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         NotEqualComparable::is_not_equal(
-            (&mut it).bind_lvalue_const(),
+            (&raw mut it).bind_lvalue_const(),
             (temporary!(
                 __tmp_4,
-                (&raw mut __tmp_4).write(CxxVector::end((&mut v).bind_lvalue()))
+                (&raw mut __tmp_4).write(CxxVector::end((&raw mut v).bind_lvalue()))
             ))
             .bind_lvalue_const(),
         )
@@ -101,8 +101,8 @@ unsafe fn main_0() -> i32 {
     object!(m_end, (BidirectionalIterator<(i32, f64)>), |m_end| (m_end)
         .write(m.end()));
     let mut m_result_true: bool = NotEqualComparable::is_not_equal(
-        (&mut m_begin).bind_lvalue_const(),
-        (&mut m_end).bind_lvalue_const(),
+        (&raw mut m_begin).bind_lvalue_const(),
+        (&raw mut m_end).bind_lvalue_const(),
     );
     {
         temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -120,14 +120,14 @@ unsafe fn main_0() -> i32 {
                                     let __it = (temporary!(
                                         __tmp_7,
                                         (&raw mut __tmp_7)
-                                            .write(CxxVector::begin((&mut v).bind_lvalue()))
+                                            .write(CxxVector::begin((&raw mut v).bind_lvalue()))
                                     ))
                                     .bind_parameter_object()
                                     .as_ptr();
                                     let __last = (temporary!(
                                         __tmp_8,
                                         (&raw mut __tmp_8)
-                                            .write(CxxVector::begin((&mut v).bind_lvalue()))
+                                            .write(CxxVector::begin((&raw mut v).bind_lvalue()))
                                     ))
                                     .bind_parameter_object()
                                     .as_ptr();
@@ -153,7 +153,7 @@ unsafe fn main_0() -> i32 {
                     .bind_lvalue_const(),
                     (temporary!(
                         __tmp_9,
-                        (&raw mut __tmp_9).write(CxxVector::begin((&mut v).bind_lvalue()))
+                        (&raw mut __tmp_9).write(CxxVector::begin((&raw mut v).bind_lvalue()))
                     ))
                     .bind_lvalue_const()
                 ))
@@ -186,7 +186,7 @@ unsafe fn main_0() -> i32 {
                                     (temporary!(
                                         __tmp_13,
                                         (&raw mut __tmp_13)
-                                            .write(CxxVector::begin((&mut w).bind_lvalue()))
+                                            .write(CxxVector::begin((&raw mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
                                     (&raw const 2_isize).bind_lvalue_const()
@@ -196,7 +196,8 @@ unsafe fn main_0() -> i32 {
                             .as_ptr();
                             let __last = (temporary!(
                                 __tmp_14,
-                                (&raw mut __tmp_14).write(CxxVector::end((&mut w).bind_lvalue()))
+                                (&raw mut __tmp_14)
+                                    .write(CxxVector::end((&raw mut w).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
@@ -226,7 +227,7 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_15),
                     (temporary!(
                         __tmp_16,
-                        (&raw mut __tmp_16).write(CxxVector::begin((&mut w).bind_lvalue()))
+                        (&raw mut __tmp_16).write(CxxVector::begin((&raw mut w).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
                     (&raw const 3_isize).bind_lvalue_const()
@@ -254,7 +255,7 @@ unsafe fn main_0() -> i32 {
                                     (temporary!(
                                         __tmp_20,
                                         (&raw mut __tmp_20)
-                                            .write(CxxVector::begin((&mut w).bind_lvalue()))
+                                            .write(CxxVector::begin((&raw mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
                                     (&raw const 2_isize).bind_lvalue_const()
@@ -264,7 +265,8 @@ unsafe fn main_0() -> i32 {
                             .as_ptr();
                             let __last = (temporary!(
                                 __tmp_21,
-                                (&raw mut __tmp_21).write(CxxVector::end((&mut w).bind_lvalue()))
+                                (&raw mut __tmp_21)
+                                    .write(CxxVector::end((&raw mut w).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
@@ -290,7 +292,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const(),
             (temporary!(
                 __tmp_22,
-                (&raw mut __tmp_22).write(CxxVector::end((&mut w).bind_lvalue()))
+                (&raw mut __tmp_22).write(CxxVector::end((&raw mut w).bind_lvalue()))
             ))
             .bind_lvalue_const()
         ))
@@ -316,7 +318,7 @@ unsafe fn main_0() -> i32 {
                                     (temporary!(
                                         __tmp_26,
                                         (&raw mut __tmp_26)
-                                            .write(CxxVector::begin((&mut w).bind_lvalue()))
+                                            .write(CxxVector::begin((&raw mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
                                     (&raw const 2_isize).bind_lvalue_const()
@@ -331,7 +333,7 @@ unsafe fn main_0() -> i32 {
                                     (temporary!(
                                         __tmp_28,
                                         (&raw mut __tmp_28)
-                                            .write(CxxVector::begin((&mut w).bind_lvalue()))
+                                            .write(CxxVector::begin((&raw mut w).bind_lvalue()))
                                     ))
                                     .bind_lvalue_const(),
                                     (&raw const 4_isize).bind_lvalue_const()
@@ -365,7 +367,7 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_29),
                     (temporary!(
                         __tmp_30,
-                        (&raw mut __tmp_30).write(CxxVector::begin((&mut w).bind_lvalue()))
+                        (&raw mut __tmp_30).write(CxxVector::begin((&raw mut w).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
                     (&raw const 4_isize).bind_lvalue_const()
@@ -396,13 +398,15 @@ unsafe fn main_0() -> i32 {
                         {
                             let __it = (temporary!(
                                 __tmp_33,
-                                (&raw mut __tmp_33).write(CxxVector::begin((&mut p).bind_lvalue()))
+                                (&raw mut __tmp_33)
+                                    .write(CxxVector::begin((&raw mut p).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
                                 __tmp_34,
-                                (&raw mut __tmp_34).write(CxxVector::end((&mut p).bind_lvalue()))
+                                (&raw mut __tmp_34)
+                                    .write(CxxVector::end((&raw mut p).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
@@ -432,7 +436,7 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_35),
                     (temporary!(
                         __tmp_36,
-                        (&raw mut __tmp_36).write(CxxVector::begin((&mut p).bind_lvalue()))
+                        (&raw mut __tmp_36).write(CxxVector::begin((&raw mut p).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
                     (&raw const 1_isize).bind_lvalue_const()

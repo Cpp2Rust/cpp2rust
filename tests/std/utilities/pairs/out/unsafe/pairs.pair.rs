@@ -37,7 +37,7 @@ pub unsafe fn test_1() {
     let mut owner: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(3)) as *mut i32)));
     let _dtor_owner =
         std::mem::DropGuard::new(&raw mut owner, |__p| unsafe { Destructible::destroy(__p) });
-    let mut moved: (Option<Box<i32>>, i32) = (cpp_move!(&mut owner), 1);
+    let mut moved: (Option<Box<i32>>, i32) = (cpp_move!(&raw mut owner), 1);
     let _dtor_moved =
         std::mem::DropGuard::new(&raw mut moved, |__p| unsafe { Destructible::destroy(__p) });
     assert!(
@@ -61,7 +61,8 @@ pub unsafe fn test_1() {
     .to_vec();
     let _dtor_text =
         std::mem::DropGuard::new(&raw mut text, |__p| unsafe { Destructible::destroy(__p) });
-    let mut moved_text: (Vec<libc::c_char>, i32) = (std::mem::replace(&mut *&mut text, vec![0]), 2);
+    let mut moved_text: (Vec<libc::c_char>, i32) =
+        (std::mem::replace(&mut *&raw mut text, vec![0]), 2);
     let _dtor_moved_text = std::mem::DropGuard::new(&raw mut moved_text, |__p| unsafe {
         Destructible::destroy(__p)
     });
@@ -81,17 +82,19 @@ pub unsafe fn test_1() {
     let mut copied: (CxxVector<i32>, i32) = ((values).clone(), 3);
     let _dtor_copied =
         std::mem::DropGuard::new(&raw mut copied, |__p| unsafe { Destructible::destroy(__p) });
-    assert!(((CxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
+    assert!(((CxxVector::size((&raw const values).bind_lvalue_const())) == (2_usize)));
     assert!(
-        ((CxxVector::size((&mut copied.0).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut copied.0).bind_lvalue(), 1_usize)) == (7))
+        ((CxxVector::size((&raw mut copied.0).bind_lvalue_const())) == (2_usize))
+            && ((*CxxVector::element((&raw mut copied.0).bind_lvalue(), 1_usize)) == (7))
     );
     let mut referent: i32 = 5;
-    let mut bound: (LvalueRef<Const<i32>>, libc::c_char) =
-        ((&mut referent).bind_lvalue_const(), ('c' as libc::c_char));
+    let mut bound: (LvalueRef<Const<i32>>, libc::c_char) = (
+        (&raw mut referent).bind_lvalue_const(),
+        ('c' as libc::c_char),
+    );
     referent = 6;
     assert!(((*(bound.0.as_ptr() as *const i32)) == (6)));
-    assert!(((bound.0.as_ptr() as *const i32) == ((&mut referent as *mut i32).cast_const())));
+    assert!(((bound.0.as_ptr() as *const i32) == ((&raw mut referent as *mut i32).cast_const())));
     assert!((((bound.1) as i32) == (('c' as libc::c_char) as i32)));
 }
 pub unsafe fn test_2() {
@@ -111,6 +114,7 @@ pub unsafe fn test_2() {
                 &raw mut (*(converted)).0,
                 ((&raw mut source.0).bind_rvalue(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             __return.write(((*__arg0) as i64));
         };
         {
@@ -118,6 +122,7 @@ pub unsafe fn test_2() {
                 &raw mut (*(converted)).1,
                 ((&raw mut source.1).bind_rvalue(),),
             );
+            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
             __return.write((*__arg0).take());
         };
     });
@@ -159,10 +164,12 @@ pub unsafe fn test_3() {
     {
         {
             let (__lhs, __arg0) = (&raw mut target.0, (&raw mut source.0).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         {
             let (__lhs, __arg0) = (&raw mut target.1, (&raw mut source.1).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
             {
                 (*__lhs) = (*__arg0).take();
             };
@@ -214,88 +221,101 @@ pub unsafe fn test_4() {
         )))
     );
     assert!(LessThanComparable::is_less(
-        (&mut a).bind_lvalue_const(),
-        (&mut b).bind_lvalue_const()
+        (&raw mut a).bind_lvalue_const(),
+        (&raw mut b).bind_lvalue_const()
     ));
     assert!(
-        !(LessThanComparable::is_less((&mut b).bind_lvalue_const(), (&mut a).bind_lvalue_const()))
+        !(LessThanComparable::is_less(
+            (&raw mut b).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
+        ))
     );
     assert!(LessThanComparable::is_less(
-        (&mut b).bind_lvalue_const(),
-        (&mut c).bind_lvalue_const()
+        (&raw mut b).bind_lvalue_const(),
+        (&raw mut c).bind_lvalue_const()
     ));
     assert!(!LessThanComparable::is_less(
-        (&mut a).bind_lvalue_const(),
-        (&mut a).bind_lvalue_const()
+        (&raw mut a).bind_lvalue_const(),
+        (&raw mut a).bind_lvalue_const()
     ));
     assert!(
-        !(!LessThanComparable::is_less((&mut b).bind_lvalue_const(), (&mut c).bind_lvalue_const()))
+        !(!LessThanComparable::is_less(
+            (&raw mut b).bind_lvalue_const(),
+            (&raw mut c).bind_lvalue_const()
+        ))
     );
     assert!(LessThanComparable::is_less(
-        (&mut b).bind_lvalue_const(),
-        (&mut c).bind_lvalue_const()
+        (&raw mut b).bind_lvalue_const(),
+        (&raw mut c).bind_lvalue_const()
     ));
     assert!(
-        !(LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut a).bind_lvalue_const()))
+        !(LessThanComparable::is_less(
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut a).bind_lvalue_const()
+        ))
     );
     assert!(!LessThanComparable::is_less(
-        (&mut c).bind_lvalue_const(),
-        (&mut a).bind_lvalue_const()
+        (&raw mut c).bind_lvalue_const(),
+        (&raw mut a).bind_lvalue_const()
     ));
     assert!(
-        !(!LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut b).bind_lvalue_const()))
+        !(!LessThanComparable::is_less(
+            (&raw mut a).bind_lvalue_const(),
+            (&raw mut b).bind_lvalue_const()
+        ))
     );
-    let mut ordered: bool =
-        (LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut b).bind_lvalue_const()))
-            && (LessThanComparable::is_less(
-                (&mut b).bind_lvalue_const(),
-                (&mut c).bind_lvalue_const(),
-            ));
+    let mut ordered: bool = (LessThanComparable::is_less(
+        (&raw mut a).bind_lvalue_const(),
+        (&raw mut b).bind_lvalue_const(),
+    )) && (LessThanComparable::is_less(
+        (&raw mut b).bind_lvalue_const(),
+        (&raw mut c).bind_lvalue_const(),
+    ));
     assert!(ordered);
 }
 pub unsafe fn test_5() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
-    let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
-    let mut to_y: (LvalueRef<i32>, i32) = ((&mut y).bind_lvalue(), 5);
+    let mut to_x: (LvalueRef<i32>, i32) = ((&raw mut x).bind_lvalue(), 0);
+    let mut to_y: (LvalueRef<i32>, i32) = ((&raw mut y).bind_lvalue(), 5);
     {
-        assign!(to_x.0 = (*&mut to_y).0);
-        assign!(to_x.1 = (*&mut to_y).1);
+        assign!(to_x.0 = (*&raw mut to_y).0);
+        assign!(to_x.1 = (*&raw mut to_y).1);
     };
     assert!(((x) == (2)));
-    assert!(((to_x.0.as_ptr() as *mut i32) == (&mut x as *mut i32)));
+    assert!(((to_x.0.as_ptr() as *mut i32) == (&raw mut x as *mut i32)));
     assert!(((to_x.1) == (5)));
     y = 9;
     assert!(((*(to_x.0.as_ptr() as *mut i32)) == (2)));
     let mut u: i32 = 1;
     let mut v: i32 = 2;
-    let mut at_u: (*mut i32, i32) = ((&mut u as *mut i32), 0);
-    let mut at_v: (*mut i32, i32) = ((&mut v as *mut i32), 5);
+    let mut at_u: (*mut i32, i32) = ((&raw mut u as *mut i32), 0);
+    let mut at_v: (*mut i32, i32) = ((&raw mut v as *mut i32), 5);
     {
-        assign!(at_u.0 = (*&mut at_v).0);
-        assign!(at_u.1 = (*&mut at_v).1);
+        assign!(at_u.0 = (*&raw mut at_v).0);
+        assign!(at_u.1 = (*&raw mut at_v).1);
     };
     assert!(((u) == (1)));
-    assert!(((at_u.0) == (&mut v as *mut i32)));
+    assert!(((at_u.0) == (&raw mut v as *mut i32)));
 }
 pub unsafe fn test_6() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
-    let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
-    let mut to_y: (LvalueRef<i32>, i32) = ((&mut y).bind_lvalue(), 5);
+    let mut to_x: (LvalueRef<i32>, i32) = ((&raw mut x).bind_lvalue(), 0);
+    let mut to_y: (LvalueRef<i32>, i32) = ((&raw mut y).bind_lvalue(), 5);
     {
         assign!(to_x.0 = RvalueRef(to_y.0));
         assign!(to_x.1 = RvalueRef(to_y.1));
     };
     assert!(((x) == (2)));
     assert!(((y) == (2)));
-    assert!(((to_x.0.as_ptr() as *mut i32) == (&mut x as *mut i32)));
+    assert!(((to_x.0.as_ptr() as *mut i32) == (&raw mut x as *mut i32)));
 }
 pub unsafe fn test_7() {
     let mut x: i32 = 4;
     let mut y: i32 = 4;
-    let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
-    let mut to_y: (LvalueRef<i32>, i32) = ((&mut y).bind_lvalue(), 0);
+    let mut to_x: (LvalueRef<i32>, i32) = ((&raw mut x).bind_lvalue(), 0);
+    let mut to_y: (LvalueRef<i32>, i32) = ((&raw mut y).bind_lvalue(), 0);
     assert!(
         Cpp17EqualityComparable::is_equal(
             (&raw const to_x.0).bind_lvalue_const(),
@@ -318,7 +338,7 @@ pub unsafe fn test_7() {
 }
 pub unsafe fn test_8() {
     let mut x: i32 = 1;
-    let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
+    let mut to_x: (LvalueRef<i32>, i32) = ((&raw mut x).bind_lvalue(), 0);
     (*((*to_x.get_mut::<0>()).as_ptr() as *mut i32)) = 7;
     assert!(((x) == (7)));
     (*to_x.get_mut::<1>()) = 3;
@@ -326,27 +346,27 @@ pub unsafe fn test_8() {
 }
 pub unsafe fn test_9() {
     let mut x: i32 = 1;
-    let mut read_only: (LvalueRef<Const<i32>>, i32) = ((&mut x).bind_lvalue_const(), 0);
+    let mut read_only: (LvalueRef<Const<i32>>, i32) = ((&raw mut x).bind_lvalue_const(), 0);
     x = 5;
     assert!(((*(read_only.0.as_ptr() as *const i32)) == (5)));
-    assert!(((read_only.0.as_ptr() as *const i32) == ((&mut x as *mut i32).cast_const())));
+    assert!(((read_only.0.as_ptr() as *const i32) == ((&raw mut x as *mut i32).cast_const())));
 }
 pub unsafe fn test_10() {
     let mut x: i32 = 2;
-    let mut owned: (RvalueRef<i32>, i32) = ((&mut x).bind_rvalue(), 0);
+    let mut owned: (RvalueRef<i32>, i32) = ((&raw mut x).bind_rvalue(), 0);
     (*(owned.0.as_ptr() as *mut i32)) = 7;
     assert!(((x) == (7)));
-    assert!(((owned.0.as_ptr() as *mut i32) == (&mut x as *mut i32)));
+    assert!(((owned.0.as_ptr() as *mut i32) == (&raw mut x as *mut i32)));
     let mut a: i32 = 1;
     let mut b: i32 = 2;
-    let mut to_a: (RvalueRef<i32>, i32) = ((&mut a).bind_rvalue(), 0);
-    let mut to_b: (RvalueRef<i32>, i32) = ((&mut b).bind_rvalue(), 0);
+    let mut to_a: (RvalueRef<i32>, i32) = ((&raw mut a).bind_rvalue(), 0);
+    let mut to_b: (RvalueRef<i32>, i32) = ((&raw mut b).bind_rvalue(), 0);
     {
         assign!(to_a.0 = RvalueRef(to_b.0));
         assign!(to_a.1 = RvalueRef(to_b.1));
     };
     assert!(((a) == (2)));
-    assert!(((to_a.0.as_ptr() as *mut i32) == (&mut a as *mut i32)));
+    assert!(((to_a.0.as_ptr() as *mut i32) == (&raw mut a as *mut i32)));
 }
 pub fn main() {
     unsafe {

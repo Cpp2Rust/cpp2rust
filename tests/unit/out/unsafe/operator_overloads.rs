@@ -213,14 +213,14 @@ unsafe fn main_0() -> i32 {
     assert!(((S::operator_eq_2(&raw const s, 6_i64,)) == (2)));
     assert!(((S::operator_eq_3(&raw const s, 6_f64,)) == (3)));
     assert!(((S::operator_eq_1(&raw const s, 7,)) == (0)));
-    assert!(((S::operator_add(&raw const s, &t,)) == (10)));
+    assert!(((S::operator_add(&raw const s, &raw const t,)) == (10)));
     assert!(((S::operator_sub(&raw const s, t,)) == (2)));
-    assert!(((S::operator_mul_6(&raw const s, &t,)) == (24)));
+    assert!(((S::operator_mul_6(&raw const s, &raw const t,)) == (24)));
     assert!(((S::operator_mul_7(&raw const s, 2,)) == (13)));
     assert!(
         (({
-            let _a: *const S = &s;
-            operator_div_0(_a, &t)
+            let _a: *const S = &raw const s;
+            operator_div_0(_a, &raw const t)
         }) == (1))
     );
     assert!(
@@ -237,12 +237,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (({
-            let _a: *const S = &s;
+            let _a: *const S = &raw const s;
             operator_rem_3(_a, 4)
         }) == (3))
     );
     assert!(((operator_eq_4(6, s,)) == (4)));
-    assert!(((operator_eq_5(6_i64, &s,)) == (5)));
+    assert!(((operator_eq_5(6_i64, &raw const s,)) == (5)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -32,14 +32,14 @@ impl Pair {
     pub unsafe fn SetFirst(this: *mut Self, mut new_first: i32) -> i32 {
         return ((Pair::GetFirst((this).cast_const()))
             + ({
-                let _field: *mut i32 = &mut (*this).first;
+                let _field: *mut i32 = &raw mut (*this).first;
                 Pair::Set(this, _field, new_first)
             }));
     }
     pub unsafe fn SetSecond(this: *mut Self, mut new_second: i32) -> i32 {
         return ((Pair::GetSecond((this).cast_const()))
             + ({
-                let _field: *mut i32 = &mut (*this).second;
+                let _field: *mut i32 = &raw mut (*this).second;
                 Pair::Set(this, _field, new_second)
             }));
     }
@@ -136,22 +136,23 @@ unsafe fn main_0() -> i32 {
     let mut old_cost: f64 =
         Route::SetCost(&raw mut route1, Route::SetCost(&raw mut route2, 15_f64));
     assert!(
-        (((((RandomRoute_0(&mut route1,)) + (RandomRoute_0(&mut route2,))) as f64) + (old_cost))
+        (((((RandomRoute_0(&raw mut route1,)) + (RandomRoute_0(&raw mut route2,))) as f64)
+            + (old_cost))
             == (9_f64))
     );
     let mut c1: Counter = Counter { v: 3, calls: 0 };
     let c2: Counter = Counter { v: 3, calls: 0 };
-    let mut pc: *const Counter = (&mut c1 as *mut Counter).cast_const();
+    let mut pc: *const Counter = (&raw mut c1 as *mut Counter).cast_const();
     assert!(((Counter::Get(&raw const c1,)) == (3)));
     assert!(((Counter::Get(&raw const c2,)) == (3)));
     assert!(((Counter::Get(&raw const (*pc),)) == (3)));
-    assert!(Counter::operator_eq(&raw const c1, &c2,));
-    assert!(Counter::operator_eq(&raw const c2, &c1,));
+    assert!(Counter::operator_eq(&raw const c1, &raw const c2,));
+    assert!(Counter::operator_eq(&raw const c2, &raw const c1,));
     assert!(((c1.calls) == (3)));
     assert!(((c2.calls) == (2)));
     let mut t: Tally = Tally { calls: 0 };
     let ct: Tally = Tally { calls: 0 };
-    let rt: *const Tally = &t;
+    let rt: *const Tally = &raw const t;
     assert!(((Tally::SameNameBetweenConstAndNonConst_1(&raw mut t,)) == (1)));
     assert!(((Tally::SameNameBetweenConstAndNonConst_2(&raw const ct,)) == (2)));
     assert!(((Tally::SameNameBetweenConstAndNonConst_2(&raw const (*rt),)) == (2)));
