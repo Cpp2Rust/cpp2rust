@@ -108,10 +108,6 @@ public:
 
   const char *GetParameterObjectMarker() const;
 
-  const char *GetPointerMarker() const;
-
-  std::string GetPointerMarkerAsString(clang::QualType type);
-
   std::string GetCvObjectAsString(clang::QualType object);
 
   std::string GetParameterObjectType(clang::QualType type);

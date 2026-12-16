@@ -500,8 +500,6 @@ bool IsReferenceToObject(clang::QualType type);
 // parameters of type, or of references or pointers to it.
 bool ImplementsConstructor(clang::QualType type);
 
-bool UsesPointerMarker(clang::QualType type);
-
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl);
 
 bool IsEmittedConstructor(clang::CXXConstructorDecl *ctor);

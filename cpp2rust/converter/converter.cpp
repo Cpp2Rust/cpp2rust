@@ -4927,8 +4927,6 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
       converted = std::format("{}::bind({})",
                               GetReferenceMarker(type->isRValueReferenceType()),
                               converted);
-    } else if (is_init && UsesPointerMarker(type)) {
-      converted = std::format("{}::bind({})", GetPointerMarker(), converted);
     }
     args += std::format("{}{}", i ? ", " : "", converted);
   }
@@ -5963,8 +5961,7 @@ void Converter::ConvertFunctionParameters(clang::FunctionDecl *decl) {
     for (auto *param : DefinitionParameters(decl)) {
       auto name = GetNamedDeclAsString(param);
       auto type = GetConvertedVarType(param);
-      bool is_mut =
-          NeedsMut(param, type, name) && !UsesPointerMarker(param->getType());
+      bool is_mut = NeedsMut(param, type, name);
       StrCat(std::format("{}{}: {},", is_mut ? "mut " : "", name,
                          GetConstructorArgType(param)));
     }
@@ -6002,10 +5999,6 @@ void Converter::EmitFunctionPreamble(clang::FunctionDecl *decl) {
       auto name = GetNamedDeclAsString(param);
       if (IsReferenceToObject(type)) {
         StrCat(std::format("let {} = {};", name,
-                           GetReferredObjectPointer(name, type)));
-      } else if (UsesPointerMarker(type)) {
-        bool is_mut = NeedsMut(param, GetConvertedVarType(param), name);
-        StrCat(std::format("let {}{} = {};", is_mut ? "mut " : "", name,
                            GetReferredObjectPointer(name, type)));
       }
     }
@@ -7416,11 +7409,6 @@ std::string Converter::GetReferenceMarkerAsString(clang::QualType type) {
                      GetCvObjectAsString(type->getPointeeType()));
 }
 
-std::string Converter::GetPointerMarkerAsString(clang::QualType type) {
-  return std::format("{}<{}>", GetPointerMarker(),
-                     GetCvObjectAsString(type->getPointeeType()));
-}
-
 const char *Converter::GetReferenceMarker(bool is_rvalue) const {
   return is_rvalue ? "RvalueRef" : "LvalueRef";
 }
@@ -7428,8 +7416,6 @@ const char *Converter::GetReferenceMarker(bool is_rvalue) const {
 const char *Converter::GetParameterObjectMarker() const {
   return "ParameterObject";
 }
-
-const char *Converter::GetPointerMarker() const { return "Pointer"; }
 
 std::string Converter::GetParameterObjectType(clang::QualType type) {
   return std::format("{}<{}>", GetParameterObjectMarker(),
@@ -7488,9 +7474,6 @@ std::string Converter::GetConstructorArgType(const clang::ParmVarDecl *param) {
   }
   if (IsReferenceToObject(type)) {
     return GetReferenceMarkerAsString(type);
-  }
-  if (UsesPointerMarker(type)) {
-    return GetPointerMarkerAsString(type);
   }
   return GetParamTypeAsString(param);
 }
@@ -7624,7 +7607,7 @@ std::string Converter::ConvertGenericCall(
   // initialization and the assignment that C++ does for the arguments that
   // the ConstructibleFrom<(args,...)> or AssignableFrom<rhs> bound of T
   // says, an lvalue or an xvalue of a generic each, as Sema resolves them.
-  // The arguments are pointers, which bind the references of the code.
+  // The arguments are references, which the code refers to through pointers.
   bool is_construct = call.method == "construct";
   if (is_construct || call.method == "assign_from") {
     llvm::StringRef trait =
@@ -7751,6 +7734,11 @@ std::string Converter::ConvertGenericCall(
         StrCat(std::format("let ({}, {}) = ({}, {});",
                            GetNamedDeclAsString(lhs), names[0], call_args[0],
                            call_args[1]));
+      }
+      for (auto *var : vars) {
+        auto name = GetNamedDeclAsString(var);
+        StrCat(std::format("let {} = {};", name,
+                           GetReferredObjectPointer(name, var->getType())));
       }
       if (is_construct) {
         PushExprKind push(*this, ExprKind::Void);

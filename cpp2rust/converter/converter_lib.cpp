@@ -1530,11 +1530,6 @@ bool ImplementsConstructor(clang::QualType type) {
          !record->isDependentContext();
 }
 
-bool UsesPointerMarker(clang::QualType type) {
-  return type->isPointerType() && ImplementsConstructor(type) &&
-         !type->getPointeeType().isVolatileQualified();
-}
-
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {
   auto *ctor = clang::dyn_cast_or_null<clang::CXXConstructorDecl>(decl);
   if (!ctor || IsDerivedCopyOrMove(ctor) ||
