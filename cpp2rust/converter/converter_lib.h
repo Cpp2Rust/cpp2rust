@@ -158,23 +158,26 @@ inline constexpr RecordTrait kMoveConstructible{
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     "CopyAssignable",
-    {"fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
+    {"fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> "
+     "LvalueRef<Self>",
      "this.clone()"},
-    {"unsafe fn copy_assign(this: *mut Self, _: LvalueRef<Const<Self>>) -> "
-     "*mut Self",
+    {"unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) "
+     "-> LvalueRef<Self>",
      "this"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     "MoveAssignable",
-    {"fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
+    {"fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
+     "LvalueRef<Self>",
      "this.clone()"},
-    {"unsafe fn move_assign(this: *mut Self, _: RvalueRef<Self>) -> *mut Self",
+    {"unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
+     "LvalueRef<Self>",
      "this"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
     "Swappable",
-    {"fn swap(this: Ptr<Self>, _: Ptr<Self>)", "this.clone()"},
-    {"unsafe fn swap(this: *mut Self, _: *mut Self)", "this"}};
+    {"fn swap(this: LvalueRef<Self>, _: LvalueRef<Self>)", "this.clone()"},
+    {"unsafe fn swap(this: LvalueRef<Self>, _: LvalueRef<Self>)", "this"}};
 inline constexpr RecordTrait kDestructible{
     "destroy",
     "Destructible",
@@ -197,8 +200,6 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl);
 
 bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
-
-const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
 enum class OperatorForm { kBinary, kUnary, kArrow, kSubscript };
 
@@ -466,6 +467,8 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl);
 bool IsEmittableMethod(clang::CXXMethodDecl *method);
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method);
+
+bool TakesReferenceReceiver(const clang::CXXMethodDecl *method);
 
 bool IsConvertibleFunctionDecl(const clang::FunctionDecl *decl);
 

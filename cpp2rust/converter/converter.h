@@ -477,6 +477,8 @@ public:
   // and returns whether expr is one.
   bool ConvertSpecialCall(clang::CallExpr *expr);
 
+  bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;
+
   // Converts the call expr, and returns the temporaries of the arguments of a
   // call translated by a rule.
   virtual std::optional<TempMaterializationCtx>

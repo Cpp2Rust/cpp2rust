@@ -826,16 +826,6 @@ bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl) {
          !record->isUnion();
 }
 
-const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl) {
-  auto *method = clang::dyn_cast<clang::CXXMethodDecl>(decl);
-  auto *trait = method ? GetRecordTrait(method) : nullptr;
-  if (trait != &kCopyConstructible && trait != &kMoveConstructible &&
-      trait != &kCopyAssignable && trait != &kMoveAssignable) {
-    return nullptr;
-  }
-  return DefinitionParameters(decl)[0];
-}
-
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
       ctor && ctor->isDefaultConstructor()) {
@@ -2880,6 +2870,13 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
   }
   return method->isThisDeclarationADefinition() ||
          clang::isa<clang::CXXConstructorDecl>(method);
+}
+
+bool TakesReferenceReceiver(const clang::CXXMethodDecl *method) {
+  return method->isImplicitObjectMemberFunction() &&
+         !clang::isa<clang::CXXConstructorDecl, clang::CXXDestructorDecl>(
+             method) &&
+         (IsMethodOnPtr(method) || GetRecordTrait(method));
 }
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
