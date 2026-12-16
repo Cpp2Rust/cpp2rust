@@ -108,6 +108,8 @@ fn main_0() -> i32 {
     };
     assert!(
         (match Ptr::<i8>::from_string_literal(b"cpp2rust_no_such_if")
+            .decay()
+            .cast_mut()
             .with_c_bytes(nix::net::if_::if_nametoindex)
         {
             Ok(__i) => __i,

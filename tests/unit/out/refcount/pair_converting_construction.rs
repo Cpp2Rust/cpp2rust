@@ -668,12 +668,18 @@ fn main_0() -> i32 {
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"ab"));
+            Name::constructor_1(
+                __v.as_pointer(),
+                Ptr::<i8>::from_string_literal(b"ab").decay().cast_mut(),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"cde"));
+            Name::constructor_1(
+                __v.as_pointer(),
+                Ptr::<i8>::from_string_literal(b"cde").decay().cast_mut(),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));

@@ -199,7 +199,10 @@ mod tests {
     use crate::Ptr;
 
     fn s(lit: &'static [u8]) -> VaArg {
-        Ptr::<i8>::from_string_literal(lit).into()
+        Ptr::<i8>::from_string_literal(lit)
+            .decay()
+            .cast_mut()
+            .into()
     }
 
     #[test]

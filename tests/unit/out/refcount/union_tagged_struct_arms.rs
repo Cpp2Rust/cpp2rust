@@ -142,9 +142,9 @@ fn main_0() -> i32 {
 }
 thread_local!(
     static items_4: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Ptr::<i8>::from_string_literal(b"a"),
-        Ptr::<i8>::from_string_literal(b"b"),
-        Ptr::<i8>::from_string_literal(b"c"),
+        Ptr::<i8>::from_string_literal(b"a").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"b").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"c").decay().cast_mut(),
     ])));
 );
 pub fn __cpp2rust_init_globals() {}

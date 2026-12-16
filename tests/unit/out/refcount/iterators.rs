@@ -12,7 +12,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));

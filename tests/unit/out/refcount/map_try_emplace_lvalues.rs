@@ -2847,7 +2847,10 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"value").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"value")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -2861,7 +2864,10 @@ fn main_0() -> i32 {
                 (
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
-                        let mut __bytes = Ptr::<i8>::from_string_literal(b"original").to_c_bytes();
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"original")
+                            .decay()
+                            .cast_mut()
+                            .to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     })),
@@ -2912,9 +2918,12 @@ fn main_0() -> i32 {
     assert!(
         ({
             ((visits_1.with(|rc| *rc.borrow()) == 3) && (!(*(*string_hit.borrow()).1.borrow())))
-                && (Ptr::<i8>::from_string_literal(b"value").with_c_str(|__s| {
-                    (*text.borrow())[..(*text.borrow()).len().saturating_sub(1)] == *__s
-                }))
+                && (Ptr::<i8>::from_string_literal(b"value")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*text.borrow())[..(*text.borrow()).len().saturating_sub(1)] == *__s
+                    }))
         })
     );
     (*key.borrow_mut()).prefix_inc();
@@ -2966,11 +2975,14 @@ fn main_0() -> i32 {
                 .1
                 .as_pointer(),)
                 {
-                    (__tmp_152,) => Ptr::<i8>::from_string_literal(b"value").with_c_str(|__s| {
-                        (*__tmp_152.upgrade().deref())
-                            [..(*__tmp_152.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                    (__tmp_152,) => Ptr::<i8>::from_string_literal(b"value")
+                        .decay()
+                        .cast_mut()
+                        .with_c_str(|__s| {
+                            (*__tmp_152.upgrade().deref())
+                                [..(*__tmp_152.upgrade().deref()).len().saturating_sub(1)]
+                                == *__s
+                        }),
                 })
         })
     );

@@ -43,7 +43,7 @@ macro_rules! fprintf {
     ($stream:expr, $fmt:literal $(, $arg:expr)* $(,)?) => {
         $crate::fprintf(
             $stream,
-            $crate::Ptr::<i8>::from_string_literal($fmt),
+            $crate::Ptr::<i8>::from_string_literal($fmt).decay().cast_mut(),
             &[$($crate::VaArg::from($arg)),*],
         )
     };

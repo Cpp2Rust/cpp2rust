@@ -2127,7 +2127,10 @@ pub fn test_stable_containers_58() {
     (*a.borrow_mut())[((*k.borrow()) as usize)] =
         { ({ (*a.borrow())[((*k.borrow()) as usize)] }).wrapping_add((1_u32 as u32)) };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -2383,7 +2386,10 @@ pub fn test_library_call_61() {
     let n: Value<i32> = Rc::new(RefCell::new(0));
     let mut p: Ptr<i32> = (n.as_pointer());
     (*n.borrow_mut()) = ((({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"library call").to_c_u8_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"library call")
+            .decay()
+            .cast_mut()
+            .to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
             true => 0,
@@ -2601,8 +2607,9 @@ fn main_0() -> i32 {
         match ({ 5_u32 }, {
             {
                 i.prefix_inc();
-                ref_.decay()
+                (ref_).clone()
             }
+            .decay()
             .offset((0) as isize)
         }) {
             (__tmp_167, __tmp_168) => __tmp_168.with_mut(|__tmp_168| {

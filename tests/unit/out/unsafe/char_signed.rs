@@ -31,8 +31,8 @@ unsafe fn main_0() -> i32 {
         c"%d\n".as_ptr() as *const libc::c_char,
         (((c as i32) < (0)) as i32),
     );
-    let mut lit: [libc::c_char; 4] = std::mem::transmute(*b"\xe9t\xe9\0");
-    let mut ulit: [u8; 4] = std::mem::transmute(*b"\xe9t\xe9\0");
+    let mut lit: [libc::c_char; 4] = std::mem::transmute::<_, [libc::c_char; 4]>(*b"\xe9t\xe9\0");
+    let mut ulit: [u8; 4] = std::mem::transmute::<_, [u8; 4]>(*b"\xe9t\xe9\0");
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (lit[(0) as usize] as i32),

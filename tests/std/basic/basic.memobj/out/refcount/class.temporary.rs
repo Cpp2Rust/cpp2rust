@@ -342,7 +342,8 @@ pub fn test_16() {
             temporary!(__tmp_13, {
                 Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(0), 1);
                 Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(1), 2);
-            }),
+            })
+            .decay(),
             1
         )
         .with(|__s| __s.id)
@@ -364,6 +365,7 @@ pub fn test_16() {
             Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(0), 3);
             Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(1), 4);
         })
+        .decay()
         .offset((1) as isize))
         .with(|__s| __s.id)
             == 4)
@@ -580,7 +582,7 @@ pub fn data_of_23(text: LvalueRef<Const<p4_pointer_into_argument_temporary_Text>
 pub fn make_24(__return: Ptr<p4_pointer_into_argument_temporary_Text>) {
     p4_pointer_into_argument_temporary_Text::constructor_1(
         __return.clone(),
-        Ptr::<i8>::from_string_literal(b"hello"),
+        Ptr::<i8>::from_string_literal(b"hello").decay().cast_mut(),
     );
     return;
 }
@@ -662,7 +664,7 @@ pub fn make_28(__return: Ptr<p4_pointer_into_conditional_temporary_Text>, mut fi
     return;
 }
 pub fn test_29(mut flag: bool) {
-    let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x");
+    let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x").decay().cast_mut();
     let mut first: i8 = {
         temporary!(__tmp_29: Value<p4_pointer_into_conditional_temporary_Text > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ((if flag {
@@ -2055,6 +2057,7 @@ pub fn test_81(mut flag: bool) {
             Tracked::constructor_1(__tmp_110.as_pointer().decay().offset(0), 2);
             Tracked::constructor_1(__tmp_110.as_pointer().decay().offset(1), 3);
         })
+        .decay()
         .offset((0) as isize);
         temporary!(__tmp_111: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let member: Ptr<i32> =

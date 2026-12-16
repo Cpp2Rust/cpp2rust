@@ -12,7 +12,10 @@ pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: LvalueRef<i32>) {
         __v.prefix_inc();
     });
     __return.write({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     });
@@ -36,7 +39,10 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(empty.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ (((*empty.borrow()).len() - 1) == 0_usize) }));
     let s1: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -52,18 +58,24 @@ fn main_0() -> i32 {
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"hello")
+                .decay()
+                .cast_mut()
                 .with_c_str(|__s| (*s1.borrow())[..(*s1.borrow()).len().saturating_sub(1)] == *__s)
         })
     );
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"world")
+                .decay()
+                .cast_mut()
                 .with_c_str(|__s| (*s1.borrow())[..(*s1.borrow()).len().saturating_sub(1)] != *__s)
         })
     );
     assert!(
         ({
             !(Ptr::<i8>::from_string_literal(b"hello")
+                .decay()
+                .cast_mut()
                 .with_c_str(|__s| (*s1.borrow())[..(*s1.borrow()).len().saturating_sub(1)] != *__s))
         })
     );
@@ -139,13 +151,16 @@ fn main_0() -> i32 {
     }
     let s4: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __tmp_0 = {
-            Ptr::<i8>::from_string_literal(b"l").with_c_str(|__lookup| {
-                (*s1.borrow())
-                    .iter()
-                    .take((*s1.borrow()).len().saturating_sub(1))
-                    .rposition(|&x| __lookup.contains(&x))
-                    .unwrap_or(usize::MAX)
-            })
+            Ptr::<i8>::from_string_literal(b"l")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__lookup| {
+                    (*s1.borrow())
+                        .iter()
+                        .take((*s1.borrow()).len().saturating_sub(1))
+                        .rposition(|&x| __lookup.contains(&x))
+                        .unwrap_or(usize::MAX)
+                })
         };
         s1.as_pointer().with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
@@ -176,7 +191,10 @@ fn main_0() -> i32 {
     let s5: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut r = ({ (*s1.borrow()).clone() });
         r.pop();
-        Ptr::<i8>::from_string_literal(b", world").with_c_str(|__s| r.extend_from_slice(__s));
+        Ptr::<i8>::from_string_literal(b", world")
+            .decay()
+            .cast_mut()
+            .with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
         r
     }));
@@ -223,9 +241,12 @@ fn main_0() -> i32 {
     assert!((({ (*string.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"bar").with_c_str(|__s| {
-                (*string.borrow())[..(*string.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"bar")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*string.borrow())[..(*string.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     string.with_mut(|__b0| {
@@ -239,9 +260,12 @@ fn main_0() -> i32 {
     assert!((({ (*string.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"bar").with_c_str(|__s| {
-                (*string.borrow())[..(*string.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"bar")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*string.borrow())[..(*string.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     string.with_mut(|__b0| {
@@ -274,7 +298,10 @@ fn main_0() -> i32 {
     let result: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut r = ({ (*string.borrow()).clone() });
         r.pop();
-        Ptr::<i8>::from_string_literal(b" foo").with_c_str(|__s| r.extend_from_slice(__s));
+        Ptr::<i8>::from_string_literal(b" foo")
+            .decay()
+            .cast_mut()
+            .with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
         r
     }));
@@ -342,40 +369,55 @@ fn main_0() -> i32 {
     assert!((({ (*substr_2.borrow())[5_usize] } as i32) == (('f' as i8) as i32)));
     assert!((({ (*substr_2.borrow())[6_usize] } as i32) == (('o' as i8) as i32)));
     assert!((({ (*substr_2.borrow())[7_usize] } as i32) == (('o' as i8) as i32)));
-    let mut pos: usize = Ptr::<i8>::from_string_literal(b"b").with_c_str(|__lookup| {
-        (*result.borrow())
-            .iter()
-            .take((*result.borrow()).len().saturating_sub(1))
-            .rposition(|&x| __lookup.contains(&x))
-            .unwrap_or(usize::MAX)
-    });
+    let mut pos: usize = Ptr::<i8>::from_string_literal(b"b")
+        .decay()
+        .cast_mut()
+        .with_c_str(|__lookup| {
+            (*result.borrow())
+                .iter()
+                .take((*result.borrow()).len().saturating_sub(1))
+                .rposition(|&x| __lookup.contains(&x))
+                .unwrap_or(usize::MAX)
+        });
     assert!((pos == 0_usize));
-    pos = Ptr::<i8>::from_string_literal(b"f").with_c_str(|__lookup| {
-        (*result.borrow())
-            .iter()
-            .take((*result.borrow()).len().saturating_sub(1))
-            .rposition(|&x| __lookup.contains(&x))
-            .unwrap_or(usize::MAX)
-    });
+    pos = Ptr::<i8>::from_string_literal(b"f")
+        .decay()
+        .cast_mut()
+        .with_c_str(|__lookup| {
+            (*result.borrow())
+                .iter()
+                .take((*result.borrow()).len().saturating_sub(1))
+                .rposition(|&x| __lookup.contains(&x))
+                .unwrap_or(usize::MAX)
+        });
     assert!((pos == 5_usize));
-    pos = Ptr::<i8>::from_string_literal(b"o").with_c_str(|__lookup| {
-        (*result.borrow())
-            .iter()
-            .take((*result.borrow()).len().saturating_sub(1))
-            .rposition(|&x| __lookup.contains(&x))
-            .unwrap_or(usize::MAX)
-    });
+    pos = Ptr::<i8>::from_string_literal(b"o")
+        .decay()
+        .cast_mut()
+        .with_c_str(|__lookup| {
+            (*result.borrow())
+                .iter()
+                .take((*result.borrow()).len().saturating_sub(1))
+                .rposition(|&x| __lookup.contains(&x))
+                .unwrap_or(usize::MAX)
+        });
     assert!((pos == 7_usize));
-    pos = Ptr::<i8>::from_string_literal(b"x").with_c_str(|__lookup| {
-        (*result.borrow())
-            .iter()
-            .take((*result.borrow()).len().saturating_sub(1))
-            .rposition(|&x| __lookup.contains(&x))
-            .unwrap_or(usize::MAX)
-    });
+    pos = Ptr::<i8>::from_string_literal(b"x")
+        .decay()
+        .cast_mut()
+        .with_c_str(|__lookup| {
+            (*result.borrow())
+                .iter()
+                .take((*result.borrow()).len().saturating_sub(1))
+                .rposition(|&x| __lookup.contains(&x))
+                .unwrap_or(usize::MAX)
+        });
     assert!((pos == ((-1_i64 as u64) as usize)));
     let bytes: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"a\xe9").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"a\xe9")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -383,55 +425,75 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(bytes.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
         ({
-            (Ptr::<i8>::from_string_literal(b"\xe9").with_c_str(|__lookup| {
-                (*bytes.borrow())
-                    .iter()
-                    .take((*bytes.borrow()).len().saturating_sub(1))
-                    .rposition(|&x| __lookup.contains(&x))
-                    .unwrap_or(usize::MAX)
-            }) == 1_usize)
+            (Ptr::<i8>::from_string_literal(b"\xe9")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__lookup| {
+                    (*bytes.borrow())
+                        .iter()
+                        .take((*bytes.borrow()).len().saturating_sub(1))
+                        .rposition(|&x| __lookup.contains(&x))
+                        .unwrap_or(usize::MAX)
+                })
+                == 1_usize)
         })
     );
     assert!(
         ({
-            (Ptr::<i8>::from_string_literal(b"\xc3").with_c_str(|__lookup| {
-                (*bytes.borrow())
-                    .iter()
-                    .take((*bytes.borrow()).len().saturating_sub(1))
-                    .rposition(|&x| __lookup.contains(&x))
-                    .unwrap_or(usize::MAX)
-            }) == ((-1_i64 as u64) as usize))
+            (Ptr::<i8>::from_string_literal(b"\xc3")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__lookup| {
+                    (*bytes.borrow())
+                        .iter()
+                        .take((*bytes.borrow()).len().saturating_sub(1))
+                        .rposition(|&x| __lookup.contains(&x))
+                        .unwrap_or(usize::MAX)
+                })
+                == ((-1_i64 as u64) as usize))
         })
     );
     pos = {
         let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
-        Ptr::<i8>::from_string_literal(b"f").with_c_str(|__needle| {
-            (0_usize..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        })
+        Ptr::<i8>::from_string_literal(b"f")
+            .decay()
+            .cast_mut()
+            .with_c_str(|__needle| {
+                (0_usize..=__hay.len().saturating_sub(__needle.len()))
+                    .find(|&__i| __hay[__i..].starts_with(__needle))
+                    .unwrap_or(usize::MAX)
+            })
     };
     assert!((pos == 5_usize));
     pos = {
         let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
-        Ptr::<i8>::from_string_literal(b"oo").with_c_str(|__needle| {
-            (0_usize..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        })
+        Ptr::<i8>::from_string_literal(b"oo")
+            .decay()
+            .cast_mut()
+            .with_c_str(|__needle| {
+                (0_usize..=__hay.len().saturating_sub(__needle.len()))
+                    .find(|&__i| __hay[__i..].starts_with(__needle))
+                    .unwrap_or(usize::MAX)
+            })
     };
     assert!((pos == 6_usize));
     pos = {
         let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
-        Ptr::<i8>::from_string_literal(b"x").with_c_str(|__needle| {
-            (0_usize..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        })
+        Ptr::<i8>::from_string_literal(b"x")
+            .decay()
+            .cast_mut()
+            .with_c_str(|__needle| {
+                (0_usize..=__hay.len().saturating_sub(__needle.len()))
+                    .find(|&__i| __hay[__i..].starts_with(__needle))
+                    .unwrap_or(usize::MAX)
+            })
     };
     assert!((pos == ((-1_i64 as u64) as usize)));
     let string_to_cast: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"cast").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"cast")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -505,7 +567,10 @@ fn main_0() -> i32 {
     );
     let ref_calls: Value<i32> = Rc::new(RefCell::new(0));
     let target: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -556,12 +621,18 @@ fn main_0() -> i32 {
     };
     let targets: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         {
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"cd").to_c_bytes();
+            let mut __bytes = Ptr::<i8>::from_string_literal(b"cd")
+                .decay()
+                .cast_mut()
+                .to_c_bytes();
             __bytes.push(0);
             __bytes
         },
         {
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"ef").to_c_bytes();
+            let mut __bytes = Ptr::<i8>::from_string_literal(b"ef")
+                .decay()
+                .cast_mut()
+                .to_c_bytes();
             __bytes.push(0);
             __bytes
         },
@@ -596,24 +667,36 @@ fn main_0() -> i32 {
             chained.with_mut(|__b0| {
                 (*__b0).pop();
                 Ptr::<i8>::from_string_literal(b"bc")
+                    .decay()
+                    .cast_mut()
                     .with_slice(2_usize, |__s| (*__b0).extend_from_slice(__s));
                 (*__b0).push(0);
             })
         };
         chained.with_mut(|__b0| {
             let __end = std::cmp::min(0_usize + 1_usize, (*__b0).len().saturating_sub(1));
-            Ptr::<i8>::from_string_literal(b"X").with_slice(1_usize, |__s| {
-                (*__b0).splice(0_usize..__end, __s.iter().copied());
-            });
+            Ptr::<i8>::from_string_literal(b"X")
+                .decay()
+                .cast_mut()
+                .with_slice(1_usize, |__s| {
+                    (*__b0).splice(0_usize..__end, __s.iter().copied());
+                });
         })
     };
     assert!(
         ({
-            (Ptr::<i8>::from_string_literal(b"Xbc").with_c_str(|__s| {
-                (*chained.borrow())[..(*chained.borrow()).len().saturating_sub(1)] == *__s
-            })) && (Ptr::<i8>::from_string_literal(b"A").with_c_str(|__s| {
-                (*target.borrow())[..(*target.borrow()).len().saturating_sub(1)] == *__s
-            }))
+            (Ptr::<i8>::from_string_literal(b"Xbc")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*chained.borrow())[..(*chained.borrow()).len().saturating_sub(1)] == *__s
+                }))
+                && (Ptr::<i8>::from_string_literal(b"A")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*target.borrow())[..(*target.borrow()).len().saturating_sub(1)] == *__s
+                    }))
         })
     );
     {
@@ -623,19 +706,27 @@ fn main_0() -> i32 {
         chained.with_mut(|__b0| {
             (*__b0).pop();
             Ptr::<i8>::from_string_literal(b"!")
+                .decay()
+                .cast_mut()
                 .with_slice(1_usize, |__s| (*__b0).extend_from_slice(__s));
             (*__b0).push(0);
         })
     };
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"el!").with_c_str(|__s| {
-                (*chained.borrow())[..(*chained.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"el!")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*chained.borrow())[..(*chained.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     let self_: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -660,9 +751,12 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"abaab").with_c_str(|__s| {
-                (*self_.borrow())[..(*self_.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"abaab")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*self_.borrow())[..(*self_.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     {
@@ -690,13 +784,19 @@ fn main_0() -> i32 {
     });
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"abaabcdef").with_c_str(|__s| {
-                (*self_.borrow())[..(*self_.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"abaabcdef")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*self_.borrow())[..(*self_.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     let local: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"x").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"x")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -723,9 +823,12 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"xxy").with_c_str(|__s| {
-                (*local.borrow())[..(*local.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"xxy")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*local.borrow())[..(*local.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     let mut t0: usize = ((*s1.borrow()).len() - 1);
@@ -748,11 +851,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_13,) => {
-                Ptr::<i8>::from_string_literal(b"-42").with_c_str(|__s| {
-                    (*__tmp_13.upgrade().deref())
-                        [..(*__tmp_13.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"-42")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_13.upgrade().deref())
+                            [..(*__tmp_13.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -770,11 +876,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_15,) => {
-                Ptr::<i8>::from_string_literal(b"-9223372036854775808").with_c_str(|__s| {
-                    (*__tmp_15.upgrade().deref())
-                        [..(*__tmp_15.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"-9223372036854775808")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_15.upgrade().deref())
+                            [..(*__tmp_15.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -792,11 +901,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_17,) => {
-                Ptr::<i8>::from_string_literal(b"1099511627776").with_c_str(|__s| {
-                    (*__tmp_17.upgrade().deref())
-                        [..(*__tmp_17.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"1099511627776")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_17.upgrade().deref())
+                            [..(*__tmp_17.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -814,11 +926,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_19,) => {
-                Ptr::<i8>::from_string_literal(b"4294967295").with_c_str(|__s| {
-                    (*__tmp_19.upgrade().deref())
-                        [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"4294967295")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_19.upgrade().deref())
+                            [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -836,11 +951,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_21,) => {
-                Ptr::<i8>::from_string_literal(b"18446744073709551615").with_c_str(|__s| {
-                    (*__tmp_21.upgrade().deref())
-                        [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"18446744073709551615")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_21.upgrade().deref())
+                            [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -858,11 +976,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_23,) => {
-                Ptr::<i8>::from_string_literal(b"0").with_c_str(|__s| {
-                    (*__tmp_23.upgrade().deref())
-                        [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"0")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_23.upgrade().deref())
+                            [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -879,11 +1000,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_25,) => {
-                Ptr::<i8>::from_string_literal(b"1.500000").with_c_str(|__s| {
-                    (*__tmp_25.upgrade().deref())
-                        [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"1.500000")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_25.upgrade().deref())
+                            [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -900,11 +1024,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_27,) => {
-                Ptr::<i8>::from_string_literal(b"-0.250000").with_c_str(|__s| {
-                    (*__tmp_27.upgrade().deref())
-                        [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                })
+                Ptr::<i8>::from_string_literal(b"-0.250000")
+                    .decay()
+                    .cast_mut()
+                    .with_c_str(|__s| {
+                        (*__tmp_27.upgrade().deref())
+                            [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
             }
         })
     };
@@ -920,9 +1047,12 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(label.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"5").with_c_str(|__s| {
-                (*label.borrow())[..(*label.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"5")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*label.borrow())[..(*label.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     let mut five: i32 = (t0 as i32);
@@ -943,11 +1073,14 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_29,) => {
-                    Ptr::<i8>::from_string_literal(b"-5").with_c_str(|__s| {
-                        (*__tmp_29.upgrade().deref())
-                            [..(*__tmp_29.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    })
+                    Ptr::<i8>::from_string_literal(b"-5")
+                        .decay()
+                        .cast_mut()
+                        .with_c_str(|__s| {
+                            (*__tmp_29.upgrade().deref())
+                                [..(*__tmp_29.upgrade().deref()).len().saturating_sub(1)]
+                                == *__s
+                        })
                 }
             }) && (match (temporary!(
                 __tmp_32 = Rc::new(RefCell::new(
@@ -961,11 +1094,14 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_31,) => {
-                    Ptr::<i8>::from_string_literal(b"15").with_c_str(|__s| {
-                        (*__tmp_31.upgrade().deref())
-                            [..(*__tmp_31.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    })
+                    Ptr::<i8>::from_string_literal(b"15")
+                        .decay()
+                        .cast_mut()
+                        .with_c_str(|__s| {
+                            (*__tmp_31.upgrade().deref())
+                                [..(*__tmp_31.upgrade().deref()).len().saturating_sub(1)]
+                                == *__s
+                        })
                 }
             })
         )

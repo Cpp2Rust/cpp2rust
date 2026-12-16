@@ -68,7 +68,10 @@ thread_local!(
 thread_local!(
     pub static str_9: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
+            let mut __bytes = Ptr::<i8>::from_string_literal(b"abc")
+                .decay()
+                .cast_mut()
+                .to_c_bytes();
             __bytes.push(0);
             __bytes
         }));
@@ -157,11 +160,14 @@ fn main_0() -> i32 {
     assert!(({ arg_ctor_8.with(|rc| *rc.borrow()).v } == 7));
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"abc").with_c_str(|__s| {
-                (*str_9.with(Value::clone).borrow())
-                    [..(*str_9.with(Value::clone).borrow()).len().saturating_sub(1)]
-                    == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"abc")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*str_9.with(Value::clone).borrow())
+                        [..(*str_9.with(Value::clone).borrow()).len().saturating_sub(1)]
+                        == *__s
+                })
         })
     );
     assert!((member_10.with(|rc| *rc.borrow()) == 3));

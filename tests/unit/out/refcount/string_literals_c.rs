@@ -14,36 +14,36 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut mutable_strings: [Ptr<i8>; 3] = [
-        Ptr::<i8>::from_string_literal(b"a"),
-        Ptr::<i8>::from_string_literal(b"b"),
-        Ptr::<i8>::from_string_literal(b"c"),
+        Ptr::<i8>::from_string_literal(b"a").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"b").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"c").decay().cast_mut(),
     ];
     let mut immutable_strings: [Ptr<i8>; 3] = [
-        Ptr::<i8>::from_string_literal(b"a"),
-        Ptr::<i8>::from_string_literal(b"b"),
-        Ptr::<i8>::from_string_literal(b"c"),
+        Ptr::<i8>::from_string_literal(b"a").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"b").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"c").decay().cast_mut(),
     ];
-    let mut mutable_string: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello");
-    let mut immutable_string: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello");
+    let mut mutable_string: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello").decay().cast_mut();
+    let mut immutable_string: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello").decay().cast_mut();
     let mutable_string_arr: Value<Box<[i8]>> =
         Rc::new(RefCell::new(i8::array_from_literal(b"papanasi\0")));
     let immutable_string_arr: Value<Box<[i8]>> =
         Rc::new(RefCell::new(i8::array_from_literal(b"papanasi\0")));
-    let mut mutable_empty: Ptr<i8> = Ptr::<i8>::from_string_literal(b"");
-    let mut immutable_empty: Ptr<i8> = Ptr::<i8>::from_string_literal(b"");
+    let mut mutable_empty: Ptr<i8> = Ptr::<i8>::from_string_literal(b"").decay().cast_mut();
+    let mut immutable_empty: Ptr<i8> = Ptr::<i8>::from_string_literal(b"").decay().cast_mut();
     let mutable_empty_arr: Value<Box<[i8]>> =
         Rc::new(RefCell::new(vec![0i8; 1].into_boxed_slice()));
     let immutable_empty_arr: Value<Box<[i8]>> =
         Rc::new(RefCell::new(vec![0i8; 1].into_boxed_slice()));
-    ({ foo_mut_0(Ptr::<i8>::from_string_literal(b"world")) });
+    ({ foo_mut_0(Ptr::<i8>::from_string_literal(b"world").decay().cast_mut()) });
     ({ foo_mut_0((mutable_string).clone()) });
     ({ foo_mut_0(mutable_string_arr.decay()) });
-    ({ foo_const_1(Ptr::<i8>::from_string_literal(b"world")) });
+    ({ foo_const_1(Ptr::<i8>::from_string_literal(b"world").decay().cast_mut()) });
     ({ foo_const_1((mutable_string).clone()) });
     ({ foo_const_1((immutable_string).clone()) });
     ({ foo_const_1(mutable_string_arr.decay()) });
     ({ foo_const_1(immutable_string_arr.decay()) });
-    ({ foo_const_1(Ptr::<i8>::from_string_literal(b"")) });
+    ({ foo_const_1(Ptr::<i8>::from_string_literal(b"").decay().cast_mut()) });
     ({ foo_const_1((mutable_empty).clone()) });
     ({ foo_const_1((immutable_empty).clone()) });
     ({ foo_const_1(mutable_empty_arr.decay()) });

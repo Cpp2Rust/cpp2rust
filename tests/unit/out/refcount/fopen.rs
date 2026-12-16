@@ -11,8 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut fname: Ptr<i8> = Ptr::<i8>::from_string_literal(b"testfile.txt");
-    let mut mode: Ptr<i8> = Ptr::<i8>::from_string_literal(b"rb");
+    let mut fname: Ptr<i8> = Ptr::<i8>::from_string_literal(b"testfile.txt")
+        .decay()
+        .cast_mut();
+    let mut mode: Ptr<i8> = Ptr::<i8>::from_string_literal(b"rb").decay().cast_mut();
     let mut file_ptr: Ptr<CFile> = match CFile::open(&fname.to_c_u8_bytes(), &mode.to_c_u8_bytes())
     {
         Some(__f) => Ptr::alloc(__f),

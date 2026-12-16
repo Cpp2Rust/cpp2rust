@@ -62,7 +62,7 @@ fn main_0() -> i32 {
     let c: Value<Slot> = <Value<Slot>>::default();
     (*c.borrow_mut()).tag = Tag_enum_T_TEXT;
     anon_0::text(field_ptr!(c.as_pointer(), payload))
-        .write(Ptr::<i8>::from_string_literal(b"hello"));
+        .write(Ptr::<i8>::from_string_literal(b"hello").decay().cast_mut());
     assert!(
         (((elem!(
             (anon_0::text(field_ptr!(c.as_pointer(), payload)).read()),

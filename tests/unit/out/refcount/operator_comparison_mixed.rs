@@ -207,7 +207,7 @@ fn main_0() -> i32 {
         ({
             S::operator_ge(
                 LvalueRef::bind((cs).clone()),
-                Ptr::<i8>::from_string_literal(b"3"),
+                Ptr::<i8>::from_string_literal(b"3").decay().cast_mut(),
             )
         })
     );
@@ -219,7 +219,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             operator_ge_6(
-                Ptr::<i8>::from_string_literal(b"7"),
+                Ptr::<i8>::from_string_literal(b"7").decay().cast_mut(),
                 LvalueRef::bind(s.as_pointer()),
             )
         })

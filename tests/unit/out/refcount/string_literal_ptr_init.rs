@@ -24,12 +24,12 @@ pub fn probe_two_0() -> i32 {
 thread_local!(
     pub static table_1: Value<Box<[label]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         label {
-            name: Ptr::<i8>::from_string_literal(b"first"),
+            name: Ptr::<i8>::from_string_literal(b"first").decay().cast_mut(),
             probe: FnPtr::<fn() -> i32>::null(),
             mask: (1 << 4),
         },
         label {
-            name: Ptr::<i8>::from_string_literal(b"second"),
+            name: Ptr::<i8>::from_string_literal(b"second").decay().cast_mut(),
             probe: (FnPtr::<fn() -> i32>::new(probe_two_0)),
             mask: (1 << 5),
         },
@@ -96,7 +96,10 @@ fn main_0() -> i32 {
         }) == 1)
     );
     assert!(({ (*table_1.with(Value::clone).borrow())[(1) as usize].mask } == 32));
-    let mut tail: Ptr<i8> = (Ptr::<i8>::from_string_literal(b"ab.cd").offset(2));
+    let mut tail: Ptr<i8> = (Ptr::<i8>::from_string_literal(b"ab.cd")
+        .decay()
+        .cast_mut()
+        .offset(2));
     assert!((((elem!(tail, 0).read()) as i32) == ('.' as i32)));
     assert!((((elem!(tail, 1).read()) as i32) == ('c' as i32)));
     assert!((((elem!(tail, 2).read()) as i32) == ('d' as i32)));
@@ -109,7 +112,7 @@ fn main_0() -> i32 {
         })
         .to_any()
     } else {
-        (Ptr::<i8>::from_string_literal(b"")).to_any()
+        (Ptr::<i8>::from_string_literal(b"").decay().cast_mut()).to_any()
     };
     assert!((((elem!((p.reinterpret_cast::<i8>()), 0).read()) as i32) == ('\0' as i32)));
     have = 1;
@@ -121,7 +124,7 @@ fn main_0() -> i32 {
         })
         .to_any()
     } else {
-        (Ptr::<i8>::from_string_literal(b"")).to_any()
+        (Ptr::<i8>::from_string_literal(b"").decay().cast_mut()).to_any()
     };
     assert!((((elem!((p.reinterpret_cast::<i8>()), 0).read()) as i32) == ('f' as i32)));
     return 0;

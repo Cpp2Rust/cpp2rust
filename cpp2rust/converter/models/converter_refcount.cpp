@@ -499,10 +499,10 @@ std::string ConverterRefCount::ConvertPointeeCast(std::string str,
     return str;
   }
   PushConversionKind push(*this, ConversionKind::Unboxed);
-  auto element = ctx_.getBaseElementType(to->getPointeeType());
   MarkFresh();
   return std::format("({}).reinterpret_cast::<{}>()", str,
-                     ToString(element.getUnqualifiedType()));
+                     ConvertPointeeType(ctx_.getPointerType(
+                         to->getPointeeType().getUnqualifiedType())));
 }
 
 std::string ConverterRefCount::TemporaryType(clang::QualType type) {
@@ -529,24 +529,9 @@ std::string ConverterRefCount::TemporaryValue(clang::Expr *init,
 }
 
 std::string ConverterRefCount::TemporaryPointer(std::string_view name,
-                                                clang::QualType type,
                                                 bool is_static) {
-  if (type->isConstantArrayType() && object_shape_ == ObjectShape::Element) {
-    object_shape_ = ObjectShape::Whole;
-    return std::string(name) +
-           (is_static ? ".with(|__v| __v.decay())" : ".decay()");
-  }
   return std::string(name) +
          (is_static ? ".with(Value::as_pointer)" : ".as_pointer()");
-}
-
-std::string ConverterRefCount::TemporaryReferencePointer(std::string pointer,
-                                                         clang::QualType type) {
-  if (type->isConstantArrayType() && object_shape_ == ObjectShape::Element) {
-    object_shape_ = ObjectShape::Whole;
-    return std::format("{}.decay()", pointer);
-  }
-  return pointer;
 }
 
 std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
@@ -1013,12 +998,6 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
 
   if (auto *ref = decl_t->getAs<clang::ReferenceType>()) {
     // references are not boxed
-    if (isObject() && object_shape_ == ObjectShape::Element &&
-        ref->getPointeeType()->isArrayType()) {
-      object_shape_ = ObjectShape::Whole;
-      EmitFresh(std::format("{}.decay()", str));
-      return;
-    }
     if (isAddrOf()) {
       StrCat(str);
       if (GetBoundVar(clang::dyn_cast<clang::VarDecl>(decl)).moved) {
@@ -1161,11 +1140,16 @@ void ConverterRefCount::EmitCallResult(clang::CallExpr *expr, std::string str,
 }
 
 std::string ConverterRefCount::GetSourceFileAsString(clang::QualType type) {
-  return std::format("Ptr::<{}>::from_string_literal(file!().as_bytes())",
-                     ToStringBase(type->getPointeeType().getUnqualifiedType()));
+  return std::format(
+      "Ptr::<{}>::from_string_literal(file!().as_bytes()).decay().cast_mut()",
+      ToStringBase(type->getPointeeType().getUnqualifiedType()));
 }
 
 bool ConverterRefCount::VisitStringLiteral(clang::StringLiteral *expr) {
+  if (isAddrOf() && !IsArrayInitContext()) {
+    EmitFresh(ConvertStringLiteralObjectPtr(expr));
+    return false;
+  }
   if (IsCodeUnitStringLiteral(expr)) {
     auto arr = GetCodeUnitArrayLiteral(expr);
     if (!IsArrayInitContext()) {
@@ -2709,8 +2693,27 @@ std::string ConverterRefCount::ConvertStringLiteralPtr(clang::Expr *expr) {
   auto *literal = expr->IgnoreParens()->IgnoreImplicit();
   auto code_unit =
       ToStringBase(ctx_.getAsArrayType(literal->getType())->getElementType());
-  return std::format("Ptr::<{}>::from_string_literal({})", code_unit,
-                     ToString(literal));
+  if (auto *string = clang::dyn_cast<clang::StringLiteral>(literal)) {
+    return std::format("{}.decay().cast_mut()",
+                       ConvertStringLiteralObject(string));
+  }
+  return std::format("Ptr::<{}>::from_string_literal({}).decay().cast_mut()",
+                     code_unit, ConvertRValue(literal));
+}
+
+std::string ConverterRefCount::ConvertStringLiteralObjectPtr(
+    clang::StringLiteral *literal) {
+  return std::format("{}.cast_mut()", ConvertStringLiteralObject(literal));
+}
+
+std::string
+ConverterRefCount::ConvertStringLiteralObject(clang::StringLiteral *literal) {
+  auto code_unit =
+      ToStringBase(ctx_.getAsArrayType(literal->getType())->getElementType());
+  auto bytes = IsCodeUnitStringLiteral(literal)
+                   ? '&' + GetCodeUnitArrayLiteral(literal)
+                   : std::format("b{}", GetEscapedStringLiteral(literal, 0));
+  return std::format("Ptr::<{}>::from_string_literal({})", code_unit, bytes);
 }
 
 std::string ConverterRefCount::ConvertSubscriptIndex(clang::Expr *idx) {

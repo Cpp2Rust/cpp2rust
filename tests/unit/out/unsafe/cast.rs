@@ -440,7 +440,7 @@ pub unsafe fn heap_7() {
     );
 }
 pub unsafe fn c_strings_8() {
-    let mut s: [libc::c_char; 6] = std::mem::transmute(*b"hello\0");
+    let mut s: [libc::c_char; 6] = std::mem::transmute::<_, [libc::c_char; 6]>(*b"hello\0");
     let mut p: *mut libc::c_char = ((s.as_mut_ptr() as usize) as *mut libc::c_char);
     assert!(((libc::strlen((p).cast_const())) == (5_usize)));
     assert!(((libc::strcmp((p).cast_const(), c"hello".as_ptr())) == (0)));

@@ -28,14 +28,20 @@ fn main_0() -> i32 {
     field!(f, n).write(4);
     {
         let mut __tmp_0 = { (array_field_ptr!(f, tail)).to_any() };
-        __tmp_0.memcpy(&(Ptr::<i8>::from_string_literal(b"xyz")).to_any(), 4_usize);
+        __tmp_0.memcpy(
+            &(Ptr::<i8>::from_string_literal(b"xyz").decay().cast_mut()).to_any(),
+            4_usize,
+        );
         (__tmp_0).clone()
     };
     assert!((f.with(|__s| __s.n) == 4));
     assert!(
         ({
             let mut __it1 = array_field_ptr!(f, tail).to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"xyz").to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"xyz")
+                .decay()
+                .cast_mut()
+                .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -57,7 +63,10 @@ fn main_0() -> i32 {
     {
         let mut __tmp_1 = { (array_field_ptr!(g, tail)).to_any() };
         __tmp_1.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"abcdefg")).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"abcdefg")
+                .decay()
+                .cast_mut())
+            .to_any(),
             8_usize,
         );
         (__tmp_1).clone()

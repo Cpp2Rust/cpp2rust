@@ -77,7 +77,9 @@ unsafe fn main_0() -> i32 {
     assert!((((*get_3([258 as u16, 0 as u16,].as_ptr(),).offset((0) as isize)) as i32) == (258)));
     assert!(((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((0) as isize)) == (258_u32)));
     assert!(
-        ((second_5(LvalueRef::bind(&std::mem::transmute(*b"AB\0")),) as i32)
+        ((second_5(LvalueRef::bind(
+            &std::mem::transmute::<_, [libc::c_char; 3]>(*b"AB\0")
+        ),) as i32)
             == (('B' as libc::c_char) as i32))
     );
     assert!(((second_6(LvalueRef::bind(&[65 as i32, 258 as i32, 0 as i32,]),)) == (258)));

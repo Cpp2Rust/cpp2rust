@@ -12,7 +12,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let arr: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"foo")
+            .decay()
+            .cast_mut()
+            .to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -23,9 +26,12 @@ fn main_0() -> i32 {
     assert!((((p.read()) as i32) == (('b' as i8) as i32)));
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"fbo").with_c_str(|__s| {
-                (*arr.borrow())[..(*arr.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"fbo")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*arr.borrow())[..(*arr.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     let mut names: [Ptr<i8>; 1] = [arr.decay()];
@@ -38,9 +44,12 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(copy.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"fbo").with_c_str(|__s| {
-                (*copy.borrow())[..(*copy.borrow()).len().saturating_sub(1)] == *__s
-            })
+            Ptr::<i8>::from_string_literal(b"fbo")
+                .decay()
+                .cast_mut()
+                .with_c_str(|__s| {
+                    (*copy.borrow())[..(*copy.borrow()).len().saturating_sub(1)] == *__s
+                })
         })
     );
     return 0;

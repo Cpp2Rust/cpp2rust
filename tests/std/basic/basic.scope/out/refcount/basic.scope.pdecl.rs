@@ -87,22 +87,32 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
 }
 impl p9_func_declared_before_function_body_RecordsConstructorName {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
+        field!(this, name).write(
+            Ptr::<i8>::from_string_literal(b"RecordsConstructorName")
+                .decay()
+                .cast_mut(),
+        );
         assert!(
             (this.with(|__s| __s.name.clone())
-                == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
+                == Ptr::<i8>::from_string_literal(b"RecordsConstructorName")
+                    .decay()
+                    .cast_mut())
         );
     }
 }
 pub fn plain_function_5() -> Ptr<i8> {
-    return Ptr::<i8>::from_string_literal(b"plain_function");
+    return Ptr::<i8>::from_string_literal(b"plain_function")
+        .decay()
+        .cast_mut();
 }
 pub fn test_6() {
     assert!(
         ({
             let mut __it1 = ({ plain_function_5() }).to_c_string_iterator();
-            let mut __it2 =
-                Ptr::<i8>::from_string_literal(b"plain_function").to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"plain_function")
+                .decay()
+                .cast_mut()
+                .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -123,8 +133,10 @@ pub fn test_6() {
     assert!(
         ({
             let mut __it1 = { (*object.borrow()).name.clone() }.to_c_string_iterator();
-            let mut __it2 =
-                Ptr::<i8>::from_string_literal(b"RecordsConstructorName").to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"RecordsConstructorName")
+                .decay()
+                .cast_mut()
+                .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -137,11 +149,13 @@ pub fn test_6() {
             }
         } == 0)
     );
-    let mut enclosing: Ptr<i8> = Ptr::<i8>::from_string_literal(b"test");
+    let mut enclosing: Ptr<i8> = Ptr::<i8>::from_string_literal(b"test").decay().cast_mut();
     let lambda: Value<FnPtr<fn() -> Ptr<i8>>> = Rc::new(RefCell::new(
         FnPtr::<fn() -> Ptr<i8>>::new(|| -> Ptr<i8> {
             {
-                return Ptr::<i8>::from_string_literal(b"operator()");
+                return Ptr::<i8>::from_string_literal(b"operator()")
+                    .decay()
+                    .cast_mut();
             }
         }),
     ));
@@ -149,7 +163,10 @@ pub fn test_6() {
     assert!(
         ({
             let mut __it1 = enclosing.to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"test").to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"test")
+                .decay()
+                .cast_mut()
+                .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();

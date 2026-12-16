@@ -879,7 +879,7 @@ fn main_0() -> i32 {
         1_usize, 2_usize, 3_usize, 4_usize,
     ])));
     let mut sizes_end: Ptr<usize> = ((sizes.as_pointer())
-        .reinterpret_cast::<u64>()
+        .reinterpret_cast::<Box<[u64]>>()
         .decay()
         .to_end())
     .reinterpret_cast::<usize>();

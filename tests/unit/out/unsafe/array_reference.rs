@@ -99,8 +99,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((len_0(LvalueRef::bind(&std::mem::transmute(*b"beta\0")),)) == (4)));
-    let mut buf: [libc::c_char; 5] = std::mem::transmute(*b"abcd\0");
+    assert!(
+        ((len_0(LvalueRef::bind(
+            &std::mem::transmute::<_, [libc::c_char; 5]>(*b"beta\0")
+        ),)) == (4))
+    );
+    let mut buf: [libc::c_char; 5] = std::mem::transmute::<_, [libc::c_char; 5]>(*b"abcd\0");
     assert!(((len_0(LvalueRef::bind(&buf),)) == (4)));
     let mut arr: [i32; 3] = [1, 2, 3];
     assert!(((sum_2(LvalueRef::bind(&arr),)) == (6)));
@@ -120,11 +124,13 @@ unsafe fn main_0() -> i32 {
     fill_and_sum_9(LvalueRef::bind(&mut arr), 2, LvalueRef::bind(&mut out));
     assert!(((out) == (12)));
     assert!(((arr[(0) as usize]) == (2)));
-    let lit: *const [libc::c_char; 5] = &std::mem::transmute(*b"beta\0");
+    let lit: *const [libc::c_char; 5] = &std::mem::transmute::<_, [libc::c_char; 5]>(*b"beta\0");
     assert!(((len_0(LvalueRef::bind(lit),)) == (4)));
     assert!(
-        (((*((pick_10(LvalueRef::bind(&std::mem::transmute(*b"beta\0")),)).as_ptr()
-            as *const [libc::c_char; 5]))[(0) as usize] as i32)
+        (((*((pick_10(LvalueRef::bind(
+            &std::mem::transmute::<_, [libc::c_char; 5]>(*b"beta\0")
+        ),))
+        .as_ptr() as *const [libc::c_char; 5]))[(0) as usize] as i32)
             == (('b' as libc::c_char) as i32))
     );
     assert!(

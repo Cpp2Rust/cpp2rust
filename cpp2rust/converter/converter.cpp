@@ -321,7 +321,7 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     if (!isRead()) {
       Temporary temporary;
       temporary.ref =
-          TemporaryPointer(std::format("({})", *inline_value), type, false);
+          TemporaryPointer(std::format("({})", *inline_value), false);
       temporary.expression = temporary.ref;
       borrows_ = outer_borrows;
       return temporary;
@@ -371,9 +371,9 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       temporary.binding = std::format("temporary!({} = {})", name, value);
     }
   }
-  temporary.ref = TemporaryPointer(name, type, is_static);
+  temporary.ref = TemporaryPointer(name, is_static);
   if (!is_static) {
-    temporary.expression = TemporaryReferencePointer(temporary.binding, type);
+    temporary.expression = temporary.binding;
     temporary.binding += ';';
   }
   borrows_ = outer_borrows;
@@ -391,15 +391,9 @@ std::string Converter::TemporaryValue(clang::Expr *init,
   return ConvertFreshRValue(init, type);
 }
 
-std::string Converter::TemporaryPointer(std::string_view name, clang::QualType,
-                                        bool is_static) {
+std::string Converter::TemporaryPointer(std::string_view name, bool is_static) {
   return is_static ? std::format("& mut *& raw mut {}", name)
                    : std::format("& mut {}", name);
-}
-
-std::string Converter::TemporaryReferencePointer(std::string pointer,
-                                                 clang::QualType) {
-  return pointer;
 }
 
 std::string Converter::ConvertLValue(clang::Expr *expr) {
@@ -3027,6 +3021,11 @@ bool Converter::VisitSourceLocExpr(clang::SourceLocExpr *expr) {
   }
 }
 
+std::string
+Converter::ConvertStringLiteralObjectPtr(clang::StringLiteral *literal) {
+  return GetCharArrayLiteral(literal);
+}
+
 std::string Converter::GetCharArrayLiteral(const clang::StringLiteral *expr) {
   std::string out = "(&[";
   for (char c : expr->getString()) {
@@ -3059,11 +3058,13 @@ bool Converter::VisitStringLiteral(clang::StringLiteral *expr) {
       uint64_t pad = arr_size > expr->getString().size()
                          ? arr_size - expr->getString().size()
                          : 0;
-      EmitFresh(std::format("std::mem::transmute(*b{})",
+      EmitFresh(std::format("std::mem::transmute::<_, {}>(*b{})",
+                            ToString(init_type.getUnqualifiedType()),
                             GetEscapedStringLiteral(expr, pad)));
       return false;
     }
-    EmitFresh(std::format("std::mem::transmute(*b{})",
+    EmitFresh(std::format("std::mem::transmute::<_, {}>(*b{})",
+                          ToString(init_type.getUnqualifiedType()),
                           GetEscapedStringLiteral(expr, 1)));
     return false;
   }
@@ -6821,7 +6822,7 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
       literal && arg->getType()->isArrayType() &&
       !IsCodeUnitStringLiteral(literal)) {
     MarkFresh();
-    return GetCharArrayLiteral(literal);
+    return ConvertStringLiteralObjectPtr(literal);
   }
 
   if (ph_ctx.needs_materialization()) {

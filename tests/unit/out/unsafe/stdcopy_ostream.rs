@@ -24,7 +24,8 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_str =
         std::mem::DropGuard::new(&raw mut str, |__p| unsafe { Destructible::destroy(__p) });
-    let file: [libc::c_char; 27] = std::mem::transmute(*b"test_stdcopy_ostream\xc3\xa9.txt\0");
+    let file: [libc::c_char; 27] =
+        std::mem::transmute::<_, [libc::c_char; 27]>(*b"test_stdcopy_ostream\xc3\xa9.txt\0");
     {
         let mut ofs: ::std::fs::File = {
             use ::std::os::unix::ffi::OsStrExt;

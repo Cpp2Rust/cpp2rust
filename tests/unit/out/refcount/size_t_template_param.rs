@@ -57,7 +57,11 @@ fn main_0() -> i32 {
     let a1: Value<Box<[usize]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([1_usize, 2_usize, 3_usize])));
     assert!(
-        (({ array_ref_0(LvalueRef::bind((a1.as_pointer()).reinterpret_cast::<u64>()),) }) == 3_u64)
+        (({
+            array_ref_0(LvalueRef::bind(
+                (a1.as_pointer()).reinterpret_cast::<Box<[u64]>>(),
+            ))
+        }) == 3_u64)
     );
     assert!(({ ((*a1.borrow())[(0) as usize] == 2_usize) }));
     let a2: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::<[_]>::from([4_usize, 5_usize])));

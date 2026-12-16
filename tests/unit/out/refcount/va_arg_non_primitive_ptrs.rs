@@ -30,7 +30,7 @@ pub fn dispatch_0(option: i32, __args: Box<[VaArg]>) -> i32 {
         match { (*option.borrow()) } {
             __v if __v == (opt_OPT_STRING_OUT as i32) => {
                 let mut out: Ptr<Ptr<i8>> = (*ap.borrow_mut()).arg::<Ptr<Ptr<i8>>>();
-                out.write(Ptr::<i8>::from_string_literal(b"hello"));
+                out.write(Ptr::<i8>::from_string_literal(b"hello").decay().cast_mut());
                 result = 1;
                 break 'switch;
             }

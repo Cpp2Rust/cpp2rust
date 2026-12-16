@@ -170,7 +170,10 @@ fn main_0() -> i32 {
     {
         let mut __tmp_5 = { (array_field_ptr!(un, sun_path)).to_any() };
         __tmp_5.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"recvfrom-receiver")).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"recvfrom-receiver")
+                .decay()
+                .cast_mut())
+            .to_any(),
             ::std::mem::size_of::<[i8; 18]>(),
         );
         (__tmp_5).clone()
@@ -220,7 +223,7 @@ fn main_0() -> i32 {
     let received: Value<i8> = Rc::new(RefCell::new(0_i8));
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
+            let __buf = (Ptr::<i8>::from_string_literal(b"x").decay().cast_mut())
                 .to_any()
                 .reinterpret_cast::<u8>();
             match __buf.with_slice(1_usize, |__s| {
@@ -269,7 +272,7 @@ fn main_0() -> i32 {
     assert!(({ (((*received.borrow()) as i32) == ('x' as i32)) }));
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
+            let __buf = (Ptr::<i8>::from_string_literal(b"x").decay().cast_mut())
                 .to_any()
                 .reinterpret_cast::<u8>();
             match __buf.with_slice(1_usize, |__s| {
@@ -320,7 +323,7 @@ fn main_0() -> i32 {
     (*len.borrow_mut()) = (77 as libc::socklen_t);
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
+            let __buf = (Ptr::<i8>::from_string_literal(b"x").decay().cast_mut())
                 .to_any()
                 .reinterpret_cast::<u8>();
             match __buf.with_slice(1_usize, |__s| {
@@ -372,7 +375,10 @@ fn main_0() -> i32 {
     {
         let mut __tmp_9 = { (array_field_ptr!(un, sun_path)).to_any() };
         __tmp_9.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"recvfrom-sender")).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"recvfrom-sender")
+                .decay()
+                .cast_mut())
+            .to_any(),
             ::std::mem::size_of::<[i8; 16]>(),
         );
         (__tmp_9).clone()
@@ -422,7 +428,7 @@ fn main_0() -> i32 {
     (*received.borrow_mut()) = 0_i8;
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
+            let __buf = (Ptr::<i8>::from_string_literal(b"x").decay().cast_mut())
                 .to_any()
                 .reinterpret_cast::<u8>();
             match __buf.with_slice(1_usize, |__s| {
@@ -473,7 +479,7 @@ fn main_0() -> i32 {
     (*len.borrow_mut()) = (77 as libc::socklen_t);
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
+            let __buf = (Ptr::<i8>::from_string_literal(b"x").decay().cast_mut())
                 .to_any()
                 .reinterpret_cast::<u8>();
             match __buf.with_slice(1_usize, |__s| {
@@ -526,6 +532,8 @@ fn main_0() -> i32 {
     assert!((FdRegistry::close(receiver) == 0));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"recvfrom-sender")
+            .decay()
+            .cast_mut()
             .with_c_bytes(|__path| nix::unistd::unlink(__path))
         {
             Ok(()) => 0,
@@ -537,6 +545,8 @@ fn main_0() -> i32 {
     );
     assert!(
         (match Ptr::<i8>::from_string_literal(b"recvfrom-receiver")
+            .decay()
+            .cast_mut()
             .with_c_bytes(|__path| nix::unistd::unlink(__path))
         {
             Ok(()) => 0,

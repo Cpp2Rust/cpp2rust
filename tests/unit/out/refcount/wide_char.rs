@@ -46,11 +46,19 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut c: Ptr<i8> = Ptr::<i8>::from_string_literal(b"A");
-    let mut w: Ptr<i32> = Ptr::<i32>::from_string_literal(&[65 as i32, 258 as i32, 0 as i32]);
-    let mut b: Ptr<u8> = Ptr::<u8>::from_string_literal(&[196 as u8, 130 as u8, 0 as u8]);
-    let mut s: Ptr<u16> = Ptr::<u16>::from_string_literal(&[65 as u16, 258 as u16, 0 as u16]);
-    let mut l: Ptr<u32> = Ptr::<u32>::from_string_literal(&[65 as u32, 258 as u32, 0 as u32]);
+    let mut c: Ptr<i8> = Ptr::<i8>::from_string_literal(b"A").decay().cast_mut();
+    let mut w: Ptr<i32> = Ptr::<i32>::from_string_literal(&[65 as i32, 258 as i32, 0 as i32])
+        .decay()
+        .cast_mut();
+    let mut b: Ptr<u8> = Ptr::<u8>::from_string_literal(&[196 as u8, 130 as u8, 0 as u8])
+        .decay()
+        .cast_mut();
+    let mut s: Ptr<u16> = Ptr::<u16>::from_string_literal(&[65 as u16, 258 as u16, 0 as u16])
+        .decay()
+        .cast_mut();
+    let mut l: Ptr<u32> = Ptr::<u32>::from_string_literal(&[65 as u32, 258 as u32, 0 as u32])
+        .decay()
+        .cast_mut();
     assert!((((elem!(c, 0).read()) as i32) == (('A' as i8) as i32)));
     assert!((((elem!(b, 0).read()) as i32) == 196) && (((elem!(b, 1).read()) as i32) == 130));
     assert!(((elem!(w, 1).read()) == 258));
@@ -61,12 +69,22 @@ fn main_0() -> i32 {
             && ((elem!(l, 2).read()) == 0_u32)
     );
     assert!(
-        (((elem!(({ get_0(Ptr::<i8>::from_string_literal(b"A"),) }), 0).read()) as i32)
+        (((elem!(
+            ({ get_0(Ptr::<i8>::from_string_literal(b"A").decay().cast_mut(),) }),
+            0
+        )
+        .read()) as i32)
             == (('A' as i8) as i32))
     );
     assert!(
         ((elem!(
-            ({ get_1(Ptr::<i32>::from_string_literal(&[258 as i32, 0 as i32,]),) }),
+            ({
+                get_1(
+                    Ptr::<i32>::from_string_literal(&[258 as i32, 0 as i32])
+                        .decay()
+                        .cast_mut(),
+                )
+            }),
             0
         )
         .read())
@@ -75,9 +93,11 @@ fn main_0() -> i32 {
     assert!(
         (((elem!(
             ({
-                get_2(Ptr::<u8>::from_string_literal(&[
-                    196 as u8, 130 as u8, 0 as u8,
-                ]))
+                get_2(
+                    Ptr::<u8>::from_string_literal(&[196 as u8, 130 as u8, 0 as u8])
+                        .decay()
+                        .cast_mut(),
+                )
             }),
             0
         )
@@ -86,7 +106,13 @@ fn main_0() -> i32 {
     );
     assert!(
         (((elem!(
-            ({ get_3(Ptr::<u16>::from_string_literal(&[258 as u16, 0 as u16,]),) }),
+            ({
+                get_3(
+                    Ptr::<u16>::from_string_literal(&[258 as u16, 0 as u16])
+                        .decay()
+                        .cast_mut(),
+                )
+            }),
             0
         )
         .read()) as i32)
@@ -94,19 +120,56 @@ fn main_0() -> i32 {
     );
     assert!(
         ((elem!(
-            ({ get_4(Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32,]),) }),
+            ({
+                get_4(
+                    Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32])
+                        .decay()
+                        .cast_mut(),
+                )
+            }),
             0
         )
         .read())
             == 258_u32)
     );
-    assert!(((({ second_5(LvalueRef::bind(b"AB"),) }) as i32) == (('B' as i8) as i32)));
-    assert!((({ second_6(LvalueRef::bind(&[65 as i32, 258 as i32, 0 as i32,]),) }) == 258));
-    assert!(((({ second_7(LvalueRef::bind(&[196 as u8, 130 as u8, 0 as u8,]),) }) as i32) == 130));
     assert!(
-        ((({ second_8(LvalueRef::bind(&[65 as u16, 258 as u16, 0 as u16,]),) }) as i32) == 258)
+        ((({
+            second_5(LvalueRef::bind(
+                Ptr::<i8>::from_string_literal(b"AB").cast_mut(),
+            ))
+        }) as i32)
+            == (('B' as i8) as i32))
     );
-    assert!((({ second_9(LvalueRef::bind(&[65 as u32, 258 as u32, 0 as u32,]),) }) == 258_u32));
+    assert!(
+        (({
+            second_6(LvalueRef::bind(
+                Ptr::<i32>::from_string_literal(&[65 as i32, 258 as i32, 0 as i32]).cast_mut(),
+            ))
+        }) == 258)
+    );
+    assert!(
+        ((({
+            second_7(LvalueRef::bind(
+                Ptr::<u8>::from_string_literal(&[196 as u8, 130 as u8, 0 as u8]).cast_mut(),
+            ))
+        }) as i32)
+            == 130)
+    );
+    assert!(
+        ((({
+            second_8(LvalueRef::bind(
+                Ptr::<u16>::from_string_literal(&[65 as u16, 258 as u16, 0 as u16]).cast_mut(),
+            ))
+        }) as i32)
+            == 258)
+    );
+    assert!(
+        (({
+            second_9(LvalueRef::bind(
+                Ptr::<u32>::from_string_literal(&[65 as u32, 258 as u32, 0 as u32]).cast_mut(),
+            ))
+        }) == 258_u32)
+    );
     let mut nw: usize = ((::std::mem::size_of::<[i32; 4]>() as usize)
         .wrapping_div((::std::mem::size_of::<i32>() as usize)) as usize)
         .wrapping_sub(1_usize);
@@ -150,19 +213,39 @@ fn main_0() -> i32 {
             && (((elem!(b, 1).read()) as i32) == ((130 as u8) as i32))
     );
     assert!(
-        (({ second_6(LvalueRef::bind(&[65 as i32, 258 as i32, 0 as i32,]),) }) == (258 as i32))
-            && ((({ second_8(LvalueRef::bind(&[65 as u16, 258 as u16, 0 as u16,]),) }) as i32)
+        (({
+            second_6(LvalueRef::bind(
+                Ptr::<i32>::from_string_literal(&[65 as i32, 258 as i32, 0 as i32]).cast_mut(),
+            ))
+        }) == (258 as i32))
+            && ((({
+                second_8(LvalueRef::bind(
+                    Ptr::<u16>::from_string_literal(&[65 as u16, 258 as u16, 0 as u16]).cast_mut(),
+                ))
+            }) as i32)
                 == ((258 as u16) as i32))
     );
     assert!(
         ((elem!(
-            ({ get_4(Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32,]),) }),
+            ({
+                get_4(
+                    Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32])
+                        .decay()
+                        .cast_mut(),
+                )
+            }),
             0
         )
         .read())
             == (258 as u32))
             && ((elem!(
-                ({ get_4(Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32,]),) }),
+                ({
+                    get_4(
+                        Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32])
+                            .decay()
+                            .cast_mut(),
+                    )
+                }),
                 1
             )
             .read())

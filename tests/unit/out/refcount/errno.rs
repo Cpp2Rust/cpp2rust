@@ -17,7 +17,8 @@ pub fn test_errno_0() {
 }
 pub fn test_errno_preserved_across_strdup_1() {
     libcc2rs::cpp2rust_errno().write(99);
-    let mut d: Ptr<i8> = libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello"));
+    let mut d: Ptr<i8> =
+        libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello").decay().cast_mut());
     assert!((!((d).is_null())));
     assert!(((libcc2rs::cpp2rust_errno().read()) == 99));
     libcc2rs::c_free((d).to_any());
