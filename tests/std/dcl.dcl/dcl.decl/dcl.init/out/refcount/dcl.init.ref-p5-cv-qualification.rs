@@ -39,10 +39,10 @@ pub fn test_5() {
     let read_only: Value<i32> = Rc::new(RefCell::new(0));
     let unstable: Value<i32> = Rc::new(RefCell::new(0));
     let read_only_unstable: Value<i32> = Rc::new(RefCell::new(0));
-    assert!((({ which_1(LvalueRef::bind(plain.as_pointer(),)) }) == 1));
-    assert!((({ which_2(LvalueRef::bind(read_only.as_pointer(),)) }) == 2));
-    assert!((({ which_3(LvalueRef::bind(unstable.as_pointer(),)) }) == 3));
-    assert!((({ which_4(LvalueRef::bind(read_only_unstable.as_pointer(),)) }) == 4));
+    assert!((({ which_1(LvalueRef::bind(plain.as_pointer()),) }) == 1));
+    assert!((({ which_2(LvalueRef::bind(read_only.as_pointer()),) }) == 2));
+    assert!((({ which_3(LvalueRef::bind(unstable.as_pointer()),) }) == 3));
+    assert!((({ which_4(LvalueRef::bind(read_only_unstable.as_pointer()),) }) == 4));
 }
 pub fn main() {
     __cpp2rust_init_globals();

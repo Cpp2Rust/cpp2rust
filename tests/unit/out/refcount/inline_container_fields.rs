@@ -471,7 +471,7 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((field_ptr!(assigned.clone(), elems)));
         DefaultConstructible::default_constructor((field_ptr!(assigned.clone(), rows)));
     });
-    (assign!(assigned = RvalueRef(moved))).as_pointer();
+    assign!(assigned = RvalueRef(moved));
     assert!(
         ({
             ((*assigned.borrow()).grid[(0) as usize][(0) as usize] == 100)

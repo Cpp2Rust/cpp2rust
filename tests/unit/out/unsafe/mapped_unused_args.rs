@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
     let mut a: [i32; 1] = std::array::from_fn::<_, 1, _>(|_| 0_i32);
     let mut calls: i32 = 0;
     let mut n: usize = match (
-        (((pick_1(LvalueRef::bind(&mut a)(&mut calls as *mut i32))).as_ptr() as *mut [i32; 1])
+        (((pick_1(LvalueRef::bind(&mut a), (&mut calls as *mut i32))).as_ptr() as *mut [i32; 1])
             as *const [i32; 1]),
     ) {
         (__tmp_1,) => 1,

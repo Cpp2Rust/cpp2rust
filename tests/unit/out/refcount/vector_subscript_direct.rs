@@ -109,7 +109,7 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
-            (({ push_and_index_0(LvalueRef::bind(v.as_pointer(),)) }) as usize)
+            (({ push_and_index_0(LvalueRef::bind(v.as_pointer()),) }) as usize)
         )
         .read())
             == 42)
@@ -126,7 +126,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<i32> = (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize));
     p.write(9);
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) == 9));
-    assert!((({ sum_ref_1(LvalueRef::bind(v.as_pointer(),)) }) == ((((3 + 0) + 9) + 42) + 5)));
+    assert!((({ sum_ref_1(LvalueRef::bind(v.as_pointer()),) }) == ((((3 + 0) + 9) + 42) + 5)));
     object!(h, Holder::constructor_1());
     CxxVector::resize((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 2_usize);
     CxxVector::element((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 1_usize).write(6);

@@ -98,13 +98,12 @@ fn main_0() -> i32 {
     };
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     object!(h, Holder::constructor_1());
-    (Holder::operator_assign_1(
+    Holder::operator_assign_1(
         LvalueRef::bind(h.as_pointer()),
         RvalueRef::bind(p.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
-    assert!((({ sum_1(LvalueRef::bind(p.as_pointer(),)) }) == 3));
+    assert!((({ sum_1(LvalueRef::bind(p.as_pointer()),) }) == 3));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;

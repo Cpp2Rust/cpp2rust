@@ -129,8 +129,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((by_global_ref_7(LvalueRef::bind(
-            &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_bar_6)),
-        ))) == (9))
+            &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_bar_6))
+        ),)) == (9))
     );
     {
         temporary!(__tmp_4: Bar = ZeroInitialization::zero_init());

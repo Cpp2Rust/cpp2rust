@@ -57,10 +57,10 @@ unsafe fn main_0() -> i32 {
             S::operator_and(LvalueRef::bind(&raw const t), LvalueRef::bind(_o))
         })
     );
-    assert!(!(S::operator_and(LvalueRef::bind(&raw const t), LvalueRef::bind(&f,))));
+    assert!(!(S::operator_and(LvalueRef::bind(&raw const t), LvalueRef::bind(&f),)));
     assert!(S::operator_or(
         LvalueRef::bind(&raw const t),
-        LvalueRef::bind(&f,)
+        LvalueRef::bind(&f),
     ));
     assert!(
         !({

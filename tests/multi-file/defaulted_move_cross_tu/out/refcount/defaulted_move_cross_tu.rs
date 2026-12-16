@@ -70,7 +70,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1(2));
-    assert!((({ sum_0(LvalueRef::bind(s.as_pointer(),)) }) == 7));
+    assert!((({ sum_0(LvalueRef::bind(s.as_pointer()),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     object!(t, (T), |t| {
         Constructor::constructor(
@@ -98,7 +98,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
         (field_ptr!(a.as_pointer(), v)).bind_lvalue_const()
     ));
     object!(c, S::constructor_1(1));
-    (assign!(c = RvalueRef(b))).as_pointer();
+    assign!(c = RvalueRef(b));
     assert!(CxxVector::empty(
         (field_ptr!(b.as_pointer(), v)).bind_lvalue_const()
     ));
@@ -118,7 +118,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
         RvalueRef::bind(t.as_pointer())
     ));
     object!(w, T::constructor_1());
-    (assign!(w = RvalueRef(u))).as_pointer();
+    assign!(w = RvalueRef(u));
     assert!(
         ((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 0)
             && (({ T::size(LvalueRef::bind(u.as_pointer()),) }) == 0))

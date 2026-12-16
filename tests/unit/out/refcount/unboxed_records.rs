@@ -107,14 +107,14 @@ fn main_0() -> i32 {
     (*cookie.borrow_mut()).in_ = in_.decay();
     (*cookie.borrow_mut()).inner.a = 1;
     (*cookie.borrow_mut()).inner.b = 3;
-    assert!((({ consume_3(LvalueRef::bind(cookie.as_pointer(),)) }) == 23));
+    assert!((({ consume_3(LvalueRef::bind(cookie.as_pointer()),) }) == 23));
     assert!(
         ({
             (((*data.borrow())[(0) as usize] == 22) && ((*data.borrow())[(1) as usize] == 22))
                 && ((*data.borrow())[(3) as usize] == 8)
         })
     );
-    assert!((({ get_1(LvalueRef::bind(cookie.as_pointer(),)) }) == 2));
+    assert!((({ get_1(LvalueRef::bind(cookie.as_pointer()),) }) == 2));
     let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = (local.a * 2);

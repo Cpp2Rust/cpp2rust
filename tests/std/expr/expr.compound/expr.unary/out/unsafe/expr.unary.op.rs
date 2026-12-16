@@ -60,9 +60,9 @@ pub unsafe fn test_3() {
     > = (Some(p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add));
     let mut object: p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember =
         p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 };
-    assert!(( ( ( function_pointer ) .unwrap() ( LvalueRef ::bind ( & object , ) 4 , ) ) == ( 7 ) ) );
+    assert!((((function_pointer).unwrap()(LvalueRef::bind(&object), 4,)) == (7)));
     object.base = 5;
-    assert!(( ( ( function_pointer ) .unwrap() ( LvalueRef ::bind ( & object , ) 1 , ) ) == ( 6 ) ) );
+    assert!((((function_pointer).unwrap()(LvalueRef::bind(&object), 1,)) == (6)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]

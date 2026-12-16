@@ -146,7 +146,14 @@ fn main_0() -> i32 {
     assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) == 3));
     assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) == 2));
     assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) == 1));
-    assert!(( { ( Compare_0 ) ( LvalueRef ::bind ( CxxVector::element((v .as_pointer() ).bind_lvalue(), 2_usize ) , ) LvalueRef ::bind ( CxxVector::element((v .as_pointer() ).bind_lvalue(), 0_usize ) , ) ) } ) );
+    assert!(
+        ({
+            (Compare_0)(
+                LvalueRef::bind(CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)),
+                LvalueRef::bind(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)),
+            )
+        })
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

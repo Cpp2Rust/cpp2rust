@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
     (*p.offset((2) as isize)) = 1_u8;
     (*first_0(LvalueRef::bind(&v)).offset((0) as isize)) = 5_u8;
     assert!((((*p.offset((0) as isize)) as i32) == (5)));
-    assert!((((*first_0(LvalueRef::bind(&v,)).offset((2) as isize)) as i32) == (1)));
+    assert!((((*first_0(LvalueRef::bind(&v),).offset((2) as isize)) as i32) == (1)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -14,7 +14,27 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-operators!( S , logical_not = |__lhs| -> bool { ( { let _a: *const S  = __lhs ; operator_not_0 ( LvalueRef ::bind ( _a , ) ) } ) } , logical_and = |__lhs, __rhs| -> bool { ( { let _a: *const S  = __lhs ; operator_and_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , logical_or = |__lhs, __rhs| -> bool { ( { let _a: *const S  = __lhs ; operator_or_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    S,
+    logical_not = |__lhs| -> bool {
+        ({
+            let _a: *const S = __lhs;
+            operator_not_0(LvalueRef::bind(_a))
+        })
+    },
+    logical_and = |__lhs, __rhs| -> bool {
+        ({
+            let _a: *const S = __lhs;
+            operator_and_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+    logical_or = |__lhs, __rhs| -> bool {
+        ({
+            let _a: *const S = __lhs;
+            operator_or_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_not_0(a: LvalueRef<Const<S>>) -> bool {
     let a = (a.as_ptr() as *const S);
     return (((*a).v) == (0));
@@ -50,10 +70,32 @@ unsafe fn main_0() -> i32 {
             operator_not_0(LvalueRef::bind(_a))
         })
     );
-    assert!(( { let _a: *const S  = & t ; let _b: *const S  = & t ; operator_and_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( _b , ) ) } ) );
-    assert!(! ( ( ( { let _a: *const S  = & t ; operator_and_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & f , ) ) } ) ) ) );
-    assert!(( { let _a: *const S  = & t ; operator_or_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & f , ) ) } ) );
-    assert!(! ( ( ( { let _a: *const S  = & f ; let _b: *const S  = & f ; operator_or_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( _b , ) ) } ) ) ) );
+    assert!(
+        ({
+            let _a: *const S = &t;
+            let _b: *const S = &t;
+            operator_and_1(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        })
+    );
+    assert!(
+        !({
+            let _a: *const S = &t;
+            operator_and_1(LvalueRef::bind(_a), LvalueRef::bind(&f))
+        })
+    );
+    assert!(
+        ({
+            let _a: *const S = &t;
+            operator_or_2(LvalueRef::bind(_a), LvalueRef::bind(&f))
+        })
+    );
+    assert!(
+        !({
+            let _a: *const S = &f;
+            let _b: *const S = &f;
+            operator_or_2(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        })
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

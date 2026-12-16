@@ -70,12 +70,12 @@ pub unsafe fn test_3() {
     object!(holder, p6_forward_like_Holder::constructor_1());
     object!(copied, (p6_forward_like_Movable), |copied| take_1(
         copied,
-        LvalueRef::bind(&mut holder,)
+        LvalueRef::bind(&mut holder),
     ));
     assert!(((copied.value) == (1)) && ((holder.member.value) == (1)));
     object!(moved, (p6_forward_like_Movable), |moved| take_2(
         moved,
-        RvalueRef::bind(&mut holder,)
+        RvalueRef::bind(&mut holder),
     ));
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
@@ -186,13 +186,13 @@ pub unsafe fn test_7() {
     object!(a, p10_forward_in_template_A::constructor_1(1));
     object!(copied, (p10_forward_in_template_A), |copied| make_5(
         copied,
-        LvalueRef::bind(&mut a,)
+        LvalueRef::bind(&mut a),
     ));
     assert!((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0)));
     assert!(((a.value) == (1)));
     object!(moved, (p10_forward_in_template_A), |moved| make_6(
         moved,
-        RvalueRef::bind(&mut a,)
+        RvalueRef::bind(&mut a),
     ));
     assert!((((moved.value) == (1)) && ((moved.copies) == (0))) && ((moved.moves) == (1)));
     assert!(((a.value) == (0)));

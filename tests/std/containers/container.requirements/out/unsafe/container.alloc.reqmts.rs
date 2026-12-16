@@ -52,7 +52,21 @@ impl Alloc_int_ {
         };
     }
 }
-operators!( Alloc_int_ , is_equal = |__lhs, __rhs| { ( { let _a: *const Alloc_int_  = __lhs ; operator_eq_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Alloc_int_  = __lhs ; operator_eq_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , );
+operators!(
+    Alloc_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            let _a: *const Alloc_int_ = __lhs;
+            operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            let _a: *const Alloc_int_ = __lhs;
+            operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 impl Default for Alloc_int_ {
     fn default() -> Self {
         unsafe {
@@ -251,7 +265,21 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-operators!( p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ , is_equal = |__lhs, __rhs| { ( { let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_  = __lhs ; operator_eq_10 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_  = __lhs ; operator_eq_10 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , );
+operators!(
+    p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
+            operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
+            operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
+        })
+    },
+);
 impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     fn default() -> Self {
         unsafe { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
@@ -320,7 +348,21 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         };
     }
 }
-operators!( p91_move_assignment_empty_allocator_EmptyAlloc_int_ , is_equal = |__lhs, __rhs| { ( { let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_  = __lhs ; operator_eq_13 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_  = __lhs ; operator_eq_13 ( LvalueRef ::bind ( _arg0 , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , );
+operators!(
+    p91_move_assignment_empty_allocator_EmptyAlloc_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
+            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
+            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_eq_13(
     _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
     _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
@@ -375,7 +417,19 @@ pub unsafe fn test_15() {
     {
         temporary!(__tmp_5: Alloc_int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_6: Alloc_int_ = ZeroInitialization::zero_init());
-        assert!(( { temporary!(__tmp_5, CopyConstructible::copy_constructor((&raw mut __tmp_5), CxxVector::get_allocator((& mut u ).bind_lvalue_const())) ); temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7 ) ); operator_eq_3 ( LvalueRef ::bind ( & mut __tmp_5 , ) LvalueRef ::bind ( & mut __tmp_6 , ) ) } ) )
+        assert!(
+            ({
+                temporary!(
+                    __tmp_5,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_5),
+                        CxxVector::get_allocator((&mut u).bind_lvalue_const())
+                    )
+                );
+                temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
+                operator_eq_3(LvalueRef::bind(&mut __tmp_5), LvalueRef::bind(&mut __tmp_6))
+            })
+        )
     };
 }
 pub fn main() {

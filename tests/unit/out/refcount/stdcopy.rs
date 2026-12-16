@@ -335,11 +335,10 @@ fn main_0() -> i32 {
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         let __arg0 = __arg0.as_pointer();
-                        (Tally::operator_assign_1(
+                        Tally::operator_assign_1(
                             LvalueRef::bind((__lhs).clone()),
                             LvalueRef::bind((__arg0).clone()),
-                        ))
-                        .as_pointer();
+                        );
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -392,11 +391,10 @@ fn main_0() -> i32 {
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
                         let __arg0 = __arg0.as_pointer();
-                        (Tally::operator_assign_2(
+                        Tally::operator_assign_2(
                             LvalueRef::bind((__lhs).clone()),
                             LvalueRef::bind((__arg0).clone()),
-                        ))
-                        .as_pointer();
+                        );
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());

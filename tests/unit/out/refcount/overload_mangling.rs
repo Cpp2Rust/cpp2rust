@@ -257,12 +257,44 @@ fn main_0() -> i32 {
     let c: Value<i32> = Rc::new(RefCell::new(3));
     {
         temporary!(__tmp_3: Value<(Value<i32>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( ( { temporary!(__tmp_3 = Rc::new(RefCell::new((Rc::new(RefCell::new(1 )), Rc::new(RefCell::new(2_i64 ))) ))); S :: combine_13 ( LvalueRef::bind(s .as_pointer() ) , LvalueRef ::bind ( __tmp_3.as_pointer() , ) FnPtr::<fn(i32 ,) -> i32 >::new(twice_2) , ( c .as_pointer() ) , 4_u64 , ) } ) == 112 ) )
+        assert!(
+            (({
+                temporary!(
+                    __tmp_3 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2_i64))
+                    )))
+                );
+                S::combine_13(
+                    LvalueRef::bind(s.as_pointer()),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
+                    FnPtr::<fn(i32) -> i32>::new(twice_2),
+                    (c.as_pointer()),
+                    4_u64,
+                )
+            }) == 112)
+        )
     };
     let z: Value<i32> = Rc::new(RefCell::new(1));
     {
         temporary!(__tmp_4: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( ( { temporary!(__tmp_4 = Rc::new(RefCell::new((Rc::new(RefCell::new(1 )), Rc::new(RefCell::new(2 ))) ))); S :: combine_14 ( LvalueRef::bind(s .as_pointer() ) , LvalueRef ::bind ( __tmp_4.as_pointer() , ) FnPtr::<fn(Ptr< i32 > ,i32 ,)>::new(add_1) , ( z .as_pointer() ) , 5_u64 , ) } ) == 107 ) )
+        assert!(
+            (({
+                temporary!(
+                    __tmp_4 = Rc::new(RefCell::new((
+                        Rc::new(RefCell::new(1)),
+                        Rc::new(RefCell::new(2))
+                    )))
+                );
+                S::combine_14(
+                    LvalueRef::bind(s.as_pointer()),
+                    LvalueRef::bind(__tmp_4.as_pointer()),
+                    FnPtr::<fn(Ptr<i32>, i32)>::new(add_1),
+                    (z.as_pointer()),
+                    5_u64,
+                )
+            }) == 107)
+        )
     };
     assert!(({ ((*z.borrow()) == 6) }));
     let a: Value<Access_S_> = Rc::new(RefCell::new(<Access_S_>::default()));

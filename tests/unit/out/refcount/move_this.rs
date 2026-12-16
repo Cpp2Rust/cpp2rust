@@ -72,8 +72,7 @@ fn main_0() -> i32 {
             LvalueRef::bind(({ Chain::add_4(LvalueRef::bind(a.as_pointer()), 1) }).as_pointer()),
             1,
         )
-    })
-    .as_pointer();
+    });
     assert!(({ (*a.borrow()).v } == 3));
     object!(b0, Chain::constructor_1(5));
     object!(

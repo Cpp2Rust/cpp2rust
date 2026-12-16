@@ -95,7 +95,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((*CxxVector::element(
             (&mut v).bind_lvalue(),
-            (push_and_index_0(LvalueRef::bind(&mut v,)) as usize)
+            (push_and_index_0(LvalueRef::bind(&mut v),) as usize)
         )) == (42))
     );
     (*CxxVector::element(
@@ -109,7 +109,7 @@ unsafe fn main_0() -> i32 {
     let mut p: *mut i32 = (&mut (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) as *mut i32);
     (*p) = 9;
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) == (9)));
-    assert!(((sum_ref_1(LvalueRef::bind(&v,))) == (((((3) + (0)) + (9)) + (42)) + (5))));
+    assert!(((sum_ref_1(LvalueRef::bind(&v),)) == (((((3) + (0)) + (9)) + (42)) + (5))));
     object!(h, Holder::constructor_1());
     CxxVector::resize((&mut h.values).bind_lvalue(), 2_usize);
     (*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) = 6;

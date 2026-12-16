@@ -503,8 +503,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__lhs, __arg0) = (&raw mut assigned.0, (&ints.0).bind_lvalue_const());
             let __arg0 = (__arg0.as_ptr() as *const i32);
-            ((Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0))).as_ptr()
-                as *mut Gauge);
+            Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0));
         };
         {
             let (__lhs, __arg0) = (&raw mut assigned.1, (&ints.1).bind_lvalue_const());
@@ -521,8 +520,7 @@ unsafe fn main_0() -> i32 {
                 {
                     let (__lhs, __arg0) = (&raw mut assigned.0, (&mut (*__tmp_6).0).bind_rvalue());
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    ((Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0)))
-                        .as_ptr() as *mut Gauge);
+                    Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0));
                 };
                 {
                     let (__lhs, __arg0) = (&raw mut assigned.1, (&mut (*__tmp_6).1).bind_rvalue());

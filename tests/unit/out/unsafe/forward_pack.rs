@@ -135,7 +135,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     assert!(((forward_pack_4()) == (0)));
     object!(a, Tracked::constructor_1(1));
-    assert!(((forward_pack_5(LvalueRef::bind(&mut a,))) == (Overload_kLvalueOverload as i32)));
+    assert!(((forward_pack_5(LvalueRef::bind(&mut a),)) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
     {
         temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
@@ -150,12 +150,29 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        assert!(( ( ( { temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 4 ) ); temporary!(__tmp_2 = 5 ); forward_pack_7 ( LvalueRef ::bind ( & mut a , ) RvalueRef ::bind ( & mut __tmp_1 , ) LvalueRef ::bind ( & mut i , ) RvalueRef ::bind ( & mut __tmp_2 , ) ) } ) ) == ( 1234 ) ) )
+        assert!(
+            (({
+                temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 4));
+                temporary!(__tmp_2 = 5);
+                forward_pack_7(
+                    LvalueRef::bind(&mut a),
+                    RvalueRef::bind(&mut __tmp_1),
+                    LvalueRef::bind(&mut i),
+                    RvalueRef::bind(&mut __tmp_2),
+                )
+            }) == (1234))
+        )
     };
     assert!(((a.v) == (1)));
     assert!(((i) == (3)));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, (Pair ), |p| { temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());( { temporary!(__tmp_3, Tracked::constructor_1(&raw mut __tmp_3, 7 ) ); forward_pack_into_ctor_8 ( p , LvalueRef ::bind ( & mut lhs , ) RvalueRef ::bind ( & mut __tmp_3 , ) ) } )  });
+    object!(p, (Pair), |p| {
+        temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_3, Tracked::constructor_1(&raw mut __tmp_3, 7));
+            forward_pack_into_ctor_8(p, LvalueRef::bind(&mut lhs), RvalueRef::bind(&mut __tmp_3))
+        })
+    });
     assert!(((p.a.v) == (6)));
     assert!(((p.a.copies) == (1)));
     assert!(((p.b.v) == (7)));

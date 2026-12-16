@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
     let mut pair2: Pair = Pair { x: 1, y: 3 };
     assert!(Pair::operator_lt(
         LvalueRef::bind(&raw mut pair1),
-        LvalueRef::bind(&pair2,)
+        LvalueRef::bind(&pair2),
     ));
     return 0;
 }

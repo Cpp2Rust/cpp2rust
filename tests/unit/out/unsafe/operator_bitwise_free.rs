@@ -14,11 +14,41 @@ use std::rc::Rc;
 pub struct S {
     pub v: u32,
 }
-operators!( S , bitwise_not = |__return, __lhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_bitnot_0 ( LvalueRef ::bind ( _a , ) ) } ) ) ;
-} , bitwise_and = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_bitand_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , bitwise_xor = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_bitxor_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , bitwise_or = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_bitor_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , );
+operators!(
+    S,
+    bitwise_not = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitnot_0(LvalueRef::bind(_a))
+            }),
+        );
+    },
+    bitwise_and = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitand_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+    bitwise_xor = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitxor_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+    bitwise_or = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitor_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+);
 operators!(
     S,
     i32,
@@ -26,7 +56,7 @@ operators!(
         __return.write(
             ({
                 let _a: *const S = __lhs;
-                operator_shl_4(LvalueRef::bind(_a)(*__rhs))
+                operator_shl_4(LvalueRef::bind(_a), (*__rhs))
             }),
         );
     },
@@ -34,7 +64,7 @@ operators!(
         __return.write(
             ({
                 let _a: *const S = __lhs;
-                operator_shr_5(LvalueRef::bind(_a)(*__rhs))
+                operator_shr_5(LvalueRef::bind(_a), (*__rhs))
             }),
         );
     },
@@ -92,11 +122,41 @@ unsafe fn main_0() -> i32 {
         })
         .v) == (!12_u32))
     );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_bitand_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 8_u32 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_bitor_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 14_u32 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_bitxor_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 6_u32 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_shl_4 ( LvalueRef ::bind ( _a , ) 2 , ) } ) ) . v ) == ( 48_u32 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_shr_5 ( LvalueRef ::bind ( _a , ) 2 , ) } ) ) . v ) == ( 3_u32 ) ) );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_bitand_1(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (8_u32))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_bitor_3(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (14_u32))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_bitxor_2(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (6_u32))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_shl_4(LvalueRef::bind(_a), 2)
+        })
+        .v) == (48_u32))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_shr_5(LvalueRef::bind(_a), 2)
+        })
+        .v) == (3_u32))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

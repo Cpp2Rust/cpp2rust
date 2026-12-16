@@ -293,11 +293,10 @@ unsafe fn main_0() -> i32 {
                             Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         let __arg0 = (__arg0.as_ptr() as *mut Counter);
-                        ((Tally::operator_assign_1(
+                        Tally::operator_assign_1(
                             LvalueRef::bind(&raw mut (*__lhs)),
                             LvalueRef::bind(__arg0),
-                        ))
-                        .as_ptr() as *mut Tally);
+                        );
                     };
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
@@ -341,11 +340,10 @@ unsafe fn main_0() -> i32 {
                             Indirection::indirection(__first.bind_lvalue_const()),
                         );
                         let __arg0 = (__arg0.as_ptr() as *const Counter);
-                        ((Tally::operator_assign_2(
+                        Tally::operator_assign_2(
                             LvalueRef::bind(&raw mut (*__lhs)),
                             LvalueRef::bind(__arg0),
-                        ))
-                        .as_ptr() as *mut Tally);
+                        );
                     };
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());

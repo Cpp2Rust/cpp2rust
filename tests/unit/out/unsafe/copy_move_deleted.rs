@@ -127,7 +127,7 @@ unsafe fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
     object!(b, NoCopy::constructor_3(RvalueRef::bind(&mut a)));
     assert!(((b.v) == (1)) && ((a.v) == (0)));
-    ((assign!(a = RvalueRef(b))).as_ptr() as *mut NoCopy);
+    assign!(a = RvalueRef(b));
     assert!(((a.v) == (1)) && ((b.v) == (0)));
     bump_0((&mut a as *mut NoCopy));
     assert!(((a.v) == (2)));
@@ -135,7 +135,7 @@ unsafe fn main_0() -> i32 {
     p.v = 3;
     object!(q, PrivateCopy::constructor_3(RvalueRef::bind(&mut p)));
     assert!(((q.v) == (3)) && ((p.v) == (0)));
-    ((assign!(p = RvalueRef(q))).as_ptr() as *mut PrivateCopy);
+    assign!(p = RvalueRef(q));
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;

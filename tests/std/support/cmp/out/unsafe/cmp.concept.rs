@@ -113,7 +113,7 @@ pub unsafe fn test_0() {
     assert!(libcc2rs::is_gt(
         (p1_defaulted_three_way_Version::operator_cmp(
             LvalueRef::bind(&raw const new_version),
-            LvalueRef::bind(&old_version,)
+            LvalueRef::bind(&old_version),
         ))
     ));
     assert!(libcc2rs::is_eq(
@@ -137,13 +137,13 @@ pub unsafe fn test_0() {
     assert!(libcc2rs::is_lt(
         p1_defaulted_three_way_Version::operator_cmp(
             LvalueRef::bind(&raw const old_version),
-            LvalueRef::bind(&new_version,)
+            LvalueRef::bind(&new_version),
         )
     ));
     assert!(libcc2rs::is_gteq(
         p1_defaulted_three_way_Version::operator_cmp(
             LvalueRef::bind(&raw const new_version),
-            LvalueRef::bind(&old_version,)
+            LvalueRef::bind(&old_version),
         )
     ));
 }
@@ -231,19 +231,19 @@ pub unsafe fn test_2() {
     assert!(libcc2rs::is_lt(
         (p1_user_written_three_way_Money::operator_cmp(
             LvalueRef::bind(&raw const small),
-            LvalueRef::bind(&large,)
+            LvalueRef::bind(&large),
         ))
     ));
     assert!(libcc2rs::is_lt(
         p1_user_written_three_way_Money::operator_cmp(
             LvalueRef::bind(&raw const small),
-            LvalueRef::bind(&large,)
+            LvalueRef::bind(&large),
         )
     ));
     assert!(libcc2rs::is_gt(
         p1_user_written_three_way_Money::operator_cmp(
             LvalueRef::bind(&raw const large),
-            LvalueRef::bind(&small,)
+            LvalueRef::bind(&small),
         )
     ));
     assert!(libcc2rs::is_lteq(
@@ -258,7 +258,7 @@ pub unsafe fn test_2() {
     assert!(libcc2rs::is_gteq(
         p1_user_written_three_way_Money::operator_cmp(
             LvalueRef::bind(&raw const large),
-            LvalueRef::bind(&small,)
+            LvalueRef::bind(&small),
         )
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut three_way_calls_1)) == (5)));
@@ -365,13 +365,13 @@ pub unsafe fn test_3() {
     assert!(libcc2rs::is_lt(
         p1_weaker_category_Temperature::operator_cmp(
             LvalueRef::bind(&raw const cold),
-            LvalueRef::bind(&warm,)
+            LvalueRef::bind(&warm),
         )
     ));
     assert!(libcc2rs::is_gteq(
         p1_weaker_category_Temperature::operator_cmp(
             LvalueRef::bind(&raw const warm),
-            LvalueRef::bind(&cold,)
+            LvalueRef::bind(&cold),
         )
     ));
 }
@@ -431,19 +431,19 @@ pub unsafe fn test_4() {
     assert!(libcc2rs::is_lt(
         (p1_three_way_without_equality_Rank::operator_cmp(
             LvalueRef::bind(&raw const low),
-            LvalueRef::bind(&high,)
+            LvalueRef::bind(&high),
         ))
     ));
     assert!(libcc2rs::is_lt(
         p1_three_way_without_equality_Rank::operator_cmp(
             LvalueRef::bind(&raw const low),
-            LvalueRef::bind(&high,)
+            LvalueRef::bind(&high),
         )
     ));
     assert!(libcc2rs::is_gteq(
         p1_three_way_without_equality_Rank::operator_cmp(
             LvalueRef::bind(&raw const high),
-            LvalueRef::bind(&low,)
+            LvalueRef::bind(&low),
         )
     ));
 }

@@ -378,7 +378,7 @@ fn main_0() -> i32 {
     assert!(({ (*n2.borrow()).mark } == 10));
     let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t2, Tracked::constructor_2(LvalueRef::bind(t1.as_pointer())));
-    (assign!(t2 = t1)).as_pointer();
+    assign!(t2 = t1);
     assert!(({ (*t1.borrow()).copied_from } == 2));
     let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t3, Tracked::constructor_2(LvalueRef::bind(ct.as_pointer())));

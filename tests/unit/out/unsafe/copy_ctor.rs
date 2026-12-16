@@ -342,7 +342,7 @@ unsafe fn main_0() -> i32 {
     assert!(((n2.mark) == (10)));
     let mut t1: Tracked = <Tracked>::default();
     object!(t2, Tracked::constructor_2(LvalueRef::bind(&t1)));
-    ((assign!(t2 = t1)).as_ptr() as *mut Tracked);
+    assign!(t2 = t1);
     assert!(((t1.copied_from) == (2)));
     let ct: Tracked = <Tracked>::default();
     object!(t3, Tracked::constructor_2(LvalueRef::bind(&ct)));

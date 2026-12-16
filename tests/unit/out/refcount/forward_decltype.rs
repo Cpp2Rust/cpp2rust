@@ -80,7 +80,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(3));
     assert!(
-        ((({ forward_by_decltype_2(LvalueRef::bind(a.as_pointer(),)) }) as i32)
+        ((({ forward_by_decltype_2(LvalueRef::bind(a.as_pointer()),) }) as i32)
             == (Overload_kLvalueOverload as i32))
     );
     assert!(({ (*a.borrow()).v } == 3));
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
     };
     object!(b, Tracked::constructor_1(5));
     assert!(
-        ((({ forward_abbreviated_4(LvalueRef::bind(b.as_pointer(),)) }) as i32)
+        ((({ forward_abbreviated_4(LvalueRef::bind(b.as_pointer()),) }) as i32)
             == (Overload_kLvalueOverload as i32))
     );
     assert!(({ (*b.borrow()).v } == 5));
@@ -113,7 +113,15 @@ fn main_0() -> i32 {
     object!(c, Tracked::constructor_1(7));
     {
         temporary!(__tmp_2: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( ( { temporary!(__tmp_2, Tracked::constructor_1(__tmp_2.as_pointer(), 8 ) ); forward_abbreviated_pack_6 ( LvalueRef ::bind ( c .as_pointer() , ) RvalueRef ::bind ( __tmp_2.as_pointer() , ) ) } ) == ( ( Overload_kLvalueOverload as i32 ) + ( Overload_kRvalueOverload as i32 ) ) ) )
+        assert!(
+            (({
+                temporary!(__tmp_2, Tracked::constructor_1(__tmp_2.as_pointer(), 8));
+                forward_abbreviated_pack_6(
+                    LvalueRef::bind(c.as_pointer()),
+                    RvalueRef::bind(__tmp_2.as_pointer()),
+                )
+            }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
+        )
     };
     assert!(({ (*c.borrow()).v } == 7));
     return 0;

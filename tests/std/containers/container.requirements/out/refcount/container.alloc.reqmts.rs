@@ -49,7 +49,25 @@ impl Alloc_int_ {
         p.delete();
     }
 }
-operators!( Alloc_int_ , is_equal = |__lhs, __rhs| { ( { operator_eq_3 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_3 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) ) } , );
+operators!(
+    Alloc_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_3(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            operator_eq_3(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 impl Default for Alloc_int_ {
     fn default() -> Self {
         {
@@ -306,7 +324,25 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-operators!( p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ , is_equal = |__lhs, __rhs| { ( { operator_eq_10 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_10 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) ) } , );
+operators!(
+    p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_10(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            operator_eq_10(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     fn default() -> Self {
         { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
@@ -377,7 +413,25 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         p.delete();
     }
 }
-operators!( p91_move_assignment_empty_allocator_EmptyAlloc_int_ , is_equal = |__lhs, __rhs| { ( { operator_eq_13 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_13 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) ) } , );
+operators!(
+    p91_move_assignment_empty_allocator_EmptyAlloc_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_13(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            operator_eq_13(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 pub fn operator_eq_13(
     _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
     _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
@@ -443,7 +497,22 @@ pub fn test_15() {
     {
         temporary!(__tmp_5: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( { temporary!(__tmp_5, CopyConstructible::copy_constructor((__tmp_5.as_pointer()), CxxVector::get_allocator((u .as_pointer() ).bind_lvalue_const())) ); temporary!(__tmp_6, Alloc_int_::constructor_2(__tmp_6.as_pointer(), 7 ) ); operator_eq_3 ( LvalueRef ::bind ( __tmp_5.as_pointer() , ) LvalueRef ::bind ( __tmp_6.as_pointer() , ) ) } ) )
+        assert!(
+            ({
+                temporary!(
+                    __tmp_5,
+                    CopyConstructible::copy_constructor(
+                        (__tmp_5.as_pointer()),
+                        CxxVector::get_allocator((u.as_pointer()).bind_lvalue_const())
+                    )
+                );
+                temporary!(__tmp_6, Alloc_int_::constructor_2(__tmp_6.as_pointer(), 7));
+                operator_eq_3(
+                    LvalueRef::bind(__tmp_5.as_pointer()),
+                    LvalueRef::bind(__tmp_6.as_pointer()),
+                )
+            })
+        )
     };
 }
 pub fn main() {

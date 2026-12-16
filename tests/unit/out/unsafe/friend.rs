@@ -31,7 +31,15 @@ pub unsafe fn scaled_3(v: LvalueRef<Const<V>>, mut k: f64) -> f64 {
 pub struct V {
     pub x: i32,
 }
-operators!( V , is_equal = |__lhs, __rhs| { ( { let _a: *const V  = __lhs ; operator_eq_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    V,
+    is_equal = |__lhs, __rhs| {
+        ({
+            let _a: *const V = __lhs;
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn get_4(w: LvalueRef<Const<W_int_>>) -> i32 {
     let w = (w.as_ptr() as *const W_int_);
     return (*w).x;
@@ -75,17 +83,27 @@ unsafe fn main_0() -> i32 {
     let mut a: V = V { x: 3 };
     let mut b: V = V { x: 3 };
     let mut c: V = V { x: 4 };
-    assert!(((get_0(LvalueRef::bind(&a,))) == (3)));
-    assert!(( { let _a: *const V  = & a ; operator_eq_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) );
-    assert!(! ( ( ( { let _a: *const V  = & a ; operator_eq_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & c , ) ) } ) ) ) );
-    assert!(( ( scaled_2 ( LvalueRef ::bind ( & c , ) 2 , ) ) == ( 8 ) ) );
-    assert!(( ( scaled_3 ( LvalueRef ::bind ( & c , ) 1.5_f64 , ) ) == ( 6_f64 ) ) );
+    assert!(((get_0(LvalueRef::bind(&a),)) == (3)));
+    assert!(
+        ({
+            let _a: *const V = &a;
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+    );
+    assert!(
+        !({
+            let _a: *const V = &a;
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&c))
+        })
+    );
+    assert!(((scaled_2(LvalueRef::bind(&c), 2,)) == (8)));
+    assert!(((scaled_3(LvalueRef::bind(&c), 1.5_f64,)) == (6_f64)));
     let mut wi: W_int_ = W_int_ { x: 5 };
     let mut wl: W_long_ = W_long_ { x: 6_i64 };
-    assert!(((get_4(LvalueRef::bind(&wi,))) == (5)));
-    assert!(((get_5(LvalueRef::bind(&wl,))) == (6_i64)));
+    assert!(((get_4(LvalueRef::bind(&wi),)) == (5)));
+    assert!(((get_5(LvalueRef::bind(&wl),)) == (6_i64)));
     let mut d: D = D { x: 7 };
-    assert!(((declared_then_defined_6(LvalueRef::bind(&d,))) == (8)));
+    assert!(((declared_then_defined_6(LvalueRef::bind(&d),)) == (8)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

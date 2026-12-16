@@ -57,13 +57,13 @@ fn main_0() -> i32 {
         inner: Inner { x: 9 },
     }));
     assert!(
-        (({ operator_deref_0(LvalueRef::bind(s.as_pointer(),)) })
+        (({ operator_deref_0(LvalueRef::bind(s.as_pointer()),) })
             .as_pointer()
             .with(|__s| (__s).x)
             == 9)
     );
     field!(
-        ({ operator_deref_0(LvalueRef::bind(s.as_pointer(),)) }).as_pointer(),
+        ({ operator_deref_0(LvalueRef::bind(s.as_pointer()),) }).as_pointer(),
         x
     )
     .write(10);

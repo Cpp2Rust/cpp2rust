@@ -32,7 +32,25 @@ impl S {
         field!(this, data_).write(data);
     }
 }
-operators!( S , is_equal = |__lhs, __rhs| { ( { operator_eq_0 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , is_less = |__lhs, __rhs| { ( { operator_lt_1 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
+operators!(
+    S,
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_1(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -41,9 +59,30 @@ fn main_0() -> i32 {
     object!(a, S::constructor_1(1));
     object!(b, S::constructor_1(2));
     object!(c, S::constructor_1(1));
-    assert!(( { operator_eq_0 ( LvalueRef ::bind ( a .as_pointer() , ) LvalueRef ::bind ( c .as_pointer() , ) ) } ) );
-    assert!(( { operator_lt_1 ( LvalueRef ::bind ( a .as_pointer() , ) LvalueRef ::bind ( b .as_pointer() , ) ) } ) );
-    assert!(! ( ( ( { operator_lt_1 ( LvalueRef ::bind ( b .as_pointer() , ) LvalueRef ::bind ( a .as_pointer() , ) ) } ) ) ) );
+    assert!(
+        ({
+            operator_eq_0(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            operator_lt_1(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        !({
+            operator_lt_1(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        })
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

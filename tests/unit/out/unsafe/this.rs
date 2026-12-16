@@ -148,13 +148,12 @@ unsafe fn main_0() -> i32 {
     let mut ptr: *mut S = S::returns_this_pointer(LvalueRef::bind(&raw mut s));
     (*ptr).a_.postfix_inc();
     assert!(((s.a_) == (3)));
-    ((S::inc(LvalueRef::bind(
+    S::inc(LvalueRef::bind(
         &raw mut (*((S::inc(LvalueRef::bind(
             &raw mut (*((S::inc(LvalueRef::bind(&raw mut s))).as_ptr() as *mut S)),
         )))
         .as_ptr() as *mut S)),
-    )))
-    .as_ptr() as *mut S);
+    ));
     assert!(((s.a_) == (6)));
     S::set_from_this(LvalueRef::bind(&raw mut s));
     assert!(((s.a_) == (7)));

@@ -16,7 +16,12 @@ pub struct Edge {
     pub v: i32,
     pub weight: f64,
 }
-pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end: i32) -> i32 {
+pub unsafe fn partition_0(
+    arr: LvalueRef<Option<Box<[Edge]>>>,
+    mut start: i32,
+    mut end: i32,
+) -> i32 {
+    let arr = (arr.as_ptr() as *mut Option<Box<[Edge]>>);
     let pivot: *mut Edge = &mut (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)
@@ -158,13 +163,14 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
     }
     return pidx;
 }
-pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end: i32) {
+pub unsafe fn quicksort_1(arr: LvalueRef<Option<Box<[Edge]>>>, mut start: i32, mut end: i32) {
+    let arr = (arr.as_ptr() as *mut Option<Box<[Edge]>>);
     if ((start) >= (end)) {
         return;
     }
-    let mut p: i32 = partition_0(arr, start, end);
-    quicksort_1(arr, start, ((p) - (1)));
-    quicksort_1(arr, ((p) + (1)), end);
+    let mut p: i32 = partition_0(LvalueRef::bind(arr), start, end);
+    quicksort_1(LvalueRef::bind(arr), start, ((p) - (1)));
+    quicksort_1(LvalueRef::bind(arr), ((p) + (1)), end);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -179,7 +185,8 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub unsafe fn makeSet(this: *mut Self) {
+    pub unsafe fn makeSet(this: LvalueRef<DisjointSet>) {
+        let this = (this.as_ptr() as *mut DisjointSet);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < ((*this).n)) {
@@ -199,7 +206,8 @@ impl DisjointSet {
             }
         }
     }
-    pub unsafe fn find(this: *mut Self, mut x: i32) -> i32 {
+    pub unsafe fn find(this: LvalueRef<DisjointSet>, mut x: i32) -> i32 {
+        let this = (this.as_ptr() as *mut DisjointSet);
         if ((*(*this)
             .parent
             .as_deref()
@@ -217,7 +225,7 @@ impl DisjointSet {
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                     .add((x as usize)));
-                DisjointSet::find(this, _x)
+                DisjointSet::find(LvalueRef::bind(this), _x)
             });
         }
         return (*(*this)
@@ -226,9 +234,10 @@ impl DisjointSet {
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((x as usize)));
     }
-    pub unsafe fn merge(this: *mut Self, mut x: i32, mut y: i32) {
-        let mut xset: i32 = DisjointSet::find(this, x);
-        let mut yset: i32 = DisjointSet::find(this, y);
+    pub unsafe fn merge(this: LvalueRef<DisjointSet>, mut x: i32, mut y: i32) {
+        let this = (this.as_ptr() as *mut DisjointSet);
+        let mut xset: i32 = DisjointSet::find(LvalueRef::bind(this), x);
+        let mut yset: i32 = DisjointSet::find(LvalueRef::bind(this), y);
         if ((xset) == (yset)) {
             return;
         }
@@ -307,11 +316,12 @@ impl Graph {
         (&raw mut (*this).E).write(0_i32);
     }
 }
-pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
+pub unsafe fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
+    let graph = (graph.as_ptr() as *mut Graph);
     ({
         let _arr: *mut Option<Box<[Edge]>> = &mut (*graph).edges;
         let _end: i32 = (((*graph).E) - (1));
-        quicksort_1(_arr, 0, _end)
+        quicksort_1(LvalueRef::bind(_arr), 0, _end)
     });
     let mut set: DisjointSet = DisjointSet {
         rank: Some(
@@ -328,7 +338,7 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
     };
     let _dtor_set =
         std::mem::DropGuard::new(&raw mut set, |__p| unsafe { Destructible::destroy(__p) });
-    DisjointSet::makeSet(&raw mut set);
+    DisjointSet::makeSet(LvalueRef::bind(&raw mut set));
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
@@ -352,8 +362,10 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)
                     .add((i as usize)))
                 .weight;
-                if ((DisjointSet::find(&raw mut set, x)) != (DisjointSet::find(&raw mut set, y))) {
-                    DisjointSet::merge(&raw mut set, x, y);
+                if ((DisjointSet::find(LvalueRef::bind(&raw mut set), x))
+                    != (DisjointSet::find(LvalueRef::bind(&raw mut set), y)))
+                {
+                    DisjointSet::merge(LvalueRef::bind(&raw mut set), x, y);
                     total_weight += w;
                 }
             }
@@ -427,7 +439,7 @@ unsafe fn main_0() -> i32 {
         v: 3,
         weight: 5_f64,
     };
-    let mut total_weight: f64 = MSTKruskal_2(&mut graph);
+    let mut total_weight: f64 = MSTKruskal_2(LvalueRef::bind(&mut graph));
     assert!(((total_weight) == (19_f64)));
     return 0;
 }

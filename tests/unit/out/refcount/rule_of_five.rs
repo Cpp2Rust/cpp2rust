@@ -157,18 +157,18 @@ fn main_0() -> i32 {
         );
         object!(d, (Buffer), |d| ({ make_3(d.clone(), 2,) }));
         assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));
-        (assign!(d = b)).as_pointer();
+        assign!(d = b);
         assert!(
             (({ (*d.borrow()).size } == 4)
                 && ((array_elem!(d.as_pointer(), data, 0).read()) == 100))
                 && (copies_1.with(|rc| *rc.borrow()) == 2)
         );
-        (assign!(d = RvalueRef(c))).as_pointer();
+        assign!(d = RvalueRef(c));
         assert!(
             (((array_elem!(d.as_pointer(), data, 0).read()) == 0) && ({ (*c.borrow()).size } == 0))
                 && (moves_2.with(|rc| *rc.borrow()) == 3)
         );
-        (assign!(d = RvalueRef(d))).as_pointer();
+        assign!(d = RvalueRef(d));
         assert!(({ (*d.borrow()).size } == 4) && (moves_2.with(|rc| *rc.borrow()) == 3));
     }
     assert!((alive_0.with(|rc| *rc.borrow()) == 0));

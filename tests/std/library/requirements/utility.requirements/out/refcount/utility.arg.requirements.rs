@@ -1032,7 +1032,17 @@ pub struct table29_other_operator_shapes_Height {
     #[offset(0)]
     pub millimeters: i32,
 }
-operators!( table29_other_operator_shapes_Height , is_less = |__lhs, __rhs| { ( { operator_lt_4 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
+operators!(
+    table29_other_operator_shapes_Height,
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_4(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 pub fn operator_lt_4(
     lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
     rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,

@@ -126,7 +126,7 @@ fn main_0() -> i32 {
             }) == 3)
         )
     };
-    assert!((({ by_global_ref_7(LvalueRef::bind(global_bar_6.with(|v| v.as_pointer()),)) }) == 9));
+    assert!((({ by_global_ref_7(LvalueRef::bind(global_bar_6.with(|v| v.as_pointer())),) }) == 9));
     {
         temporary!(__tmp_4: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(

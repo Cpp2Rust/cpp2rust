@@ -104,13 +104,13 @@ unsafe fn main_0() -> i32 {
     let mut b: S = S { v: 10_u32 };
     assert!((((S::operator_bitnot(LvalueRef::bind(&raw const a),)).v) == (!12_u32)));
     assert!(
-        (((S::operator_bitand(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (8_u32))
+        (((S::operator_bitand(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (8_u32))
     );
     assert!(
-        (((S::operator_bitor(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (14_u32))
+        (((S::operator_bitor(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (14_u32))
     );
     assert!(
-        (((S::operator_bitxor(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (6_u32))
+        (((S::operator_bitxor(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (6_u32))
     );
     assert!((((S::operator_shl(LvalueRef::bind(&raw const a), 2,)).v) == (48_u32)));
     assert!((((S::operator_shr(LvalueRef::bind(&raw const a), 2,)).v) == (3_u32)));

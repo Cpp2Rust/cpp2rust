@@ -86,7 +86,7 @@ fn main_0() -> i32 {
     object!(a, MoveOnly::constructor_1(1));
     object!(b, MoveOnly::constructor_1(2));
     object!(c, MoveOnly::constructor_1(3));
-    (assign!(a = RvalueRef(b))).as_pointer();
+    assign!(a = RvalueRef(b));
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     {
@@ -95,9 +95,8 @@ fn main_0() -> i32 {
             temporary!(__tmp_0, MoveOnly::constructor_1(__tmp_0.as_pointer(), 3));
             assign!(b = RvalueRef(__tmp_0))
         })
-        .as_pointer()
     };
-    (assign!(c = RvalueRef(*(assign!(a = RvalueRef(b))).as_pointer()))).as_pointer();
+    assign!(c = RvalueRef(*(assign!(a = RvalueRef(b))).as_pointer()));
     assert!(
         (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
@@ -107,7 +106,6 @@ fn main_0() -> i32 {
             temporary!(__tmp_1, MoveOnly::constructor_1(__tmp_1.as_pointer(), 5));
             assign!(a = RvalueRef(__tmp_1))
         })
-        .as_pointer()
     };
     assert!(({ (*a.borrow()).v } == 5));
     {
@@ -116,10 +114,9 @@ fn main_0() -> i32 {
             temporary!(__tmp_2, ({ make_0(__tmp_2.as_pointer(), 6,) }));
             assign!(a = RvalueRef(__tmp_2))
         })
-        .as_pointer()
     };
     assert!(({ (*a.borrow()).v } == 6));
-    (assign!(a = RvalueRef(a))).as_pointer();
+    assign!(a = RvalueRef(a));
     assert!(({ (*a.borrow()).v } == 6));
     object!(vec_, (CxxVector<MoveOnly>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
@@ -132,8 +129,7 @@ fn main_0() -> i32 {
         )
     };
     object!(d, MoveOnly::constructor_1(8));
-    (assign!(*CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize) = RvalueRef(d)))
-        .as_pointer();
+    assign!(*CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize) = RvalueRef(d));
     assert!(
         (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 8)
     );
@@ -142,16 +138,14 @@ fn main_0() -> i32 {
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
-    (ConstMoveAssign::operator_assign_2(
+    ConstMoveAssign::operator_assign_2(
         LvalueRef::bind(m1.as_pointer()),
         RvalueRef::bind(m.as_pointer()),
-    ))
-    .as_pointer();
-    (ConstMoveAssign::operator_assign_3(
+    );
+    ConstMoveAssign::operator_assign_3(
         LvalueRef::bind(m2.as_pointer()),
         RvalueRef::bind(cm.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*m1.borrow()).mark } == 1));
     assert!(({ (*m2.borrow()).mark } == 10));
     return 0;

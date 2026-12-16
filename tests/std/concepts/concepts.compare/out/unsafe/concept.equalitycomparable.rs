@@ -56,17 +56,17 @@ pub unsafe fn test_1() {
     let mut four: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 4 };
     assert!(p1_3_not_equal_Meters::operator_eq(
         LvalueRef::bind(&raw const three),
-        LvalueRef::bind(&also_three,)
+        LvalueRef::bind(&also_three),
     ));
     assert!(
         !(p1_3_not_equal_Meters::operator_ne(
             LvalueRef::bind(&raw const three),
-            LvalueRef::bind(&also_three,)
+            LvalueRef::bind(&also_three),
         ))
     );
     assert!(p1_3_not_equal_Meters::operator_ne(
         LvalueRef::bind(&raw const three),
-        LvalueRef::bind(&four,)
+        LvalueRef::bind(&four),
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
 }
@@ -370,7 +370,7 @@ pub unsafe fn test_4() {
     let mut b: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 2 };
     assert!(p1_not_equal_only_Code::operator_ne(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&b,)
+        LvalueRef::bind(&b),
     ));
     assert!(
         !({

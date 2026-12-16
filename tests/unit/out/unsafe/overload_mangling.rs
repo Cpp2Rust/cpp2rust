@@ -175,7 +175,7 @@ unsafe fn main_0() -> i32 {
     assert!(((S::plain_4(LvalueRef::bind(&raw const s), 1,)) == (101)));
     assert!(((S::plain_5(LvalueRef::bind(&raw const s), 1_i64,)) == (102)));
     let mut y: i32 = 1;
-    assert!(((S::take_6(LvalueRef::bind(&raw const s), LvalueRef::bind(&mut y,))) == (102)));
+    assert!(((S::take_6(LvalueRef::bind(&raw const s), LvalueRef::bind(&mut y),)) == (102)));
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         assert!(
@@ -215,12 +215,34 @@ unsafe fn main_0() -> i32 {
     let c: i32 = 3;
     {
         temporary!(__tmp_3: (i32, i64) = ZeroInitialization::zero_init());
-        assert!(( ( ( { temporary!(__tmp_3 = (1 , 2_i64 ) ); S :: combine_13 ( LvalueRef::bind(&raw const s ) , LvalueRef ::bind ( & mut __tmp_3 , ) Some(twice_2) , ( & c as *const i32 ) , 4_u64 , ) } ) ) == ( 112 ) ) )
+        assert!(
+            (({
+                temporary!(__tmp_3 = (1, 2_i64));
+                S::combine_13(
+                    LvalueRef::bind(&raw const s),
+                    LvalueRef::bind(&mut __tmp_3),
+                    Some(twice_2),
+                    (&c as *const i32),
+                    4_u64,
+                )
+            }) == (112))
+        )
     };
     let mut z: i32 = 1;
     {
         temporary!(__tmp_4: (i32, i32) = ZeroInitialization::zero_init());
-        assert!(( ( ( { temporary!(__tmp_4 = (1 , 2 ) ); S :: combine_14 ( LvalueRef::bind(&raw const s ) , LvalueRef ::bind ( & mut __tmp_4 , ) Some(add_1) , ( & mut z as *mut i32 ) , 5_u64 , ) } ) ) == ( 107 ) ) )
+        assert!(
+            (({
+                temporary!(__tmp_4 = (1, 2));
+                S::combine_14(
+                    LvalueRef::bind(&raw const s),
+                    LvalueRef::bind(&mut __tmp_4),
+                    Some(add_1),
+                    (&mut z as *mut i32),
+                    5_u64,
+                )
+            }) == (107))
+        )
     };
     assert!(((z) == (6)));
     let mut a: Access_S_ = <Access_S_>::default();
@@ -228,8 +250,8 @@ unsafe fn main_0() -> i32 {
     let cr: *const S = &s;
     assert!(((Access_S_::get_1(LvalueRef::bind(&raw mut a), (&mut s as *mut S),)) == (100)));
     assert!(((Access_S_::get_2(LvalueRef::bind(&raw mut a), cs,)) == (101)));
-    assert!(((Access_S_::ref_3(LvalueRef::bind(&raw mut a), LvalueRef::bind(&mut s,))) == (102)));
-    assert!(((Access_S_::ref_4(LvalueRef::bind(&raw mut a), LvalueRef::bind(cr,))) == (103)));
+    assert!(((Access_S_::ref_3(LvalueRef::bind(&raw mut a), LvalueRef::bind(&mut s),)) == (102)));
+    assert!(((Access_S_::ref_4(LvalueRef::bind(&raw mut a), LvalueRef::bind(cr),)) == (103)));
     let mut b: Box_ = Box_ { v: 4 };
     assert!(((b.v) == (4)));
     return 0;

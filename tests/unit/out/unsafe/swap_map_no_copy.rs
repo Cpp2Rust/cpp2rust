@@ -275,39 +275,36 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut m1, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
-        (({
+        ({
             temporary!(__tmp_0, Tracked::constructor_2(&raw mut __tmp_0, 10));
             assign!(
                 (*m1.subscript_move(&mut (1), || <Tracked>::default_constructed())) =
                     RvalueRef(__tmp_0)
             )
         })
-        .as_ptr() as *mut Tracked)
     };
     {
         temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
-        (({
+        ({
             temporary!(__tmp_1, Tracked::constructor_2(&raw mut __tmp_1, 20));
             assign!(
                 (*m1.subscript_move(&mut (2), || <Tracked>::default_constructed())) =
                     RvalueRef(__tmp_1)
             )
         })
-        .as_ptr() as *mut Tracked)
     };
     let mut m2: Map<i32, (i32, Tracked)> = Map::new();
     let _dtor_m2 =
         std::mem::DropGuard::new(&raw mut m2, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_2: Tracked = ZeroInitialization::zero_init());
-        (({
+        ({
             temporary!(__tmp_2, Tracked::constructor_2(&raw mut __tmp_2, 30));
             assign!(
                 (*m2.subscript_move(&mut (3), || <Tracked>::default_constructed())) =
                     RvalueRef(__tmp_2)
             )
         })
-        .as_ptr() as *mut Tracked)
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap(
@@ -519,7 +516,7 @@ unsafe fn main_0() -> i32 {
         std::mem::DropGuard::new(&raw mut maps, |__p| unsafe { Destructible::destroy(__p) });
     {
         temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
-        (({
+        ({
             temporary!(__tmp_3, Tracked::constructor_2(&raw mut __tmp_3, 1));
             assign!(
                 (*maps[(0) as usize]
@@ -527,11 +524,10 @@ unsafe fn main_0() -> i32 {
                     RvalueRef(__tmp_3)
             )
         })
-        .as_ptr() as *mut Tracked)
     };
     {
         temporary!(__tmp_4: Tracked = ZeroInitialization::zero_init());
-        (({
+        ({
             temporary!(__tmp_4, Tracked::constructor_2(&raw mut __tmp_4, 2));
             assign!(
                 (*maps[(1) as usize]
@@ -539,7 +535,6 @@ unsafe fn main_0() -> i32 {
                     RvalueRef(__tmp_4)
             )
         })
-        .as_ptr() as *mut Tracked)
     };
     Swappable::swap(
         (&mut maps[(0) as usize]).bind_lvalue(),

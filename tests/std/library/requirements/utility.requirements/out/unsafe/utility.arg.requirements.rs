@@ -353,7 +353,7 @@ operators!(
                 &(*(temporary!(
                     __tmp_14 = table28_result_convertible_to_bool_Ticket::operator_eq(
                         LvalueRef::bind(&raw const (*__lhs)),
-                        LvalueRef::bind(__rhs,)
+                        LvalueRef::bind(__rhs),
                     )
                 ))),
             ))
@@ -395,7 +395,7 @@ operators!(
                 &(*(temporary!(
                     __tmp_15 = table28_result_convertible_to_bool_Badge::operator_eq(
                         LvalueRef::bind(&raw const (*__lhs)),
-                        LvalueRef::bind(__rhs,)
+                        LvalueRef::bind(__rhs),
                     )
                 ))),
             ))
@@ -902,7 +902,15 @@ operators!(
 pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
-operators!( table29_other_operator_shapes_Height , is_less = |__lhs, __rhs| { ( { let _lhs: *const table29_other_operator_shapes_Height  = __lhs ; operator_lt_4 ( LvalueRef ::bind ( _lhs , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    table29_other_operator_shapes_Height,
+    is_less = |__lhs, __rhs| {
+        ({
+            let _lhs: *const table29_other_operator_shapes_Height = __lhs;
+            operator_lt_4(LvalueRef::bind(_lhs), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_lt_4(
     lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
     rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
@@ -1228,7 +1236,7 @@ operators!(
                 &(*(temporary!(
                     __tmp_50 = table29_result_convertible_to_bool_Priority::operator_lt(
                         LvalueRef::bind(&raw const (*__lhs)),
-                        LvalueRef::bind(__rhs,)
+                        LvalueRef::bind(__rhs),
                     )
                 ))),
             ))

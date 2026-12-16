@@ -325,12 +325,30 @@ pub fn test_20() {
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( { temporary!(__tmp_2 = Rc::new(RefCell::new(1 ))); temporary!(__tmp_3 = Rc::new(RefCell::new(0 ))); descending_19 ( LvalueRef ::bind ( __tmp_2.as_pointer() , ) LvalueRef ::bind ( __tmp_3.as_pointer() , ) ) } ) )
+        assert!(
+            ({
+                temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
+                descending_19(
+                    LvalueRef::bind(__tmp_2.as_pointer()),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
+                )
+            })
+        )
     };
     {
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(! ( ( { temporary!(__tmp_4 = Rc::new(RefCell::new(- 1_i32 ))); temporary!(__tmp_5 = Rc::new(RefCell::new(0 ))); descending_19 ( LvalueRef ::bind ( __tmp_4.as_pointer() , ) LvalueRef ::bind ( __tmp_5.as_pointer() , ) ) } ) ) )
+        assert!(
+            !({
+                temporary!(__tmp_4 = Rc::new(RefCell::new(-1_i32)));
+                temporary!(__tmp_5 = Rc::new(RefCell::new(0)));
+                descending_19(
+                    LvalueRef::bind(__tmp_4.as_pointer()),
+                    LvalueRef::bind(__tmp_5.as_pointer()),
+                )
+            })
+        )
     };
 }
 pub fn main() {

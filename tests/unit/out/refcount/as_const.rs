@@ -58,11 +58,11 @@ fn main_0() -> i32 {
             == (Overload_kConstOverload as i32))
     );
     assert!(
-        ((({ g_0(LvalueRef::bind(s.as_pointer(),)) }) as i32)
+        ((({ g_0(LvalueRef::bind(s.as_pointer()),) }) as i32)
             == (Overload_kMutableOverload as i32))
     );
     assert!(
-        ((({ g_1(LvalueRef::bind(s.as_pointer(),)) }) as i32) == (Overload_kConstOverload as i32))
+        ((({ g_1(LvalueRef::bind(s.as_pointer()),) }) as i32) == (Overload_kConstOverload as i32))
     );
     ({ S::value_ref_3(LvalueRef::bind(s.as_pointer())) })
         .as_pointer()

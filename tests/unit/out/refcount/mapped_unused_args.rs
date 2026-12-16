@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     >(|_| 0_i32))));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut n: usize =
-        match (({ pick_1(LvalueRef::bind(a.as_pointer())(calls.as_pointer())) }).as_pointer(),) {
+        match (({ pick_1(LvalueRef::bind(a.as_pointer()), (calls.as_pointer())) }).as_pointer(),) {
             (__tmp_1,) => 1,
         };
     printf!(b"array n=%zu calls=%d\n", n, (*calls.borrow()));

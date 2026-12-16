@@ -7,8 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) {
+pub unsafe fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
     let v3 = (v3.as_ptr() as *mut CxxVector<i32>);
+    let v = (v.as_ptr() as *mut CxxVector<i32>);
     CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut (20)).bind_rvalue());
     let mut x: i32 = 0_i32;
     object!(v2, (CxxVector<i32>), |v2| {
@@ -21,10 +22,7 @@ pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) 
     x = (*CxxVector::element((v).bind_lvalue(), 2_usize));
     (*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) = 1;
     (*CxxVector::element((if true { (v3) } else { (v) }).bind_lvalue(), 0_usize)) = 7;
-    {
-        CopyAssignable::copy_assign((&mut v2).bind_lvalue().as_ptr(), (v).bind_lvalue_const());
-        &mut *(&mut v2).bind_lvalue().as_ptr()
-    };
+    &mut *CopyAssignable::copy_assign((&mut v2).bind_lvalue(), (v).bind_lvalue_const()).as_ptr();
     (*CxxVector::element((v4).bind_lvalue(), 1_usize)) = 13;
     assert!(((x) == (6)));
     assert!(((*CxxVector::front((v).bind_lvalue())) == (4)));
@@ -66,7 +64,7 @@ unsafe fn main_0() -> i32 {
                     (&mut v2).bind_lvalue_const()
                 )
             );
-            fn_0(&mut v, ParameterObject::bind(&mut __tmp_0))
+            fn_0(LvalueRef::bind(&mut v), ParameterObject::bind(&mut __tmp_0))
         })
     };
     return 0;

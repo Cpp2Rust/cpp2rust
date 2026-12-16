@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
+pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: LvalueRef<i32>) {
+    let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -17,11 +18,13 @@ pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
     });
     return;
 }
-pub fn counted_ref_1(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
+pub fn counted_ref_1(s: LvalueRef<Vec<i8>>, calls: LvalueRef<i32>) -> LvalueRef<Vec<i8>> {
+    let s = s.as_pointer();
+    let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    return (s).clone();
+    return LvalueRef::bind((s).clone());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -479,7 +482,12 @@ fn main_0() -> i32 {
         {
             (*once.borrow_mut()) = temporary!(
                 __tmp_3,
-                ({ counted_string_0(__tmp_3.as_pointer(), receiver_calls.as_pointer(),) })
+                ({
+                    counted_string_0(
+                        __tmp_3.as_pointer(),
+                        LvalueRef::bind(receiver_calls.as_pointer()),
+                    )
+                })
             )
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
@@ -504,14 +512,28 @@ fn main_0() -> i32 {
     let _dtor_target = std::mem::DropGuard::new(target.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
     });
-    match (({ counted_ref_1(target.as_pointer(), ref_calls.as_pointer()) }),) {
+    match (({
+        counted_ref_1(
+            LvalueRef::bind(target.as_pointer()),
+            LvalueRef::bind(ref_calls.as_pointer()),
+        )
+    })
+    .as_pointer(),)
+    {
         (__tmp_4,) => __tmp_4.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((1_usize) as usize, 0);
             (*__b0).push(0)
         }),
     };
-    match (({ counted_ref_1(target.as_pointer(), ref_calls.as_pointer()) }),) {
+    match (({
+        counted_ref_1(
+            LvalueRef::bind(target.as_pointer()),
+            LvalueRef::bind(ref_calls.as_pointer()),
+        )
+    })
+    .as_pointer(),)
+    {
         (__tmp_5,) => {
             if 0_usize >= (*__tmp_5.upgrade().deref()).len() - 1 {
                 panic!("out of bounds access")

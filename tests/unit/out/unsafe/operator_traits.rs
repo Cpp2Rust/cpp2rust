@@ -116,7 +116,27 @@ operators!(
 pub struct Free {
     pub v: i32,
 }
-operators!( Free , is_equal = |__lhs, __rhs| { ( { let _a: *const Free  = __lhs ; operator_eq_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Free  = __lhs ; operator_eq_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , is_less = |__lhs, __rhs| { ( { let _a: *const Free  = __lhs ; operator_lt_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    Free,
+    is_equal = |__lhs, __rhs| {
+        ({
+            let _a: *const Free = __lhs;
+            operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            let _a: *const Free = __lhs;
+            operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            let _a: *const Free = __lhs;
+            operator_lt_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_lt_1(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
     let a = (a.as_ptr() as *const Free);
     let b = (b.as_ptr() as *const Free);
@@ -150,7 +170,27 @@ pub unsafe fn operator_lt_3(
 pub struct Wrapped_int_ {
     pub v: i32,
 }
-operators!( Wrapped_int_ , is_equal = |__lhs, __rhs| { ( { let _a: *const Wrapped_int_  = __lhs ; operator_eq_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Wrapped_int_  = __lhs ; operator_eq_2 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) } , is_less = |__lhs, __rhs| { ( { let _a: *const Wrapped_int_  = __lhs ; operator_lt_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    Wrapped_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            let _a: *const Wrapped_int_ = __lhs;
+            operator_eq_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            let _a: *const Wrapped_int_ = __lhs;
+            operator_eq_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            let _a: *const Wrapped_int_ = __lhs;
+            operator_lt_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

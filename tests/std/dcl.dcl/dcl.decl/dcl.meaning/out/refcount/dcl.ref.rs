@@ -27,15 +27,17 @@ pub fn test_1() {
     assert!(({ ((*y.borrow()) == 7) }));
     assert!(({ ((*x.borrow()) == 1) }));
 }
-pub fn assign_through_2(target: Ptr<i32>, mut value: i32) {
+pub fn assign_through_2(target: LvalueRef<i32>, mut value: i32) {
+    let target = target.as_pointer();
     target.write(value);
 }
-pub fn as_lvalue_reference_3(target: Ptr<i32>) -> Ptr<i32> {
-    return (target).clone();
+pub fn as_lvalue_reference_3(target: LvalueRef<i32>) -> LvalueRef<i32> {
+    let target = target.as_pointer();
+    return LvalueRef::bind((target).clone());
 }
 pub fn test_4() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    ({ assign_through_2(x.as_pointer(), 5) });
+    ({ assign_through_2(LvalueRef::bind(x.as_pointer()), 5) });
     assert!(({ ((*x.borrow()) == 5) }));
     let lvalue_of_lvalue: Ptr<i32> = x.as_pointer();
     let rvalue_of_lvalue: Ptr<i32> = x.as_pointer();
@@ -49,21 +51,24 @@ pub fn test_4() {
     assert!(({ (lvalue_of_lvalue).clone() } == { (x.as_pointer()) }));
     assert!(({ (rvalue_of_lvalue).clone() } == { (x.as_pointer()) }));
     assert!(({ (lvalue_of_rvalue).clone() } == { (x.as_pointer()) }));
-    ({ as_lvalue_reference_3(x.as_pointer()) }).write(9);
+    ({ as_lvalue_reference_3(LvalueRef::bind(x.as_pointer())) })
+        .as_pointer()
+        .write(9);
     assert!(({ ((*x.borrow()) == 9) }));
 }
-pub fn take_5(value: Ptr<i32>) -> i32 {
+pub fn take_5(value: RvalueRef<i32>) -> i32 {
+    let value = value.as_pointer();
     return (value.read());
 }
 pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
-    assert!((({ take_5(x.as_pointer(),) }) == 4));
+    assert!((({ take_5(RvalueRef::bind(x.as_pointer()),) }) == 4));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(11)));
-                take_5(__tmp_0.as_pointer())
+                take_5(RvalueRef::bind(__tmp_0.as_pointer()))
             }) == 11)
         )
     };

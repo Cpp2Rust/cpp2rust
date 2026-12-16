@@ -56,7 +56,15 @@ impl MoveAssignable for Tracked {
         return LvalueRef::bind(&mut (*this));
     }
 }
-operators!( Tracked , is_less = |__lhs, __rhs| { ( { let _a: *const Tracked  = __lhs ; operator_lt_1 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    Tracked,
+    is_less = |__lhs, __rhs| {
+        ({
+            let _a: *const Tracked = __lhs;
+            operator_lt_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 impl Default for Tracked {
     fn default() -> Self {
         unsafe { Tracked { v: 0 } }
@@ -87,7 +95,15 @@ impl MoveOnly {
         (&raw mut (*this).v).write(v);
     }
 }
-operators!( MoveOnly , is_less = |__lhs, __rhs| { ( { let _a: *const MoveOnly  = __lhs ; operator_lt_3 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    MoveOnly,
+    is_less = |__lhs, __rhs| {
+        ({
+            let _a: *const MoveOnly = __lhs;
+            operator_lt_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
     let a = (a.as_ptr() as *const MoveOnly);
     let b = (b.as_ptr() as *const MoveOnly);
@@ -108,7 +124,21 @@ impl Bag {
         DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
-operators!( Bag , is_equal = |__lhs, __rhs| { ( { let _a: *const Bag  = __lhs ; operator_eq_4 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , is_less = |__lhs, __rhs| { ( { let _a: *const Bag  = __lhs ; operator_lt_5 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    Bag,
+    is_equal = |__lhs, __rhs| {
+        ({
+            let _a: *const Bag = __lhs;
+            operator_eq_4(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            let _a: *const Bag = __lhs;
+            operator_lt_5(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_lt_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = (a.as_ptr() as *const Bag);
     let b = (b.as_ptr() as *const Bag);

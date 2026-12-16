@@ -47,7 +47,15 @@ impl Bag {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-operators!( Bag , is_less = |__lhs, __rhs| { ( { let _a: *const Bag  = __lhs ; operator_lt_4 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    Bag,
+    is_less = |__lhs, __rhs| {
+        ({
+            let _a: *const Bag = __lhs;
+            operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = (a.as_ptr() as *const Bag);
     let b = (b.as_ptr() as *const Bag);

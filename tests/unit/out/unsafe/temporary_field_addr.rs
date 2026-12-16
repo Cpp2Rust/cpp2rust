@@ -97,7 +97,7 @@ unsafe fn main_0() -> i32 {
         sum_1(LvalueRef::bind(
             &(*(temporary!(
                 __tmp_0,
-                make_0(&raw mut __tmp_0, LvalueRef::bind(&mut calls,))
+                make_0(&raw mut __tmp_0, LvalueRef::bind(&mut calls),)
             )))
             .values,
         ))
@@ -107,7 +107,7 @@ unsafe fn main_0() -> i32 {
         sum_1(LvalueRef::bind(
             &(*(temporary!(
                 __tmp_1,
-                make_0(&raw mut __tmp_1, LvalueRef::bind(&mut calls,))
+                make_0(&raw mut __tmp_1, LvalueRef::bind(&mut calls),)
             )))
             .inner
             .values,
@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
         (*CxxVector::at(
             (&mut (*temporary!(
                 __tmp_2,
-                make_0(&raw mut __tmp_2, LvalueRef::bind(&mut calls,))
+                make_0(&raw mut __tmp_2, LvalueRef::bind(&mut calls),)
             ))
             .values)
                 .bind_lvalue(),
@@ -130,7 +130,7 @@ unsafe fn main_0() -> i32 {
         libc::strlen(
             ((*(temporary!(
                 __tmp_3,
-                make_0(&raw mut __tmp_3, LvalueRef::bind(&mut calls,))
+                make_0(&raw mut __tmp_3, LvalueRef::bind(&mut calls),)
             )))
             .name
             .as_mut_ptr())

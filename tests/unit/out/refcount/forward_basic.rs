@@ -107,7 +107,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(lvalue, Tracked::constructor_1(7));
     assert!(
-        ((({ forward_once_2(LvalueRef::bind(lvalue.as_pointer(),)) }) as i32)
+        ((({ forward_once_2(LvalueRef::bind(lvalue.as_pointer()),) }) as i32)
             == (Overload_kLvalueOverload as i32))
     );
     assert!(({ (*lvalue.borrow()).v } == 7));
@@ -123,7 +123,7 @@ fn main_0() -> i32 {
     };
     object!(relayed, Tracked::constructor_1(9));
     assert!(
-        ((({ forward_twice_4(LvalueRef::bind(relayed.as_pointer(),)) }) as i32)
+        ((({ forward_twice_4(LvalueRef::bind(relayed.as_pointer()),) }) as i32)
             == (Overload_kLvalueOverload as i32))
     );
     assert!(({ (*relayed.borrow()).v } == 9));

@@ -14,10 +14,12 @@ use std::rc::{Rc, Weak};
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
-    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
+    pub fn allocate(this: LvalueRef<TestAllocator_int_>, mut n: usize) -> Ptr<i32> {
+        let this = this.as_pointer();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut _a1: usize) {
+    pub fn deallocate(this: LvalueRef<TestAllocator_int_>, mut p: Ptr<i32>, mut _a1: usize) {
+        let this = this.as_pointer();
         p.delete();
     }
 }
@@ -29,10 +31,12 @@ impl TestAllocator_int_ {
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
-    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<f64> {
+    pub fn allocate(this: LvalueRef<TestAllocator_double_>, mut n: usize) -> Ptr<f64> {
+        let this = this.as_pointer();
         return Ptr::alloc_array((0..n).map(|_| 0_f64).collect::<Box<[f64]>>());
     }
-    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<f64>, mut _a1: usize) {
+    pub fn deallocate(this: LvalueRef<TestAllocator_double_>, mut p: Ptr<f64>, mut _a1: usize) {
+        let this = this.as_pointer();
         p.delete();
     }
 }
@@ -40,10 +44,11 @@ pub fn copy_0(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) 
     let copy_vector = copy_vector.as_pointer();
 }
 pub fn fn_1(
-    v: Ptr<CxxVector<i32, TestAllocator_int_>>,
+    v: LvalueRef<CxxVector<i32, TestAllocator_int_>>,
     v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
 ) {
     let v3 = v3.as_pointer();
+    let v = v.as_pointer();
     CxxVector::push_back_rvalue(
         ((v).clone()).bind_lvalue(),
         ((Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
@@ -337,7 +342,10 @@ fn main_0() -> i32 {
                     (v8.as_pointer()).bind_lvalue_const()
                 )
             );
-            fn_1(v7.as_pointer(), ParameterObject::bind(__tmp_5.as_pointer()))
+            fn_1(
+                LvalueRef::bind(v7.as_pointer()),
+                ParameterObject::bind(__tmp_5.as_pointer()),
+            )
         })
     };
     let src: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u32, 2_u32, 3_u32])));

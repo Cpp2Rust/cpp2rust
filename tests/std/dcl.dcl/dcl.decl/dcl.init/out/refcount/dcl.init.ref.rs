@@ -62,8 +62,8 @@ pub fn which_5(_a0: RvalueRef<i32>) -> i32 {
 pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     let y: Value<i32> = Rc::new(RefCell::new(0));
-    assert!((({ which_3(LvalueRef::bind(x.as_pointer(),)) }) == 1));
-    assert!((({ which_4(LvalueRef::bind(y.as_pointer(),)) }) == 2));
+    assert!((({ which_3(LvalueRef::bind(x.as_pointer()),) }) == 1));
+    assert!((({ which_4(LvalueRef::bind(y.as_pointer()),) }) == 2));
     {
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
@@ -73,7 +73,7 @@ pub fn test_6() {
             }) == 3)
         )
     };
-    assert!((({ which_5(RvalueRef::bind(x.as_pointer(),)) }) == 3));
+    assert!((({ which_5(RvalueRef::bind(x.as_pointer()),) }) == 3));
 }
 pub fn which_7(_a0: LvalueRef<Const<i32>>) -> i32 {
     let _a0 = _a0.as_pointer();
@@ -85,8 +85,8 @@ pub fn which_8(_a0: RvalueRef<i32>) -> i32 {
 }
 pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
-    assert!((({ which_7(LvalueRef::bind(x.as_pointer(),)) }) == 1));
-    assert!((({ which_8(RvalueRef::bind(x.as_pointer(),)) }) == 2));
+    assert!((({ which_7(LvalueRef::bind(x.as_pointer()),) }) == 1));
+    assert!((({ which_8(RvalueRef::bind(x.as_pointer()),) }) == 2));
     {
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(

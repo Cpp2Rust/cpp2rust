@@ -25,8 +25,8 @@ fn main_0() -> i32 {
     )));
     assert!(((({ (*p.borrow()).get_value::<0>().as_pointer() }).read()) == 1.5_f64));
     assert!(((({ (*p.borrow()).get_value::<1>().as_pointer() }).read()) == 2));
-    assert!((({ first_of_1(LvalueRef::bind(p.as_pointer(),)) }) == 1.5_f64));
-    assert!((({ second_of_0(LvalueRef::bind(p.as_pointer(),)) }) == 2));
+    assert!((({ first_of_1(LvalueRef::bind(p.as_pointer()),) }) == 1.5_f64));
+    assert!((({ second_of_0(LvalueRef::bind(p.as_pointer()),) }) == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

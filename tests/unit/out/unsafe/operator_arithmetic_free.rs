@@ -14,16 +14,99 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-operators!( S , unary_plus = |__return, __lhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_pos_0 ( LvalueRef ::bind ( _a , ) ) } ) ) ;
-} , unary_minus = |__return, __lhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_neg_1 ( LvalueRef ::bind ( _a , ) ) } ) ) ;
-} , prefix_increment = |__lhs| -> LvalueRef<S > { ( LvalueRef ::bind ( & mut ( * ((( { let _a: *mut S  = __lhs ; operator_inc_2 ( LvalueRef ::bind ( _a , ) ) } ) ).as_ptr() as *mut S ) ) ) ) } , postfix_increment = |__return, __lhs| -> S { __return .write ( ( { let _a: *mut S  = __lhs ; operator_post_inc_3 ( LvalueRef ::bind ( _a , ) 0 , ) } ) ) ;
-} , prefix_decrement = |__lhs| -> LvalueRef<S > { ( LvalueRef ::bind ( & mut ( * ((( { let _a: *mut S  = __lhs ; operator_dec_4 ( LvalueRef ::bind ( _a , ) ) } ) ).as_ptr() as *mut S ) ) ) ) } , postfix_decrement = |__return, __lhs| -> S { __return .write ( ( { let _a: *mut S  = __lhs ; operator_post_dec_5 ( LvalueRef ::bind ( _a , ) 0 , ) } ) ) ;
-} , multiplication = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_mul_6 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , division = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_div_7 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , remainder = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_rem_8 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , addition = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_add_9 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , subtraction = |__return, __lhs, __rhs| -> S { __return .write ( ( { let _a: *const S  = __lhs ; operator_sub_10 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) ) ;
-} , );
+operators!(
+    S,
+    unary_plus = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_pos_0(LvalueRef::bind(_a))
+            }),
+        );
+    },
+    unary_minus = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_neg_1(LvalueRef::bind(_a))
+            }),
+        );
+    },
+    prefix_increment = |__lhs| -> LvalueRef<S> {
+        (LvalueRef::bind(
+            &mut (*(({
+                let _a: *mut S = __lhs;
+                operator_inc_2(LvalueRef::bind(_a))
+            })
+            .as_ptr() as *mut S)),
+        ))
+    },
+    postfix_increment = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *mut S = __lhs;
+                operator_post_inc_3(LvalueRef::bind(_a), 0)
+            }),
+        );
+    },
+    prefix_decrement = |__lhs| -> LvalueRef<S> {
+        (LvalueRef::bind(
+            &mut (*(({
+                let _a: *mut S = __lhs;
+                operator_dec_4(LvalueRef::bind(_a))
+            })
+            .as_ptr() as *mut S)),
+        ))
+    },
+    postfix_decrement = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *mut S = __lhs;
+                operator_post_dec_5(LvalueRef::bind(_a), 0)
+            }),
+        );
+    },
+    multiplication = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_mul_6(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+    division = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_div_7(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+    remainder = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_rem_8(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_add_9(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+    subtraction = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_sub_10(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+            }),
+        );
+    },
+);
 operators!(
     S,
     i32,
@@ -31,7 +114,7 @@ operators!(
         __return.write(
             ({
                 let _a: *const S = __lhs;
-                operator_add_11(LvalueRef::bind(_a)(*__rhs))
+                operator_add_11(LvalueRef::bind(_a), (*__rhs))
             }),
         );
     },
@@ -134,11 +217,41 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 7 };
     let mut b: S = S { v: 2 };
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_add_9 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 9 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_sub_10 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 5 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_mul_6 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 14 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_div_7 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 3 ) ) );
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_rem_8 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & b , ) ) } ) ) . v ) == ( 1 ) ) );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_add_9(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (9))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_sub_10(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (5))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_mul_6(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (14))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_div_7(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (3))
+    );
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_rem_8(LvalueRef::bind(_a), LvalueRef::bind(&b))
+        })
+        .v) == (1))
+    );
     assert!(
         ((({
             let _a: *const S = &a;
@@ -162,7 +275,13 @@ unsafe fn main_0() -> i32 {
             .v)
             == (8))
     );
-    assert!(( ( ( ( { let _a: *mut S  = & mut a ; operator_post_inc_3 ( LvalueRef ::bind ( _a , ) 0 , ) } ) ) . v ) == ( 8 ) ) );
+    assert!(
+        ((({
+            let _a: *mut S = &mut a;
+            operator_post_inc_3(LvalueRef::bind(_a), 0)
+        })
+        .v) == (8))
+    );
     assert!(((a.v) == (9)));
     assert!(
         (((*(({
@@ -173,10 +292,22 @@ unsafe fn main_0() -> i32 {
             .v)
             == (8))
     );
-    assert!(( ( ( ( { let _a: *mut S  = & mut a ; operator_post_dec_5 ( LvalueRef ::bind ( _a , ) 0 , ) } ) ) . v ) == ( 8 ) ) );
+    assert!(
+        ((({
+            let _a: *mut S = &mut a;
+            operator_post_dec_5(LvalueRef::bind(_a), 0)
+        })
+        .v) == (8))
+    );
     assert!(((a.v) == (7)));
-    assert!(( ( ( ( { let _a: *const S  = & a ; operator_add_11 ( LvalueRef ::bind ( _a , ) 1 , ) } ) ) . v ) == ( 8 ) ) );
-    assert!((((operator_add_12(1, LvalueRef::bind(&a,))).v) == (8)));
+    assert!(
+        ((({
+            let _a: *const S = &a;
+            operator_add_11(LvalueRef::bind(_a), 1)
+        })
+        .v) == (8))
+    );
+    assert!((((operator_add_12(1, LvalueRef::bind(&a),)).v) == (8)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

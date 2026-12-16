@@ -116,7 +116,7 @@ fn main_0() -> i32 {
             sum_1(LvalueRef::bind(
                 (match temporary!(
                     __tmp_1,
-                    ({ make_0(__tmp_1.as_pointer(), LvalueRef::bind(calls.as_pointer(),)) })
+                    ({ make_0(__tmp_1.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
                 ) {
                     __tmp_0 => field_ptr!(__tmp_0, values),
                 }),
@@ -129,7 +129,7 @@ fn main_0() -> i32 {
             sum_1(LvalueRef::bind(
                 (match temporary!(
                     __tmp_3,
-                    ({ make_0(__tmp_3.as_pointer(), LvalueRef::bind(calls.as_pointer(),)) })
+                    ({ make_0(__tmp_3.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
                 ) {
                     __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
                 }),
@@ -141,7 +141,7 @@ fn main_0() -> i32 {
         (CxxVector::at(
             (match temporary!(
                 __tmp_5,
-                ({ make_0(__tmp_5.as_pointer(), LvalueRef::bind(calls.as_pointer(),)) })
+                ({ make_0(__tmp_5.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
             ) {
                 __tmp_4 => field_ptr!(__tmp_4, values),
             })
@@ -154,7 +154,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_7: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match temporary!(
             __tmp_7,
-            ({ make_0(__tmp_7.as_pointer(), LvalueRef::bind(calls.as_pointer(),)) })
+            ({ make_0(__tmp_7.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
         ) {
             __tmp_6 => array_field_ptr!(__tmp_6, name),
         })

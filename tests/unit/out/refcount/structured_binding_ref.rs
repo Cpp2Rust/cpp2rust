@@ -50,7 +50,7 @@ fn main_0() -> i32 {
     assert!((__decomp_3.with(|__s| __s.a) == 12));
     assert!(__decomp_3.with(|__s| __s.b));
     assert!((__decomp_3.with(|__s| __s.c) == 30));
-    assert!((({ sum_0(LvalueRef::bind(t.as_pointer(),)) }) == 43));
+    assert!((({ sum_0(LvalueRef::bind(t.as_pointer()),) }) == 43));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

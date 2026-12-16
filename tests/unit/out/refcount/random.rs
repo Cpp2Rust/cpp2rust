@@ -34,7 +34,8 @@ pub struct Pair {
     pub ap: Box<[Ptr<i32>]>,
 }
 impl Pair {
-    pub fn method(this: Ptr<Self>) {
+    pub fn method(this: LvalueRef<Pair>) {
+        let this = this.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_inc());
         field!(this, y).with_mut(|__v| {
             __v.prefix_inc();
@@ -45,13 +46,16 @@ impl Pair {
         field!(this, pair).write(Ptr::<Pair>::null());
         array_elem!(this, ap, 0).write(Ptr::<i32>::null());
     }
-    pub fn as_val(this: Ptr<Self>) -> i32 {
+    pub fn as_val(this: LvalueRef<Pair>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.x);
     }
-    pub fn as_ref(this: Ptr<Self>) -> Ptr<i32> {
-        return field_ptr!(this, x);
+    pub fn as_ref(this: LvalueRef<Pair>) -> LvalueRef<i32> {
+        let this = this.as_pointer();
+        return LvalueRef::bind(field_ptr!(this, x));
     }
-    pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn as_ptr(this: LvalueRef<Pair>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (field_ptr!(this, x));
     }
 }
@@ -63,7 +67,16 @@ pub fn zero_0() -> i32 {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct X1 {}
-pub fn foo_1(mut x1: i32, x2: Ptr<i32>, mut x3: Ptr<i32>, p2: Ptr<Pair>, mut p3: Ptr<Pair>) {}
+pub fn foo_1(
+    mut x1: i32,
+    x2: LvalueRef<i32>,
+    mut x3: Ptr<i32>,
+    p2: LvalueRef<Pair>,
+    mut p3: Ptr<Pair>,
+) {
+    let x2 = x2.as_pointer();
+    let p2 = p2.as_pointer();
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -155,27 +168,27 @@ fn main_0() -> i32 {
     ({
         foo_1(
             { (*x1.borrow()) },
-            x1.as_pointer(),
+            LvalueRef::bind(x1.as_pointer()),
             (x1.as_pointer()),
-            y1.as_pointer(),
+            LvalueRef::bind(y1.as_pointer()),
             (y1.as_pointer()),
         )
     });
     ({
         foo_1(
             (rx1.read()),
+            LvalueRef::bind((rx1).clone()),
             (rx1).clone(),
-            (rx1).clone(),
-            (ry1).clone(),
+            LvalueRef::bind((ry1).clone()),
             (ry1).clone(),
         )
     });
     ({
         foo_1(
             { ((*px1.borrow()).read()) },
+            LvalueRef::bind({ (*px1.borrow()).clone() }),
             { (*px1.borrow()).clone() },
-            { (*px1.borrow()).clone() },
-            { (*py1.borrow()).clone() },
+            LvalueRef::bind({ (*py1.borrow()).clone() }),
             { (*py1.borrow()).clone() },
         )
     });
@@ -234,10 +247,14 @@ fn main_0() -> i32 {
         x
     )
     .write(10);
-    ({ Pair::method(y1.as_pointer()) });
+    ({ Pair::method(LvalueRef::bind(y1.as_pointer())) });
     (*y1.borrow_mut()).pair = (y2.as_pointer());
     (*y2.borrow_mut()).pair = (y3.as_pointer());
-    ({ Pair::method({ (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone())) });
+    ({
+        Pair::method(LvalueRef::bind(
+            { (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone()),
+        ))
+    });
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();
     let __rhs = (({ zero_0() }) + { (*y1.borrow()).x });

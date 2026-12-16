@@ -516,9 +516,9 @@ unsafe fn main_0() -> i32 {
     assert!(((r.r) == (3)));
     let mut m: Mixed = Mixed { v: 4 };
     let mut n: Mixed = Mixed { v: 4 };
-    assert!(((Mixed::operator_eq(LvalueRef::bind(&raw const m), LvalueRef::bind(&n,))) == (9)));
+    assert!(((Mixed::operator_eq(LvalueRef::bind(&raw const m), LvalueRef::bind(&n),)) == (9)));
     assert!(
-        (((Mixed::operator_cmp(LvalueRef::bind(&raw const m), LvalueRef::bind(&n,))).r) == (0))
+        (((Mixed::operator_cmp(LvalueRef::bind(&raw const m), LvalueRef::bind(&n),)).r) == (0))
     );
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
@@ -661,7 +661,7 @@ unsafe fn main_0() -> i32 {
     let mut ri1: RefInt = RefInt { v: 1 };
     let mut ri2: RefInt = RefInt { v: 2 };
     assert!(RefBool::to_bool(LvalueRef::bind(
-        &raw const (*((RefInt::operator_eq(LvalueRef::bind(&raw const ri1), LvalueRef::bind(&ri2,)))
+        &raw const (*((RefInt::operator_eq(LvalueRef::bind(&raw const ri1), LvalueRef::bind(&ri2),))
             .as_ptr() as *mut RefBool))
     ),));
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];

@@ -6,7 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn print_moved_from_0(mut label: Ptr<i8>, from: Ptr<Vec<i8>>, to: Ptr<Vec<i8>>) {
+pub fn print_moved_from_0(
+    mut label: Ptr<i8>,
+    from: LvalueRef<Const<Vec<i8>>>,
+    to: LvalueRef<Const<Vec<i8>>>,
+) {
+    let from = from.as_pointer();
+    let to = to.as_pointer();
     let sub: Value<Vec<i8>> = Rc::new(RefCell::new(from.with(|__s: &Vec<i8>| {
         let mut __tmp1 =
             __s[0_usize..::std::cmp::min(0_usize + 0_usize, __s.len().saturating_sub(1))].to_vec();
@@ -46,7 +52,8 @@ pub fn return_parameter_2(__return: Ptr<Vec<i8>>, word: ParameterObject<Vec<i8>>
     );
     return;
 }
-pub fn return_reference_3(__return: Ptr<Vec<i8>>, word: Ptr<Vec<i8>>) {
+pub fn return_reference_3(__return: Ptr<Vec<i8>>, word: LvalueRef<Vec<i8>>) {
+    let word = word.as_pointer();
     (__return.clone()).write(
         (word)
             .clone()
@@ -54,7 +61,8 @@ pub fn return_reference_3(__return: Ptr<Vec<i8>>, word: Ptr<Vec<i8>>) {
     );
     return;
 }
-pub fn return_rvalue_reference_4(__return: Ptr<Vec<i8>>, word: Ptr<Vec<i8>>) {
+pub fn return_rvalue_reference_4(__return: Ptr<Vec<i8>>, word: RvalueRef<Vec<i8>>) {
+    let word = word.as_pointer();
     (__return.clone()).write(
         (word)
             .clone()
@@ -79,8 +87,8 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct empty"),
-            empty.as_pointer(),
-            from_empty.as_pointer(),
+            LvalueRef::bind(empty.as_pointer()),
+            LvalueRef::bind(from_empty.as_pointer()),
         )
     });
     let word: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -97,8 +105,8 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct word"),
-            word.as_pointer(),
-            from_word.as_pointer(),
+            LvalueRef::bind(word.as_pointer()),
+            LvalueRef::bind(from_word.as_pointer()),
         )
     });
     let long_word: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -124,8 +132,8 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"assign long"),
-            long_word.as_pointer(),
-            assigned.as_pointer(),
+            LvalueRef::bind(long_word.as_pointer()),
+            LvalueRef::bind(assigned.as_pointer()),
         )
     });
     let short_word: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -147,8 +155,8 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"assign short"),
-            short_word.as_pointer(),
-            assigned_short.as_pointer(),
+            LvalueRef::bind(short_word.as_pointer()),
+            LvalueRef::bind(assigned_short.as_pointer()),
         )
     });
     word.with_mut(|__b0| {
@@ -192,13 +200,13 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     object!(reference, (Vec<i8>), |reference| ({
-        return_reference_3(reference.clone(), source.as_pointer())
+        return_reference_3(reference.clone(), LvalueRef::bind(source.as_pointer()))
     }));
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"return reference"),
-            source.as_pointer(),
-            reference.as_pointer(),
+            LvalueRef::bind(source.as_pointer()),
+            LvalueRef::bind(reference.as_pointer()),
         )
     });
     source.with_mut(|__b0| {
@@ -208,13 +216,16 @@ fn main_0() -> i32 {
         (*__b0).push(0);
     });
     object!(rvalue_reference, (Vec<i8>), |rvalue_reference| ({
-        return_rvalue_reference_4(rvalue_reference.clone(), source.as_pointer())
+        return_rvalue_reference_4(
+            rvalue_reference.clone(),
+            RvalueRef::bind(source.as_pointer()),
+        )
     }));
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"return rvalue reference"),
-            source.as_pointer(),
-            rvalue_reference.as_pointer(),
+            LvalueRef::bind(source.as_pointer()),
+            LvalueRef::bind(rvalue_reference.as_pointer()),
         )
     });
     return 0;

@@ -94,10 +94,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
-    ((Holder::operator_assign_1(LvalueRef::bind(&raw mut h), RvalueRef::bind(&mut p))).as_ptr()
-        as *mut Holder);
+    Holder::operator_assign_1(LvalueRef::bind(&raw mut h), RvalueRef::bind(&mut p));
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
-    assert!(((sum_1(LvalueRef::bind(&p,))) == (3)));
+    assert!(((sum_1(LvalueRef::bind(&p),)) == (3)));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;

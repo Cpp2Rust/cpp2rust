@@ -274,7 +274,12 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
 pub unsafe fn test_15() {
     let mut object: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload =
         <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default();
-    assert!(( ( p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1 ( LvalueRef ::bind ( & mut object , ) 1 , ) ) == ( 11 ) ) );
+    assert!(
+        ((p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
+            LvalueRef::bind(&mut object),
+            1,
+        )) == (11))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)) == (0)));
     {

@@ -188,7 +188,7 @@ unsafe fn main_0() -> i32 {
         (by_ref),
         (2_usize, (&mut (3)).bind_lvalue_const())
     ));
-    assert!(((total_2(LvalueRef::bind(&by_ref,))) == (6)));
+    assert!(((total_2(LvalueRef::bind(&by_ref),)) == (6)));
     object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
         Constructor::constructor((elem_ptr), (2_usize, (&mut (0)).bind_lvalue_const()))
     });

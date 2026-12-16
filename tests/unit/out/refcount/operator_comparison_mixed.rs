@@ -60,11 +60,11 @@ operators!(
     i32,
     S,
     is_equal =
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs.read()), LvalueRef::bind((__rhs).clone(),)) }) },
+        |__lhs, __rhs| { ({ operator_eq_0((__lhs.read()), LvalueRef::bind((__rhs).clone()),) }) },
     is_not_equal =
-        |__lhs, __rhs| { ({ operator_ne_1((__lhs.read()), LvalueRef::bind((__rhs).clone(),)) }) },
+        |__lhs, __rhs| { ({ operator_ne_1((__lhs.read()), LvalueRef::bind((__rhs).clone()),) }) },
     is_less =
-        |__lhs, __rhs| { ({ operator_lt_2((__lhs.read()), LvalueRef::bind((__rhs).clone(),)) }) },
+        |__lhs, __rhs| { ({ operator_lt_2((__lhs.read()), LvalueRef::bind((__rhs).clone()),) }) },
     is_greater = |__lhs, __rhs| {
         ({ operator_gt_3(((__lhs.read()) as f64), LvalueRef::bind((__rhs).clone())) })
     },
@@ -76,7 +76,7 @@ operators!(
     S,
     i32,
     is_less = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| {
-        ({ operator_lt_5(LvalueRef::bind((__lhs).clone())(__rhs.read())) })
+        ({ operator_lt_5(LvalueRef::bind((__lhs).clone()), (__rhs.read())) })
     },
 );
 operators!(
@@ -110,7 +110,7 @@ operators!(
         ({ operator_lt_2(((__lhs.read()) as i32), LvalueRef::bind((__rhs).clone())) })
     },
     is_greater =
-        |__lhs, __rhs| { ({ operator_gt_3((__lhs.read()), LvalueRef::bind((__rhs).clone(),)) }) },
+        |__lhs, __rhs| { ({ operator_gt_3((__lhs.read()), LvalueRef::bind((__rhs).clone()),) }) },
     is_less_equal = |__lhs, __rhs| {
         ({ operator_le_4(((__lhs.read()) as i64), LvalueRef::bind((__rhs).clone())) })
     },
@@ -149,7 +149,7 @@ operators!(
         ({ operator_gt_3(((__lhs.read()) as f64), LvalueRef::bind((__rhs).clone())) })
     },
     is_less_equal =
-        |__lhs, __rhs| { ({ operator_le_4((__lhs.read()), LvalueRef::bind((__rhs).clone(),)) }) },
+        |__lhs, __rhs| { ({ operator_le_4((__lhs.read()), LvalueRef::bind((__rhs).clone()),) }) },
 );
 operators!(
     S,
@@ -161,7 +161,7 @@ operators!(
     Ptr<i8>,
     S,
     is_greater_equal =
-        |__lhs, __rhs| { ({ operator_ge_6((__lhs.read()), LvalueRef::bind((__rhs).clone(),)) }) },
+        |__lhs, __rhs| { ({ operator_ge_6((__lhs.read()), LvalueRef::bind((__rhs).clone()),) }) },
 );
 pub fn operator_eq_0(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
     let b = b.as_pointer();
@@ -211,11 +211,11 @@ fn main_0() -> i32 {
             )
         })
     );
-    assert!(({ operator_eq_0(5, LvalueRef::bind(s.as_pointer(),)) }));
-    assert!(({ operator_ne_1(4, LvalueRef::bind(s.as_pointer(),)) }));
-    assert!(({ operator_lt_2(4, LvalueRef::bind(s.as_pointer(),)) }));
-    assert!(({ operator_gt_3(5.5_f64, LvalueRef::bind(s.as_pointer(),)) }));
-    assert!(({ operator_le_4(5_i64, LvalueRef::bind(s.as_pointer(),)) }));
+    assert!(({ operator_eq_0(5, LvalueRef::bind(s.as_pointer()),) }));
+    assert!(({ operator_ne_1(4, LvalueRef::bind(s.as_pointer()),) }));
+    assert!(({ operator_lt_2(4, LvalueRef::bind(s.as_pointer()),) }));
+    assert!(({ operator_gt_3(5.5_f64, LvalueRef::bind(s.as_pointer()),) }));
+    assert!(({ operator_le_4(5_i64, LvalueRef::bind(s.as_pointer()),) }));
     assert!(
         ({
             operator_ge_6(
@@ -224,8 +224,8 @@ fn main_0() -> i32 {
             )
         })
     );
-    assert!(( { operator_lt_5 ( LvalueRef ::bind ( s .as_pointer() , ) 7 , ) } ) );
-    assert!(! ( ( ( { operator_lt_5 ( LvalueRef ::bind ( s .as_pointer() , ) 6 , ) } ) ) ) );
+    assert!(({ operator_lt_5(LvalueRef::bind(s.as_pointer()), 7,) }));
+    assert!(!({ operator_lt_5(LvalueRef::bind(s.as_pointer()), 6,) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

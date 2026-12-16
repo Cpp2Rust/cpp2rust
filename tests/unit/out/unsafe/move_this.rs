@@ -65,13 +65,12 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, Chain::constructor_1(1));
-    ((Chain::add_4(
+    Chain::add_4(
         LvalueRef::bind(
             &raw mut (*((Chain::add_4(LvalueRef::bind(&raw mut a), 1)).as_ptr() as *mut Chain)),
         ),
         1,
-    ))
-    .as_ptr() as *mut Chain);
+    );
     assert!(((a.v) == (3)));
     object!(b0, Chain::constructor_1(5));
     object!(

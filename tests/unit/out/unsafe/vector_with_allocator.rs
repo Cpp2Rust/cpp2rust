@@ -15,10 +15,12 @@ use std::rc::Rc;
 #[is_always_equal]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
-    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
+    pub unsafe fn allocate(this: LvalueRef<TestAllocator_int_>, mut n: usize) -> *mut i32 {
+        let this = (this.as_ptr() as *mut TestAllocator_int_);
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut _a1: usize) {
+    pub unsafe fn deallocate(this: LvalueRef<TestAllocator_int_>, mut p: *mut i32, mut _a1: usize) {
+        let this = (this.as_ptr() as *mut TestAllocator_int_);
         {
             let __p = p;
             if !__p.is_null() {
@@ -39,10 +41,16 @@ impl TestAllocator_int_ {
 #[is_always_equal]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
-    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut f64 {
+    pub unsafe fn allocate(this: LvalueRef<TestAllocator_double_>, mut n: usize) -> *mut f64 {
+        let this = (this.as_ptr() as *mut TestAllocator_double_);
         return Box::leak((0..n).map(|_| 0_f64).collect::<Box<[f64]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(this: *mut Self, mut p: *mut f64, mut _a1: usize) {
+    pub unsafe fn deallocate(
+        this: LvalueRef<TestAllocator_double_>,
+        mut p: *mut f64,
+        mut _a1: usize,
+    ) {
+        let this = (this.as_ptr() as *mut TestAllocator_double_);
         {
             let __p = p;
             if !__p.is_null() {
@@ -59,10 +67,11 @@ pub unsafe fn copy_0(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_i
     let copy_vector = (copy_vector.as_ptr() as *mut CxxVector<i32, TestAllocator_int_>);
 }
 pub unsafe fn fn_1(
-    v: *mut CxxVector<i32, TestAllocator_int_>,
+    v: LvalueRef<CxxVector<i32, TestAllocator_int_>>,
     v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
 ) {
     let v3 = (v3.as_ptr() as *mut CxxVector<i32, TestAllocator_int_>);
+    let v = (v.as_ptr() as *mut CxxVector<i32, TestAllocator_int_>);
     CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut (20)).bind_rvalue());
     let mut x: i32 = 0_i32;
     let mut v4: *mut CxxVector<i32, TestAllocator_int_> = (v3);
@@ -278,7 +287,10 @@ unsafe fn main_0() -> i32 {
                     (&mut v8).bind_lvalue_const()
                 )
             );
-            fn_1(&mut v7, ParameterObject::bind(&mut __tmp_5))
+            fn_1(
+                LvalueRef::bind(&mut v7),
+                ParameterObject::bind(&mut __tmp_5),
+            )
         })
     };
     let mut src: [u32; 3] = [1_u32, 2_u32, 3_u32];

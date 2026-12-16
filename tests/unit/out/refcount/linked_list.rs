@@ -18,7 +18,8 @@ pub struct Node {
     pub next: Ptr<Node>,
 }
 impl Node {
-    pub fn SetNext(this: Ptr<Self>, mut next: Ptr<Node>) {
+    pub fn SetNext(this: LvalueRef<Node>, mut next: Ptr<Node>) {
+        let this = this.as_pointer();
         field!(this, next).write((next).clone());
     }
 }
@@ -35,12 +36,14 @@ pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     }
     return curr;
 }
-pub fn Append_1(head: Ptr<Node>, new_node: Ptr<Node>) {
+pub fn Append_1(head: LvalueRef<Node>, new_node: LvalueRef<Node>) {
+    let head = head.as_pointer();
+    let new_node = new_node.as_pointer();
     let mut curr: Ptr<Node> = (head).clone();
     'loop_: while !((curr.with(|__s| __s.next.clone())).is_null()) {
         curr = curr.with(|__s| __s.next.clone());
     }
-    ({ Node::SetNext((curr).clone(), (new_node).clone()) });
+    ({ Node::SetNext(LvalueRef::bind((curr).clone()), (new_node).clone()) });
 }
 pub fn Delete_2(mut head: Ptr<Node>, mut val: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
@@ -97,13 +100,48 @@ fn main_0() -> i32 {
         val: -2_i32,
         next: Ptr::<Node>::null(),
     }));
-    ({ Append_1((head).clone(), n1.as_pointer()) });
-    ({ Append_1((head).clone(), n2.as_pointer()) });
-    ({ Append_1((head).clone(), n3.as_pointer()) });
-    ({ Append_1((head).clone(), n4.as_pointer()) });
-    ({ Append_1((head).clone(), n5.as_pointer()) });
-    ({ Append_1((head).clone(), n6.as_pointer()) });
-    ({ Append_1((head).clone(), n7.as_pointer()) });
+    ({
+        Append_1(
+            LvalueRef::bind((head).clone()),
+            LvalueRef::bind(n1.as_pointer()),
+        )
+    });
+    ({
+        Append_1(
+            LvalueRef::bind((head).clone()),
+            LvalueRef::bind(n2.as_pointer()),
+        )
+    });
+    ({
+        Append_1(
+            LvalueRef::bind((head).clone()),
+            LvalueRef::bind(n3.as_pointer()),
+        )
+    });
+    ({
+        Append_1(
+            LvalueRef::bind((head).clone()),
+            LvalueRef::bind(n4.as_pointer()),
+        )
+    });
+    ({
+        Append_1(
+            LvalueRef::bind((head).clone()),
+            LvalueRef::bind(n5.as_pointer()),
+        )
+    });
+    ({
+        Append_1(
+            LvalueRef::bind((head).clone()),
+            LvalueRef::bind(n6.as_pointer()),
+        )
+    });
+    ({
+        Append_1(
+            LvalueRef::bind((head).clone()),
+            LvalueRef::bind(n7.as_pointer()),
+        )
+    });
     head = ({ Delete_2((head).clone(), 5) });
     head = ({ Delete_2((head).clone(), 0) });
     head = ({ Delete_2((head).clone(), -2_i32) });

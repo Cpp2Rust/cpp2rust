@@ -533,7 +533,7 @@ impl CopyAssignable for OutOfLineAssign {
     ) -> LvalueRef<OutOfLineAssign> {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
-        (assign!(*field_ptr!(this, s) = *field_ptr!(_a0, s))).as_pointer();
+        assign!(*field_ptr!(this, s) = *field_ptr!(_a0, s));
         field!(this, v).write(_a0.with(|__s| __s.v));
         CopyAssignable::copy_assign(
             (field_ptr!(this, w)).bind_lvalue(),
@@ -550,7 +550,7 @@ impl MoveAssignable for OutOfLineAssign {
     ) -> LvalueRef<OutOfLineAssign> {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
-        (assign!(*field_ptr!(this, s) = RvalueRef(*field_ptr!(_a0, s)))).as_pointer();
+        assign!(*field_ptr!(this, s) = RvalueRef(*field_ptr!(_a0, s)));
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
         MoveAssignable::move_assign(
             (field_ptr!(this, w)).bind_lvalue(),
@@ -575,15 +575,56 @@ fn main_0() -> i32 {
     let d: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_d =
         std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    assert!(( ( ( { same_0 ( LvalueRef ::bind ( b .as_pointer() , ) LvalueRef ::bind ( a .as_pointer() , ) ) } ) ) && ( ( { same_0 ( LvalueRef ::bind ( c .as_pointer() , ) LvalueRef ::bind ( a .as_pointer() , ) ) } ) ) ) && ( ( { same_0 ( LvalueRef ::bind ( d .as_pointer() , ) LvalueRef ::bind ( a .as_pointer() , ) ) } ) ) );
+    assert!(
+        (({
+            same_0(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        }) && ({
+            same_0(
+                LvalueRef::bind(c.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        })) && ({
+            same_0(
+                LvalueRef::bind(d.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        })
+    );
     object!(e, Explicit::constructor_1(2));
     object!(f, Explicit::constructor_1(3));
-    (assign!(e = b)).as_pointer();
-    (assign!(f = RvalueRef(c))).as_pointer();
-    assert!(( ( { same_0 ( LvalueRef ::bind ( e .as_pointer() , ) LvalueRef ::bind ( b .as_pointer() , ) ) } ) ) && ( ( { same_0 ( LvalueRef ::bind ( f .as_pointer() , ) LvalueRef ::bind ( c .as_pointer() , ) ) } ) ) );
+    assign!(e = b);
+    assign!(f = RvalueRef(c));
+    assert!(
+        ({
+            same_0(
+                LvalueRef::bind(e.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        }) && ({
+            same_0(
+                LvalueRef::bind(f.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
     object!(g, Explicit::constructor_1(4));
-    (assign!(g = *(assign!(e = f)).as_pointer())).as_pointer();
-    assert!(( ( { same_0 ( LvalueRef ::bind ( g .as_pointer() , ) LvalueRef ::bind ( f .as_pointer() , ) ) } ) ) && ( ( { same_0 ( LvalueRef ::bind ( e .as_pointer() , ) LvalueRef ::bind ( f .as_pointer() , ) ) } ) ) );
+    assign!(g = *(assign!(e = f)).as_pointer());
+    assert!(
+        ({
+            same_0(
+                LvalueRef::bind(g.as_pointer()),
+                LvalueRef::bind(f.as_pointer()),
+            )
+        }) && ({
+            same_0(
+                LvalueRef::bind(e.as_pointer()),
+                LvalueRef::bind(f.as_pointer()),
+            )
+        })
+    );
     let mut i: Implicit = Implicit {
         v: 5,
         inner: Inner { x: 50 },
@@ -630,8 +671,8 @@ fn main_0() -> i32 {
     );
     object!(m3, DefaultCopyUserMove::constructor_1(1));
     object!(m4, DefaultCopyUserMove::constructor_1(1));
-    (assign!(m3 = m1)).as_pointer();
-    (assign!(m4 = RvalueRef(m1))).as_pointer();
+    assign!(m3 = m1);
+    assign!(m4 = RvalueRef(m1));
     assert!(
         (({ (*m3.borrow()).v } == 7) && ({ (*m4.borrow()).v } == 7)) && ({ (*m1.borrow()).v } == 0)
     );
@@ -652,8 +693,8 @@ fn main_0() -> i32 {
     );
     object!(u3, UserCopyDefaultMove::constructor_1(1));
     object!(u4, UserCopyDefaultMove::constructor_1(1));
-    (assign!(u3 = u2)).as_pointer();
-    (assign!(u4 = RvalueRef(u2))).as_pointer();
+    assign!(u3 = u2);
+    assign!(u4 = RvalueRef(u2));
     assert!(({ (*u3.borrow()).v } == 108) && ({ (*u4.borrow()).v } == 8));
     object!(p, Buffer::constructor_1(3));
     object!(q, (Buffer), |q| {
@@ -669,7 +710,7 @@ fn main_0() -> i32 {
             && (CxxVector::empty((field_ptr!(p.as_pointer(), data)).bind_lvalue_const()))
     );
     object!(r, Buffer::constructor_1(1));
-    (assign!(r = RvalueRef(q))).as_pointer();
+    assign!(r = RvalueRef(q));
     assert!(
         ((({ (*r.borrow()).n } == 3)
             && (CxxVector::size((field_ptr!(r.as_pointer(), data)).bind_lvalue_const())
@@ -751,7 +792,7 @@ fn main_0() -> i32 {
             && (({ (*o1.borrow()).p.clone() }.as_pointer()).is_null())
     );
     object!(o3, Owner::constructor_1());
-    (assign!(o3 = RvalueRef(o2))).as_pointer();
+    assign!(o3 = RvalueRef(o2));
     assert!(
         ((({ (*o3.borrow()).n } == 5)
             && ((CxxVector::element((field_ptr!(o3.as_pointer(), data)).bind_lvalue(), 0_usize)
@@ -793,7 +834,7 @@ fn main_0() -> i32 {
         (field_ptr!(c1.as_pointer(), data)).bind_lvalue_const()
     ));
     object!(c4, Copyable::constructor_1());
-    (assign!(c4 = RvalueRef(c3))).as_pointer();
+    assign!(c4 = RvalueRef(c3));
     assert!(
         ((CxxVector::element((field_ptr!(c4.as_pointer(), data)).bind_lvalue(), 1_usize).read())
             == 2)
@@ -813,7 +854,7 @@ fn main_0() -> i32 {
             && (({ (*h1.borrow()).p.clone() }.as_pointer()).is_null())
     );
     object!(h3, Holder::constructor_1(1));
-    (assign!(h3 = RvalueRef(h2))).as_pointer();
+    assign!(h3 = RvalueRef(h2));
     assert!(
         ((({ (*h3.borrow()).inner.x } == 4)
             && ((array_elem!(field_ptr!(h3.as_pointer(), e), arr, 1).read()) == 5))
@@ -823,9 +864,9 @@ fn main_0() -> i32 {
     object!(t1, HasSeesThis::constructor_1());
     object!(t2, HasSeesThis::constructor_1());
     object!(t3, HasSeesThis::constructor_1());
-    (assign!(t2 = RvalueRef(t1))).as_pointer();
+    assign!(t2 = RvalueRef(t1));
     assert!(({ { (*t2.borrow()).s.self_.clone() } } == { (field_ptr!(t2.as_pointer(), s)) }));
-    (assign!(t3 = t2)).as_pointer();
+    assign!(t3 = t2);
     assert!(({ { (*t3.borrow()).s.self_.clone() } } == { (field_ptr!(t3.as_pointer(), s)) }));
     object!(k1, HasCounted::constructor_1());
     object!(k2, (HasCounted), |k2| {
@@ -836,7 +877,7 @@ fn main_0() -> i32 {
     });
     assert!(({ (*k2.borrow()).c.moves } == 1));
     object!(k3, HasCounted::constructor_1());
-    (assign!(k3 = RvalueRef(k2))).as_pointer();
+    assign!(k3 = RvalueRef(k2));
     assert!(({ (*k3.borrow()).c.moves } == 2));
     {
         object!(d, CtorSeesThis::constructor_1());
@@ -867,9 +908,9 @@ fn main_0() -> i32 {
             )
         });
         assert!(({ { (*h3.borrow()).x.self_.clone() } } == { (field_ptr!(h3.as_pointer(), x)) }));
-        (assign!(h2 = RvalueRef(h3))).as_pointer();
+        assign!(h2 = RvalueRef(h3));
         assert!(({ { (*h2.borrow()).x.self_.clone() } } == { (field_ptr!(h2.as_pointer(), x)) }));
-        (assign!(h2 = h1)).as_pointer();
+        assign!(h2 = h1);
         assert!(({ { (*h2.borrow()).x.self_.clone() } } == { (field_ptr!(h2.as_pointer(), x)) }));
         object!(i, InitsCtorSeesThis::constructor_1());
         assert!(
@@ -911,7 +952,7 @@ fn main_0() -> i32 {
             (field_ptr!(a1.as_pointer(), w)).bind_lvalue(),
             ((Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
         );
-        (assign!(a2 = a1)).as_pointer();
+        assign!(a2 = a1);
         assert!(
             (({ (*a2.borrow()).v } == 3)
                 && (CxxVector::size((field_ptr!(a2.as_pointer(), w)).bind_lvalue_const())
@@ -920,7 +961,7 @@ fn main_0() -> i32 {
                     == 1_usize)
         );
         assert!(({ { (*a2.borrow()).s.self_.clone() } } == { (field_ptr!(a2.as_pointer(), s)) }));
-        (assign!(a3 = RvalueRef(a2))).as_pointer();
+        assign!(a3 = RvalueRef(a2));
         assert!(
             (({ (*a3.borrow()).v } == 3)
                 && (CxxVector::size((field_ptr!(a3.as_pointer(), w)).bind_lvalue_const())

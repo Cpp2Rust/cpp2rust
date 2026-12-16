@@ -200,7 +200,7 @@ fn main_0() -> i32 {
             ((Rc::new(RefCell::new(3))).as_pointer()).bind_lvalue_const()
         )
     ));
-    assert!((({ total_2(LvalueRef::bind(by_ref.as_pointer(),)) }) == 6));
+    assert!((({ total_2(LvalueRef::bind(by_ref.as_pointer()),) }) == 6));
     object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
         Constructor::constructor(
             (elem_ptr.clone()),

@@ -168,7 +168,33 @@ pub struct Free {
     #[offset(0)]
     pub v: i32,
 }
-operators!( Free , is_equal = |__lhs, __rhs| { ( { operator_eq_0 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_0 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) ) } , is_less = |__lhs, __rhs| { ( { operator_lt_1 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
+operators!(
+    Free,
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            operator_eq_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_1(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 pub fn operator_lt_1(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
     let a = a.as_pointer();
     let b = b.as_pointer();
@@ -197,7 +223,33 @@ pub struct Wrapped_int_ {
     #[offset(0)]
     pub v: i32,
 }
-operators!( Wrapped_int_ , is_equal = |__lhs, __rhs| { ( { operator_eq_2 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { operator_eq_2 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) ) } , is_less = |__lhs, __rhs| { ( { operator_lt_3 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
+operators!(
+    Wrapped_int_,
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_2(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            operator_eq_2(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_3(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

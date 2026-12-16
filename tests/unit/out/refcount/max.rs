@@ -49,7 +49,17 @@ impl Bag {
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-operators!( Bag , is_less = |__lhs, __rhs| { ( { operator_lt_4 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
+operators!(
+    Bag,
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_4(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+);
 pub fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = a.as_pointer();
     let b = b.as_pointer();

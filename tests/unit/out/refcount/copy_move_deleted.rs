@@ -132,7 +132,7 @@ fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
     object!(b, NoCopy::constructor_3(RvalueRef::bind(a.as_pointer())));
     assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
-    (assign!(a = RvalueRef(b))).as_pointer();
+    assign!(a = RvalueRef(b));
     assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
@@ -143,7 +143,7 @@ fn main_0() -> i32 {
         PrivateCopy::constructor_3(RvalueRef::bind(p.as_pointer()))
     );
     assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
-    (assign!(p = RvalueRef(q))).as_pointer();
+    assign!(p = RvalueRef(q));
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::default()));
     (*im.borrow_mut()).v = 4;

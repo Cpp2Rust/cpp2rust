@@ -326,7 +326,14 @@ pub fn test_15() {
     > = Rc::new(RefCell::new(
         <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default(),
     ));
-    assert!(( ( { p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1 ( LvalueRef ::bind ( object .as_pointer() , ) 1 , ) } ) == 11 ) );
+    assert!(
+        (({
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
+                LvalueRef::bind(object.as_pointer()),
+                1,
+            )
+        }) == 11)
+    );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 0));
     {

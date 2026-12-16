@@ -329,7 +329,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((&raw mut (*assigned).elems));
         DefaultConstructible::default_constructor((&raw mut (*assigned).rows));
     });
-    ((assign!(assigned = RvalueRef(moved))).as_ptr() as *mut State);
+    assign!(assigned = RvalueRef(moved));
     assert!(
         ((assigned.grid[(0) as usize][(0) as usize]) == (100))
             && ((assigned.grid[(1) as usize][(1) as usize]) == (4))

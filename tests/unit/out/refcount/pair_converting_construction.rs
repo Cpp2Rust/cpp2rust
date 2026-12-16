@@ -566,8 +566,7 @@ fn main_0() -> i32 {
                 (*ints.borrow()).0.as_pointer().bind_lvalue_const(),
             );
             let __arg0 = __arg0.as_pointer();
-            (Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read())))
-                .as_pointer();
+            Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
         };
         {
             let (__lhs, __arg0) = (
@@ -596,8 +595,7 @@ fn main_0() -> i32 {
                         (*__tmp_6.upgrade().deref()).0.as_pointer().bind_rvalue(),
                     );
                     let __arg0 = __arg0.as_pointer();
-                    (Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read())))
-                        .as_pointer();
+                    Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
                 };
                 {
                     let (__lhs, __arg0) = (

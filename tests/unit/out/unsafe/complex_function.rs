@@ -295,8 +295,8 @@ unsafe fn main_0() -> i32 {
                 ),))
             ),))
             .as_ptr() as *mut X1))
-                .v,
-        )))
+                .v
+        ),))
         .as_ptr() as *mut i32)))
             + (foo_0(
                 (*((X2::get(LvalueRef::bind(

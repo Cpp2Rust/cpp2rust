@@ -83,21 +83,21 @@ unsafe fn main_0() -> i32 {
     let mut b: S = S { v: 2 };
     assert!(libcc2rs::is_lt(S::operator_cmp(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&b,)
+        LvalueRef::bind(&b),
     )));
     assert!(libcc2rs::is_gt(S::operator_cmp(
         LvalueRef::bind(&raw const b),
-        LvalueRef::bind(&a,)
+        LvalueRef::bind(&a),
     )));
     assert!(libcc2rs::is_lteq(S::operator_cmp(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&b,)
+        LvalueRef::bind(&b),
     )));
     assert!(libcc2rs::is_gteq(S::operator_cmp(
         LvalueRef::bind(&raw const b),
-        LvalueRef::bind(&a,)
+        LvalueRef::bind(&a),
     )));
-    assert!(!(S::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))));
+    assert!(!(S::operator_eq(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
             (S::operator_cmp(LvalueRef::bind(&raw const a), LvalueRef::bind(&b))),

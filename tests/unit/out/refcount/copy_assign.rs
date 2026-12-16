@@ -384,13 +384,13 @@ fn main_0() -> i32 {
     object!(a, Partial::constructor_1(1, 100));
     object!(b, Partial::constructor_1(2, 200));
     object!(c, Partial::constructor_1(3, 300));
-    (assign!(a = b)).as_pointer();
+    assign!(a = b);
     assert!(({ (*a.borrow()).v } == 2) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 1));
-    (assign!(c = *(assign!(a = b)).as_pointer())).as_pointer();
+    assign!(c = *(assign!(a = b)).as_pointer());
     assert!(({ (*c.borrow()).v } == 2) && ({ (*c.borrow()).keep } == 300));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
-    (assign!(a = a)).as_pointer();
+    assign!(a = a);
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
     {
         temporary!(__tmp_0: Value<Partial > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -401,15 +401,14 @@ fn main_0() -> i32 {
             );
             assign!(a = __tmp_0)
         })
-        .as_pointer()
     };
     assert!(({ (*a.borrow()).v } == 9) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 4));
     let ra: Ptr<Partial> = a.as_pointer();
-    (assign!(ra = c)).as_pointer();
+    assign!(ra = c);
     assert!(({ (*a.borrow()).v } == 2));
     let mut pa: Ptr<Partial> = (a.as_pointer());
-    (assign!(*pa = b)).as_pointer();
+    assign!(*pa = b);
     assert!(({ (*a.borrow()).v } == 2));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 6));
     object!(h, (Holder), |h| {
@@ -419,8 +418,8 @@ fn main_0() -> i32 {
             Partial::constructor_1(field_ptr!(h.clone(), arr).decay().offset(1), 6, 60);
         };
     });
-    (assign!(*field_ptr!(h.as_pointer(), p) = b)).as_pointer();
-    (assign!(*array_field_ptr!(h.as_pointer(), arr).offset((1) as isize) = c)).as_pointer();
+    assign!(*field_ptr!(h.as_pointer(), p) = b);
+    assign!(*array_field_ptr!(h.as_pointer(), arr).offset((1) as isize) = c);
     assert!(({ (*h.borrow()).p.v } == 2) && ({ (*h.borrow()).p.keep } == 40));
     assert!(
         (array_elem!(h.as_pointer(), arr, 1).with(|__s| __s.v) == 2)
@@ -431,21 +430,19 @@ fn main_0() -> i32 {
     let n1: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
     let n2: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
     let cn: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
-    (NonConstAssign::operator_assign_2(
+    NonConstAssign::operator_assign_2(
         LvalueRef::bind(n1.as_pointer()),
         LvalueRef::bind(n.as_pointer()),
-    ))
-    .as_pointer();
-    (NonConstAssign::operator_assign_3(
+    );
+    NonConstAssign::operator_assign_3(
         LvalueRef::bind(n2.as_pointer()),
         LvalueRef::bind(cn.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
     let r: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::default()));
     let r1: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::default()));
-    (assign!(r1 = r)).as_pointer();
+    assign!(r1 = r);
     assert!(({ (*r1.borrow()).mark } == 1));
     object!(h2, (Holder), |h2| {
         Partial::constructor_1(field_ptr!(h2.clone(), p), 7, 70);
@@ -454,7 +451,7 @@ fn main_0() -> i32 {
             Partial::constructor_1(field_ptr!(h2.clone(), arr).decay().offset(1), 9, 90);
         };
     });
-    (assign!(h2 = h)).as_pointer();
+    assign!(h2 = h);
     assert!(({ (*h2.borrow()).p.v } == 2) && ({ (*h2.borrow()).p.keep } == 70));
     assert!(
         (array_elem!(h2.as_pointer(), arr, 1).with(|__s| __s.v) == 2)
@@ -463,7 +460,7 @@ fn main_0() -> i32 {
     assert!((assigns_0.with(|rc| *rc.borrow()) == 11));
     object!(cc1, CopyCounted::constructor_1(1));
     object!(cc2, CopyCounted::constructor_1(2));
-    (assign!(cc1 = cc2)).as_pointer();
+    assign!(cc1 = cc2);
     assert!(({ (*cc1.borrow()).v } == 2));
     object!(hc1, (HasCopyCounted), |hc1| {
         CopyCounted::constructor_1(field_ptr!(hc1.clone(), c), 1);
@@ -479,7 +476,7 @@ fn main_0() -> i32 {
             CopyCounted::constructor_1(field_ptr!(hc2.clone(), arr).decay().offset(1), 6);
         };
     });
-    (assign!(hc1 = hc2)).as_pointer();
+    assign!(hc1 = hc2);
     assert!(
         (({ (*hc1.borrow()).c.v } == 4)
             && (array_elem!(hc1.as_pointer(), arr, 0).with(|__s| __s.v) == 5))
@@ -492,7 +489,7 @@ fn main_0() -> i32 {
         (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
         ((Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
     );
-    (assign!(e2 = e1)).as_pointer();
+    assign!(e2 = e1);
     assert!(
         ((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
             && ((CxxVector::element((field_ptr!(e2.as_pointer(), w)).bind_lvalue(), 0_usize)
@@ -514,7 +511,6 @@ fn main_0() -> i32 {
                 ParameterObject::bind(__tmp_1.as_pointer()),
             )
         })
-        .as_pointer()
     };
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));
     object!(hs1, (HoldsSwapped), |hs1| {
@@ -523,11 +519,11 @@ fn main_0() -> i32 {
     object!(hs2, (HoldsSwapped), |hs2| {
         Swapped::constructor_1(field_ptr!(hs2.clone(), s), 4);
     });
-    (assign!(hs1 = hs2)).as_pointer();
+    assign!(hs1 = hs2);
     assert!(({ (*hs1.borrow()).s.v } == 4) && (swap_copies_2.with(|rc| *rc.borrow()) == 2));
     let hv1: Value<HoldsVoidAssign> = Rc::new(RefCell::new(<HoldsVoidAssign>::default()));
     let hv2: Value<HoldsVoidAssign> = Rc::new(RefCell::new(<HoldsVoidAssign>::default()));
-    (assign!(hv1 = hv2)).as_pointer();
+    assign!(hv1 = hv2);
     assert!(({ (*hv1.borrow()).v.x } == 5));
     return 0;
 }

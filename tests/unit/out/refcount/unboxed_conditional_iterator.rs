@@ -206,7 +206,7 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    assert!((({ sum_4(LvalueRef::bind(v.as_pointer(),)) }) == 6));
+    assert!((({ sum_4(LvalueRef::bind(v.as_pointer()),) }) == 6));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

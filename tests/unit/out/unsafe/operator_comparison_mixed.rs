@@ -92,7 +92,7 @@ operators!(
     is_less = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| {
         ({
             let _a: *mut S = __lhs;
-            operator_lt_5(LvalueRef::bind(_a)(*__rhs))
+            operator_lt_5(LvalueRef::bind(_a), (*__rhs))
         })
     },
 );
@@ -253,14 +253,24 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&raw const (*cs)),
         c"3".as_ptr(),
     ));
-    assert!(operator_eq_0(5, LvalueRef::bind(&s,)));
-    assert!(operator_ne_1(4, LvalueRef::bind(&s,)));
-    assert!(operator_lt_2(4, LvalueRef::bind(&s,)));
-    assert!(operator_gt_3(5.5_f64, LvalueRef::bind(&s,)));
-    assert!(operator_le_4(5_i64, LvalueRef::bind(&s,)));
-    assert!(operator_ge_6(c"7".as_ptr(), LvalueRef::bind(&s,)));
-    assert!(( { let _a: *mut S  = & mut s ; operator_lt_5 ( LvalueRef ::bind ( _a , ) 7 , ) } ) );
-    assert!(! ( ( ( { let _a: *mut S  = & mut s ; operator_lt_5 ( LvalueRef ::bind ( _a , ) 6 , ) } ) ) ) );
+    assert!(operator_eq_0(5, LvalueRef::bind(&s),));
+    assert!(operator_ne_1(4, LvalueRef::bind(&s),));
+    assert!(operator_lt_2(4, LvalueRef::bind(&s),));
+    assert!(operator_gt_3(5.5_f64, LvalueRef::bind(&s),));
+    assert!(operator_le_4(5_i64, LvalueRef::bind(&s),));
+    assert!(operator_ge_6(c"7".as_ptr(), LvalueRef::bind(&s),));
+    assert!(
+        ({
+            let _a: *mut S = &mut s;
+            operator_lt_5(LvalueRef::bind(_a), 7)
+        })
+    );
+    assert!(
+        !({
+            let _a: *mut S = &mut s;
+            operator_lt_5(LvalueRef::bind(_a), 6)
+        })
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

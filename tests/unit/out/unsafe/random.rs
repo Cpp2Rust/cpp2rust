@@ -21,7 +21,8 @@ pub struct Pair {
     pub ap: [*mut i32; 2],
 }
 impl Pair {
-    pub unsafe fn method(this: *mut Self) {
+    pub unsafe fn method(this: LvalueRef<Pair>) {
+        let this = (this.as_ptr() as *mut Pair);
         (*this).x.postfix_inc();
         (*this).y.prefix_inc();
         (*this).a[(4) as usize] = 1;
@@ -30,13 +31,16 @@ impl Pair {
         (*this).pair = std::ptr::null_mut();
         (*this).ap[(0) as usize] = std::ptr::null_mut();
     }
-    pub unsafe fn as_val(this: *mut Self) -> i32 {
+    pub unsafe fn as_val(this: LvalueRef<Pair>) -> i32 {
+        let this = (this.as_ptr() as *mut Pair);
         return (*this).x;
     }
-    pub unsafe fn as_ref(this: *mut Self) -> *mut i32 {
-        return &mut (*this).x;
+    pub unsafe fn as_ref(this: LvalueRef<Pair>) -> LvalueRef<i32> {
+        let this = (this.as_ptr() as *mut Pair);
+        return LvalueRef::bind(&mut (*this).x);
     }
-    pub unsafe fn as_ptr(this: *mut Self) -> *mut i32 {
+    pub unsafe fn as_ptr(this: LvalueRef<Pair>) -> *mut i32 {
+        let this = (this.as_ptr() as *mut Pair);
         return (&mut (*this).x as *mut i32);
     }
 }
@@ -48,7 +52,15 @@ pub unsafe fn zero_0() -> i32 {
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X1 {}
-pub unsafe fn foo_1(mut x1: i32, x2: *mut i32, mut x3: *mut i32, p2: *mut Pair, mut p3: *mut Pair) {
+pub unsafe fn foo_1(
+    mut x1: i32,
+    x2: LvalueRef<i32>,
+    mut x3: *mut i32,
+    p2: LvalueRef<Pair>,
+    mut p3: *mut Pair,
+) {
+    let x2 = (x2.as_ptr() as *mut i32);
+    let p2 = (p2.as_ptr() as *mut Pair);
 }
 pub fn main() {
     unsafe {
@@ -137,7 +149,7 @@ unsafe fn main_0() -> i32 {
         let _x3: *mut i32 = (&mut x1 as *mut i32);
         let _p2: *mut Pair = &mut y1;
         let _p3: *mut Pair = (&mut y1 as *mut Pair);
-        foo_1(_x1, _x2, _x3, _p2, _p3)
+        foo_1(_x1, LvalueRef::bind(_x2), _x3, LvalueRef::bind(_p2), _p3)
     });
     ({
         let _x1: i32 = (*rx1);
@@ -145,7 +157,7 @@ unsafe fn main_0() -> i32 {
         let _x3: *mut i32 = (rx1);
         let _p2: *mut Pair = ry1;
         let _p3: *mut Pair = (ry1);
-        foo_1(_x1, _x2, _x3, _p2, _p3)
+        foo_1(_x1, LvalueRef::bind(_x2), _x3, LvalueRef::bind(_p2), _p3)
     });
     ({
         let _x1: i32 = (*px1);
@@ -153,7 +165,7 @@ unsafe fn main_0() -> i32 {
         let _x3: *mut i32 = px1;
         let _p2: *mut Pair = &mut (*py1);
         let _p3: *mut Pair = py1;
-        foo_1(_x1, _x2, _x3, _p2, _p3)
+        foo_1(_x1, LvalueRef::bind(_x2), _x3, LvalueRef::bind(_p2), _p3)
     });
     let cr1: *mut i32 = &mut c1;
     let mut cp1: *mut i32 = (&mut c1 as *mut i32);
@@ -202,10 +214,10 @@ unsafe fn main_0() -> i32 {
     y1.x.postfix_inc();
     (*y1.pair).pair = (&mut y2 as *mut Pair);
     (*(*y1.pair).pair).x = 10;
-    Pair::method(&raw mut y1);
+    Pair::method(LvalueRef::bind(&raw mut y1));
     y1.pair = (&mut y2 as *mut Pair);
     y2.pair = (&mut y3 as *mut Pair);
-    Pair::method(&raw mut (*(*y1.pair).pair));
+    Pair::method(LvalueRef::bind(&raw mut (*(*y1.pair).pair)));
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();
     x1 = ((zero_0()) + (y1.x));

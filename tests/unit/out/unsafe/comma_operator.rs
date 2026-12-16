@@ -140,8 +140,8 @@ unsafe fn main_0() -> i32 {
             &(*({
                 a = 7;
                 &mut p1
-            })),
-        ))) == (3))
+            }))
+        ),)) == (3))
     );
     assert!(((a) == (7)));
     object!(c, (Counted), |c| {

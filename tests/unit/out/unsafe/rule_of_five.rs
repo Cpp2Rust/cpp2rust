@@ -154,21 +154,20 @@ unsafe fn main_0() -> i32 {
         assert!(
             ((d.size) == (2)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (2))
         );
-        ((assign!(d = b)).as_ptr() as *mut Buffer);
+        assign!(d = b);
         assert!(
             (((d.size) == (4)) && ((d.data[(0) as usize]) == (100)))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
         );
-        ((assign!(d = RvalueRef(c))).as_ptr() as *mut Buffer);
+        assign!(d = RvalueRef(c));
         assert!(
             (((d.data[(0) as usize]) == (0)) && ((c.size) == (0)))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
         );
-        (({
+        ({
             let _o: *mut Buffer = &mut d;
             assign!(d = RvalueRef(*_o))
-        })
-        .as_ptr() as *mut Buffer);
+        });
         assert!(
             ((d.size) == (4)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
         );

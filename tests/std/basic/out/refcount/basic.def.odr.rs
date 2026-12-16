@@ -629,7 +629,7 @@ pub fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!((({ read_30(LvalueRef::bind(a.as_pointer(),)) }) == 3));
+    assert!((({ read_30(LvalueRef::bind(a.as_pointer()),) }) == 3));
     assert!((ctor_calls_29.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(

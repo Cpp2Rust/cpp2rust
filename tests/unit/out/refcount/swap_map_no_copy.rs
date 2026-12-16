@@ -327,7 +327,6 @@ fn main_0() -> i32 {
                 } = RvalueRef(__tmp_0)
             )
         })
-        .as_pointer()
     };
     {
         temporary!(__tmp_3: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -345,7 +344,6 @@ fn main_0() -> i32 {
                 } = RvalueRef(__tmp_3)
             )
         })
-        .as_pointer()
     };
     let m2: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m2 =
@@ -366,7 +364,6 @@ fn main_0() -> i32 {
                 } = RvalueRef(__tmp_6)
             )
         })
-        .as_pointer()
     };
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     Swappable::swap(
@@ -677,7 +674,6 @@ fn main_0() -> i32 {
                 } = RvalueRef(__tmp_16)
             )
         })
-        .as_pointer()
     };
     {
         temporary!(__tmp_19: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -695,7 +691,6 @@ fn main_0() -> i32 {
                 } = RvalueRef(__tmp_19)
             )
         })
-        .as_pointer()
     };
     Swappable::swap(
         (maps.decay().offset(0)).bind_lvalue(),

@@ -558,7 +558,7 @@ pub unsafe fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!(((read_30(LvalueRef::bind(&a,))) == (3)));
+    assert!(((read_30(LvalueRef::bind(&a),)) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)) == (1)));
 }
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });

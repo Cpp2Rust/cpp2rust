@@ -158,7 +158,13 @@ unsafe fn main_0() -> i32 {
     assert!((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (3)));
     assert!((((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).key) == (2)));
     assert!((((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).key) == (1)));
-    assert!(( { let _a: *const Item  = & (*CxxVector::element((& mut v ).bind_lvalue(), 2_usize )) ; let _b: *const Item  = & (*CxxVector::element((& mut v ).bind_lvalue(), 0_usize )) ; ( Compare_0 ) ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( _b , ) ) } ) );
+    assert!(
+        ({
+            let _a: *const Item = &(*CxxVector::element((&mut v).bind_lvalue(), 2_usize));
+            let _b: *const Item = &(*CxxVector::element((&mut v).bind_lvalue(), 0_usize));
+            (Compare_0)(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        })
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

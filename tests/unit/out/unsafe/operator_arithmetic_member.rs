@@ -151,11 +151,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 7 };
     let mut b: S = S { v: 2 };
-    assert!((((S::operator_add_1(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (9)));
-    assert!((((S::operator_sub_2(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (5)));
-    assert!((((S::operator_mul(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (14)));
-    assert!((((S::operator_div(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (3)));
-    assert!((((S::operator_rem(LvalueRef::bind(&raw const a), LvalueRef::bind(&b,))).v) == (1)));
+    assert!((((S::operator_add_1(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (9)));
+    assert!((((S::operator_sub_2(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (5)));
+    assert!((((S::operator_mul(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (14)));
+    assert!((((S::operator_div(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (3)));
+    assert!((((S::operator_rem(LvalueRef::bind(&raw const a), LvalueRef::bind(&b),)).v) == (1)));
     assert!((((S::operator_pos_6(LvalueRef::bind(&raw const a),)).v) == (7)));
     assert!((((S::operator_neg_7(LvalueRef::bind(&raw const a),)).v) == (-7_i32)));
     assert!((((*((S::operator_inc_8(LvalueRef::bind(&raw mut a),)).as_ptr() as *mut S)).v) == (8)));

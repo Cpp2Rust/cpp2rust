@@ -550,20 +550,20 @@ unsafe fn main_0() -> i32 {
     let mut e3: Eq = Eq { a: 1, b: 3 };
     assert!(Eq::operator_eq(
         LvalueRef::bind(&raw const e1),
-        LvalueRef::bind(&e2,)
+        LvalueRef::bind(&e2),
     ));
-    assert!(!(Eq::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e3,))));
+    assert!(!(Eq::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e3),)));
     let mut c1: Cmp = Cmp { a: 1, b: 2 };
     let mut c2: Cmp = Cmp { a: 1, b: 3 };
     let mut c3: Cmp = Cmp { a: 2, b: 0 };
     let mut c4: Cmp = Cmp { a: 1, b: 9 };
     assert!(libcc2rs::is_lt(Cmp::operator_cmp(
         LvalueRef::bind(&raw const c1),
-        LvalueRef::bind(&c2,)
+        LvalueRef::bind(&c2),
     )));
     assert!(libcc2rs::is_gt(Cmp::operator_cmp(
         LvalueRef::bind(&raw const c3),
-        LvalueRef::bind(&c4,)
+        LvalueRef::bind(&c4),
     )));
     assert!(
         ({
@@ -584,7 +584,7 @@ unsafe fn main_0() -> i32 {
     let mut b2: Both = Both { a: 2 };
     assert!(libcc2rs::is_lt(Both::operator_cmp(
         LvalueRef::bind(&raw const b1),
-        LvalueRef::bind(&b2,)
+        LvalueRef::bind(&b2),
     )));
     assert!(
         ({
@@ -596,7 +596,7 @@ unsafe fn main_0() -> i32 {
     let mut o2: OrdOnly = OrdOnly { a: 2 };
     assert!(libcc2rs::is_lt(OrdOnly::operator_cmp(
         LvalueRef::bind(&raw const o1),
-        LvalueRef::bind(&o2,)
+        LvalueRef::bind(&o2),
     )));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
@@ -621,11 +621,11 @@ unsafe fn main_0() -> i32 {
     };
     assert!(libcc2rs::is_lt(Outer::operator_cmp(
         LvalueRef::bind(&raw const x1),
-        LvalueRef::bind(&x2,)
+        LvalueRef::bind(&x2),
     )));
     assert!(Outer::operator_eq(
         LvalueRef::bind(&raw const x1),
-        LvalueRef::bind(&x3,)
+        LvalueRef::bind(&x3),
     ));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
@@ -640,17 +640,17 @@ unsafe fn main_0() -> i32 {
     let mut s2: Secondary = Secondary { a: 2 };
     assert!(Secondary::operator_ne(
         LvalueRef::bind(&raw const s1),
-        LvalueRef::bind(&s2,)
+        LvalueRef::bind(&s2),
     ));
     assert!(Secondary::operator_lt(
         LvalueRef::bind(&raw const s1),
-        LvalueRef::bind(&s2,)
+        LvalueRef::bind(&s2),
     ));
     assert!(Secondary::operator_ge(
         LvalueRef::bind(&raw const s2),
-        LvalueRef::bind(&s1,)
+        LvalueRef::bind(&s1),
     ));
-    assert!(!(Secondary::operator_lt(LvalueRef::bind(&raw const s2), LvalueRef::bind(&s1,))));
+    assert!(!(Secondary::operator_lt(LvalueRef::bind(&raw const s2), LvalueRef::bind(&s1),)));
     let mut arr: [i32; 2] = [0, 0];
     let mut p1: PtrMember = PtrMember {
         p: arr.as_mut_ptr(),
@@ -663,11 +663,11 @@ unsafe fn main_0() -> i32 {
     };
     assert!(libcc2rs::is_lt(PtrMember::operator_cmp(
         LvalueRef::bind(&raw const p1),
-        LvalueRef::bind(&p2,)
+        LvalueRef::bind(&p2),
     )));
     assert!(PtrMember::operator_eq(
         LvalueRef::bind(&raw const p1),
-        LvalueRef::bind(&p3,)
+        LvalueRef::bind(&p3),
     ));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(

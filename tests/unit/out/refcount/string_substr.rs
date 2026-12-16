@@ -15,13 +15,16 @@ pub struct Text {
     #[byte_size(8)]
     pub value: Ptr<Vec<i8>>,
 }
-pub fn receiver_0(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
+pub fn receiver_0(s: LvalueRef<Vec<i8>>, calls: LvalueRef<i32>) -> LvalueRef<Vec<i8>> {
+    let s = s.as_pointer();
+    let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    return (s).clone();
+    return LvalueRef::bind((s).clone());
 }
-pub fn temporary_1(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
+pub fn temporary_1(__return: Ptr<Vec<i8>>, calls: LvalueRef<i32>) {
+    let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -46,9 +49,16 @@ fn main_0() -> i32 {
         std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let out: Value<Vec<i8>> = Rc::new(RefCell::new(
-        match (({ receiver_0(s.as_pointer(), calls.as_pointer()) }), {
-            ((*calls.borrow()) as usize)
-        }) {
+        match (
+            ({
+                receiver_0(
+                    LvalueRef::bind(s.as_pointer()),
+                    LvalueRef::bind(calls.as_pointer()),
+                )
+            })
+            .as_pointer(),
+            { ((*calls.borrow()) as usize) },
+        ) {
             (__tmp_0, mut __tmp_1) => __tmp_0.with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
                     [__tmp_1..::std::cmp::min(__tmp_1 + 2_usize, __s.len().saturating_sub(1))]
@@ -67,7 +77,7 @@ fn main_0() -> i32 {
         {
             (*out.borrow_mut()) = temporary!(
                 __tmp_2,
-                ({ temporary_1(__tmp_2.as_pointer(), calls.as_pointer(),) })
+                ({ temporary_1(__tmp_2.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
             )
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s

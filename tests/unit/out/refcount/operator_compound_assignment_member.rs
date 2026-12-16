@@ -206,61 +206,53 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 6_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 4_u32 }));
-    (S::operator_add_assign(
+    S::operator_add_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 10_u32));
-    (S::operator_sub_assign(
+    S::operator_sub_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 6_u32));
-    (S::operator_mul_assign(
+    S::operator_mul_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 24_u32));
-    (S::operator_div_assign(
+    S::operator_div_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 6_u32));
-    (S::operator_rem_assign(
+    S::operator_rem_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 2_u32));
-    (S::operator_bitor_assign(
+    S::operator_bitor_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 6_u32));
-    (S::operator_bitand_assign(
+    S::operator_bitand_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 4_u32));
-    (S::operator_bitxor_assign(
+    S::operator_bitxor_assign(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 0_u32));
-    (S::operator_assign_1(LvalueRef::bind(a.as_pointer()), 3_u32)).as_pointer();
+    S::operator_assign_1(LvalueRef::bind(a.as_pointer()), 3_u32);
     assert!(({ (*a.borrow()).v } == 3_u32));
-    (S::operator_shl_assign(LvalueRef::bind(a.as_pointer()), 2)).as_pointer();
+    S::operator_shl_assign(LvalueRef::bind(a.as_pointer()), 2);
     assert!(({ (*a.borrow()).v } == 12_u32));
-    (S::operator_shr_assign(LvalueRef::bind(a.as_pointer()), 1)).as_pointer();
+    S::operator_shr_assign(LvalueRef::bind(a.as_pointer()), 1);
     assert!(({ (*a.borrow()).v } == 6_u32));
-    (S::operator_add_assign(
+    S::operator_add_assign(
         LvalueRef::bind(
             (({
                 S::operator_add_assign(
@@ -271,8 +263,7 @@ fn main_0() -> i32 {
             .as_pointer()),
         ),
         LvalueRef::bind(b.as_pointer()),
-    ))
-    .as_pointer();
+    );
     assert!(({ (*a.borrow()).v } == 14_u32));
     let mut c: S = S { v: 0_u32 };
     c = (*({ S::operator_assign_1(LvalueRef::bind(a.as_pointer()), 1_u32) })

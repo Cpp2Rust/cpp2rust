@@ -84,7 +84,23 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%d\n" , ( { two_1 ( LvalueRef ::bind ( ( match temporary!(__tmp_1, ( { make_0 ( __tmp_1.as_pointer() , ) } ) ) { __tmp_0 => field_ptr!(__tmp_0, values) } ) , ) LvalueRef ::bind ( ( match temporary!(__tmp_3, ( { make_0 ( __tmp_3.as_pointer() , ) } ) ) { __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner) , values) } ) , ) ) } ) )
+        printf!(
+            b"%d\n",
+            ({
+                two_1(
+                    LvalueRef::bind(
+                        (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
+                            __tmp_0 => field_ptr!(__tmp_0, values),
+                        }),
+                    ),
+                    LvalueRef::bind(
+                        (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
+                            __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
+                        }),
+                    ),
+                )
+            })
+        )
     };
     return 0;
 }

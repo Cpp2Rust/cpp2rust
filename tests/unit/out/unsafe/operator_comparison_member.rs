@@ -88,29 +88,29 @@ unsafe fn main_0() -> i32 {
     let mut c: S = S { v: 1 };
     assert!(S::operator_eq(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&c,)
+        LvalueRef::bind(&c),
     ));
     assert!(S::operator_ne(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&b,)
+        LvalueRef::bind(&b),
     ));
     assert!(S::operator_lt_3(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&b,)
+        LvalueRef::bind(&b),
     ));
     assert!(S::operator_gt(
         LvalueRef::bind(&raw const b),
-        LvalueRef::bind(&a,)
+        LvalueRef::bind(&a),
     ));
     assert!(S::operator_le(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&c,)
+        LvalueRef::bind(&c),
     ));
     assert!(S::operator_ge(
         LvalueRef::bind(&raw const a),
-        LvalueRef::bind(&c,)
+        LvalueRef::bind(&c),
     ));
-    assert!(!(S::operator_lt_3(LvalueRef::bind(&raw const b), LvalueRef::bind(&a,))));
+    assert!(!(S::operator_lt_3(LvalueRef::bind(&raw const b), LvalueRef::bind(&a),)));
     assert!(S::operator_lt_7(LvalueRef::bind(&raw const a), 5,));
     return 0;
 }

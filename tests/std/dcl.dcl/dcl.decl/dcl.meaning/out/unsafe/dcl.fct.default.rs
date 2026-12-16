@@ -306,12 +306,24 @@ pub unsafe fn test_20() {
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
-        assert!(( { temporary!(__tmp_2 = 1 ); temporary!(__tmp_3 = 0 ); descending_19 ( LvalueRef ::bind ( & mut __tmp_2 , ) LvalueRef ::bind ( & mut __tmp_3 , ) ) } ) )
+        assert!(
+            ({
+                temporary!(__tmp_2 = 1);
+                temporary!(__tmp_3 = 0);
+                descending_19(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
+            })
+        )
     };
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        assert!(! ( ( { temporary!(__tmp_4 = - 1_i32 ); temporary!(__tmp_5 = 0 ); descending_19 ( LvalueRef ::bind ( & mut __tmp_4 , ) LvalueRef ::bind ( & mut __tmp_5 , ) ) } ) ) )
+        assert!(
+            !({
+                temporary!(__tmp_4 = -1_i32);
+                temporary!(__tmp_5 = 0);
+                descending_19(LvalueRef::bind(&mut __tmp_4), LvalueRef::bind(&mut __tmp_5))
+            })
+        )
     };
 }
 pub fn main() {

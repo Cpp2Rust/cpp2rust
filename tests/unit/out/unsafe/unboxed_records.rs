@@ -98,12 +98,12 @@ unsafe fn main_0() -> i32 {
     cookie.in_ = (in_.as_mut_ptr()).cast_const();
     cookie.inner.a = 1;
     cookie.inner.b = 3;
-    assert!(((consume_3(LvalueRef::bind(&cookie,))) == (23)));
+    assert!(((consume_3(LvalueRef::bind(&cookie),)) == (23)));
     assert!(
         (((data[(0) as usize]) == (22)) && ((data[(1) as usize]) == (22)))
             && ((data[(3) as usize]) == (8))
     );
-    assert!(((get_1(LvalueRef::bind(&cookie,))) == (2)));
+    assert!(((get_1(LvalueRef::bind(&cookie),)) == (2)));
     let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = ((local.a) * (2));

@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*__decomp_3).a) == (12)));
     assert!((*__decomp_3).b);
     assert!((((*__decomp_3).c) == (30)));
-    assert!(((sum_0(LvalueRef::bind(&t,))) == (43)));
+    assert!(((sum_0(LvalueRef::bind(&t),)) == (43)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

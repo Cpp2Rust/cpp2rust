@@ -154,7 +154,7 @@ fn main_0() -> i32 {
     assert!((({ forward_pack_4() }) == 0));
     object!(a, Tracked::constructor_1(1));
     assert!(
-        (({ forward_pack_5(LvalueRef::bind(a.as_pointer(),)) })
+        (({ forward_pack_5(LvalueRef::bind(a.as_pointer()),) })
             == (Overload_kLvalueOverload as i32))
     );
     assert!(({ (*a.borrow()).v } == 1));
@@ -171,12 +171,33 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( ( { temporary!(__tmp_1, Tracked::constructor_1(__tmp_1.as_pointer(), 4 ) ); temporary!(__tmp_2 = Rc::new(RefCell::new(5 ))); forward_pack_7 ( LvalueRef ::bind ( a .as_pointer() , ) RvalueRef ::bind ( __tmp_1.as_pointer() , ) LvalueRef ::bind ( i .as_pointer() , ) RvalueRef ::bind ( __tmp_2.as_pointer() , ) ) } ) == 1234 ) )
+        assert!(
+            (({
+                temporary!(__tmp_1, Tracked::constructor_1(__tmp_1.as_pointer(), 4));
+                temporary!(__tmp_2 = Rc::new(RefCell::new(5)));
+                forward_pack_7(
+                    LvalueRef::bind(a.as_pointer()),
+                    RvalueRef::bind(__tmp_1.as_pointer()),
+                    LvalueRef::bind(i.as_pointer()),
+                    RvalueRef::bind(__tmp_2.as_pointer()),
+                )
+            }) == 1234)
+        )
     };
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, (Pair ), |p| { temporary!(__tmp_3: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_3, Tracked::constructor_1(__tmp_3.as_pointer(), 7 ) ); forward_pack_into_ctor_8 ( p.clone() , LvalueRef ::bind ( lhs .as_pointer() , ) RvalueRef ::bind ( __tmp_3.as_pointer() , ) ) } )  });
+    object!(p, (Pair), |p| {
+        temporary!(__tmp_3: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(__tmp_3, Tracked::constructor_1(__tmp_3.as_pointer(), 7));
+            forward_pack_into_ctor_8(
+                p.clone(),
+                LvalueRef::bind(lhs.as_pointer()),
+                RvalueRef::bind(__tmp_3.as_pointer()),
+            )
+        })
+    });
     assert!(({ (*p.borrow()).a.v } == 6));
     assert!(({ (*p.borrow()).a.copies } == 1));
     assert!(({ (*p.borrow()).b.v } == 7));

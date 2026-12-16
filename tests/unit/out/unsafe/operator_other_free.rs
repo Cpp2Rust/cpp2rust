@@ -14,7 +14,15 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-operators!( S , comma = |__lhs, __rhs| -> S { ( { let _a: *const S  = __lhs ; operator_comma_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( __rhs , ) ) } ) } , );
+operators!(
+    S,
+    comma = |__lhs, __rhs| -> S {
+        ({
+            let _a: *const S = __lhs;
+            operator_comma_0(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
+        })
+    },
+);
 pub unsafe fn operator_comma_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = (a.as_ptr() as *const S);
     let b = (b.as_ptr() as *const S);
@@ -37,10 +45,28 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 3 };
     let mut t: S = S { v: 4 };
-    assert!(( ( ( ( { let _a: *const S  = & s ; operator_comma_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & t , ) ) } ) ) . v ) == ( 34 ) ) );
+    assert!(
+        ((({
+            let _a: *const S = &s;
+            operator_comma_0(LvalueRef::bind(_a), LvalueRef::bind(&t))
+        })
+        .v) == (34))
+    );
     {
         temporary!(__tmp_0: S = ZeroInitialization::zero_init());
-        assert!(( ( ( ( { temporary!(__tmp_0 = ( { let _a: *const S  = & s ; operator_comma_0 ( LvalueRef ::bind ( _a , ) LvalueRef ::bind ( & t , ) ) } ) ); let _b: *const S  = & s ; operator_comma_0 ( LvalueRef ::bind ( & mut __tmp_0 , ) LvalueRef ::bind ( _b , ) ) } ) ) . v ) == ( 343 ) ) )
+        assert!(
+            ((({
+                temporary!(
+                    __tmp_0 = ({
+                        let _a: *const S = &s;
+                        operator_comma_0(LvalueRef::bind(_a), LvalueRef::bind(&t))
+                    })
+                );
+                let _b: *const S = &s;
+                operator_comma_0(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(_b))
+            })
+            .v) == (343))
+        )
     };
     assert!(((operator_literal__k_1(2_u64,)) == (2000_i64)));
     assert!(((operator_literal__half_2(3_f64,)) == (1.5_f64)));

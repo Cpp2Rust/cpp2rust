@@ -40,10 +40,10 @@ pub unsafe fn test_5() {
     let read_only: i32 = 0;
     let mut unstable: i32 = 0;
     let read_only_unstable: i32 = 0;
-    assert!(((which_1(LvalueRef::bind(&mut plain,))) == (1)));
-    assert!(((which_2(LvalueRef::bind(&read_only,))) == (2)));
-    assert!(((which_3(LvalueRef::bind(&mut unstable,))) == (3)));
-    assert!(((which_4(LvalueRef::bind(&read_only_unstable,))) == (4)));
+    assert!(((which_1(LvalueRef::bind(&mut plain),)) == (1)));
+    assert!(((which_2(LvalueRef::bind(&read_only),)) == (2)));
+    assert!(((which_3(LvalueRef::bind(&mut unstable),)) == (3)));
+    assert!(((which_4(LvalueRef::bind(&read_only_unstable),)) == (4)));
 }
 pub fn main() {
     unsafe {
