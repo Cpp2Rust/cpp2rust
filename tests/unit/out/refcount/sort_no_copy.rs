@@ -39,18 +39,20 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+    fn copy_assign(this: LvalueRef<Tracked>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
+    fn move_assign(this: LvalueRef<Tracked>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 operators!( Tracked , is_less = |__lhs, __rhs| { ( { operator_lt_1 ( LvalueRef ::bind ( (__lhs ).clone() , ) LvalueRef ::bind ( (__rhs ).clone() , ) ) } ) } , );
@@ -721,7 +723,7 @@ fn main_0() -> i32 {
                                 .bind_lvalue_const(),
                         ) {
                             CopyAssignable::copy_assign(
-                                __best.as_pointer(),
+                                __best.as_pointer().bind_lvalue(),
                                 __it.as_pointer().bind_lvalue_const(),
                             );
                         }

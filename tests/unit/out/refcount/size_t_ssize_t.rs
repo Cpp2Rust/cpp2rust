@@ -436,8 +436,11 @@ pub fn size_t_in_rules_3() {
                 Rc::new(RefCell::new(({ ((*k.borrow()) as u64) }))),
             )
         };
-        let (__it, __inserted) =
-            Map::emplace(m2.as_pointer(), &__tmp_23.0.as_pointer(), || __tmp_23);
+        let (__it, __inserted) = Map::emplace(
+            (m2.as_pointer()).bind_lvalue().as_pointer(),
+            &__tmp_23.0.as_pointer(),
+            || __tmp_23,
+        );
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),

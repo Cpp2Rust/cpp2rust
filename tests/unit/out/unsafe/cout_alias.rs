@@ -28,9 +28,9 @@ unsafe fn main_0() -> i32 {
     };
     write!((*os2), "hello\n",);
     let is: *mut std::fs::File = &mut (*libcc2rs::cin_unsafe());
-    assert!(((libcc2rs::istream_get(&mut *(is as *mut ::std::fs::File))) == (-1_i32)));
+    assert!(((libcc2rs::istream_get(&mut *(is).bind_lvalue().as_ptr())) == (-1_i32)));
     let mut is_ptr: *mut std::fs::File = (&raw mut (*libcc2rs::cin_unsafe()) as *mut std::fs::File);
-    assert!(((libcc2rs::istream_get(&mut *(is_ptr as *mut ::std::fs::File))) == (-1_i32)));
+    assert!(((libcc2rs::istream_get(&mut *(is_ptr).bind_lvalue().as_ptr())) == (-1_i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

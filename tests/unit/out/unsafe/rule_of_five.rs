@@ -75,10 +75,14 @@ impl Destructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Buffer>>) -> *mut Buffer {
+    unsafe fn copy_assign(
+        this: LvalueRef<Buffer>,
+        o: LvalueRef<Const<Buffer>>,
+    ) -> LvalueRef<Buffer> {
+        let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *const Buffer);
         if (((this).cast_const()) == (o)) {
-            return &mut (*this);
+            return LvalueRef::bind(&mut (*this));
         }
         (*this).size = (*o).size;
         {
@@ -91,14 +95,15 @@ impl CopyAssignable for Buffer {
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for Buffer {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Buffer>) -> *mut Buffer {
+    unsafe fn move_assign(this: LvalueRef<Buffer>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
+        let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *mut Buffer);
         if ((this) == (o)) {
-            return &mut (*this);
+            return LvalueRef::bind(&mut (*this));
         }
         (*this).size = (*o).size;
         {
@@ -113,7 +118,7 @@ impl MoveAssignable for Buffer {
         }
         (*o).size = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {
@@ -149,20 +154,21 @@ unsafe fn main_0() -> i32 {
         assert!(
             ((d.size) == (2)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (2))
         );
-        assign!(d = b);
+        ((assign!(d = b)).as_ptr() as *mut Buffer);
         assert!(
             (((d.size) == (4)) && ((d.data[(0) as usize]) == (100)))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
         );
-        assign!(d = RvalueRef(c));
+        ((assign!(d = RvalueRef(c))).as_ptr() as *mut Buffer);
         assert!(
             (((d.data[(0) as usize]) == (0)) && ((c.size) == (0)))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
         );
-        ({
+        (({
             let _o: *mut Buffer = &mut d;
             assign!(d = RvalueRef(*_o))
-        });
+        })
+        .as_ptr() as *mut Buffer);
         assert!(
             ((d.size) == (4)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
         );

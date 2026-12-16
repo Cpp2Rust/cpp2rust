@@ -27,14 +27,15 @@ impl MoveOnly {
     }
 }
 impl MoveAssignable for MoveOnly {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<MoveOnly>) -> Ptr<MoveOnly> {
+    fn move_assign(this: LvalueRef<MoveOnly>, o: RvalueRef<MoveOnly>) -> LvalueRef<MoveOnly> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
-            return (this).clone();
+            return LvalueRef::bind((this).clone());
         }
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
@@ -85,7 +86,7 @@ fn main_0() -> i32 {
     object!(a, MoveOnly::constructor_1(1));
     object!(b, MoveOnly::constructor_1(2));
     object!(c, MoveOnly::constructor_1(3));
-    assign!(a = RvalueRef(b));
+    (assign!(a = RvalueRef(b))).as_pointer();
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     {
@@ -94,8 +95,9 @@ fn main_0() -> i32 {
             temporary!(__tmp_0, MoveOnly::constructor_1(__tmp_0.as_pointer(), 3));
             assign!(b = RvalueRef(__tmp_0))
         })
+        .as_pointer()
     };
-    assign!(c = RvalueRef(*assign!(a = RvalueRef(b))));
+    (assign!(c = RvalueRef(*(assign!(a = RvalueRef(b))).as_pointer()))).as_pointer();
     assert!(
         (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
@@ -105,6 +107,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_1, MoveOnly::constructor_1(__tmp_1.as_pointer(), 5));
             assign!(a = RvalueRef(__tmp_1))
         })
+        .as_pointer()
     };
     assert!(({ (*a.borrow()).v } == 5));
     {
@@ -113,9 +116,10 @@ fn main_0() -> i32 {
             temporary!(__tmp_2, ({ make_0(__tmp_2.as_pointer(), 6,) }));
             assign!(a = RvalueRef(__tmp_2))
         })
+        .as_pointer()
     };
     assert!(({ (*a.borrow()).v } == 6));
-    assign!(a = RvalueRef(a));
+    (assign!(a = RvalueRef(a))).as_pointer();
     assert!(({ (*a.borrow()).v } == 6));
     object!(vec_, (CxxVector<MoveOnly>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
@@ -128,7 +132,8 @@ fn main_0() -> i32 {
         )
     };
     object!(d, MoveOnly::constructor_1(8));
-    assign!(*CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize) = RvalueRef(d));
+    (assign!(*CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize) = RvalueRef(d)))
+        .as_pointer();
     assert!(
         (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 8)
     );

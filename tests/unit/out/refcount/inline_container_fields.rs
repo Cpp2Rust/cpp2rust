@@ -190,20 +190,22 @@ impl Counted {
     }
 }
 impl CopyAssignable for Counted {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
+    fn copy_assign(this: LvalueRef<Counted>, o: LvalueRef<Const<Counted>>) -> LvalueRef<Counted> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for Counted {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Counted>) -> Ptr<Counted> {
+    fn move_assign(this: LvalueRef<Counted>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl Default for Counted {
@@ -469,7 +471,7 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((field_ptr!(assigned.clone(), elems)));
         DefaultConstructible::default_constructor((field_ptr!(assigned.clone(), rows)));
     });
-    assign!(assigned = RvalueRef(moved));
+    (assign!(assigned = RvalueRef(moved))).as_pointer();
     assert!(
         ({
             ((*assigned.borrow()).grid[(0) as usize][(0) as usize] == 100)

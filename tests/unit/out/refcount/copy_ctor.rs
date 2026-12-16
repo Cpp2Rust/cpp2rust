@@ -212,12 +212,13 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+    fn copy_assign(this: LvalueRef<Tracked>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl Default for Tracked {
@@ -377,7 +378,7 @@ fn main_0() -> i32 {
     assert!(({ (*n2.borrow()).mark } == 10));
     let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t2, Tracked::constructor_2(LvalueRef::bind(t1.as_pointer())));
-    assign!(t2 = t1);
+    (assign!(t2 = t1)).as_pointer();
     assert!(({ (*t1.borrow()).copied_from } == 2));
     let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t3, Tracked::constructor_2(LvalueRef::bind(ct.as_pointer())));

@@ -27,11 +27,12 @@ impl NoCopy {
     }
 }
 impl MoveAssignable for NoCopy {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<NoCopy>) -> Ptr<NoCopy> {
+    fn move_assign(this: LvalueRef<NoCopy>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
@@ -53,11 +54,15 @@ impl PrivateCopy {
     }
 }
 impl MoveAssignable for PrivateCopy {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<PrivateCopy>) -> Ptr<PrivateCopy> {
+    fn move_assign(
+        this: LvalueRef<PrivateCopy>,
+        o: RvalueRef<PrivateCopy>,
+    ) -> LvalueRef<PrivateCopy> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl Default for PrivateCopy {
@@ -127,7 +132,7 @@ fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
     object!(b, NoCopy::constructor_3(RvalueRef::bind(a.as_pointer())));
     assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
-    assign!(a = RvalueRef(b));
+    (assign!(a = RvalueRef(b))).as_pointer();
     assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
@@ -138,7 +143,7 @@ fn main_0() -> i32 {
         PrivateCopy::constructor_3(RvalueRef::bind(p.as_pointer()))
     );
     assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
-    assign!(p = RvalueRef(q));
+    (assign!(p = RvalueRef(q))).as_pointer();
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::default()));
     (*im.borrow_mut()).v = 4;
@@ -170,7 +175,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }

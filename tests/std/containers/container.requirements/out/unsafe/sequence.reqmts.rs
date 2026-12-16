@@ -493,12 +493,13 @@ impl p67_assign_fill_Element {
 }
 impl CopyAssignable for p67_assign_fill_Element {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<p67_assign_fill_Element>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
-    ) -> *mut p67_assign_fill_Element {
+    ) -> LvalueRef<p67_assign_fill_Element> {
+        let this = (this.as_ptr() as *mut p67_assign_fill_Element);
         let other = (other.as_ptr() as *const p67_assign_fill_Element);
         (*this).value = (*other).value;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn test_5() {

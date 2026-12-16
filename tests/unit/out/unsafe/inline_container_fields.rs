@@ -147,20 +147,25 @@ impl Counted {
     }
 }
 impl CopyAssignable for Counted {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Counted>>) -> *mut Counted {
+    unsafe fn copy_assign(
+        this: LvalueRef<Counted>,
+        o: LvalueRef<Const<Counted>>,
+    ) -> LvalueRef<Counted> {
+        let this = (this.as_ptr() as *mut Counted);
         let o = (o.as_ptr() as *const Counted);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for Counted {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Counted>) -> *mut Counted {
+    unsafe fn move_assign(this: LvalueRef<Counted>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
+        let this = (this.as_ptr() as *mut Counted);
         let o = (o.as_ptr() as *mut Counted);
         (*this).v = (*o).v;
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for Counted {
@@ -324,7 +329,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((&raw mut (*assigned).elems));
         DefaultConstructible::default_constructor((&raw mut (*assigned).rows));
     });
-    assign!(assigned = RvalueRef(moved));
+    ((assign!(assigned = RvalueRef(moved))).as_ptr() as *mut State);
     assert!(
         ((assigned.grid[(0) as usize][(0) as usize]) == (100))
             && ((assigned.grid[(1) as usize][(1) as usize]) == (4))

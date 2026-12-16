@@ -83,7 +83,7 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     ));
     assert!(CxxVector::empty((&mut a.v).bind_lvalue_const()));
     object!(c, S::constructor_1(1));
-    assign!(c = RvalueRef(b));
+    ((assign!(c = RvalueRef(b))).as_ptr() as *mut S);
     assert!(CxxVector::empty((&mut b.v).bind_lvalue_const()));
     object!(t, (T), |t| {
         Constructor::constructor(
@@ -99,7 +99,7 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         RvalueRef::bind(&mut t)
     ));
     object!(w, T::constructor_1());
-    assign!(w = RvalueRef(u));
+    ((assign!(w = RvalueRef(u))).as_ptr() as *mut T);
     assert!(
         (((T::size(LvalueRef::bind(&raw const t),)) == (0))
             && ((T::size(LvalueRef::bind(&raw const u),)) == (0)))

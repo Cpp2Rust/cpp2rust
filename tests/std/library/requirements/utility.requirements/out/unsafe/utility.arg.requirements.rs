@@ -831,7 +831,7 @@ pub unsafe fn test_3() {
                                     .bind_lvalue_const(),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_38),
+                                    (&raw mut __tmp_38).bind_lvalue(),
                                     __it.bind_lvalue_const(),
                                 );
                             }
@@ -1389,7 +1389,7 @@ pub unsafe fn test_6() {
                                     .bind_lvalue_const(),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_57),
+                                    (&raw mut __tmp_57).bind_lvalue(),
                                     __it.bind_lvalue_const(),
                                 );
                             }

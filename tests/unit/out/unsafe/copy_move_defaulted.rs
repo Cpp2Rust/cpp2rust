@@ -86,13 +86,14 @@ impl DefaultCopyUserMove {
 }
 impl MoveAssignable for DefaultCopyUserMove {
     unsafe fn move_assign(
-        this: *mut Self,
+        this: LvalueRef<DefaultCopyUserMove>,
         o: RvalueRef<DefaultCopyUserMove>,
-    ) -> *mut DefaultCopyUserMove {
+    ) -> LvalueRef<DefaultCopyUserMove> {
+        let this = (this.as_ptr() as *mut DefaultCopyUserMove);
         let o = (o.as_ptr() as *mut DefaultCopyUserMove);
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -117,12 +118,13 @@ impl UserCopyDefaultMove {
 }
 impl CopyAssignable for UserCopyDefaultMove {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<UserCopyDefaultMove>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
-    ) -> *mut UserCopyDefaultMove {
+    ) -> LvalueRef<UserCopyDefaultMove> {
+        let this = (this.as_ptr() as *mut UserCopyDefaultMove);
         let o = (o.as_ptr() as *const UserCopyDefaultMove);
         (*this).v = (((*o).v) + (100));
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -227,17 +229,25 @@ impl SeesThis {
     }
 }
 impl CopyAssignable for SeesThis {
-    unsafe fn copy_assign(this: *mut Self, _a0: LvalueRef<Const<SeesThis>>) -> *mut SeesThis {
+    unsafe fn copy_assign(
+        this: LvalueRef<SeesThis>,
+        _a0: LvalueRef<Const<SeesThis>>,
+    ) -> LvalueRef<SeesThis> {
+        let this = (this.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *const SeesThis);
         (*this).self_ = this;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for SeesThis {
-    unsafe fn move_assign(this: *mut Self, _a0: RvalueRef<SeesThis>) -> *mut SeesThis {
+    unsafe fn move_assign(
+        this: LvalueRef<SeesThis>,
+        _a0: RvalueRef<SeesThis>,
+    ) -> LvalueRef<SeesThis> {
+        let this = (this.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *mut SeesThis);
         (*this).self_ = this;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for SeesThis {
@@ -283,11 +293,15 @@ impl Counted_int_ {
     }
 }
 impl MoveAssignable for Counted_int_ {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Counted_int_>) -> *mut Counted_int_ {
+    unsafe fn move_assign(
+        this: LvalueRef<Counted_int_>,
+        o: RvalueRef<Counted_int_>,
+    ) -> LvalueRef<Counted_int_> {
+        let this = (this.as_ptr() as *mut Counted_int_);
         let o = (o.as_ptr() as *mut Counted_int_);
         (*this).v = (*o).v;
         (*this).moves = (((*o).moves) + (1));
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for Counted_int_ {
@@ -342,17 +356,22 @@ impl CtorSeesThis {
 }
 impl CopyAssignable for CtorSeesThis {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<CtorSeesThis>,
         _a0: LvalueRef<Const<CtorSeesThis>>,
-    ) -> *mut CtorSeesThis {
+    ) -> LvalueRef<CtorSeesThis> {
+        let this = (this.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for CtorSeesThis {
-    unsafe fn move_assign(this: *mut Self, _a0: RvalueRef<CtorSeesThis>) -> *mut CtorSeesThis {
+    unsafe fn move_assign(
+        this: LvalueRef<CtorSeesThis>,
+        _a0: RvalueRef<CtorSeesThis>,
+    ) -> LvalueRef<CtorSeesThis> {
+        let this = (this.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -438,44 +457,44 @@ impl OutOfLineAssign {
 }
 impl CopyAssignable for OutOfLineAssign {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<OutOfLineAssign>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
-    ) -> *mut OutOfLineAssign {
+    ) -> LvalueRef<OutOfLineAssign> {
+        let this = (this.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *const OutOfLineAssign);
-        ({
+        (({
             let _arg0: *const SeesThis = &(*_a0).s;
             assign!((*this).s = *_arg0)
-        });
+        })
+        .as_ptr() as *mut SeesThis);
         (*this).v = (*_a0).v;
-        {
-            CopyAssignable::copy_assign(
-                (&mut (*this).w).bind_lvalue().as_ptr(),
-                (&(*_a0).w).bind_lvalue_const(),
-            );
-            &mut *(&mut (*this).w).bind_lvalue().as_ptr()
-        };
-        return &mut (*this);
+        &mut *CopyAssignable::copy_assign(
+            (&mut (*this).w).bind_lvalue(),
+            (&(*_a0).w).bind_lvalue_const(),
+        )
+        .as_ptr();
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for OutOfLineAssign {
     unsafe fn move_assign(
-        this: *mut Self,
+        this: LvalueRef<OutOfLineAssign>,
         _a0: RvalueRef<OutOfLineAssign>,
-    ) -> *mut OutOfLineAssign {
+    ) -> LvalueRef<OutOfLineAssign> {
+        let this = (this.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *mut OutOfLineAssign);
-        ({
+        (({
             let _arg0: *mut SeesThis = &mut (*_a0).s;
             assign!((*this).s = RvalueRef(*_arg0))
-        });
+        })
+        .as_ptr() as *mut SeesThis);
         (*this).v = (*_a0).v;
-        {
-            MoveAssignable::move_assign(
-                (&mut (*this).w).bind_lvalue().as_ptr(),
-                (&mut (*_a0).w).bind_rvalue(),
-            );
-            &mut *(&mut (*this).w).bind_lvalue().as_ptr()
-        };
-        return &mut (*this);
+        &mut *MoveAssignable::move_assign(
+            (&mut (*this).w).bind_lvalue(),
+            (&mut (*_a0).w).bind_rvalue(),
+        )
+        .as_ptr();
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub fn main() {
@@ -495,11 +514,11 @@ unsafe fn main_0() -> i32 {
     assert!(( ( same_0 ( LvalueRef ::bind ( & b , ) LvalueRef ::bind ( & a , ) ) ) && ( same_0 ( LvalueRef ::bind ( & c , ) LvalueRef ::bind ( & a , ) ) ) ) && ( same_0 ( LvalueRef ::bind ( & d , ) LvalueRef ::bind ( & a , ) ) ) );
     object!(e, Explicit::constructor_1(2));
     object!(f, Explicit::constructor_1(3));
-    assign!(e = b);
-    assign!(f = RvalueRef(c));
+    ((assign!(e = b)).as_ptr() as *mut Explicit);
+    ((assign!(f = RvalueRef(c))).as_ptr() as *mut Explicit);
     assert!(( same_0 ( LvalueRef ::bind ( & e , ) LvalueRef ::bind ( & b , ) ) ) && ( same_0 ( LvalueRef ::bind ( & f , ) LvalueRef ::bind ( & c , ) ) ) );
     object!(g, Explicit::constructor_1(4));
-    assign!(g = (*assign!(e = f)));
+    ((assign!(g = (*((assign!(e = f)).as_ptr() as *mut Explicit)))).as_ptr() as *mut Explicit);
     assert!(( same_0 ( LvalueRef ::bind ( & g , ) LvalueRef ::bind ( & f , ) ) ) && ( same_0 ( LvalueRef ::bind ( & e , ) LvalueRef ::bind ( & f , ) ) ) );
     let mut i: Implicit = Implicit {
         v: 5,
@@ -541,8 +560,8 @@ unsafe fn main_0() -> i32 {
     assert!((((m1.v) == (7)) && ((m2.v) == (7))) && ((m.v) == (0)));
     object!(m3, DefaultCopyUserMove::constructor_1(1));
     object!(m4, DefaultCopyUserMove::constructor_1(1));
-    assign!(m3 = m1);
-    assign!(m4 = RvalueRef(m1));
+    ((assign!(m3 = m1)).as_ptr() as *mut DefaultCopyUserMove);
+    ((assign!(m4 = RvalueRef(m1))).as_ptr() as *mut DefaultCopyUserMove);
     assert!((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0)));
     object!(u, UserCopyDefaultMove::constructor_1(8));
     object!(u1, UserCopyDefaultMove::constructor_2(LvalueRef::bind(&u)));
@@ -552,8 +571,8 @@ unsafe fn main_0() -> i32 {
     assert!((((u1.v) == (108)) && ((u2.v) == (8))) && ((u.v) == (8)));
     object!(u3, UserCopyDefaultMove::constructor_1(1));
     object!(u4, UserCopyDefaultMove::constructor_1(1));
-    assign!(u3 = u2);
-    assign!(u4 = RvalueRef(u2));
+    ((assign!(u3 = u2)).as_ptr() as *mut UserCopyDefaultMove);
+    ((assign!(u4 = RvalueRef(u2))).as_ptr() as *mut UserCopyDefaultMove);
     assert!(((u3.v) == (108)) && ((u4.v) == (8)));
     object!(p, Buffer::constructor_1(3));
     object!(q, (Buffer), |q| {
@@ -565,7 +584,7 @@ unsafe fn main_0() -> i32 {
             && (CxxVector::empty((&mut p.data).bind_lvalue_const()))
     );
     object!(r, Buffer::constructor_1(1));
-    assign!(r = RvalueRef(q));
+    ((assign!(r = RvalueRef(q))).as_ptr() as *mut Buffer);
     assert!(
         ((((r.n) == (3)) && ((CxxVector::size((&mut r.data).bind_lvalue_const())) == (3_usize)))
             && ((r.arr[(1) as usize]) == (4)))
@@ -644,7 +663,7 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object!(o3, Owner::constructor_1());
-    assign!(o3 = RvalueRef(o2));
+    ((assign!(o3 = RvalueRef(o2))).as_ptr() as *mut Owner);
     assert!(
         ((((o3.n) == (5))
             && ((*CxxVector::element((&mut o3.data).bind_lvalue(), 0_usize)) == (5)))
@@ -684,7 +703,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(CxxVector::empty((&mut c1.data).bind_lvalue_const()));
     object!(c4, Copyable::constructor_1());
-    assign!(c4 = RvalueRef(c3));
+    ((assign!(c4 = RvalueRef(c3))).as_ptr() as *mut Copyable);
     assert!(
         ((*CxxVector::element((&mut c4.data).bind_lvalue(), 1_usize)) == (2))
             && (CxxVector::empty((&mut c3.data).bind_lvalue_const()))
@@ -715,7 +734,7 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object!(h3, Holder::constructor_1(1));
-    assign!(h3 = RvalueRef(h2));
+    ((assign!(h3 = RvalueRef(h2))).as_ptr() as *mut Holder);
     assert!(
         ((((h3.inner.x) == (4)) && ((h3.e.arr[(1) as usize]) == (5)))
             && ((*h3
@@ -732,9 +751,9 @@ unsafe fn main_0() -> i32 {
     object!(t1, HasSeesThis::constructor_1());
     object!(t2, HasSeesThis::constructor_1());
     object!(t3, HasSeesThis::constructor_1());
-    assign!(t2 = RvalueRef(t1));
+    ((assign!(t2 = RvalueRef(t1))).as_ptr() as *mut HasSeesThis);
     assert!(((t2.s.self_) == (&mut t2.s as *mut SeesThis)));
-    assign!(t3 = t2);
+    ((assign!(t3 = t2)).as_ptr() as *mut HasSeesThis);
     assert!(((t3.s.self_) == (&mut t3.s as *mut SeesThis)));
     object!(k1, HasCounted::constructor_1());
     object!(k2, (HasCounted), |k2| {
@@ -742,7 +761,7 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((k2.c.moves) == (1)));
     object!(k3, HasCounted::constructor_1());
-    assign!(k3 = RvalueRef(k2));
+    ((assign!(k3 = RvalueRef(k2))).as_ptr() as *mut HasCounted);
     assert!(((k3.c.moves) == (2)));
     {
         object!(d, CtorSeesThis::constructor_1());
@@ -761,9 +780,9 @@ unsafe fn main_0() -> i32 {
             <HasCtorSeesThis as MoveConstructible>::move_constructor(h3, RvalueRef::bind(&mut h1))
         });
         assert!(((h3.x.self_) == (&mut h3.x as *mut CtorSeesThis)));
-        assign!(h2 = RvalueRef(h3));
+        ((assign!(h2 = RvalueRef(h3))).as_ptr() as *mut HasCtorSeesThis);
         assert!(((h2.x.self_) == (&mut h2.x as *mut CtorSeesThis)));
-        assign!(h2 = h1);
+        ((assign!(h2 = h1)).as_ptr() as *mut HasCtorSeesThis);
         assert!(((h2.x.self_) == (&mut h2.x as *mut CtorSeesThis)));
         object!(i, InitsCtorSeesThis::constructor_1());
         assert!(((i.x.self_) == (&mut i.x as *mut CtorSeesThis)) && ((i.x.id) == (1)));
@@ -790,18 +809,18 @@ unsafe fn main_0() -> i32 {
         object!(a3, OutOfLineAssign::constructor_1());
         a1.v = 3;
         CxxVector::push_back_rvalue((&mut a1.w).bind_lvalue(), (&mut (4)).bind_rvalue());
-        assign!(a2 = a1);
+        ((assign!(a2 = a1)).as_ptr() as *mut OutOfLineAssign);
         assert!(
             (((a2.v) == (3)) && ((CxxVector::size((&mut a2.w).bind_lvalue_const())) == (1_usize)))
                 && ((CxxVector::size((&mut a1.w).bind_lvalue_const())) == (1_usize))
         );
         assert!(((a2.s.self_) == (&mut a2.s as *mut SeesThis)));
-        assign!(a3 = RvalueRef(a2));
+        ((assign!(a3 = RvalueRef(a2))).as_ptr() as *mut OutOfLineAssign);
         assert!(
             (((a3.v) == (3)) && ((CxxVector::size((&mut a3.w).bind_lvalue_const())) == (1_usize)))
                 && ((a3.s.self_) == (&mut a3.s as *mut SeesThis))
         );
-        let r: *mut OutOfLineAssign = &mut (*assign!(a1 = a3));
+        let r: *mut OutOfLineAssign = &mut (*((assign!(a1 = a3)).as_ptr() as *mut OutOfLineAssign));
         assert!(((r) == (&mut a1 as *mut OutOfLineAssign)));
     }
     return 0;

@@ -84,10 +84,11 @@ impl Destructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) -> Ptr<Buffer> {
+    fn copy_assign(this: LvalueRef<Buffer>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
-            return (this).clone();
+            return LvalueRef::bind((this).clone());
         }
         field!(this, size).write(o.with(|__s| __s.size));
         {
@@ -100,14 +101,15 @@ impl CopyAssignable for Buffer {
             }
         }
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for Buffer {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Buffer>) -> Ptr<Buffer> {
+    fn move_assign(this: LvalueRef<Buffer>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
-            return (this).clone();
+            return LvalueRef::bind((this).clone());
         }
         field!(this, size).write(o.with(|__s| __s.size));
         {
@@ -122,7 +124,7 @@ impl MoveAssignable for Buffer {
         }
         field!(o, size).write(0);
         (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 pub fn make_3(__return: Ptr<Buffer>, mut size: i32) {
@@ -155,18 +157,18 @@ fn main_0() -> i32 {
         );
         object!(d, (Buffer), |d| ({ make_3(d.clone(), 2,) }));
         assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));
-        assign!(d = b);
+        (assign!(d = b)).as_pointer();
         assert!(
             (({ (*d.borrow()).size } == 4)
                 && ((array_elem!(d.as_pointer(), data, 0).read()) == 100))
                 && (copies_1.with(|rc| *rc.borrow()) == 2)
         );
-        assign!(d = RvalueRef(c));
+        (assign!(d = RvalueRef(c))).as_pointer();
         assert!(
             (((array_elem!(d.as_pointer(), data, 0).read()) == 0) && ({ (*c.borrow()).size } == 0))
                 && (moves_2.with(|rc| *rc.borrow()) == 3)
         );
-        assign!(d = RvalueRef(d));
+        (assign!(d = RvalueRef(d))).as_pointer();
         assert!(({ (*d.borrow()).size } == 4) && (moves_2.with(|rc| *rc.borrow()) == 3));
     }
     assert!((alive_0.with(|rc| *rc.borrow()) == 0));

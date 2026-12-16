@@ -220,7 +220,9 @@ thread_local!(
         ) {
             (__tmp_0,) => {
                 let (__it, __inserted) = Map::emplace(
-                    global_values_7.with(|v| v.as_pointer()),
+                    (global_values_7.with(|v| v.as_pointer()))
+                        .bind_lvalue()
+                        .as_pointer(),
                     &global_key_8.with(|v| v.as_pointer()),
                     || {
                         (
@@ -264,7 +266,9 @@ thread_local!(
         {
             (__tmp_3,) => {
                 let (__it, __inserted) = Map::emplace(
-                    global_values_7.with(|v| v.as_pointer()),
+                    (global_values_7.with(|v| v.as_pointer()))
+                        .bind_lvalue()
+                        .as_pointer(),
                     &conditional_key_9.with(|v| v.as_pointer()),
                     || {
                         (
@@ -306,7 +310,9 @@ thread_local!(
         {
             (__tmp_6,) => {
                 let (__it, __inserted) = Map::emplace(
-                    global_values_7.with(|v| v.as_pointer()),
+                    (global_values_7.with(|v| v.as_pointer()))
+                        .bind_lvalue()
+                        .as_pointer(),
                     &owned_key_10.with(|v| v.as_pointer()),
                     || {
                         (
@@ -402,21 +408,25 @@ fn main_0() -> i32 {
         temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_9 = Rc::new(RefCell::new(3))),) {
             (__tmp_8,) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind(counter.as_pointer()),
-                                (__tmp_8.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind(counter.as_pointer()),
+                                    (__tmp_8.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -442,8 +452,10 @@ fn main_0() -> i32 {
             temporary!(__tmp_14 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_10, __tmp_11, __tmp_13) => {
-                let (__it, __inserted) =
-                    Map::emplace((__tmp_10).clone(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    ((__tmp_10).clone()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
@@ -457,7 +469,8 @@ fn main_0() -> i32 {
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -489,21 +502,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_18 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_15, __tmp_17) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_15).clone()),
-                                (__tmp_17.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_15).clone()),
+                                    (__tmp_17.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -532,21 +549,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_23 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_19, __tmp_22) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_19).clone()),
-                                (__tmp_22.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_19).clone()),
+                                    (__tmp_22.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -576,21 +597,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_28 = Rc::new(RefCell::new(2))),
         ) {
             (__tmp_24, __tmp_27) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_24).clone()),
-                                (__tmp_27.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_24).clone()),
+                                    (__tmp_27.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -636,21 +661,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_32 = Rc::new(RefCell::new(3))),
         ) {
             (__tmp_29, __tmp_31) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_29).clone()),
-                                (__tmp_31.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_29).clone()),
+                                    (__tmp_31.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -677,21 +706,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_37 = Rc::new(RefCell::new(3))),
         ) {
             (__tmp_33, __tmp_36) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_33).clone()),
-                                (__tmp_36.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_33).clone()),
+                                    (__tmp_36.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -717,21 +750,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_42 = Rc::new(RefCell::new(3))),
         ) {
             (__tmp_38, __tmp_41) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_38).clone()),
-                                (__tmp_41.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_38).clone()),
+                                    (__tmp_41.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -766,21 +803,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_47 = Rc::new(RefCell::new(3))),
         ) {
             (__tmp_43, __tmp_46) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_43).clone()),
-                                (__tmp_46.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_43).clone()),
+                                    (__tmp_46.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -817,21 +858,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_52 = Rc::new(RefCell::new(3))),
         ) {
             (__tmp_48, __tmp_51) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_48).clone()),
-                                (__tmp_51.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_48).clone()),
+                                    (__tmp_51.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -854,21 +899,25 @@ fn main_0() -> i32 {
             temporary!(__tmp_55 = Rc::new(RefCell::new(3))),
         ) {
             (__tmp_53, __tmp_54) => {
-                let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
-                    (
-                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                        Rc::new(RefCell::new({
-                            let __v: Value<Item> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Item::constructor_2(
-                                __v.as_pointer(),
-                                LvalueRef::bind((__tmp_53).clone()),
-                                (__tmp_54.read()),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })),
-                    )
-                });
+                let (__it, __inserted) = Map::emplace(
+                    (m.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
+                        (
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Item> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Item::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind((__tmp_53).clone()),
+                                    (__tmp_54.read()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
+                        )
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -894,13 +943,16 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_56,) => {
-                let (__it, __inserted) =
-                    Map::emplace(unsigned_map.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (unsigned_map.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new((__tmp_56.read()))),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -937,13 +989,16 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_59,) => {
-                let (__it, __inserted) =
-                    Map::emplace(unsigned_map.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (unsigned_map.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new(((__tmp_59.read()) as u32))),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -987,13 +1042,16 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_62,) => {
-                let (__it, __inserted) =
-                    Map::emplace(changed.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (changed.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new((__tmp_62.read()))),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -1033,13 +1091,16 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_64,) => {
-                let (__it, __inserted) =
-                    Map::emplace(changed.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (changed.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new((__tmp_64.read()))),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -1079,13 +1140,16 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_66,) => {
-                let (__it, __inserted) =
-                    Map::emplace(pointers.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (pointers.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new((__tmp_66.read()))),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -1155,15 +1219,18 @@ fn main_0() -> i32 {
                     },)
                     {
                         (__tmp_69,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(0), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(0),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(0).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_69.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1184,15 +1251,18 @@ fn main_0() -> i32 {
                     },)
                     {
                         (__tmp_71,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(1), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(1),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(1).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_71.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1213,15 +1283,18 @@ fn main_0() -> i32 {
                     },)
                     {
                         (__tmp_73,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(2), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(2),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(2).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_73.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1242,15 +1315,18 @@ fn main_0() -> i32 {
                     },)
                     {
                         (__tmp_75,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(3), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(3),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(3).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_75.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1270,15 +1346,18 @@ fn main_0() -> i32 {
                     },)
                     {
                         (__tmp_77,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(4), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(4),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(4).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_77.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1298,15 +1377,18 @@ fn main_0() -> i32 {
                     },)
                     {
                         (__tmp_80,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(5), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(5),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(5).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_80.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1432,7 +1514,7 @@ fn main_0() -> i32 {
                                 ) {
                                     (__tmp_83, __tmp_86) => {
                                         let (__it, __inserted) = Map::emplace(
-                                            selected.as_pointer(),
+                                            (selected.as_pointer()).bind_lvalue().as_pointer(),
                                             &keys.decay().offset(0),
                                             || {
                                                 (
@@ -1489,7 +1571,7 @@ fn main_0() -> i32 {
                                 ) {
                                     (__tmp_88, __tmp_93) => {
                                         let (__it, __inserted) = Map::emplace(
-                                            selected.as_pointer(),
+                                            (selected.as_pointer()).bind_lvalue().as_pointer(),
                                             &keys.decay().offset(1),
                                             || {
                                                 (
@@ -1546,7 +1628,7 @@ fn main_0() -> i32 {
                                 ) {
                                     (__tmp_95, __tmp_100) => {
                                         let (__it, __inserted) = Map::emplace(
-                                            selected.as_pointer(),
+                                            (selected.as_pointer()).bind_lvalue().as_pointer(),
                                             &keys.decay().offset(2),
                                             || {
                                                 (
@@ -1716,15 +1798,18 @@ fn main_0() -> i32 {
                     }),)
                     {
                         (__tmp_102,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(0), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(0),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(0).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_102.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1744,15 +1829,18 @@ fn main_0() -> i32 {
                     }),)
                     {
                         (__tmp_105,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(1), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(1),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(1).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_105.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1773,15 +1861,18 @@ fn main_0() -> i32 {
                     .offset((index.postfix_inc()) as isize),)
                     {
                         (__tmp_108,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(2), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(2),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(2).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_108.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -1844,7 +1935,7 @@ fn main_0() -> i32 {
                             if (hit != 0) {
                                 {
                                     let (__it, __inserted) = Map::emplace(
-                                        references.as_pointer(),
+                                        (references.as_pointer()).bind_lvalue().as_pointer(),
                                         &key.as_pointer(),
                                         || {
                                             (
@@ -1898,7 +1989,9 @@ fn main_0() -> i32 {
                                     {
                                         (__tmp_111,) => {
                                             let (__it, __inserted) = Map::emplace(
-                                                references.as_pointer(),
+                                                (references.as_pointer())
+                                                    .bind_lvalue()
+                                                    .as_pointer(),
                                                 &key.as_pointer(),
                                                 || {
                                                     (
@@ -1965,7 +2058,7 @@ fn main_0() -> i32 {
                                     match (temporary!(__tmp_117 = Rc::new(RefCell::new(0))),) {
                                         (__tmp_116,) => {
                                             let (__it, __inserted) = Map::emplace(
-                                                arrays.as_pointer(),
+                                                (arrays.as_pointer()).bind_lvalue().as_pointer(),
                                                 &key.as_pointer(),
                                                 || {
                                                     (
@@ -2027,7 +2120,7 @@ fn main_0() -> i32 {
                                     ) {
                                         (__tmp_118, __tmp_123) => {
                                             let (__it, __inserted) = Map::emplace(
-                                                arrays.as_pointer(),
+                                                (arrays.as_pointer()).bind_lvalue().as_pointer(),
                                                 &key.as_pointer(),
                                                 || {
                                                     (
@@ -2133,15 +2226,18 @@ fn main_0() -> i32 {
                     ),)
                     {
                         (__tmp_125,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(0), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(0),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(0).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_125.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -2173,15 +2269,18 @@ fn main_0() -> i32 {
                     ),)
                     {
                         (__tmp_127,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(1), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(1),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(1).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_127.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -2211,15 +2310,18 @@ fn main_0() -> i32 {
                     .offset((index.postfix_inc()) as isize),)
                     {
                         (__tmp_129,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(2), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(2),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(2).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_129.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -2248,15 +2350,18 @@ fn main_0() -> i32 {
                     ),)
                     {
                         (__tmp_131,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(3), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(3),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(3).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_131.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -2285,15 +2390,18 @@ fn main_0() -> i32 {
                     ),)
                     {
                         (__tmp_133,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(4), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(4),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(4).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_133.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -2327,15 +2435,18 @@ fn main_0() -> i32 {
                     ),)
                     {
                         (__tmp_135,) => {
-                            let (__it, __inserted) =
-                                Map::emplace(values.as_pointer(), &keys.decay().offset(5), || {
+                            let (__it, __inserted) = Map::emplace(
+                                (values.as_pointer()).bind_lvalue().as_pointer(),
+                                &keys.decay().offset(5),
+                                || {
                                     (
                                         Rc::new(RefCell::new(copy_constructed(
                                             keys.decay().offset(5).clone(),
                                         ))),
                                         Rc::new(RefCell::new((__tmp_135.read()))),
                                     )
-                                });
+                                },
+                            );
                             (
                                 Rc::new(RefCell::new(__it)),
                                 Rc::new(RefCell::new(__inserted)),
@@ -2392,7 +2503,7 @@ fn main_0() -> i32 {
                             if (hit != 0) {
                                 {
                                     let (__it, __inserted) = Map::emplace(
-                                        references.as_pointer(),
+                                        (references.as_pointer()).bind_lvalue().as_pointer(),
                                         &key.as_pointer(),
                                         || {
                                             (
@@ -2474,7 +2585,9 @@ fn main_0() -> i32 {
                                     {
                                         (__tmp_137,) => {
                                             let (__it, __inserted) = Map::emplace(
-                                                references.as_pointer(),
+                                                (references.as_pointer())
+                                                    .bind_lvalue()
+                                                    .as_pointer(),
                                                 &key.as_pointer(),
                                                 || {
                                                     (
@@ -2546,7 +2659,7 @@ fn main_0() -> i32 {
                                     {
                                         (__tmp_140,) => {
                                             let (__it, __inserted) = Map::emplace(
-                                                owners.as_pointer(),
+                                                (owners.as_pointer()).bind_lvalue().as_pointer(),
                                                 &key.as_pointer(),
                                                 || {
                                                     (
@@ -2628,8 +2741,10 @@ fn main_0() -> i32 {
             temporary!(__tmp_145 = Rc::new(RefCell::new(7))),
         ) {
             (__tmp_142, __tmp_144) => {
-                let (__it, __inserted) =
-                    Map::emplace(move_only.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (move_only.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new((
@@ -2640,7 +2755,8 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(cpp_move!(__tmp_144))),
                             ))),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -2668,8 +2784,10 @@ fn main_0() -> i32 {
             temporary!(__tmp_149 = Rc::new(RefCell::new(9))),
         ) {
             (__tmp_146, __tmp_148) => {
-                let (__it, __inserted) =
-                    Map::emplace(move_only.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (move_only.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new((
@@ -2680,7 +2798,8 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(cpp_move!(__tmp_148))),
                             ))),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -2731,16 +2850,20 @@ fn main_0() -> i32 {
     let _dtor_text =
         std::mem::DropGuard::new(text.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
-        let (__it, __inserted) = Map::emplace(strings.as_pointer(), &key.as_pointer(), || {
-            (
-                Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"original").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                })),
-            )
-        });
+        let (__it, __inserted) = Map::emplace(
+            (strings.as_pointer()).bind_lvalue().as_pointer(),
+            &key.as_pointer(),
+            || {
+                (
+                    Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
+                    Rc::new(RefCell::new({
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"original").to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    })),
+                )
+            },
+        );
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),
@@ -2756,8 +2879,10 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_150,) => {
-                let (__it, __inserted) =
-                    Map::emplace(strings.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (strings.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
@@ -2771,7 +2896,8 @@ fn main_0() -> i32 {
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
@@ -2798,8 +2924,10 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_151,) => {
-                let (__it, __inserted) =
-                    Map::emplace(strings.as_pointer(), &key.as_pointer(), || {
+                let (__it, __inserted) = Map::emplace(
+                    (strings.as_pointer()).bind_lvalue().as_pointer(),
+                    &key.as_pointer(),
+                    || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
@@ -2813,7 +2941,8 @@ fn main_0() -> i32 {
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
-                    });
+                    },
+                );
                 (
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),

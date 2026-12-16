@@ -118,11 +118,11 @@ unsafe fn main_0() -> i32 {
     object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).0,
-            (&raw const (*&mut p).0).bind_lvalue_const(),
+            (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).1,
-            (&raw const (*&mut p).1).bind_lvalue_const(),
+            (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
         );
     });
     let x: *mut Elem = &mut *__decomp_7.get_mut::<0>();

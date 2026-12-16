@@ -27,11 +27,12 @@ impl NoCopy {
     }
 }
 impl MoveAssignable for NoCopy {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<NoCopy>) -> *mut NoCopy {
+    unsafe fn move_assign(this: LvalueRef<NoCopy>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
+        let this = (this.as_ptr() as *mut NoCopy);
         let o = (o.as_ptr() as *mut NoCopy);
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -52,11 +53,15 @@ impl PrivateCopy {
     }
 }
 impl MoveAssignable for PrivateCopy {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<PrivateCopy>) -> *mut PrivateCopy {
+    unsafe fn move_assign(
+        this: LvalueRef<PrivateCopy>,
+        o: RvalueRef<PrivateCopy>,
+    ) -> LvalueRef<PrivateCopy> {
+        let this = (this.as_ptr() as *mut PrivateCopy);
         let o = (o.as_ptr() as *mut PrivateCopy);
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for PrivateCopy {
@@ -122,7 +127,7 @@ unsafe fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
     object!(b, NoCopy::constructor_3(RvalueRef::bind(&mut a)));
     assert!(((b.v) == (1)) && ((a.v) == (0)));
-    assign!(a = RvalueRef(b));
+    ((assign!(a = RvalueRef(b))).as_ptr() as *mut NoCopy);
     assert!(((a.v) == (1)) && ((b.v) == (0)));
     bump_0((&mut a as *mut NoCopy));
     assert!(((a.v) == (2)));
@@ -130,7 +135,7 @@ unsafe fn main_0() -> i32 {
     p.v = 3;
     object!(q, PrivateCopy::constructor_3(RvalueRef::bind(&mut p)));
     assert!(((q.v) == (3)) && ((p.v) == (0)));
-    assign!(p = RvalueRef(q));
+    ((assign!(p = RvalueRef(q))).as_ptr() as *mut PrivateCopy);
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;
@@ -153,7 +158,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    unsafe fn copy_assign(this: *mut Self, _: LvalueRef<Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }
