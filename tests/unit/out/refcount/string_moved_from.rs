@@ -35,8 +35,8 @@ pub fn print_moved_from_0(
 pub fn return_local_1(__return: Ptr<Vec<i8>>) {
     let word: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned local")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -90,16 +90,16 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct empty")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             LvalueRef::bind(empty.as_pointer()),
             LvalueRef::bind(from_empty.as_pointer()),
         )
     });
     let word: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -113,16 +113,16 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct word")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             LvalueRef::bind(word.as_pointer()),
             LvalueRef::bind(from_word.as_pointer()),
         )
     });
     let long_word: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"a string that does not fit in place")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -132,8 +132,8 @@ fn main_0() -> i32 {
     });
     let assigned: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"x")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -147,16 +147,16 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"assign long")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             LvalueRef::bind(long_word.as_pointer()),
             LvalueRef::bind(assigned.as_pointer()),
         )
     });
     let short_word: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -175,8 +175,8 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"assign short")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             LvalueRef::bind(short_word.as_pointer()),
             LvalueRef::bind(assigned_short.as_pointer()),
         )
@@ -184,8 +184,8 @@ fn main_0() -> i32 {
     word.with_mut(|__b0| {
         (*__b0).pop();
         Ptr::<i8>::from_string_literal(b"again")
-            .decay()
             .cast_mut()
+            .decay()
             .with_slice(5_usize, |__s| (*__b0).extend_from_slice(__s));
         (*__b0).push(0);
     });
@@ -203,8 +203,8 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_0 = Rc::new(RefCell::new({
                     let mut __bytes = Ptr::<i8>::from_string_literal(b"returned parameter")
-                        .decay()
                         .cast_mut()
+                        .decay()
                         .to_c_bytes();
                     __bytes.push(0);
                     __bytes
@@ -219,8 +219,8 @@ fn main_0() -> i32 {
     printf!(b"returns: %s %s\n", local.decay(), parameter.decay());
     let source: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned reference")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -234,8 +234,8 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"return reference")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             LvalueRef::bind(source.as_pointer()),
             LvalueRef::bind(reference.as_pointer()),
         )
@@ -243,8 +243,8 @@ fn main_0() -> i32 {
     source.with_mut(|__b0| {
         (*__b0).pop();
         Ptr::<i8>::from_string_literal(b"rvalue reference")
-            .decay()
             .cast_mut()
+            .decay()
             .with_slice(16_usize, |__s| (*__b0).extend_from_slice(__s));
         (*__b0).push(0);
     });
@@ -257,8 +257,8 @@ fn main_0() -> i32 {
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"return rvalue reference")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             LvalueRef::bind(source.as_pointer()),
             LvalueRef::bind(rvalue_reference.as_pointer()),
         )

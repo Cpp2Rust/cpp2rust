@@ -670,7 +670,7 @@ fn main_0() -> i32 {
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Name::constructor_1(
                 __v.as_pointer(),
-                Ptr::<i8>::from_string_literal(b"ab").decay().cast_mut(),
+                Ptr::<i8>::from_string_literal(b"ab").cast_mut().decay(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
@@ -678,7 +678,7 @@ fn main_0() -> i32 {
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Name::constructor_1(
                 __v.as_pointer(),
-                Ptr::<i8>::from_string_literal(b"cde").decay().cast_mut(),
+                Ptr::<i8>::from_string_literal(b"cde").cast_mut().decay(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),

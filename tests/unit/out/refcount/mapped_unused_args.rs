@@ -51,7 +51,7 @@ pub fn tag_7(mut calls: Ptr<i32>) -> Ptr<i8> {
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    return Ptr::<i8>::from_string_literal(b"").decay().cast_mut();
+    return Ptr::<i8>::from_string_literal(b"").cast_mut().decay();
 }
 pub fn read_calls_8(mut calls: Ptr<i32>) -> i32 {
     return if false { 1 } else { (calls.read()) };

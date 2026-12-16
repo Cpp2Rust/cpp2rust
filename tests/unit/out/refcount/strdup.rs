@@ -19,14 +19,14 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut d: Ptr<i8> =
-        libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello").decay().cast_mut());
+        libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello").cast_mut().decay());
     assert!((!((d).is_null())));
     assert!(
         ({
             let mut __it1 = d.to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -41,7 +41,7 @@ fn main_0() -> i32 {
         } == 0)
     );
     libcc2rs::c_free((d).to_any());
-    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world").decay().cast_mut();
+    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world").cast_mut().decay();
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (('a' as i32) as i8),
         (('b' as i32) as i8),

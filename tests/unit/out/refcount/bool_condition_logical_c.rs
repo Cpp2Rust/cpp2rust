@@ -103,7 +103,7 @@ fn main_0() -> i32 {
     if ((n != 0) || ((bits & 256_i64) != 0)) {
         assert!(true);
     }
-    let mut cp: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hi").decay().cast_mut();
+    let mut cp: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hi").cast_mut().decay();
     let mut cnp: Ptr<i8> = Ptr::<i8>::null();
     if ((x > y) && (!(cp).is_null())) {
         assert!(true);

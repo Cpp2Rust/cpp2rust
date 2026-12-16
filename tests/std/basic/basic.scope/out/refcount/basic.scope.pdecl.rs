@@ -89,29 +89,29 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, name).write(
             Ptr::<i8>::from_string_literal(b"RecordsConstructorName")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
         );
         assert!(
             (this.with(|__s| __s.name.clone())
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName")
-                    .decay()
-                    .cast_mut())
+                    .cast_mut()
+                    .decay())
         );
     }
 }
 pub fn plain_function_5() -> Ptr<i8> {
     return Ptr::<i8>::from_string_literal(b"plain_function")
-        .decay()
-        .cast_mut();
+        .cast_mut()
+        .decay();
 }
 pub fn test_6() {
     assert!(
         ({
             let mut __it1 = ({ plain_function_5() }).to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"plain_function")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -134,8 +134,8 @@ pub fn test_6() {
         ({
             let mut __it1 = { (*object.borrow()).name.clone() }.to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"RecordsConstructorName")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -149,13 +149,13 @@ pub fn test_6() {
             }
         } == 0)
     );
-    let mut enclosing: Ptr<i8> = Ptr::<i8>::from_string_literal(b"test").decay().cast_mut();
+    let mut enclosing: Ptr<i8> = Ptr::<i8>::from_string_literal(b"test").cast_mut().decay();
     let lambda: Value<FnPtr<fn() -> Ptr<i8>>> = Rc::new(RefCell::new(
         FnPtr::<fn() -> Ptr<i8>>::new(|| -> Ptr<i8> {
             {
                 return Ptr::<i8>::from_string_literal(b"operator()")
-                    .decay()
-                    .cast_mut();
+                    .cast_mut()
+                    .decay();
             }
         }),
     ));
@@ -164,8 +164,8 @@ pub fn test_6() {
         ({
             let mut __it1 = enclosing.to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"test")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();

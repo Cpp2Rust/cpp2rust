@@ -184,8 +184,8 @@ fn main_0() -> i32 {
     ({ bump_decayed_8(LvalueRef::bind(arr.as_pointer())) });
     assert!(({ ((*arr.borrow())[(0) as usize] == 3) }));
     let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Ptr::<i8>::from_string_literal(b"ab").decay().cast_mut(),
-        Ptr::<i8>::from_string_literal(b"cde").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"ab").cast_mut().decay(),
+        Ptr::<i8>::from_string_literal(b"cde").cast_mut().decay(),
     ])));
     assert!((({ total_len_13(LvalueRef::bind(names.as_pointer()),) }) == 5));
     let rows: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([

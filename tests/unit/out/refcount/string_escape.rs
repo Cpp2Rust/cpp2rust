@@ -14,8 +14,8 @@ fn main_0() -> i32 {
     let mut special: Ptr<i8> = Ptr::<i8>::from_string_literal(
         b"\x07\x08\t\n\x0b\x0c\r !\"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~\xff",
     )
-    .decay()
-    .cast_mut();
+    .cast_mut()
+    .decay();
     {
         let mut i: i32 = 0;
         'loop_: while (i

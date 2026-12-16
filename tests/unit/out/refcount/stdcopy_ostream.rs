@@ -13,8 +13,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"Hello, world!\n")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -74,8 +74,8 @@ fn main_0() -> i32 {
     let mut f: Ptr<CFile> = match CFile::open(
         &file.decay().to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"rb")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),

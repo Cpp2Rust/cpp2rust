@@ -46,19 +46,19 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut c: Ptr<i8> = Ptr::<i8>::from_string_literal(b"A").decay().cast_mut();
+    let mut c: Ptr<i8> = Ptr::<i8>::from_string_literal(b"A").cast_mut().decay();
     let mut w: Ptr<i32> = Ptr::<i32>::from_string_literal(&[65 as i32, 258 as i32, 0 as i32])
-        .decay()
-        .cast_mut();
+        .cast_mut()
+        .decay();
     let mut b: Ptr<u8> = Ptr::<u8>::from_string_literal(&[196 as u8, 130 as u8, 0 as u8])
-        .decay()
-        .cast_mut();
+        .cast_mut()
+        .decay();
     let mut s: Ptr<u16> = Ptr::<u16>::from_string_literal(&[65 as u16, 258 as u16, 0 as u16])
-        .decay()
-        .cast_mut();
+        .cast_mut()
+        .decay();
     let mut l: Ptr<u32> = Ptr::<u32>::from_string_literal(&[65 as u32, 258 as u32, 0 as u32])
-        .decay()
-        .cast_mut();
+        .cast_mut()
+        .decay();
     assert!((((elem!(c, 0).read()) as i32) == (('A' as i8) as i32)));
     assert!((((elem!(b, 0).read()) as i32) == 196) && (((elem!(b, 1).read()) as i32) == 130));
     assert!(((elem!(w, 1).read()) == 258));
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     );
     assert!(
         (((elem!(
-            ({ get_0(Ptr::<i8>::from_string_literal(b"A").decay().cast_mut(),) }),
+            ({ get_0(Ptr::<i8>::from_string_literal(b"A").cast_mut().decay(),) }),
             0
         )
         .read()) as i32)
@@ -81,8 +81,8 @@ fn main_0() -> i32 {
             ({
                 get_1(
                     Ptr::<i32>::from_string_literal(&[258 as i32, 0 as i32])
-                        .decay()
-                        .cast_mut(),
+                        .cast_mut()
+                        .decay(),
                 )
             }),
             0
@@ -95,8 +95,8 @@ fn main_0() -> i32 {
             ({
                 get_2(
                     Ptr::<u8>::from_string_literal(&[196 as u8, 130 as u8, 0 as u8])
-                        .decay()
-                        .cast_mut(),
+                        .cast_mut()
+                        .decay(),
                 )
             }),
             0
@@ -109,8 +109,8 @@ fn main_0() -> i32 {
             ({
                 get_3(
                     Ptr::<u16>::from_string_literal(&[258 as u16, 0 as u16])
-                        .decay()
-                        .cast_mut(),
+                        .cast_mut()
+                        .decay(),
                 )
             }),
             0
@@ -123,8 +123,8 @@ fn main_0() -> i32 {
             ({
                 get_4(
                     Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32])
-                        .decay()
-                        .cast_mut(),
+                        .cast_mut()
+                        .decay(),
                 )
             }),
             0
@@ -230,8 +230,8 @@ fn main_0() -> i32 {
             ({
                 get_4(
                     Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32])
-                        .decay()
-                        .cast_mut(),
+                        .cast_mut()
+                        .decay(),
                 )
             }),
             0
@@ -242,8 +242,8 @@ fn main_0() -> i32 {
                 ({
                     get_4(
                         Ptr::<u32>::from_string_literal(&[258 as u32, 0 as u32])
-                            .decay()
-                            .cast_mut(),
+                            .cast_mut()
+                            .decay(),
                     )
                 }),
                 1

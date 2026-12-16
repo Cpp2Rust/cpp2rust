@@ -134,8 +134,8 @@ fn main_0() -> i32 {
                 temporary!(
                     __tmp_2 = Rc::new(RefCell::new({
                         let mut __bytes = Ptr::<i8>::from_string_literal(b"abc")
-                            .decay()
                             .cast_mut()
+                            .decay()
                             .to_c_bytes();
                         __bytes.push(0);
                         __bytes

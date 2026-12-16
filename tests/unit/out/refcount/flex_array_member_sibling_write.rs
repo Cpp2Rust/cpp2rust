@@ -48,8 +48,8 @@ fn main_0() -> i32 {
         let mut __tmp_0 = { (array_field_ptr!(s, name)).to_any() };
         __tmp_0.memcpy(
             &(Ptr::<i8>::from_string_literal(b"abcdefg")
-                .decay()
-                .cast_mut())
+                .cast_mut()
+                .decay())
             .to_any(),
             8_usize,
         );
@@ -61,8 +61,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = array_field_ptr!(s, name).to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abcdefg")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();

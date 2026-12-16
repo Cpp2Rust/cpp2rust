@@ -17,8 +17,8 @@ fn main_0() -> i32 {
             None => nix::sys::stat::Mode::empty(),
         };
         match Ptr::<i8>::from_string_literal(b"/dev/null")
-            .decay()
             .cast_mut()
+            .decay()
             .with_c_bytes(|__path| {
                 nix::fcntl::open(
                     __path,

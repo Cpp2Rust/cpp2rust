@@ -38,22 +38,22 @@ pub fn test_ipv4_literal_0() {
                 __tmp_0.with(|__h| __h.ai_protocol)
             };
             let __port: u16 = if Ptr::<i8>::from_string_literal(b"8080")
-                .decay()
                 .cast_mut()
+                .decay()
                 .is_null()
             {
                 0
             } else {
                 Ptr::<i8>::from_string_literal(b"8080")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
             if Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                .decay()
                 .cast_mut()
+                .decay()
                 .is_null()
             {
                 if __family == ::libc::AF_INET6 {
@@ -63,8 +63,8 @@ pub fn test_ipv4_literal_0() {
                 }
             } else {
                 match Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
                     Ok(__host) => match __host.parse::<::std::net::IpAddr>() {
@@ -196,22 +196,22 @@ pub fn test_ipv6_literal_1() {
                 __tmp_2.with(|__h| __h.ai_protocol)
             };
             let __port: u16 = if Ptr::<i8>::from_string_literal(b"443")
-                .decay()
                 .cast_mut()
+                .decay()
                 .is_null()
             {
                 0
             } else {
                 Ptr::<i8>::from_string_literal(b"443")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
             if Ptr::<i8>::from_string_literal(b"::1")
-                .decay()
                 .cast_mut()
+                .decay()
                 .is_null()
             {
                 if __family == ::libc::AF_INET6 {
@@ -221,8 +221,8 @@ pub fn test_ipv6_literal_1() {
                 }
             } else {
                 match Ptr::<i8>::from_string_literal(b"::1")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
                     Ok(__host) => match __host.parse::<::std::net::IpAddr>() {
@@ -345,22 +345,22 @@ pub fn test_null_hints_2() {
                 Ptr::<libcc2rs::Addrinfo>::null().with(|__h| __h.ai_protocol)
             };
             let __port: u16 = if Ptr::<i8>::from_string_literal(b"80")
-                .decay()
                 .cast_mut()
+                .decay()
                 .is_null()
             {
                 0
             } else {
                 Ptr::<i8>::from_string_literal(b"80")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
             if Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                .decay()
                 .cast_mut()
+                .decay()
                 .is_null()
             {
                 if __family == ::libc::AF_INET6 {
@@ -370,8 +370,8 @@ pub fn test_null_hints_2() {
                 }
             } else {
                 match Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
                     Ok(__host) => match __host.parse::<::std::net::IpAddr>() {

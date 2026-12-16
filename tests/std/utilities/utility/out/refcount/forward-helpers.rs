@@ -119,8 +119,8 @@ pub fn test_4() {
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"text")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -139,8 +139,8 @@ pub fn test_4() {
             ),)
             {
                 (__tmp_0,) => Ptr::<i8>::from_string_literal(b"text")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_str(|__s| {
                         (*__tmp_0.upgrade().deref())
                             [..(*__tmp_0.upgrade().deref()).len().saturating_sub(1)]

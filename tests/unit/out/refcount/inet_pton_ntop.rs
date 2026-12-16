@@ -64,8 +64,8 @@ fn main_0() -> i32 {
             let mut __tmp_2 = { (buf.decay()).to_any() };
             if libc::AF_INET == libc::AF_INET {
                 match Ptr::<i8>::from_string_literal(b"1.2.3.4")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                     }) {
@@ -79,8 +79,8 @@ fn main_0() -> i32 {
                 }
             } else if libc::AF_INET == libc::AF_INET6 {
                 match Ptr::<i8>::from_string_literal(b"1.2.3.4")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv6Addr>().ok()
                     }) {
@@ -111,8 +111,8 @@ fn main_0() -> i32 {
             let mut __tmp_3 = { (buf.decay()).to_any() };
             if libc::AF_INET == libc::AF_INET {
                 match Ptr::<i8>::from_string_literal(b"999.1.1.1")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                     }) {
@@ -126,8 +126,8 @@ fn main_0() -> i32 {
                 }
             } else if libc::AF_INET == libc::AF_INET6 {
                 match Ptr::<i8>::from_string_literal(b"999.1.1.1")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv6Addr>().ok()
                     }) {
@@ -150,8 +150,8 @@ fn main_0() -> i32 {
             let mut __tmp_4 = { (buf.decay()).to_any() };
             if libc::AF_INET == libc::AF_INET {
                 match Ptr::<i8>::from_string_literal(b"not an ip")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                     }) {
@@ -165,8 +165,8 @@ fn main_0() -> i32 {
                 }
             } else if libc::AF_INET == libc::AF_INET6 {
                 match Ptr::<i8>::from_string_literal(b"not an ip")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv6Addr>().ok()
                     }) {
@@ -189,8 +189,8 @@ fn main_0() -> i32 {
             let mut __tmp_5 = { (buf.decay()).to_any() };
             if libc::AF_INET6 == libc::AF_INET {
                 match Ptr::<i8>::from_string_literal(b"::1")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                     }) {
@@ -204,8 +204,8 @@ fn main_0() -> i32 {
                 }
             } else if libc::AF_INET6 == libc::AF_INET6 {
                 match Ptr::<i8>::from_string_literal(b"::1")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv6Addr>().ok()
                     }) {
@@ -234,8 +234,8 @@ fn main_0() -> i32 {
             let mut __tmp_6 = { (buf.decay()).to_any() };
             if libc::AF_INET6 == libc::AF_INET {
                 match Ptr::<i8>::from_string_literal(b"2001:db8::5")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                     }) {
@@ -249,8 +249,8 @@ fn main_0() -> i32 {
                 }
             } else if libc::AF_INET6 == libc::AF_INET6 {
                 match Ptr::<i8>::from_string_literal(b"2001:db8::5")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__s| {
                         str::from_utf8(__s).ok()?.parse::<std::net::Ipv6Addr>().ok()
                     }) {
@@ -318,8 +318,8 @@ fn main_0() -> i32 {
             }
             .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"10.0.0.1")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -375,8 +375,8 @@ fn main_0() -> i32 {
             }
             .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"::1")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();

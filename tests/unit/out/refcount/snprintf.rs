@@ -16,8 +16,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_0 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"x=%d y=%u")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
@@ -36,8 +36,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"x=-3 y=7")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -55,14 +55,14 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_1 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%s")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
                         &Box::<[VaArg]>::from([(Ptr::<i8>::from_string_literal(b"hello")
-                            .decay()
-                            .cast_mut())
+                            .cast_mut()
+                            .decay())
                         .into()]),
                     )
                 });
@@ -78,8 +78,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"hel")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -97,8 +97,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_2 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%05d|%x|%X")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
@@ -117,8 +117,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"00042|ff|FF")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -136,8 +136,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_3 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%.2f")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(3.14159_f64).into()]))
                 });
@@ -153,8 +153,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"3.14")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -172,14 +172,14 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_4 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%-6s|")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
                         &Box::<[VaArg]>::from([(Ptr::<i8>::from_string_literal(b"ab")
-                            .decay()
-                            .cast_mut())
+                            .cast_mut()
+                            .decay())
                         .into()]),
                     )
                 });
@@ -195,8 +195,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"ab    |")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -214,8 +214,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_5 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%c%%")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(65).into()]))
                 });
@@ -231,8 +231,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"A%")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -250,8 +250,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_6 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%+d % d")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(5).into(), (5).into()]))
                 });
@@ -267,8 +267,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"+5  5")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -286,8 +286,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_7 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%ld %lu %zu")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
@@ -310,8 +310,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"-1 1 9")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -329,8 +329,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_8 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%e")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(1234.5678_f64).into()]))
                 });
@@ -346,8 +346,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"1.234568e+03")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -365,8 +365,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_9 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%g")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(1234567_f64).into()]))
                 });
@@ -382,8 +382,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"1.23457e+06")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -402,8 +402,8 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_10 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"%d")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(123).into()]))
                 });
@@ -441,8 +441,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"  3.3")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -460,20 +460,20 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_12 = { buf.decay() };
             let __b = Ptr::<i8>::from_string_literal(b"\xff%s|%4s|%.1s|%c")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
                         &Box::<[VaArg]>::from([
-                            (Ptr::<i8>::from_string_literal(b"\xe9").decay().cast_mut()).into(),
+                            (Ptr::<i8>::from_string_literal(b"\xe9").cast_mut().decay()).into(),
                             (Ptr::<i8>::from_string_literal(b"\xc3\xa9")
-                                .decay()
-                                .cast_mut())
+                                .cast_mut()
+                                .decay())
                             .into(),
                             (Ptr::<i8>::from_string_literal(b"\xc3\xa9")
-                                .decay()
-                                .cast_mut())
+                                .cast_mut()
+                                .decay())
                             .into(),
                             (233).into(),
                         ]),
@@ -491,8 +491,8 @@ fn main_0() -> i32 {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"\xff\xe9|  \xc3\xa9|\xc3|\xe9")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();

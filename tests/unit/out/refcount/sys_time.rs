@@ -164,8 +164,8 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"%Y-%m-%d %H:%M:%S")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
@@ -194,8 +194,8 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"%a, %d %b %Y %T")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
@@ -224,8 +224,8 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"day %j 100%%")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
@@ -254,8 +254,8 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"%e")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
@@ -284,8 +284,8 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"\xff%Y\xc3\xa9")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
@@ -311,8 +311,8 @@ pub fn test_strftime_5() {
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"\xff2024\xc3\xa9")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -334,8 +334,8 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"%Y-%m-%d")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()

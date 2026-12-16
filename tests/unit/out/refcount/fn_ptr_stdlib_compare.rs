@@ -42,12 +42,12 @@ fn main_0() -> i32 {
         __do_while = false;
         let mut stream: Ptr<CFile> = match CFile::open(
             &Ptr::<i8>::from_string_literal(b"/dev/zero")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
             &Ptr::<i8>::from_string_literal(b"rb")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
         ) {
             Some(__f) => Ptr::alloc(__f),
@@ -96,12 +96,12 @@ fn main_0() -> i32 {
         __do_while = false;
         let mut stream: Ptr<CFile> = match CFile::open(
             &Ptr::<i8>::from_string_literal(b"/dev/zero")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
             &Ptr::<i8>::from_string_literal(b"rb")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
         ) {
             Some(__f) => Ptr::alloc(__f),
@@ -167,12 +167,12 @@ fn main_0() -> i32 {
         __do_while = false;
         let mut stream: Ptr<CFile> = match CFile::open(
             &Ptr::<i8>::from_string_literal(b"/dev/null")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
             &Ptr::<i8>::from_string_literal(b"wb")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
         ) {
             Some(__f) => Ptr::alloc(__f),
@@ -203,12 +203,12 @@ fn main_0() -> i32 {
         __do_while = false;
         let mut stream: Ptr<CFile> = match CFile::open(
             &Ptr::<i8>::from_string_literal(b"/dev/null")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
             &Ptr::<i8>::from_string_literal(b"wb")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_u8_bytes(),
         ) {
             Some(__f) => Ptr::alloc(__f),

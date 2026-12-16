@@ -48,8 +48,8 @@ pub fn test_1() {
     assert!(({ ((*(*moved.borrow()).1.borrow()) == 1) }));
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"abc")
-            .decay()
             .cast_mut()
+            .decay()
             .to_c_bytes();
         __bytes.push(0);
         __bytes
@@ -69,8 +69,8 @@ pub fn test_1() {
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"abc")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_str(|__s| {
                     (*(*moved_text.borrow()).0.borrow())
                         [..(*(*moved_text.borrow()).0.borrow()).len().saturating_sub(1)]

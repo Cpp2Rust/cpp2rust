@@ -39,8 +39,8 @@ pub fn line_2() -> i32 {
 }
 pub fn function_3() -> Ptr<i8> {
     return Ptr::<i8>::from_string_literal(b"function")
-        .decay()
-        .cast_mut();
+        .cast_mut()
+        .decay();
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -50,18 +50,18 @@ fn main_0() -> i32 {
     printf!(
         b"%s %d %s\n",
         Ptr::<i8>::from_string_literal(b"macros.cpp")
-            .decay()
-            .cast_mut(),
+            .cast_mut()
+            .decay(),
         19,
-        Ptr::<i8>::from_string_literal(b"main").decay().cast_mut()
+        Ptr::<i8>::from_string_literal(b"main").cast_mut().decay()
     );
     ({
         log_1(
             Ptr::<i8>::from_string_literal(b"macros.cpp")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             20,
-            Ptr::<i8>::from_string_literal(b"main").decay().cast_mut(),
+            Ptr::<i8>::from_string_literal(b"main").cast_mut().decay(),
         )
     });
     assert!((line!() as u32 > 0_u32));

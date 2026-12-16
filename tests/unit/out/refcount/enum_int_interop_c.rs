@@ -42,17 +42,17 @@ thread_local!(
 thread_local!(
     pub static entries_3: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Entry {
-            name: Ptr::<i8>::from_string_literal(b"first").decay().cast_mut(),
+            name: Ptr::<i8>::from_string_literal(b"first").cast_mut().decay(),
             color: Color_RED,
             opt: Option_OPT_NONE,
         },
         Entry {
-            name: Ptr::<i8>::from_string_literal(b"second").decay().cast_mut(),
+            name: Ptr::<i8>::from_string_literal(b"second").cast_mut().decay(),
             color: Color_GREEN,
             opt: Option_OPT_A,
         },
         Entry {
-            name: Ptr::<i8>::from_string_literal(b"third").decay().cast_mut(),
+            name: Ptr::<i8>::from_string_literal(b"third").cast_mut().decay(),
             color: Color_BLUE,
             opt: Option_OPT_C,
         },
@@ -189,9 +189,9 @@ fn main_0() -> i32 {
             == ((Option_OPT_C as i32) as u32))
     );
     let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Ptr::<i8>::from_string_literal(b"red").decay().cast_mut(),
-        Ptr::<i8>::from_string_literal(b"green").decay().cast_mut(),
-        Ptr::<i8>::from_string_literal(b"blue").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"red").cast_mut().decay(),
+        Ptr::<i8>::from_string_literal(b"green").cast_mut().decay(),
+        Ptr::<i8>::from_string_literal(b"blue").cast_mut().decay(),
     ])));
     let mut idx: Color = Color_GREEN;
     assert!(({ (((elem!((*names.borrow())[(idx) as usize], 0).read()) as i32) == ('g' as i32)) }));

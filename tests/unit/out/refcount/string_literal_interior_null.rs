@@ -21,7 +21,7 @@ pub fn sum_bytes_0(mut buf: Ptr<i8>, mut len: u32) -> i32 {
 }
 thread_local!(
     pub static g_packet_1: Value<Ptr<i8>> = Rc::new(RefCell::new(
-        Ptr::<i8>::from_string_literal(b"\x01\0").decay().cast_mut(),
+        Ptr::<i8>::from_string_literal(b"\x01\0").cast_mut().decay(),
     ));
 );
 pub fn main() {
@@ -31,7 +31,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut a: i32 = ({
         sum_bytes_0(
-            Ptr::<i8>::from_string_literal(b"\x01\0").decay().cast_mut(),
+            Ptr::<i8>::from_string_literal(b"\x01\0").cast_mut().decay(),
             2_u32,
         )
     });
@@ -42,16 +42,18 @@ fn main_0() -> i32 {
     let mut high: i32 = ({
         sum_bytes_0(
             Ptr::<i8>::from_string_literal(b"\xc2\0A")
-                .decay()
-                .cast_mut(),
+                .cast_mut()
+                .decay(),
             3_u32,
         )
     });
     assert!((high == (194 + 65)));
-    let mut c: i32 = ((b"\r\n.\r\n"[(0) as usize] as i32) + (b"\r\n.\r\n"[(3) as usize] as i32));
+    let mut c: i32 = ((Ptr::<i8>::from_string_literal(b"\r\n.\r\n").cast_mut()[(0) as usize]
+        as i32)
+        + (Ptr::<i8>::from_string_literal(b"\r\n.\r\n").cast_mut()[(3) as usize] as i32));
     assert!((c == ((('\r' as i8) as i32) + (('\r' as i8) as i32))));
     let mut idx: i32 = 1;
-    let mut d: i32 = (b"abcd"[(idx) as usize] as i32);
+    let mut d: i32 = (Ptr::<i8>::from_string_literal(b"abcd").cast_mut()[(idx) as usize] as i32);
     assert!((d == (('b' as i8) as i32)));
     return 0;
 }

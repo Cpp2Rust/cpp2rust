@@ -69,8 +69,8 @@ thread_local!(
     pub static str_9: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let mut __bytes = Ptr::<i8>::from_string_literal(b"abc")
-                .decay()
                 .cast_mut()
+                .decay()
                 .to_c_bytes();
             __bytes.push(0);
             __bytes
@@ -161,8 +161,8 @@ fn main_0() -> i32 {
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"abc")
-                .decay()
                 .cast_mut()
+                .decay()
                 .with_c_str(|__s| {
                     (*str_9.with(Value::clone).borrow())
                         [..(*str_9.with(Value::clone).borrow()).len().saturating_sub(1)]

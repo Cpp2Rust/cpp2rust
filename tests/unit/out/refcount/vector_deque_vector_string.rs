@@ -44,8 +44,8 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_0 = Rc::new(RefCell::new({
                     let mut __bytes = Ptr::<i8>::from_string_literal(b"a")
-                        .decay()
                         .cast_mut()
+                        .decay()
                         .to_c_bytes();
                     __bytes.push(0);
                     __bytes
@@ -61,8 +61,8 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_1 = Rc::new(RefCell::new({
                     let mut __bytes = Ptr::<i8>::from_string_literal(b"bc")
-                        .decay()
                         .cast_mut()
+                        .decay()
                         .to_c_bytes();
                     __bytes.push(0);
                     __bytes
@@ -80,8 +80,8 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_2 = Rc::new(RefCell::new({
                     let mut __bytes = Ptr::<i8>::from_string_literal(b"def")
-                        .decay()
                         .cast_mut()
+                        .decay()
                         .to_c_bytes();
                     __bytes.push(0);
                     __bytes
@@ -132,8 +132,8 @@ fn main_0() -> i32 {
                     });
                     r.pop();
                     Ptr::<i8>::from_string_literal(b"x")
-                        .decay()
                         .cast_mut()
+                        .decay()
                         .with_c_str(|__s| r.extend_from_slice(__s));
                     r.push(0);
                     r
@@ -169,8 +169,8 @@ fn main_0() -> i32 {
                 ),)
                 {
                     (__tmp_9,) => Ptr::<i8>::from_string_literal(b"def")
-                        .decay()
                         .cast_mut()
+                        .decay()
                         .with_c_str(|__s| {
                             (*__tmp_9.upgrade().deref())
                                 [..(*__tmp_9.upgrade().deref()).len().saturating_sub(1)]
@@ -195,8 +195,8 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_11,) => Ptr::<i8>::from_string_literal(b"bcx")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_str(|__s| {
                         (*__tmp_11.upgrade().deref())
                             [..(*__tmp_11.upgrade().deref()).len().saturating_sub(1)]
@@ -225,8 +225,8 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_16 = Rc::new(RefCell::new({
                     let mut __bytes = Ptr::<i8>::from_string_literal(b"z")
-                        .decay()
                         .cast_mut()
+                        .decay()
                         .to_c_bytes();
                     __bytes.push(0);
                     __bytes
@@ -265,8 +265,8 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_19,) => Ptr::<i8>::from_string_literal(b"a")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_str(|__s| {
                         (*__tmp_19.upgrade().deref())
                             [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
@@ -285,8 +285,8 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_21,) => Ptr::<i8>::from_string_literal(b"z")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_str(|__s| {
                         (*__tmp_21.upgrade().deref())
                             [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
@@ -306,8 +306,8 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_23,) => Ptr::<i8>::from_string_literal(b"Bc")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_str(|__s| {
                         (*__tmp_23.upgrade().deref())
                             [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
@@ -326,8 +326,8 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_25,) => Ptr::<i8>::from_string_literal(b"bc")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_str(|__s| {
                         (*__tmp_25.upgrade().deref())
                             [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
@@ -349,8 +349,8 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_27,) => Ptr::<i8>::from_string_literal(b"bcx")
-                    .decay()
                     .cast_mut()
+                    .decay()
                     .with_c_str(|__s| {
                         (*__tmp_27.upgrade().deref())
                             [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
