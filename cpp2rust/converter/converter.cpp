@@ -2296,7 +2296,7 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
     temps = ConvertCallExpr(expr);
     str = std::move(buf).str();
   }
-  if (CallReturnsReferenceMarker(expr)) {
+  if (!isVoid() && CallReturnsReferenceMarker(expr)) {
     str = GetReferredObjectPointer(std::format("({})", str),
                                    GetReturnTypeOfFunction(expr));
   }
