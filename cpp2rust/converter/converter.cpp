@@ -321,7 +321,7 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     if (!isRead()) {
       Temporary temporary;
       temporary.ref =
-          TemporaryPointer(std::format("({})", *inline_value), type, false);
+          TemporaryValuePointer(std::format("({})", *inline_value), type);
       temporary.expression = temporary.ref;
       borrows_ = outer_borrows;
       return temporary;
@@ -392,9 +392,13 @@ std::string Converter::TemporaryValue(clang::Expr *init,
 }
 
 std::string Converter::TemporaryPointer(std::string_view name, clang::QualType,
-                                        bool is_static) {
-  return is_static ? std::format("& mut *& raw mut {}", name)
-                   : std::format("& mut {}", name);
+                                        bool) {
+  return std::format("&raw mut {}", name);
+}
+
+std::string Converter::TemporaryValuePointer(std::string_view value,
+                                             clang::QualType) {
+  return std::format("&mut {}", value);
 }
 
 std::string Converter::TemporaryReferencePointer(std::string pointer,
@@ -7549,6 +7553,8 @@ std::string Converter::ConvertIRFragment(
               RuleRegistry::GetParamReferenceMarker(ctx_, expr, arg_idx)) {
         value = std::format("({}).{}()", value,
                             TranslationRule::GetBindMethod(*marker));
+      } else if (RuleRegistry::ParamIsParameterObject(ctx_, expr, arg_idx)) {
+        value = std::format("({}).bind_parameter_object()", value);
       }
       result += value;
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {

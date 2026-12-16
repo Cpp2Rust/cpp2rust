@@ -563,6 +563,11 @@ std::string ConverterRefCount::TemporaryPointer(std::string_view name,
          (is_static ? ".with(Value::as_pointer)" : ".as_pointer()");
 }
 
+std::string ConverterRefCount::TemporaryValuePointer(std::string_view value,
+                                                     clang::QualType type) {
+  return TemporaryPointer(value, type, false);
+}
+
 std::string ConverterRefCount::TemporaryReferencePointer(std::string pointer,
                                                          clang::QualType type) {
   if (type->isConstantArrayType()) {

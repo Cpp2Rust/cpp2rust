@@ -186,13 +186,13 @@ pub mod unsafe_model {
     pub use crate::BitwiseXorAssignmentUnsafe as BitwiseXorAssignment;
     pub use crate::BitwiseXorUnsafe as BitwiseXor;
     pub use crate::BrotliDecoderCreateInstance_unsafe as BrotliDecoderCreateInstance;
-    pub use crate::ByteRepr;
     pub use crate::BrotliDecoderDecompress_unsafe as BrotliDecoderDecompress;
     pub use crate::BrotliDecoderDecompressStream_unsafe as BrotliDecoderDecompressStream;
     pub use crate::BrotliDecoderDestroyInstance_unsafe as BrotliDecoderDestroyInstance;
     pub use crate::BrotliDecoderGetErrorCode_unsafe as BrotliDecoderGetErrorCode;
     pub use crate::BrotliDecoderTakeOutput_unsafe as BrotliDecoderTakeOutput;
     pub use crate::BrotliEncoderCompress_unsafe as BrotliEncoderCompress;
+    pub use crate::ByteRepr;
     pub use crate::ClassMemberAccessUnsafe as ClassMemberAccess;
     pub use crate::CommaUnsafe as Comma;
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;

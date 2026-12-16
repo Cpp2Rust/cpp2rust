@@ -428,7 +428,10 @@ impl<T: ByteRepr> Subtraction<isize> for Ptr<Const<T>> {
         lhs: LvalueRef<Const<Ptr<Const<T>>>>,
         rhs: LvalueRef<Const<isize>>,
     ) {
-        __return.write(lhs.as_pointer().with(|p| p.offset(-rhs.as_pointer().read())));
+        __return.write(
+            lhs.as_pointer()
+                .with(|p| p.offset(-rhs.as_pointer().read())),
+        );
     }
 }
 

@@ -76,6 +76,9 @@ clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
                          unsigned index);
 
+bool ParamIsParameterObject(clang::ASTContext &ctx, const clang::Expr *expr,
+                            unsigned index);
+
 std::optional<TranslationRule::ReferenceMarker>
 GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
                         unsigned index);

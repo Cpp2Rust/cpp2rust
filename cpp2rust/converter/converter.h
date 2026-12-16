@@ -1515,6 +1515,9 @@ protected:
   virtual std::string TemporaryPointer(std::string_view name,
                                        clang::QualType type, bool is_static);
 
+  virtual std::string TemporaryValuePointer(std::string_view value,
+                                            clang::QualType type);
+
   virtual std::string TemporaryReferencePointer(std::string pointer,
                                                 clang::QualType type);
 

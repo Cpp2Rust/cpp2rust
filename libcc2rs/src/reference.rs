@@ -676,6 +676,21 @@ impl<T: ByteRepr> ParameterObject<T> {
     }
 }
 
+pub trait ParameterObjectBinding: Sized {
+    type ParameterObject;
+
+    fn bind_parameter_object(self) -> Self::ParameterObject;
+}
+
+impl<T: ByteRepr> ParameterObjectBinding for Ptr<T> {
+    type ParameterObject = ParameterObject<T>;
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObject<T> {
+        ParameterObject::bind(self)
+    }
+}
+
 pub struct ParameterObjectUnsafe<T>(*mut T);
 
 impl<T> ParameterObjectUnsafe<T> {
@@ -698,6 +713,24 @@ impl<T> Clone for ParameterObjectUnsafe<T> {
 }
 
 impl<T> Copy for ParameterObjectUnsafe<T> {}
+
+impl<T> ParameterObjectBinding for *const T {
+    type ParameterObject = ParameterObjectUnsafe<T>;
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObjectUnsafe<T> {
+        ParameterObjectUnsafe::bind(self)
+    }
+}
+
+impl<T> ParameterObjectBinding for *mut T {
+    type ParameterObject = ParameterObjectUnsafe<T>;
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObjectUnsafe<T> {
+        ParameterObjectUnsafe::bind(self)
+    }
+}
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
