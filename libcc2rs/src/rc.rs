@@ -790,6 +790,9 @@ impl<T: ByteRepr> Ptr<T> {
             return Ptr::at_address(self.offset);
         }
         match self.original_alloc() {
+            Some((alloc, byte_offset)) if U::VARIABLE_SIZE => {
+                Ptr::<U>::reinterpreted(alloc, byte_offset, self.with(T::value_byte_size))
+            }
             Some((alloc, byte_offset)) => Ptr::<U>::from_original_alloc(alloc, byte_offset),
             None => Ptr::null(),
         }
@@ -875,11 +878,15 @@ impl<T: ByteRepr> Ptr<T> {
         {
             return ptr;
         }
+        Self::reinterpreted(alloc, byte_offset, T::byte_size())
+    }
+
+    fn reinterpreted(alloc: OriginalAlloc, byte_offset: usize, elem_byte_size: usize) -> Self {
         Ptr {
             offset: byte_offset,
             kind: PtrKind::Reinterpreted(Rc::new(ReinterpretedView {
                 alloc,
-                elem_byte_size: T::byte_size(),
+                elem_byte_size,
             })),
         }
     }
@@ -1015,7 +1022,7 @@ impl<T: ByteRepr> Ptr<T> {
     where
         T: ByteRepr,
     {
-        with_scratch(T::byte_size(), |buf| {
+        with_scratch(data.elem_byte_size, |buf| {
             data.alloc.read_bytes(offset, buf);
             let mut val = T::from_bytes(buf);
             let ret = f(&mut val);
@@ -1089,7 +1096,7 @@ impl<T: ByteRepr> Ptr<T> {
     where
         T: ByteRepr,
     {
-        with_scratch(T::byte_size(), |buf| {
+        with_scratch(data.elem_byte_size, |buf| {
             data.alloc.read_bytes(offset, buf);
             f(&T::from_bytes(buf))
         })
@@ -1663,8 +1670,10 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
                 offset: 0,
                 kind: PtrKind::Nested(Rc::new(self.clone())),
             },
+            PtrKind::Reinterpreted(data) => {
+                Ptr::from_original_alloc(data.alloc.clone(), self.offset)
+            }
             PtrKind::Address(_) => Ptr::at_address(self.offset),
-            _ => panic!("ub: invalid decay"),
         }
     }
 }
