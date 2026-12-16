@@ -49,8 +49,8 @@ impl_zero_init!(
 );
 
 macro_rules! impl_zero_init_unsafe_by_default {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> ZeroInitializationUnsafe for $ty {
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> ZeroInitializationUnsafe for $ty {
             #[inline]
             unsafe fn zero_init() -> Self {
                 Default::default()

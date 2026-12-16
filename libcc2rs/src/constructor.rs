@@ -342,8 +342,8 @@ impl<
 }
 
 macro_rules! impl_copy_construct_by_clone {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::Constructor<($crate::LvalueRef<$crate::Const<Self>>,)> for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::Constructor<($crate::LvalueRef<$crate::Const<Self>>,)> for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
@@ -352,7 +352,7 @@ macro_rules! impl_copy_construct_by_clone {
             }
 }
 
-        impl<$($param),*> $crate::ConstructorUnsafe<($crate::LvalueRefUnsafe<$crate::Const<Self>>,)> for $ty
+        impl<$($param $(: $bound)?),*> $crate::ConstructorUnsafe<($crate::LvalueRefUnsafe<$crate::Const<Self>>,)> for $ty
         where
             $ty: Clone,
         {
@@ -366,8 +366,8 @@ macro_rules! impl_copy_construct_by_clone {
 pub(crate) use impl_copy_construct_by_clone;
 
 macro_rules! impl_move_construct_by_clone {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::Constructor<($crate::RvalueRef<Self>,)> for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::Constructor<($crate::RvalueRef<Self>,)> for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
@@ -376,7 +376,7 @@ macro_rules! impl_move_construct_by_clone {
             }
 }
 
-        impl<$($param),*> $crate::ConstructorUnsafe<($crate::RvalueRefUnsafe<Self>,)> for $ty
+        impl<$($param $(: $bound)?),*> $crate::ConstructorUnsafe<($crate::RvalueRefUnsafe<Self>,)> for $ty
         where
             $ty: Clone,
         {
@@ -390,11 +390,11 @@ macro_rules! impl_move_construct_by_clone {
 pub(crate) use impl_move_construct_by_clone;
 
 macro_rules! impl_copy_by_clone {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
 
 
 
-        impl<$($param),*> $crate::CopyAssignable for $ty
+        impl<$($param $(: $bound)?),*> $crate::CopyAssignable for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
@@ -406,7 +406,7 @@ macro_rules! impl_copy_by_clone {
 
 
 
-        impl<$($param),*> $crate::CopyAssignableUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::CopyAssignableUnsafe for $ty
         where
             $ty: Clone,
         {
@@ -421,11 +421,11 @@ macro_rules! impl_copy_by_clone {
 pub(crate) use impl_copy_by_clone;
 
 macro_rules! impl_move_by_clone {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
 
 
 
-        impl<$($param),*> $crate::MoveAssignable for $ty
+        impl<$($param $(: $bound)?),*> $crate::MoveAssignable for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
@@ -437,7 +437,7 @@ macro_rules! impl_move_by_clone {
 
 
 
-        impl<$($param),*> $crate::MoveAssignableUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::MoveAssignableUnsafe for $ty
         where
             $ty: Clone,
         {
@@ -448,7 +448,7 @@ macro_rules! impl_move_by_clone {
             }
         }
 
-        impl<$($param),*> $crate::Swappable for $ty
+        impl<$($param $(: $bound)?),*> $crate::Swappable for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
@@ -457,7 +457,7 @@ macro_rules! impl_move_by_clone {
             }
         }
 
-        impl<$($param),*> $crate::SwappableUnsafe for $ty {
+        impl<$($param $(: $bound)?),*> $crate::SwappableUnsafe for $ty {
             unsafe fn swap(this: $crate::LvalueRefUnsafe<Self>, other: $crate::LvalueRefUnsafe<Self>) {
                 unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
             }
@@ -467,8 +467,8 @@ macro_rules! impl_move_by_clone {
 pub(crate) use impl_move_by_clone;
 
 macro_rules! impl_trivially_copyable_by_clone {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::constructor::TriviallyCopyConstructible for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyCopyConstructible for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
@@ -477,7 +477,7 @@ macro_rules! impl_trivially_copyable_by_clone {
             }
         }
 
-        impl<$($param),*> $crate::constructor::TriviallyMoveConstructible for $ty
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyMoveConstructible for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
@@ -486,7 +486,7 @@ macro_rules! impl_trivially_copyable_by_clone {
             }
         }
 
-        impl<$($param),*> $crate::constructor::TriviallyCopyConstructibleUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyCopyConstructibleUnsafe for $ty
         where
             $ty: Clone,
         {
@@ -495,7 +495,7 @@ macro_rules! impl_trivially_copyable_by_clone {
             }
         }
 
-        impl<$($param),*> $crate::constructor::TriviallyMoveConstructibleUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyMoveConstructibleUnsafe for $ty
         where
             $ty: Clone,
         {
@@ -504,52 +504,55 @@ macro_rules! impl_trivially_copyable_by_clone {
             }
         }
 
-        impl<$($param),*> $crate::constructor::TriviallyCopyAssignable for $ty
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyCopyAssignable for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
         }
 
-        impl<$($param),*> $crate::constructor::TriviallyMoveAssignable for $ty
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyMoveAssignable for $ty
         where
             $ty: Clone + $crate::ByteRepr,
         {
         }
 
-        impl<$($param),*> $crate::constructor::TriviallyCopyAssignableUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyCopyAssignableUnsafe for $ty
         where
             $ty: Clone,
         {
         }
 
-        impl<$($param),*> $crate::constructor::TriviallyMoveAssignableUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyMoveAssignableUnsafe for $ty
         where
             $ty: Clone,
         {
         }
 
-        impl<$($param),*> $crate::Destructible for $ty {
+        impl<$($param $(: $bound)?),*> $crate::Destructible for $ty
+        where
+            $ty: $crate::ByteRepr,
+        {
             fn destroy(_this: $crate::Ptr<Self>) {}
         }
 
-        impl<$($param),*> $crate::DestructibleUnsafe for $ty {
+        impl<$($param $(: $bound)?),*> $crate::DestructibleUnsafe for $ty {
             unsafe fn destroy(_this: *mut Self) {}
         }
 
-        impl<$($param),*> $crate::capture::TriviallyDestructible for $ty {}
+        impl<$($param $(: $bound)?),*> $crate::capture::TriviallyDestructible for $ty where $ty: $crate::ByteRepr {}
 
-        impl<$($param),*> $crate::capture::TriviallyDestructibleUnsafe for $ty {}
+        impl<$($param $(: $bound)?),*> $crate::capture::TriviallyDestructibleUnsafe for $ty {}
     )*};
 }
 pub(crate) use impl_trivially_copyable_by_clone;
 
 macro_rules! impl_trivial_copy_move {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {
-        $crate::constructor::impl_copy_construct_by_clone!($(<$($param),*> $ty),*);
-        $crate::constructor::impl_move_construct_by_clone!($(<$($param),*> $ty),*);
-        $crate::constructor::impl_copy_by_clone!($(<$($param),*> $ty),*);
-        $crate::constructor::impl_move_by_clone!($(<$($param),*> $ty),*);
-        $crate::constructor::impl_trivially_copyable_by_clone!($(<$($param),*> $ty),*);
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {
+        $crate::constructor::impl_copy_construct_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
+        $crate::constructor::impl_move_construct_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
+        $crate::constructor::impl_copy_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
+        $crate::constructor::impl_move_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
+        $crate::constructor::impl_trivially_copyable_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
     };
     ($($ty:ty),* $(,)?) => {
         $crate::constructor::impl_trivial_copy_move!($(<> $ty),*);
@@ -559,8 +562,8 @@ pub(crate) use impl_trivial_copy_move;
 
 // The library types whose move leaves the source empty.
 macro_rules! impl_move_by_take {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::Constructor<($crate::RvalueRef<Self>,)> for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::Constructor<($crate::RvalueRef<Self>,)> for $ty
         where
             $ty: Default + $crate::ByteRepr,
         {
@@ -571,7 +574,7 @@ macro_rules! impl_move_by_take {
 }
 
 
-        impl<$($param),*> $crate::MoveAssignable for $ty
+        impl<$($param $(: $bound)?),*> $crate::MoveAssignable for $ty
         where
             $ty: Default + $crate::ByteRepr,
         {
@@ -582,7 +585,7 @@ macro_rules! impl_move_by_take {
             }
         }
 
-        impl<$($param),*> $crate::ConstructorUnsafe<($crate::RvalueRefUnsafe<Self>,)> for $ty
+        impl<$($param $(: $bound)?),*> $crate::ConstructorUnsafe<($crate::RvalueRefUnsafe<Self>,)> for $ty
         where
             $ty: Default,
         {
@@ -593,7 +596,7 @@ macro_rules! impl_move_by_take {
 }
 
 
-        impl<$($param),*> $crate::MoveAssignableUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::MoveAssignableUnsafe for $ty
         where
             $ty: Default,
         {
@@ -604,7 +607,7 @@ macro_rules! impl_move_by_take {
             }
         }
 
-        impl<$($param),*> $crate::Swappable for $ty
+        impl<$($param $(: $bound)?),*> $crate::Swappable for $ty
         where
             $ty: Default + $crate::ByteRepr,
         {
@@ -613,7 +616,7 @@ macro_rules! impl_move_by_take {
             }
         }
 
-        impl<$($param),*> $crate::SwappableUnsafe for $ty {
+        impl<$($param $(: $bound)?),*> $crate::SwappableUnsafe for $ty {
             unsafe fn swap(this: $crate::LvalueRefUnsafe<Self>, other: $crate::LvalueRefUnsafe<Self>) {
                 unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
             }
@@ -644,8 +647,8 @@ macro_rules! impl_default_by_zeroed {
 pub(crate) use impl_default_by_zeroed;
 
 macro_rules! impl_trivially_default_constructible {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> Constructor<()> for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> Constructor<()> for $ty
         where
             $ty: Default + ByteRepr,
         {
@@ -655,9 +658,9 @@ macro_rules! impl_trivially_default_constructible {
 }
 
 
-        impl<$($param),*> TriviallyDefaultConstructible for $ty where $ty: Default + ByteRepr {}
+        impl<$($param $(: $bound)?),*> TriviallyDefaultConstructible for $ty where $ty: Default + ByteRepr {}
 
-        impl<$($param),*> ConstructorUnsafe<()> for $ty
+        impl<$($param $(: $bound)?),*> ConstructorUnsafe<()> for $ty
         where
             $ty: Default,
         {
@@ -667,7 +670,7 @@ macro_rules! impl_trivially_default_constructible {
 }
 
 
-        impl<$($param),*> TriviallyDefaultConstructibleUnsafe for $ty where $ty: Default {}
+        impl<$($param $(: $bound)?),*> TriviallyDefaultConstructibleUnsafe for $ty where $ty: Default {}
     )*};
 }
 
@@ -689,7 +692,8 @@ impl_trivially_default_constructible!(
     <> f32,
     <> f64,
     <> AnyPtr,
-    <T> Ptr<T>,
+    <T: ByteRepr> Ptr<T>,
+    <T: ByteRepr> Ptr<Const<T>>,
 );
 
 impl<T: FnSig> TriviallyDefaultConstructible for FnPtr<T> {}
@@ -810,7 +814,7 @@ impl_trivial_copy_move!(
     std::rc::Rc<dyn std::any::Any>,
 );
 
-impl_trivial_copy_move!(<T> Ptr<T>, <T> *mut T, <T> *const T);
+impl_trivial_copy_move!(<T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>, <T> *mut T, <T> *const T);
 
 // TODO: copy and move a pair memberwise, with the copy and move members of
 // A and B, and then remove Clone from LvalueRef and RvalueRef.
@@ -894,7 +898,7 @@ where
 }
 
 // TODO: destroy the members; this destructor does nothing.
-impl<A, B> Destructible for (A, B) {
+impl<A: ByteRepr, B: ByteRepr> Destructible for (A, B) {
     fn destroy(_this: Ptr<Self>) {}
 }
 

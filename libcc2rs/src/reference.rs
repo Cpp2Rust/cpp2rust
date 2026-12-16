@@ -20,7 +20,7 @@ pub struct Const<T>(PhantomData<T>);
 pub struct Volatile<T>(PhantomData<T>);
 
 pub trait Cv {
-    type Object;
+    type Object: ByteRepr;
 }
 
 impl<T: ByteRepr> Cv for T {
@@ -207,73 +207,69 @@ macro_rules! reference {
 reference!(LvalueRef);
 reference!(RvalueRef);
 
-pub trait Bind<S> {
-    fn bind(ptr: Ptr<S>) -> Self;
+// [dcl.init.ref]: binding a reference to the object that a pointer points to
+// or that a reference refers to. A const object binds only to a reference to
+// const.
+pub trait ConstReferenceBinding: Sized {
+    type LvalueConst;
+    type RvalueConst;
+
+    fn bind_lvalue_const(self) -> Self::LvalueConst;
+
+    fn bind_rvalue_const(self) -> Self::RvalueConst;
 }
 
-macro_rules! impl_bind {
-    ($($marker:ident<$object:ty>),* $(,)?) => {$(
-        impl<S: ByteRepr> Bind<S> for $marker<$object> {
-            #[inline]
-            fn bind(ptr: Ptr<S>) -> Self {
-                Self(ptr)
-            }
-        }
-    )*};
+pub trait ReferenceBinding: Sized {
+    type Lvalue;
+    type Rvalue;
+
+    fn bind_lvalue(self) -> Self::Lvalue;
+
+    fn bind_rvalue(self) -> Self::Rvalue;
 }
 
-impl_bind!(
-    LvalueRef<S>,
-    LvalueRef<Const<S>>,
-    RvalueRef<S>,
-    RvalueRef<Const<S>>
-);
-
-pub trait BindTo<S>: Sized {
-    fn bind<R: Bind<S>>(self) -> R;
+impl<T: ByteRepr> ConstReferenceBinding for Ptr<T> {
+    type LvalueConst = LvalueRef<Const<T>>;
+    type RvalueConst = RvalueRef<Const<T>>;
 
     #[inline]
-    fn bind_lvalue(self) -> LvalueRef<S>
-    where
-        S: ByteRepr,
-    {
-        self.bind()
+    fn bind_lvalue_const(self) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(self)
     }
 
     #[inline]
-    fn bind_lvalue_const(self) -> LvalueRef<Const<S>>
-    where
-        S: ByteRepr,
-    {
-        self.bind()
-    }
-
-    #[inline]
-    fn bind_rvalue(self) -> RvalueRef<S>
-    where
-        S: ByteRepr,
-    {
-        self.bind()
-    }
-
-    #[inline]
-    fn bind_rvalue_const(self) -> RvalueRef<Const<S>>
-    where
-        S: ByteRepr,
-    {
-        self.bind()
-    }
-
-    #[inline]
-    fn bind_parameter_object(self) -> ParameterObject<S> {
-        self.bind()
+    fn bind_rvalue_const(self) -> RvalueRef<Const<T>> {
+        RvalueRef::bind(self)
     }
 }
 
-impl<S> BindTo<S> for Ptr<S> {
+impl<T: ByteRepr> ConstReferenceBinding for Ptr<Const<T>> {
+    type LvalueConst = LvalueRef<Const<T>>;
+    type RvalueConst = RvalueRef<Const<T>>;
+
     #[inline]
-    fn bind<R: Bind<S>>(self) -> R {
-        R::bind(self)
+    fn bind_lvalue_const(self) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(self.cast_mut())
+    }
+
+    #[inline]
+    fn bind_rvalue_const(self) -> RvalueRef<Const<T>> {
+        RvalueRef::bind(self.cast_mut())
+    }
+}
+
+impl<T: ByteRepr> ReferenceBinding for Ptr<T> {
+    type Lvalue = LvalueRef<T>;
+    type Rvalue = RvalueRef<T>;
+
+    #[inline]
+    fn bind_lvalue(self) -> LvalueRef<T> {
+        LvalueRef::bind(self)
+    }
+
+    #[inline]
+    fn bind_rvalue(self) -> RvalueRef<T> {
+        RvalueRef::bind(self)
     }
 }
 
@@ -362,6 +358,8 @@ macro_rules! reference_unsafe {
                 Self(std::ptr::null_mut(), PhantomData)
             }
         }
+
+        impl<T: 'static> ByteRepr for $name<T> {}
 
         impl<T> fmt::Debug for $name<T> {
             fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -593,127 +591,80 @@ macro_rules! reference_unsafe {
 reference_unsafe!(LvalueRefUnsafe);
 reference_unsafe!(RvalueRefUnsafe);
 
-pub trait BindUnsafe<S> {
-    fn bind(ptr: *const S) -> Self;
-}
+macro_rules! reference_binding_unsafe {
+    ($($pointer:ty => $mut_pointer:ty),* $(,)?) => {$(
+        impl<T> ConstReferenceBinding for $pointer {
+            type LvalueConst = LvalueRefUnsafe<Const<T>>;
+            type RvalueConst = RvalueRefUnsafe<Const<T>>;
 
-macro_rules! impl_bind_unsafe {
-    ($($marker:ident<$object:ty>),* $(,)?) => {$(
-        impl<S> BindUnsafe<S> for $marker<$object> {
             #[inline]
-            fn bind(ptr: *const S) -> Self {
-                Self(ptr.cast_mut().cast(), PhantomData)
+            fn bind_lvalue_const(self) -> LvalueRefUnsafe<Const<T>> {
+                LvalueRefUnsafe::bind(self as *const T)
+            }
+
+            #[inline]
+            fn bind_rvalue_const(self) -> RvalueRefUnsafe<Const<T>> {
+                RvalueRefUnsafe::bind(self as *const T)
+            }
+        }
+
+        impl<T> ConstReferenceBinding for $mut_pointer {
+            type LvalueConst = LvalueRefUnsafe<Const<T>>;
+            type RvalueConst = RvalueRefUnsafe<Const<T>>;
+
+            #[inline]
+            fn bind_lvalue_const(self) -> LvalueRefUnsafe<Const<T>> {
+                LvalueRefUnsafe::bind(self as *const T)
+            }
+
+            #[inline]
+            fn bind_rvalue_const(self) -> RvalueRefUnsafe<Const<T>> {
+                RvalueRefUnsafe::bind(self as *const T)
+            }
+        }
+
+        impl<T> ReferenceBinding for $mut_pointer {
+            type Lvalue = LvalueRefUnsafe<T>;
+            type Rvalue = RvalueRefUnsafe<T>;
+
+            #[inline]
+            fn bind_lvalue(self) -> LvalueRefUnsafe<T> {
+                LvalueRefUnsafe::bind(self as *const T)
+            }
+
+            #[inline]
+            fn bind_rvalue(self) -> RvalueRefUnsafe<T> {
+                RvalueRefUnsafe::bind(self as *const T)
             }
         }
     )*};
 }
 
-impl_bind_unsafe!(
-    LvalueRefUnsafe<S>,
-    LvalueRefUnsafe<Const<S>>,
-    RvalueRefUnsafe<S>,
-    RvalueRefUnsafe<Const<S>>,
-);
-
-pub trait BindToUnsafe<S>: Sized {
-    fn bind<R: BindUnsafe<S>>(self) -> R;
-
-    #[inline]
-    fn bind_lvalue(self) -> LvalueRefUnsafe<S> {
-        self.bind()
-    }
-
-    #[inline]
-    fn bind_lvalue_const(self) -> LvalueRefUnsafe<Const<S>> {
-        self.bind()
-    }
-
-    #[inline]
-    fn bind_rvalue(self) -> RvalueRefUnsafe<S> {
-        self.bind()
-    }
-
-    #[inline]
-    fn bind_rvalue_const(self) -> RvalueRefUnsafe<Const<S>> {
-        self.bind()
-    }
-
-    #[inline]
-    fn bind_parameter_object(self) -> ParameterObjectUnsafe<S> {
-        self.bind()
-    }
-}
-
-macro_rules! impl_bind_to_unsafe {
-    ($($pointer:ty),* $(,)?) => {$(
-        impl<S> BindToUnsafe<S> for $pointer {
-            #[inline]
-            fn bind<R: BindUnsafe<S>>(self) -> R {
-                R::bind(self)
-            }
-        }
-    )*};
-}
-
-impl_bind_to_unsafe!(*const S, *mut S, &S, &mut S);
-
-pub struct Pointer<T: Cv>(Ptr<T::Object>);
-
-impl<T: Cv> Pointer<T> {
-    #[inline]
-    pub fn bind(ptr: Ptr<T::Object>) -> Self {
-        Self(ptr)
-    }
-
-    #[inline]
-    pub fn as_pointer(&self) -> Ptr<T::Object> {
-        self.0.clone()
-    }
-}
+reference_binding_unsafe!(*const T => *mut T);
 
 pub trait CvUnsafe {
     type Object;
-    // The pointer to a `[const] Object`.
-    type Pointer;
 }
 
-impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for T {
+impl<T: ByteRepr> CvUnsafe for T {
     type Object = T;
-    type Pointer = *mut T;
 }
 
-impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for Const<T> {
+impl<T: ByteRepr> CvUnsafe for Const<T> {
     type Object = T;
-    type Pointer = *const T;
 }
 
-impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for Volatile<T> {
+impl<T: ByteRepr> CvUnsafe for Volatile<T> {
     type Object = T;
-    type Pointer = *mut T;
 }
 
-impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for Const<Volatile<T>> {
+impl<T: ByteRepr> CvUnsafe for Const<Volatile<T>> {
     type Object = T;
-    type Pointer = *const T;
 }
 
-pub struct PointerUnsafe<T: CvUnsafe>(*mut T::Object);
+pub struct ParameterObject<T: ByteRepr>(Ptr<T>);
 
-impl<T: CvUnsafe> PointerUnsafe<T> {
-    #[inline]
-    pub fn bind(ptr: *const T::Object) -> Self {
-        Self(ptr.cast_mut())
-    }
-
-    #[inline]
-    pub fn as_ptr(&self) -> *mut T::Object {
-        self.0
-    }
-}
-
-pub struct ParameterObject<T>(Ptr<T>);
-
-impl<T> ParameterObject<T> {
+impl<T: ByteRepr> ParameterObject<T> {
     #[inline]
     pub fn bind(ptr: Ptr<T>) -> Self {
         Self(ptr)
@@ -729,8 +680,8 @@ pub struct ParameterObjectUnsafe<T>(*mut T);
 
 impl<T> ParameterObjectUnsafe<T> {
     #[inline]
-    pub fn bind(ptr: *mut T) -> Self {
-        Self(ptr)
+    pub fn bind(ptr: *const T) -> Self {
+        Self(ptr.cast_mut())
     }
 
     #[inline]
@@ -747,20 +698,6 @@ impl<T> Clone for ParameterObjectUnsafe<T> {
 }
 
 impl<T> Copy for ParameterObjectUnsafe<T> {}
-
-impl<S> Bind<S> for ParameterObject<S> {
-    #[inline]
-    fn bind(ptr: Ptr<S>) -> Self {
-        Self(ptr)
-    }
-}
-
-impl<S> BindUnsafe<S> for ParameterObjectUnsafe<S> {
-    #[inline]
-    fn bind(ptr: *const S) -> Self {
-        Self(ptr.cast_mut())
-    }
-}
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
@@ -884,7 +821,7 @@ impl<T: Cv> RemoveCvref for RvalueRef<T> {
     type Type = T::Object;
 }
 
-impl<T> RemoveCvref for ParameterObject<T> {
+impl<T: ByteRepr> RemoveCvref for ParameterObject<T> {
     type Type = T;
 }
 

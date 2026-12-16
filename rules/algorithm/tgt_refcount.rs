@@ -53,7 +53,7 @@ fn f2<
     ) {
         T4::assign_from(
             Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
-            Indirection::indirection(__first.as_pointer().bind_lvalue_const()).as_pointer(),
+            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
         );
         PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
         PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -231,7 +231,7 @@ fn f12<
     ) {
         T3::assign_from(
             Indirection::indirection(__it.as_pointer().bind_lvalue_const()).as_pointer(),
-            a2.clone(),
+            a2.clone().bind_lvalue_const(),
         );
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }

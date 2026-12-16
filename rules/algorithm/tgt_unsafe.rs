@@ -17,7 +17,7 @@ unsafe fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable>(
         __first.bind_lvalue_const(),
     );
     let __at = |__i: isize| -> *mut T2 {
-        Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const()).as_ptr()
+        Subscripting::subscripting(__first.bind_lvalue_const(), (&raw const __i).bind_lvalue_const()).as_ptr()
     };
     let mut __order: Vec<isize> = (0..__n).collect();
     // TODO: C++ sort calls operator< once per comparison; this calls it twice.
@@ -59,7 +59,7 @@ unsafe fn f2<
     {
         T4::assign_from(
             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+            Indirection::indirection(__first.bind_lvalue_const()),
         );
         PrefixIncrement::prefix_increment(__first.bind_lvalue());
         PrefixIncrement::prefix_increment(__out.bind_lvalue());
@@ -67,7 +67,7 @@ unsafe fn f2<
     MoveConstructible::move_constructor(ret, __out.bind_rvalue());
 }
 
-unsafe fn f3<T1: CppInputIterator<T3>, T2: ZeroInitialization, T3: Cpp17EqualityComparable<T2>>(
+unsafe fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2>>(
     ret: *mut T1,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -80,7 +80,7 @@ unsafe fn f3<T1: CppInputIterator<T3>, T2: ZeroInitialization, T3: Cpp17Equality
             Indirection::indirection(__it.bind_lvalue_const())
                 .as_ptr()
                 .bind_lvalue_const(),
-            (&a2).bind_lvalue_const(),
+            (&raw const a2).bind_lvalue_const(),
         )
     {
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -104,7 +104,7 @@ unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
         __first.bind_lvalue_const(),
     );
     let __at = |__i: isize| -> *mut T3 {
-        Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const()).as_ptr()
+        Subscripting::subscripting(__first.bind_lvalue_const(), (&raw const __i).bind_lvalue_const()).as_ptr()
     };
     let mut __order: Vec<isize> = (0..__n).collect();
     __order.sort_by(|&__x, &__y| {
@@ -204,7 +204,7 @@ unsafe fn f12<
     while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) {
         T3::assign_from(
             Indirection::indirection(__it.bind_lvalue_const()).as_ptr(),
-            &a2 as *const T2,
+            (&raw const a2).bind_lvalue_const(),
         );
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
@@ -276,7 +276,7 @@ unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(
         __first.bind_lvalue_const(),
     );
     let __at = |__i: isize| -> LvalueRef<T2> {
-        Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+        Subscripting::subscripting(__first.bind_lvalue_const(), (&raw const __i).bind_lvalue_const())
     };
     for __i in (1..__n).rev() {
         let __j = libc::rand() as isize % (__i + 1);

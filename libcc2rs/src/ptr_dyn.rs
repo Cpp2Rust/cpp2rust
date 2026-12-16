@@ -44,7 +44,7 @@ impl<T: ?Sized> PtrDyn<T> {
     }
 }
 
-impl<T> Ptr<T> {
+impl<T: crate::ByteRepr> Ptr<T> {
     #[inline]
     pub fn to_dyn<U: ?Sized>(&self, coerce: fn(Weak<RefCell<T>>) -> Weak<RefCell<U>>) -> PtrDyn<U> {
         match &self.kind {

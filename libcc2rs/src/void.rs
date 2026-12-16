@@ -55,11 +55,11 @@ where
     }
 
     fn is_null(&self) -> bool {
-        Ptr::is_null(self)
+        Ptr::<T>::is_null(self)
     }
 
     fn to_int(&self) -> usize {
-        Ptr::to_int(self)
+        Ptr::<T>::to_int(self)
     }
 
     fn address_only(&self) -> Option<usize> {
@@ -105,6 +105,12 @@ impl<T: ByteRepr + 'static> Ptr<T> {
     }
 }
 
+impl<T: ByteRepr + 'static> Ptr<crate::Const<T>> {
+    pub fn to_any(&self) -> AnyPtr {
+        self.cast_mut().to_any()
+    }
+}
+
 impl crate::ZeroInitialization for AnyPtr {
     #[inline]
     fn zero_init() -> Self {
@@ -133,7 +139,7 @@ impl AnyPtr {
         self.ptr.is_null()
     }
 
-    pub fn downcast<T: 'static>(&self) -> Ptr<T> {
+    pub fn downcast<T: ByteRepr>(&self) -> Ptr<T> {
         self.ptr
             .as_any()
             .downcast_ref::<Ptr<T>>()

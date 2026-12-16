@@ -7,6 +7,7 @@ use std::rc::Rc;
 
 use crate::CStringIterator;
 use crate::rc::{Ptr, PtrKind};
+use crate::reference::Const;
 use crate::reinterpret::{ByteRepr, with_scratch};
 
 // The element types of C strings: `char` and `signed char` map to `i8`,
@@ -278,6 +279,36 @@ impl<T: CChar> Ptr<T> {
     pub fn with_c_os_str<R>(&self, f: impl FnOnce(&std::ffi::OsStr) -> R) -> R {
         use std::os::unix::ffi::OsStrExt;
         self.with_c_bytes(|s| f(std::ffi::OsStr::from_bytes(s)))
+    }
+}
+
+impl<T: CChar> Ptr<Const<T>> {
+    pub fn to_c_string_iterator(&self) -> CStringIterator<T> {
+        self.cast_mut().to_c_string_iterator()
+    }
+
+    pub fn with_c_str<R>(&self, f: impl FnOnce(&[T]) -> R) -> R {
+        self.cast_mut().with_c_str(f)
+    }
+
+    pub fn c_str_len(&self) -> usize {
+        self.cast_mut().c_str_len()
+    }
+
+    pub fn to_c_bytes(&self) -> Vec<T> {
+        self.cast_mut().to_c_bytes()
+    }
+
+    pub fn with_c_bytes<R>(&self, f: impl FnOnce(&[u8]) -> R) -> R {
+        self.cast_mut().with_c_bytes(f)
+    }
+
+    pub fn to_c_u8_bytes(&self) -> Vec<u8> {
+        self.cast_mut().to_c_u8_bytes()
+    }
+
+    pub fn with_c_os_str<R>(&self, f: impl FnOnce(&std::ffi::OsStr) -> R) -> R {
+        self.cast_mut().with_c_os_str(f)
     }
 }
 

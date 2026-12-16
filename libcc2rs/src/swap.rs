@@ -19,6 +19,7 @@ use crate::constructor::{
 };
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
+use crate::reinterpret::ByteRepr;
 
 #[macro_export]
 macro_rules! cpp_move {
@@ -44,7 +45,7 @@ fn not_movable() -> ! {
     panic!("move of a type that can't be copied nor moved")
 }
 
-pub fn pointer<T>(value: &Value<T>) -> Ptr<T> {
+pub fn pointer<T: ByteRepr>(value: &Value<T>) -> Ptr<T> {
     <Value<T> as AsPointer<T>>::as_pointer(value)
 }
 
@@ -98,7 +99,7 @@ pub unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -
     }
 }
 
-pub struct Construct<'a, T>(pub &'a Ptr<T>);
+pub struct Construct<'a, T: ByteRepr>(pub &'a Ptr<T>);
 
 pub trait ConstructMove<T> {
     fn construct(self) -> T;
@@ -124,7 +125,7 @@ impl<T: ZeroInitialization + CopyConstructible> ConstructCopy<T> for &&Construct
     }
 }
 
-impl<T> ConstructNone<T> for &Construct<'_, T> {
+impl<T: ByteRepr> ConstructNone<T> for &Construct<'_, T> {
     fn construct(self) -> T {
         not_movable()
     }

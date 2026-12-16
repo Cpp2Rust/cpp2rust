@@ -8,7 +8,7 @@ use crate::{
     ByteRepr, Const, Constructor, ConstructorUnsafe, Cpp17Allocator, Cpp17AllocatorUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Destructible, DestructibleUnsafe,
     LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NotEqualComparable,
-    NotEqualComparableUnsafe, Pointer, PointerUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
+    NotEqualComparableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
     ZeroInitialization, ZeroInitializationUnsafe,
 };
 
@@ -29,31 +29,31 @@ impl<T> crate::IsCopyConstructible for CxxAllocator<T> {
     type Type = crate::TrueType;
 }
 
-impl<T: 'static> ByteRepr for CxxAllocator<T> {}
+impl<T: ByteRepr> ByteRepr for CxxAllocator<T> {}
 
-impl<T: 'static> Constructor<()> for CxxAllocator<T> {
+impl<T: ByteRepr> Constructor<()> for CxxAllocator<T> {
     fn constructor(this: Ptr<Self>, _: ()) {
         this.write(Self(PhantomData));
     }
 }
 
-impl<T> Destructible for CxxAllocator<T> {
+impl<T: ByteRepr> Destructible for CxxAllocator<T> {
     fn destroy(_: Ptr<Self>) {}
 }
 
-impl<T: 'static> Constructor<(RvalueRef<Self>,)> for CxxAllocator<T> {
+impl<T: ByteRepr> Constructor<(RvalueRef<Self>,)> for CxxAllocator<T> {
     fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
         this.write(Self(PhantomData));
     }
 }
 
-impl<T: 'static> Constructor<(LvalueRef<Const<Self>>,)> for CxxAllocator<T> {
+impl<T: ByteRepr> Constructor<(LvalueRef<Const<Self>>,)> for CxxAllocator<T> {
     fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
         this.write(Self(PhantomData));
     }
 }
 
-impl<T: 'static> Cpp17EqualityComparable for CxxAllocator<T> {
+impl<T: ByteRepr> Cpp17EqualityComparable for CxxAllocator<T> {
     type EqualResult = bool;
 
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -65,7 +65,7 @@ impl<T: 'static> Cpp17EqualityComparable for CxxAllocator<T> {
     }
 }
 
-impl<T: 'static> NotEqualComparable for CxxAllocator<T> {
+impl<T: ByteRepr> NotEqualComparable for CxxAllocator<T> {
     type NotEqualResult = bool;
 
     fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -77,7 +77,7 @@ impl<T: 'static> NotEqualComparable for CxxAllocator<T> {
     }
 }
 
-impl<T: 'static> MoveAssignable for CxxAllocator<T> {
+impl<T: ByteRepr> MoveAssignable for CxxAllocator<T> {
     fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self> {
         this
     }
@@ -95,17 +95,19 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     type HasMaxSize = crate::FalseType;
     type HasSelectOnContainerCopyConstruction = crate::FalseType;
 
-    fn allocate(_: LvalueRef<Self>, n: usize) -> Pointer<T> {
-        Pointer::bind(allocate(n))
+    fn allocate(_: LvalueRef<Self>, n: usize) -> Ptr<T> {
+        allocate(n)
     }
 
-    fn deallocate(_: LvalueRef<Self>, p: Pointer<T>, _: usize) {
-        free(p.as_pointer());
+    fn deallocate(_: LvalueRef<Self>, p: Ptr<T>, _: usize) {
+        free(p);
     }
 }
 
 // std::allocator<T> in the unsafe model.
 pub struct CxxAllocatorUnsafe<T>(PhantomData<T>);
+
+impl<T: 'static> ByteRepr for CxxAllocatorUnsafe<T> {}
 
 impl<T> ZeroInitializationUnsafe for CxxAllocatorUnsafe<T> {
     unsafe fn zero_init() -> Self {
@@ -143,7 +145,7 @@ impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CxxAllocatorUnsaf
     }
 }
 
-impl<T> Cpp17EqualityComparableUnsafe for CxxAllocatorUnsafe<T> {
+impl<T: 'static> Cpp17EqualityComparableUnsafe for CxxAllocatorUnsafe<T> {
     type EqualResult = bool;
 
     unsafe fn equal(
@@ -159,7 +161,7 @@ impl<T> Cpp17EqualityComparableUnsafe for CxxAllocatorUnsafe<T> {
     }
 }
 
-impl<T> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
+impl<T: 'static> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
     type NotEqualResult = bool;
 
     unsafe fn not_equal(
@@ -196,23 +198,23 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     type HasMaxSize = crate::FalseType;
     type HasSelectOnContainerCopyConstruction = crate::FalseType;
 
-    unsafe fn allocate(_: LvalueRefUnsafe<Self>, n: usize) -> PointerUnsafe<T> {
-        PointerUnsafe::bind(allocate_unsafe(n))
+    unsafe fn allocate(_: LvalueRefUnsafe<Self>, n: usize) -> *mut T {
+        allocate_unsafe(n)
     }
 
-    unsafe fn deallocate(_: LvalueRefUnsafe<Self>, p: PointerUnsafe<T>, n: usize) {
-        unsafe { free_unsafe(p.as_ptr(), n) }
+    unsafe fn deallocate(_: LvalueRefUnsafe<Self>, p: *mut T, n: usize) {
+        unsafe { free_unsafe(p, n) }
     }
 }
 
-fn allocate<T: ZeroInitialization>(n: usize) -> Ptr<T> {
+fn allocate<T: ZeroInitialization + ByteRepr>(n: usize) -> Ptr<T> {
     if n == 0 {
         return Ptr::null();
     }
     Ptr::alloc_array((0..n).map(|_| T::zero_init()).collect())
 }
 
-fn free<T>(start: Ptr<T>) {
+fn free<T: ByteRepr>(start: Ptr<T>) {
     if !start.is_null() {
         start.delete();
     }

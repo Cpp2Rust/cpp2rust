@@ -89,11 +89,11 @@ unsafe fn f12<T1: CppBidirectionalIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<
 }
 
 unsafe fn f13<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<T1>, a1: isize) -> *mut T1 {
-    AdditionAssignment::addition_assignment(a0, (&a1).bind_lvalue_const()).as_ptr()
+    AdditionAssignment::addition_assignment(a0, (&raw const a1).bind_lvalue_const()).as_ptr()
 }
 
 unsafe fn f14<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<T1>, a1: isize) -> *mut T1 {
-    SubtractionAssignment::subtraction_assignment(a0, (&a1).bind_lvalue_const()).as_ptr()
+    SubtractionAssignment::subtraction_assignment(a0, (&raw const a1).bind_lvalue_const()).as_ptr()
 }
 
 unsafe fn f15<T1: CppRandomAccessIterator<T2>, T2>(
@@ -101,7 +101,7 @@ unsafe fn f15<T1: CppRandomAccessIterator<T2>, T2>(
     a0: LvalueRef<Const<T1>>,
     a1: isize,
 ) {
-    Addition::addition(ret, a0, (&a1).bind_lvalue_const())
+    Addition::addition(ret, a0, (&raw const a1).bind_lvalue_const())
 }
 
 unsafe fn f16<T1: CppRandomAccessIterator<T2>, T2>(
@@ -109,7 +109,7 @@ unsafe fn f16<T1: CppRandomAccessIterator<T2>, T2>(
     a0: isize,
     a1: LvalueRef<Const<T1>>,
 ) {
-    Addition::addition(ret, a1, (&a0).bind_lvalue_const())
+    Addition::addition(ret, a1, (&raw const a0).bind_lvalue_const())
 }
 
 unsafe fn f17<T1: CppRandomAccessIterator<T2>, T2>(
@@ -117,7 +117,7 @@ unsafe fn f17<T1: CppRandomAccessIterator<T2>, T2>(
     a0: LvalueRef<Const<T1>>,
     a1: isize,
 ) {
-    Subtraction::subtraction(ret, a0, (&a1).bind_lvalue_const())
+    Subtraction::subtraction(ret, a0, (&raw const a1).bind_lvalue_const())
 }
 
 unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2>(
@@ -130,7 +130,7 @@ unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2>(
 }
 
 unsafe fn f19<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<Const<T1>>, a1: isize) -> *mut T2 {
-    Subscripting::subscripting(a0, (&a1).bind_lvalue_const()).as_ptr()
+    Subscripting::subscripting(a0, (&raw const a1).bind_lvalue_const()).as_ptr()
 }
 
 unsafe fn f20<T1: CppRandomAccessIterator<T2>, T2>(

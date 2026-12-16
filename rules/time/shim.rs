@@ -93,6 +93,7 @@ pub struct Timespec {
 impl ByteRepr for ::libc::tm {}
 impl ByteRepr for ::libc::timeval {}
 impl ByteRepr for ::libc::timespec {}
+impl ByteRepr for ::libc::timezone {}
 
 crate::constructor::impl_trivial_copy_move!(::libc::tm, ::libc::timeval, ::libc::timespec,);
 

@@ -3,7 +3,6 @@
 
 #![allow(clippy::missing_safety_doc)]
 
-use crate::ZeroInitializationUnsafe;
 use crate::rc::Ptr;
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RemoveCvref};
 use crate::reinterpret::ByteRepr;
@@ -30,7 +29,7 @@ macro_rules! unary_operator {
         }
 
         pub trait $name_unsafe<L: RemoveCvref<Type = Self> = operand_unsafe!($this Self)>:
-            ZeroInitializationUnsafe + Sized {
+            ByteRepr + Sized {
             type $result;
 
             unsafe fn $method(this: L) -> Self::$result;
@@ -44,7 +43,7 @@ macro_rules! unary_operator {
         }
 
         pub trait $name_unsafe<L: RemoveCvref<Type = Self> = operand_unsafe!($this Self)>:
-            ZeroInitializationUnsafe + Sized {
+            ByteRepr + Sized {
             type $result;
 
             unsafe fn $method(__return: *mut Self::$result, this: L);
@@ -90,10 +89,10 @@ macro_rules! binary_operator {
         }
 
         pub trait $name_unsafe<
-            U: ZeroInitializationUnsafe = Self,
+            U: ByteRepr = Self,
             L: RemoveCvref<Type = Self> = operand_unsafe!($lhs Self),
             R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
-        >: ZeroInitializationUnsafe + Sized
+        >: ByteRepr + Sized
         {
             type $result;
 
@@ -113,10 +112,10 @@ macro_rules! binary_operator {
         }
 
         pub trait $name_unsafe<
-            U: ZeroInitializationUnsafe = Self,
+            U: ByteRepr = Self,
             L: RemoveCvref<Type = Self> = operand_unsafe!($lhs Self),
             R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
-        >: ZeroInitializationUnsafe + Sized
+        >: ByteRepr + Sized
         {
             type $result;
 
@@ -165,7 +164,7 @@ binary_operator!(
 );
 
 macro_rules! increment_decrement {
-    ($v:ident => $inc:expr, $dec:expr; $(<$($param:ident),*> $ty:ty),*) => {$(
+    ($v:ident => $inc:expr, $dec:expr; $(<$($param:ident $(: $bound:path)?),*> $ty:ty),*) => {$(
         impl<$($param: ByteRepr),*> PrefixIncrement for $ty {
             type PrefixIncrementResult = LvalueRef<$ty>;
 
@@ -213,8 +212,11 @@ macro_rules! increment_decrement {
 }
 
 macro_rules! increment_decrement_unsafe {
-    ($v:ident => $inc:expr, $dec:expr; $(<$($param:ident),*> $ty:ty),*) => {$(
-        impl<$($param),*> PrefixIncrementUnsafe for $ty {
+    ($v:ident => $inc:expr, $dec:expr; $(<$($param:ident $(: $bound:path)?),*> $ty:ty),*) => {$(
+        impl<$($param $(: $bound)?),*> PrefixIncrementUnsafe for $ty
+        where
+            $ty: ByteRepr,
+        {
             type PrefixIncrementResult = LvalueRefUnsafe<$ty>;
 
             #[inline]
@@ -225,7 +227,10 @@ macro_rules! increment_decrement_unsafe {
             }
         }
 
-        impl<$($param),*> PostfixIncrementUnsafe for $ty {
+        impl<$($param $(: $bound)?),*> PostfixIncrementUnsafe for $ty
+        where
+            $ty: ByteRepr,
+        {
             type PostfixIncrementResult = $ty;
 
             #[inline]
@@ -236,7 +241,10 @@ macro_rules! increment_decrement_unsafe {
             }
         }
 
-        impl<$($param),*> PrefixDecrementUnsafe for $ty {
+        impl<$($param $(: $bound)?),*> PrefixDecrementUnsafe for $ty
+        where
+            $ty: ByteRepr,
+        {
             type PrefixDecrementResult = LvalueRefUnsafe<$ty>;
 
             #[inline]
@@ -247,7 +255,10 @@ macro_rules! increment_decrement_unsafe {
             }
         }
 
-        impl<$($param),*> PostfixDecrementUnsafe for $ty {
+        impl<$($param $(: $bound)?),*> PostfixDecrementUnsafe for $ty
+        where
+            $ty: ByteRepr,
+        {
             type PostfixDecrementResult = $ty;
 
             #[inline]
@@ -273,7 +284,10 @@ arithmetic_increment_decrement!(
 );
 arithmetic_increment_decrement!(v => *v + 1.0, *v - 1.0; f32, f64);
 
-increment_decrement!(v => v.offset(1), v.offset(-1); <T> Ptr<T>);
+increment_decrement!(
+    v => v.offset(1), v.offset(-1);
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>
+);
 
 increment_decrement_unsafe!(
     v => v.wrapping_offset(1), v.wrapping_offset(-1);
@@ -286,6 +300,30 @@ impl<T: ByteRepr> Indirection for Ptr<T> {
     #[inline]
     fn indirection(this: LvalueRef<Const<Ptr<T>>>) -> LvalueRef<T> {
         LvalueRef::bind(this.as_pointer().with(Ptr::clone))
+    }
+}
+
+impl<T: ByteRepr> Indirection for Ptr<Const<T>> {
+    type IndirectionResult = LvalueRef<Const<T>>;
+
+    #[inline]
+    fn indirection(this: LvalueRef<Const<Ptr<Const<T>>>>) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(this.as_pointer().with(|p| p.cast_mut()))
+    }
+}
+
+impl<T: ByteRepr> Subscripting<isize> for Ptr<Const<T>> {
+    type SubscriptingResult = LvalueRef<Const<T>>;
+
+    #[inline]
+    fn subscripting(
+        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
+        rhs: LvalueRef<Const<isize>>,
+    ) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(
+            lhs.as_pointer()
+                .with(|p| p.offset(rhs.as_pointer().read()).cast_mut()),
+        )
     }
 }
 
@@ -349,8 +387,62 @@ impl<T: ByteRepr> Subtraction for Ptr<T> {
         lhs: LvalueRef<Const<Ptr<T>>>,
         rhs: LvalueRef<Const<Ptr<T>>>,
     ) {
-        let lhs = lhs.as_pointer().with(Ptr::get_offset);
-        let rhs = rhs.as_pointer().with(Ptr::get_offset);
+        let lhs = lhs.as_pointer().with(Ptr::<T>::get_offset);
+        let rhs = rhs.as_pointer().with(Ptr::<T>::get_offset);
+        __return.write(lhs as isize - rhs as isize);
+    }
+}
+
+impl<T: ByteRepr> Addition<isize> for Ptr<Const<T>> {
+    type AdditionResult = Ptr<Const<T>>;
+
+    #[inline]
+    fn addition(
+        __return: Ptr<Ptr<Const<T>>>,
+        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
+        rhs: LvalueRef<Const<isize>>,
+    ) {
+        __return.write(lhs.as_pointer().with(|p| p.offset(rhs.as_pointer().read())));
+    }
+}
+
+impl<T: ByteRepr> Addition<Ptr<Const<T>>> for isize {
+    type AdditionResult = Ptr<Const<T>>;
+
+    #[inline]
+    fn addition(
+        __return: Ptr<Ptr<Const<T>>>,
+        lhs: LvalueRef<Const<isize>>,
+        rhs: LvalueRef<Const<Ptr<Const<T>>>>,
+    ) {
+        __return.write(rhs.as_pointer().with(|p| p.offset(lhs.as_pointer().read())));
+    }
+}
+
+impl<T: ByteRepr> Subtraction<isize> for Ptr<Const<T>> {
+    type SubtractionResult = Ptr<Const<T>>;
+
+    #[inline]
+    fn subtraction(
+        __return: Ptr<Ptr<Const<T>>>,
+        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
+        rhs: LvalueRef<Const<isize>>,
+    ) {
+        __return.write(lhs.as_pointer().with(|p| p.offset(-rhs.as_pointer().read())));
+    }
+}
+
+impl<T: ByteRepr> Subtraction for Ptr<Const<T>> {
+    type SubtractionResult = isize;
+
+    #[inline]
+    fn subtraction(
+        __return: Ptr<isize>,
+        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
+        rhs: LvalueRef<Const<Ptr<Const<T>>>>,
+    ) {
+        let lhs = lhs.as_pointer().with(Ptr::<Const<T>>::get_offset);
+        let rhs = rhs.as_pointer().with(Ptr::<Const<T>>::get_offset);
         __return.write(lhs as isize - rhs as isize);
     }
 }
@@ -383,9 +475,37 @@ impl<T: ByteRepr> SubtractionAssignment<isize> for Ptr<T> {
     }
 }
 
+impl<T: ByteRepr> AdditionAssignment<isize> for Ptr<Const<T>> {
+    type AdditionAssignmentResult = LvalueRef<Ptr<Const<T>>>;
+
+    #[inline]
+    fn addition_assignment(
+        lhs: LvalueRef<Ptr<Const<T>>>,
+        rhs: LvalueRef<Const<isize>>,
+    ) -> LvalueRef<Ptr<Const<T>>> {
+        let n = rhs.as_pointer().read();
+        lhs.as_pointer().with_mut(|p| *p = p.offset(n));
+        lhs
+    }
+}
+
+impl<T: ByteRepr> SubtractionAssignment<isize> for Ptr<Const<T>> {
+    type SubtractionAssignmentResult = LvalueRef<Ptr<Const<T>>>;
+
+    #[inline]
+    fn subtraction_assignment(
+        lhs: LvalueRef<Ptr<Const<T>>>,
+        rhs: LvalueRef<Const<isize>>,
+    ) -> LvalueRef<Ptr<Const<T>>> {
+        let n = rhs.as_pointer().read();
+        lhs.as_pointer().with_mut(|p| *p = p.offset(-n));
+        lhs
+    }
+}
+
 macro_rules! raw_pointer_operators {
     ($($ptr:ty),*) => {$(
-        impl<T> IndirectionUnsafe for $ptr {
+        impl<T: 'static> IndirectionUnsafe for $ptr {
             type IndirectionResult = LvalueRefUnsafe<T>;
 
             #[inline]
@@ -394,7 +514,7 @@ macro_rules! raw_pointer_operators {
             }
         }
 
-        impl<T> SubscriptingUnsafe<isize> for $ptr {
+        impl<T: 'static> SubscriptingUnsafe<isize> for $ptr {
             type SubscriptingResult = LvalueRefUnsafe<T>;
 
             #[inline]
@@ -406,7 +526,7 @@ macro_rules! raw_pointer_operators {
             }
         }
 
-        impl<T> AdditionUnsafe<isize> for $ptr {
+        impl<T: 'static> AdditionUnsafe<isize> for $ptr {
             type AdditionResult = $ptr;
 
             #[inline]
@@ -419,7 +539,7 @@ macro_rules! raw_pointer_operators {
             }
         }
 
-        impl<T> AdditionUnsafe<$ptr> for isize {
+        impl<T: 'static> AdditionUnsafe<$ptr> for isize {
             type AdditionResult = $ptr;
 
             #[inline]
@@ -432,7 +552,7 @@ macro_rules! raw_pointer_operators {
             }
         }
 
-        impl<T> SubtractionUnsafe<isize> for $ptr {
+        impl<T: 'static> SubtractionUnsafe<isize> for $ptr {
             type SubtractionResult = $ptr;
 
             #[inline]
@@ -445,7 +565,7 @@ macro_rules! raw_pointer_operators {
             }
         }
 
-        impl<T> SubtractionUnsafe for $ptr {
+        impl<T: 'static> SubtractionUnsafe for $ptr {
             type SubtractionResult = isize;
 
             #[inline]
@@ -458,7 +578,7 @@ macro_rules! raw_pointer_operators {
             }
         }
 
-        impl<T> AdditionAssignmentUnsafe<isize> for $ptr {
+        impl<T: 'static> AdditionAssignmentUnsafe<isize> for $ptr {
             type AdditionAssignmentResult = LvalueRefUnsafe<$ptr>;
 
             #[inline]
@@ -471,7 +591,7 @@ macro_rules! raw_pointer_operators {
             }
         }
 
-        impl<T> SubtractionAssignmentUnsafe<isize> for $ptr {
+        impl<T: 'static> SubtractionAssignmentUnsafe<isize> for $ptr {
             type SubtractionAssignmentResult = LvalueRefUnsafe<$ptr>;
 
             #[inline]
@@ -493,11 +613,20 @@ impl<T: ByteRepr> LogicalNot for Ptr<T> {
 
     #[inline]
     fn logical_not(this: LvalueRef<Const<Ptr<T>>>) -> bool {
-        this.as_pointer().with(Ptr::is_null)
+        this.as_pointer().with(Ptr::<T>::is_null)
     }
 }
 
-impl<T> LogicalNotUnsafe for *mut T {
+impl<T: ByteRepr> LogicalNot for Ptr<Const<T>> {
+    type LogicalNotResult = bool;
+
+    #[inline]
+    fn logical_not(this: LvalueRef<Const<Ptr<Const<T>>>>) -> bool {
+        this.as_pointer().with(Ptr::<Const<T>>::is_null)
+    }
+}
+
+impl<T: 'static> LogicalNotUnsafe for *mut T {
     type LogicalNotResult = bool;
 
     #[inline]
@@ -506,7 +635,7 @@ impl<T> LogicalNotUnsafe for *mut T {
     }
 }
 
-impl<T> LogicalNotUnsafe for *const T {
+impl<T: 'static> LogicalNotUnsafe for *const T {
     type LogicalNotResult = bool;
 
     #[inline]

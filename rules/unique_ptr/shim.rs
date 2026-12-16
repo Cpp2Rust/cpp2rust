@@ -33,7 +33,7 @@ impl<T> crate::IsCopyConstructible for Option<Box<[T]>> {
 }
 
 // TODO: destroy the owned object; this destructor does nothing.
-impl<T> crate::Destructible for Option<Value<T>> {
+impl<T: ByteRepr> crate::Destructible for Option<Value<T>> {
     fn destroy(_this: Ptr<Self>) {}
 }
 

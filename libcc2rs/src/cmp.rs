@@ -12,7 +12,7 @@ use crate::reinterpret::ByteRepr;
 use crate::type_traits::{FalseType, IsThreeWayComparable, TrueType};
 use crate::{
     PartialOrdering, StrongOrdering, WEAK_ORDERING_EQUIVALENT, WEAK_ORDERING_GREATER,
-    WEAK_ORDERING_LESS, WeakOrdering, ZeroInitializationUnsafe,
+    WEAK_ORDERING_LESS, WeakOrdering,
 };
 
 pub trait LessThanComparable<
@@ -21,17 +21,17 @@ pub trait LessThanComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type Result;
+    type Result: ByteRepr;
 
     fn less(__return: Ptr<Self::Result>, a: L, b: R);
     fn is_less(a: L, b: R) -> bool;
 }
 
 pub trait LessThanComparableUnsafe<
-    U: ZeroInitializationUnsafe = Self,
+    U: ByteRepr = Self,
     L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
->: ZeroInitializationUnsafe + Sized
+>: ByteRepr + Sized
 {
     type Result;
 
@@ -50,17 +50,17 @@ pub trait Cpp17EqualityComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type EqualResult;
+    type EqualResult: ByteRepr;
 
     fn equal(__return: Ptr<Self::EqualResult>, a: L, b: R);
     fn is_equal(a: L, b: R) -> bool;
 }
 
 pub trait Cpp17EqualityComparableUnsafe<
-    U: ZeroInitializationUnsafe = Self,
+    U: ByteRepr = Self,
     L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
->: ZeroInitializationUnsafe + Sized
+>: ByteRepr + Sized
 {
     type EqualResult;
 
@@ -79,17 +79,17 @@ pub trait NotEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type NotEqualResult;
+    type NotEqualResult: ByteRepr;
 
     fn not_equal(__return: Ptr<Self::NotEqualResult>, a: L, b: R);
     fn is_not_equal(a: L, b: R) -> bool;
 }
 
 pub trait NotEqualComparableUnsafe<
-    U: ZeroInitializationUnsafe = Self,
+    U: ByteRepr = Self,
     L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
->: ZeroInitializationUnsafe + Sized
+>: ByteRepr + Sized
 {
     type NotEqualResult;
 
@@ -114,12 +114,12 @@ where
 {
 }
 
-pub trait WeaklyEqualityComparableWithUnsafe<U: ZeroInitializationUnsafe = Self>:
+pub trait WeaklyEqualityComparableWithUnsafe<U: ByteRepr = Self>:
     Cpp17EqualityComparableUnsafe<U> + NotEqualComparableUnsafe<U>
 {
 }
 
-impl<T, U: ZeroInitializationUnsafe> WeaklyEqualityComparableWithUnsafe<U> for T
+impl<T, U: ByteRepr> WeaklyEqualityComparableWithUnsafe<U> for T
 where
     T: Cpp17EqualityComparableUnsafe<U> + NotEqualComparableUnsafe<U>,
     U: Cpp17EqualityComparableUnsafe<T> + NotEqualComparableUnsafe<T>,
@@ -160,8 +160,8 @@ where
 }
 
 macro_rules! impl_less_than_comparable {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::LessThanComparable for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::LessThanComparable for $ty
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
@@ -186,10 +186,10 @@ macro_rules! impl_less_than_comparable {
 }
 
 macro_rules! impl_less_than_comparable_unsafe {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::LessThanComparableUnsafe for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::LessThanComparableUnsafe for $ty
         where
-            $ty: PartialOrd,
+            $ty: PartialOrd + $crate::ByteRepr,
         {
             type Result = bool;
 
@@ -216,7 +216,7 @@ macro_rules! impl_less_than_comparable_unsafe {
 impl_less_than_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>,
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
 );
 
 impl_less_than_comparable_unsafe!(
@@ -466,7 +466,7 @@ macro_rules! impl_cpp17_equality_comparable_unsafe {
     ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
         impl<$($param $(: $bound)?),*> $crate::Cpp17EqualityComparableUnsafe for $ty
         where
-            $ty: PartialEq,
+            $ty: PartialEq + $crate::ByteRepr,
         {
             type EqualResult = bool;
 
@@ -494,7 +494,7 @@ macro_rules! impl_not_equal_comparable_unsafe {
     ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
         impl<$($param $(: $bound)?),*> $crate::NotEqualComparableUnsafe for $ty
         where
-            $ty: PartialEq,
+            $ty: PartialEq + $crate::ByteRepr,
         {
             type NotEqualResult = bool;
 
@@ -521,13 +521,13 @@ macro_rules! impl_not_equal_comparable_unsafe {
 impl_cpp17_equality_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>, <T> Option<T>, <> crate::DataMemberPointer,
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>, <T> Option<T>, <> crate::DataMemberPointer,
 );
 
 impl_not_equal_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>, <T> Option<T>, <> crate::DataMemberPointer,
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>, <T> Option<T>, <> crate::DataMemberPointer,
 );
 
 impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Vec<T>
@@ -808,17 +808,17 @@ pub trait GreaterThanComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterResult;
+    type GreaterResult: ByteRepr;
 
     fn greater(__return: Ptr<Self::GreaterResult>, a: L, b: R);
     fn is_greater(a: L, b: R) -> bool;
 }
 
 pub trait GreaterThanComparableUnsafe<
-    U: ZeroInitializationUnsafe = Self,
+    U: ByteRepr = Self,
     L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
->: ZeroInitializationUnsafe + Sized
+>: ByteRepr + Sized
 {
     type GreaterResult;
 
@@ -837,17 +837,17 @@ pub trait LessEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type LessEqualResult;
+    type LessEqualResult: ByteRepr;
 
     fn less_equal(__return: Ptr<Self::LessEqualResult>, a: L, b: R);
     fn is_less_equal(a: L, b: R) -> bool;
 }
 
 pub trait LessEqualComparableUnsafe<
-    U: ZeroInitializationUnsafe = Self,
+    U: ByteRepr = Self,
     L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
->: ZeroInitializationUnsafe + Sized
+>: ByteRepr + Sized
 {
     type LessEqualResult;
 
@@ -866,17 +866,17 @@ pub trait GreaterEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterEqualResult;
+    type GreaterEqualResult: ByteRepr;
 
     fn greater_equal(__return: Ptr<Self::GreaterEqualResult>, a: L, b: R);
     fn is_greater_equal(a: L, b: R) -> bool;
 }
 
 pub trait GreaterEqualComparableUnsafe<
-    U: ZeroInitializationUnsafe = Self,
+    U: ByteRepr = Self,
     L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
->: ZeroInitializationUnsafe + Sized
+>: ByteRepr + Sized
 {
     type GreaterEqualResult;
 
@@ -910,7 +910,7 @@ where
 {
 }
 
-pub trait PartiallyOrderedWithUnsafe<U: ZeroInitializationUnsafe = Self>:
+pub trait PartiallyOrderedWithUnsafe<U: ByteRepr = Self>:
     LessThanComparableUnsafe<U>
     + GreaterThanComparableUnsafe<U>
     + LessEqualComparableUnsafe<U>
@@ -918,7 +918,7 @@ pub trait PartiallyOrderedWithUnsafe<U: ZeroInitializationUnsafe = Self>:
 {
 }
 
-impl<T, U: ZeroInitializationUnsafe> PartiallyOrderedWithUnsafe<U> for T
+impl<T, U: ByteRepr> PartiallyOrderedWithUnsafe<U> for T
 where
     T: LessThanComparableUnsafe<U>
         + GreaterThanComparableUnsafe<U>
@@ -971,8 +971,8 @@ where
 }
 
 macro_rules! impl_greater_than_comparable {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::GreaterThanComparable for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::GreaterThanComparable for $ty
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
@@ -997,10 +997,10 @@ macro_rules! impl_greater_than_comparable {
 }
 
 macro_rules! impl_greater_than_comparable_unsafe {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::GreaterThanComparableUnsafe for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::GreaterThanComparableUnsafe for $ty
         where
-            $ty: PartialOrd,
+            $ty: PartialOrd + $crate::ByteRepr,
         {
             type GreaterResult = bool;
 
@@ -1025,8 +1025,8 @@ macro_rules! impl_greater_than_comparable_unsafe {
 }
 
 macro_rules! impl_less_equal_comparable {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::LessEqualComparable for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::LessEqualComparable for $ty
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
@@ -1051,10 +1051,10 @@ macro_rules! impl_less_equal_comparable {
 }
 
 macro_rules! impl_less_equal_comparable_unsafe {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::LessEqualComparableUnsafe for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::LessEqualComparableUnsafe for $ty
         where
-            $ty: PartialOrd,
+            $ty: PartialOrd + $crate::ByteRepr,
         {
             type LessEqualResult = bool;
 
@@ -1081,8 +1081,8 @@ macro_rules! impl_less_equal_comparable_unsafe {
 }
 
 macro_rules! impl_greater_equal_comparable {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::GreaterEqualComparable for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::GreaterEqualComparable for $ty
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
@@ -1107,10 +1107,10 @@ macro_rules! impl_greater_equal_comparable {
 }
 
 macro_rules! impl_greater_equal_comparable_unsafe {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::GreaterEqualComparableUnsafe for $ty
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::GreaterEqualComparableUnsafe for $ty
         where
-            $ty: PartialOrd,
+            $ty: PartialOrd + $crate::ByteRepr,
         {
             type GreaterEqualResult = bool;
 
@@ -1139,7 +1139,7 @@ macro_rules! impl_greater_equal_comparable_unsafe {
 impl_greater_than_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>,
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
 );
 
 impl_greater_than_comparable_unsafe!(
@@ -1151,7 +1151,7 @@ impl_greater_than_comparable_unsafe!(
 impl_less_equal_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>,
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
 );
 
 impl_less_equal_comparable_unsafe!(
@@ -1163,7 +1163,7 @@ impl_less_equal_comparable_unsafe!(
 impl_greater_equal_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>,
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
 );
 
 impl_greater_equal_comparable_unsafe!(
@@ -1241,8 +1241,8 @@ impl<T: ThreeWayComparableUnsafe> ThreeWayComparableWithUnsafe<T> for T {
 }
 
 macro_rules! impl_three_way_comparable {
-    ($category:ident, $order:ident :: $compare:ident, $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::ThreeWayComparable for $ty
+    ($category:ident, $order:ident :: $compare:ident, $(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::ThreeWayComparable for $ty
         where
             $ty: $order
                 + $crate::ByteRepr
@@ -1263,10 +1263,10 @@ macro_rules! impl_three_way_comparable {
 }
 
 macro_rules! impl_three_way_comparable_unsafe {
-    ($category:ident, $order:ident :: $compare:ident, $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::ThreeWayComparableUnsafe for $ty
+    ($category:ident, $order:ident :: $compare:ident, $(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::ThreeWayComparableUnsafe for $ty
         where
-            $ty: $order,
+            $ty: $order + $crate::ByteRepr,
         {
             type Category = $crate::$category;
 
@@ -1393,7 +1393,7 @@ impl_three_way_comparable!(
     StrongOrdering, Ord::cmp,
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize,
-    <T> Ptr<T>,
+    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
 );
 
 impl_three_way_comparable!(PartialOrdering, PartialOrd::partial_cmp, <> f32, <> f64);
@@ -1408,7 +1408,7 @@ impl_three_way_comparable_unsafe!(
 impl_three_way_comparable_unsafe!(PartialOrdering, PartialOrd::partial_cmp, <> f32, <> f64);
 
 // The order of two values that std::sort and std::map derive from operator<.
-pub fn cpp_cmp<T: LessThanComparable>(lhs: &Ptr<T>, rhs: &Ptr<T>) -> Ordering {
+pub fn cpp_cmp<T: LessThanComparable + ByteRepr>(lhs: &Ptr<T>, rhs: &Ptr<T>) -> Ordering {
     let (x, y) = (LvalueRef::bind(lhs.clone()), LvalueRef::bind(rhs.clone()));
     if T::is_less(x, y) {
         return Ordering::Less;

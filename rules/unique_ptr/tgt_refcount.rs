@@ -13,11 +13,11 @@ fn t2<T1>() -> Option<Value<Box<[T1]>>> {
     None
 }
 
-fn t3<T1>() -> Ptr<T1> {
+fn t3<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn t4<T1>() -> Ptr<T1> {
+fn t4<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
@@ -31,15 +31,15 @@ fn f1<T1: CppArray<T2>, T2: DefaultConstructible + ZeroInitialization>(
     )))
 }
 
-fn f2<T1>(a0: Option<Value<T1>>) -> Ptr<T1> {
+fn f2<T1: ByteRepr>(a0: Option<Value<T1>>) -> Ptr<T1> {
     a0.as_pointer()
 }
 
-fn f3<T1>(a0: Ptr<T1>) -> Option<Value<T1>> {
+fn f3<T1: ByteRepr>(a0: Ptr<T1>) -> Option<Value<T1>> {
     a0.to_owned_opt()
 }
 
-fn f4<T1>(a0: Ptr<T1>) -> Option<Value<Box<[T1]>>> {
+fn f4<T1: ByteRepr>(a0: Ptr<T1>) -> Option<Value<Box<[T1]>>> {
     a0.to_owned_opt()
 }
 
@@ -51,7 +51,7 @@ fn f6<T1: ByteRepr>(a0: Ptr<Option<Value<Box<[T1]>>>>, a1: Ptr<T1>) {
     a0.write(a1.to_owned_opt())
 }
 
-fn f7<T1>(a0: Option<Value<Box<[T1]>>>) -> Ptr<T1> {
+fn f7<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>) -> Ptr<T1> {
     a0.decay()
 }
 
@@ -99,15 +99,15 @@ fn f15<'a, T1>(
     a0
 }
 
-fn f17<T1>(a0: Option<Value<T1>>) -> Ptr<T1> {
+fn f17<T1: ByteRepr>(a0: Option<Value<T1>>) -> Ptr<T1> {
     a0.as_pointer()
 }
 
-fn f18<T1>(a0: Option<Value<T1>>) -> Ptr<T1> {
+fn f18<T1: ByteRepr>(a0: Option<Value<T1>>) -> Ptr<T1> {
     a0.as_pointer()
 }
 
-fn f19<T1>(a0: Option<Value<Box<[T1]>>>, a1: usize) -> Ptr<T1> {
+fn f19<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>, a1: usize) -> Ptr<T1> {
     a0.decay().offset(a1)
 }
 

@@ -13,6 +13,7 @@ use std::{
 
 use crate::escape;
 use crate::field::Root;
+use crate::reference::{Const, Cv};
 use crate::reinterpret::{ByteRepr, OriginalAlloc, with_scratch};
 
 pub type Value<T> = Rc<RefCell<T>>;
@@ -171,7 +172,7 @@ where
     }
 }
 
-impl<T: 'static> Ptr<T> {
+impl<T: ByteRepr> Ptr<T> {
     // The allocation that the pointer points into, which borrow_in borrows the
     // object from. These are not inlined into the parents of Nested pointers.
     #[inline(never)]
@@ -471,12 +472,12 @@ impl<T> PtrKind<T> {
     }
 }
 
-pub struct Ptr<T> {
+pub struct Ptr<T: Cv> {
     pub(crate) offset: usize,
-    pub(crate) kind: PtrKind<T>,
+    pub(crate) kind: PtrKind<T::Object>,
 }
 
-impl<T> Default for Ptr<T> {
+impl<T: Cv> Default for Ptr<T> {
     fn default() -> Self {
         Self {
             offset: 0,
@@ -485,14 +486,14 @@ impl<T> Default for Ptr<T> {
     }
 }
 
-impl<T> crate::ZeroInitialization for Ptr<T> {
+impl<T: Cv> crate::ZeroInitialization for Ptr<T> {
     #[inline]
     fn zero_init() -> Self {
-        Ptr::null()
+        Self::default()
     }
 }
 
-impl<T> Clone for Ptr<T> {
+impl<T: Cv> Clone for Ptr<T> {
     #[inline]
     fn clone(&self) -> Self {
         Self {
@@ -528,7 +529,7 @@ impl<T: ByteRepr> PartialOrd for Ptr<T> {
     }
 }
 
-impl<T> Ptr<T> {
+impl<T: Cv> Ptr<T> {
     #[inline]
     pub fn null() -> Self {
         Self {
@@ -536,7 +537,9 @@ impl<T> Ptr<T> {
             kind: PtrKind::Null,
         }
     }
+}
 
+impl<T: ByteRepr> Ptr<T> {
     #[inline]
     pub fn alloc(value: T) -> Self {
         let owner = Rc::new(RefCell::new(value));
@@ -882,7 +885,7 @@ impl<T> Ptr<T> {
     }
 }
 
-impl<T> Ptr<T> {
+impl<T: ByteRepr> Ptr<T> {
     #[inline(always)]
     pub fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R
     where
@@ -1395,7 +1398,7 @@ impl<T: ByteRepr> Sub for Ptr<T> {
 
 macro_rules! impl_ptr_add_sub_assign {
     ($($rhs:ty),+) => { $(
-        impl<T> std::ops::AddAssign<$rhs> for Ptr<T> {
+        impl<T: ByteRepr> std::ops::AddAssign<$rhs> for Ptr<T> {
             #[inline]
             fn add_assign(&mut self, other: $rhs) {
                 let step = self.elem_step();
@@ -1404,7 +1407,7 @@ macro_rules! impl_ptr_add_sub_assign {
                 );
             }
         }
-        impl<T> std::ops::SubAssign<$rhs> for Ptr<T> {
+        impl<T: ByteRepr> std::ops::SubAssign<$rhs> for Ptr<T> {
             #[inline]
             fn sub_assign(&mut self, other: $rhs) {
                 let step = self.elem_step();
@@ -1413,28 +1416,44 @@ macro_rules! impl_ptr_add_sub_assign {
                 );
             }
         }
+        impl<T: ByteRepr> std::ops::AddAssign<$rhs> for Ptr<Const<T>> {
+            #[inline]
+            fn add_assign(&mut self, other: $rhs) {
+                let mut ptr = self.cast_mut();
+                ptr += other;
+                *self = ptr.cast_const();
+            }
+        }
+        impl<T: ByteRepr> std::ops::SubAssign<$rhs> for Ptr<Const<T>> {
+            #[inline]
+            fn sub_assign(&mut self, other: $rhs) {
+                let mut ptr = self.cast_mut();
+                ptr -= other;
+                *self = ptr.cast_const();
+            }
+        }
     )+ }
 }
 impl_ptr_add_sub_assign!(i32, u32, i64, u64, isize, usize);
 
 macro_rules! impl_ptr_add_sub {
     ($($rhs:ty),+) => { $(
-        impl<T> std::ops::Add<$rhs> for &Ptr<T> {
+        impl<T: ByteRepr> std::ops::Add<$rhs> for &Ptr<T> {
             type Output = Ptr<T>;
             #[inline]
             fn add(self, other: $rhs) -> Ptr<T> { let mut r = self.clone(); r += other; r }
         }
-        impl<T> std::ops::Sub<$rhs> for &Ptr<T> {
+        impl<T: ByteRepr> std::ops::Sub<$rhs> for &Ptr<T> {
             type Output = Ptr<T>;
             #[inline]
             fn sub(self, other: $rhs) -> Ptr<T> { let mut r = self.clone(); r += -(other as isize); r }
         }
-        impl<T> std::ops::Add<$rhs> for Ptr<T> {
+        impl<T: ByteRepr> std::ops::Add<$rhs> for Ptr<T> {
             type Output = Self;
             #[inline]
             fn add(mut self, other: $rhs) -> Self { self += other; self }
         }
-        impl<T> std::ops::Sub<$rhs> for Ptr<T> {
+        impl<T: ByteRepr> std::ops::Sub<$rhs> for Ptr<T> {
             type Output = Self;
             #[inline]
             fn sub(mut self, other: $rhs) -> Self { self += -(other as isize); self }
@@ -1443,7 +1462,57 @@ macro_rules! impl_ptr_add_sub {
 }
 impl_ptr_add_sub!(i32, u32, i64, u64, isize, usize);
 
-impl<T> PostfixInc for Ptr<T> {
+macro_rules! impl_const_ptr_add_sub {
+    ($($rhs:ty),+) => { $(
+        impl<T: ByteRepr> std::ops::Add<$rhs> for Ptr<Const<T>> {
+            type Output = Self;
+            #[inline]
+            fn add(self, other: $rhs) -> Self { (self.cast_mut() + other).cast_const() }
+        }
+        impl<T: ByteRepr> std::ops::Sub<$rhs> for Ptr<Const<T>> {
+            type Output = Self;
+            #[inline]
+            fn sub(self, other: $rhs) -> Self { (self.cast_mut() - other).cast_const() }
+        }
+    )+ }
+}
+impl_const_ptr_add_sub!(i32, u32, i64, u64, isize, usize);
+
+impl<T: ByteRepr> PostfixInc for Ptr<Const<T>> {
+    #[inline]
+    fn postfix_inc(&mut self) -> Self {
+        let ret = self.clone();
+        *self += 1isize;
+        ret
+    }
+}
+
+impl<T: ByteRepr> PostfixDec for Ptr<Const<T>> {
+    #[inline]
+    fn postfix_dec(&mut self) -> Self {
+        let ret = self.clone();
+        *self -= 1isize;
+        ret
+    }
+}
+
+impl<T: ByteRepr> PrefixInc for Ptr<Const<T>> {
+    #[inline]
+    fn prefix_inc(&mut self) -> &mut Self {
+        *self += 1isize;
+        self
+    }
+}
+
+impl<T: ByteRepr> PrefixDec for Ptr<Const<T>> {
+    #[inline]
+    fn prefix_dec(&mut self) -> &mut Self {
+        *self -= 1isize;
+        self
+    }
+}
+
+impl<T: ByteRepr> PostfixInc for Ptr<T> {
     #[inline]
     fn postfix_inc(&mut self) -> Self {
         let ret = self.clone();
@@ -1452,7 +1521,7 @@ impl<T> PostfixInc for Ptr<T> {
     }
 }
 
-impl<T> PostfixDec for Ptr<T> {
+impl<T: ByteRepr> PostfixDec for Ptr<T> {
     #[inline]
     fn postfix_dec(&mut self) -> Self {
         let ret = self.clone();
@@ -1461,7 +1530,7 @@ impl<T> PostfixDec for Ptr<T> {
     }
 }
 
-impl<T> PrefixInc for Ptr<T> {
+impl<T: ByteRepr> PrefixInc for Ptr<T> {
     #[inline]
     fn prefix_inc(&mut self) -> &mut Self {
         self.offset = self.offset.wrapping_add(self.elem_step());
@@ -1469,7 +1538,7 @@ impl<T> PrefixInc for Ptr<T> {
     }
 }
 
-impl<T> PrefixDec for Ptr<T> {
+impl<T: ByteRepr> PrefixDec for Ptr<T> {
     #[inline]
     fn prefix_dec(&mut self) -> &mut Self {
         self.offset = self.offset.wrapping_sub(self.elem_step());
@@ -1477,13 +1546,13 @@ impl<T> PrefixDec for Ptr<T> {
     }
 }
 
-pub trait AsPointer<T> {
+pub trait AsPointer<T: ByteRepr> {
     fn as_pointer(&self) -> Ptr<T>;
 }
 
 // A pointer to the elements of the container that self holds, which is what
 // the container decays to, e.g., `v.decay()` for `v.as_pointer().decay()`.
-pub trait Decay<T> {
+pub trait Decay<T: ByteRepr> {
     fn decay(&self) -> Ptr<T>;
 }
 
@@ -1494,7 +1563,7 @@ impl<T: ByteRepr> Decay<T> for Rc<RefCell<Vec<T>>> {
     }
 }
 
-impl<T> Decay<T> for Rc<RefCell<Box<[T]>>> {
+impl<T: ByteRepr> Decay<T> for Rc<RefCell<Box<[T]>>> {
     #[inline]
     fn decay(&self) -> Ptr<T> {
         Ptr {
@@ -1504,7 +1573,7 @@ impl<T> Decay<T> for Rc<RefCell<Box<[T]>>> {
     }
 }
 
-impl<T> Decay<T> for Option<Rc<RefCell<Box<[T]>>>> {
+impl<T: ByteRepr> Decay<T> for Option<Rc<RefCell<Box<[T]>>>> {
     #[inline]
     fn decay(&self) -> Ptr<T> {
         match self {
@@ -1514,7 +1583,7 @@ impl<T> Decay<T> for Option<Rc<RefCell<Box<[T]>>>> {
     }
 }
 
-impl<T> AsPointer<T> for Rc<RefCell<T>> {
+impl<T: ByteRepr> AsPointer<T> for Rc<RefCell<T>> {
     #[inline]
     fn as_pointer(&self) -> Ptr<T> {
         Ptr {
@@ -1524,7 +1593,7 @@ impl<T> AsPointer<T> for Rc<RefCell<T>> {
     }
 }
 
-impl<T> AsPointer<T> for Option<Rc<RefCell<T>>> {
+impl<T: ByteRepr> AsPointer<T> for Option<Rc<RefCell<T>>> {
     #[inline]
     fn as_pointer(&self) -> Ptr<T> {
         match self {
@@ -1600,11 +1669,25 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
     }
 }
 
+impl<T: ByteRepr> Ptr<Const<Vec<T>>> {
+    #[inline]
+    pub fn decay(&self) -> Ptr<Const<T>> {
+        self.cast_mut().decay().cast_const()
+    }
+}
+
+impl<T: ByteRepr> Ptr<Const<Box<[T]>>> {
+    #[inline]
+    pub fn decay(&self) -> Ptr<Const<T>> {
+        self.cast_mut().decay().cast_const()
+    }
+}
+
 pub trait ToOwnedOption<T, O> {
     fn to_owned_opt(&self) -> Option<Rc<RefCell<O>>>;
 }
 
-impl<T> ToOwnedOption<T, T> for Ptr<T> {
+impl<T: ByteRepr> ToOwnedOption<T, T> for Ptr<T> {
     #[inline]
     fn to_owned_opt(&self) -> Option<Rc<RefCell<T>>> {
         match self.kind {
@@ -1627,7 +1710,7 @@ impl<T> ToOwnedOption<T, T> for Ptr<T> {
     }
 }
 
-impl<T> ToOwnedOption<T, Box<[T]>> for Ptr<T> {
+impl<T: ByteRepr> ToOwnedOption<T, Box<[T]>> for Ptr<T> {
     #[inline]
     fn to_owned_opt(&self) -> Option<Rc<RefCell<Box<[T]>>>> {
         match self.kind {
@@ -1650,7 +1733,7 @@ impl<T> ToOwnedOption<T, Box<[T]>> for Ptr<T> {
     }
 }
 
-impl<T> fmt::Debug for Ptr<T> {
+impl<T: ByteRepr> fmt::Debug for Ptr<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "0x{:x}", self.address())
     }
@@ -1873,6 +1956,151 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
             | PtrKind::Address(_) => unreachable!(),
         };
         ElemStorage::In(alloc, start.wrapping_add(offset))
+    }
+}
+
+impl<T: ByteRepr> Ptr<T> {
+    #[inline]
+    pub fn cast_const(&self) -> Ptr<Const<T>> {
+        Ptr {
+            offset: self.offset,
+            kind: self.kind.clone(),
+        }
+    }
+}
+
+impl<T: ByteRepr> Ptr<Const<T>> {
+    #[inline]
+    pub fn cast_mut(&self) -> Ptr<T> {
+        Ptr {
+            offset: self.offset,
+            kind: self.kind.clone(),
+        }
+    }
+
+    #[inline]
+    pub fn is_null(&self) -> bool {
+        matches!(self.kind, PtrKind::Null)
+    }
+
+    #[inline]
+    pub fn offset(&self, offset: impl TryInto<isize>) -> Self {
+        self.cast_mut().offset(offset).cast_const()
+    }
+
+    #[inline]
+    pub fn get_offset(&self) -> usize {
+        self.cast_mut().get_offset()
+    }
+
+    #[inline]
+    pub fn len(&self) -> usize {
+        self.cast_mut().len()
+    }
+
+    #[inline]
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    #[inline]
+    pub fn to_last(&self) -> Self {
+        self.cast_mut().to_last().cast_const()
+    }
+
+    #[inline]
+    pub fn to_end(&self) -> Self {
+        self.cast_mut().to_end().cast_const()
+    }
+
+    #[inline(always)]
+    pub fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
+        self.cast_mut().with(f)
+    }
+
+    #[inline(always)]
+    pub fn with_at<R>(&self, idx: impl TryInto<isize>, f: impl FnOnce(&T) -> R) -> R {
+        self.cast_mut().with_at(idx, f)
+    }
+
+    #[inline]
+    pub fn to_int(&self) -> usize {
+        self.cast_mut().to_int()
+    }
+
+    pub fn reinterpret_cast<U: ByteRepr>(&self) -> Ptr<Const<U>> {
+        self.cast_mut().reinterpret_cast::<U>().cast_const()
+    }
+}
+
+impl<T: ByteRepr> Ptr<Const<T>> {
+    #[inline(always)]
+    pub fn upgrade(&self) -> StrongPtr<T> {
+        self.cast_mut().upgrade()
+    }
+}
+
+impl<T: CChar> Ptr<Const<T>> {
+    pub fn with_slice<R>(&self, len: usize, f: impl FnOnce(&[T]) -> R) -> R {
+        self.cast_mut().with_slice(len, f)
+    }
+}
+
+impl<T: crate::TriviallyCopyable + ByteRepr> Ptr<Const<T>> {
+    #[inline(always)]
+    pub fn read(&self) -> T {
+        self.cast_mut().read()
+    }
+
+    #[inline(always)]
+    pub fn read_at(&self, idx: impl TryInto<isize>) -> T {
+        self.cast_mut().read_at(idx)
+    }
+}
+
+impl<T: ByteRepr> PartialEq for Ptr<Const<T>> {
+    fn eq(&self, other: &Self) -> bool {
+        self.cast_mut() == other.cast_mut()
+    }
+}
+
+impl<T: ByteRepr> Eq for Ptr<Const<T>> {}
+
+impl<T: ByteRepr> Ord for Ptr<Const<T>> {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.cast_mut().cmp(&other.cast_mut())
+    }
+}
+
+impl<T: ByteRepr> PartialOrd for Ptr<Const<T>> {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl<T: ByteRepr> Sub for Ptr<Const<T>> {
+    type Output = isize;
+    fn sub(self, other: Self) -> Self::Output {
+        self.cast_mut() - other.cast_mut()
+    }
+}
+
+impl<T: ByteRepr> fmt::Debug for Ptr<Const<T>> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.cast_mut().fmt(f)
+    }
+}
+
+impl<T: ByteRepr> ByteRepr for Ptr<Const<T>> {
+    #[inline]
+    fn byte_size() -> usize {
+        std::mem::size_of::<usize>()
+    }
+    fn to_bytes(&self, buf: &mut [u8]) {
+        self.cast_mut().to_bytes(buf)
+    }
+    fn from_bytes(buf: &[u8]) -> Self {
+        Ptr::<T>::from_bytes(buf).cast_const()
     }
 }
 

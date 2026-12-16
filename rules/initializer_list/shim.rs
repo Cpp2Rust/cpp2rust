@@ -10,12 +10,12 @@ use crate::{
 
 // std::initializer_list<T> in the refcount model: a view of an array of
 // constant elements, which its copies share ([support.initlist]/1).
-pub struct CxxInitializerList<T> {
+pub struct CxxInitializerList<T: ByteRepr> {
     elems: Ptr<T>,
     len: usize,
 }
 
-impl<T> CxxInitializerList<T> {
+impl<T: ByteRepr> CxxInitializerList<T> {
     pub fn new(elems: Ptr<T>, len: usize) -> Self {
         Self { elems, len }
     }
@@ -26,79 +26,79 @@ impl<T> CxxInitializerList<T> {
 
     pub fn size(this: LvalueRef<Const<Self>>) -> usize
     where
-        T: 'static,
+        T: ByteRepr,
     {
         this.as_pointer().with(|l| l.len)
     }
 
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<T>
     where
-        T: 'static,
+        T: ByteRepr,
     {
         this.as_pointer().with(|l| l.elems.clone())
     }
 
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<T>
     where
-        T: 'static,
+        T: ByteRepr,
     {
         this.as_pointer().with(|l| l.elems.offset(l.len))
     }
 
     fn shared(this: LvalueRef<Const<Self>>) -> Self
     where
-        T: 'static,
+        T: ByteRepr,
     {
         this.as_pointer().with(Self::clone)
     }
 }
 
-impl<T> ZeroInitialization for CxxInitializerList<T> {
+impl<T: ByteRepr> ZeroInitialization for CxxInitializerList<T> {
     fn zero_init() -> Self {
         Self::empty()
     }
 }
 
-impl<T: 'static> ByteRepr for CxxInitializerList<T> {}
+impl<T: ByteRepr> ByteRepr for CxxInitializerList<T> {}
 
 // TODO: remove, once records and copies of library objects use
 // CopyConstructible instead of Clone.
-impl<T> Clone for CxxInitializerList<T> {
+impl<T: ByteRepr> Clone for CxxInitializerList<T> {
     fn clone(&self) -> Self {
         Self::new(self.elems.clone(), self.len)
     }
 }
 
-impl<T> Destructible for CxxInitializerList<T> {
+impl<T: ByteRepr> Destructible for CxxInitializerList<T> {
     fn destroy(_this: Ptr<Self>) {}
 }
 
-impl<T: 'static> Constructor<()> for CxxInitializerList<T> {
+impl<T: ByteRepr> Constructor<()> for CxxInitializerList<T> {
     fn constructor(this: Ptr<Self>, _: ()) {
         this.write(Self::empty());
     }
 }
 
-impl<T: 'static> Constructor<(LvalueRef<Const<Self>>,)> for CxxInitializerList<T> {
+impl<T: ByteRepr> Constructor<(LvalueRef<Const<Self>>,)> for CxxInitializerList<T> {
     fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
         this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
     }
 }
 
-impl<T: 'static> Constructor<(RvalueRef<Self>,)> for CxxInitializerList<T> {
+impl<T: ByteRepr> Constructor<(RvalueRef<Self>,)> for CxxInitializerList<T> {
     fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
         this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
     }
 }
 
-impl<T: 'static> CopyAssignable for CxxInitializerList<T> {
+impl<T: ByteRepr> CopyAssignable for CxxInitializerList<T> {
     fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
         this
     }
 }
 
-impl<T: 'static> MoveAssignable for CxxInitializerList<T> {
+impl<T: ByteRepr> MoveAssignable for CxxInitializerList<T> {
     fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
         this
