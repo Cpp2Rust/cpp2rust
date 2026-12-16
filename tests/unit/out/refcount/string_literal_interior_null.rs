@@ -48,12 +48,27 @@ fn main_0() -> i32 {
         )
     });
     assert!((high == (194 + 65)));
-    let mut c: i32 = ((Ptr::<i8>::from_string_literal(b"\r\n.\r\n").cast_mut()[(0) as usize]
-        as i32)
-        + (Ptr::<i8>::from_string_literal(b"\r\n.\r\n").cast_mut()[(3) as usize] as i32));
+    let mut c: i32 = (((elem!(
+        Ptr::<i8>::from_string_literal(b"\r\n.\r\n")
+            .cast_mut()
+            .decay(),
+        0
+    )
+    .read()) as i32)
+        + ((elem!(
+            Ptr::<i8>::from_string_literal(b"\r\n.\r\n")
+                .cast_mut()
+                .decay(),
+            3
+        )
+        .read()) as i32));
     assert!((c == ((('\r' as i8) as i32) + (('\r' as i8) as i32))));
     let mut idx: i32 = 1;
-    let mut d: i32 = (Ptr::<i8>::from_string_literal(b"abcd").cast_mut()[(idx) as usize] as i32);
+    let mut d: i32 = ((elem!(
+        Ptr::<i8>::from_string_literal(b"abcd").cast_mut().decay(),
+        idx
+    )
+    .read()) as i32);
     assert!((d == (('b' as i8) as i32)));
     return 0;
 }

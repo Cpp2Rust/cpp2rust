@@ -99,7 +99,7 @@ fn main_0() -> i32 {
     let mut tail: Ptr<i8> = (Ptr::<i8>::from_string_literal(b"ab.cd")
         .cast_mut()
         .decay()
-        .offset(2));
+        .offset((2) as isize));
     assert!((((elem!(tail, 0).read()) as i32) == ('.' as i32)));
     assert!((((elem!(tail, 1).read()) as i32) == ('c' as i32)));
     assert!((((elem!(tail, 2).read()) as i32) == ('d' as i32)));
