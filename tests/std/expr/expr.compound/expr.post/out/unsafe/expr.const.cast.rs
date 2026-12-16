@@ -31,10 +31,7 @@ pub unsafe fn test_1() {
     assert!(((pair.x) == (2)));
     object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_),
-        (
-            (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))
-                .bind_parameter_object(),
-        )
+        ((&mut (CxxInitializerList::new(&mut ([1,]) as *const i32, 1))).bind_parameter_object(),)
     ));
     let cvec: *const CxxVector<i32> = &vec_;
     CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut (2)).bind_rvalue());

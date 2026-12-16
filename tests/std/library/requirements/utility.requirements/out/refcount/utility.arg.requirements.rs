@@ -57,6 +57,7 @@ pub fn test_0() {
                     table28_equal_operator_Ticket { number: 9 },
                     table28_equal_operator_Ticket { number: 9 },
                 ]))))
+                .as_pointer()
                 .decay(),
                 5
             ))))
@@ -487,6 +488,7 @@ pub fn test_1() {
                     table28_result_convertible_to_bool_Ticket { number: 7 },
                     table28_result_convertible_to_bool_Ticket { number: 9 },
                 ]))))
+                .as_pointer()
                 .decay(),
                 3
             ))))
@@ -620,6 +622,7 @@ pub fn test_1() {
                     table28_result_convertible_to_bool_Badge { id: 2 },
                     table28_result_convertible_to_bool_Badge { id: 3 },
                 ]))))
+                .as_pointer()
                 .decay(),
                 3
             ))))
@@ -815,6 +818,7 @@ pub fn test_3() {
                     table29_member_operator_Version { major: 1, minor: 9 },
                     table29_member_operator_Version { major: 2, minor: 0 },
                 ]))))
+                .as_pointer()
                 .decay(),
                 3
             ))))
@@ -1528,6 +1532,7 @@ pub fn test_6() {
                     table29_result_convertible_to_bool_Priority { level: 1 },
                     table29_result_convertible_to_bool_Priority { level: 3 },
                 ]))))
+                .as_pointer()
                 .decay(),
                 3
             ))))

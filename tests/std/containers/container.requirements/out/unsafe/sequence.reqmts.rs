@@ -186,7 +186,7 @@ pub unsafe fn test_2() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -201,7 +201,7 @@ pub unsafe fn test_2() {
                         LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
                         (temporary!(
                             __tmp_4 = CxxInitializerList::new(
-                                (temporary!(__tmp_5 = [4, 5,]) as *const i32),
+                                temporary!(__tmp_5 = [4, 5,]) as *const i32,
                                 2
                             )
                         ))
@@ -226,7 +226,7 @@ pub unsafe fn test_2() {
                 LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
                 (temporary!(
                     __tmp_6 = CxxInitializerList::new(
-                        (temporary!(__tmp_7 = [6, 7, 8, 9,]) as *const i32),
+                        temporary!(__tmp_7 = [6, 7, 8, 9,]) as *const i32,
                         4
                     )
                 ))
@@ -245,7 +245,7 @@ pub unsafe fn test_3() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5,]) as *const i32), 5)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4, 5,]) as *const i32, 5)))
                 .bind_parameter_object(),
         )
     ));
@@ -442,13 +442,13 @@ pub unsafe fn test_4() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
     CxxVector::assign_list(
         (&mut v).bind_lvalue(),
-        (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2))).bind_parameter_object(),
+        (&mut (CxxInitializerList::new(&mut ([4, 5]) as *const i32, 2))).bind_parameter_object(),
     );
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
@@ -457,7 +457,7 @@ pub unsafe fn test_4() {
     );
     CxxVector::assign_list(
         (&mut v).bind_lvalue(),
-        (&mut (CxxInitializerList::new((&mut ([6, 7, 8, 9]) as *const i32), 4)))
+        (&mut (CxxInitializerList::new(&mut ([6, 7, 8, 9]) as *const i32, 4)))
             .bind_parameter_object(),
     );
     assert!(
@@ -583,7 +583,7 @@ pub unsafe fn test_6() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new((&mut ([4, 5,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([4, 5,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));

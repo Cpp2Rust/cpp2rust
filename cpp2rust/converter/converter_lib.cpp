@@ -1498,8 +1498,8 @@ bool IsReferenceToObject(clang::QualType type) {
   }
   auto pointee = type->getPointeeType();
   auto *record = pointee->getAsCXXRecordDecl();
-  return !pointee->isFunctionType() && !pointee->isArrayType() &&
-         !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
+  return !pointee->isFunctionType() && !IsVaListType(pointee) &&
+         !(record && IsAbstractUserClass(record));
 }
 
 bool ImplementsConstructor(clang::QualType type) {

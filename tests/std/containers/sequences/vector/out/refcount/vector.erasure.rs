@@ -10,7 +10,9 @@ pub fn test_0() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 1, 3, 1,])))).decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 1, 3, 1,]))))
+                .as_pointer()
+                .decay(),
             5
         ))))
         .as_pointer())
@@ -97,6 +99,7 @@ pub fn test_1() {
                         payload: 40,
                     },
                 ]))))
+                .as_pointer()
                 .decay(),
                 4,
             ))))

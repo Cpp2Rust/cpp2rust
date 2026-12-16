@@ -431,8 +431,11 @@ impl p4_2_array_elements_from_initializer_clauses_WithArray {
         }
     }
 }
-pub fn second_of_6(items: Ptr<p4_2_array_elements_from_initializer_clauses_S>) -> i32 {
-    return elem!(items, 1).with(|__s| __s.value);
+pub fn second_of_6(
+    items: LvalueRef<Const<Box<[p4_2_array_elements_from_initializer_clauses_S]>>>,
+) -> i32 {
+    let items = items.as_pointer();
+    return elem!(items.decay(), 1).with(|__s| __s.value);
 }
 pub fn test_7() {
     let items: Value<Box<[p4_2_array_elements_from_initializer_clauses_S]>> = Rc::new(
@@ -554,7 +557,7 @@ pub fn test_7() {
                         16,
                     );
                 });
-                second_of_6(__tmp_3.decay())
+                second_of_6(LvalueRef::bind(__tmp_3.as_pointer()))
             }) == 16)
         )
     };

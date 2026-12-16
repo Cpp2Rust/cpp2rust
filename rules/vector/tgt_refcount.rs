@@ -33,8 +33,8 @@ fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<C
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f40<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
-    a0.to_end()
+fn f40<T1: ByteRepr>(a0: Ptr<Box<[T1]>>) -> Ptr<T1> {
+    a0.decay().to_end()
 }
 
 fn f47(a0: Ptr<bool>) -> bool {

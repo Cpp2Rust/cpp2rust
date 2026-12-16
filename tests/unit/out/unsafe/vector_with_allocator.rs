@@ -383,7 +383,7 @@ unsafe fn main_0() -> i32 {
                 (v12).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_12 = src1.as_ptr())).bind_parameter_object(),
-                (temporary!(__tmp_13 = src1.as_ptr().add(src1.len()))).bind_parameter_object(),
+                (temporary!(__tmp_13 = (&src1 as *const u32).add(3))).bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     let __arg0 = (__arg0.as_ptr() as *const u32);

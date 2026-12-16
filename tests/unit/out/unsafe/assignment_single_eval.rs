@@ -1744,7 +1744,7 @@ pub unsafe fn test_stable_containers_58() {
         Constructor::constructor(
             (&raw mut (*owner).counts),
             (
-                (&mut (CxxInitializerList::new((&mut ([10_u32, 20_u32]) as *const u32), 2)))
+                (&mut (CxxInitializerList::new(&mut ([10_u32, 20_u32]) as *const u32, 2)))
                     .bind_parameter_object(),
             ),
         );

@@ -243,7 +243,7 @@ unsafe fn main_0() -> i32 {
                     )
                 ))
                 .bind_parameter_object(),
-                (&mut (CxxInitializerList::new((&mut ([11, 12, 13]) as *const i32), 3)))
+                (&mut (CxxInitializerList::new(&mut ([11, 12, 13]) as *const i32, 3)))
                     .bind_parameter_object(),
             ));
         }
@@ -258,7 +258,7 @@ unsafe fn main_0() -> i32 {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src),
         (
-            (&mut (CxxInitializerList::new((&mut ([21, 22,]) as *const i32), 2)))
+            (&mut (CxxInitializerList::new(&mut ([21, 22,]) as *const i32, 2)))
                 .bind_parameter_object(),
         )
     ));
@@ -548,16 +548,13 @@ unsafe fn main_0() -> i32 {
     object!(v10, (CxxVector<i32>), |v10| Constructor::constructor(
         (v10),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
     object!(v11, (CxxVector<i32>), |v11| Constructor::constructor(
         (v11),
-        (
-            (&mut (CxxInitializerList::new((&mut ([4,]) as *const i32), 1)))
-                .bind_parameter_object(),
-        )
+        ((&mut (CxxInitializerList::new(&mut ([4,]) as *const i32, 1))).bind_parameter_object(),)
     ));
     Swappable::swap((&mut v10).bind_lvalue(), (&mut v11).bind_lvalue());
     assert!(
@@ -600,7 +597,7 @@ unsafe fn main_0() -> i32 {
     object!(v14, (CxxVector<i32>), |v14| Constructor::constructor(
         (v14),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -615,7 +612,7 @@ unsafe fn main_0() -> i32 {
     object!(v15, (CxxVector<i32>), |v15| Constructor::constructor(
         (v15),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -632,7 +629,7 @@ unsafe fn main_0() -> i32 {
     object!(v16, (CxxVector<i32>), |v16| Constructor::constructor(
         (v16),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5, 6, 7, 8,]) as *const i32), 8)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4, 5, 6, 7, 8,]) as *const i32, 8)))
                 .bind_parameter_object(),
         )
     ));
@@ -640,7 +637,7 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor(
             (after_v16),
             (
-                (&mut (CxxInitializerList::new((&mut ([0]) as *const i32), 1)))
+                (&mut (CxxInitializerList::new(&mut ([0]) as *const i32, 1)))
                     .bind_parameter_object(),
             ),
         )
@@ -712,7 +709,7 @@ unsafe fn main_0() -> i32 {
         object!(longs, (CxxVector<i64>), |longs| Constructor::constructor(
             (longs),
             (
-                (&mut (CxxInitializerList::new((&mut ([10_i64, 20_i64,]) as *const i64), 2)))
+                (&mut (CxxInitializerList::new(&mut ([10_i64, 20_i64,]) as *const i64, 2)))
                     .bind_parameter_object(),
             )
         ));
@@ -762,7 +759,7 @@ unsafe fn main_0() -> i32 {
         object!(more, (CxxVector<i32>), |more| Constructor::constructor(
             (more),
             (
-                (&mut (CxxInitializerList::new((&mut ([4, 5,]) as *const i32), 2)))
+                (&mut (CxxInitializerList::new(&mut ([4, 5,]) as *const i32, 2)))
                     .bind_parameter_object(),
             )
         ));
@@ -887,7 +884,7 @@ unsafe fn main_0() -> i32 {
         object!(same, (CxxVector<i32>), |same| Constructor::constructor(
             (same),
             (
-                (&mut (CxxInitializerList::new((&mut ([7,]) as *const i32), 1)))
+                (&mut (CxxInitializerList::new(&mut ([7,]) as *const i32, 1)))
                     .bind_parameter_object(),
             )
         ));

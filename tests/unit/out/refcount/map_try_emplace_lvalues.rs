@@ -167,8 +167,9 @@ impl Held {
         let n = n.as_pointer();
         field!(this, ptr).write((n).clone());
     }
-    pub fn constructor_3(this: Ptr<Self>, n: Ptr<i32>, mut _a1: i32) {
-        field!(this, ptr).write((n).clone());
+    pub fn constructor_3(this: Ptr<Self>, n: LvalueRef<Const<Box<[i32]>>>, mut _a1: i32) {
+        let n = n.as_pointer();
+        field!(this, ptr).write(n.decay());
     }
 }
 impl Default for Held {
@@ -2072,7 +2073,9 @@ fn main_0() -> i32 {
                                                                 ));
                                                             Held::constructor_3(
                                                                 __v.as_pointer(),
-                                                                ordinary_array.decay(),
+                                                                LvalueRef::bind(
+                                                                    ordinary_array.as_pointer(),
+                                                                ),
                                                                 (__tmp_116.read()),
                                                             );
                                                             Rc::try_unwrap(__v)
@@ -2103,17 +2106,16 @@ fn main_0() -> i32 {
                                                 __tmp_120 =
                                                     Rc::new(RefCell::new(({ make_nested_6() })))
                                             ) {
-                                                __tmp_119 => array_field_ptr!(
-                                                    field_ptr!(__tmp_119, inner),
-                                                    data
-                                                ),
+                                                __tmp_119 => {
+                                                    field_ptr!(field_ptr!(__tmp_119, inner), data)
+                                                }
                                             })
                                         } else {
                                             (match temporary!(
                                                 __tmp_122 =
                                                     Rc::new(RefCell::new(({ make_temporary_5() })))
                                             ) {
-                                                __tmp_121 => array_field_ptr!(__tmp_121, data),
+                                                __tmp_121 => field_ptr!(__tmp_121, data),
                                             })
                                         },
                                         temporary!(__tmp_124 = Rc::new(RefCell::new(0))),
@@ -2134,7 +2136,9 @@ fn main_0() -> i32 {
                                                                 ));
                                                             Held::constructor_3(
                                                                 __v.as_pointer(),
-                                                                (__tmp_118).clone(),
+                                                                LvalueRef::bind(
+                                                                    (__tmp_118).clone(),
+                                                                ),
                                                                 (__tmp_123.read()),
                                                             );
                                                             Rc::try_unwrap(__v)

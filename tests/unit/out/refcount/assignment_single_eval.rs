@@ -2139,7 +2139,9 @@ pub fn test_stable_containers_58() {
         Constructor::constructor(
             (field_ptr!(owner.clone(), counts)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])))).decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32]))))
+                    .as_pointer()
+                    .decay(),
                 2,
             ))))
             .as_pointer())
@@ -2457,14 +2459,14 @@ fn main_0() -> i32 {
         (*a.borrow())[(1) as usize]
     );
     let mut pointer: Ptr<i32> = a.decay();
-    let reference: Ptr<i32> = a.decay();
+    let reference: Ptr<Box<[i32]>> = a.as_pointer();
     value = ({
         elem!(pointer, index).write(66);
         (elem!(pointer, index).read())
     });
     let mut reference_value: i32 = ({
-        elem!(reference, index).write(77);
-        (elem!(reference, index).read())
+        elem!(reference.decay(), index).write(77);
+        (elem!(reference.decay(), index).read())
     });
     let mut deref_value: i32 = ({
         pointer.write(55);
@@ -2484,8 +2486,8 @@ fn main_0() -> i32 {
         (elem!(pointer, selector.value).read())
     });
     reference_value = ({
-        elem!(reference, indices[(0) as usize]).write(44);
-        (elem!(reference, indices[(0) as usize]).read())
+        elem!(reference.decay(), indices[(0) as usize]).write(44);
+        (elem!(reference.decay(), indices[(0) as usize]).read())
     });
     deref_value = ({
         (pointer.offset((selector.value) as isize)).write(33);
@@ -2593,13 +2595,13 @@ fn main_0() -> i32 {
     ({ test_comma_3() });
     ({ test_comma_4() });
     let values: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])));
-    let ref_: Ptr<u32> = values.decay();
+    let ref_: Ptr<Box<[u32]>> = values.as_pointer();
     let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 5_u32 }, {
             {
                 i.prefix_inc();
-                (ref_).clone()
+                ref_.decay()
             }
             .offset((0) as isize)
         }) {

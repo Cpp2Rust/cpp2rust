@@ -241,7 +241,7 @@ pub unsafe fn test_20() {
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
         (
-            (&mut (CxxInitializerList::new((&mut ([3, -1_i32, 4, 1, 5,]) as *const i32), 5)))
+            (&mut (CxxInitializerList::new(&mut ([3, -1_i32, 4, 1, 5,]) as *const i32, 5)))
                 .bind_parameter_object(),
         )
     ));

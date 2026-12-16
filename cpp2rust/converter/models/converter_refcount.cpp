@@ -294,19 +294,6 @@ bool ConverterRefCount::VisitReferenceType(clang::ReferenceType *type) {
     PushConversionKind push(*this, ConversionKind::Unboxed);
     return Convert(ctx_.getPointerType(pointee_type));
   }
-  if (pointee_type->isArrayType() && !IsVaListType(pointee_type)) {
-    // A reference to an array decays straight to a pointer to its first
-    // element, the same way a by-value array parameter would, instead of
-    // going through a pointer to the whole boxed array.
-    auto element_type = pointee_type->getAsArrayTypeUnsafe()->getElementType();
-    PushConversionKind push(*this, element_type->isArrayType()
-                                       ? ConversionKind::Pointee
-                                       : ConversionKind::Ptr);
-    StrCat("Ptr<");
-    Convert(element_type);
-    StrCat(token::kGt);
-    return false;
-  }
   PushConversionKind push(*this, ConversionKind::Pointee);
   StrCat("Ptr<");
   Convert(pointee_type);
@@ -401,9 +388,7 @@ std::string ConverterRefCount::ConvertObject(
     if (is_ptr) {
       type = type->getPointeeType();
     }
-    // A reference to an array is a pointer to its first element.
-    if (IsBoxedType(type) ||
-        (type->isArrayType() && (is_ptr || !IsReferenceType(expr)))) {
+    if (IsBoxedType(type) || type->isArrayType()) {
       MarkFresh();
       return std::move(str) + ".decay()";
     }
@@ -425,11 +410,6 @@ std::string ConverterRefCount::ConvertPointerReceiver(
     std::optional<clang::QualType> implicit_convert_to) {
   if (clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())) {
     return Converter::ConvertPointerReceiver(arg, "", implicit_convert_to);
-  }
-  if (arg->getType()->isArrayType()) {
-    auto ptr = ConvertElementPtr(arg);
-    object_shape_ = ObjectShape::Whole;
-    return ptr;
   }
   return isObject() ? ConvertObject(arg) : ConvertFreshObject(arg);
 }
@@ -551,11 +531,8 @@ std::string ConverterRefCount::TemporaryValue(clang::Expr *init,
 std::string ConverterRefCount::TemporaryPointer(std::string_view name,
                                                 clang::QualType type,
                                                 bool is_static) {
-  // A reference to an array is a pointer to its first element.
-  if (type->isConstantArrayType()) {
-    if (isObject()) {
-      object_shape_ = ObjectShape::Whole;
-    }
+  if (type->isConstantArrayType() && object_shape_ == ObjectShape::Element) {
+    object_shape_ = ObjectShape::Whole;
     return std::string(name) +
            (is_static ? ".with(|__v| __v.decay())" : ".decay()");
   }
@@ -565,10 +542,8 @@ std::string ConverterRefCount::TemporaryPointer(std::string_view name,
 
 std::string ConverterRefCount::TemporaryReferencePointer(std::string pointer,
                                                          clang::QualType type) {
-  if (type->isConstantArrayType()) {
-    if (isObject()) {
-      object_shape_ = ObjectShape::Whole;
-    }
+  if (type->isConstantArrayType() && object_shape_ == ObjectShape::Element) {
+    object_shape_ = ObjectShape::Whole;
     return std::format("{}.decay()", pointer);
   }
   return pointer;
@@ -1038,6 +1013,12 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
 
   if (auto *ref = decl_t->getAs<clang::ReferenceType>()) {
     // references are not boxed
+    if (isObject() && object_shape_ == ObjectShape::Element &&
+        ref->getPointeeType()->isArrayType()) {
+      object_shape_ = ObjectShape::Whole;
+      EmitFresh(std::format("{}.decay()", str));
+      return;
+    }
     if (isAddrOf()) {
       StrCat(str);
       if (GetBoundVar(clang::dyn_cast<clang::VarDecl>(decl)).moved) {
@@ -2340,14 +2321,6 @@ std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
         llvm::isa<clang::MaterializeTemporaryExpr>(temp) &&
         !IsExtendedTemporary(temp)) {
       return CreateTemporary(expr, qual_type).Expression();
-    }
-    if (auto pointee = qual_type.getNonReferenceType();
-        pointee->isArrayType() && !IsVaListType(pointee)) {
-      // A reference to an array is a pointer to its first element.
-      if (IsStringLiteralExpr(expr)) {
-        return ConvertStringLiteralPtr(expr);
-      }
-      return MakeFresh(ConvertObject(expr, ObjectShape::Element, qual_type));
     }
     return ConvertFreshPointer(expr, qual_type);
   }

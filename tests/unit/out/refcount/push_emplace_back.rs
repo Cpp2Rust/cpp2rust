@@ -824,7 +824,9 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (self_values.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([7_i64])))).decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([7_i64]))))
+                    .as_pointer()
+                    .decay(),
                 1,
             ))))
             .as_pointer())
@@ -884,7 +886,9 @@ fn main_0() -> i32 {
                     Constructor::constructor(
                         (__tmp_11.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([1_u8, 2_u8, 3_u8])))).decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1_u8, 2_u8, 3_u8]))))
+                                .as_pointer()
+                                .decay(),
                             3,
                         ))))
                         .as_pointer())

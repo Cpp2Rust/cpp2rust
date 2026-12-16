@@ -109,7 +109,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
                 Constructor::constructor(
                     (&raw mut __tmp_0),
                     (
-                        (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                        (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
                             .bind_parameter_object(),
                     )
                 )

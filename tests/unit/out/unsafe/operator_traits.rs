@@ -203,7 +203,7 @@ unsafe fn main_0() -> i32 {
     object!(lts, (CxxVector<Lt>), |lts| Constructor::constructor(
         (lts),
         ((&mut (CxxInitializerList::new(
-            (&mut ([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 },]) as *const Lt),
+            &mut ([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 },]) as *const Lt,
             3
         )))
             .bind_parameter_object(),)
@@ -266,7 +266,7 @@ unsafe fn main_0() -> i32 {
     object!(eqs, (CxxVector<Eq>), |eqs| Constructor::constructor(
         (eqs),
         ((&mut (CxxInitializerList::new(
-            (&mut ([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 },]) as *const Eq),
+            &mut ([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 },]) as *const Eq,
             3
         )))
             .bind_parameter_object(),)
@@ -354,7 +354,7 @@ unsafe fn main_0() -> i32 {
     object!(cmps, (CxxVector<Cmp>), |cmps| Constructor::constructor(
         (cmps),
         ((&mut (CxxInitializerList::new(
-            (&mut ([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 },]) as *const Cmp),
+            &mut ([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 },]) as *const Cmp,
             3
         )))
             .bind_parameter_object(),)
@@ -455,7 +455,7 @@ unsafe fn main_0() -> i32 {
     object!(frees, (CxxVector<Free>), |frees| Constructor::constructor(
         (frees),
         ((&mut (CxxInitializerList::new(
-            (&mut ([Free { v: 2 }, Free { v: 1 },]) as *const Free),
+            &mut ([Free { v: 2 }, Free { v: 1 },]) as *const Free,
             2
         )))
             .bind_parameter_object(),)

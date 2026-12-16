@@ -809,7 +809,9 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(c1.clone(), data)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2]))))
+                    .as_pointer()
+                    .decay(),
                 2,
             ))))
             .as_pointer())

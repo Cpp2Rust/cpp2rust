@@ -6808,10 +6808,6 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
     return ConvertFnPtrPlaceholder(arg);
   }
 
-  if (ph_ctx.declared_in_rule_as_rust_ptr && arg->getType()->isArrayType()) {
-    return ConvertElementPtr(arg);
-  }
-
   if (auto *init =
           RuleRegistry::BuildParamConversion(ctx_, expr, ph_ctx.arg_idx, arg)) {
     Buffer buf(*this);
@@ -7447,7 +7443,10 @@ std::vector<bool> Converter::ArgsToEvaluateFirst(
 }
 
 std::string Converter::GetCvObjectAsString(clang::QualType object) {
-  auto spelling = GetUnboxedTypeAsString(object.getUnqualifiedType());
+  auto unqualified = object.getUnqualifiedType();
+  auto spelling = unqualified->isArrayType()
+                      ? ConvertPointeeType(ctx_.getPointerType(unqualified))
+                      : GetUnboxedTypeAsString(unqualified);
   if (object.isVolatileQualified()) {
     spelling = std::format("Volatile<{}>", spelling);
   }

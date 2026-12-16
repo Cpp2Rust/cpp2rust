@@ -36,8 +36,12 @@ impl Destructible for p13_array_elements_in_reverse_order_Tracked {
             this.with(|__s| __s.id);
     }
 }
-pub fn id_of_2(elems: Ptr<p13_array_elements_in_reverse_order_Tracked>, mut i: i32) -> i32 {
-    return elem!(elems, i).with(|__s| __s.id);
+pub fn id_of_2(
+    elems: LvalueRef<Const<Box<[p13_array_elements_in_reverse_order_Tracked]>>>,
+    mut i: i32,
+) -> i32 {
+    let elems = elems.as_pointer();
+    return elem!(elems.decay(), i).with(|__s| __s.id);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -210,7 +214,7 @@ pub fn array_temporary_7() {
                         2,
                     );
                 });
-                id_of_2(__tmp_0.decay(), 1)
+                id_of_2(LvalueRef::bind(__tmp_0.as_pointer()), 1)
             }) == 2)
                 && (next_1.with(|rc| *rc.borrow()) == 0)
         )

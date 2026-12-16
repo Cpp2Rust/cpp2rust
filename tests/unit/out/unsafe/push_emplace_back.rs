@@ -704,7 +704,7 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor(
             (self_values),
             (
-                (&mut (CxxInitializerList::new((&mut ([7_i64]) as *const i64), 1)))
+                (&mut (CxxInitializerList::new(&mut ([7_i64]) as *const i64, 1)))
                     .bind_parameter_object(),
             ),
         )
@@ -749,16 +749,16 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor(
             (rows),
             ((&mut (CxxInitializerList::new(
-                (temporary!(__tmp_11, {
+                temporary!(__tmp_11, {
                     Constructor::constructor(
                         (&raw mut (*&raw mut __tmp_11)[0]),
                         ((&mut (CxxInitializerList::new(
-                            (&mut ([1_u8, 2_u8, 3_u8]) as *const u8),
+                            &mut ([1_u8, 2_u8, 3_u8]) as *const u8,
                             3,
                         )))
                             .bind_parameter_object(),),
                     );
-                }) as *const CxxVector<u8>),
+                }) as *const CxxVector<u8>,
                 1,
             )))
                 .bind_parameter_object(),),

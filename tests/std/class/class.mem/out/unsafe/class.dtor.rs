@@ -33,9 +33,10 @@ impl Destructible for p13_array_elements_in_reverse_order_Tracked {
     }
 }
 pub unsafe fn id_of_2(
-    elems: *const [p13_array_elements_in_reverse_order_Tracked; 2],
+    elems: LvalueRef<Const<[p13_array_elements_in_reverse_order_Tracked; 2]>>,
     mut i: i32,
 ) -> i32 {
+    let elems = (elems.as_ptr() as *const [p13_array_elements_in_reverse_order_Tracked; 2]);
     return (*elems)[(i) as usize].id;
 }
 #[repr(C)]
@@ -174,7 +175,7 @@ pub unsafe fn array_temporary_7() {
                         2,
                     );
                 });
-                id_of_2(&mut __tmp_0, 1)
+                id_of_2(LvalueRef::bind(&mut __tmp_0), 1)
             }) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (0))
         )

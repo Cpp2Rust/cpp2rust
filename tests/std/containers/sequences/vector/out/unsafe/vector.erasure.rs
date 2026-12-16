@@ -11,7 +11,7 @@ pub unsafe fn test_0() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 1, 3, 1,]) as *const i32), 5)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 1, 3, 1,]) as *const i32, 5)))
                 .bind_parameter_object(),
         )
     ));
@@ -68,7 +68,7 @@ pub unsafe fn test_1() {
         Constructor::constructor(
             (v),
             ((&mut (CxxInitializerList::new(
-                (&mut ([
+                &mut ([
                     p1_erase_records_Item {
                         key: 1,
                         payload: 10,
@@ -85,7 +85,7 @@ pub unsafe fn test_1() {
                         key: 3,
                         payload: 40,
                     },
-                ]) as *const p1_erase_records_Item),
+                ]) as *const p1_erase_records_Item,
                 4,
             )))
                 .bind_parameter_object(),),

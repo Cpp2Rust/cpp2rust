@@ -221,7 +221,7 @@ fn main_0() -> i32 {
                 (v4.clone()).bind_lvalue(),
                 ParameterObject::bind(__pos.as_pointer()),
                 (temporary!(__tmp_6 = Rc::new(RefCell::new(src1.decay())))).bind_parameter_object(),
-                (temporary!(__tmp_7 = Rc::new(RefCell::new(src1.decay().to_end()))))
+                (temporary!(__tmp_7 = Rc::new(RefCell::new(src1.as_pointer().decay().to_end()))))
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
@@ -237,7 +237,7 @@ fn main_0() -> i32 {
             && ((CxxVector::element((v4.as_pointer()).bind_lvalue(), 1_usize).read()) == 2_u32))
             && ((CxxVector::element((v4.as_pointer()).bind_lvalue(), 2_usize).read()) == 3_u32)
     );
-    let mut lit_end: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abc").to_end();
+    let mut lit_end: Ptr<i8> = (&[97_i8, 98_i8, 99_i8, 0_i8]).decay().to_end();
     assert!(((((lit_end.offset(-((1) as isize))).read()) as i32) == (('\0' as i8) as i32)));
     assert!(((((lit_end.offset(-((4) as isize))).read()) as i32) == (('a' as i8) as i32)));
     let buf: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([

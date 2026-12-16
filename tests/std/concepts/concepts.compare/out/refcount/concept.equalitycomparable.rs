@@ -266,6 +266,7 @@ pub fn test_3() {
                     p1_different_types_Meters { value: 2 },
                     p1_different_types_Meters { value: 3 },
                 ]))))
+                .as_pointer()
                 .decay(),
                 3,
             ))))

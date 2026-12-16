@@ -373,10 +373,10 @@ pub unsafe fn test_18() {
         (({
             temporary!(
                 __tmp_15 = CxxInitializerList::new(
-                    (temporary!(__tmp_16, {
+                    temporary!(__tmp_16, {
                         Tracked::constructor_1(&raw mut (*&raw mut __tmp_16)[0], 1);
                         Tracked::constructor_1(&raw mut (*&raw mut __tmp_16)[1], 2);
-                    }) as *const Tracked),
+                    }) as *const Tracked,
                     2
                 )
             );
@@ -1724,10 +1724,10 @@ pub unsafe fn test_71() {
     {
         temporary!(__tmp_94: [ Tracked ; 2] = ZeroInitialization::zero_init());
         let mut list: CxxInitializerList<Tracked> = CxxInitializerList::new(
-            (temporary!(__tmp_94, {
+            temporary!(__tmp_94, {
                 Tracked::constructor_1(&raw mut (*&raw mut __tmp_94)[0], 1);
                 Tracked::constructor_1(&raw mut (*&raw mut __tmp_94)[1], 2);
-            }) as *const Tracked),
+            }) as *const Tracked,
             2,
         );
         assert!(
@@ -2150,22 +2150,23 @@ pub struct p7_reference_argument_extended_Holder {
 }
 pub unsafe fn values_in_89(
     holder: LvalueRef<Const<p7_reference_argument_extended_Holder>>,
-) -> *const [i32; 2] {
+) -> LvalueRef<Const<[i32; 2]>> {
     let holder = (holder.as_ptr() as *const p7_reference_argument_extended_Holder);
-    return &(*holder).values;
+    return LvalueRef::bind(&(*holder).values);
 }
 pub unsafe fn test_90() {
     reset_3();
     let mut sum: i32 = 0;
     {
         temporary!(__tmp_125: p7_reference_argument_extended_Holder = ZeroInitialization::zero_init());
-        let __range1: *const [i32; 2] = ({
+        let __range1: *const [i32; 2] = (({
             temporary!(__tmp_125, {
                 Tracked::constructor_1(&raw mut (*&raw mut __tmp_125).tracked, 1);
                 (&raw mut (*&raw mut __tmp_125).values).write([2, 3]);
             });
             values_in_89(LvalueRef::bind(&mut __tmp_125))
-        });
+        })
+        .as_ptr() as *const [i32; 2]);
         let mut __begin1: *const i32 = (*__range1).as_ptr();
         let mut __end1: *const i32 = (*__range1).as_ptr().offset((2_i64) as isize);
         'loop_: for _ in Iterator::new(
@@ -2187,10 +2188,10 @@ pub unsafe fn test_91() {
         temporary!(__tmp_126: CxxInitializerList<Tracked> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<Tracked> = temporary!(
             __tmp_126 = CxxInitializerList::new(
-                (temporary!(__tmp_127, {
+                temporary!(__tmp_127, {
                     Tracked::constructor_1(&raw mut (*&raw mut __tmp_127)[0], 1);
                     Tracked::constructor_1(&raw mut (*&raw mut __tmp_127)[1], 2);
-                }) as *const Tracked),
+                }) as *const Tracked,
                 2
             )
         );
@@ -2227,9 +2228,9 @@ pub struct p7_parameter_object_not_extended_Holder {
 }
 pub unsafe fn values_of_92(
     holder: ParameterObject<p7_parameter_object_not_extended_Holder>,
-) -> *const [i32; 2] {
+) -> LvalueRef<Const<[i32; 2]>> {
     let holder = (holder.as_ptr() as *mut p7_parameter_object_not_extended_Holder);
-    return &(*std::cell::LazyCell::force_mut(&mut *&raw mut values_93));
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut values_93)));
 }
 pub unsafe fn test_94() {
     reset_3();
@@ -2237,12 +2238,13 @@ pub unsafe fn test_94() {
     {
         let __range1: *const [i32; 2] = {
             temporary!(__tmp_128: p7_parameter_object_not_extended_Holder = ZeroInitialization::zero_init());
-            ({
+            (({
                 temporary!(__tmp_128, {
                     Tracked::constructor_1(&raw mut (*&raw mut __tmp_128).tracked, 1);
                 });
                 values_of_92(ParameterObject::bind(&mut __tmp_128))
             })
+            .as_ptr() as *const [i32; 2])
         };
         let mut __begin1: *const i32 = (*__range1).as_ptr();
         let mut __end1: *const i32 = (*__range1).as_ptr().offset((2_i64) as isize);

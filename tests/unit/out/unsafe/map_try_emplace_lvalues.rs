@@ -152,7 +152,8 @@ impl Held {
         let n = (n.as_ptr() as *const i32);
         (&raw mut (*this).ptr).write((n));
     }
-    pub unsafe fn constructor_3(this: *mut Self, n: *const [i32; 2], mut _a1: i32) {
+    pub unsafe fn constructor_3(this: *mut Self, n: LvalueRef<Const<[i32; 2]>>, mut _a1: i32) {
+        let n = (n.as_ptr() as *const [i32; 2]);
         (&raw mut (*this).ptr).write((*n).as_ptr());
     }
 }
@@ -1088,7 +1089,7 @@ unsafe fn main_0() -> i32 {
                                             let mut __v: Held = ZeroInitialization::zero_init();
                                             Held::constructor_3(
                                                 &raw mut __v,
-                                                &ordinary_array,
+                                                LvalueRef::bind(&ordinary_array),
                                                 (*__tmp_100),
                                             );
                                             __v
@@ -1116,7 +1117,7 @@ unsafe fn main_0() -> i32 {
                                             let mut __v: Held = ZeroInitialization::zero_init();
                                             Held::constructor_3(
                                                 &raw mut __v,
-                                                __tmp_102,
+                                                LvalueRef::bind(__tmp_102),
                                                 (*__tmp_104),
                                             );
                                             __v

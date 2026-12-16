@@ -16,7 +16,9 @@ pub fn second_row_0() -> Ptr<i32> {
                     Constructor::constructor(
                         (__tmp_0.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3]))))
+                                .as_pointer()
+                                .decay(),
                             3,
                         ))))
                         .as_pointer())
@@ -25,7 +27,9 @@ pub fn second_row_0() -> Ptr<i32> {
                     Constructor::constructor(
                         (__tmp_0.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6]))))
+                                .as_pointer()
+                                .decay(),
                             3,
                         ))))
                         .as_pointer())

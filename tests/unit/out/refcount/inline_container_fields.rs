@@ -141,7 +141,9 @@ pub fn fill_1(mut s: Ptr<State>) {
                 Constructor::constructor(
                     (__tmp_0.as_pointer()),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
-                        (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+                        (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                            .as_pointer()
+                            .decay(),
                         3
                     ))))
                     .as_pointer())

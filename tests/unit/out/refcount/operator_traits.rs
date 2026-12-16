@@ -265,6 +265,7 @@ fn main_0() -> i32 {
                 Lt { v: 1 },
                 Lt { v: 2 },
             ]))))
+            .as_pointer()
             .decay(),
             3
         ))))
@@ -320,6 +321,7 @@ fn main_0() -> i32 {
                 Eq { v: 2 },
                 Eq { v: 3 },
             ]))))
+            .as_pointer()
             .decay(),
             3
         ))))
@@ -420,6 +422,7 @@ fn main_0() -> i32 {
                 Cmp { v: 1 },
                 Cmp { v: 2 },
             ]))))
+            .as_pointer()
             .decay(),
             3
         ))))
@@ -515,6 +518,7 @@ fn main_0() -> i32 {
                 Free { v: 2 },
                 Free { v: 1 },
             ]))))
+            .as_pointer()
             .decay(),
             2
         ))))

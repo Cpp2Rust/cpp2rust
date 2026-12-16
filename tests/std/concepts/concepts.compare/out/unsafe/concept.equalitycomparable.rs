@@ -224,11 +224,11 @@ pub unsafe fn test_3() {
         Constructor::constructor(
             (lengths),
             ((&mut (CxxInitializerList::new(
-                (&mut ([
+                &mut ([
                     p1_different_types_Meters { value: 1 },
                     p1_different_types_Meters { value: 2 },
                     p1_different_types_Meters { value: 3 },
-                ]) as *const p1_different_types_Meters),
+                ]) as *const p1_different_types_Meters,
                 3,
             )))
                 .bind_parameter_object(),),

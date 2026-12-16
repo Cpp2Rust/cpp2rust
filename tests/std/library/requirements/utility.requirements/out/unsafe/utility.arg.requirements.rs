@@ -46,13 +46,13 @@ pub unsafe fn test_0() {
         |tickets| Constructor::constructor(
             (tickets),
             ((&mut (CxxInitializerList::new(
-                (&mut ([
+                &mut ([
                     table28_equal_operator_Ticket { number: 4 },
                     table28_equal_operator_Ticket { number: 4 },
                     table28_equal_operator_Ticket { number: 7 },
                     table28_equal_operator_Ticket { number: 9 },
                     table28_equal_operator_Ticket { number: 9 },
-                ]) as *const table28_equal_operator_Ticket),
+                ]) as *const table28_equal_operator_Ticket,
                 5
             )))
                 .bind_parameter_object(),)
@@ -409,11 +409,11 @@ pub unsafe fn test_1() {
         |tickets| Constructor::constructor(
             (tickets),
             ((&mut (CxxInitializerList::new(
-                (&mut ([
+                &mut ([
                     table28_result_convertible_to_bool_Ticket { number: 4 },
                     table28_result_convertible_to_bool_Ticket { number: 7 },
                     table28_result_convertible_to_bool_Ticket { number: 9 },
-                ]) as *const table28_result_convertible_to_bool_Ticket),
+                ]) as *const table28_result_convertible_to_bool_Ticket,
                 3
             )))
                 .bind_parameter_object(),)
@@ -536,11 +536,11 @@ pub unsafe fn test_1() {
         |badges| Constructor::constructor(
             (badges),
             ((&mut (CxxInitializerList::new(
-                (&mut ([
+                &mut ([
                     table28_result_convertible_to_bool_Badge { id: 1 },
                     table28_result_convertible_to_bool_Badge { id: 2 },
                     table28_result_convertible_to_bool_Badge { id: 3 },
-                ]) as *const table28_result_convertible_to_bool_Badge),
+                ]) as *const table28_result_convertible_to_bool_Badge,
                 3
             )))
                 .bind_parameter_object(),)
@@ -718,11 +718,11 @@ pub unsafe fn test_3() {
         |versions| Constructor::constructor(
             (versions),
             ((&mut (CxxInitializerList::new(
-                (&mut ([
+                &mut ([
                     table29_member_operator_Version { major: 2, minor: 1 },
                     table29_member_operator_Version { major: 1, minor: 9 },
                     table29_member_operator_Version { major: 2, minor: 0 },
-                ]) as *const table29_member_operator_Version),
+                ]) as *const table29_member_operator_Version,
                 3
             )))
                 .bind_parameter_object(),)
@@ -1292,11 +1292,11 @@ pub unsafe fn test_6() {
         |priorities| Constructor::constructor(
             (priorities),
             ((&mut (CxxInitializerList::new(
-                (&mut ([
+                &mut ([
                     table29_result_convertible_to_bool_Priority { level: 5 },
                     table29_result_convertible_to_bool_Priority { level: 1 },
                     table29_result_convertible_to_bool_Priority { level: 3 },
-                ]) as *const table29_result_convertible_to_bool_Priority),
+                ]) as *const table29_result_convertible_to_bool_Priority,
                 3
             )))
                 .bind_parameter_object(),)

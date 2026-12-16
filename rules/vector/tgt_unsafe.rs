@@ -47,8 +47,8 @@ unsafe fn f38(
     Constructor::constructor(ret, (a0, a1))
 }
 
-unsafe fn f40<T1>(a0: Vec<T1>) -> *const T1 {
-    a0.as_ptr().add(a0.len())
+unsafe fn f40<T1, const T2: usize>(a0: *const [T1; T2]) -> *const T1 {
+    (a0 as *const T1).add(T2)
 }
 
 unsafe fn f47(a0: *mut bool) -> bool {

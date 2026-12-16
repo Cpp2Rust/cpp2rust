@@ -10,7 +10,9 @@ pub fn test_0() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,]))))
+                .as_pointer()
+                .decay(),
             2
         ))))
         .as_pointer())
@@ -19,7 +21,9 @@ pub fn test_0() {
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,]))))
+                .as_pointer()
+                .decay(),
             2
         ))))
         .as_pointer())
@@ -28,7 +32,9 @@ pub fn test_0() {
     object!(c, (CxxVector<i32>), |c| Constructor::constructor(
         (c.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                .as_pointer()
+                .decay(),
             3
         ))))
         .as_pointer())
@@ -90,6 +96,7 @@ pub fn test_1() {
                 ordering_Key { v: 1 },
                 ordering_Key { v: 2 },
             ]))))
+            .as_pointer()
             .decay(),
             2
         ))))
@@ -103,6 +110,7 @@ pub fn test_1() {
                 ordering_Key { v: 1 },
                 ordering_Key { v: 3 },
             ]))))
+            .as_pointer()
             .decay(),
             2
         ))))
@@ -117,6 +125,7 @@ pub fn test_1() {
                 ordering_Key { v: 2 },
                 ordering_Key { v: 0 },
             ]))))
+            .as_pointer()
             .decay(),
             3
         ))))
@@ -176,6 +185,7 @@ pub fn test_2() {
             (Rc::new(RefCell::new(Box::<[_]>::from(
                 [((f32::NAN) as f64), 1_f64,]
             ))))
+            .as_pointer()
             .decay(),
             2
         ))))
@@ -188,6 +198,7 @@ pub fn test_2() {
             (Rc::new(RefCell::new(Box::<[_]>::from(
                 [((f32::NAN) as f64), 2_f64,]
             ))))
+            .as_pointer()
             .decay(),
             2
         ))))

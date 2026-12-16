@@ -17,7 +17,7 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4,]) as *const i32), 4)))
+            (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4,]) as *const i32, 4)))
                 .bind_parameter_object(),
         )
     ));
@@ -96,7 +96,7 @@ unsafe fn main_0() -> i32 {
     object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w),
         (
-            (&mut (CxxInitializerList::new((&mut ([10, 20, 30, 40,]) as *const i32), 4)))
+            (&mut (CxxInitializerList::new(&mut ([10, 20, 30, 40,]) as *const i32, 4)))
                 .bind_parameter_object(),
         )
     ));

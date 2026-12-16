@@ -112,8 +112,9 @@ pub struct Item {
     #[offset(0)]
     pub value: i32,
 }
-pub fn read_array_7(value: Ptr<i32>) -> i32 {
-    return (elem!(value, 0).read());
+pub fn read_array_7(value: LvalueRef<Const<Box<[i32]>>>) -> i32 {
+    let value = value.as_pointer();
+    return (elem!(value.decay(), 0).read());
 }
 pub fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
     let value = value.as_pointer();
@@ -143,7 +144,7 @@ thread_local!(
                     .read())
                 },])))
             );
-            read_array_7(__tmp_7.decay())
+            read_array_7(LvalueRef::bind(__tmp_7.as_pointer()))
         }) + ({
             temporary!(
                 __tmp_10 = Rc::new(RefCell::new(Item {
@@ -259,7 +260,7 @@ thread_local!(
                 }
                 .read()),])))
             );
-            read_array_7(__tmp_15.decay())
+            read_array_7(LvalueRef::bind(__tmp_15.as_pointer()))
         }) + ({
             temporary!(
                 __tmp_20 = Rc::new(RefCell::new(Item {

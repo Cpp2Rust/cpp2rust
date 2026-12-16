@@ -443,7 +443,7 @@ fn main_0() -> i32 {
                 ParameterObject::bind(__pos.as_pointer()),
                 (temporary!(__tmp_12 = Rc::new(RefCell::new(src1.decay()))))
                     .bind_parameter_object(),
-                (temporary!(__tmp_13 = Rc::new(RefCell::new(src1.decay().to_end()))))
+                (temporary!(__tmp_13 = Rc::new(RefCell::new(src1.as_pointer().decay().to_end()))))
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
