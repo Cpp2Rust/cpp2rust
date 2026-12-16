@@ -445,9 +445,6 @@ bool ConverterRefCount::ParamIsElementPtr(clang::Expr *expr, clang::Expr *arg,
 }
 
 std::string ConverterRefCount::ConvertElementPtr(clang::Expr *arg) {
-  if (IsStringLiteralExpr(arg)) {
-    return ConvertStringLiteralPtr(arg);
-  }
   return ConvertObject(arg, ObjectShape::Element);
 }
 
@@ -1146,48 +1143,41 @@ std::string ConverterRefCount::GetSourceFileAsString(clang::QualType type) {
 }
 
 bool ConverterRefCount::VisitStringLiteral(clang::StringLiteral *expr) {
-  if (isAddrOf() && !IsArrayInitContext()) {
+  if (!IsArrayInitContext()) {
     EmitFresh(ConvertStringLiteralObjectPtr(expr));
     return false;
   }
   if (IsCodeUnitStringLiteral(expr)) {
     auto arr = GetCodeUnitArrayLiteral(expr);
-    if (!IsArrayInitContext()) {
-      arr = '&' + arr;
-    } else if (getConversionKind() != ConversionKind::Unboxed) {
+    if (getConversionKind() != ConversionKind::Unboxed) {
       arr = std::format("Box::from({})", arr);
     }
     EmitFresh(arr);
     return false;
   }
 
-  if (IsArrayInitContext()) {
-    // The array may have a different element type than the literal, e.g.,
-    // unsigned char s[] = "abc".
-    auto elem_ty =
-        ctx_.getAsArrayType(curr_init_type_.back())->getElementType();
-    std::string elem(Trim(ToStringBase(elem_ty.getUnqualifiedType())));
-    uint64_t pad = 1;
-    if (auto *arr_ty = ctx_.getAsConstantArrayType(curr_init_type_.back())) {
-      uint64_t arr_size = arr_ty->getSize().getZExtValue();
-      if (expr->getString().empty()) {
-        auto zeros = std::format("[0{}; {}]", elem, arr_size);
-        EmitFresh(getConversionKind() == ConversionKind::Unboxed
-                      ? zeros
-                      : std::format("vec!{}.into_boxed_slice()", zeros));
-        return false;
-      }
-      pad = arr_size > expr->getString().size()
-                ? arr_size - expr->getString().size()
-                : 0;
+  // The array may have a different element type than the literal, e.g.,
+  // unsigned char s[] = "abc".
+  auto elem_ty = ctx_.getAsArrayType(curr_init_type_.back())->getElementType();
+  std::string elem(Trim(ToStringBase(elem_ty.getUnqualifiedType())));
+  uint64_t pad = 1;
+  if (auto *arr_ty = ctx_.getAsConstantArrayType(curr_init_type_.back())) {
+    uint64_t arr_size = arr_ty->getSize().getZExtValue();
+    if (expr->getString().empty()) {
+      auto zeros = std::format("[0{}; {}]", elem, arr_size);
+      EmitFresh(getConversionKind() == ConversionKind::Unboxed
+                    ? zeros
+                    : std::format("vec!{}.into_boxed_slice()", zeros));
+      return false;
     }
-    auto literal = GetEscapedStringLiteral(expr, pad);
-    EmitFresh(getConversionKind() == ConversionKind::Unboxed
-                  ? std::format("b{}.map({}::from_byte)", literal, elem)
-                  : std::format("{}::array_from_literal(b{})", elem, literal));
-    return false;
+    pad = arr_size > expr->getString().size()
+              ? arr_size - expr->getString().size()
+              : 0;
   }
-  EmitFresh(std::format("b{}", GetEscapedStringLiteral(expr, 0)));
+  auto literal = GetEscapedStringLiteral(expr, pad);
+  EmitFresh(getConversionKind() == ConversionKind::Unboxed
+                ? std::format("b{}.map({}::from_byte)", literal, elem)
+                : std::format("{}::array_from_literal(b{})", elem, literal));
   return false;
 }
 
@@ -1240,10 +1230,6 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   case clang::CastKind::CK_ArrayToPointerDecay:
     if (IsVaListType(sub_expr->getType())) {
       Convert(sub_expr);
-      return false;
-    }
-    if (IsStringLiteralExpr(sub_expr)) {
-      EmitFresh(ConvertStringLiteralPtr(sub_expr));
       return false;
     }
     {
@@ -2689,18 +2675,6 @@ void ConverterRefCount::ConvertFunctionParameters(clang::FunctionDecl *decl) {
   }
 }
 
-std::string ConverterRefCount::ConvertStringLiteralPtr(clang::Expr *expr) {
-  auto *literal = expr->IgnoreParens()->IgnoreImplicit();
-  auto code_unit =
-      ToStringBase(ctx_.getAsArrayType(literal->getType())->getElementType());
-  if (auto *string = clang::dyn_cast<clang::StringLiteral>(literal)) {
-    return std::format("{}.decay().cast_mut()",
-                       ConvertStringLiteralObject(string));
-  }
-  return std::format("Ptr::<{}>::from_string_literal({}).decay().cast_mut()",
-                     code_unit, ConvertRValue(literal));
-}
-
 std::string ConverterRefCount::ConvertStringLiteralObjectPtr(
     clang::StringLiteral *literal) {
   return std::format("{}.cast_mut()", ConvertStringLiteralObject(literal));
@@ -2748,15 +2722,10 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
                                               clang::Expr *idx,
                                               clang::QualType type) {
   if (isAddrOf()) {
-    if (IsStringLiteralExpr(base)) {
-      StrCat(std::format("{}.offset({})", ConvertStringLiteralPtr(base),
-                         ConvertSubscriptIndex(idx)));
-    } else {
-      StrCat(std::format(
-          "{}.offset({})",
-          ConvertObject(base->IgnoreImpCasts(), ObjectShape::Element),
-          ConvertSubscriptIndex(idx)));
-    }
+    StrCat(
+        std::format("{}.offset({})",
+                    ConvertObject(base->IgnoreImpCasts(), ObjectShape::Element),
+                    ConvertSubscriptIndex(idx)));
     MarkFresh();
   } else if (auto *global = GetGlobalArrayRValue(SubscriptedArray(base))) {
     // The element is read in a block, which ends the borrows of the indices.
