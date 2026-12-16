@@ -20,20 +20,16 @@ fn main_0() -> i32 {
     assert!((shr1 == ((2) as u8)));
     let mut ushift3: u32 = 5_u32;
     {
-        let __n = ushift3;
-        (b1.as_pointer()).bind_lvalue().with_mut(|__a| {
-            *__a = ((*__a as u32) << __n) as u8;
-            *__a
-        })
+        let __a = (b1.as_pointer()).bind_lvalue().as_pointer();
+        __a.write(((__a.read() as u32) << ushift3) as u8);
+        __a
     };
     assert!(({ ((*b1.borrow()) == ((32) as u8)) }));
     let mut ushift4: u32 = 3_u32;
     {
-        let __n = ushift4;
-        (b1.as_pointer()).bind_lvalue().with_mut(|__a| {
-            *__a = ((*__a as u32) >> __n) as u8;
-            *__a
-        })
+        let __a = (b1.as_pointer()).bind_lvalue().as_pointer();
+        __a.write(((__a.read() as u32) >> ushift4) as u8);
+        __a
     };
     assert!(({ ((*b1.borrow()) == ((4) as u8)) }));
     let mut ishift: i32 = 1;
@@ -48,21 +44,17 @@ fn main_0() -> i32 {
     assert!((shr2 == ((0) as u8)));
     let mut ushift7: u32 = 9_u32;
     {
-        let __n = ushift7;
-        (b2.as_pointer()).bind_lvalue().with_mut(|__a| {
-            *__a = ((*__a as u32) << __n) as u8;
-            *__a
-        })
+        let __a = (b2.as_pointer()).bind_lvalue().as_pointer();
+        __a.write(((__a.read() as u32) << ushift7) as u8);
+        __a
     };
     assert!(({ ((*b2.borrow()) == ((0) as u8)) }));
     let b3: Value<u8> = Rc::new(RefCell::new(129_u8));
     let mut ushift8: u32 = 8_u32;
     {
-        let __n = ushift8;
-        (b3.as_pointer()).bind_lvalue().with_mut(|__a| {
-            *__a = ((*__a as u32) >> __n) as u8;
-            *__a
-        })
+        let __a = (b3.as_pointer()).bind_lvalue().as_pointer();
+        __a.write(((__a.read() as u32) >> ushift8) as u8);
+        __a
     };
     assert!(({ ((*b3.borrow()) == ((0) as u8)) }));
     let mut b4: u8 = 255_u8;

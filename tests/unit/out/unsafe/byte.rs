@@ -23,14 +23,16 @@ unsafe fn main_0() -> i32 {
     assert!(((shr1) == ((2) as u8)));
     let mut ushift3: u32 = 5_u32;
     {
-        b1 = ((b1 as u32) << ushift3) as u8;
-        b1
+        let __a = (&mut b1).bind_lvalue().as_ptr();
+        *__a = ((*__a as u32) << ushift3) as u8;
+        &mut *__a
     };
     assert!(((b1) == ((32) as u8)));
     let mut ushift4: u32 = 3_u32;
     {
-        b1 = ((b1 as u32) >> ushift4) as u8;
-        b1
+        let __a = (&mut b1).bind_lvalue().as_ptr();
+        *__a = ((*__a as u32) >> ushift4) as u8;
+        &mut *__a
     };
     assert!(((b1) == ((4) as u8)));
     let mut ishift: i32 = 1;
@@ -45,15 +47,17 @@ unsafe fn main_0() -> i32 {
     assert!(((shr2) == ((0) as u8)));
     let mut ushift7: u32 = 9_u32;
     {
-        b2 = ((b2 as u32) << ushift7) as u8;
-        b2
+        let __a = (&mut b2).bind_lvalue().as_ptr();
+        *__a = ((*__a as u32) << ushift7) as u8;
+        &mut *__a
     };
     assert!(((b2) == ((0) as u8)));
     let mut b3: u8 = 129_u8;
     let mut ushift8: u32 = 8_u32;
     {
-        b3 = ((b3 as u32) >> ushift8) as u8;
-        b3
+        let __a = (&mut b3).bind_lvalue().as_ptr();
+        *__a = ((*__a as u32) >> ushift8) as u8;
+        &mut *__a
     };
     assert!(((b3) == ((0) as u8)));
     let mut b4: u8 = 255_u8;
