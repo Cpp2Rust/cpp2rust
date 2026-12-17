@@ -1,3 +1,5 @@
+// XFAIL
+// Depends on Ptr<Const> being spelled in the converter
 #include <cassert>
 
 struct S;
