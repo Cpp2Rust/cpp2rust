@@ -92,15 +92,17 @@ impl<T: 'static> Constructor<(RvalueRef<Self>,)> for CxxInitializerList<T> {
 }
 
 impl<T: 'static> CopyAssignable for CxxInitializerList<T> {
-    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
-        this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        this.as_pointer()
+            .write(Self::shared(LvalueRef::bind(src.as_pointer())));
         this
     }
 }
 
 impl<T: 'static> MoveAssignable for CxxInitializerList<T> {
-    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
-        this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        this.as_pointer()
+            .write(Self::shared(LvalueRef::bind(src.as_pointer())));
         this
     }
 }
@@ -185,15 +187,21 @@ impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxInitializerListUnsafe
 }
 
 impl<T> CopyAssignableUnsafe for CxxInitializerListUnsafe<T> {
-    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
-        unsafe { this.write((*src.as_const_ptr()).clone()) };
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<Const<Self>>,
+    ) -> LvalueRefUnsafe<Self> {
+        unsafe { this.as_ptr().write((*src.as_const_ptr()).clone()) };
         this
     }
 }
 
 impl<T> MoveAssignableUnsafe for CxxInitializerListUnsafe<T> {
-    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
-        unsafe { this.write((*src.as_ptr()).clone()) };
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        unsafe { this.as_ptr().write((*src.as_ptr()).clone()) };
         this
     }
 }

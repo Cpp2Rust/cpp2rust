@@ -319,7 +319,7 @@ fn f103<T1: Cpp17Erasable<T2> + ByteRepr, T2: AllocatorTraits<ValueType = T1, Si
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0.as_pointer(), a1)
+    MoveAssignable::move_assign(a0, a1).as_pointer()
 }
 
 fn f104<T1: 'static, T2: 'static>(
@@ -339,7 +339,7 @@ fn f105<
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    CopyAssignable::copy_assign(a0.as_pointer(), a1)
+    CopyAssignable::copy_assign(a0, a1).as_pointer()
 }
 
 fn f106<

@@ -509,7 +509,7 @@ impl<A: ByteRepr> PropagateCopyAssignment<A> for FalseType {
 
 impl<A: CopyAssignable> PropagateCopyAssignment<A> for TrueType {
     fn propagate(this: LvalueRef<A>, src: LvalueRef<Const<A>>) {
-        A::copy_assign(this.as_pointer(), src);
+        A::copy_assign(LvalueRef::bind(this.as_pointer()), src);
     }
 }
 
@@ -523,7 +523,7 @@ impl<A: ByteRepr> PropagateMoveAssignment<A> for FalseType {
 
 impl<A: MoveAssignable> PropagateMoveAssignment<A> for TrueType {
     fn propagate(this: LvalueRef<A>, src: RvalueRef<A>) {
-        A::move_assign(this.as_pointer(), src);
+        A::move_assign(LvalueRef::bind(this.as_pointer()), src);
     }
 }
 
@@ -569,7 +569,7 @@ impl<A> PropagateCopyAssignmentUnsafe<A> for FalseType {
 
 impl<A: CopyAssignableUnsafe> PropagateCopyAssignmentUnsafe<A> for TrueType {
     unsafe fn propagate(this: LvalueRefUnsafe<A>, src: LvalueRefUnsafe<Const<A>>) {
-        unsafe { A::copy_assign(this.as_ptr(), src) };
+        unsafe { A::copy_assign(LvalueRefUnsafe::bind(this.as_ptr()), src) };
     }
 }
 
@@ -585,7 +585,7 @@ impl<A> PropagateMoveAssignmentUnsafe<A> for FalseType {
 
 impl<A: MoveAssignableUnsafe> PropagateMoveAssignmentUnsafe<A> for TrueType {
     unsafe fn propagate(this: LvalueRefUnsafe<A>, src: RvalueRefUnsafe<A>) {
-        unsafe { A::move_assign(this.as_ptr(), src) };
+        unsafe { A::move_assign(LvalueRefUnsafe::bind(this.as_ptr()), src) };
     }
 }
 
