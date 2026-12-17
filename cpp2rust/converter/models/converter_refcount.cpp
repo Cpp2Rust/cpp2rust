@@ -1139,7 +1139,7 @@ void ConverterRefCount::EmitCallResult(clang::CallExpr *expr, std::string str,
 
 std::string ConverterRefCount::GetSourceFileAsString(clang::QualType type) {
   return std::format(
-      "Ptr::<{}>::from_string_literal(file!().as_bytes()).decay().cast_mut()",
+      "Ptr::<{}>::from_string_literal(file!().as_bytes()).decay()",
       ToStringBase(type->getPointeeType().getUnqualifiedType()));
 }
 
@@ -2678,11 +2678,6 @@ void ConverterRefCount::ConvertFunctionParameters(clang::FunctionDecl *decl) {
 
 std::string ConverterRefCount::ConvertStringLiteralObjectPtr(
     clang::StringLiteral *literal) {
-  return std::format("{}.cast_mut()", ConvertStringLiteralObject(literal));
-}
-
-std::string
-ConverterRefCount::ConvertStringLiteralObject(clang::StringLiteral *literal) {
   auto code_unit =
       ToStringBase(ctx_.getAsArrayType(literal->getType())->getElementType());
   auto bytes = IsCodeUnitStringLiteral(literal)

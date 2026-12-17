@@ -577,8 +577,6 @@ private:
 
   std::string ConvertSubscriptIndex(clang::Expr *idx);
 
-  std::string ConvertStringLiteralObject(clang::StringLiteral *literal);
-
   std::string
   ConvertStringLiteralObjectPtr(clang::StringLiteral *literal) override;
 

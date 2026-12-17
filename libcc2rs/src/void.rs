@@ -105,12 +105,6 @@ impl<T: ByteRepr + 'static> Ptr<T> {
     }
 }
 
-impl<T: ByteRepr + 'static> Ptr<crate::Const<T>> {
-    pub fn to_any(&self) -> AnyPtr {
-        self.cast_mut().to_any()
-    }
-}
-
 impl crate::ZeroInitialization for AnyPtr {
     #[inline]
     fn zero_init() -> Self {

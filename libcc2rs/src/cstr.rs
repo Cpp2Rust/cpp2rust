@@ -7,7 +7,6 @@ use std::rc::Rc;
 
 use crate::CStringIterator;
 use crate::rc::{Ptr, PtrKind};
-use crate::reference::Const;
 use crate::reinterpret::{ByteRepr, with_scratch};
 
 // The element types of C strings: `char` and `signed char` map to `i8`,
@@ -108,7 +107,7 @@ macro_rules! impl_string_literal {
 
         impl Ptr<$t> {
             #[inline]
-            pub fn from_string_literal(s: &'static [$t]) -> Ptr<Const<Box<[$t]>>> {
+            pub fn from_string_literal(s: &'static [$t]) -> Ptr<Box<[$t]>> {
                 $cache.with(|literals| {
                     let mut literals = literals.borrow_mut();
                     let weak = Rc::downgrade(literals.entry(s).or_insert_with(|| {
@@ -119,11 +118,10 @@ macro_rules! impl_string_literal {
                             v.into_boxed_slice()
                         }))
                     }));
-                    Ptr::<Box<[$t]>> {
+                    Ptr {
                         offset: 0,
                         kind: PtrKind::StackSingle(weak),
                     }
-                    .cast_const()
                 })
             }
         }
@@ -144,7 +142,7 @@ impl Ptr<i8> {
     // Narrow string literals are emitted as byte strings (b"..."), as Rust has
     // no literal syntax for `[i8]`.
     #[inline]
-    pub fn from_string_literal(s: &'static [u8]) -> Ptr<Const<Box<[i8]>>> {
+    pub fn from_string_literal(s: &'static [u8]) -> Ptr<Box<[i8]>> {
         STRING_LITERALS_I8.with(|literals| {
             let mut literals = literals.borrow_mut();
             let weak = Rc::downgrade(literals.entry(s).or_insert_with(|| {
@@ -155,11 +153,10 @@ impl Ptr<i8> {
                         .collect(),
                 ))
             }));
-            Ptr::<Box<[i8]>> {
+            Ptr {
                 offset: 0,
                 kind: PtrKind::StackSingle(weak),
             }
-            .cast_const()
         })
     }
 }
@@ -284,36 +281,6 @@ impl<T: CChar> Ptr<T> {
     }
 }
 
-impl<T: CChar> Ptr<Const<T>> {
-    pub fn to_c_string_iterator(&self) -> CStringIterator<T> {
-        self.cast_mut().to_c_string_iterator()
-    }
-
-    pub fn with_c_str<R>(&self, f: impl FnOnce(&[T]) -> R) -> R {
-        self.cast_mut().with_c_str(f)
-    }
-
-    pub fn c_str_len(&self) -> usize {
-        self.cast_mut().c_str_len()
-    }
-
-    pub fn to_c_bytes(&self) -> Vec<T> {
-        self.cast_mut().to_c_bytes()
-    }
-
-    pub fn with_c_bytes<R>(&self, f: impl FnOnce(&[u8]) -> R) -> R {
-        self.cast_mut().with_c_bytes(f)
-    }
-
-    pub fn to_c_u8_bytes(&self) -> Vec<u8> {
-        self.cast_mut().to_c_u8_bytes()
-    }
-
-    pub fn with_c_os_str<R>(&self, f: impl FnOnce(&std::ffi::OsStr) -> R) -> R {
-        self.cast_mut().with_c_os_str(f)
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -362,7 +329,7 @@ mod tests {
 
     #[test]
     fn empty_string() {
-        let p = Ptr::<u8>::from_string_literal(b"").decay().cast_mut();
+        let p = Ptr::<u8>::from_string_literal(b"").decay();
         assert_eq!(p.c_str_len(), 0);
         assert!(p.to_c_bytes().is_empty());
         assert_eq!(p.with_c_os_str(|s| s.to_owned()), "");
@@ -370,14 +337,14 @@ mod tests {
 
     #[test]
     fn signed_char_strings() {
-        let p = Ptr::<i8>::from_string_literal(b"\xe9a").decay().cast_mut();
+        let p = Ptr::<i8>::from_string_literal(b"\xe9a").decay();
         assert_eq!(p.read(), -23);
         assert_eq!(p.c_str_len(), 2);
         assert_eq!(p.to_c_bytes(), [-23, b'a' as i8]);
         assert_eq!(p.to_c_u8_bytes(), b"\xe9a");
         assert_eq!(p.with_c_os_str(|s| s.as_encoded_bytes().to_vec()), b"\xe9a");
         // memcmp compares bytes as unsigned char.
-        let q = Ptr::<i8>::from_string_literal(b"a").decay().cast_mut();
+        let q = Ptr::<i8>::from_string_literal(b"a").decay();
         assert!(p.memcmp(&q, 1) > 0);
 
         let buf = Ptr::<i8>::alloc_c_str(b"xyz");

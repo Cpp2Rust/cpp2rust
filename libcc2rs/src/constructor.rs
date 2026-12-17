@@ -696,7 +696,6 @@ impl_trivially_default_constructible!(
     <> f64,
     <> AnyPtr,
     <T: ByteRepr> Ptr<T>,
-    <T: ByteRepr> Ptr<Const<T>>,
 );
 
 impl<T: FnSig> TriviallyDefaultConstructible for FnPtr<T> {}
@@ -817,7 +816,7 @@ impl_trivial_copy_move!(
     std::rc::Rc<dyn std::any::Any>,
 );
 
-impl_trivial_copy_move!(<T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>, <T> *mut T, <T> *const T);
+impl_trivial_copy_move!(<T: ByteRepr> Ptr<T>, <T> *mut T, <T> *const T);
 
 // TODO: copy and move a pair memberwise, with the copy and move members of
 // A and B, and then remove Clone from LvalueRef and RvalueRef.

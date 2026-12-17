@@ -104,16 +104,6 @@ impl<T: ByteRepr> FnPtrArg for Ptr<T> {
     }
 }
 
-impl<T: ByteRepr> FnPtrArg for Ptr<crate::Const<T>> {
-    #[inline]
-    fn to_repr(self) -> ArgRepr {
-        self.cast_mut().to_repr()
-    }
-    fn from_repr(r: ArgRepr) -> Self {
-        Ptr::<T>::from_repr(r).cast_const()
-    }
-}
-
 impl<T: ByteRepr> FnPtrArg for crate::ParameterObject<T> {
     #[inline]
     fn to_repr(self) -> ArgRepr {

@@ -216,7 +216,7 @@ macro_rules! impl_less_than_comparable_unsafe {
 impl_less_than_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
+    <T: ByteRepr> Ptr<T>,
 );
 
 impl_less_than_comparable_unsafe!(
@@ -521,13 +521,13 @@ macro_rules! impl_not_equal_comparable_unsafe {
 impl_cpp17_equality_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>, <T> Option<T>, <> crate::DataMemberPointer,
+    <T: ByteRepr> Ptr<T>, <T> Option<T>, <> crate::DataMemberPointer,
 );
 
 impl_not_equal_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>, <T> Option<T>, <> crate::DataMemberPointer,
+    <T: ByteRepr> Ptr<T>, <T> Option<T>, <> crate::DataMemberPointer,
 );
 
 impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Vec<T>
@@ -1139,7 +1139,7 @@ macro_rules! impl_greater_equal_comparable_unsafe {
 impl_greater_than_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
+    <T: ByteRepr> Ptr<T>,
 );
 
 impl_greater_than_comparable_unsafe!(
@@ -1151,7 +1151,7 @@ impl_greater_than_comparable_unsafe!(
 impl_less_equal_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
+    <T: ByteRepr> Ptr<T>,
 );
 
 impl_less_equal_comparable_unsafe!(
@@ -1163,7 +1163,7 @@ impl_less_equal_comparable_unsafe!(
 impl_greater_equal_comparable!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
+    <T: ByteRepr> Ptr<T>,
 );
 
 impl_greater_equal_comparable_unsafe!(
@@ -1393,7 +1393,7 @@ impl_three_way_comparable!(
     StrongOrdering, Ord::cmp,
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize,
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>,
+    <T: ByteRepr> Ptr<T>,
 );
 
 impl_three_way_comparable!(PartialOrdering, PartialOrd::partial_cmp, <> f32, <> f64);

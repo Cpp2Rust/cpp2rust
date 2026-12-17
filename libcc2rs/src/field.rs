@@ -27,7 +27,6 @@ use crate::rc::{
     AsPointer, Decay, ElemStorage, Elems, FieldShape, Ptr, PtrKind, SliceParent, SliceRoot,
     StrongPtr, Value, null_deref, upgrade,
 };
-use crate::reference::{Const, Cv};
 use crate::reinterpret::{ByteRepr, OriginalAlloc};
 
 // A struct whose fields can be pointed to. Implemented by #[derive(Record)],
@@ -309,38 +308,6 @@ impl<S: Record> Ptr<S> {
     }
 }
 
-impl<S: Record> Ptr<Const<S>> {
-    #[inline]
-    pub fn field_ptr<T, G, M>(
-        &self,
-        get: G,
-        get_mut: M,
-        offset: fn(&S::Offsets) -> usize,
-    ) -> Ptr<Const<T>>
-    where
-        T: ByteRepr,
-        G: Fn(&S) -> &T + Copy + 'static,
-        M: Fn(&mut S) -> &mut T + Copy + 'static,
-    {
-        FieldPtr::field_ptr(&self.cast_mut(), get, get_mut, offset).cast_const()
-    }
-
-    #[inline]
-    pub fn array_field_ptr<T, G, M>(
-        &self,
-        get: G,
-        get_mut: M,
-        offset: fn(&S::Offsets) -> usize,
-    ) -> Ptr<Const<T>>
-    where
-        T: ByteRepr,
-        G: Fn(&S) -> &Box<[T]> + Copy + 'static,
-        M: Fn(&mut S) -> &mut Box<[T]> + Copy + 'static,
-    {
-        FieldPtr::array_field_ptr(&self.cast_mut(), get, get_mut, offset).cast_const()
-    }
-}
-
 impl<S: Record> FieldPtr<S> for Value<S> {
     #[inline]
     fn record_ptr(&self) -> Ptr<S> {
@@ -365,7 +332,7 @@ impl<S: Record> Ptr<S> {
     ) -> Ptr<T>
     where
         C: Elems<T> + 'static,
-        T: ByteRepr,
+        T: 'static,
     {
         if let PtrKind::Address(_) = self.kind {
             crate::escape::invalid(self.offset)
@@ -615,7 +582,7 @@ where
 // the fields of structs that are elements of arrays and vectors in fields, or
 // of nested containers, which have no offset in the allocation of the
 // outermost struct.
-struct FieldOf<S: ByteRepr, C: ?Sized, G, M> {
+struct FieldOf<S, C: ?Sized, G, M> {
     base: Ptr<S>,
     get: G,
     get_mut: M,
@@ -625,7 +592,7 @@ struct FieldOf<S: ByteRepr, C: ?Sized, G, M> {
     elems: PhantomData<fn(&C)>,
 }
 
-impl<S: ByteRepr, C: ?Sized, G, M> FieldOf<S, C, G, M> {
+impl<S, C: ?Sized, G, M> FieldOf<S, C, G, M> {
     #[inline]
     fn new(base: Ptr<S>, get: G, get_mut: M, offset: usize) -> Self
     where
@@ -792,6 +759,7 @@ pub const fn size_of_pointee<S, T>(_f: fn(&S) -> &T) -> usize {
 pub trait Place: Clone {
     type Target;
     fn with<R>(&self, f: impl FnOnce(&Self::Target) -> R) -> R;
+    fn with_mut<R>(&self, f: impl FnOnce(&mut Self::Target) -> R) -> R;
 
     #[inline]
     fn read(&self) -> Self::Target
@@ -800,10 +768,6 @@ pub trait Place: Clone {
     {
         self.with(<Self::Target as crate::TriviallyCopyConstructible>::trivial_copy)
     }
-}
-
-pub trait PlaceMut: Place {
-    fn with_mut<R>(&self, f: impl FnOnce(&mut Self::Target) -> R) -> R;
 
     #[inline]
     fn write(&self, value: Self::Target) {
@@ -815,22 +779,11 @@ impl<T: ByteRepr> Place for Ptr<T> {
     type Target = T;
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
-        Ptr::<T>::with(self, f)
+        Ptr::with(self, f)
     }
-}
-
-impl<T: ByteRepr> PlaceMut for Ptr<T> {
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
         Ptr::with_mut(self, f)
-    }
-}
-
-impl<T: ByteRepr> Place for Ptr<Const<T>> {
-    type Target = T;
-    #[inline]
-    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
-        Ptr::<Const<T>>::with(self, f)
     }
 }
 
@@ -841,9 +794,6 @@ impl<T> Place for Rc<RefCell<T>> {
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
         f(&self.borrow())
     }
-}
-
-impl<T> PlaceMut for Rc<RefCell<T>> {
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
         f(&mut self.borrow_mut())
@@ -874,9 +824,6 @@ impl<B: Place, T> Place for FieldPlace<'_, B, T> {
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
         self.base.with(|s| f((self.get)(s)))
     }
-}
-
-impl<B: PlaceMut, T> PlaceMut for FieldPlace<'_, B, T> {
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
         self.base.with_mut(|s| f((self.get_mut)(s)))
@@ -900,41 +847,19 @@ macro_rules! field {
 // Element `idx` of the sequence that pointer `base` points into, which is
 // accessed through `base` without creating a pointer to it as
 // `base.offset(idx)` does. Written by `elem!(p, i)`.
-pub struct ElemPlace<'a, T: Cv> {
+pub struct ElemPlace<'a, T> {
     pub base: &'a Ptr<T>,
     pub idx: isize,
 }
 
-impl<T: Cv> Clone for ElemPlace<'_, T> {
+impl<T> Clone for ElemPlace<'_, T> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<T: Cv> Copy for ElemPlace<'_, T> {}
-
-impl<T: ByteRepr> ElemPlace<'_, Const<T>> {
-    #[inline]
-    pub fn upgrade(&self) -> StrongPtr<T> {
-        self.base.offset(self.idx).upgrade()
-    }
-}
-
-impl<T: ByteRepr> Place for ElemPlace<'_, Const<T>> {
-    type Target = T;
-    #[inline]
-    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
-        self.base.with_at(self.idx, f)
-    }
-    #[inline]
-    fn read(&self) -> T
-    where
-        T: crate::TriviallyCopyable,
-    {
-        self.base.read_at(self.idx)
-    }
-}
+impl<T> Copy for ElemPlace<'_, T> {}
 
 impl<T: ByteRepr> ElemPlace<'_, T> {
     #[inline]
@@ -949,6 +874,10 @@ impl<T: ByteRepr> Place for ElemPlace<'_, T> {
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
         self.base.with_at(self.idx, f)
     }
+    #[inline]
+    fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
+        self.base.with_mut_at(self.idx, f)
+    }
     // Elements are read and written without the extra call of with, which
     // keeps them inlined in hot loops.
     #[inline]
@@ -957,13 +886,6 @@ impl<T: ByteRepr> Place for ElemPlace<'_, T> {
         T: crate::TriviallyCopyable,
     {
         self.base.read_at(self.idx)
-    }
-}
-
-impl<T: ByteRepr> PlaceMut for ElemPlace<'_, T> {
-    #[inline]
-    fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
-        self.base.with_mut_at(self.idx, f)
     }
     #[inline]
     fn write(&self, value: T) {
@@ -1019,12 +941,6 @@ where
     fn with<R>(&self, f: impl FnOnce(&E) -> R) -> R {
         self.base.with(|c| f(&c[self.idx]))
     }
-}
-
-impl<B: PlaceMut, E> PlaceMut for IndexPlace<'_, B>
-where
-    B::Target: DerefMut<Target = [E]>,
-{
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut E) -> R) -> R {
         self.base.with_mut(|c| f(&mut c[self.idx]))
@@ -1048,67 +964,24 @@ macro_rules! index {
 // `elem!(array_field_ptr!(p, a), i)` does, unless the struct is reinterpreted
 // memory. Written by `array_elem!(p, a, i)`. It is a struct expression, like
 // elem!.
-pub trait RecordPtr {
-    type Record: Record;
-}
-
-impl<S: Record> RecordPtr for Ptr<S> {
-    type Record = S;
-}
-
-impl<S: Record> RecordPtr for Ptr<Const<S>> {
-    type Record = S;
-}
-
-pub struct ArrayElem<'a, P: RecordPtr, T> {
-    pub base: &'a P,
-    pub get: fn(&P::Record) -> &Box<[T]>,
-    pub get_mut: fn(&mut P::Record) -> &mut Box<[T]>,
-    pub offset: fn(&<P::Record as Record>::Offsets) -> usize,
+pub struct ArrayElem<'a, S: Record, T> {
+    pub base: &'a Ptr<S>,
+    pub get: fn(&S) -> &Box<[T]>,
+    pub get_mut: fn(&mut S) -> &mut Box<[T]>,
+    pub offset: fn(&S::Offsets) -> usize,
     pub idx: isize,
 }
 
-impl<P: RecordPtr, T> Clone for ArrayElem<'_, P, T> {
+impl<S: Record, T> Clone for ArrayElem<'_, S, T> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<P: RecordPtr, T> Copy for ArrayElem<'_, P, T> {}
+impl<S: Record, T> Copy for ArrayElem<'_, S, T> {}
 
-impl<S: Record, T: ByteRepr> ArrayElem<'_, Ptr<Const<S>>, T> {
-    #[inline]
-    pub fn upgrade(&self) -> StrongPtr<T> {
-        let base = self.base.cast_mut();
-        ArrayElem {
-            base: &base,
-            get: self.get,
-            get_mut: self.get_mut,
-            offset: self.offset,
-            idx: self.idx,
-        }
-        .upgrade()
-    }
-}
-
-impl<S: Record, T: ByteRepr> Place for ArrayElem<'_, Ptr<Const<S>>, T> {
-    type Target = T;
-    #[inline]
-    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
-        let base = self.base.cast_mut();
-        ArrayElem {
-            base: &base,
-            get: self.get,
-            get_mut: self.get_mut,
-            offset: self.offset,
-            idx: self.idx,
-        }
-        .with(f)
-    }
-}
-
-impl<S: Record, T: ByteRepr> ArrayElem<'_, Ptr<S>, T> {
+impl<S: Record, T: ByteRepr> ArrayElem<'_, S, T> {
     // A pointer to the element.
     #[inline]
     fn ptr(&self) -> Ptr<T> {
@@ -1123,7 +996,7 @@ impl<S: Record, T: ByteRepr> ArrayElem<'_, Ptr<S>, T> {
     }
 }
 
-impl<S: Record, T: ByteRepr> Place for ArrayElem<'_, Ptr<S>, T> {
+impl<S: Record, T: ByteRepr> Place for ArrayElem<'_, S, T> {
     type Target = T;
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
@@ -1132,9 +1005,6 @@ impl<S: Record, T: ByteRepr> Place for ArrayElem<'_, Ptr<S>, T> {
         }
         self.base.with(|s| f(&(self.get)(s)[self.idx as usize]))
     }
-}
-
-impl<S: Record, T: ByteRepr> PlaceMut for ArrayElem<'_, Ptr<S>, T> {
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
         if let PtrKind::Reinterpreted(_) = self.base.kind {
@@ -1163,47 +1033,24 @@ macro_rules! array_elem {
 // Element `idx` of the vector field that `get` gives in the struct that
 // `base` points to, which is accessed in place, like ArrayElem. Written by
 // `vec_elem!(p, v, i)`.
-pub struct VecElem<'a, P: RecordPtr, T> {
-    pub base: &'a P,
-    pub get: fn(&P::Record) -> &Vec<T>,
-    pub get_mut: fn(&mut P::Record) -> &mut Vec<T>,
-    pub offset: fn(&<P::Record as Record>::Offsets) -> usize,
+pub struct VecElem<'a, S: Record, T> {
+    pub base: &'a Ptr<S>,
+    pub get: fn(&S) -> &Vec<T>,
+    pub get_mut: fn(&mut S) -> &mut Vec<T>,
+    pub offset: fn(&S::Offsets) -> usize,
     pub idx: usize,
 }
 
-impl<P: RecordPtr, T> Clone for VecElem<'_, P, T> {
+impl<S: Record, T> Clone for VecElem<'_, S, T> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<P: RecordPtr, T> Copy for VecElem<'_, P, T> {}
+impl<S: Record, T> Copy for VecElem<'_, S, T> {}
 
-impl<S: Record, T: ByteRepr> VecElem<'_, Ptr<Const<S>>, T> {
-    #[inline]
-    pub fn upgrade(&self) -> StrongPtr<T> {
-        let base = self.base.cast_mut();
-        VecElem {
-            base: &base,
-            get: self.get,
-            get_mut: self.get_mut,
-            offset: self.offset,
-            idx: self.idx,
-        }
-        .upgrade()
-    }
-}
-
-impl<S: Record, T: ByteRepr> Place for VecElem<'_, Ptr<Const<S>>, T> {
-    type Target = T;
-    #[inline]
-    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
-        self.base.with(|s| f(&(self.get)(s)[self.idx]))
-    }
-}
-
-impl<S: Record, T: ByteRepr> VecElem<'_, Ptr<S>, T> {
+impl<S: Record, T: ByteRepr> VecElem<'_, S, T> {
     #[inline]
     pub fn upgrade(&self) -> StrongPtr<T> {
         let elems: Ptr<T> = self
@@ -1214,15 +1061,12 @@ impl<S: Record, T: ByteRepr> VecElem<'_, Ptr<S>, T> {
     }
 }
 
-impl<S: Record, T: ByteRepr> Place for VecElem<'_, Ptr<S>, T> {
+impl<S: Record, T: ByteRepr> Place for VecElem<'_, S, T> {
     type Target = T;
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
         self.base.with(|s| f(&(self.get)(s)[self.idx]))
     }
-}
-
-impl<S: Record, T: ByteRepr> PlaceMut for VecElem<'_, Ptr<S>, T> {
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
         self.base.with_mut(|s| f(&mut (self.get_mut)(s)[self.idx]))
@@ -1407,7 +1251,7 @@ pub const fn min_offset(offsets: &[usize]) -> usize {
     min
 }
 
-impl<T: ByteRepr> Ptr<T> {
+impl<T: 'static> Ptr<T> {
     // Borrows the field at byte `offset` of `root`.
     #[inline]
     pub(crate) fn borrow_field(root: &dyn Root, offset: usize) -> Ref<'_, T> {
@@ -1427,7 +1271,7 @@ impl<T: ByteRepr> Ptr<T> {
 #[cfg(test)]
 mod tests {
     use crate::{
-        AsPointer, ByteRepr, Decay, Place, PlaceMut, Ptr, Record, TriviallyCopyable, Value,
+        AsPointer, ByteRepr, Decay, Place, Ptr, Record, TriviallyCopyable, Value,
         ZeroInitialization,
     };
     use std::cell::RefCell;

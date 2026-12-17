@@ -243,21 +243,6 @@ impl<T: ByteRepr> ConstReferenceBinding for Ptr<T> {
     }
 }
 
-impl<T: ByteRepr> ConstReferenceBinding for Ptr<Const<T>> {
-    type LvalueConst = LvalueRef<Const<T>>;
-    type RvalueConst = RvalueRef<Const<T>>;
-
-    #[inline]
-    fn bind_lvalue_const(self) -> LvalueRef<Const<T>> {
-        LvalueRef::bind(self.cast_mut())
-    }
-
-    #[inline]
-    fn bind_rvalue_const(self) -> RvalueRef<Const<T>> {
-        RvalueRef::bind(self.cast_mut())
-    }
-}
-
 impl<T: ByteRepr> ReferenceBinding for Ptr<T> {
     type Lvalue = LvalueRef<T>;
     type Rvalue = RvalueRef<T>;

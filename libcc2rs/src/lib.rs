@@ -12,10 +12,7 @@ pub use rc::*;
 mod escape;
 
 mod field;
-pub use field::{
-    ArrayElem, ElemPlace, FieldPlace, FieldPtr, IndexPlace, Place, PlaceMut, Record, RecordPtr,
-    VecElem,
-};
+pub use field::{ArrayElem, ElemPlace, FieldPlace, FieldPtr, IndexPlace, Place, Record, VecElem};
 // Used by #[derive(Record)] and size_of_field!.
 #[doc(hidden)]
 pub mod __field {

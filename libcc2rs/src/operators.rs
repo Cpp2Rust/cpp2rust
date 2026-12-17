@@ -286,7 +286,7 @@ arithmetic_increment_decrement!(v => *v + 1.0, *v - 1.0; f32, f64);
 
 increment_decrement!(
     v => v.offset(1), v.offset(-1);
-    <T: ByteRepr> Ptr<T>, <T: ByteRepr> Ptr<Const<T>>
+    <T: ByteRepr> Ptr<T>
 );
 
 increment_decrement_unsafe!(
@@ -300,30 +300,6 @@ impl<T: ByteRepr> Indirection for Ptr<T> {
     #[inline]
     fn indirection(this: LvalueRef<Const<Ptr<T>>>) -> LvalueRef<T> {
         LvalueRef::bind(this.as_pointer().with(Ptr::clone))
-    }
-}
-
-impl<T: ByteRepr> Indirection for Ptr<Const<T>> {
-    type IndirectionResult = LvalueRef<Const<T>>;
-
-    #[inline]
-    fn indirection(this: LvalueRef<Const<Ptr<Const<T>>>>) -> LvalueRef<Const<T>> {
-        LvalueRef::bind(this.as_pointer().with(|p| p.cast_mut()))
-    }
-}
-
-impl<T: ByteRepr> Subscripting<isize> for Ptr<Const<T>> {
-    type SubscriptingResult = LvalueRef<Const<T>>;
-
-    #[inline]
-    fn subscripting(
-        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
-        rhs: LvalueRef<Const<isize>>,
-    ) -> LvalueRef<Const<T>> {
-        LvalueRef::bind(
-            lhs.as_pointer()
-                .with(|p| p.offset(rhs.as_pointer().read()).cast_mut()),
-        )
     }
 }
 
@@ -393,63 +369,6 @@ impl<T: ByteRepr> Subtraction for Ptr<T> {
     }
 }
 
-impl<T: ByteRepr> Addition<isize> for Ptr<Const<T>> {
-    type AdditionResult = Ptr<Const<T>>;
-
-    #[inline]
-    fn addition(
-        __return: Ptr<Ptr<Const<T>>>,
-        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
-        rhs: LvalueRef<Const<isize>>,
-    ) {
-        __return.write(lhs.as_pointer().with(|p| p.offset(rhs.as_pointer().read())));
-    }
-}
-
-impl<T: ByteRepr> Addition<Ptr<Const<T>>> for isize {
-    type AdditionResult = Ptr<Const<T>>;
-
-    #[inline]
-    fn addition(
-        __return: Ptr<Ptr<Const<T>>>,
-        lhs: LvalueRef<Const<isize>>,
-        rhs: LvalueRef<Const<Ptr<Const<T>>>>,
-    ) {
-        __return.write(rhs.as_pointer().with(|p| p.offset(lhs.as_pointer().read())));
-    }
-}
-
-impl<T: ByteRepr> Subtraction<isize> for Ptr<Const<T>> {
-    type SubtractionResult = Ptr<Const<T>>;
-
-    #[inline]
-    fn subtraction(
-        __return: Ptr<Ptr<Const<T>>>,
-        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
-        rhs: LvalueRef<Const<isize>>,
-    ) {
-        __return.write(
-            lhs.as_pointer()
-                .with(|p| p.offset(-rhs.as_pointer().read())),
-        );
-    }
-}
-
-impl<T: ByteRepr> Subtraction for Ptr<Const<T>> {
-    type SubtractionResult = isize;
-
-    #[inline]
-    fn subtraction(
-        __return: Ptr<isize>,
-        lhs: LvalueRef<Const<Ptr<Const<T>>>>,
-        rhs: LvalueRef<Const<Ptr<Const<T>>>>,
-    ) {
-        let lhs = lhs.as_pointer().with(Ptr::<Const<T>>::get_offset);
-        let rhs = rhs.as_pointer().with(Ptr::<Const<T>>::get_offset);
-        __return.write(lhs as isize - rhs as isize);
-    }
-}
-
 impl<T: ByteRepr> AdditionAssignment<isize> for Ptr<T> {
     type AdditionAssignmentResult = LvalueRef<Ptr<T>>;
 
@@ -472,34 +391,6 @@ impl<T: ByteRepr> SubtractionAssignment<isize> for Ptr<T> {
         lhs: LvalueRef<Ptr<T>>,
         rhs: LvalueRef<Const<isize>>,
     ) -> LvalueRef<Ptr<T>> {
-        let n = rhs.as_pointer().read();
-        lhs.as_pointer().with_mut(|p| *p = p.offset(-n));
-        lhs
-    }
-}
-
-impl<T: ByteRepr> AdditionAssignment<isize> for Ptr<Const<T>> {
-    type AdditionAssignmentResult = LvalueRef<Ptr<Const<T>>>;
-
-    #[inline]
-    fn addition_assignment(
-        lhs: LvalueRef<Ptr<Const<T>>>,
-        rhs: LvalueRef<Const<isize>>,
-    ) -> LvalueRef<Ptr<Const<T>>> {
-        let n = rhs.as_pointer().read();
-        lhs.as_pointer().with_mut(|p| *p = p.offset(n));
-        lhs
-    }
-}
-
-impl<T: ByteRepr> SubtractionAssignment<isize> for Ptr<Const<T>> {
-    type SubtractionAssignmentResult = LvalueRef<Ptr<Const<T>>>;
-
-    #[inline]
-    fn subtraction_assignment(
-        lhs: LvalueRef<Ptr<Const<T>>>,
-        rhs: LvalueRef<Const<isize>>,
-    ) -> LvalueRef<Ptr<Const<T>>> {
         let n = rhs.as_pointer().read();
         lhs.as_pointer().with_mut(|p| *p = p.offset(-n));
         lhs
@@ -617,15 +508,6 @@ impl<T: ByteRepr> LogicalNot for Ptr<T> {
     #[inline]
     fn logical_not(this: LvalueRef<Const<Ptr<T>>>) -> bool {
         this.as_pointer().with(Ptr::<T>::is_null)
-    }
-}
-
-impl<T: ByteRepr> LogicalNot for Ptr<Const<T>> {
-    type LogicalNotResult = bool;
-
-    #[inline]
-    fn logical_not(this: LvalueRef<Const<Ptr<Const<T>>>>) -> bool {
-        this.as_pointer().with(Ptr::<Const<T>>::is_null)
     }
 }
 

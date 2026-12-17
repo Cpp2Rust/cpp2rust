@@ -53,12 +53,6 @@ impl<T: crate::reinterpret::ByteRepr + 'static> From<crate::rc::Ptr<T>> for VaAr
     }
 }
 
-impl<T: crate::reinterpret::ByteRepr + 'static> From<crate::rc::Ptr<crate::Const<T>>> for VaArg {
-    fn from(v: crate::rc::Ptr<crate::Const<T>>) -> Self {
-        VaArg::Ptr(v.cast_mut().to_any())
-    }
-}
-
 impl crate::reinterpret::ByteRepr for VaArg {}
 
 pub trait VaArgs {
