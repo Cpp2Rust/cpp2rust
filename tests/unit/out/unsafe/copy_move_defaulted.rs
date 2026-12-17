@@ -459,8 +459,7 @@ impl CopyAssignable for OutOfLineAssign {
         &mut *CopyAssignable::copy_assign(
             (&mut (*this).w).bind_lvalue(),
             (&(*_a0).w).bind_lvalue_const(),
-        )
-        .as_ptr();
+        );
         return &mut (*this);
     }
 }
@@ -479,8 +478,7 @@ impl MoveAssignable for OutOfLineAssign {
         &mut *MoveAssignable::move_assign(
             (&mut (*this).w).bind_lvalue(),
             (&mut (*_a0).w).bind_rvalue(),
-        )
-        .as_ptr();
+        );
         return &mut (*this);
     }
 }

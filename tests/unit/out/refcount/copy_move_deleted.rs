@@ -171,7 +171,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }

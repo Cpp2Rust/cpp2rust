@@ -202,8 +202,7 @@ pub fn test_7() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } != { (p).clone() }));
     assert!((CxxVector::size((a.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
@@ -255,8 +254,7 @@ pub fn test_8() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     assert!(
@@ -340,8 +338,7 @@ pub fn test_11() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     assert!((always_equal_allocations_9.with(|rc| *rc.borrow()) == 2));
@@ -401,8 +398,7 @@ pub fn test_14() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     assert!((empty_allocations_12.with(|rc| *rc.borrow()) == 2));

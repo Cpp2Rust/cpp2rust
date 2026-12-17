@@ -154,7 +154,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> *mut Self {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }

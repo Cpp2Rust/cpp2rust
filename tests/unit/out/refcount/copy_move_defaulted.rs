@@ -527,8 +527,7 @@ impl CopyAssignable for OutOfLineAssign {
         CopyAssignable::copy_assign(
             (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_lvalue_const(),
-        )
-        .as_pointer();
+        );
         return (this).clone();
     }
 }
@@ -541,8 +540,7 @@ impl MoveAssignable for OutOfLineAssign {
         MoveAssignable::move_assign(
             (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_rvalue(),
-        )
-        .as_pointer();
+        );
         return (this).clone();
     }
 }

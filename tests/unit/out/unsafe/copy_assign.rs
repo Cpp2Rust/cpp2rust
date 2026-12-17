@@ -195,8 +195,7 @@ impl CopyAssignable for ExplicitOperatorCall {
         &mut *CopyAssignable::copy_assign(
             (&mut (*this).w).bind_lvalue(),
             (&(*o).w).bind_lvalue_const(),
-        )
-        .as_ptr();
+        );
         return &mut (*this);
     }
 }
@@ -235,25 +234,25 @@ impl Swapped {
     }
 }
 impl CopyAssignable for Swapped {
-    unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> *mut Self {
         object!(
             __o,
             Swapped,
             LvalueRef::bind((src.as_ptr() as *const Swapped))
         );
         Swapped::copy_assign(this, ParameterObject::bind(&raw mut __o));
-        this
+        (this.as_ptr() as *mut Swapped)
     }
 }
 impl MoveAssignable for Swapped {
-    unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> *mut Self {
         object!(
             __o,
             Swapped,
             RvalueRef::bind((src.as_ptr() as *mut Swapped))
         );
         Swapped::copy_assign(this, ParameterObject::bind(&raw mut __o));
-        this
+        (this.as_ptr() as *mut Swapped)
     }
 }
 #[repr(C)]
@@ -294,15 +293,15 @@ impl VoidAssign {
     }
 }
 impl CopyAssignable for VoidAssign {
-    unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> *mut Self {
         VoidAssign::copy_assign(this, (src.as_ptr() as *const VoidAssign));
-        this
+        (this.as_ptr() as *mut VoidAssign)
     }
 }
 impl MoveAssignable for VoidAssign {
-    unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> *mut Self {
         VoidAssign::copy_assign(this, (src.as_ptr() as *mut VoidAssign));
-        this
+        (this.as_ptr() as *mut VoidAssign)
     }
 }
 impl Default for VoidAssign {

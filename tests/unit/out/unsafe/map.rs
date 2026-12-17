@@ -268,7 +268,6 @@ unsafe fn main_0() -> i32 {
             ))
             .bind_rvalue(),
         )
-        .as_ptr()
     };
     {
         temporary!(__tmp_16: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());

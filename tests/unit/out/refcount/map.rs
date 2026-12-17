@@ -640,7 +640,6 @@ fn main_0() -> i32 {
             ))
             .bind_rvalue(),
         )
-        .as_pointer()
     };
     {
         temporary!(__tmp_63: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

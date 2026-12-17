@@ -396,8 +396,7 @@ unsafe fn main_0() -> i32 {
     object!(v4, (CxxVector<i32>), |v4| {
         DefaultConstructible::default_constructor((v4))
     });
-    &mut *CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const())
-        .as_ptr();
+    &mut *CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const());
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
