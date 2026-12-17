@@ -1,6 +1,39 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++23
 #include <cassert>
 
+// N4950 [class.dtor]/5: a destructor can be invoked for a const, volatile or
+// const volatile object. const and volatile semantics are not applied on an
+// object under destruction.
+namespace p5_cv_semantics_not_applied_under_destruction {
+int log[4];
+int next = 0;
+
+struct Recorder {
+  int value;
+
+  Recorder(int value) : value(value) {}
+
+  void record() {
+    value += 10;
+    log[next++] = value;
+  }
+
+  ~Recorder() { record(); }
+};
+
+void test() {
+  {
+    const Recorder c(1);
+    volatile Recorder v(2);
+    const volatile Recorder cv(3);
+    Recorder plain(4);
+    assert(next == 0);
+  }
+  assert(next == 4);
+  assert(log[0] == 14 && log[1] == 13 && log[2] == 12 && log[3] == 11);
+}
+} // namespace p5_cv_semantics_not_applied_under_destruction
+
 // N4950 [class.dtor]/13: destructors for elements of an array are called in
 // reverse order of their construction.
 namespace p13_array_elements_in_reverse_order {
@@ -96,6 +129,7 @@ void test() { assert(elems[2].id == 3 && next == 0); }
 } // namespace p14_1_static_array
 
 int main() {
+  p5_cv_semantics_not_applied_under_destruction::test();
   p13_array_elements_in_reverse_order::test();
   p14_1_static_array::test();
   return 0;
