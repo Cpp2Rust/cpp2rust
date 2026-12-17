@@ -47,7 +47,7 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub fn inc(this: LvalueRef<Counter>) {
+    pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(this, n).with_mut(|__v| {
             __v.prefix_inc();

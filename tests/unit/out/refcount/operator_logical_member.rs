@@ -15,16 +15,16 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_not(this: LvalueRef<Const<S>>) -> bool {
+    pub fn operator_not(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) == 0);
     }
-    pub fn operator_and(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub fn operator_and(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return (this.with(|__s| __s.v) != 0) && (o.with(|__s| __s.v) != 0);
     }
-    pub fn operator_or(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub fn operator_or(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return (this.with(|__s| __s.v) != 0) || (o.with(|__s| __s.v) != 0);

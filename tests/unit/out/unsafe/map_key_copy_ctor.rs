@@ -32,7 +32,7 @@ impl Key {
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
-    pub unsafe fn operator_lt(this: LvalueRef<Const<Key>>, o: LvalueRef<Const<Key>>) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
         let this = (this.as_ptr() as *const Key);
         let o = (o.as_ptr() as *const Key);
         return (((*this).k) < ((*o).k));

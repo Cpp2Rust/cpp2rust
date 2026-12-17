@@ -39,7 +39,7 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: LvalueRef<Tracked>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
@@ -48,7 +48,7 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: LvalueRef<Tracked>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
@@ -164,10 +164,7 @@ impl Destructible for CopyOnly {
     }
 }
 impl CopyAssignable for CopyOnly {
-    fn copy_assign(
-        this: LvalueRef<CopyOnly>,
-        o: LvalueRef<Const<CopyOnly>>,
-    ) -> LvalueRef<CopyOnly> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<CopyOnly>>) -> LvalueRef<CopyOnly> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
@@ -224,7 +221,7 @@ impl Moved {
     }
 }
 impl CopyAssignable for Moved {
-    fn copy_assign(this: LvalueRef<Moved>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
@@ -233,7 +230,7 @@ impl CopyAssignable for Moved {
     }
 }
 impl MoveAssignable for Moved {
-    fn move_assign(this: LvalueRef<Moved>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));

@@ -109,7 +109,7 @@ impl Owner {
             __v
         })));
     }
-    pub unsafe fn value(this: LvalueRef<Owner>) -> LvalueRef<Const<i32>> {
+    pub unsafe fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *mut Owner);
         return LvalueRef::bind(
             &(*(*this).ptr.as_deref().map_or(::std::ptr::null_mut(), |v| {

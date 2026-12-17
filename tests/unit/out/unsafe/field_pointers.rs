@@ -39,15 +39,15 @@ pub struct Outer {
     pub buf: [i32; 4],
 }
 impl Outer {
-    pub unsafe fn next(this: LvalueRef<Outer>) -> i32 {
+    pub unsafe fn next(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Outer);
         return (*this).buf[((*this).x.postfix_inc()) as usize];
     }
-    pub unsafe fn sum(this: LvalueRef<Const<Outer>>) -> i32 {
+    pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Outer);
         return (((*this).x) + ((*this).inner.a));
     }
-    pub unsafe fn push(this: LvalueRef<Outer>, mut k: i32) {
+    pub unsafe fn push(this: LvalueRef<Self>, mut k: i32) {
         let this = (this.as_ptr() as *mut Outer);
         CxxVector::push_back_rvalue(
             (&mut (*this).v).bind_lvalue(),

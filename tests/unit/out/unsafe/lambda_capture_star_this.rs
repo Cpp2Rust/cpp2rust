@@ -15,11 +15,11 @@ pub struct S {
     pub n: i32,
 }
 impl S {
-    pub unsafe fn twice(this: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn twice(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).n) * (2));
     }
-    pub unsafe fn modify_copy(this: LvalueRef<S>) -> i32 {
+    pub unsafe fn modify_copy(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut S);
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
@@ -33,7 +33,7 @@ impl S {
         let mut r: i32 = f.call();
         return (((r) * (100)) + ((*this).n));
     }
-    pub unsafe fn snapshot(this: LvalueRef<S>) -> i32 {
+    pub unsafe fn snapshot(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut S);
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
@@ -46,7 +46,7 @@ impl S {
         (*this).n = 99;
         return f.call();
     }
-    pub unsafe fn mixed(this: LvalueRef<S>, mut k: i32) -> i32 {
+    pub unsafe fn mixed(this: LvalueRef<Self>, mut k: i32) -> i32 {
         let this = (this.as_ptr() as *mut S);
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {

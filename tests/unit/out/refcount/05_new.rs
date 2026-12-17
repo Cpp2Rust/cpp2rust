@@ -17,7 +17,7 @@ pub struct A {}
 #[byte_size(1)]
 pub struct D {}
 impl D {
-    pub fn operator_call(this: LvalueRef<Const<D>>, mut ptr: Ptr<A>) {
+    pub fn operator_call(this: LvalueRef<Const<Self>>, mut ptr: Ptr<A>) {
         let this = this.as_pointer();
         ptr.delete();
     }

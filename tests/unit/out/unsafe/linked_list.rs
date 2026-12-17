@@ -16,7 +16,7 @@ pub struct Node {
     pub next: *mut Node,
 }
 impl Node {
-    pub unsafe fn SetNext(this: LvalueRef<Node>, mut next: *mut Node) {
+    pub unsafe fn SetNext(this: LvalueRef<Self>, mut next: *mut Node) {
         let this = (this.as_ptr() as *mut Node);
         (*this).next = next;
     }

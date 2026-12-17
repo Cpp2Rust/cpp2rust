@@ -15,7 +15,7 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.num);
     }
@@ -174,11 +174,11 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub fn to_i16(this: LvalueRef<Const<p38_insert_range_best_conversion_function_Level>>) -> i16 {
+    pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.raw_) as i16);
     }
-    pub fn to_i64(this: LvalueRef<Const<p38_insert_range_best_conversion_function_Level>>) -> i64 {
+    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
@@ -585,7 +585,7 @@ impl p67_assign_fill_Element {
 }
 impl CopyAssignable for p67_assign_fill_Element {
     fn copy_assign(
-        this: LvalueRef<p67_assign_fill_Element>,
+        this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> LvalueRef<p67_assign_fill_Element> {
         let this = this.as_pointer();

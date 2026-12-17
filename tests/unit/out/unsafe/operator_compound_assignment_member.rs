@@ -15,43 +15,58 @@ pub struct S {
     pub v: u32,
 }
 impl S {
-    pub unsafe fn operator_assign_1(this: LvalueRef<S>, mut n: u32) -> LvalueRef<S> {
+    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, mut n: u32) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         (*this).v = n;
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_add_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub unsafe fn operator_add_assign(
+        this: LvalueRef<Self>,
+        o: LvalueRef<Const<S>>,
+    ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         let o = (o.as_ptr() as *const S);
         (*this).v = ((*this).v).wrapping_add((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_sub_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub unsafe fn operator_sub_assign(
+        this: LvalueRef<Self>,
+        o: LvalueRef<Const<S>>,
+    ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         let o = (o.as_ptr() as *const S);
         (*this).v = ((*this).v).wrapping_sub((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_mul_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub unsafe fn operator_mul_assign(
+        this: LvalueRef<Self>,
+        o: LvalueRef<Const<S>>,
+    ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         let o = (o.as_ptr() as *const S);
         (*this).v = ((*this).v).wrapping_mul((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_div_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub unsafe fn operator_div_assign(
+        this: LvalueRef<Self>,
+        o: LvalueRef<Const<S>>,
+    ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         let o = (o.as_ptr() as *const S);
         (*this).v = ((*this).v).wrapping_div((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_rem_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub unsafe fn operator_rem_assign(
+        this: LvalueRef<Self>,
+        o: LvalueRef<Const<S>>,
+    ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         let o = (o.as_ptr() as *const S);
         (*this).v = ((*this).v).wrapping_rem((*o).v);
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_bitand_assign(
-        this: LvalueRef<S>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
@@ -60,7 +75,7 @@ impl S {
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_bitor_assign(
-        this: LvalueRef<S>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
@@ -69,7 +84,7 @@ impl S {
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_bitxor_assign(
-        this: LvalueRef<S>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<S>>,
     ) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
@@ -77,12 +92,12 @@ impl S {
         (*this).v ^= (*o).v;
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_shl_assign(this: LvalueRef<S>, mut n: i32) -> LvalueRef<S> {
+    pub unsafe fn operator_shl_assign(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         (*this).v <<= n;
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_shr_assign(this: LvalueRef<S>, mut n: i32) -> LvalueRef<S> {
+    pub unsafe fn operator_shr_assign(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         (*this).v >>= n;
         return LvalueRef::bind(&mut (*this));

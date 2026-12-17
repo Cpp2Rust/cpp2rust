@@ -30,13 +30,13 @@ impl Alloc_int_ {
     pub unsafe fn constructor_2(this: *mut Self, mut id: i32) {
         (&raw mut (*this).id).write(id);
     }
-    pub unsafe fn allocate(this: LvalueRef<Alloc_int_>, mut n: usize) -> *mut i32 {
+    pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut Alloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0))[((*this).id) as usize]
             .prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(this: LvalueRef<Alloc_int_>, mut p: *mut i32, mut n: usize) {
+    pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
         let this = (this.as_ptr() as *mut Alloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1))[((*this).id) as usize]
             .prefix_inc();
@@ -236,19 +236,12 @@ pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     pub id: i32,
 }
 impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
-    pub unsafe fn allocate(
-        this: LvalueRef<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
-        mut n: usize,
-    ) -> *mut i32 {
+    pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut always_equal_allocations_9)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(
-        this: LvalueRef<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
-        mut p: *mut i32,
-        mut n: usize,
-    ) {
+    pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
         let this = (this.as_ptr() as *mut p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
         {
             let __p = p;
@@ -322,19 +315,12 @@ pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
 #[is_always_equal]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
-    pub unsafe fn allocate(
-        this: LvalueRef<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
-        mut n: usize,
-    ) -> *mut i32 {
+    pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)).prefix_inc();
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(
-        this: LvalueRef<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
-        mut p: *mut i32,
-        mut n: usize,
-    ) {
+    pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
         let this = (this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_);
         {
             let __p = p;

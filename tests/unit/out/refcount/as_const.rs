@@ -18,19 +18,19 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn f_1(this: LvalueRef<S>) -> Overload {
+    pub fn f_1(this: LvalueRef<Self>) -> Overload {
         let this = this.as_pointer();
         return Overload_kMutableOverload;
     }
-    pub fn f_2(this: LvalueRef<Const<S>>) -> Overload {
+    pub fn f_2(this: LvalueRef<Const<Self>>) -> Overload {
         let this = this.as_pointer();
         return Overload_kConstOverload;
     }
-    pub fn value_ref_3(this: LvalueRef<S>) -> LvalueRef<i32> {
+    pub fn value_ref_3(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, v));
     }
-    pub fn value_ref_4(this: LvalueRef<Const<S>>) -> LvalueRef<Const<i32>> {
+    pub fn value_ref_4(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, v));
     }

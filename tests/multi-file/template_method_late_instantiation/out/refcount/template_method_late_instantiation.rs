@@ -16,7 +16,7 @@ pub struct S_int_ {
     pub x: i32,
 }
 impl S_int_ {
-    pub fn set(this: LvalueRef<S_int_>, mut v: i32) {
+    pub fn set(this: LvalueRef<Self>, mut v: i32) {
         let this = this.as_pointer();
         field!(this, x).write(v);
     }
@@ -40,7 +40,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl S_int_ {
-    pub fn get(this: LvalueRef<S_int_>) -> i32 {
+    pub fn get(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.x);
     }

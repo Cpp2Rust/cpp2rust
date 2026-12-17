@@ -15,21 +15,21 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub fn get(this: LvalueRef<Const<Counter>>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.n);
     }
-    pub fn add(this: LvalueRef<Counter>, mut k: i32) {
+    pub fn add(this: LvalueRef<Self>, mut k: i32) {
         let this = this.as_pointer();
         {
             field!(this, n).with_mut(|__v| *__v = *__v + k)
         };
     }
-    pub fn self_(this: LvalueRef<Counter>) -> Ptr<Counter> {
+    pub fn self_(this: LvalueRef<Self>) -> Ptr<Counter> {
         let this = this.as_pointer();
         return (this).clone();
     }
-    pub fn take(this: LvalueRef<Counter>, mut other: Ptr<Counter>) {
+    pub fn take(this: LvalueRef<Self>, mut other: Ptr<Counter>) {
         let this = this.as_pointer();
         {
             let __rhs = other.with(|__s| __s.n);
@@ -60,7 +60,7 @@ pub struct S {
     pub v: CxxVector<i32>,
 }
 impl S {
-    pub fn bump(this: LvalueRef<S>) {
+    pub fn bump(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         ({
             Counter::add(

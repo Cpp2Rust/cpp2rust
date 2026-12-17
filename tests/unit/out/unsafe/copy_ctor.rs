@@ -197,7 +197,7 @@ impl Tracked {
 }
 impl CopyAssignable for Tracked {
     unsafe fn copy_assign(
-        this: LvalueRef<Tracked>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<Tracked>>,
     ) -> LvalueRef<Tracked> {
         let this = (this.as_ptr() as *mut Tracked);

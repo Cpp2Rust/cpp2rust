@@ -23,7 +23,7 @@ impl Owner {
         (&raw mut (*this).p).write((*o).p);
         (*o).p = std::ptr::null_mut();
     }
-    pub unsafe fn take(this: LvalueRef<Owner>) -> FnPtr<fn() -> i32> {
+    pub unsafe fn take(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
         let this = (this.as_ptr() as *mut Owner);
         return lambda!(
             {

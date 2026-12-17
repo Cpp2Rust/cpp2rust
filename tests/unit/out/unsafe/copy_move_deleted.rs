@@ -27,7 +27,7 @@ impl NoCopy {
     }
 }
 impl MoveAssignable for NoCopy {
-    unsafe fn move_assign(this: LvalueRef<NoCopy>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
         let this = (this.as_ptr() as *mut NoCopy);
         let o = (o.as_ptr() as *mut NoCopy);
         (*this).v = (*o).v;
@@ -54,7 +54,7 @@ impl PrivateCopy {
 }
 impl MoveAssignable for PrivateCopy {
     unsafe fn move_assign(
-        this: LvalueRef<PrivateCopy>,
+        this: LvalueRef<Self>,
         o: RvalueRef<PrivateCopy>,
     ) -> LvalueRef<PrivateCopy> {
         let this = (this.as_ptr() as *mut PrivateCopy);

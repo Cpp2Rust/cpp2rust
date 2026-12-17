@@ -27,7 +27,7 @@ impl MoveOnly {
     }
 }
 impl MoveAssignable for MoveOnly {
-    fn move_assign(this: LvalueRef<MoveOnly>, o: RvalueRef<MoveOnly>) -> LvalueRef<MoveOnly> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<MoveOnly>) -> LvalueRef<MoveOnly> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
@@ -50,7 +50,7 @@ impl ConstMoveAssign {
         this.write(<Self as Default>::default());
     }
     pub fn operator_assign_2(
-        this: LvalueRef<ConstMoveAssign>,
+        this: LvalueRef<Self>,
         o: RvalueRef<ConstMoveAssign>,
     ) -> LvalueRef<ConstMoveAssign> {
         let this = this.as_pointer();
@@ -59,7 +59,7 @@ impl ConstMoveAssign {
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_assign_3(
-        this: LvalueRef<ConstMoveAssign>,
+        this: LvalueRef<Self>,
         o: RvalueRef<Const<ConstMoveAssign>>,
     ) -> LvalueRef<ConstMoveAssign> {
         let this = this.as_pointer();

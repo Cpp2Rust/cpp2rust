@@ -18,7 +18,7 @@ pub struct MinHeapNode {
     pub right: *mut MinHeapNode,
 }
 impl MinHeapNode {
-    pub unsafe fn IsLeaf(this: LvalueRef<Const<MinHeapNode>>) -> bool {
+    pub unsafe fn IsLeaf(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const MinHeapNode);
         return (((*this).left).is_null()) && (((*this).right).is_null());
     }
@@ -61,7 +61,7 @@ pub struct MinHeap {
 }
 impl MinHeap {
     pub unsafe fn Alloc(
-        this: LvalueRef<MinHeap>,
+        this: LvalueRef<Self>,
         mut data: libc::c_char,
         mut freq: i32,
     ) -> *mut MinHeapNode {
@@ -82,7 +82,7 @@ impl MinHeap {
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
             .add(((*this).next.postfix_inc() as usize))) as *mut MinHeapNode);
     }
-    pub unsafe fn Heapify(this: LvalueRef<MinHeap>, mut idx: i32) {
+    pub unsafe fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
         let this = (this.as_ptr() as *mut MinHeap);
         let mut smallest: i32 = idx;
         let mut left: i32 = (((2) * (idx)) + (1));
@@ -148,7 +148,7 @@ impl MinHeap {
             MinHeap::Heapify(LvalueRef::bind(this), smallest);
         }
     }
-    pub unsafe fn ExtractMin(this: LvalueRef<MinHeap>) -> *mut MinHeapNode {
+    pub unsafe fn ExtractMin(this: LvalueRef<Self>) -> *mut MinHeapNode {
         let this = (this.as_ptr() as *mut MinHeap);
         let mut out: *mut MinHeapNode = (*(*this)
             .arr
@@ -174,7 +174,7 @@ impl MinHeap {
         MinHeap::Heapify(LvalueRef::bind(this), 0);
         return out;
     }
-    pub unsafe fn Insert(this: LvalueRef<MinHeap>, mut node: *mut MinHeapNode) {
+    pub unsafe fn Insert(this: LvalueRef<Self>, mut node: *mut MinHeapNode) {
         let this = (this.as_ptr() as *mut MinHeap);
         (*this).size.prefix_inc();
         let mut i: i32 = (((*this).size) - (1));
@@ -213,7 +213,7 @@ impl MinHeap {
             .add((i as usize))) = node;
     }
     pub unsafe fn Build(
-        this: LvalueRef<MinHeap>,
+        this: LvalueRef<Self>,
         data: LvalueRef<Option<Box<[libc::c_char]>>>,
         freq: LvalueRef<Option<Box<[i32]>>>,
         mut n: i32,

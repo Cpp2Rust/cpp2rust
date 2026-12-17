@@ -148,7 +148,7 @@ impl Counted {
 }
 impl CopyAssignable for Counted {
     unsafe fn copy_assign(
-        this: LvalueRef<Counted>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<Counted>>,
     ) -> LvalueRef<Counted> {
         let this = (this.as_ptr() as *mut Counted);
@@ -159,7 +159,7 @@ impl CopyAssignable for Counted {
     }
 }
 impl MoveAssignable for Counted {
-    unsafe fn move_assign(this: LvalueRef<Counted>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
         let this = (this.as_ptr() as *mut Counted);
         let o = (o.as_ptr() as *mut Counted);
         (*this).v = (*o).v;

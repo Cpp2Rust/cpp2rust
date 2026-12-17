@@ -37,23 +37,26 @@ pub struct S {
     pub inner: Inner,
 }
 impl S {
-    pub unsafe fn operator_index_1(this: LvalueRef<S>, mut i: i32) -> LvalueRef<i32> {
+    pub unsafe fn operator_index_1(this: LvalueRef<Self>, mut i: i32) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut S);
         return LvalueRef::bind(&mut (*this).data[(i) as usize]);
     }
-    pub unsafe fn operator_index_2(this: LvalueRef<Const<S>>, mut i: i32) -> LvalueRef<Const<i32>> {
+    pub unsafe fn operator_index_2(
+        this: LvalueRef<Const<Self>>,
+        mut i: i32,
+    ) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *const S);
         return LvalueRef::bind(&(*this).data[(i) as usize]);
     }
-    pub unsafe fn operator_deref(this: LvalueRef<S>) -> LvalueRef<Inner> {
+    pub unsafe fn operator_deref(this: LvalueRef<Self>) -> LvalueRef<Inner> {
         let this = (this.as_ptr() as *mut S);
         return LvalueRef::bind(&mut (*this).inner);
     }
-    pub unsafe fn operator_arrow(this: LvalueRef<S>) -> *mut Inner {
+    pub unsafe fn operator_arrow(this: LvalueRef<Self>) -> *mut Inner {
         let this = (this.as_ptr() as *mut S);
         return (&mut (*this).inner as *mut Inner);
     }
-    pub unsafe fn operator_addr(this: LvalueRef<S>) -> *mut i32 {
+    pub unsafe fn operator_addr(this: LvalueRef<Self>) -> *mut i32 {
         let this = (this.as_ptr() as *mut S);
         return (&mut (*this).data[(0) as usize] as *mut i32);
     }

@@ -24,9 +24,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn to_bool(
-        this: LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
-    ) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this =
             (this.as_ptr() as *const p2_condition_variable_created_each_iteration_ConvertsToBool);
         return (((*this).value) != (0));
@@ -79,9 +77,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
-    pub unsafe fn to_bool(
-        this: LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-    ) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const p2_continue_destroys_condition_variable_ConvertsToBool);
         return (((*this).value) != (0));
     }

@@ -15,19 +15,19 @@ pub struct Test {
     pub x: i32,
 }
 impl Test {
-    pub fn inc(this: LvalueRef<Test>) {
+    pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_inc());
     }
-    pub fn dec(this: LvalueRef<Test>) {
+    pub fn dec(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_dec());
     }
-    pub fn as_ptr(this: LvalueRef<Test>) -> Ptr<i32> {
+    pub fn as_ptr(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
         return (field_ptr!(this, x));
     }
-    pub fn update(this: LvalueRef<Test>, mut x: i32, mut y: i32) {
+    pub fn update(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
         field!(this, x).write((x + y));
     }

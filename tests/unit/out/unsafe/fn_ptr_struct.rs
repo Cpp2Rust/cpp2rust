@@ -53,7 +53,7 @@ impl MoveOnly {
         (&raw mut (*this).data_).write((*x).data_);
         (*x).data_ = 0;
     }
-    pub unsafe fn get(this: LvalueRef<Const<MoveOnly>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const MoveOnly);
         return (*this).data_;
     }

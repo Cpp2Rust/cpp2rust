@@ -15,66 +15,66 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_add_1(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_add_1(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) + ((*o).v)),
         };
     }
-    pub unsafe fn operator_sub_2(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_sub_2(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) - ((*o).v)),
         };
     }
-    pub unsafe fn operator_mul(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_mul(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) * ((*o).v)),
         };
     }
-    pub unsafe fn operator_div(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_div(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) / ((*o).v)),
         };
     }
-    pub unsafe fn operator_rem(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_rem(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) % ((*o).v)),
         };
     }
-    pub unsafe fn operator_pos_6(this: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_pos_6(this: LvalueRef<Const<Self>>) -> S {
         let this = (this.as_ptr() as *const S);
         return S { v: (*this).v };
     }
-    pub unsafe fn operator_neg_7(this: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_neg_7(this: LvalueRef<Const<Self>>) -> S {
         let this = (this.as_ptr() as *const S);
         return S { v: -(*this).v };
     }
-    pub unsafe fn operator_inc_8(this: LvalueRef<S>) -> LvalueRef<S> {
+    pub unsafe fn operator_inc_8(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         (*this).v.prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_post_inc_9(this: LvalueRef<S>, mut _a0: i32) -> S {
+    pub unsafe fn operator_post_inc_9(this: LvalueRef<Self>, mut _a0: i32) -> S {
         let this = (this.as_ptr() as *mut S);
         let mut old: S = (*this);
         (*this).v.prefix_inc();
         return old;
     }
-    pub unsafe fn operator_dec_10(this: LvalueRef<S>) -> LvalueRef<S> {
+    pub unsafe fn operator_dec_10(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         (*this).v.prefix_dec();
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_post_dec_11(this: LvalueRef<S>, mut _a0: i32) -> S {
+    pub unsafe fn operator_post_dec_11(this: LvalueRef<Self>, mut _a0: i32) -> S {
         let this = (this.as_ptr() as *mut S);
         let mut old: S = (*this);
         (*this).v.prefix_dec();

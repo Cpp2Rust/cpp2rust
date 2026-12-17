@@ -17,17 +17,17 @@ pub struct S {
     pub step: i32,
 }
 impl S {
-    pub fn add(this: LvalueRef<S>, mut k: i32) {
+    pub fn add(this: LvalueRef<Self>, mut k: i32) {
         let this = this.as_pointer();
         {
             field!(this, n).with_mut(|__v| *__v = *__v + k)
         };
     }
-    pub fn scaled(this: LvalueRef<Const<S>>) -> i32 {
+    pub fn scaled(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.n) * this.with(|__s| __s.step));
     }
-    pub fn bump(this: LvalueRef<S>, mut by: i32) {
+    pub fn bump(this: LvalueRef<Self>, mut by: i32) {
         let this = this.as_pointer();
         let inc: Value<FnPtr<fn(i32)>> = Rc::new(RefCell::new(lambda!(
             {
@@ -42,7 +42,7 @@ impl S {
         ({ (*inc.borrow()).call(by) });
         ({ (*inc.borrow()).call(by) });
     }
-    pub fn bump_via_method(this: LvalueRef<S>, mut by: i32) {
+    pub fn bump_via_method(this: LvalueRef<Self>, mut by: i32) {
         let this = this.as_pointer();
         let inc: Value<FnPtr<fn(i32)>> = Rc::new(RefCell::new(lambda!(
             {
@@ -54,7 +54,7 @@ impl S {
         )));
         ({ (*inc.borrow()).call(by) });
     }
-    pub fn read_scaled(this: LvalueRef<Const<S>>) -> i32 {
+    pub fn read_scaled(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         let get: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {

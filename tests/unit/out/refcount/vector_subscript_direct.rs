@@ -17,7 +17,7 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn sum(this: LvalueRef<Const<Point>>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
     }

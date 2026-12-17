@@ -18,7 +18,7 @@ pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
 }
 impl SafePointer {
-    pub unsafe fn inc(this: LvalueRef<SafePointer>) {
+    pub unsafe fn inc(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut SafePointer);
         (*(*this)
             .ptr
@@ -39,7 +39,7 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub unsafe fn inc(this: LvalueRef<Pair>, mut k: i32) {
+    pub unsafe fn inc(this: LvalueRef<Self>, mut k: i32) {
         let this = (this.as_ptr() as *mut Pair);
         (*this).x += k;
         (*this).y += k;

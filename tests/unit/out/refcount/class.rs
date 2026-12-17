@@ -17,18 +17,18 @@ pub struct Pair {
     pub second: i32,
 }
 impl Pair {
-    pub fn NOP(this: LvalueRef<Pair>) {
+    pub fn NOP(this: LvalueRef<Self>) {
         let this = this.as_pointer();
     }
-    pub fn GetFirst(this: LvalueRef<Const<Pair>>) -> i32 {
+    pub fn GetFirst(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.first);
     }
-    pub fn GetSecond(this: LvalueRef<Const<Pair>>) -> i32 {
+    pub fn GetSecond(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.second);
     }
-    pub fn Set(this: LvalueRef<Pair>, field: LvalueRef<i32>, mut new_val: i32) -> i32 {
+    pub fn Set(this: LvalueRef<Self>, field: LvalueRef<i32>, mut new_val: i32) -> i32 {
         let this = this.as_pointer();
         let field = field.as_pointer();
         ({ Pair::NOP(LvalueRef::bind(this.clone())) });
@@ -36,7 +36,7 @@ impl Pair {
         field.write(new_val);
         return old_val;
     }
-    pub fn SetFirst(this: LvalueRef<Pair>, mut new_first: i32) -> i32 {
+    pub fn SetFirst(this: LvalueRef<Self>, mut new_first: i32) -> i32 {
         let this = this.as_pointer();
         return (({ Pair::GetFirst(LvalueRef::bind(this.clone())) })
             + ({
@@ -47,7 +47,7 @@ impl Pair {
                 )
             }));
     }
-    pub fn SetSecond(this: LvalueRef<Pair>, mut new_second: i32) -> i32 {
+    pub fn SetSecond(this: LvalueRef<Self>, mut new_second: i32) -> i32 {
         let this = this.as_pointer();
         return (({ Pair::GetSecond(LvalueRef::bind(this.clone())) })
             + ({
@@ -71,7 +71,7 @@ pub struct Route {
     pub cost: f64,
 }
 impl Route {
-    pub fn SetCost(this: LvalueRef<Route>, mut new_cost: f64) -> f64 {
+    pub fn SetCost(this: LvalueRef<Self>, mut new_cost: f64) -> f64 {
         let this = this.as_pointer();
         let mut old_cost: f64 = this.with(|__s| __s.cost);
         field!(this, cost).write(new_cost);
@@ -89,14 +89,14 @@ pub struct Counter {
     pub calls: i32,
 }
 impl Counter {
-    pub fn Get(this: LvalueRef<Const<Counter>>) -> i32 {
+    pub fn Get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
         return this.with(|__s| __s.v);
     }
-    pub fn operator_eq(this: LvalueRef<Const<Counter>>, o: LvalueRef<Const<Counter>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Counter>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, calls).with_mut(|__v| {
@@ -125,14 +125,14 @@ pub struct Tally {
     pub calls: i32,
 }
 impl Tally {
-    pub fn SameNameBetweenConstAndNonConst_1(this: LvalueRef<Tally>) -> i32 {
+    pub fn SameNameBetweenConstAndNonConst_1(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         {
             field!(this, calls).with_mut(|__v| *__v = *__v + 1)
         };
         return 1;
     }
-    pub fn SameNameBetweenConstAndNonConst_2(this: LvalueRef<Const<Tally>>) -> i32 {
+    pub fn SameNameBetweenConstAndNonConst_2(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         {
             field!(this, calls).with_mut(|__v| *__v = *__v + 10)

@@ -15,7 +15,7 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub fn operator_lt(this: LvalueRef<Const<Lt>>, o: LvalueRef<Const<Lt>>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Lt>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
@@ -41,7 +41,7 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub fn operator_eq(this: LvalueRef<Const<Eq>>, o: LvalueRef<Const<Eq>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
@@ -77,7 +77,7 @@ pub struct Cmp {
 }
 impl Cmp {
     pub fn operator_cmp(
-        this: LvalueRef<Const<Cmp>>,
+        this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -87,7 +87,7 @@ impl Cmp {
             &(o.with(|__s| __s.v)),
         ));
     }
-    pub fn operator_eq(this: LvalueRef<Const<Cmp>>, o: LvalueRef<Const<Cmp>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Cmp>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });

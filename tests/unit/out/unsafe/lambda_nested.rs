@@ -15,7 +15,7 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn nested_this(this: LvalueRef<S>) -> i32 {
+    pub unsafe fn nested_this(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut S);
         let mut outer: FnPtr<fn(i32) -> i32> = lambda!(
             {

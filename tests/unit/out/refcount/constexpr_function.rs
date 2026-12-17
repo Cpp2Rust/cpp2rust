@@ -30,7 +30,7 @@ pub struct Flag {
     pub v: i32,
 }
 impl Flag {
-    pub fn to_bool(this: LvalueRef<Const<Flag>>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) != 0);
     }
@@ -61,7 +61,7 @@ pub struct P {
     pub v: i32,
 }
 impl P {
-    pub fn get(this: LvalueRef<Const<P>>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.v);
     }

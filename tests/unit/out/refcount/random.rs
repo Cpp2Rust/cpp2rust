@@ -34,7 +34,7 @@ pub struct Pair {
     pub ap: Box<[Ptr<i32>]>,
 }
 impl Pair {
-    pub fn method(this: LvalueRef<Pair>) {
+    pub fn method(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_inc());
         field!(this, y).with_mut(|__v| {
@@ -46,15 +46,15 @@ impl Pair {
         field!(this, pair).write(Ptr::<Pair>::null());
         array_elem!(this, ap, 0).write(Ptr::<i32>::null());
     }
-    pub fn as_val(this: LvalueRef<Pair>) -> i32 {
+    pub fn as_val(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.x);
     }
-    pub fn as_ref(this: LvalueRef<Pair>) -> LvalueRef<i32> {
+    pub fn as_ref(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x));
     }
-    pub fn as_ptr(this: LvalueRef<Pair>) -> Ptr<i32> {
+    pub fn as_ptr(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
         return (field_ptr!(this, x));
     }

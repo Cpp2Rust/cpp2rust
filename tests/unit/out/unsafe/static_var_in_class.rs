@@ -14,7 +14,7 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct C {}
 impl C {
-    pub unsafe fn get(this: LvalueRef<C>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut C);
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_0));
     }

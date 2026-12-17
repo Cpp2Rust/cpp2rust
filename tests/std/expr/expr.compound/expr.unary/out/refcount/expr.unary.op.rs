@@ -84,15 +84,11 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     pub value: i32,
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
-    pub fn parenthesized(
-        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
-    ) -> Ptr<i32> {
+    pub fn parenthesized(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
         return (field_ptr!(this, value));
     }
-    pub fn unqualified(
-        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
-    ) -> Ptr<i32> {
+    pub fn unqualified(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
         return (field_ptr!(this, value));
     }

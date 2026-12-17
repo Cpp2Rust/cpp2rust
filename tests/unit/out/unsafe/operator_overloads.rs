@@ -15,33 +15,33 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_eq_1(this: LvalueRef<Const<S>>, mut o: i32) -> i32 {
+    pub unsafe fn operator_eq_1(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return if (((*this).v) == (o)) { 1 } else { 0 };
     }
-    pub unsafe fn operator_eq_2(this: LvalueRef<Const<S>>, mut o: i64) -> i32 {
+    pub unsafe fn operator_eq_2(this: LvalueRef<Const<Self>>, mut o: i64) -> i32 {
         let this = (this.as_ptr() as *const S);
         return if (((*this).v as i64) == (o)) { 2 } else { 0 };
     }
-    pub unsafe fn operator_eq_3(this: LvalueRef<Const<S>>, mut o: f64) -> i32 {
+    pub unsafe fn operator_eq_3(this: LvalueRef<Const<Self>>, mut o: f64) -> i32 {
         let this = (this.as_ptr() as *const S);
         return if (((*this).v as f64) == (o)) { 3 } else { 0 };
     }
-    pub unsafe fn operator_add(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn operator_add(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) + ((*o).v));
     }
-    pub unsafe fn operator_sub(this: LvalueRef<Const<S>>, mut o: S) -> i32 {
+    pub unsafe fn operator_sub(this: LvalueRef<Const<Self>>, mut o: S) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) - (o.v));
     }
-    pub unsafe fn operator_mul_6(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn operator_mul_6(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) * ((*o).v));
     }
-    pub unsafe fn operator_mul_7(this: LvalueRef<Const<S>>, mut o: i32) -> i32 {
+    pub unsafe fn operator_mul_7(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return ((((*this).v) * (o)) + (1));
     }

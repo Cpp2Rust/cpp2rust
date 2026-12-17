@@ -15,19 +15,19 @@ pub struct Test {
     pub x: i32,
 }
 impl Test {
-    pub unsafe fn inc(this: LvalueRef<Test>) {
+    pub unsafe fn inc(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Test);
         (*this).x.postfix_inc();
     }
-    pub unsafe fn dec(this: LvalueRef<Test>) {
+    pub unsafe fn dec(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Test);
         (*this).x.postfix_dec();
     }
-    pub unsafe fn as_ptr(this: LvalueRef<Test>) -> *mut i32 {
+    pub unsafe fn as_ptr(this: LvalueRef<Self>) -> *mut i32 {
         let this = (this.as_ptr() as *mut Test);
         return (&mut (*this).x as *mut i32);
     }
-    pub unsafe fn update(this: LvalueRef<Test>, mut x: i32, mut y: i32) {
+    pub unsafe fn update(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = (this.as_ptr() as *mut Test);
         (*this).x = ((x) + (y));
     }

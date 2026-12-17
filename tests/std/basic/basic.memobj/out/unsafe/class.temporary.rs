@@ -35,11 +35,11 @@ impl Tracked {
         (&raw mut (*this).id).write(id);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)).prefix_inc();
     }
-    pub unsafe fn get(this: LvalueRef<Const<Tracked>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Tracked);
         return (*this).id;
     }
-    pub unsafe fn bump(this: LvalueRef<Tracked>) -> i32 {
+    pub unsafe fn bump(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Tracked);
         return (*(*this).id.prefix_inc());
     }
@@ -79,7 +79,7 @@ pub struct Source {
     pub id: i32,
 }
 impl Source {
-    pub unsafe fn to_Tracked(this: LvalueRef<Const<Source>>, __return: *mut Tracked) {
+    pub unsafe fn to_Tracked(this: LvalueRef<Const<Self>>, __return: *mut Tracked) {
         let this = (this.as_ptr() as *const Source);
         Tracked::constructor_1(__return, (*this).id);
         return;
@@ -513,9 +513,7 @@ impl p4_pointer_into_argument_temporary_Text {
             }
         };
     }
-    pub unsafe fn data(
-        this: LvalueRef<Const<p4_pointer_into_argument_temporary_Text>>,
-    ) -> *const libc::c_char {
+    pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
         let this = (this.as_ptr() as *const p4_pointer_into_argument_temporary_Text);
         return CxxVector::data_const((&(*this).chars).bind_lvalue_const());
     }
@@ -583,9 +581,7 @@ impl p4_pointer_into_conditional_temporary_Text {
     pub unsafe fn constructor_1(this: *mut Self, mut first: libc::c_char) {
         (&raw mut (*this).chars).write([first, (0 as libc::c_char)]);
     }
-    pub unsafe fn data(
-        this: LvalueRef<Const<p4_pointer_into_conditional_temporary_Text>>,
-    ) -> *const libc::c_char {
+    pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
         let this = (this.as_ptr() as *const p4_pointer_into_conditional_temporary_Text);
         return (*this).chars.as_ptr();
     }
@@ -1253,10 +1249,7 @@ pub unsafe fn test_52(mut flag: bool) {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_member_function_and_pointer_arguments_Receiver {}
 impl p4_member_function_and_pointer_arguments_Receiver {
-    pub unsafe fn id_of(
-        this: LvalueRef<Const<p4_member_function_and_pointer_arguments_Receiver>>,
-        tracked: LvalueRef<Const<Tracked>>,
-    ) -> i32 {
+    pub unsafe fn id_of(this: LvalueRef<Const<Self>>, tracked: LvalueRef<Const<Tracked>>) -> i32 {
         let this = (this.as_ptr() as *const p4_member_function_and_pointer_arguments_Receiver);
         let tracked = (tracked.as_ptr() as *const Tracked);
         return (*tracked).id;
@@ -1491,7 +1484,7 @@ pub struct p4_contextual_conversion_Truthy {
     pub tracked: Tracked,
 }
 impl p4_contextual_conversion_Truthy {
-    pub unsafe fn to_bool(this: LvalueRef<Const<p4_contextual_conversion_Truthy>>) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const p4_contextual_conversion_Truthy);
         return ((count_4()) == (0));
     }
@@ -2093,7 +2086,7 @@ pub struct p7_range_initializer_Holder {
 }
 impl p7_range_initializer_Holder {
     pub unsafe fn self_(
-        this: LvalueRef<Const<p7_range_initializer_Holder>>,
+        this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<Const<p7_range_initializer_Holder>> {
         let this = (this.as_ptr() as *const p7_range_initializer_Holder);
         return LvalueRef::bind(&(*this));

@@ -15,11 +15,11 @@ use std::rc::Rc;
 #[is_always_equal]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
-    pub unsafe fn allocate(this: LvalueRef<TestAllocator_int_>, mut n: usize) -> *mut i32 {
+    pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut TestAllocator_int_);
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(this: LvalueRef<TestAllocator_int_>, mut p: *mut i32, mut _a1: usize) {
+    pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut _a1: usize) {
         let this = (this.as_ptr() as *mut TestAllocator_int_);
         {
             let __p = p;
@@ -41,15 +41,11 @@ impl TestAllocator_int_ {
 #[is_always_equal]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
-    pub unsafe fn allocate(this: LvalueRef<TestAllocator_double_>, mut n: usize) -> *mut f64 {
+    pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut f64 {
         let this = (this.as_ptr() as *mut TestAllocator_double_);
         return Box::leak((0..n).map(|_| 0_f64).collect::<Box<[f64]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(
-        this: LvalueRef<TestAllocator_double_>,
-        mut p: *mut f64,
-        mut _a1: usize,
-    ) {
+    pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut f64, mut _a1: usize) {
         let this = (this.as_ptr() as *mut TestAllocator_double_);
         {
             let __p = p;

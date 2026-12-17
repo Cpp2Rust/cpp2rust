@@ -126,7 +126,7 @@ impl Owner {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
     }
-    pub fn value(this: LvalueRef<Owner>) -> LvalueRef<Const<i32>> {
+    pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n));
     }

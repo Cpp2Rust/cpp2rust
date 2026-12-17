@@ -30,22 +30,22 @@ pub unsafe fn bar_4(x: LvalueRef<i32>) -> i32 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Foo {}
 impl Foo {
-    pub unsafe fn foo_1(this: LvalueRef<Const<Foo>>) {
+    pub unsafe fn foo_1(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const Foo);
     }
-    pub unsafe fn foo_2(this: LvalueRef<Foo>) {
+    pub unsafe fn foo_2(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Foo);
     }
-    pub unsafe fn method_3(this: LvalueRef<Foo>, mut x: i32) {
+    pub unsafe fn method_3(this: LvalueRef<Self>, mut x: i32) {
         let this = (this.as_ptr() as *mut Foo);
     }
-    pub unsafe fn method_4(this: LvalueRef<Const<Foo>>, mut x: i32) {
+    pub unsafe fn method_4(this: LvalueRef<Const<Self>>, mut x: i32) {
         let this = (this.as_ptr() as *const Foo);
     }
-    pub unsafe fn method2_5(this: LvalueRef<Const<Foo>>, mut x: i32, mut y: i32) {
+    pub unsafe fn method2_5(this: LvalueRef<Const<Self>>, mut x: i32, mut y: i32) {
         let this = (this.as_ptr() as *const Foo);
     }
-    pub unsafe fn method2_6(this: LvalueRef<Const<Foo>>, mut x: f64, mut y: f64) {
+    pub unsafe fn method2_6(this: LvalueRef<Const<Self>>, mut x: f64, mut y: f64) {
         let this = (this.as_ptr() as *const Foo);
     }
 }

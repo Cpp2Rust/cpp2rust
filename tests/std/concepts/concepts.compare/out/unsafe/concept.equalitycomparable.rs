@@ -18,7 +18,7 @@ pub struct p1_3_not_equal_Meters {
 }
 impl p1_3_not_equal_Meters {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_3_not_equal_Meters>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_3_not_equal_Meters>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_3_not_equal_Meters);
@@ -26,7 +26,7 @@ impl p1_3_not_equal_Meters {
         return (((*this).value) == ((*other).value));
     }
     pub unsafe fn operator_ne(
-        this: LvalueRef<Const<p1_3_not_equal_Meters>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_3_not_equal_Meters>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_3_not_equal_Meters);
@@ -78,10 +78,7 @@ pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
 }
 impl p1_2_reversed_operands_Meters {
-    pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
-        other: LvalueRef<Const<i32>>,
-    ) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = (this.as_ptr() as *const p1_2_reversed_operands_Meters);
         let other = (other.as_ptr() as *const i32);
         return (((*this).value) == (*other));
@@ -178,10 +175,7 @@ pub struct p1_different_types_Meters {
     pub value: i32,
 }
 impl p1_different_types_Meters {
-    pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_different_types_Meters>>,
-        other: LvalueRef<Const<i32>>,
-    ) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = (this.as_ptr() as *const p1_different_types_Meters);
         let other = (other.as_ptr() as *const i32);
         return (((*this).value) == (*other));
@@ -347,7 +341,7 @@ pub struct p1_not_equal_only_Code {
 }
 impl p1_not_equal_only_Code {
     pub unsafe fn operator_ne(
-        this: LvalueRef<Const<p1_not_equal_only_Code>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_not_equal_only_Code>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_not_equal_only_Code);

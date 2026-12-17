@@ -24,10 +24,7 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
 impl p7_1_function_body_names_later_member_HasLaterMembers {
-    pub fn take(
-        this: LvalueRef<p7_1_function_body_names_later_member_HasLaterMembers>,
-        mut amount: i32,
-    ) -> i32 {
+    pub fn take(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
         {
             field!(this, stock).with_mut(|__v| *__v = *__v - amount)
@@ -40,9 +37,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
             }))
             + (anon_2_reserve as i32));
     }
-    pub fn minimum(
-        this: LvalueRef<Const<p7_1_function_body_names_later_member_HasLaterMembers>>,
-    ) -> i32 {
+    pub fn minimum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return 2;
     }
@@ -86,10 +81,7 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
 impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    pub fn advance(
-        this: LvalueRef<p7_2_default_argument_names_later_member_HasLaterStaticStep>,
-        mut amount: i32,
-    ) -> i32 {
+    pub fn advance(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
@@ -151,12 +143,7 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
     pub second: i32,
 }
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
-    pub fn scaled(
-        this: LvalueRef<
-            Const<p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands>,
-        >,
-        mut amount: i32,
-    ) -> i32 {
+    pub fn scaled(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
         (*member_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
         return (amount * 10);

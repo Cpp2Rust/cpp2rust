@@ -39,48 +39,48 @@ impl S {
             (*this).self__ = std::ptr::null_mut();
         }
     }
-    pub unsafe fn returns_this_reference(this: LvalueRef<S>) -> LvalueRef<S> {
+    pub unsafe fn returns_this_reference(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn returns_this_pointer(this: LvalueRef<S>) -> *mut S {
+    pub unsafe fn returns_this_pointer(this: LvalueRef<Self>) -> *mut S {
         let this = (this.as_ptr() as *mut S);
         return this;
     }
-    pub unsafe fn inc(this: LvalueRef<S>) -> LvalueRef<S> {
+    pub unsafe fn inc(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         (*this).a_.postfix_inc();
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn set_from_this(this: LvalueRef<S>) {
+    pub unsafe fn set_from_this(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
         (*this).a_ = (((*this).a_) + (1));
     }
-    pub unsafe fn get(this: LvalueRef<S>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut S);
         return (*this).a_;
     }
-    pub unsafe fn twice(this: LvalueRef<S>) -> i32 {
+    pub unsafe fn twice(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut S);
         return ((S::get(LvalueRef::bind(this))) * (2));
     }
-    pub unsafe fn link(this: LvalueRef<S>) {
+    pub unsafe fn link(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
         (*this).self__ = this;
     }
-    pub unsafe fn bump_me(this: LvalueRef<S>) {
+    pub unsafe fn bump_me(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
         bump_0(this);
     }
-    pub unsafe fn cref(this: LvalueRef<Const<S>>) -> LvalueRef<Const<S>> {
+    pub unsafe fn cref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<S>> {
         let this = (this.as_ptr() as *const S);
         return LvalueRef::bind(&(*this));
     }
-    pub unsafe fn is(this: LvalueRef<Const<S>>, mut o: *const S) -> bool {
+    pub unsafe fn is(this: LvalueRef<Const<Self>>, mut o: *const S) -> bool {
         let this = (this.as_ptr() as *const S);
         return ((o) == (this));
     }
-    pub unsafe fn destroy(this: LvalueRef<S>) {
+    pub unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
         {
             let __p = this;
@@ -89,7 +89,7 @@ impl S {
             }
         };
     }
-    pub unsafe fn reset(this: LvalueRef<S>) {
+    pub unsafe fn reset(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
         (*this) = {
             let mut __v: S = ZeroInitialization::zero_init();
@@ -97,7 +97,7 @@ impl S {
             __v
         };
     }
-    pub unsafe fn copy_if_different_const(this: LvalueRef<S>, mut other: *const S) -> bool {
+    pub unsafe fn copy_if_different_const(this: LvalueRef<Self>, mut other: *const S) -> bool {
         let this = (this.as_ptr() as *mut S);
         if (((this).cast_const()) == (other)) {
             return false;
@@ -106,7 +106,7 @@ impl S {
         (*this).self__ = (*other).self__;
         return true;
     }
-    pub unsafe fn copy_if_different(this: LvalueRef<S>, mut other: *mut S) -> bool {
+    pub unsafe fn copy_if_different(this: LvalueRef<Self>, mut other: *mut S) -> bool {
         let this = (this.as_ptr() as *mut S);
         if ((this) == (other)) {
             return false;

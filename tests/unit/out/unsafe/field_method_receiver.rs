@@ -15,19 +15,19 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub unsafe fn get(this: LvalueRef<Const<Counter>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Counter);
         return (*this).n;
     }
-    pub unsafe fn add(this: LvalueRef<Counter>, mut k: i32) {
+    pub unsafe fn add(this: LvalueRef<Self>, mut k: i32) {
         let this = (this.as_ptr() as *mut Counter);
         (*this).n += k;
     }
-    pub unsafe fn self_(this: LvalueRef<Counter>) -> *mut Counter {
+    pub unsafe fn self_(this: LvalueRef<Self>) -> *mut Counter {
         let this = (this.as_ptr() as *mut Counter);
         return this;
     }
-    pub unsafe fn take(this: LvalueRef<Counter>, mut other: *mut Counter) {
+    pub unsafe fn take(this: LvalueRef<Self>, mut other: *mut Counter) {
         let this = (this.as_ptr() as *mut Counter);
         (*this).n += (*other).n;
         (*other).n = 0;
@@ -47,7 +47,7 @@ pub struct S {
     pub v: CxxVector<i32>,
 }
 impl S {
-    pub unsafe fn bump(this: LvalueRef<S>) {
+    pub unsafe fn bump(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
         ({
             let _k: i32 = (*this).tag;

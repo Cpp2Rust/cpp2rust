@@ -75,10 +75,7 @@ impl Destructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    unsafe fn copy_assign(
-        this: LvalueRef<Buffer>,
-        o: LvalueRef<Const<Buffer>>,
-    ) -> LvalueRef<Buffer> {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
         let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *const Buffer);
         if (((this).cast_const()) == (o)) {
@@ -99,7 +96,7 @@ impl CopyAssignable for Buffer {
     }
 }
 impl MoveAssignable for Buffer {
-    unsafe fn move_assign(this: LvalueRef<Buffer>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
         let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *mut Buffer);
         if ((this) == (o)) {

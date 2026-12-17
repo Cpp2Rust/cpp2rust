@@ -15,42 +15,42 @@ pub struct S {
     pub v: u32,
 }
 impl S {
-    pub fn operator_assign_1(this: LvalueRef<S>, mut n: u32) -> LvalueRef<S> {
+    pub fn operator_assign_1(this: LvalueRef<Self>, mut n: u32) -> LvalueRef<S> {
         let this = this.as_pointer();
         field!(this, v).write(n);
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_add_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_add_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_add(o.with(|__s| __s.v)) });
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_sub_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_sub_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_sub(o.with(|__s| __s.v)) });
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_mul_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_mul_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_mul(o.with(|__s| __s.v)) });
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_div_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_div_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_div(o.with(|__s| __s.v)) });
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_rem_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_rem_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_rem(o.with(|__s| __s.v)) });
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_bitand_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_bitand_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         {
@@ -59,7 +59,7 @@ impl S {
         };
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_bitor_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_bitor_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         {
@@ -68,7 +68,7 @@ impl S {
         };
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_bitxor_assign(this: LvalueRef<S>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
+    pub fn operator_bitxor_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         {
@@ -77,14 +77,14 @@ impl S {
         };
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_shl_assign(this: LvalueRef<S>, mut n: i32) -> LvalueRef<S> {
+    pub fn operator_shl_assign(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<S> {
         let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v << n)
         };
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_shr_assign(this: LvalueRef<S>, mut n: i32) -> LvalueRef<S> {
+    pub fn operator_shr_assign(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<S> {
         let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v >> n)

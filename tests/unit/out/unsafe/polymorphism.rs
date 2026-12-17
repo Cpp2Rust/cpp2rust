@@ -30,7 +30,7 @@ impl Dog {
 #[constructor(constructor_1)]
 pub struct Cat {}
 impl Cat {
-    unsafe fn meow(this: LvalueRef<Const<Cat>>) -> bool {
+    unsafe fn meow(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const Cat);
         return true;
     }

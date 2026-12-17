@@ -64,10 +64,7 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
 impl p9_static_member_hides_namespace_variable_HasStaticStep {
-    pub fn advance(
-        this: LvalueRef<p9_static_member_hides_namespace_variable_HasStaticStep>,
-        mut amount: i32,
-    ) -> i32 {
+    pub fn advance(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
@@ -160,7 +157,7 @@ impl p9_evaluated_each_time_called_Account {
     fn twice(mut value: i32) -> i32 {
         return (2 * value);
     }
-    pub fn deposit(this: LvalueRef<p9_evaluated_each_time_called_Account>, mut amount: i32) -> i32 {
+    pub fn deposit(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
         {
             field!(this, balance).with_mut(|__v| *__v = *__v + amount)

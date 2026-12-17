@@ -99,7 +99,7 @@ impl DefaultCopyUserMove {
 }
 impl MoveAssignable for DefaultCopyUserMove {
     fn move_assign(
-        this: LvalueRef<DefaultCopyUserMove>,
+        this: LvalueRef<Self>,
         o: RvalueRef<DefaultCopyUserMove>,
     ) -> LvalueRef<DefaultCopyUserMove> {
         let this = this.as_pointer();
@@ -132,7 +132,7 @@ impl UserCopyDefaultMove {
 }
 impl CopyAssignable for UserCopyDefaultMove {
     fn copy_assign(
-        this: LvalueRef<UserCopyDefaultMove>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
     ) -> LvalueRef<UserCopyDefaultMove> {
         let this = this.as_pointer();
@@ -274,10 +274,7 @@ impl SeesThis {
     }
 }
 impl CopyAssignable for SeesThis {
-    fn copy_assign(
-        this: LvalueRef<SeesThis>,
-        _a0: LvalueRef<Const<SeesThis>>,
-    ) -> LvalueRef<SeesThis> {
+    fn copy_assign(this: LvalueRef<Self>, _a0: LvalueRef<Const<SeesThis>>) -> LvalueRef<SeesThis> {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
@@ -285,7 +282,7 @@ impl CopyAssignable for SeesThis {
     }
 }
 impl MoveAssignable for SeesThis {
-    fn move_assign(this: LvalueRef<SeesThis>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
+    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
@@ -341,10 +338,7 @@ impl Counted_int_ {
     }
 }
 impl MoveAssignable for Counted_int_ {
-    fn move_assign(
-        this: LvalueRef<Counted_int_>,
-        o: RvalueRef<Counted_int_>,
-    ) -> LvalueRef<Counted_int_> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted_int_>) -> LvalueRef<Counted_int_> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
@@ -411,7 +405,7 @@ impl CtorSeesThis {
 }
 impl CopyAssignable for CtorSeesThis {
     fn copy_assign(
-        this: LvalueRef<CtorSeesThis>,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<CtorSeesThis>>,
     ) -> LvalueRef<CtorSeesThis> {
         let this = this.as_pointer();
@@ -420,10 +414,7 @@ impl CopyAssignable for CtorSeesThis {
     }
 }
 impl MoveAssignable for CtorSeesThis {
-    fn move_assign(
-        this: LvalueRef<CtorSeesThis>,
-        _a0: RvalueRef<CtorSeesThis>,
-    ) -> LvalueRef<CtorSeesThis> {
+    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<CtorSeesThis>) -> LvalueRef<CtorSeesThis> {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return LvalueRef::bind((this).clone());
@@ -528,7 +519,7 @@ impl OutOfLineAssign {
 }
 impl CopyAssignable for OutOfLineAssign {
     fn copy_assign(
-        this: LvalueRef<OutOfLineAssign>,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> LvalueRef<OutOfLineAssign> {
         let this = this.as_pointer();
@@ -545,7 +536,7 @@ impl CopyAssignable for OutOfLineAssign {
 }
 impl MoveAssignable for OutOfLineAssign {
     fn move_assign(
-        this: LvalueRef<OutOfLineAssign>,
+        this: LvalueRef<Self>,
         _a0: RvalueRef<OutOfLineAssign>,
     ) -> LvalueRef<OutOfLineAssign> {
         let this = this.as_pointer();

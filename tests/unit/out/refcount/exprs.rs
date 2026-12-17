@@ -27,11 +27,11 @@ pub struct Y {
     pub p: Ptr<X>,
 }
 impl Y {
-    pub fn foo(this: LvalueRef<Y>) -> LvalueRef<X> {
+    pub fn foo(this: LvalueRef<Self>) -> LvalueRef<X> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x));
     }
-    pub fn ptr(this: LvalueRef<Y>) -> Ptr<X> {
+    pub fn ptr(this: LvalueRef<Self>) -> Ptr<X> {
         let this = this.as_pointer();
         return (field_ptr!(this, x));
     }

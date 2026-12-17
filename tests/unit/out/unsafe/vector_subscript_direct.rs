@@ -16,7 +16,7 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn sum(this: LvalueRef<Const<Point>>) -> i32 {
+    pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Point);
         return (((*this).x) + ((*this).y));
     }

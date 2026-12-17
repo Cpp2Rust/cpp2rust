@@ -22,10 +22,7 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
 impl p7_1_function_body_names_later_member_HasLaterMembers {
-    pub unsafe fn take(
-        this: LvalueRef<p7_1_function_body_names_later_member_HasLaterMembers>,
-        mut amount: i32,
-    ) -> i32 {
+    pub unsafe fn take(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = (this.as_ptr() as *mut p7_1_function_body_names_later_member_HasLaterMembers);
         (*this).stock -= amount;
         return ((((*this).stock)
@@ -34,9 +31,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
             ))))
             + (anon_2_reserve as i32));
     }
-    pub unsafe fn minimum(
-        this: LvalueRef<Const<p7_1_function_body_names_later_member_HasLaterMembers>>,
-    ) -> i32 {
+    pub unsafe fn minimum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const p7_1_function_body_names_later_member_HasLaterMembers);
         return 2;
     }
@@ -72,10 +67,7 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
 impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    pub unsafe fn advance(
-        this: LvalueRef<p7_2_default_argument_names_later_member_HasLaterStaticStep>,
-        mut amount: i32,
-    ) -> i32 {
+    pub unsafe fn advance(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this =
             (this.as_ptr() as *mut p7_2_default_argument_names_later_member_HasLaterStaticStep);
         (*this).total += amount;
@@ -124,12 +116,7 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
     pub second: i32,
 }
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
-    pub unsafe fn scaled(
-        this: LvalueRef<
-            Const<p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands>,
-        >,
-        mut amount: i32,
-    ) -> i32 {
+    pub unsafe fn scaled(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
         let this = (this.as_ptr() as *const p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands );
         (*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)).prefix_inc();
         return ((amount) * (10));

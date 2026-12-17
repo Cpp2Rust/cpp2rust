@@ -16,7 +16,7 @@ pub struct S_2_ {
     pub w: i32,
 }
 impl S_2_ {
-    pub unsafe fn get(this: LvalueRef<Const<S_2_>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S_2_);
         return (((*this).v) - ((*this).w));
     }
@@ -29,7 +29,7 @@ pub struct S_1_ {
     pub v: i32,
 }
 impl S_1_ {
-    pub unsafe fn get(this: LvalueRef<Const<S_1_>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S_1_);
         return (((*this).v) * (1));
     }
@@ -42,7 +42,7 @@ pub struct S_3_ {
     pub v: i32,
 }
 impl S_3_ {
-    pub unsafe fn get(this: LvalueRef<Const<S_3_>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S_3_);
         return (((*this).v) * (3));
     }

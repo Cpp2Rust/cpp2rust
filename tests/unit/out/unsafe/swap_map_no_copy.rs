@@ -38,7 +38,7 @@ impl Tracked {
 }
 impl CopyAssignable for Tracked {
     unsafe fn copy_assign(
-        this: LvalueRef<Tracked>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<Tracked>>,
     ) -> LvalueRef<Tracked> {
         let this = (this.as_ptr() as *mut Tracked);
@@ -49,7 +49,7 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    unsafe fn move_assign(this: LvalueRef<Tracked>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
         let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
@@ -149,7 +149,7 @@ impl Destructible for CopyOnly {
 }
 impl CopyAssignable for CopyOnly {
     unsafe fn copy_assign(
-        this: LvalueRef<CopyOnly>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<CopyOnly>>,
     ) -> LvalueRef<CopyOnly> {
         let this = (this.as_ptr() as *mut CopyOnly);
@@ -197,7 +197,7 @@ impl Moved {
     }
 }
 impl CopyAssignable for Moved {
-    unsafe fn copy_assign(this: LvalueRef<Moved>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
         let this = (this.as_ptr() as *mut Moved);
         let o = (o.as_ptr() as *const Moved);
         (*this).v = (*o).v;
@@ -206,7 +206,7 @@ impl CopyAssignable for Moved {
     }
 }
 impl MoveAssignable for Moved {
-    unsafe fn move_assign(this: LvalueRef<Moved>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
         let this = (this.as_ptr() as *mut Moved);
         let o = (o.as_ptr() as *mut Moved);
         (*this).v = (*o).v;

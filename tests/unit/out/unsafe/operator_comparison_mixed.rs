@@ -15,27 +15,27 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<S>>, mut o: i32) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) == (o));
     }
-    pub unsafe fn operator_ne(this: LvalueRef<Const<S>>, mut o: i32) -> bool {
+    pub unsafe fn operator_ne(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) != (o));
     }
-    pub unsafe fn operator_lt(this: LvalueRef<Const<S>>, mut o: i32) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) < (o));
     }
-    pub unsafe fn operator_gt(this: LvalueRef<Const<S>>, mut o: f64) -> bool {
+    pub unsafe fn operator_gt(this: LvalueRef<Const<Self>>, mut o: f64) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v as f64) > (o));
     }
-    pub unsafe fn operator_le(this: LvalueRef<Const<S>>, mut o: i64) -> bool {
+    pub unsafe fn operator_le(this: LvalueRef<Const<Self>>, mut o: i64) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v as i64) <= (o));
     }
-    pub unsafe fn operator_ge(this: LvalueRef<Const<S>>, mut o: *const libc::c_char) -> bool {
+    pub unsafe fn operator_ge(this: LvalueRef<Const<Self>>, mut o: *const libc::c_char) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) >= (((*o) as i32) - (('0' as libc::c_char) as i32)));
     }

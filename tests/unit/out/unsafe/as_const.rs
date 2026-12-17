@@ -18,19 +18,19 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn f_1(this: LvalueRef<S>) -> Overload {
+    pub unsafe fn f_1(this: LvalueRef<Self>) -> Overload {
         let this = (this.as_ptr() as *mut S);
         return Overload_kMutableOverload;
     }
-    pub unsafe fn f_2(this: LvalueRef<Const<S>>) -> Overload {
+    pub unsafe fn f_2(this: LvalueRef<Const<Self>>) -> Overload {
         let this = (this.as_ptr() as *const S);
         return Overload_kConstOverload;
     }
-    pub unsafe fn value_ref_3(this: LvalueRef<S>) -> LvalueRef<i32> {
+    pub unsafe fn value_ref_3(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut S);
         return LvalueRef::bind(&mut (*this).v);
     }
-    pub unsafe fn value_ref_4(this: LvalueRef<Const<S>>) -> LvalueRef<Const<i32>> {
+    pub unsafe fn value_ref_4(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *const S);
         return LvalueRef::bind(&(*this).v);
     }

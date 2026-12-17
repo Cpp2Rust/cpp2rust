@@ -49,7 +49,7 @@ pub struct p1_erase_records_Item {
 }
 impl p1_erase_records_Item {
     pub fn operator_eq(
-        this: LvalueRef<Const<p1_erase_records_Item>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_erase_records_Item>>,
     ) -> bool {
         let this = this.as_pointer();

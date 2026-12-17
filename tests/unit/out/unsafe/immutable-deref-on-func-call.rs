@@ -15,7 +15,7 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn foo(this: LvalueRef<Item>, mut other: *mut Item) {
+    pub unsafe fn foo(this: LvalueRef<Self>, mut other: *mut Item) {
         let this = (this.as_ptr() as *mut Item);
         (*other).value = 10;
     }

@@ -59,7 +59,7 @@ pub struct Holder {
     pub ys: CxxVector<i32>,
 }
 impl Holder {
-    pub fn extract(this: RvalueRef<Holder>, __return: Ptr<Holder>) {
+    pub fn extract(this: RvalueRef<Self>, __return: Ptr<Holder>) {
         let this = this.as_pointer();
         {
             MoveConstructible::move_constructor(

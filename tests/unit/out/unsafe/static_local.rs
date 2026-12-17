@@ -36,7 +36,7 @@ static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_8 {}
 impl S_8 {
-    pub unsafe fn get(this: LvalueRef<Const<S_8>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S_8);
         return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut x_7)).prefix_inc());
     }

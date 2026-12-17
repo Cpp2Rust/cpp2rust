@@ -16,15 +16,15 @@ pub struct S {
     pub step: i32,
 }
 impl S {
-    pub unsafe fn add(this: LvalueRef<S>, mut k: i32) {
+    pub unsafe fn add(this: LvalueRef<Self>, mut k: i32) {
         let this = (this.as_ptr() as *mut S);
         (*this).n += k;
     }
-    pub unsafe fn scaled(this: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn scaled(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).n) * ((*this).step));
     }
-    pub unsafe fn bump(this: LvalueRef<S>, mut by: i32) {
+    pub unsafe fn bump(this: LvalueRef<Self>, mut by: i32) {
         let this = (this.as_ptr() as *mut S);
         let mut inc: FnPtr<fn(i32)> = lambda!(
             {
@@ -37,7 +37,7 @@ impl S {
         inc.call(by);
         inc.call(by);
     }
-    pub unsafe fn bump_via_method(this: LvalueRef<S>, mut by: i32) {
+    pub unsafe fn bump_via_method(this: LvalueRef<Self>, mut by: i32) {
         let this = (this.as_ptr() as *mut S);
         let mut inc: FnPtr<fn(i32)> = lambda!(
             {
@@ -49,7 +49,7 @@ impl S {
         );
         inc.call(by);
     }
-    pub unsafe fn read_scaled(this: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn read_scaled(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         let mut get: FnPtr<fn() -> i32> = lambda!(
             {

@@ -18,7 +18,7 @@ pub struct A {}
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct D {}
 impl D {
-    pub unsafe fn operator_call(this: LvalueRef<Const<D>>, mut ptr: *const A) {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut ptr: *const A) {
         let this = (this.as_ptr() as *const D);
         {
             let __p = ptr;

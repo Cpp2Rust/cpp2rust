@@ -15,7 +15,7 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<P>>, o: LvalueRef<Const<P>>) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
         let this = (this.as_ptr() as *const P);
         let o = (o.as_ptr() as *const P);
         return (((*this).x) == ((*o).x));

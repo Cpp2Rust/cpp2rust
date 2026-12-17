@@ -15,38 +15,38 @@ pub struct S {
     pub v: u32,
 }
 impl S {
-    pub unsafe fn operator_bitnot(this: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_bitnot(this: LvalueRef<Const<Self>>) -> S {
         let this = (this.as_ptr() as *const S);
         return S { v: !(*this).v };
     }
-    pub unsafe fn operator_bitand(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_bitand(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) & ((*o).v)),
         };
     }
-    pub unsafe fn operator_bitor(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_bitor(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) | ((*o).v)),
         };
     }
-    pub unsafe fn operator_bitxor(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_bitxor(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: (((*this).v) ^ ((*o).v)),
         };
     }
-    pub unsafe fn operator_shl(this: LvalueRef<Const<S>>, mut n: i32) -> S {
+    pub unsafe fn operator_shl(this: LvalueRef<Const<Self>>, mut n: i32) -> S {
         let this = (this.as_ptr() as *const S);
         return S {
             v: (((*this).v) << (n)),
         };
     }
-    pub unsafe fn operator_shr(this: LvalueRef<Const<S>>, mut n: i32) -> S {
+    pub unsafe fn operator_shr(this: LvalueRef<Const<Self>>, mut n: i32) -> S {
         let this = (this.as_ptr() as *const S);
         return S {
             v: (((*this).v) >> (n)),

@@ -25,30 +25,30 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_call_1(this: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn operator_call_1(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (*this).v;
     }
-    pub unsafe fn operator_call_2(this: LvalueRef<Const<S>>, mut a: i32) -> i32 {
+    pub unsafe fn operator_call_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) + (a));
     }
-    pub unsafe fn operator_call_3(this: LvalueRef<Const<S>>, mut a: i32, mut b: i32) -> i32 {
+    pub unsafe fn operator_call_3(this: LvalueRef<Const<Self>>, mut a: i32, mut b: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return ((((*this).v) + (a)) + (b));
     }
-    pub unsafe fn operator_comma(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub unsafe fn operator_comma(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return S {
             v: ((((*this).v) * (10)) + ((*o).v)),
         };
     }
-    pub unsafe fn to_i32(this: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (*this).v;
     }
-    pub unsafe fn to_bool(this: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) != (0));
     }

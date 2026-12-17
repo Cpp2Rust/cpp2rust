@@ -15,61 +15,61 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_add_1(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub fn operator_add_1(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_sub_2(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub fn operator_sub_2(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_mul(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub fn operator_mul(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_div(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub fn operator_div(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } / { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_rem(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub fn operator_rem(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } % { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_pos_6(this: LvalueRef<Const<S>>) -> S {
+    pub fn operator_pos_6(this: LvalueRef<Const<Self>>) -> S {
         let this = this.as_pointer();
         return S {
             v: this.with(|__s| __s.v),
         };
     }
-    pub fn operator_neg_7(this: LvalueRef<Const<S>>) -> S {
+    pub fn operator_neg_7(this: LvalueRef<Const<Self>>) -> S {
         let this = this.as_pointer();
         return S {
             v: -this.with(|__s| __s.v),
         };
     }
-    pub fn operator_inc_8(this: LvalueRef<S>) -> LvalueRef<S> {
+    pub fn operator_inc_8(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = this.as_pointer();
         field!(this, v).with_mut(|__v| {
             __v.prefix_inc();
         });
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_post_inc_9(this: LvalueRef<S>, mut _a0: i32) -> S {
+    pub fn operator_post_inc_9(this: LvalueRef<Self>, mut _a0: i32) -> S {
         let this = this.as_pointer();
         let mut old: S = (*this.upgrade().deref());
         field!(this, v).with_mut(|__v| {
@@ -77,14 +77,14 @@ impl S {
         });
         return old;
     }
-    pub fn operator_dec_10(this: LvalueRef<S>) -> LvalueRef<S> {
+    pub fn operator_dec_10(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = this.as_pointer();
         field!(this, v).with_mut(|__v| {
             __v.prefix_dec();
         });
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_post_dec_11(this: LvalueRef<S>, mut _a0: i32) -> S {
+    pub fn operator_post_dec_11(this: LvalueRef<Self>, mut _a0: i32) -> S {
         let this = this.as_pointer();
         let mut old: S = (*this.upgrade().deref());
         field!(this, v).with_mut(|__v| {

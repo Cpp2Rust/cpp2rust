@@ -16,7 +16,7 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn get(this: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (*this).v;
     }
@@ -124,13 +124,13 @@ impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {}
 }
 impl S {
-    pub unsafe fn set(this: LvalueRef<S>, mut x: i32) {
+    pub unsafe fn set(this: LvalueRef<Self>, mut x: i32) {
         let this = (this.as_ptr() as *mut S);
         (*this).v = x;
     }
 }
 impl S {
-    pub unsafe fn add(this: LvalueRef<S>, mut x: i32) -> i32 {
+    pub unsafe fn add(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *mut S);
         (*this).v += x;
         return (*this).v;

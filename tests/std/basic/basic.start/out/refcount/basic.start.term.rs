@@ -22,7 +22,7 @@ impl Tracker {
         field!(this, tag).write(tag);
         printf!(b"construct %d\n", tag);
     }
-    pub fn touch(this: LvalueRef<Const<Tracker>>) {
+    pub fn touch(this: LvalueRef<Const<Self>>) {
         let this = this.as_pointer();
         printf!(b"touch %d\n", this.with(|__s| __s.tag));
     }

@@ -22,7 +22,7 @@ pub struct p1_each_relation_is_an_operator_Score {
 }
 impl p1_each_relation_is_an_operator_Score {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_each_relation_is_an_operator_Score);
@@ -30,7 +30,7 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) == ((*other).points));
     }
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_each_relation_is_an_operator_Score);
@@ -38,7 +38,7 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) < ((*other).points));
     }
     pub unsafe fn operator_gt(
-        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_each_relation_is_an_operator_Score);
@@ -47,7 +47,7 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) > ((*other).points));
     }
     pub unsafe fn operator_le(
-        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_each_relation_is_an_operator_Score);
@@ -56,7 +56,7 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) <= ((*other).points));
     }
     pub unsafe fn operator_ge(
-        this: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_each_relation_is_an_operator_Score);
@@ -154,7 +154,7 @@ pub struct p1_relations_from_three_way_Level {
 }
 impl p1_relations_from_three_way_Level {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_relations_from_three_way_Level>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_relations_from_three_way_Level>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_relations_from_three_way_Level);
@@ -162,7 +162,7 @@ impl p1_relations_from_three_way_Level {
         return (((*this).depth) == ((*other).depth));
     }
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p1_relations_from_three_way_Level>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_relations_from_three_way_Level>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p1_relations_from_three_way_Level);
@@ -274,7 +274,7 @@ pub struct p1_operator_preferred_over_three_way_Level {
 }
 impl p1_operator_preferred_over_three_way_Level {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
@@ -285,7 +285,7 @@ impl p1_operator_preferred_over_three_way_Level {
         ));
     }
     pub unsafe fn operator_gt(
-        this: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
@@ -354,7 +354,7 @@ pub struct p1_some_relations_Deadline {
 }
 impl p1_some_relations_Deadline {
     pub unsafe fn operator_gt(
-        this: LvalueRef<Const<p1_some_relations_Deadline>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_some_relations_Deadline>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_some_relations_Deadline);
@@ -362,7 +362,7 @@ impl p1_some_relations_Deadline {
         return (((*this).day) > ((*other).day));
     }
     pub unsafe fn operator_le(
-        this: LvalueRef<Const<p1_some_relations_Deadline>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_some_relations_Deadline>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_some_relations_Deadline);
@@ -421,18 +421,12 @@ pub struct p1_one_direction_with_other_type_Temperature {
     pub degrees: i32,
 }
 impl p1_one_direction_with_other_type_Temperature {
-    pub unsafe fn operator_lt(
-        this: LvalueRef<Const<p1_one_direction_with_other_type_Temperature>>,
-        other: LvalueRef<Const<i32>>,
-    ) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = (this.as_ptr() as *const p1_one_direction_with_other_type_Temperature);
         let other = (other.as_ptr() as *const i32);
         return (((*this).degrees) < (*other));
     }
-    pub unsafe fn operator_ge(
-        this: LvalueRef<Const<p1_one_direction_with_other_type_Temperature>>,
-        other: LvalueRef<Const<i32>>,
-    ) -> bool {
+    pub unsafe fn operator_ge(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = (this.as_ptr() as *const p1_one_direction_with_other_type_Temperature);
         let other = (other.as_ptr() as *const i32);
         return (((*this).degrees) >= (*other));

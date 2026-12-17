@@ -15,16 +15,16 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_not(this: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_not(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) == (0));
     }
-    pub unsafe fn operator_and(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_and(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) != (0)) && (((*o).v) != (0));
     }
-    pub unsafe fn operator_or(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_or(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) != (0)) || (((*o).v) != (0));

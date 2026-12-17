@@ -21,7 +21,7 @@ pub struct Pair {
     pub ap: [*mut i32; 2],
 }
 impl Pair {
-    pub unsafe fn method(this: LvalueRef<Pair>) {
+    pub unsafe fn method(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Pair);
         (*this).x.postfix_inc();
         (*this).y.prefix_inc();
@@ -31,15 +31,15 @@ impl Pair {
         (*this).pair = std::ptr::null_mut();
         (*this).ap[(0) as usize] = std::ptr::null_mut();
     }
-    pub unsafe fn as_val(this: LvalueRef<Pair>) -> i32 {
+    pub unsafe fn as_val(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Pair);
         return (*this).x;
     }
-    pub unsafe fn as_ref(this: LvalueRef<Pair>) -> LvalueRef<i32> {
+    pub unsafe fn as_ref(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut Pair);
         return LvalueRef::bind(&mut (*this).x);
     }
-    pub unsafe fn as_ptr(this: LvalueRef<Pair>) -> *mut i32 {
+    pub unsafe fn as_ptr(this: LvalueRef<Self>) -> *mut i32 {
         let this = (this.as_ptr() as *mut Pair);
         return (&mut (*this).x as *mut i32);
     }

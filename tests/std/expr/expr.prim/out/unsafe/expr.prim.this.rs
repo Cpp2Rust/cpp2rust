@@ -66,7 +66,7 @@ pub struct p1_this_is_a_copy_of_the_pointer_Node {
 }
 impl p1_this_is_a_copy_of_the_pointer_Node {
     pub unsafe fn advance(
-        this: LvalueRef<p1_this_is_a_copy_of_the_pointer_Node>,
+        this: LvalueRef<Self>,
         cursor: LvalueRef<*mut p1_this_is_a_copy_of_the_pointer_Node>,
     ) -> i32 {
         let this = (this.as_ptr() as *mut p1_this_is_a_copy_of_the_pointer_Node);

@@ -18,7 +18,7 @@ pub struct Node {
     pub next: Ptr<Node>,
 }
 impl Node {
-    pub fn SetNext(this: LvalueRef<Node>, mut next: Ptr<Node>) {
+    pub fn SetNext(this: LvalueRef<Self>, mut next: Ptr<Node>) {
         let this = this.as_pointer();
         field!(this, next).write((next).clone());
     }

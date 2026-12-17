@@ -72,16 +72,12 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     pub value: i32,
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
-    pub unsafe fn parenthesized(
-        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
-    ) -> *mut i32 {
+    pub unsafe fn parenthesized(this: LvalueRef<Self>) -> *mut i32 {
         let this = (this.as_ptr()
             as *mut p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember);
         return (&mut ((*this).value) as *mut i32);
     }
-    pub unsafe fn unqualified(
-        this: LvalueRef<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>,
-    ) -> *mut i32 {
+    pub unsafe fn unqualified(this: LvalueRef<Self>) -> *mut i32 {
         let this = (this.as_ptr()
             as *mut p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember);
         return (&mut (*this).value as *mut i32);

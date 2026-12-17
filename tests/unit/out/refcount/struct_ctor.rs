@@ -28,11 +28,11 @@ impl StructWithCtor {
             __v.prefix_dec();
         });
     }
-    pub fn x1(this: LvalueRef<Const<StructWithCtor>>) -> LvalueRef<Const<i32>> {
+    pub fn x1(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x1_));
     }
-    pub fn x2(this: LvalueRef<Const<StructWithCtor>>) -> LvalueRef<Const<i32>> {
+    pub fn x2(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x2_));
     }

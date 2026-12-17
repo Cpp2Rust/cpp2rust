@@ -56,7 +56,7 @@ impl MoveOnly {
         field!(this, data_).write(x.with(|__s| __s.data_));
         field!(x, data_).write(0);
     }
-    pub fn get(this: LvalueRef<Const<MoveOnly>>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.data_);
     }

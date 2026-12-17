@@ -27,7 +27,7 @@ impl NoCopy {
     }
 }
 impl MoveAssignable for NoCopy {
-    fn move_assign(this: LvalueRef<NoCopy>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
@@ -54,10 +54,7 @@ impl PrivateCopy {
     }
 }
 impl MoveAssignable for PrivateCopy {
-    fn move_assign(
-        this: LvalueRef<PrivateCopy>,
-        o: RvalueRef<PrivateCopy>,
-    ) -> LvalueRef<PrivateCopy> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<PrivateCopy>) -> LvalueRef<PrivateCopy> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));

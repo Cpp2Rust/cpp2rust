@@ -16,7 +16,7 @@ pub struct table28_equal_operator_Ticket {
 }
 impl table28_equal_operator_Ticket {
     pub fn operator_eq(
-        this: LvalueRef<Const<table28_equal_operator_Ticket>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<table28_equal_operator_Ticket>>,
     ) -> bool {
         let this = this.as_pointer();
@@ -291,7 +291,7 @@ pub struct table28_result_convertible_to_bool_Truth {
     pub value: bool,
 }
 impl table28_result_convertible_to_bool_Truth {
-    pub fn to_bool(this: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }
@@ -385,7 +385,7 @@ pub struct table28_result_convertible_to_bool_Ticket {
 }
 impl table28_result_convertible_to_bool_Ticket {
     pub fn operator_eq(
-        this: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
     ) -> table28_result_convertible_to_bool_Truth {
         let this = this.as_pointer();
@@ -435,7 +435,7 @@ pub struct table28_result_convertible_to_bool_Badge {
 }
 impl table28_result_convertible_to_bool_Badge {
     pub fn operator_eq(
-        this: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<i32>>,
     ) -> table28_result_convertible_to_bool_Truth {
         let this = this.as_pointer();
@@ -749,7 +749,7 @@ pub struct table29_member_operator_Version {
 }
 impl table29_member_operator_Version {
     pub fn operator_lt(
-        this: LvalueRef<Const<table29_member_operator_Version>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<table29_member_operator_Version>>,
     ) -> bool {
         let this = this.as_pointer();
@@ -1011,7 +1011,7 @@ pub struct table29_other_operator_shapes_Weight {
 }
 impl table29_other_operator_shapes_Weight {
     pub fn operator_lt(
-        this: LvalueRef<Const<table29_other_operator_shapes_Weight>>,
+        this: LvalueRef<Const<Self>>,
         mut other: table29_other_operator_shapes_Weight,
     ) -> bool {
         let this = this.as_pointer();
@@ -1065,7 +1065,7 @@ pub struct table29_other_operator_shapes_Depth {
 }
 impl table29_other_operator_shapes_Depth {
     pub fn operator_cmp(
-        this: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -1130,7 +1130,7 @@ pub struct table29_other_operator_shapes_Length {
 }
 impl table29_other_operator_shapes_Length {
     pub fn operator_cmp(
-        this: LvalueRef<Const<table29_other_operator_shapes_Length>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -1149,7 +1149,7 @@ impl table29_other_operator_shapes_Length {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(
-        this: LvalueRef<Const<table29_other_operator_shapes_Length>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> bool {
         let this = this.as_pointer();
@@ -1336,7 +1336,7 @@ pub struct table29_result_convertible_to_bool_Truth {
     pub value: bool,
 }
 impl table29_result_convertible_to_bool_Truth {
-    pub fn to_bool(this: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }
@@ -1430,7 +1430,7 @@ pub struct table29_result_convertible_to_bool_Priority {
 }
 impl table29_result_convertible_to_bool_Priority {
     pub fn operator_lt(
-        this: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
     ) -> table29_result_convertible_to_bool_Truth {
         let this = this.as_pointer();
@@ -1666,7 +1666,7 @@ pub struct pairs_spec_p3_members_order_pairs_Rank {
 }
 impl pairs_spec_p3_members_order_pairs_Rank {
     pub fn operator_lt(
-        this: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
     ) -> bool {
         let this = this.as_pointer();

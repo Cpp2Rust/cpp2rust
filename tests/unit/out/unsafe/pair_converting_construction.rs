@@ -28,7 +28,7 @@ pub struct Meters {
     pub value: i32,
 }
 impl Meters {
-    pub unsafe fn to_i32(this: LvalueRef<Const<Meters>>) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Meters);
         return (*this).value;
     }
@@ -148,7 +148,7 @@ pub struct Gauge {
     pub value: i32,
 }
 impl Gauge {
-    pub unsafe fn operator_assign_1(this: LvalueRef<Gauge>, mut v: i32) -> LvalueRef<Gauge> {
+    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, mut v: i32) -> LvalueRef<Gauge> {
         let this = (this.as_ptr() as *mut Gauge);
         (*this).value = ((v) * (2));
         return LvalueRef::bind(&mut (*this));

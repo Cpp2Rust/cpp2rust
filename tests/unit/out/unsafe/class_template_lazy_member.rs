@@ -22,7 +22,7 @@ pub struct Box_int_ {
     pub val: i32,
 }
 impl Box_int_ {
-    pub unsafe fn twice(this: LvalueRef<Box_int_>) -> i32 {
+    pub unsafe fn twice(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Box_int_);
         return (((*this).val) + ((*this).val));
     }
@@ -35,7 +35,7 @@ pub struct Box_Point_ {
     pub val: Point,
 }
 impl Box_Point_ {
-    pub unsafe fn get(this: LvalueRef<Box_Point_>) -> Point {
+    pub unsafe fn get(this: LvalueRef<Self>) -> Point {
         let this = (this.as_ptr() as *mut Box_Point_);
         return (*this).val;
     }
@@ -48,7 +48,7 @@ pub struct Deduced_int_ {
     pub val: i32,
 }
 impl Deduced_int_ {
-    pub unsafe fn twice(this: LvalueRef<Deduced_int_>) -> i32 {
+    pub unsafe fn twice(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Deduced_int_);
         return (((*this).val) + ((*this).val));
     }
@@ -61,7 +61,7 @@ pub struct Deduced_Point_ {
     pub val: Point,
 }
 impl Deduced_Point_ {
-    pub unsafe fn get(this: LvalueRef<Deduced_Point_>) -> Point {
+    pub unsafe fn get(this: LvalueRef<Self>) -> Point {
         let this = (this.as_ptr() as *mut Deduced_Point_);
         return (*this).val;
     }

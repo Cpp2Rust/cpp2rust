@@ -28,7 +28,7 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub unsafe fn to_i64(this: LvalueRef<Const<Reading>>) -> i64 {
+    pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
         let this = (this.as_ptr() as *const Reading);
         return (((*this).raw_ as i64) * (10_i64));
     }

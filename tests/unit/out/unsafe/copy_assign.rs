@@ -38,7 +38,7 @@ impl Partial {
 }
 impl CopyAssignable for Partial {
     unsafe fn copy_assign(
-        this: LvalueRef<Partial>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<Partial>>,
     ) -> LvalueRef<Partial> {
         let this = (this.as_ptr() as *mut Partial);
@@ -66,7 +66,7 @@ impl NonConstAssign {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn operator_assign_2(
-        this: LvalueRef<NonConstAssign>,
+        this: LvalueRef<Self>,
         o: LvalueRef<NonConstAssign>,
     ) -> LvalueRef<NonConstAssign> {
         let this = (this.as_ptr() as *mut NonConstAssign);
@@ -75,7 +75,7 @@ impl NonConstAssign {
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_assign_3(
-        this: LvalueRef<NonConstAssign>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<NonConstAssign>>,
     ) -> LvalueRef<NonConstAssign> {
         let this = (this.as_ptr() as *mut NonConstAssign);
@@ -114,7 +114,7 @@ impl RefQualified {
 }
 impl CopyAssignable for RefQualified {
     unsafe fn copy_assign(
-        this: LvalueRef<RefQualified>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<RefQualified>>,
     ) -> LvalueRef<RefQualified> {
         let this = (this.as_ptr() as *mut RefQualified);
@@ -192,7 +192,7 @@ impl ExplicitOperatorCall {
 }
 impl CopyAssignable for ExplicitOperatorCall {
     unsafe fn copy_assign(
-        this: LvalueRef<ExplicitOperatorCall>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<ExplicitOperatorCall>>,
     ) -> LvalueRef<ExplicitOperatorCall> {
         let this = (this.as_ptr() as *mut ExplicitOperatorCall);
@@ -231,7 +231,7 @@ impl Swapped {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)).prefix_inc();
     }
     pub unsafe fn copy_assign(
-        this: LvalueRef<Swapped>,
+        this: LvalueRef<Self>,
         o: ParameterObject<Swapped>,
     ) -> LvalueRef<Swapped> {
         let o = (o.as_ptr() as *mut Swapped);
@@ -296,7 +296,7 @@ impl VoidAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
-    pub unsafe fn copy_assign(this: LvalueRef<VoidAssign>, o: LvalueRef<Const<VoidAssign>>) {
+    pub unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<VoidAssign>>) {
         let this = (this.as_ptr() as *mut VoidAssign);
         let o = (o.as_ptr() as *const VoidAssign);
         (*this).x = (((*o).x) + (5));

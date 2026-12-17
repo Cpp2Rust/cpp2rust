@@ -22,7 +22,7 @@ impl Tracker {
         (&raw mut (*this).tag).write(tag);
         libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag));
     }
-    pub unsafe fn touch(this: LvalueRef<Const<Tracker>>) {
+    pub unsafe fn touch(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const Tracker);
         libc::printf(c"touch %d\n".as_ptr() as *const libc::c_char, ((*this).tag));
     }

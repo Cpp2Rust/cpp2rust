@@ -42,7 +42,7 @@ impl LifetimeTracked {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
-    pub unsafe fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+    pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const LifetimeTracked);
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
@@ -69,9 +69,7 @@ pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     pub value: i32,
 }
 impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    pub unsafe fn to_bool(
-        this: LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
-    ) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const p1_1_condition_variable_visible_in_else_ConvertsToBool);
         return (((*this).value) != (0));
     }

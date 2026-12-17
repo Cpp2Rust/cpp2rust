@@ -23,7 +23,7 @@ pub struct Box_int_ {
     pub val: i32,
 }
 impl Box_int_ {
-    pub fn twice(this: LvalueRef<Box_int_>) -> i32 {
+    pub fn twice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
@@ -38,7 +38,7 @@ pub struct Box_Point_ {
     pub val: Point,
 }
 impl Box_Point_ {
-    pub fn get(this: LvalueRef<Box_Point_>) -> Point {
+    pub fn get(this: LvalueRef<Self>) -> Point {
         let this = this.as_pointer();
         return this.with(|__s| __s.val);
     }
@@ -52,7 +52,7 @@ pub struct Deduced_int_ {
     pub val: i32,
 }
 impl Deduced_int_ {
-    pub fn twice(this: LvalueRef<Deduced_int_>) -> i32 {
+    pub fn twice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
@@ -67,7 +67,7 @@ pub struct Deduced_Point_ {
     pub val: Point,
 }
 impl Deduced_Point_ {
-    pub fn get(this: LvalueRef<Deduced_Point_>) -> Point {
+    pub fn get(this: LvalueRef<Self>) -> Point {
         let this = this.as_pointer();
         return this.with(|__s| __s.val);
     }

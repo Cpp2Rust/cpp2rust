@@ -15,11 +15,11 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn to_libcc_char(this: LvalueRef<Const<S>>) -> libc::c_char {
+    pub unsafe fn to_libcc_char(this: LvalueRef<Const<Self>>) -> libc::c_char {
         let this = (this.as_ptr() as *const S);
         return ((*this).v as libc::c_char);
     }
-    pub unsafe fn to_u8(this: LvalueRef<Const<S>>) -> u8 {
+    pub unsafe fn to_u8(this: LvalueRef<Const<Self>>) -> u8 {
         let this = (this.as_ptr() as *const S);
         return ((((*this).v) + (1)) as u8);
     }
@@ -32,11 +32,11 @@ pub struct T {
     pub v: i32,
 }
 impl T {
-    pub unsafe fn to_i64_1(this: LvalueRef<Const<T>>) -> i64 {
+    pub unsafe fn to_i64_1(this: LvalueRef<Const<Self>>) -> i64 {
         let this = (this.as_ptr() as *const T);
         return ((*this).v as i64);
     }
-    pub unsafe fn to_i64_2(this: LvalueRef<Const<T>>) -> i64 {
+    pub unsafe fn to_i64_2(this: LvalueRef<Const<Self>>) -> i64 {
         let this = (this.as_ptr() as *const T);
         return ((((*this).v) + (1)) as i64);
     }

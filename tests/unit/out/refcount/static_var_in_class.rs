@@ -15,7 +15,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct C {}
 impl C {
-    pub fn get(this: LvalueRef<C>) -> i32 {
+    pub fn get(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return inner_const_0.with(|rc| *rc.borrow());
     }

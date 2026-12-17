@@ -28,27 +28,27 @@ impl Chain {
         (&raw mut (*this).v).write((((*o).v) + (1)));
         (*o).v = 0;
     }
-    pub unsafe fn add_4(this: LvalueRef<Chain>, mut n: i32) -> LvalueRef<Chain> {
+    pub unsafe fn add_4(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Chain> {
         let this = (this.as_ptr() as *mut Chain);
         (*this).v += n;
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn add_5(this: RvalueRef<Chain>, mut n: i32) -> RvalueRef<Chain> {
+    pub unsafe fn add_5(this: RvalueRef<Self>, mut n: i32) -> RvalueRef<Chain> {
         let this = (this.as_ptr() as *mut Chain);
         (*this).v += n;
         return RvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn take(this: RvalueRef<Chain>, __return: *mut Chain) {
+    pub unsafe fn take(this: RvalueRef<Self>, __return: *mut Chain) {
         let this = (this.as_ptr() as *mut Chain);
         Chain::constructor_3(__return, RvalueRef::bind(&mut (*this)));
         return;
     }
-    pub unsafe fn copy(this: LvalueRef<Const<Chain>>, __return: *mut Chain) {
+    pub unsafe fn copy(this: LvalueRef<Const<Self>>, __return: *mut Chain) {
         let this = (this.as_ptr() as *const Chain);
         Chain::constructor_2(__return, LvalueRef::bind(&(*this)));
         return;
     }
-    pub unsafe fn self_(this: RvalueRef<Chain>) -> RvalueRef<Chain> {
+    pub unsafe fn self_(this: RvalueRef<Self>) -> RvalueRef<Chain> {
         let this = (this.as_ptr() as *mut Chain);
         return RvalueRef::bind(&mut (*this));
     }

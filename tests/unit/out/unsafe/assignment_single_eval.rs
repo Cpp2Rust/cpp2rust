@@ -1217,7 +1217,7 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub unsafe fn get_1_0(this: LvalueRef<IndexedBinding>) -> LvalueRef<u32> {
+    pub unsafe fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
         let this = (this.as_ptr() as *mut IndexedBinding);
         return LvalueRef::bind(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))

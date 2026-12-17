@@ -17,7 +17,7 @@ pub struct Eq {
     pub b: i32,
 }
 impl Eq {
-    pub fn operator_eq(this: LvalueRef<Const<Eq>>, _a0: LvalueRef<Const<Eq>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
@@ -56,7 +56,7 @@ pub struct Cmp {
 }
 impl Cmp {
     pub fn operator_cmp(
-        this: LvalueRef<Const<Cmp>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -81,7 +81,7 @@ impl Cmp {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: LvalueRef<Const<Cmp>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
@@ -165,13 +165,13 @@ pub struct Both {
     pub a: i32,
 }
 impl Both {
-    pub fn operator_eq(this: LvalueRef<Const<Both>>, _a0: LvalueRef<Const<Both>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Both>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
     }
     pub fn operator_cmp(
-        this: LvalueRef<Const<Both>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Both>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -265,7 +265,7 @@ pub struct OrdOnly {
 }
 impl OrdOnly {
     pub fn operator_cmp(
-        this: LvalueRef<Const<OrdOnly>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<OrdOnly>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -336,7 +336,7 @@ pub struct Inner {
 }
 impl Inner {
     pub fn operator_cmp(
-        this: LvalueRef<Const<Inner>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Inner>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -352,7 +352,7 @@ impl Inner {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: LvalueRef<Const<Inner>>, _a0: LvalueRef<Const<Inner>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Inner>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
@@ -439,7 +439,7 @@ pub struct Outer {
 }
 impl Outer {
     pub fn operator_cmp(
-        this: LvalueRef<Const<Outer>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Outer>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -468,7 +468,7 @@ impl Outer {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: LvalueRef<Const<Outer>>, _a0: LvalueRef<Const<Outer>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Outer>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({
@@ -556,18 +556,12 @@ pub struct Secondary {
     pub a: i32,
 }
 impl Secondary {
-    pub fn operator_eq(
-        this: LvalueRef<Const<Secondary>>,
-        _a0: LvalueRef<Const<Secondary>>,
-    ) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
     }
-    pub fn operator_ne(
-        this: LvalueRef<Const<Secondary>>,
-        _a0: LvalueRef<Const<Secondary>>,
-    ) -> bool {
+    pub fn operator_ne(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return !({
@@ -578,7 +572,7 @@ impl Secondary {
         });
     }
     pub fn operator_cmp(
-        this: LvalueRef<Const<Secondary>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -594,10 +588,7 @@ impl Secondary {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_lt(
-        this: LvalueRef<Const<Secondary>>,
-        _a0: LvalueRef<Const<Secondary>>,
-    ) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return libcc2rs::is_lt(
@@ -609,10 +600,7 @@ impl Secondary {
             }),
         );
     }
-    pub fn operator_ge(
-        this: LvalueRef<Const<Secondary>>,
-        _a0: LvalueRef<Const<Secondary>>,
-    ) -> bool {
+    pub fn operator_ge(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return libcc2rs::is_gteq(
@@ -700,7 +688,7 @@ pub struct PtrMember {
 }
 impl PtrMember {
     pub fn operator_cmp(
-        this: LvalueRef<Const<PtrMember>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<PtrMember>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -718,10 +706,7 @@ impl PtrMember {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(
-        this: LvalueRef<Const<PtrMember>>,
-        _a0: LvalueRef<Const<PtrMember>>,
-    ) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<PtrMember>>) -> bool {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });

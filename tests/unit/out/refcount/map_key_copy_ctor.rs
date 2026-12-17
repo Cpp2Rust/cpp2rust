@@ -38,7 +38,7 @@ impl Key {
         field!(this, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn operator_lt(this: LvalueRef<Const<Key>>, o: LvalueRef<Const<Key>>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });

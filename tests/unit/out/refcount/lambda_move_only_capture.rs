@@ -24,7 +24,7 @@ impl Owner {
         field!(this, p).write(o.with(|__s| __s.p.clone()));
         field!(o, p).write(Ptr::<i32>::null());
     }
-    pub fn take(this: LvalueRef<Owner>) -> FnPtr<fn() -> i32> {
+    pub fn take(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
         let this = this.as_pointer();
         return lambda!(
             {

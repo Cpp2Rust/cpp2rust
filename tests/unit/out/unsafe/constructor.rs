@@ -19,11 +19,11 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn const_method(this: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) * (2));
     }
-    pub unsafe fn mut_method(this: LvalueRef<S>) {
+    pub unsafe fn mut_method(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
         (*this).v += 1;
     }

@@ -15,11 +15,11 @@ pub struct p1_as_const_Counter {
     pub value: i32,
 }
 impl p1_as_const_Counter {
-    pub fn get_1(this: LvalueRef<p1_as_const_Counter>) -> i32 {
+    pub fn get_1(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.value) + 1);
     }
-    pub fn get_2(this: LvalueRef<Const<p1_as_const_Counter>>) -> i32 {
+    pub fn get_2(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }

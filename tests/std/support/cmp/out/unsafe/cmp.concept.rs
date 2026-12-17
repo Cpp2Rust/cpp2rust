@@ -18,7 +18,7 @@ pub struct p1_defaulted_three_way_Version {
 }
 impl p1_defaulted_three_way_Version {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p1_defaulted_three_way_Version>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_defaulted_three_way_Version>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p1_defaulted_three_way_Version);
@@ -42,7 +42,7 @@ impl p1_defaulted_three_way_Version {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_defaulted_three_way_Version>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_defaulted_three_way_Version>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_defaulted_three_way_Version);
@@ -159,7 +159,7 @@ pub struct p1_user_written_three_way_Money {
 }
 impl p1_user_written_three_way_Money {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_user_written_three_way_Money>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_user_written_three_way_Money>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_user_written_three_way_Money);
@@ -167,7 +167,7 @@ impl p1_user_written_three_way_Money {
         return (((*this).cents) == ((*other).cents));
     }
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p1_user_written_three_way_Money>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_user_written_three_way_Money>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p1_user_written_three_way_Money);
@@ -283,7 +283,7 @@ pub struct p1_weaker_category_Temperature {
 }
 impl p1_weaker_category_Temperature {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_weaker_category_Temperature>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_weaker_category_Temperature>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_weaker_category_Temperature);
@@ -291,7 +291,7 @@ impl p1_weaker_category_Temperature {
         return (((*this).degrees) == ((*other).degrees));
     }
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p1_weaker_category_Temperature>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_weaker_category_Temperature>>,
     ) -> libcc2rs::PartialOrdering {
         let this = (this.as_ptr() as *const p1_weaker_category_Temperature);
@@ -384,7 +384,7 @@ pub struct p1_three_way_without_equality_Rank {
 }
 impl p1_three_way_without_equality_Rank {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p1_three_way_without_equality_Rank>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_three_way_without_equality_Rank>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p1_three_way_without_equality_Rank);

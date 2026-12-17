@@ -49,7 +49,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub fn call(this: LvalueRef<Holder__lambda_at_lambda_as_field_cpp_39_12__>, mut x: i32) -> i32 {
+    pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });
@@ -67,7 +67,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub fn call(this: LvalueRef<Holder__lambda_at_lambda_as_field_cpp_51_12__>, mut x: i32) -> i32 {
+    pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });

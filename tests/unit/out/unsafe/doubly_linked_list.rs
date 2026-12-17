@@ -17,11 +17,11 @@ pub struct Node {
     pub prev: *mut Node,
 }
 impl Node {
-    pub unsafe fn SetNext(this: LvalueRef<Node>, mut n: *mut Node) {
+    pub unsafe fn SetNext(this: LvalueRef<Self>, mut n: *mut Node) {
         let this = (this.as_ptr() as *mut Node);
         (*this).next = n;
     }
-    pub unsafe fn SetPrev(this: LvalueRef<Node>, mut p: *mut Node) {
+    pub unsafe fn SetPrev(this: LvalueRef<Self>, mut p: *mut Node) {
         let this = (this.as_ptr() as *mut Node);
         (*this).prev = p;
     }

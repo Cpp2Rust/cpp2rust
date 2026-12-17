@@ -31,7 +31,7 @@ pub struct Holder {
     pub f: FnPtr<fn(i32) -> i32>,
 }
 impl Holder {
-    pub fn run(this: LvalueRef<Const<Holder>>, mut x: i32) -> i32 {
+    pub fn run(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = this.as_pointer();
         return ({ this.with(|__s| __s.f.clone()).call(x) });
     }

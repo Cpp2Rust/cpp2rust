@@ -29,7 +29,7 @@ pub struct Graph {
     pub adj: Ptr<Ptr<GraphNode>>,
 }
 impl Graph {
-    pub fn push(this: LvalueRef<Const<Graph>>, mut src: u32, mut dst: u32) {
+    pub fn push(this: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
         let this = this.as_pointer();
         elem!(this.with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
             dst: dst,

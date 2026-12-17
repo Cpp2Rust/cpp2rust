@@ -185,7 +185,7 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub unsafe fn makeSet(this: LvalueRef<DisjointSet>) {
+    pub unsafe fn makeSet(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut DisjointSet);
         {
             let mut i: i32 = 0;
@@ -206,7 +206,7 @@ impl DisjointSet {
             }
         }
     }
-    pub unsafe fn find(this: LvalueRef<DisjointSet>, mut x: i32) -> i32 {
+    pub unsafe fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *mut DisjointSet);
         if ((*(*this)
             .parent
@@ -234,7 +234,7 @@ impl DisjointSet {
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((x as usize)));
     }
-    pub unsafe fn merge(this: LvalueRef<DisjointSet>, mut x: i32, mut y: i32) {
+    pub unsafe fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = (this.as_ptr() as *mut DisjointSet);
         let mut xset: i32 = DisjointSet::find(LvalueRef::bind(this), x);
         let mut yset: i32 = DisjointSet::find(LvalueRef::bind(this), y);

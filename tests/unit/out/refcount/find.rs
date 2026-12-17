@@ -15,7 +15,7 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub fn operator_eq(this: LvalueRef<Const<P>>, o: LvalueRef<Const<P>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });

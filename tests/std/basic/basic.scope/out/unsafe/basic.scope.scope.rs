@@ -48,10 +48,7 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
 impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
-    pub unsafe fn scale(
-        this: LvalueRef<Const<p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum>>,
-        mut count: i32,
-    ) -> i32 {
+    pub unsafe fn scale(this: LvalueRef<Const<Self>>, mut count: i32) -> i32 {
         let this =
             (this.as_ptr() as *const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum);
         return ((count)
@@ -123,9 +120,7 @@ pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub anon_9: anon_9,
 }
 impl p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
-    pub unsafe fn read_count(
-        this: LvalueRef<Const<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>>,
-    ) -> i32 {
+    pub unsafe fn read_count(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr()
             as *const p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion);
         return (*this).anon_9.member_count;
@@ -175,16 +170,12 @@ pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub const_calls: i32,
 }
 impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    pub unsafe fn get_1(
-        this: LvalueRef<p3_2_const_qualified_member_is_distinct_HasConstOverload>,
-    ) -> i32 {
+    pub unsafe fn get_1(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut p3_2_const_qualified_member_is_distinct_HasConstOverload);
         (*this).plain_calls.prefix_inc();
         return 1;
     }
-    pub unsafe fn get_2(
-        this: LvalueRef<Const<p3_2_const_qualified_member_is_distinct_HasConstOverload>>,
-    ) -> i32 {
+    pub unsafe fn get_2(this: LvalueRef<Const<Self>>) -> i32 {
         let this =
             (this.as_ptr() as *const p3_2_const_qualified_member_is_distinct_HasConstOverload);
         (*(&raw const (*this).const_calls).cast_mut()).prefix_inc();
@@ -247,12 +238,7 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         (*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)).prefix_inc();
         return (((*self_).base) + (amount));
     }
-    pub unsafe fn pick_2(
-        this: RvalueRef<
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
-        >,
-        mut amount: i32,
-    ) -> i32 {
+    pub unsafe fn pick_2(this: RvalueRef<Self>, mut amount: i32) -> i32 {
         let this = (this.as_ptr()
             as *mut p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)).prefix_inc();
@@ -299,17 +285,13 @@ pub static mut rvalue_calls_17: std::cell::LazyCell<i32> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
-    pub unsafe fn get_1(
-        this: LvalueRef<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>,
-    ) -> i32 {
+    pub unsafe fn get_1(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr()
             as *mut p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_16)).prefix_inc();
         return 3;
     }
-    pub unsafe fn get_2(
-        this: RvalueRef<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>,
-    ) -> i32 {
+    pub unsafe fn get_2(this: RvalueRef<Self>) -> i32 {
         let this = (this.as_ptr()
             as *mut p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_17)).prefix_inc();
@@ -353,23 +335,13 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
-    pub unsafe fn get_1_int(
-        this: LvalueRef<
-            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload,
-        >,
-        mut value: i32,
-    ) -> i32 {
+    pub unsafe fn get_1_int(this: LvalueRef<Self>, mut value: i32) -> i32 {
         let this = (this.as_ptr()
             as *mut p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload);
         (*this).plain_calls.prefix_inc();
         return ((value) + (1));
     }
-    pub unsafe fn get_2_int(
-        this: LvalueRef<
-            Const<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>,
-        >,
-        mut value: i32,
-    ) -> i32 {
+    pub unsafe fn get_2_int(this: LvalueRef<Const<Self>>, mut value: i32) -> i32 {
         let this = (this.as_ptr()
             as *const p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload);
         (*(&raw const (*this).const_calls).cast_mut()).prefix_inc();
@@ -418,22 +390,12 @@ pub static mut rvalue_calls_21: std::cell::LazyCell<i32> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
-    pub unsafe fn get_1_int(
-        this: LvalueRef<
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads,
-        >,
-        mut value: i32,
-    ) -> i32 {
+    pub unsafe fn get_1_int(this: LvalueRef<Self>, mut value: i32) -> i32 {
         let this = (this.as_ptr() as *mut p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads );
         (*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_20)).prefix_inc();
         return ((value) + (3));
     }
-    pub unsafe fn get_2_int(
-        this: RvalueRef<
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads,
-        >,
-        mut value: i32,
-    ) -> i32 {
+    pub unsafe fn get_2_int(this: RvalueRef<Self>, mut value: i32) -> i32 {
         let this = (this.as_ptr() as *mut p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads );
         (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_21)).prefix_inc();
         return ((value) + (4));

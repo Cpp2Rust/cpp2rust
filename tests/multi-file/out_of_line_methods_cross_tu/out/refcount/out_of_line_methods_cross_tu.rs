@@ -16,7 +16,7 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn get(this: LvalueRef<Const<S>>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.v);
     }
@@ -129,13 +129,13 @@ impl Destructible for S {
     fn destroy(this: Ptr<Self>) {}
 }
 impl S {
-    pub fn set(this: LvalueRef<S>, mut x: i32) {
+    pub fn set(this: LvalueRef<Self>, mut x: i32) {
         let this = this.as_pointer();
         field!(this, v).write(x);
     }
 }
 impl S {
-    pub fn add(this: LvalueRef<S>, mut x: i32) -> i32 {
+    pub fn add(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v + x)

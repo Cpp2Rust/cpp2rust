@@ -18,10 +18,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    pub unsafe fn insert(
-        this: LvalueRef<Sorted__lambda_at_lambda_decltype_type_cpp_22_18__>,
-        mut v: i32,
-    ) {
+    pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
         let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_22_18__);
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
@@ -59,10 +56,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    pub unsafe fn insert(
-        this: LvalueRef<Sorted__lambda_at_lambda_decltype_type_cpp_19_23__>,
-        mut v: i32,
-    ) {
+    pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
         let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_19_23__);
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))

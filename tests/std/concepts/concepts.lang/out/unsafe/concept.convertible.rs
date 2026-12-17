@@ -43,7 +43,7 @@ pub struct p1_convertible_to_Ratio {
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub unsafe fn to_i32(this: LvalueRef<Const<p1_convertible_to_Ratio>>) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const p1_convertible_to_Ratio);
         return (((*this).numerator) / ((*this).denominator));
     }

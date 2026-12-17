@@ -38,7 +38,7 @@ pub struct T {
     pub v: CxxVector<i32>,
 }
 impl T {
-    pub unsafe fn size(this: LvalueRef<Const<T>>) -> i32 {
+    pub unsafe fn size(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const T);
         return ((CxxVector::size((&(*this).v).bind_lvalue_const())) as i32);
     }

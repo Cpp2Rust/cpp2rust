@@ -87,7 +87,7 @@ pub struct p4_less_than_comparable_elements_Key {
 }
 impl p4_less_than_comparable_elements_Key {
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
+        this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p4_less_than_comparable_elements_Key);
@@ -193,7 +193,7 @@ pub struct p4_user_three_way_elements_Version {
 }
 impl p4_user_three_way_elements_Version {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p4_user_three_way_elements_Version);
@@ -207,7 +207,7 @@ impl p4_user_three_way_elements_Version {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p4_user_three_way_elements_Version);

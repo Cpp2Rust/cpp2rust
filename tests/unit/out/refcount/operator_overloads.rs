@@ -15,11 +15,11 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_eq_1(this: LvalueRef<Const<S>>, mut o: i32) -> i32 {
+    pub fn operator_eq_1(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
         let this = this.as_pointer();
         return if (this.with(|__s| __s.v) == o) { 1 } else { 0 };
     }
-    pub fn operator_eq_2(this: LvalueRef<Const<S>>, mut o: i64) -> i32 {
+    pub fn operator_eq_2(this: LvalueRef<Const<Self>>, mut o: i64) -> i32 {
         let this = this.as_pointer();
         return if ((this.with(|__s| __s.v) as i64) == o) {
             2
@@ -27,7 +27,7 @@ impl S {
             0
         };
     }
-    pub fn operator_eq_3(this: LvalueRef<Const<S>>, mut o: f64) -> i32 {
+    pub fn operator_eq_3(this: LvalueRef<Const<Self>>, mut o: f64) -> i32 {
         let this = this.as_pointer();
         return if ((this.with(|__s| __s.v) as f64) == o) {
             3
@@ -35,21 +35,21 @@ impl S {
             0
         };
     }
-    pub fn operator_add(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> i32 {
+    pub fn operator_add(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) });
     }
-    pub fn operator_sub(this: LvalueRef<Const<S>>, mut o: S) -> i32 {
+    pub fn operator_sub(this: LvalueRef<Const<Self>>, mut o: S) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) - o.v);
     }
-    pub fn operator_mul_6(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> i32 {
+    pub fn operator_mul_6(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) });
     }
-    pub fn operator_mul_7(this: LvalueRef<Const<S>>, mut o: i32) -> i32 {
+    pub fn operator_mul_7(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) * o) + 1);
     }

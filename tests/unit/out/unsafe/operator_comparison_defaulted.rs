@@ -16,7 +16,7 @@ pub struct Eq {
     pub b: i32,
 }
 impl Eq {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Eq>>, _a0: LvalueRef<Const<Eq>>) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq>>) -> bool {
         let this = (this.as_ptr() as *const Eq);
         let _a0 = (_a0.as_ptr() as *const Eq);
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
@@ -42,7 +42,7 @@ pub struct Cmp {
 }
 impl Cmp {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Cmp>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const Cmp);
@@ -63,7 +63,7 @@ impl Cmp {
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Cmp>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
         let this = (this.as_ptr() as *const Cmp);
         let _a0 = (_a0.as_ptr() as *const Cmp);
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
@@ -114,13 +114,13 @@ pub struct Both {
     pub a: i32,
 }
 impl Both {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Both>>, _a0: LvalueRef<Const<Both>>) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Both>>) -> bool {
         let this = (this.as_ptr() as *const Both);
         let _a0 = (_a0.as_ptr() as *const Both);
         return (((*this).a) == ((*_a0).a));
     }
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Both>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Both>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const Both);
@@ -180,7 +180,7 @@ pub struct OrdOnly {
 }
 impl OrdOnly {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<OrdOnly>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<OrdOnly>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const OrdOnly);
@@ -232,7 +232,7 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Inner>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Inner>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const Inner);
@@ -246,7 +246,7 @@ impl Inner {
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Inner>>, _a0: LvalueRef<Const<Inner>>) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Inner>>) -> bool {
         let this = (this.as_ptr() as *const Inner);
         let _a0 = (_a0.as_ptr() as *const Inner);
         return (((*this).x) == ((*_a0).x));
@@ -299,7 +299,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Outer>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Outer>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const Outer);
@@ -325,7 +325,7 @@ impl Outer {
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Outer>>, _a0: LvalueRef<Const<Outer>>) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Outer>>) -> bool {
         let this = (this.as_ptr() as *const Outer);
         let _a0 = (_a0.as_ptr() as *const Outer);
         return ({
@@ -383,7 +383,7 @@ pub struct Secondary {
 }
 impl Secondary {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Secondary>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
         let this = (this.as_ptr() as *const Secondary);
@@ -391,7 +391,7 @@ impl Secondary {
         return (((*this).a) == ((*_a0).a));
     }
     pub unsafe fn operator_ne(
-        this: LvalueRef<Const<Secondary>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
         let this = (this.as_ptr() as *const Secondary);
@@ -402,7 +402,7 @@ impl Secondary {
         ));
     }
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Secondary>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const Secondary);
@@ -417,7 +417,7 @@ impl Secondary {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Secondary>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
         let this = (this.as_ptr() as *const Secondary);
@@ -428,7 +428,7 @@ impl Secondary {
         ));
     }
     pub unsafe fn operator_ge(
-        this: LvalueRef<Const<Secondary>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
         let this = (this.as_ptr() as *const Secondary);
@@ -479,7 +479,7 @@ pub struct PtrMember {
 }
 impl PtrMember {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<PtrMember>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<PtrMember>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const PtrMember);
@@ -494,7 +494,7 @@ impl PtrMember {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<PtrMember>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<PtrMember>>,
     ) -> bool {
         let this = (this.as_ptr() as *const PtrMember);

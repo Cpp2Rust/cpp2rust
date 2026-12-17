@@ -125,7 +125,7 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub fn makeSet(this: LvalueRef<DisjointSet>) {
+    pub fn makeSet(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
             let mut i: i32 = 0;
@@ -144,7 +144,7 @@ impl DisjointSet {
             }
         }
     }
-    pub fn find(this: LvalueRef<DisjointSet>, mut x: i32) -> i32 {
+    pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
         if ((this
             .with(|__s| __s.parent.clone())
@@ -174,7 +174,7 @@ impl DisjointSet {
             .offset((x as usize))
             .read());
     }
-    pub fn merge(this: LvalueRef<DisjointSet>, mut x: i32, mut y: i32) {
+    pub fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
         let mut xset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), x) });
         let mut yset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), y) });

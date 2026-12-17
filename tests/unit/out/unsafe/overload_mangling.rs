@@ -22,20 +22,20 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Access_S_ {}
 impl Access_S_ {
-    pub unsafe fn get_1(this: LvalueRef<Access_S_>, mut p: *mut S) -> i32 {
+    pub unsafe fn get_1(this: LvalueRef<Self>, mut p: *mut S) -> i32 {
         let this = (this.as_ptr() as *mut Access_S_);
         return (*p).base;
     }
-    pub unsafe fn get_2(this: LvalueRef<Access_S_>, mut p: *const S) -> i32 {
+    pub unsafe fn get_2(this: LvalueRef<Self>, mut p: *const S) -> i32 {
         let this = (this.as_ptr() as *mut Access_S_);
         return (((*p).base) + (1));
     }
-    pub unsafe fn ref_3(this: LvalueRef<Access_S_>, r: LvalueRef<S>) -> i32 {
+    pub unsafe fn ref_3(this: LvalueRef<Self>, r: LvalueRef<S>) -> i32 {
         let this = (this.as_ptr() as *mut Access_S_);
         let r = (r.as_ptr() as *mut S);
         return (((*r).base) + (2));
     }
-    pub unsafe fn ref_4(this: LvalueRef<Access_S_>, r: LvalueRef<Const<S>>) -> i32 {
+    pub unsafe fn ref_4(this: LvalueRef<Self>, r: LvalueRef<Const<S>>) -> i32 {
         let this = (this.as_ptr() as *mut Access_S_);
         let r = (r.as_ptr() as *const S);
         return (((*r).base) + (3));
@@ -49,36 +49,36 @@ pub struct S {
     pub base: i32,
 }
 impl S {
-    pub unsafe fn plain_4(this: LvalueRef<Const<S>>, mut x: i32) -> i32 {
+    pub unsafe fn plain_4(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).base) + (x));
     }
-    pub unsafe fn plain_5(this: LvalueRef<Const<S>>, mut x: i64) -> i32 {
+    pub unsafe fn plain_5(this: LvalueRef<Const<Self>>, mut x: i64) -> i32 {
         let this = (this.as_ptr() as *const S);
         return ((((*this).base) + (x as i32)) + (1));
     }
-    pub unsafe fn take_6(this: LvalueRef<Const<S>>, x: LvalueRef<i32>) -> i32 {
+    pub unsafe fn take_6(this: LvalueRef<Const<Self>>, x: LvalueRef<i32>) -> i32 {
         let this = (this.as_ptr() as *const S);
         let x = (x.as_ptr() as *mut i32);
         return ((((*this).base) + (*x)) + (1));
     }
-    pub unsafe fn take_7(this: LvalueRef<Const<S>>, x: RvalueRef<i32>) -> i32 {
+    pub unsafe fn take_7(this: LvalueRef<Const<Self>>, x: RvalueRef<i32>) -> i32 {
         let this = (this.as_ptr() as *const S);
         let x = (x.as_ptr() as *mut i32);
         return ((((*this).base) + (*x)) + (2));
     }
-    pub unsafe fn pick_8(this: LvalueRef<Const<S>>, p: ParameterObject<(i32, i32)>) -> i32 {
+    pub unsafe fn pick_8(this: LvalueRef<Const<Self>>, p: ParameterObject<(i32, i32)>) -> i32 {
         let p = (p.as_ptr() as *mut (i32, i32));
         let this = (this.as_ptr() as *const S);
         return (((*this).base) + ((*p).0));
     }
-    pub unsafe fn pick_9(this: LvalueRef<Const<S>>, p: ParameterObject<(i32, i64)>) -> i32 {
+    pub unsafe fn pick_9(this: LvalueRef<Const<Self>>, p: ParameterObject<(i32, i64)>) -> i32 {
         let p = (p.as_ptr() as *mut (i32, i64));
         let this = (this.as_ptr() as *const S);
         return (((*this).base) + (((*p).1) as i32));
     }
     pub unsafe fn apply_10(
-        this: LvalueRef<Const<S>>,
+        this: LvalueRef<Const<Self>>,
         mut f: Option<unsafe fn(*mut i32)>,
         mut x: i32,
     ) -> i32 {
@@ -87,7 +87,7 @@ impl S {
         return (((*this).base) + (x));
     }
     pub unsafe fn apply_11(
-        this: LvalueRef<Const<S>>,
+        this: LvalueRef<Const<Self>>,
         mut f: Option<unsafe fn(*mut i32, i32)>,
         mut x: i32,
     ) -> i32 {
@@ -96,7 +96,7 @@ impl S {
         return (((*this).base) + (x));
     }
     pub unsafe fn apply_12(
-        this: LvalueRef<Const<S>>,
+        this: LvalueRef<Const<Self>>,
         mut f: Option<unsafe fn(i32) -> i32>,
         mut x: i32,
     ) -> i32 {
@@ -104,7 +104,7 @@ impl S {
         return (((*this).base) + ((f).unwrap()(x)));
     }
     pub unsafe fn combine_13(
-        this: LvalueRef<Const<S>>,
+        this: LvalueRef<Const<Self>>,
         p: LvalueRef<Const<(i32, i64)>>,
         mut f: Option<unsafe fn(i32) -> i32>,
         mut q: *const i32,
@@ -115,7 +115,7 @@ impl S {
         return (((((*this).base) + (((*p).1) as i32)) + ((f).unwrap()((*q)))) + (n as i32));
     }
     pub unsafe fn combine_14(
-        this: LvalueRef<Const<S>>,
+        this: LvalueRef<Const<Self>>,
         p: LvalueRef<Const<(i32, i32)>>,
         mut f: Option<unsafe fn(*mut i32, i32)>,
         mut q: *mut i32,
@@ -126,27 +126,27 @@ impl S {
         (f).unwrap()(q, (n as i32));
         return ((((*this).base) + ((*p).0)) + (*q));
     }
-    pub unsafe fn width_1_char(this: LvalueRef<Const<S>>, mut x: i32) -> i32 {
+    pub unsafe fn width_1_char(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).base) + ((x) * (::std::mem::size_of::<libc::c_char>() as i32)));
     }
-    pub unsafe fn width_1_int(this: LvalueRef<Const<S>>, mut x: i32) -> i32 {
+    pub unsafe fn width_1_int(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).base) + ((x) * (::std::mem::size_of::<i32>() as i32)));
     }
-    pub unsafe fn scale_2_2(this: LvalueRef<Const<S>>, mut x: i32) -> i32 {
+    pub unsafe fn scale_2_2(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).base) + ((x) * (2)));
     }
-    pub unsafe fn scale_2_3(this: LvalueRef<Const<S>>, mut x: i32) -> i32 {
+    pub unsafe fn scale_2_3(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return (((*this).base) + ((x) * (3)));
     }
-    pub unsafe fn count_3(this: LvalueRef<Const<S>>, mut x: i32) -> i32 {
+    pub unsafe fn count_3(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return ((((*this).base) + (x)) + (0 as i32));
     }
-    pub unsafe fn count_3_int_long(this: LvalueRef<Const<S>>, mut x: i32) -> i32 {
+    pub unsafe fn count_3_int_long(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);
         return ((((*this).base) + (x)) + (2 as i32));
     }

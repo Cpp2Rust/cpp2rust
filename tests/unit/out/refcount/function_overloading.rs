@@ -29,22 +29,22 @@ pub fn bar_4(x: LvalueRef<i32>) -> i32 {
 #[byte_size(1)]
 pub struct Foo {}
 impl Foo {
-    pub fn foo_1(this: LvalueRef<Const<Foo>>) {
+    pub fn foo_1(this: LvalueRef<Const<Self>>) {
         let this = this.as_pointer();
     }
-    pub fn foo_2(this: LvalueRef<Foo>) {
+    pub fn foo_2(this: LvalueRef<Self>) {
         let this = this.as_pointer();
     }
-    pub fn method_3(this: LvalueRef<Foo>, mut x: i32) {
+    pub fn method_3(this: LvalueRef<Self>, mut x: i32) {
         let this = this.as_pointer();
     }
-    pub fn method_4(this: LvalueRef<Const<Foo>>, mut x: i32) {
+    pub fn method_4(this: LvalueRef<Const<Self>>, mut x: i32) {
         let this = this.as_pointer();
     }
-    pub fn method2_5(this: LvalueRef<Const<Foo>>, mut x: i32, mut y: i32) {
+    pub fn method2_5(this: LvalueRef<Const<Self>>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
     }
-    pub fn method2_6(this: LvalueRef<Const<Foo>>, mut x: f64, mut y: f64) {
+    pub fn method2_6(this: LvalueRef<Const<Self>>, mut x: f64, mut y: f64) {
         let this = this.as_pointer();
     }
 }

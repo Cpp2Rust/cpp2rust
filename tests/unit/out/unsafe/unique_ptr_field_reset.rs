@@ -26,7 +26,7 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub unsafe fn set(this: LvalueRef<Holder>, mut p: *mut Data) {
+    pub unsafe fn set(this: LvalueRef<Self>, mut p: *mut Data) {
         let this = (this.as_ptr() as *mut Holder);
         (*this).data = if p.is_null() {
             None

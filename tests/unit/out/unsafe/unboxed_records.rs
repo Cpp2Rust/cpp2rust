@@ -35,7 +35,7 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub unsafe fn inc(this: LvalueRef<Counter>) {
+    pub unsafe fn inc(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Counter);
         (*this).n.prefix_inc();
     }

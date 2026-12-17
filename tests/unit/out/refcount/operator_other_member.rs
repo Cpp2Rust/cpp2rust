@@ -25,30 +25,30 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_call_1(this: LvalueRef<Const<S>>) -> i32 {
+    pub fn operator_call_1(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.v);
     }
-    pub fn operator_call_2(this: LvalueRef<Const<S>>, mut a: i32) -> i32 {
+    pub fn operator_call_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) + a);
     }
-    pub fn operator_call_3(this: LvalueRef<Const<S>>, mut a: i32, mut b: i32) -> i32 {
+    pub fn operator_call_3(this: LvalueRef<Const<Self>>, mut a: i32, mut b: i32) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) + a) + b);
     }
-    pub fn operator_comma(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> S {
+    pub fn operator_comma(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return S {
             v: ({ (this.with(|__s| __s.v) * 10) } + { o.with(|__s| __s.v) }),
         };
     }
-    pub fn to_i32(this: LvalueRef<Const<S>>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.v);
     }
-    pub fn to_bool(this: LvalueRef<Const<S>>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) != 0);
     }

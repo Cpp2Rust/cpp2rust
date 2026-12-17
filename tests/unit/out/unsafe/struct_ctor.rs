@@ -23,11 +23,11 @@ impl StructWithCtor {
         (*this).x1_.prefix_inc();
         (*this).x2_.prefix_dec();
     }
-    pub unsafe fn x1(this: LvalueRef<Const<StructWithCtor>>) -> LvalueRef<Const<i32>> {
+    pub unsafe fn x1(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *const StructWithCtor);
         return LvalueRef::bind(&(*this).x1_);
     }
-    pub unsafe fn x2(this: LvalueRef<Const<StructWithCtor>>) -> LvalueRef<Const<i32>> {
+    pub unsafe fn x2(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *const StructWithCtor);
         return LvalueRef::bind(&(*this).x2_);
     }

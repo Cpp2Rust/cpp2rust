@@ -21,11 +21,11 @@ pub struct Node {
     pub prev: Ptr<Node>,
 }
 impl Node {
-    pub fn SetNext(this: LvalueRef<Node>, mut n: Ptr<Node>) {
+    pub fn SetNext(this: LvalueRef<Self>, mut n: Ptr<Node>) {
         let this = this.as_pointer();
         field!(this, next).write((n).clone());
     }
-    pub fn SetPrev(this: LvalueRef<Node>, mut p: Ptr<Node>) {
+    pub fn SetPrev(this: LvalueRef<Self>, mut p: Ptr<Node>) {
         let this = this.as_pointer();
         field!(this, prev).write((p).clone());
     }

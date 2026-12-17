@@ -23,7 +23,7 @@ pub struct MinHeapNode {
     pub right: Ptr<MinHeapNode>,
 }
 impl MinHeapNode {
-    pub fn IsLeaf(this: LvalueRef<Const<MinHeapNode>>) -> bool {
+    pub fn IsLeaf(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.left.clone())).is_null())
             && ((this.with(|__s| __s.right.clone())).is_null());
@@ -73,7 +73,7 @@ pub struct MinHeap {
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
 }
 impl MinHeap {
-    pub fn Alloc(this: LvalueRef<MinHeap>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
+    pub fn Alloc(this: LvalueRef<Self>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
         this.with(|__s| __s.alloc.clone())
             .decay()
@@ -89,7 +89,7 @@ impl MinHeap {
             .decay()
             .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize)));
     }
-    pub fn Heapify(this: LvalueRef<MinHeap>, mut idx: i32) {
+    pub fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
         let this = this.as_pointer();
         let mut smallest: i32 = idx;
         let mut left: i32 = ((2 * idx) + 1);
@@ -148,7 +148,7 @@ impl MinHeap {
             ({ MinHeap::Heapify(LvalueRef::bind(this.clone()), smallest) });
         }
     }
-    pub fn ExtractMin(this: LvalueRef<MinHeap>) -> Ptr<MinHeapNode> {
+    pub fn ExtractMin(this: LvalueRef<Self>) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
         let mut out: Ptr<MinHeapNode> = (this
             .with(|__s| __s.arr.clone())
@@ -171,7 +171,7 @@ impl MinHeap {
         ({ MinHeap::Heapify(LvalueRef::bind(this.clone()), 0) });
         return out;
     }
-    pub fn Insert(this: LvalueRef<MinHeap>, mut node: Ptr<MinHeapNode>) {
+    pub fn Insert(this: LvalueRef<Self>, mut node: Ptr<MinHeapNode>) {
         let this = this.as_pointer();
         field!(this, size).with_mut(|__v| {
             __v.prefix_inc();
@@ -205,7 +205,7 @@ impl MinHeap {
             .write((node).clone());
     }
     pub fn Build(
-        this: LvalueRef<MinHeap>,
+        this: LvalueRef<Self>,
         data: LvalueRef<Option<Value<Box<[i8]>>>>,
         freq: LvalueRef<Option<Value<Box<[i32]>>>>,
         mut n: i32,

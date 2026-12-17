@@ -1453,9 +1453,10 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
 
 std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
   if (TakesReferenceReceiver(decl)) {
-    return std::format("this: {}",
-                       GetReferenceMarkerAsString(
-                           decl->getFunctionObjectParameterReferenceType()));
+    auto type = decl->getFunctionObjectParameterReferenceType();
+    return std::format(
+        "this: {}<{}>", GetReferenceMarker(type->isRValueReferenceType()),
+        type.getNonReferenceType().isConstQualified() ? "Const<Self>" : "Self");
   }
   bool is_mut = MethodNeedsMutableReceiver(decl);
   if (GetRecordTrait(decl) || IsMethodOnPtr(decl)) {

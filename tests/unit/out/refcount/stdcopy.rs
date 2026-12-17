@@ -40,7 +40,7 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub fn operator_assign_1(this: LvalueRef<Tally>, c: LvalueRef<Counter>) -> LvalueRef<Tally> {
+    pub fn operator_assign_1(this: LvalueRef<Self>, c: LvalueRef<Counter>) -> LvalueRef<Tally> {
         let this = this.as_pointer();
         let c = c.as_pointer();
         let __rhs = field!(c, hits).with_mut(|__v| __v.postfix_inc());
@@ -49,7 +49,7 @@ impl Tally {
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_assign_2(
-        this: LvalueRef<Tally>,
+        this: LvalueRef<Self>,
         c: LvalueRef<Const<Counter>>,
     ) -> LvalueRef<Tally> {
         let this = this.as_pointer();

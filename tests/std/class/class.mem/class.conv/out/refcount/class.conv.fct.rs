@@ -15,7 +15,7 @@ pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
 impl p2_non_const_conversion_function_Gauge {
-    pub fn to_i64(this: LvalueRef<p2_non_const_conversion_function_Gauge>) -> i64 {
+    pub fn to_i64(this: LvalueRef<Self>) -> i64 {
         let this = this.as_pointer();
         return field!(this, value).with_mut(|__v| __v.prefix_inc().clone());
     }
@@ -41,7 +41,7 @@ pub struct p2_implicit_conversion_function_Ratio {
     pub denominator: i32,
 }
 impl p2_implicit_conversion_function_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
@@ -165,7 +165,7 @@ pub struct p2_explicit_conversion_function_Flag {
     pub value: i32,
 }
 impl p2_explicit_conversion_function_Flag {
-    pub fn to_bool(this: LvalueRef<Const<p2_explicit_conversion_function_Flag>>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (this.with(|__s| __s.value) != 0);
     }
@@ -228,7 +228,7 @@ pub struct p2_conversion_function_to_class_Kelvin {
 }
 impl p2_conversion_function_to_class_Kelvin {
     pub fn to_p2_conversion_function_to_class_Celsius(
-        this: LvalueRef<Const<p2_conversion_function_to_class_Kelvin>>,
+        this: LvalueRef<Const<Self>>,
         __return: Ptr<p2_conversion_function_to_class_Celsius>,
     ) {
         let this = this.as_pointer();
@@ -265,9 +265,7 @@ pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
 impl p1_conversion_function_to_reference_Holder {
-    pub fn to_pmuti32(
-        this: LvalueRef<p1_conversion_function_to_reference_Holder>,
-    ) -> LvalueRef<i32> {
+    pub fn to_pmuti32(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, value));
     }

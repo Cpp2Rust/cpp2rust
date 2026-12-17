@@ -15,37 +15,37 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) == ((*o).v));
     }
-    pub unsafe fn operator_ne(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_ne(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) != ((*o).v));
     }
-    pub unsafe fn operator_lt_3(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_lt_3(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) < ((*o).v));
     }
-    pub unsafe fn operator_gt(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_gt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) > ((*o).v));
     }
-    pub unsafe fn operator_le(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_le(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) <= ((*o).v));
     }
-    pub unsafe fn operator_ge(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub unsafe fn operator_ge(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) >= ((*o).v));
     }
-    pub unsafe fn operator_lt_7(this: LvalueRef<Const<S>>, mut o: i32) -> bool {
+    pub unsafe fn operator_lt_7(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
         let this = (this.as_ptr() as *const S);
         return (((*this).v) < (o));
     }

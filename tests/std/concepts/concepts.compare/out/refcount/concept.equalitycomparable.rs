@@ -19,7 +19,7 @@ pub struct p1_3_not_equal_Meters {
 }
 impl p1_3_not_equal_Meters {
     pub fn operator_eq(
-        this: LvalueRef<Const<p1_3_not_equal_Meters>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_3_not_equal_Meters>>,
     ) -> bool {
         let this = this.as_pointer();
@@ -27,7 +27,7 @@ impl p1_3_not_equal_Meters {
         return ({ this.with(|__s| __s.value) } == { other.with(|__s| __s.value) });
     }
     pub fn operator_ne(
-        this: LvalueRef<Const<p1_3_not_equal_Meters>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_3_not_equal_Meters>>,
     ) -> bool {
         let this = this.as_pointer();
@@ -97,10 +97,7 @@ pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
 }
 impl p1_2_reversed_operands_Meters {
-    pub fn operator_eq(
-        this: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
-        other: LvalueRef<Const<i32>>,
-    ) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.as_pointer();
         let other = other.as_pointer();
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
@@ -207,10 +204,7 @@ pub struct p1_different_types_Meters {
     pub value: i32,
 }
 impl p1_different_types_Meters {
-    pub fn operator_eq(
-        this: LvalueRef<Const<p1_different_types_Meters>>,
-        other: LvalueRef<Const<i32>>,
-    ) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.as_pointer();
         let other = other.as_pointer();
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
@@ -392,7 +386,7 @@ pub struct p1_not_equal_only_Code {
 }
 impl p1_not_equal_only_Code {
     pub fn operator_ne(
-        this: LvalueRef<Const<p1_not_equal_only_Code>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_not_equal_only_Code>>,
     ) -> bool {
         let this = this.as_pointer();

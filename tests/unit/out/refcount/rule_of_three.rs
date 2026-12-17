@@ -70,7 +70,7 @@ impl Destructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: LvalueRef<Buffer>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {

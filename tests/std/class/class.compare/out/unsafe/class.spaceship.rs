@@ -19,7 +19,7 @@ pub struct p1_memberwise_in_declaration_order_Date {
 }
 impl p1_memberwise_in_declaration_order_Date {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
@@ -49,7 +49,7 @@ impl p1_memberwise_in_declaration_order_Date {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
@@ -197,7 +197,7 @@ pub struct p2_common_comparison_category_Reading {
 }
 impl p2_common_comparison_category_Reading {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<p2_common_comparison_category_Reading>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p2_common_comparison_category_Reading>>,
     ) -> libcc2rs::PartialOrdering {
         let this = (this.as_ptr() as *const p2_common_comparison_category_Reading);
@@ -222,7 +222,7 @@ impl p2_common_comparison_category_Reading {
         return libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_EQUAL));
     }
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<p2_common_comparison_category_Reading>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p2_common_comparison_category_Reading>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p2_common_comparison_category_Reading);
@@ -327,7 +327,7 @@ pub struct weak_ordering_from_user_operator_Fraction {
 }
 impl weak_ordering_from_user_operator_Fraction {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
     ) -> libcc2rs::WeakOrdering {
         let this = (this.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
@@ -454,7 +454,7 @@ pub struct partial_ordering_from_user_operator_Interval {
 }
 impl partial_ordering_from_user_operator_Interval {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<partial_ordering_from_user_operator_Interval>>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<partial_ordering_from_user_operator_Interval>>,
     ) -> libcc2rs::PartialOrdering {
         let this = (this.as_ptr() as *const partial_ordering_from_user_operator_Interval);

@@ -41,23 +41,23 @@ pub struct S {
     pub inner: Inner,
 }
 impl S {
-    pub fn operator_index_1(this: LvalueRef<S>, mut i: i32) -> LvalueRef<i32> {
+    pub fn operator_index_1(this: LvalueRef<Self>, mut i: i32) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(array_field_ptr!(this, data).offset((i) as isize));
     }
-    pub fn operator_index_2(this: LvalueRef<Const<S>>, mut i: i32) -> LvalueRef<Const<i32>> {
+    pub fn operator_index_2(this: LvalueRef<Const<Self>>, mut i: i32) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(array_field_ptr!(this, data).offset((i) as isize));
     }
-    pub fn operator_deref(this: LvalueRef<S>) -> LvalueRef<Inner> {
+    pub fn operator_deref(this: LvalueRef<Self>) -> LvalueRef<Inner> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, inner));
     }
-    pub fn operator_arrow(this: LvalueRef<S>) -> Ptr<Inner> {
+    pub fn operator_arrow(this: LvalueRef<Self>) -> Ptr<Inner> {
         let this = this.as_pointer();
         return (field_ptr!(this, inner));
     }
-    pub fn operator_addr(this: LvalueRef<S>) -> Ptr<i32> {
+    pub fn operator_addr(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
         return (array_field_ptr!(this, data).offset((0) as isize));
     }

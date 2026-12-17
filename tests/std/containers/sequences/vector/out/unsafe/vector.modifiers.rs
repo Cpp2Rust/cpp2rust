@@ -307,7 +307,7 @@ impl p5_erase_range_counts_Element {
 }
 impl CopyAssignable for p5_erase_range_counts_Element {
     unsafe fn copy_assign(
-        this: LvalueRef<p5_erase_range_counts_Element>,
+        this: LvalueRef<Self>,
         other: LvalueRef<Const<p5_erase_range_counts_Element>>,
     ) -> LvalueRef<p5_erase_range_counts_Element> {
         let this = (this.as_ptr() as *mut p5_erase_range_counts_Element);

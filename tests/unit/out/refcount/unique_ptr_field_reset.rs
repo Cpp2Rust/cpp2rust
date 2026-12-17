@@ -29,7 +29,7 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub fn set(this: LvalueRef<Holder>, mut p: Ptr<Data>) {
+    pub fn set(this: LvalueRef<Self>, mut p: Ptr<Data>) {
         let this = this.as_pointer();
         field_ptr!(this, data).write(p.to_owned_opt());
     }

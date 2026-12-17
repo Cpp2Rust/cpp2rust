@@ -135,7 +135,7 @@ pub struct Custom {
 }
 impl Custom {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Custom>>,
+        this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<Custom>>,
     ) -> Result {
         let this = (this.as_ptr() as *const Custom);
@@ -153,22 +153,19 @@ pub struct Mixed {
     pub v: i32,
 }
 impl Mixed {
-    pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Mixed>>,
-        o: LvalueRef<Const<Mixed>>,
-    ) -> Result {
+    pub unsafe fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> Result {
         let this = (this.as_ptr() as *const Mixed);
         let o = (o.as_ptr() as *const Mixed);
         return Result {
             r: (((*this).v) - ((*o).v)),
         };
     }
-    pub unsafe fn operator_lt(this: LvalueRef<Const<Mixed>>, o: LvalueRef<Const<Mixed>>) -> i32 {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> i32 {
         let this = (this.as_ptr() as *const Mixed);
         let o = (o.as_ptr() as *const Mixed);
         return if (((*this).v) < ((*o).v)) { 8 } else { 0 };
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Mixed>>, o: LvalueRef<Const<Mixed>>) -> i32 {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> i32 {
         let this = (this.as_ptr() as *const Mixed);
         let o = (o.as_ptr() as *const Mixed);
         return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
@@ -208,7 +205,7 @@ impl MyBool {
     pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
         (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn to_bool(this: LvalueRef<Const<MyBool>>) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const MyBool);
         return (*this).value;
     }
@@ -326,7 +323,7 @@ impl RefBool {
     pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
         (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn to_bool(this: LvalueRef<Const<RefBool>>) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const RefBool);
         return (*this).value;
     }
@@ -380,7 +377,7 @@ pub struct RefInt {
 }
 impl RefInt {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<RefInt>>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<RefInt>>,
     ) -> LvalueRef<RefBool> {
         let this = (this.as_ptr() as *const RefInt);

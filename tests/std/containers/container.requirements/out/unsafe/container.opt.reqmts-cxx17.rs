@@ -57,7 +57,7 @@ pub struct ordering_Key {
 }
 impl ordering_Key {
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<ordering_Key>>,
+        this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<ordering_Key>>,
     ) -> bool {
         let this = (this.as_ptr() as *const ordering_Key);

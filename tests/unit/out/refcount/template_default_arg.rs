@@ -87,7 +87,7 @@ impl S_NoDefault_ {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
-    pub fn get(this: LvalueRef<Const<S_NoDefault_>>, mut t: NoDefault) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) + t.v);
     }

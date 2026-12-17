@@ -15,11 +15,11 @@ pub struct S {
     pub n: i32,
 }
 impl S {
-    pub fn twice(this: LvalueRef<Const<S>>) -> i32 {
+    pub fn twice(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.n) * 2);
     }
-    pub fn modify_copy(this: LvalueRef<S>) -> i32 {
+    pub fn modify_copy(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {
@@ -35,7 +35,7 @@ impl S {
         let mut r: i32 = ({ (*f.borrow()).call() }).clone();
         return ((r * 100) + this.with(|__s| __s.n));
     }
-    pub fn snapshot(this: LvalueRef<S>) -> i32 {
+    pub fn snapshot(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {
@@ -48,7 +48,7 @@ impl S {
         field!(this, n).write(99);
         return ({ (*f.borrow()).call() }).clone();
     }
-    pub fn mixed(this: LvalueRef<S>, k: i32) -> i32 {
+    pub fn mixed(this: LvalueRef<Self>, k: i32) -> i32 {
         let this = this.as_pointer();
         let k: Value<i32> = Rc::new(RefCell::new(k));
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(

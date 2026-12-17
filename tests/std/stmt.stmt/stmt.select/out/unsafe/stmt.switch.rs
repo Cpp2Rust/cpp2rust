@@ -42,7 +42,7 @@ impl LifetimeTracked {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
-    pub unsafe fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+    pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const LifetimeTracked);
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
@@ -69,9 +69,7 @@ pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,
 }
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    pub unsafe fn to_i32(
-        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
-    ) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this =
             (this.as_ptr() as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
         return (*this).value;

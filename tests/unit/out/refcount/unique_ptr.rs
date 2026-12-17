@@ -19,7 +19,7 @@ pub struct SafePointer {
     pub ptr: Option<Value<i32>>,
 }
 impl SafePointer {
-    pub fn inc(this: LvalueRef<SafePointer>) {
+    pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         this.with(|__s| __s.ptr.clone())
             .as_pointer()
@@ -42,7 +42,7 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub fn inc(this: LvalueRef<Pair>, mut k: i32) {
+    pub fn inc(this: LvalueRef<Self>, mut k: i32) {
         let this = this.as_pointer();
         {
             field!(this, x).with_mut(|__v| *__v = *__v + k)

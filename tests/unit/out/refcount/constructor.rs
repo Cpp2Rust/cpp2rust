@@ -21,11 +21,11 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn const_method(this: LvalueRef<Const<S>>) -> i32 {
+    pub fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) * 2);
     }
-    pub fn mut_method(this: LvalueRef<S>) {
+    pub fn mut_method(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v + 1)

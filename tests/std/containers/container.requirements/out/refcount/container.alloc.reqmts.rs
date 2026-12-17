@@ -36,13 +36,13 @@ impl Alloc_int_ {
     pub fn constructor_2(this: Ptr<Self>, mut id: i32) {
         field!(this, id).write(id);
     }
-    pub fn allocate(this: LvalueRef<Alloc_int_>, mut n: usize) -> Ptr<i32> {
+    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
         (*allocations_0.with(Value::clone).borrow_mut())[(this.with(|__s| __s.id)) as usize]
             .prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(this: LvalueRef<Alloc_int_>, mut p: Ptr<i32>, mut n: usize) {
+    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();
         (*deallocations_1.with(Value::clone).borrow_mut())[(this.with(|__s| __s.id)) as usize]
             .prefix_inc();
@@ -304,19 +304,12 @@ pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     pub id: i32,
 }
 impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
-    pub fn allocate(
-        this: LvalueRef<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
-        mut n: usize,
-    ) -> Ptr<i32> {
+    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
         (*always_equal_allocations_9.with(Value::clone).borrow_mut()).prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(
-        this: LvalueRef<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
-        mut p: Ptr<i32>,
-        mut n: usize,
-    ) {
+    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();
         p.delete();
     }
@@ -396,19 +389,12 @@ thread_local!(
 #[byte_size(1)]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
-    pub fn allocate(
-        this: LvalueRef<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
-        mut n: usize,
-    ) -> Ptr<i32> {
+    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
         (*empty_allocations_12.with(Value::clone).borrow_mut()).prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(
-        this: LvalueRef<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
-        mut p: Ptr<i32>,
-        mut n: usize,
-    ) {
+    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();
         p.delete();
     }

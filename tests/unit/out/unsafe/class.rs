@@ -16,18 +16,18 @@ pub struct Pair {
     pub second: i32,
 }
 impl Pair {
-    pub unsafe fn NOP(this: LvalueRef<Pair>) {
+    pub unsafe fn NOP(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Pair);
     }
-    pub unsafe fn GetFirst(this: LvalueRef<Const<Pair>>) -> i32 {
+    pub unsafe fn GetFirst(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Pair);
         return (*this).first;
     }
-    pub unsafe fn GetSecond(this: LvalueRef<Const<Pair>>) -> i32 {
+    pub unsafe fn GetSecond(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Pair);
         return (*this).second;
     }
-    pub unsafe fn Set(this: LvalueRef<Pair>, field: LvalueRef<i32>, mut new_val: i32) -> i32 {
+    pub unsafe fn Set(this: LvalueRef<Self>, field: LvalueRef<i32>, mut new_val: i32) -> i32 {
         let this = (this.as_ptr() as *mut Pair);
         let field = (field.as_ptr() as *mut i32);
         Pair::NOP(LvalueRef::bind(this));
@@ -35,7 +35,7 @@ impl Pair {
         (*field) = new_val;
         return old_val;
     }
-    pub unsafe fn SetFirst(this: LvalueRef<Pair>, mut new_first: i32) -> i32 {
+    pub unsafe fn SetFirst(this: LvalueRef<Self>, mut new_first: i32) -> i32 {
         let this = (this.as_ptr() as *mut Pair);
         return ((Pair::GetFirst(LvalueRef::bind((this).cast_const())))
             + ({
@@ -43,7 +43,7 @@ impl Pair {
                 Pair::Set(LvalueRef::bind(this), LvalueRef::bind(_field), new_first)
             }));
     }
-    pub unsafe fn SetSecond(this: LvalueRef<Pair>, mut new_second: i32) -> i32 {
+    pub unsafe fn SetSecond(this: LvalueRef<Self>, mut new_second: i32) -> i32 {
         let this = (this.as_ptr() as *mut Pair);
         return ((Pair::GetSecond(LvalueRef::bind((this).cast_const())))
             + ({
@@ -61,7 +61,7 @@ pub struct Route {
     pub cost: f64,
 }
 impl Route {
-    pub unsafe fn SetCost(this: LvalueRef<Route>, mut new_cost: f64) -> f64 {
+    pub unsafe fn SetCost(this: LvalueRef<Self>, mut new_cost: f64) -> f64 {
         let this = (this.as_ptr() as *mut Route);
         let mut old_cost: f64 = (*this).cost;
         (*this).cost = new_cost;
@@ -77,15 +77,12 @@ pub struct Counter {
     pub calls: i32,
 }
 impl Counter {
-    pub unsafe fn Get(this: LvalueRef<Const<Counter>>) -> i32 {
+    pub unsafe fn Get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Counter);
         (*(&raw const (*this).calls).cast_mut()).prefix_inc();
         return (*this).v;
     }
-    pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Counter>>,
-        o: LvalueRef<Const<Counter>>,
-    ) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Counter>>) -> bool {
         let this = (this.as_ptr() as *const Counter);
         let o = (o.as_ptr() as *const Counter);
         (*(&raw const (*this).calls).cast_mut()).prefix_inc();
@@ -106,12 +103,12 @@ pub struct Tally {
     pub calls: i32,
 }
 impl Tally {
-    pub unsafe fn SameNameBetweenConstAndNonConst_1(this: LvalueRef<Tally>) -> i32 {
+    pub unsafe fn SameNameBetweenConstAndNonConst_1(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Tally);
         (*this).calls += 1;
         return 1;
     }
-    pub unsafe fn SameNameBetweenConstAndNonConst_2(this: LvalueRef<Const<Tally>>) -> i32 {
+    pub unsafe fn SameNameBetweenConstAndNonConst_2(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const Tally);
         (*(&raw const (*this).calls).cast_mut()) += 10;
         return 2;

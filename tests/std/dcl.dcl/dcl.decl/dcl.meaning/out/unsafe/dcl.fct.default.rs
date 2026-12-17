@@ -61,10 +61,7 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
 impl p9_static_member_hides_namespace_variable_HasStaticStep {
-    pub unsafe fn advance(
-        this: LvalueRef<p9_static_member_hides_namespace_variable_HasStaticStep>,
-        mut amount: i32,
-    ) -> i32 {
+    pub unsafe fn advance(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = (this.as_ptr() as *mut p9_static_member_hides_namespace_variable_HasStaticStep);
         (*this).total += amount;
         return (*this).total;
@@ -143,10 +140,7 @@ impl p9_evaluated_each_time_called_Account {
     unsafe fn twice(mut value: i32) -> i32 {
         return ((2) * (value));
     }
-    pub unsafe fn deposit(
-        this: LvalueRef<p9_evaluated_each_time_called_Account>,
-        mut amount: i32,
-    ) -> i32 {
+    pub unsafe fn deposit(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = (this.as_ptr() as *mut p9_evaluated_each_time_called_Account);
         (*this).balance += amount;
         return (*this).balance;

@@ -32,7 +32,7 @@ pub struct X2 {
     pub v: *mut X1,
 }
 impl X2 {
-    pub unsafe fn get(this: LvalueRef<X2>) -> LvalueRef<X1> {
+    pub unsafe fn get(this: LvalueRef<Self>) -> LvalueRef<X1> {
         let this = (this.as_ptr() as *mut X2);
         return LvalueRef::bind((*this).v);
     }
@@ -45,7 +45,7 @@ pub struct X3 {
     pub v: *mut X2,
 }
 impl X3 {
-    pub unsafe fn get(this: LvalueRef<X3>) -> *mut X2 {
+    pub unsafe fn get(this: LvalueRef<Self>) -> *mut X2 {
         let this = (this.as_ptr() as *mut X3);
         return (*this).v;
     }
@@ -58,7 +58,7 @@ pub struct X4 {
     pub v: X3,
 }
 impl X4 {
-    pub unsafe fn get(this: LvalueRef<X4>) -> LvalueRef<X3> {
+    pub unsafe fn get(this: LvalueRef<Self>) -> LvalueRef<X3> {
         let this = (this.as_ptr() as *mut X4);
         return LvalueRef::bind(&mut (*this).v);
     }

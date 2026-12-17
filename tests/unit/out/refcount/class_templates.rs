@@ -19,24 +19,24 @@ pub struct MyContainer_int_ {
     vec_: CxxVector<i32>,
 }
 impl MyContainer_int_ {
-    pub fn empty(this: LvalueRef<Const<MyContainer_int_>>) -> bool {
+    pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn size(this: LvalueRef<Const<MyContainer_int_>>) -> usize {
+    pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_pointer();
         return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn back_4(this: LvalueRef<MyContainer_int_>) -> LvalueRef<i32> {
+    pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
     }
-    pub fn pop_back(this: LvalueRef<MyContainer_int_>) {
+    pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
-    pub fn push_back(this: LvalueRef<MyContainer_int_>, item: LvalueRef<Const<i32>>) {
+    pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<i32>>) {
         let this = this.as_pointer();
         let item = item.as_pointer();
         CxxVector::push_back(
@@ -61,24 +61,24 @@ pub struct MyContainer_char_ {
     vec_: CxxVector<i8>,
 }
 impl MyContainer_char_ {
-    pub fn empty(this: LvalueRef<Const<MyContainer_char_>>) -> bool {
+    pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn size(this: LvalueRef<Const<MyContainer_char_>>) -> usize {
+    pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_pointer();
         return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn back_4(this: LvalueRef<MyContainer_char_>) -> LvalueRef<i8> {
+    pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i8> {
         let this = this.as_pointer();
         return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
     }
-    pub fn pop_back(this: LvalueRef<MyContainer_char_>) {
+    pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
-    pub fn push_back(this: LvalueRef<MyContainer_char_>, item: LvalueRef<Const<i8>>) {
+    pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<i8>>) {
         let this = this.as_pointer();
         let item = item.as_pointer();
         CxxVector::push_back(
@@ -103,24 +103,24 @@ pub struct MyContainer_float_ {
     vec_: CxxVector<f32>,
 }
 impl MyContainer_float_ {
-    pub fn empty(this: LvalueRef<Const<MyContainer_float_>>) -> bool {
+    pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn size(this: LvalueRef<Const<MyContainer_float_>>) -> usize {
+    pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_pointer();
         return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn back_4(this: LvalueRef<MyContainer_float_>) -> LvalueRef<f32> {
+    pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<f32> {
         let this = this.as_pointer();
         return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
     }
-    pub fn pop_back(this: LvalueRef<MyContainer_float_>) {
+    pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
-    pub fn push_back(this: LvalueRef<MyContainer_float_>, item: LvalueRef<Const<f32>>) {
+    pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<f32>>) {
         let this = this.as_pointer();
         let item = item.as_pointer();
         CxxVector::push_back(
@@ -144,7 +144,7 @@ impl Boxed_short_ {
     pub fn twice(mut v: i16) -> i16 {
         return (((v as i32) + (v as i32)) as i16);
     }
-    pub fn plus(this: LvalueRef<Const<Boxed_short_>>, mut other: i16) -> i16 {
+    pub fn plus(this: LvalueRef<Const<Self>>, mut other: i16) -> i16 {
         let this = this.as_pointer();
         return (((this.with(|__s| __s.value) as i32) + (other as i32)) as i16);
     }
@@ -161,7 +161,7 @@ impl Boxed_int_ {
     pub fn twice(mut v: i32) -> i32 {
         return (v + v);
     }
-    pub fn plus(this: LvalueRef<Const<Boxed_int_>>, mut other: i32) -> i32 {
+    pub fn plus(this: LvalueRef<Const<Self>>, mut other: i32) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.value) + other);
     }
@@ -178,7 +178,7 @@ impl Boxed_long_ {
     pub fn twice(mut v: i64) -> i64 {
         return (v + v);
     }
-    pub fn plus(this: LvalueRef<Const<Boxed_long_>>, mut other: i64) -> i64 {
+    pub fn plus(this: LvalueRef<Const<Self>>, mut other: i64) -> i64 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.value) + other);
     }
@@ -194,7 +194,7 @@ pub struct Outer_int__Inner_int_ {
     pub u: i32,
 }
 impl Outer_int__Inner_int_ {
-    pub fn sum(this: LvalueRef<Const<Outer_int__Inner_int_>>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
     }
@@ -208,7 +208,7 @@ pub struct Outer_int_ {
     pub v: i32,
 }
 impl Outer_int_ {
-    pub fn with(this: LvalueRef<Const<Outer_int_>>, mut n: i32) -> Outer_int__Inner_int_ {
+    pub fn with(this: LvalueRef<Const<Self>>, mut n: i32) -> Outer_int__Inner_int_ {
         let this = this.as_pointer();
         return Outer_int__Inner_int_ {
             t: this.with(|__s| __s.v),
@@ -227,7 +227,7 @@ pub struct Outer_long__Inner_int_ {
     pub u: i32,
 }
 impl Outer_long__Inner_int_ {
-    pub fn sum(this: LvalueRef<Const<Outer_long__Inner_int_>>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
     }
@@ -243,7 +243,7 @@ pub struct Outer_long__Inner_char_ {
     pub u: i8,
 }
 impl Outer_long__Inner_char_ {
-    pub fn sum(this: LvalueRef<Const<Outer_long__Inner_char_>>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
     }
@@ -257,7 +257,7 @@ pub struct Outer_long_ {
     pub v: i64,
 }
 impl Outer_long_ {
-    pub fn with(this: LvalueRef<Const<Outer_long_>>, mut n: i32) -> Outer_long__Inner_int_ {
+    pub fn with(this: LvalueRef<Const<Self>>, mut n: i32) -> Outer_long__Inner_int_ {
         let this = this.as_pointer();
         return Outer_long__Inner_int_ {
             t: this.with(|__s| __s.v),

@@ -1391,7 +1391,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub fn get_1_0(this: LvalueRef<IndexedBinding>) -> LvalueRef<u32> {
+    pub fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
         let this = this.as_pointer();
         return LvalueRef::bind(selected_values_34.with(|v| v.decay()).offset(
             ({

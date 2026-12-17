@@ -57,15 +57,15 @@ pub struct Outer {
     pub buf: Box<[i32]>,
 }
 impl Outer {
-    pub fn next(this: LvalueRef<Outer>) -> i32 {
+    pub fn next(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return (array_elem!(this, buf, field!(this, x).with_mut(|__v| __v.postfix_inc())).read());
     }
-    pub fn sum(this: LvalueRef<Const<Outer>>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
     }
-    pub fn push(this: LvalueRef<Outer>, mut k: i32) {
+    pub fn push(this: LvalueRef<Self>, mut k: i32) {
         let this = this.as_pointer();
         CxxVector::push_back_rvalue(
             (field_ptr!(this, v)).bind_lvalue(),

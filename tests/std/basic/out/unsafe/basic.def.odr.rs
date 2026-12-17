@@ -74,7 +74,7 @@ impl LifetimeTracked {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)).prefix_inc();
     }
-    pub unsafe fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+    pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const LifetimeTracked);
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)).prefix_inc();
@@ -401,9 +401,7 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub n: i32,
 }
 impl p7_member_access_captures_this_HasMemberUsedInLambda {
-    pub unsafe fn makeLambda(
-        this: LvalueRef<p7_member_access_captures_this_HasMemberUsedInLambda>,
-    ) -> FnPtr<fn() -> i32> {
+    pub unsafe fn makeLambda(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
         let this = (this.as_ptr() as *mut p7_member_access_captures_this_HasMemberUsedInLambda);
         return lambda!(
             {
@@ -447,9 +445,7 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    pub unsafe fn sizer(
-        this: LvalueRef<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
-    ) -> FnPtr<fn() -> usize> {
+    pub unsafe fn sizer(this: LvalueRef<Self>) -> FnPtr<fn() -> usize> {
         let this =
             (this.as_ptr() as *mut p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda);
         return FnPtr::<fn() -> usize>::new(|| -> usize {

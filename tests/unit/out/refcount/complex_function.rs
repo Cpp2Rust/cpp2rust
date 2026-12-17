@@ -34,7 +34,7 @@ pub struct X2 {
     pub v: Ptr<X1>,
 }
 impl X2 {
-    pub fn get(this: LvalueRef<X2>) -> LvalueRef<X1> {
+    pub fn get(this: LvalueRef<Self>) -> LvalueRef<X1> {
         let this = this.as_pointer();
         return LvalueRef::bind((this.with(|__s| __s.v.clone())).clone());
     }
@@ -49,7 +49,7 @@ pub struct X3 {
     pub v: Ptr<X2>,
 }
 impl X3 {
-    pub fn get(this: LvalueRef<X3>) -> Ptr<X2> {
+    pub fn get(this: LvalueRef<Self>) -> Ptr<X2> {
         let this = this.as_pointer();
         return this.with(|__s| __s.v.clone());
     }
@@ -64,7 +64,7 @@ pub struct X4 {
     pub v: X3,
 }
 impl X4 {
-    pub fn get(this: LvalueRef<X4>) -> LvalueRef<X3> {
+    pub fn get(this: LvalueRef<Self>) -> LvalueRef<X3> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, v));
     }

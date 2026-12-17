@@ -15,7 +15,7 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub fn foo(this: LvalueRef<Item>, mut other: Ptr<Item>) {
+    pub fn foo(this: LvalueRef<Self>, mut other: Ptr<Item>) {
         let this = this.as_pointer();
         field!(other, value).write(10);
     }

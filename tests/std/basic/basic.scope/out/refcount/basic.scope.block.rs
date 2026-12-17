@@ -56,7 +56,7 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+    pub fn use_(this: LvalueRef<Const<Self>>) {
         let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
@@ -90,9 +90,7 @@ pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     pub value: i32,
 }
 impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    pub fn to_bool(
-        this: LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
-    ) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (this.with(|__s| __s.value) != 0);
     }

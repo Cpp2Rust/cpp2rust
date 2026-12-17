@@ -50,7 +50,7 @@ pub struct Holder {
     pub ys: CxxVector<i32>,
 }
 impl Holder {
-    pub unsafe fn extract(this: RvalueRef<Holder>, __return: *mut Holder) {
+    pub unsafe fn extract(this: RvalueRef<Self>, __return: *mut Holder) {
         let this = (this.as_ptr() as *mut Holder);
         {
             MoveConstructible::move_constructor(

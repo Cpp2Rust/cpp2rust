@@ -91,7 +91,7 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<LifetimeTracked>>) {
+    pub fn use_(this: LvalueRef<Const<Self>>) {
         let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
@@ -464,9 +464,7 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub n: i32,
 }
 impl p7_member_access_captures_this_HasMemberUsedInLambda {
-    pub fn makeLambda(
-        this: LvalueRef<p7_member_access_captures_this_HasMemberUsedInLambda>,
-    ) -> FnPtr<fn() -> i32> {
+    pub fn makeLambda(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
         let this = this.as_pointer();
         return lambda!(
             {
@@ -516,9 +514,7 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    pub fn sizer(
-        this: LvalueRef<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
-    ) -> FnPtr<fn() -> usize> {
+    pub fn sizer(this: LvalueRef<Self>) -> FnPtr<fn() -> usize> {
         let this = this.as_pointer();
         return FnPtr::<fn() -> usize>::new(|| -> usize {
             {

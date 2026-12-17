@@ -43,10 +43,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub unsafe fn call(
-        this: LvalueRef<Holder__lambda_at_lambda_as_field_cpp_39_12__>,
-        mut x: i32,
-    ) -> i32 {
+    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_39_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
@@ -61,10 +58,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub unsafe fn call(
-        this: LvalueRef<Holder__lambda_at_lambda_as_field_cpp_51_12__>,
-        mut x: i32,
-    ) -> i32 {
+    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_51_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);

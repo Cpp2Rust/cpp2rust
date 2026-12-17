@@ -28,9 +28,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
         field!(this, value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn to_bool(
-        this: LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
-    ) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (this.with(|__s| __s.value) != 0);
     }
@@ -87,9 +85,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
         field!(this, value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn to_bool(
-        this: LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-    ) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (this.with(|__s| __s.value) != 0);
     }

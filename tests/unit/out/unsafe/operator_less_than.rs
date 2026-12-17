@@ -16,7 +16,7 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub unsafe fn operator_lt(this: LvalueRef<Pair>, other: LvalueRef<Const<Pair>>) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Self>, other: LvalueRef<Const<Pair>>) -> bool {
         let this = (this.as_ptr() as *mut Pair);
         let other = (other.as_ptr() as *const Pair);
         return (((*this).x) < ((*other).x))

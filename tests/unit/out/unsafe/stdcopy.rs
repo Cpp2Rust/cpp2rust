@@ -38,7 +38,7 @@ pub struct Tally {
 }
 impl Tally {
     pub unsafe fn operator_assign_1(
-        this: LvalueRef<Tally>,
+        this: LvalueRef<Self>,
         c: LvalueRef<Counter>,
     ) -> LvalueRef<Tally> {
         let this = (this.as_ptr() as *mut Tally);
@@ -48,7 +48,7 @@ impl Tally {
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_assign_2(
-        this: LvalueRef<Tally>,
+        this: LvalueRef<Self>,
         c: LvalueRef<Const<Counter>>,
     ) -> LvalueRef<Tally> {
         let this = (this.as_ptr() as *mut Tally);

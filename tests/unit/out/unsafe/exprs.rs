@@ -23,11 +23,11 @@ pub struct Y {
     pub p: *mut X,
 }
 impl Y {
-    pub unsafe fn foo(this: LvalueRef<Y>) -> LvalueRef<X> {
+    pub unsafe fn foo(this: LvalueRef<Self>) -> LvalueRef<X> {
         let this = (this.as_ptr() as *mut Y);
         return LvalueRef::bind(&mut (*this).x);
     }
-    pub unsafe fn ptr(this: LvalueRef<Y>) -> *mut X {
+    pub unsafe fn ptr(this: LvalueRef<Self>) -> *mut X {
         let this = (this.as_ptr() as *mut Y);
         return (&mut (*this).x as *mut X);
     }

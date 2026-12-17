@@ -29,7 +29,7 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub fn to_i64(this: LvalueRef<Const<Reading>>) -> i64 {
+    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }

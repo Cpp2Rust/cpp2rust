@@ -17,7 +17,7 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub fn operator_lt(this: LvalueRef<Pair>, other: LvalueRef<Const<Pair>>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Self>, other: LvalueRef<Const<Pair>>) -> bool {
         let this = this.as_pointer();
         let other = other.as_pointer();
         return ({ this.with(|__s| __s.x) } < { other.with(|__s| __s.x) })

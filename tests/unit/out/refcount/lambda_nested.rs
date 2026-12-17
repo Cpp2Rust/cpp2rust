@@ -15,7 +15,7 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn nested_this(this: LvalueRef<S>) -> i32 {
+    pub fn nested_this(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         let outer: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
             {

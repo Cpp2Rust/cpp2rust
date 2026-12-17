@@ -28,7 +28,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn operator_assign_1(
-        this: LvalueRef<Holder>,
+        this: LvalueRef<Self>,
         o: RvalueRef<Pair>,
     ) -> LvalueRef<Holder> {
         let this = (this.as_ptr() as *mut Holder);

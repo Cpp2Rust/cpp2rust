@@ -104,7 +104,7 @@ pub unsafe fn test_29() {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tally_31 {}
 impl Tally_31 {
-    pub unsafe fn add(this: LvalueRef<Tally_31>, mut amount: i32) -> i32 {
+    pub unsafe fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = (this.as_ptr() as *mut Tally_31);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_32)) += amount;
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut total_32));
@@ -340,7 +340,7 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tally_67 {}
 impl Tally_67 {
-    pub unsafe fn add(this: LvalueRef<Tally_67>, mut amount: i32) -> i32 {
+    pub unsafe fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = (this.as_ptr() as *mut Tally_67);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_68)) += ((amount) * (2));
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut total_68));

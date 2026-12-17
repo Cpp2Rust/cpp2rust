@@ -16,7 +16,7 @@ pub struct S_int_ {
     pub x: i32,
 }
 impl S_int_ {
-    pub unsafe fn set(this: LvalueRef<S_int_>, mut v: i32) {
+    pub unsafe fn set(this: LvalueRef<Self>, mut v: i32) {
         let this = (this.as_ptr() as *mut S_int_);
         (*this).x = v;
     }
@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S_int_ {
-    pub unsafe fn get(this: LvalueRef<S_int_>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut S_int_);
         return (*this).x;
     }

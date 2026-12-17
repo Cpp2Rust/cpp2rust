@@ -24,7 +24,7 @@ pub struct Graph {
     pub adj: *mut *mut GraphNode,
 }
 impl Graph {
-    pub unsafe fn push(this: LvalueRef<Const<Graph>>, mut src: u32, mut dst: u32) {
+    pub unsafe fn push(this: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
         let this = (this.as_ptr() as *const Graph);
         (*(*this).adj.offset((src) as isize)) = (Box::leak(Box::new(GraphNode {
             dst: dst,

@@ -17,7 +17,7 @@ pub struct S {
 }
 impl S {
     pub fn operator_cmp(
-        this: LvalueRef<Const<S>>,
+        this: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<S>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
@@ -30,7 +30,7 @@ impl S {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: LvalueRef<Const<S>>, o: LvalueRef<Const<S>>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });

@@ -30,7 +30,7 @@ pub struct Flag {
     pub v: i32,
 }
 impl Flag {
-    pub unsafe fn to_bool(this: LvalueRef<Const<Flag>>) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const Flag);
         return (((*this).v) != (0));
     }
@@ -59,7 +59,7 @@ pub struct P {
     pub v: i32,
 }
 impl P {
-    pub unsafe fn get(this: LvalueRef<Const<P>>) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const P);
         return (*this).v;
     }

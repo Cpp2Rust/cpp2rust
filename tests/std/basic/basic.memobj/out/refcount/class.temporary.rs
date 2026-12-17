@@ -39,11 +39,11 @@ impl Tracked {
         field!(this, id).write(id);
         (*constructions_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn get(this: LvalueRef<Const<Tracked>>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_pointer();
         return this.with(|__s| __s.id);
     }
-    pub fn bump(this: LvalueRef<Tracked>) -> i32 {
+    pub fn bump(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return field!(this, id).with_mut(|__v| __v.prefix_inc().clone());
     }
@@ -88,7 +88,7 @@ pub struct Source {
     pub id: i32,
 }
 impl Source {
-    pub fn to_Tracked(this: LvalueRef<Const<Source>>, __return: Ptr<Tracked>) {
+    pub fn to_Tracked(this: LvalueRef<Const<Self>>, __return: Ptr<Tracked>) {
         let this = this.as_pointer();
         Tracked::constructor_1(__return.clone(), this.with(|__s| __s.id));
         return;
@@ -570,7 +570,7 @@ impl p4_pointer_into_argument_temporary_Text {
             }
         };
     }
-    pub fn data(this: LvalueRef<Const<p4_pointer_into_argument_temporary_Text>>) -> Ptr<i8> {
+    pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.as_pointer();
         return CxxVector::data_const((field_ptr!(this, chars)).bind_lvalue_const());
     }
@@ -645,7 +645,7 @@ impl p4_pointer_into_conditional_temporary_Text {
     pub fn constructor_1(this: Ptr<Self>, mut first: i8) {
         field!(this, chars).write(Box::<[_]>::from([first, 0_i8]));
     }
-    pub fn data(this: LvalueRef<Const<p4_pointer_into_conditional_temporary_Text>>) -> Ptr<i8> {
+    pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.as_pointer();
         return array_field_ptr!(this, chars);
     }
@@ -1340,10 +1340,7 @@ pub fn test_52(mut flag: bool) {
 #[byte_size(1)]
 pub struct p4_member_function_and_pointer_arguments_Receiver {}
 impl p4_member_function_and_pointer_arguments_Receiver {
-    pub fn id_of(
-        this: LvalueRef<Const<p4_member_function_and_pointer_arguments_Receiver>>,
-        tracked: LvalueRef<Const<Tracked>>,
-    ) -> i32 {
+    pub fn id_of(this: LvalueRef<Const<Self>>, tracked: LvalueRef<Const<Tracked>>) -> i32 {
         let this = this.as_pointer();
         let tracked = tracked.as_pointer();
         return tracked.with(|__s| __s.id);
@@ -1597,7 +1594,7 @@ pub struct p4_contextual_conversion_Truthy {
     pub tracked: Tracked,
 }
 impl p4_contextual_conversion_Truthy {
-    pub fn to_bool(this: LvalueRef<Const<p4_contextual_conversion_Truthy>>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_pointer();
         return (({ count_4() }) == 0);
     }
@@ -2276,9 +2273,7 @@ pub struct p7_range_initializer_Holder {
     pub values: Box<[i32]>,
 }
 impl p7_range_initializer_Holder {
-    pub fn self_(
-        this: LvalueRef<Const<p7_range_initializer_Holder>>,
-    ) -> LvalueRef<Const<p7_range_initializer_Holder>> {
+    pub fn self_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<p7_range_initializer_Holder>> {
         let this = this.as_pointer();
         return LvalueRef::bind((this).clone());
     }

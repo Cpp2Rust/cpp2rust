@@ -28,31 +28,31 @@ impl Chain {
         field!(this, v).write((o.with(|__s| __s.v) + 1));
         field!(o, v).write(0);
     }
-    pub fn add_4(this: LvalueRef<Chain>, mut n: i32) -> LvalueRef<Chain> {
+    pub fn add_4(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Chain> {
         let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v + n)
         };
         return LvalueRef::bind((this).clone());
     }
-    pub fn add_5(this: RvalueRef<Chain>, mut n: i32) -> RvalueRef<Chain> {
+    pub fn add_5(this: RvalueRef<Self>, mut n: i32) -> RvalueRef<Chain> {
         let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v + n)
         };
         return RvalueRef::bind((this).clone());
     }
-    pub fn take(this: RvalueRef<Chain>, __return: Ptr<Chain>) {
+    pub fn take(this: RvalueRef<Self>, __return: Ptr<Chain>) {
         let this = this.as_pointer();
         Chain::constructor_3(__return.clone(), RvalueRef::bind((this).clone()));
         return;
     }
-    pub fn copy(this: LvalueRef<Const<Chain>>, __return: Ptr<Chain>) {
+    pub fn copy(this: LvalueRef<Const<Self>>, __return: Ptr<Chain>) {
         let this = this.as_pointer();
         Chain::constructor_2(__return.clone(), LvalueRef::bind((this).clone()));
         return;
     }
-    pub fn self_(this: RvalueRef<Chain>) -> RvalueRef<Chain> {
+    pub fn self_(this: RvalueRef<Self>) -> RvalueRef<Chain> {
         let this = this.as_pointer();
         return RvalueRef::bind((this).clone());
     }

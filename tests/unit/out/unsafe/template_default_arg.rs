@@ -84,7 +84,7 @@ impl S_NoDefault_ {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-    pub unsafe fn get(this: LvalueRef<Const<S_NoDefault_>>, mut t: NoDefault) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
         let this = (this.as_ptr() as *const S_NoDefault_);
         return (((*this).v) + (t.v));
     }

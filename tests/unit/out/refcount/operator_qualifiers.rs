@@ -15,39 +15,39 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_add_1(this: LvalueRef<S>, mut a: i32) -> i32 {
+    pub fn operator_add_1(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) + a);
     }
-    pub fn operator_add_2(this: LvalueRef<Const<S>>, mut a: i32) -> i32 {
+    pub fn operator_add_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) + a) + 1);
     }
-    pub fn operator_add_3(this: LvalueRef<Volatile<S>>, mut a: i32) -> i32 {
+    pub fn operator_add_3(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) + a) + 2);
     }
-    pub fn operator_sub_4(this: LvalueRef<S>, mut a: i32) -> i32 {
+    pub fn operator_sub_4(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) - a);
     }
-    pub fn operator_sub_5(this: RvalueRef<S>, mut a: i32) -> i32 {
+    pub fn operator_sub_5(this: RvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) - a) - 1);
     }
-    pub fn operator_mul_6(this: LvalueRef<Const<S>>, mut a: i32) -> i32 {
+    pub fn operator_mul_6(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) * a);
     }
-    pub fn operator_mul_7(this: RvalueRef<Const<S>>, mut a: i32) -> i32 {
+    pub fn operator_mul_7(this: RvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) * a) * 2);
     }
-    pub fn operator_index_8(this: LvalueRef<S>, mut i: i32) -> i32 {
+    pub fn operator_index_8(this: LvalueRef<Self>, mut i: i32) -> i32 {
         let this = this.as_pointer();
         return (this.with(|__s| __s.v) + i);
     }
-    pub fn operator_index_9(this: LvalueRef<Const<S>>, mut i: i32) -> i32 {
+    pub fn operator_index_9(this: LvalueRef<Const<Self>>, mut i: i32) -> i32 {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) + i) + 100);
     }

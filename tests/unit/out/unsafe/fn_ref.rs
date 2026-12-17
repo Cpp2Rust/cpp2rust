@@ -30,7 +30,7 @@ pub struct Holder {
     pub f: Option<unsafe fn(i32) -> i32>,
 }
 impl Holder {
-    pub unsafe fn run(this: LvalueRef<Const<Holder>>, mut x: i32) -> i32 {
+    pub unsafe fn run(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const Holder);
         return ((*this).f).unwrap()(x);
     }

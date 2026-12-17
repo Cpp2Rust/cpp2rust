@@ -192,7 +192,7 @@ impl Counted {
     }
 }
 impl CopyAssignable for Counted {
-    fn copy_assign(this: LvalueRef<Counted>, o: LvalueRef<Const<Counted>>) -> LvalueRef<Counted> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Counted>>) -> LvalueRef<Counted> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
@@ -201,7 +201,7 @@ impl CopyAssignable for Counted {
     }
 }
 impl MoveAssignable for Counted {
-    fn move_assign(this: LvalueRef<Counted>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
