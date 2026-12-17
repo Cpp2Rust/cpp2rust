@@ -165,10 +165,10 @@ where
     K: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
     V: CopyConstructible + ZeroInitialization + ByteRepr,
 {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         let map = Self::copied(src.as_pointer());
-        this.as_pointer().write(map);
-        this
+        this.write(map);
+        LvalueRef::bind(this)
     }
 }
 
@@ -503,12 +503,12 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
     CopyAssignableUnsafe for MapUnsafe<K, (K, V)>
 {
     unsafe fn copy_assign(
-        this: LvalueRefUnsafe<Self>,
+        this: *mut Self,
         src: LvalueRefUnsafe<Const<Self>>,
     ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
-        unsafe { *this.as_ptr() = (*src).copied() };
-        this
+        unsafe { *this = (*src).copied() };
+        LvalueRefUnsafe::bind(this)
     }
 }
 

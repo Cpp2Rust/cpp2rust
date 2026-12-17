@@ -154,7 +154,7 @@ fn f8<T1: CppInputIterator<T2> + ZeroInitialization, T2: LessThanComparable>(
                     .bind_lvalue_const(),
             ) {
                 CopyAssignable::copy_assign(
-                    __best.as_pointer().bind_lvalue(),
+                    __best.as_pointer(),
                     __it.as_pointer().bind_lvalue_const(),
                 );
             }

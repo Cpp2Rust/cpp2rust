@@ -78,8 +78,8 @@ impl<T: ByteRepr> NotEqualComparable for CxxAllocator<T> {
 }
 
 impl<T: ByteRepr> MoveAssignable for CxxAllocator<T> {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        this
+    fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        LvalueRef::bind(this)
     }
 }
 
@@ -181,11 +181,8 @@ impl<T: 'static> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> MoveAssignableUnsafe for CxxAllocatorUnsafe<T> {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        _: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
-        this
+    unsafe fn move_assign(this: *mut Self, _: RvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
+        LvalueRefUnsafe::bind(this)
     }
 }
 

@@ -622,9 +622,6 @@ public:
 
   std::string GetCharArrayLiteral(const clang::StringLiteral *expr);
 
-  virtual std::string
-  ConvertStringLiteralObjectPtr(clang::StringLiteral *literal);
-
   bool IsArrayInitContext() const;
 
   std::string GetEscapedUTF8CharLiteral(clang::Expr *expr) const;
@@ -1517,7 +1514,11 @@ protected:
   virtual std::string TemporaryValue(clang::Expr *init,
                                      clang::QualType bound_type);
 
-  virtual std::string TemporaryPointer(std::string_view name, bool is_static);
+  virtual std::string TemporaryPointer(std::string_view name,
+                                       clang::QualType type, bool is_static);
+
+  virtual std::string TemporaryReferencePointer(std::string pointer,
+                                                clang::QualType type);
 
   std::string
   ConvertPointer(clang::Expr *expr,

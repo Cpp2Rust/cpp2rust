@@ -56,10 +56,10 @@ impl<T> MoveAssignable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
         let value = src.as_pointer().with_mut(Option::take);
-        this.as_pointer().with_mut(|dst| *dst = value);
-        this
+        this.with_mut(|dst| *dst = value);
+        LvalueRef::bind(this)
     }
 }
 
@@ -71,13 +71,10 @@ impl<T: ?Sized> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
 }
 
 impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
         let src = src.as_ptr();
-        unsafe { *this.as_ptr() = (*src).take() };
-        this
+        unsafe { *this = (*src).take() };
+        LvalueRefUnsafe::bind(this)
     }
 }
 

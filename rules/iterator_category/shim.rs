@@ -352,21 +352,21 @@ macro_rules! iterator_copy_move {
         }
 
         impl<T: $bound> CopyAssignable for $ty {
-            fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+            fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
                 let value = src.as_pointer().with(|$src: &Self| $copy);
-                this.as_pointer().with_mut(|dst| *dst = value);
-                this
+                this.with_mut(|dst| *dst = value);
+                LvalueRef::bind(this)
             }
         }
 
         impl<T: $bound> crate::MoveAssignable for $ty {
             fn move_assign(
-                this: crate::LvalueRef<Self>,
+                this: crate::Ptr<Self>,
                 src: crate::RvalueRef<Self>,
             ) -> crate::LvalueRef<Self> {
                 let value = src.as_pointer().with(|$src: &Self| $copy);
-                this.as_pointer().with_mut(|dst| *dst = value);
-                this
+                this.with_mut(|dst| *dst = value);
+                crate::LvalueRef::bind(this)
             }
         }
 
@@ -401,23 +401,23 @@ macro_rules! iterator_copy_move_unsafe {
 
         impl<T> CopyAssignableUnsafe for $ty {
             unsafe fn copy_assign(
-                this: LvalueRefUnsafe<Self>,
+                this: *mut Self,
                 src: LvalueRefUnsafe<Const<Self>>,
             ) -> LvalueRefUnsafe<Self> {
                 let $src: &Self = unsafe { &*src.as_const_ptr() };
-                unsafe { *this.as_ptr() = $copy };
-                this
+                unsafe { *this = $copy };
+                LvalueRefUnsafe::bind(this)
             }
         }
 
         impl<T> crate::MoveAssignableUnsafe for $ty {
             unsafe fn move_assign(
-                this: crate::LvalueRefUnsafe<Self>,
+                this: *mut Self,
                 src: crate::RvalueRefUnsafe<Self>,
             ) -> crate::LvalueRefUnsafe<Self> {
                 let $src: &Self = unsafe { &*src.as_ptr() };
-                unsafe { *this.as_ptr() = $copy };
-                this
+                unsafe { *this = $copy };
+                crate::LvalueRefUnsafe::bind(this)
             }
         }
 

@@ -147,7 +147,7 @@ unsafe fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(
                     .as_ptr()
                     .bind_lvalue_const(),
             ) {
-                CopyAssignable::copy_assign(ret.bind_lvalue(), __it.bind_lvalue_const());
+                CopyAssignable::copy_assign(ret, __it.bind_lvalue_const());
             }
             PrefixIncrement::prefix_increment(__it.bind_lvalue());
         }

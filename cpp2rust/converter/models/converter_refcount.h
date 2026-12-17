@@ -438,7 +438,11 @@ private:
   std::string TemporaryValue(clang::Expr *init,
                              clang::QualType bound_type) override;
 
-  std::string TemporaryPointer(std::string_view name, bool is_static) override;
+  std::string TemporaryReferencePointer(std::string pointer,
+                                        clang::QualType type) override;
+
+  std::string TemporaryPointer(std::string_view name, clang::QualType type,
+                               bool is_static) override;
 
   void ConvertConstructedValue(clang::QualType type,
                                clang::CXXConstructExpr *ctor) override;
@@ -577,8 +581,8 @@ private:
 
   std::string ConvertSubscriptIndex(clang::Expr *idx);
 
-  std::string
-  ConvertStringLiteralObjectPtr(clang::StringLiteral *literal) override;
+  // A pointer to the first element of the string literal expr.
+  std::string ConvertStringLiteralPtr(clang::Expr *expr);
 
   // Element `idx` of pointer `base`, accessed without creating a pointer to it.
   void ConvertPointerElem(clang::Expr *base, clang::Expr *idx);

@@ -107,7 +107,7 @@ macro_rules! impl_string_literal {
 
         impl Ptr<$t> {
             #[inline]
-            pub fn from_string_literal(s: &'static [$t]) -> Ptr<Box<[$t]>> {
+            pub fn from_string_literal(s: &'static [$t]) -> Self {
                 $cache.with(|literals| {
                     let mut literals = literals.borrow_mut();
                     let weak = Rc::downgrade(literals.entry(s).or_insert_with(|| {
@@ -120,7 +120,7 @@ macro_rules! impl_string_literal {
                     }));
                     Ptr {
                         offset: 0,
-                        kind: PtrKind::StackSingle(weak),
+                        kind: PtrKind::StackArray(weak),
                     }
                 })
             }
@@ -142,7 +142,7 @@ impl Ptr<i8> {
     // Narrow string literals are emitted as byte strings (b"..."), as Rust has
     // no literal syntax for `[i8]`.
     #[inline]
-    pub fn from_string_literal(s: &'static [u8]) -> Ptr<Box<[i8]>> {
+    pub fn from_string_literal(s: &'static [u8]) -> Self {
         STRING_LITERALS_I8.with(|literals| {
             let mut literals = literals.borrow_mut();
             let weak = Rc::downgrade(literals.entry(s).or_insert_with(|| {
@@ -155,7 +155,7 @@ impl Ptr<i8> {
             }));
             Ptr {
                 offset: 0,
-                kind: PtrKind::StackSingle(weak),
+                kind: PtrKind::StackArray(weak),
             }
         })
     }
@@ -329,7 +329,7 @@ mod tests {
 
     #[test]
     fn empty_string() {
-        let p = Ptr::<u8>::from_string_literal(b"").decay();
+        let p = Ptr::<u8>::from_string_literal(b"");
         assert_eq!(p.c_str_len(), 0);
         assert!(p.to_c_bytes().is_empty());
         assert_eq!(p.with_c_os_str(|s| s.to_owned()), "");
@@ -337,14 +337,14 @@ mod tests {
 
     #[test]
     fn signed_char_strings() {
-        let p = Ptr::<i8>::from_string_literal(b"\xe9a").decay();
+        let p = Ptr::<i8>::from_string_literal(b"\xe9a");
         assert_eq!(p.read(), -23);
         assert_eq!(p.c_str_len(), 2);
         assert_eq!(p.to_c_bytes(), [-23, b'a' as i8]);
         assert_eq!(p.to_c_u8_bytes(), b"\xe9a");
         assert_eq!(p.with_c_os_str(|s| s.as_encoded_bytes().to_vec()), b"\xe9a");
         // memcmp compares bytes as unsigned char.
-        let q = Ptr::<i8>::from_string_literal(b"a").decay();
+        let q = Ptr::<i8>::from_string_literal(b"a");
         assert!(p.memcmp(&q, 1) > 0);
 
         let buf = Ptr::<i8>::alloc_c_str(b"xyz");

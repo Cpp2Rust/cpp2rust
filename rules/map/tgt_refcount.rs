@@ -119,7 +119,7 @@ fn f25<T1: ByteRepr, T2: ByteRepr>(
 where
     Map<T1, (Value<T1>, Value<T2>)>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0, a1).as_pointer()
+    MoveAssignable::move_assign(a0.as_pointer(), a1).as_pointer()
 }
 
 fn f26<

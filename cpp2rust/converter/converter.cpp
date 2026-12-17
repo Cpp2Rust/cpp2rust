@@ -321,7 +321,7 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
     if (!isRead()) {
       Temporary temporary;
       temporary.ref =
-          TemporaryPointer(std::format("({})", *inline_value), false);
+          TemporaryPointer(std::format("({})", *inline_value), type, false);
       temporary.expression = temporary.ref;
       borrows_ = outer_borrows;
       return temporary;
@@ -371,9 +371,9 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       temporary.binding = std::format("temporary!({} = {})", name, value);
     }
   }
-  temporary.ref = TemporaryPointer(name, is_static);
+  temporary.ref = TemporaryPointer(name, type, is_static);
   if (!is_static) {
-    temporary.expression = temporary.binding;
+    temporary.expression = TemporaryReferencePointer(temporary.binding, type);
     temporary.binding += ';';
   }
   borrows_ = outer_borrows;
@@ -391,9 +391,15 @@ std::string Converter::TemporaryValue(clang::Expr *init,
   return ConvertFreshRValue(init, type);
 }
 
-std::string Converter::TemporaryPointer(std::string_view name, bool is_static) {
+std::string Converter::TemporaryPointer(std::string_view name, clang::QualType,
+                                        bool is_static) {
   return is_static ? std::format("& mut *& raw mut {}", name)
                    : std::format("& mut {}", name);
+}
+
+std::string Converter::TemporaryReferencePointer(std::string pointer,
+                                                 clang::QualType) {
+  return pointer;
 }
 
 std::string Converter::ConvertLValue(clang::Expr *expr) {
@@ -1150,24 +1156,18 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
                         GetReferenceMarker(param_type->isRValueReferenceType()),
                         arg);
     }
-    std::string receiver = spelling.receiver;
-    if (method->getRefQualifier() == clang::RQ_RValue) {
-      receiver = std::format("{}::bind({})", GetReferenceMarker(true),
-                             GetReferredObjectPointer(
-                                 "this", ctx_.getLValueReferenceType(
-                                             ctx_.getCanonicalTagType(decl))));
-    }
     StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
-                       GetMethodName(method), receiver, arg),
-           "this");
+                       GetMethodName(method), spelling.receiver, arg),
+           std::format("{}::bind({})", GetReferenceMarker(false),
+                       GetReturnSlotArg(spelling.receiver)));
   }
 }
 
 std::string
 Converter::GetAssignmentTraitSignature(const RecordTrait &trait) const {
   return std::format(
-      "unsafe fn {}(this: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
-      trait.method, GetCopyOrMoveSourceType(trait));
+      "unsafe fn {}(this: *mut Self, src: {}) -> LvalueRef<Self>", trait.method,
+      GetCopyOrMoveSourceType(trait));
 }
 
 std::string Converter::GetCopyOrMoveSourceType(const RecordTrait &trait,
@@ -1452,12 +1452,6 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
-  if (TakesReferenceReceiver(decl)) {
-    auto type = decl->getFunctionObjectParameterReferenceType();
-    return std::format(
-        "this: {}<{}>", GetReferenceMarker(type->isRValueReferenceType()),
-        type.getNonReferenceType().isConstQualified() ? "Const<Self>" : "Self");
-  }
   bool is_mut = MethodNeedsMutableReceiver(decl);
   if (GetRecordTrait(decl) || IsMethodOnPtr(decl)) {
     return is_mut ? "this: *mut Self" : "this: *const Self";
@@ -2654,17 +2648,8 @@ void Converter::EmitArgList(const CallInfo &info) {
   using Kind = CallArg::Kind;
   PushParen call_args(*this);
 
-  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
-      info.expr->getDirectCallee());
   if (!ufcs_receiver_.empty()) {
-    auto receiver = std::exchange(ufcs_receiver_, std::string());
-    if (method && TakesReferenceReceiver(method)) {
-      receiver = std::format(
-          "{}::bind({})",
-          GetReferenceMarker(method->getRefQualifier() == clang::RQ_RValue),
-          receiver);
-    }
-    StrCat(receiver, token::kComma);
+    StrCat(std::exchange(ufcs_receiver_, std::string()), token::kComma);
   }
 
   if (IsReturnSlotCall(info.expr)) {
@@ -3022,11 +3007,6 @@ bool Converter::VisitSourceLocExpr(clang::SourceLocExpr *expr) {
   }
 }
 
-std::string
-Converter::ConvertStringLiteralObjectPtr(clang::StringLiteral *literal) {
-  return GetCharArrayLiteral(literal);
-}
-
 std::string Converter::GetCharArrayLiteral(const clang::StringLiteral *expr) {
   std::string out = "(&[";
   for (char c : expr->getString()) {
@@ -3059,13 +3039,11 @@ bool Converter::VisitStringLiteral(clang::StringLiteral *expr) {
       uint64_t pad = arr_size > expr->getString().size()
                          ? arr_size - expr->getString().size()
                          : 0;
-      EmitFresh(std::format("std::mem::transmute::<_, {}>(*b{})",
-                            ToString(init_type.getUnqualifiedType()),
+      EmitFresh(std::format("std::mem::transmute(*b{})",
                             GetEscapedStringLiteral(expr, pad)));
       return false;
     }
-    EmitFresh(std::format("std::mem::transmute::<_, {}>(*b{})",
-                          ToString(init_type.getUnqualifiedType()),
+    EmitFresh(std::format("std::mem::transmute(*b{})",
                           GetEscapedStringLiteral(expr, 1)));
     return false;
   }
@@ -6030,16 +6008,6 @@ void Converter::EmitFunctionPreamble(clang::FunctionDecl *decl) {
           GetReferredObjectPointer(name, GetConvertedVarType(param))));
     }
   }
-  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(decl);
-      method && TakesReferenceReceiver(method)) {
-    clang::QualType object = ctx_.getCanonicalTagType(method->getParent());
-    if (!MethodNeedsMutableReceiver(method)) {
-      object.addConst();
-    }
-    StrCat(std::format(
-        "let this = {};",
-        GetReferredObjectPointer("this", ctx_.getLValueReferenceType(object))));
-  }
   for (auto *param : DefinitionParameters(decl)) {
     auto type = param->getType();
     if (!IsReferenceToObject(type)) {
@@ -6810,6 +6778,10 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
     return ConvertFnPtrPlaceholder(arg);
   }
 
+  if (ph_ctx.declared_in_rule_as_rust_ptr && arg->getType()->isArrayType()) {
+    return ConvertElementPtr(arg);
+  }
+
   if (auto *init =
           RuleRegistry::BuildParamConversion(ctx_, expr, ph_ctx.arg_idx, arg)) {
     Buffer buf(*this);
@@ -6823,7 +6795,7 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
       literal && arg->getType()->isArrayType() &&
       !IsCodeUnitStringLiteral(literal)) {
     MarkFresh();
-    return ConvertStringLiteralObjectPtr(literal);
+    return GetCharArrayLiteral(literal);
   }
 
   if (ph_ctx.needs_materialization()) {
@@ -7445,10 +7417,7 @@ std::vector<bool> Converter::ArgsToEvaluateFirst(
 }
 
 std::string Converter::GetCvObjectAsString(clang::QualType object) {
-  auto unqualified = object.getUnqualifiedType();
-  auto spelling = unqualified->isArrayType()
-                      ? ConvertPointeeType(ctx_.getPointerType(unqualified))
-                      : GetUnboxedTypeAsString(unqualified);
+  auto spelling = GetUnboxedTypeAsString(object.getUnqualifiedType());
   if (object.isVolatileQualified()) {
     spelling = std::format("Volatile<{}>", spelling);
   }

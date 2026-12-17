@@ -259,42 +259,42 @@ impl<T: ByteRepr> ReferenceBinding for Ptr<T> {
 }
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for LvalueRef<T> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         T::copy_assign(
-            LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
+            this.with(|r| r.0.clone()),
             LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        LvalueRef::bind(this)
     }
 }
 
 impl<T: CopyAssignable + ByteRepr> MoveAssignable for LvalueRef<T> {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
         T::copy_assign(
-            LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
+            this.with(|r| r.0.clone()),
             LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        LvalueRef::bind(this)
     }
 }
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for RvalueRef<T> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         T::copy_assign(
-            LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
+            this.with(|r| r.0.clone()),
             LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        LvalueRef::bind(this)
     }
 }
 
 impl<T: CopyAssignable + ByteRepr> MoveAssignable for RvalueRef<T> {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
         T::move_assign(
-            LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
+            this.with(|r| r.0.clone()),
             RvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        LvalueRef::bind(this)
     }
 }
 
@@ -737,65 +737,59 @@ impl<T> ParameterObjectBinding for *mut T {
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(
-        this: LvalueRefUnsafe<Self>,
+        this: *mut Self,
         src: LvalueRefUnsafe<Const<Self>>,
     ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         unsafe {
             T::copy_assign(
-                LvalueRefUnsafe::bind((*this.as_ptr()).as_ptr().cast::<T>()),
+                (*this).as_ptr().cast::<T>(),
                 LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        LvalueRefUnsafe::bind(this)
     }
 }
 
 impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for LvalueRefUnsafe<T> {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
         let src = src.as_ptr();
         unsafe {
             T::copy_assign(
-                LvalueRefUnsafe::bind((*this.as_ptr()).as_ptr().cast::<T>()),
+                (*this).as_ptr().cast::<T>(),
                 LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        LvalueRefUnsafe::bind(this)
     }
 }
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for RvalueRefUnsafe<T> {
     unsafe fn copy_assign(
-        this: LvalueRefUnsafe<Self>,
+        this: *mut Self,
         src: LvalueRefUnsafe<Const<Self>>,
     ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         unsafe {
             T::copy_assign(
-                LvalueRefUnsafe::bind((*this.as_ptr()).as_ptr().cast::<T>()),
+                (*this).as_ptr().cast::<T>(),
                 LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        LvalueRefUnsafe::bind(this)
     }
 }
 
 impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for RvalueRefUnsafe<T> {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
         let src = src.as_ptr();
         unsafe {
             T::move_assign(
-                LvalueRefUnsafe::bind((*this.as_ptr()).as_ptr().cast::<T>()),
+                (*this).as_ptr().cast::<T>(),
                 RvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        LvalueRefUnsafe::bind(this)
     }
 }
 

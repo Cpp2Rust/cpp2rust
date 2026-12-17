@@ -62,7 +62,7 @@ unsafe fn f10<'a, T1: CopyConstructible>(
     a0: &'a mut Vec<T1>,
     a1: LvalueRef<Const<Vec<T1>>>,
 ) -> &'a mut Vec<T1> {
-    CopyAssignable::copy_assign(LvalueRef::bind(&raw mut *a0), a1);
+    CopyAssignable::copy_assign(&raw mut *a0, a1);
     a0
 }
 

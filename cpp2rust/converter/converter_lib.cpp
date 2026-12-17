@@ -1498,8 +1498,8 @@ bool IsReferenceToObject(clang::QualType type) {
   }
   auto pointee = type->getPointeeType();
   auto *record = pointee->getAsCXXRecordDecl();
-  return !pointee->isFunctionType() && !IsVaListType(pointee) &&
-         !(record && IsAbstractUserClass(record));
+  return !pointee->isFunctionType() && !pointee->isArrayType() &&
+         !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
 }
 
 bool ImplementsConstructor(clang::QualType type) {
@@ -2870,13 +2870,6 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
   }
   return method->isThisDeclarationADefinition() ||
          clang::isa<clang::CXXConstructorDecl>(method);
-}
-
-bool TakesReferenceReceiver(const clang::CXXMethodDecl *method) {
-  return method->isImplicitObjectMemberFunction() &&
-         !clang::isa<clang::CXXConstructorDecl, clang::CXXDestructorDecl>(
-             method) &&
-         (IsMethodOnPtr(method) || GetRecordTrait(method));
 }
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
