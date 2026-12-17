@@ -50,5 +50,9 @@ int main() {
   unsigned long lshift = 10;
   std::byte shl5 = b4 << lshift;
   assert(shl5 == std::byte(0x00));
+
+  std::byte b5{0x01};
+  ((b5 <<= ushift3) >>= ushift4) <<= ushift2;
+  assert(b5 == std::byte(0x10));
   return 0;
 }
