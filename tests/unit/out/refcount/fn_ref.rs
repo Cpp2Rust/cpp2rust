@@ -31,8 +31,7 @@ pub struct Holder {
     pub f: FnPtr<fn(i32) -> i32>,
 }
 impl Holder {
-    pub fn run(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn run(this: Ptr<Self>, mut x: i32) -> i32 {
         return ({ this.with(|__s| __s.f.clone()).call(x) });
     }
 }
@@ -51,7 +50,7 @@ fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         f: FnPtr::<fn(i32) -> i32>::new(twice_1),
     }));
-    assert!((({ Holder::run(LvalueRef::bind(h.as_pointer()), 8,) }) == 16));
+    assert!((({ Holder::run(h.as_pointer(), 8,) }) == 16));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

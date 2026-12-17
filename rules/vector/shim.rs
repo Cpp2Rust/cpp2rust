@@ -796,7 +796,7 @@ where
     fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         let src = src.as_pointer();
         if this.clone() == src {
-            return this;
+            return LvalueRef::bind(this);
         }
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (old, old_len, old_cap) = Self::take(LvalueRef::bind(this.clone()));
@@ -2147,7 +2147,7 @@ where
     ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         if std::ptr::eq(this, src) {
-            return this;
+            return LvalueRefUnsafe::bind(this);
         }
         unsafe {
             let alloc = &raw mut (*this).alloc;

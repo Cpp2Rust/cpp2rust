@@ -15,54 +15,35 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (*this).num;
     }
 }
 operators!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) == (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            == (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) != (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            != (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) < (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            < (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) > (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            > (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) <= (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            <= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) >= (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            >= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
 );
 pub unsafe fn test_0() {
@@ -99,9 +80,8 @@ pub unsafe fn test_0() {
                     let __arg0 =
                         (__arg0.as_ptr() as *mut p38_insert_range_by_conversion_function_Ratio);
                     __return.write(
-                        (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                            &raw const (*__arg0),
-                        )) as i64),
+                        (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__arg0))
+                            as i64),
                     );
                 },
             ));
@@ -120,12 +100,10 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub unsafe fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
-        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
+    pub unsafe fn to_i16(this: *const Self) -> i16 {
         return ((*this).raw_ as i16);
     }
-    pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
+    pub unsafe fn to_i64(this: *const Self) -> i64 {
         return (((*this).raw_ as i64) * (100_i64));
     }
 }
@@ -163,9 +141,9 @@ pub unsafe fn test_1() {
                     let __arg0 =
                         (__arg0.as_ptr() as *mut p38_insert_range_best_conversion_function_Level);
                     __return.write(
-                        (p38_insert_range_best_conversion_function_Level::to_i16(LvalueRef::bind(
+                        (p38_insert_range_best_conversion_function_Level::to_i16(
                             &raw const (*__arg0),
-                        )) as i32),
+                        ) as i32),
                     );
                 },
             ));
@@ -180,7 +158,7 @@ pub unsafe fn test_2() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -195,7 +173,7 @@ pub unsafe fn test_2() {
                         LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
                         (temporary!(
                             __tmp_4 = CxxInitializerList::new(
-                                temporary!(__tmp_5 = [4, 5,]) as *const i32,
+                                (temporary!(__tmp_5 = [4, 5,]) as *const i32),
                                 2
                             )
                         ))
@@ -220,7 +198,7 @@ pub unsafe fn test_2() {
                 LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
                 (temporary!(
                     __tmp_6 = CxxInitializerList::new(
-                        temporary!(__tmp_7 = [6, 7, 8, 9,]) as *const i32,
+                        (temporary!(__tmp_7 = [6, 7, 8, 9,]) as *const i32),
                         4
                     )
                 ))
@@ -239,7 +217,7 @@ pub unsafe fn test_3() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4, 5,]) as *const i32, 5)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5,]) as *const i32), 5)))
                 .bind_parameter_object(),
         )
     ));
@@ -436,13 +414,13 @@ pub unsafe fn test_4() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
     CxxVector::assign_list(
         (&mut v).bind_lvalue(),
-        (&mut (CxxInitializerList::new(&mut ([4, 5]) as *const i32, 2))).bind_parameter_object(),
+        (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2))).bind_parameter_object(),
     );
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
@@ -451,7 +429,7 @@ pub unsafe fn test_4() {
     );
     CxxVector::assign_list(
         (&mut v).bind_lvalue(),
-        (&mut (CxxInitializerList::new(&mut ([6, 7, 8, 9]) as *const i32, 4)))
+        (&mut (CxxInitializerList::new((&mut ([6, 7, 8, 9]) as *const i32), 4)))
             .bind_parameter_object(),
     );
     assert!(
@@ -487,10 +465,9 @@ impl p67_assign_fill_Element {
 }
 impl CopyAssignable for p67_assign_fill_Element {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        this: *mut Self,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> LvalueRef<p67_assign_fill_Element> {
-        let this = (this.as_ptr() as *mut p67_assign_fill_Element);
         let other = (other.as_ptr() as *const p67_assign_fill_Element);
         (*this).value = (*other).value;
         return LvalueRef::bind(&mut (*this));
@@ -577,7 +554,7 @@ pub unsafe fn test_6() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new(&mut ([4, 5,]) as *const i32, 2)))
+            (&mut (CxxInitializerList::new((&mut ([4, 5,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));

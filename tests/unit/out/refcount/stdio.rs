@@ -30,11 +30,9 @@ pub fn test_fputc_0() {
     };
 }
 pub fn test_fputs_1() {
-    match Ptr::<i8>::from_string_literal(b"hello")
-        .decay()
-        .with_c_bytes(|__bytes| {
-            libcc2rs::c_stdout().with_mut(|__f| __f.write(__bytes)) == __bytes.len()
-        }) {
+    match Ptr::<i8>::from_string_literal(b"hello").with_c_bytes(|__bytes| {
+        libcc2rs::c_stdout().with_mut(|__f| __f.write(__bytes)) == __bytes.len()
+    }) {
         true => 0,
         false => -1,
     };
@@ -45,7 +43,7 @@ pub fn test_fputs_1() {
             _ => -1,
         }
     };
-    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"from variable").decay();
+    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"from variable");
     match s.with_c_bytes(|__bytes| {
         libcc2rs::c_stdout().with_mut(|__f| __f.write(__bytes)) == __bytes.len()
     }) {
@@ -81,16 +79,14 @@ pub fn test_fputs_1() {
 }
 pub fn test_puts_2() {
     {
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"puts hello")
-            .decay()
-            .to_c_u8_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"puts hello").to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
             true => 0,
             false => -1,
         }
     };
-    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"puts variable").decay();
+    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"puts variable");
     {
         let mut __bytes = s.to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -104,12 +100,10 @@ pub fn test_fileno_3() {
     assert!((libcc2rs::c_stdin().with(|__f| __f.fd) == 0));
     assert!((libcc2rs::c_stdout().with(|__f| __f.fd) == 1));
     assert!((libcc2rs::c_stderr().with(|__f| __f.fd) == 2));
-    let mut file: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fileno_test.tmp").decay();
+    let mut file: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fileno_test.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &file.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),

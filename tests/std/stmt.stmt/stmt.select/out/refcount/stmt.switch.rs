@@ -56,8 +56,7 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+    pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -90,8 +89,7 @@ pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,
 }
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.value);
     }
 }
@@ -106,13 +104,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                 )
             })
         } == {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__rhs).clone()),
+                    (__rhs).clone(),
                 )
             })
         })
@@ -121,13 +119,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                 )
             })
         } != {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__rhs).clone()),
+                    (__rhs).clone(),
                 )
             })
         })
@@ -136,13 +134,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                 )
             })
         } < {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__rhs).clone()),
+                    (__rhs).clone(),
                 )
             })
         })
@@ -151,13 +149,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                 )
             })
         } > {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__rhs).clone()),
+                    (__rhs).clone(),
                 )
             })
         })
@@ -166,13 +164,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                 )
             })
         } <= {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__rhs).clone()),
+                    (__rhs).clone(),
                 )
             })
         })
@@ -181,13 +179,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                 )
             })
         } >= {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    LvalueRef::bind((__rhs).clone()),
+                    (__rhs).clone(),
                 )
             })
         })
@@ -206,7 +204,7 @@ pub fn test_7() {
             match {
                 ({
                     p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                        LvalueRef::bind(selector.as_pointer()),
+                        selector.as_pointer(),
                     )
                 })
             } {
@@ -243,7 +241,7 @@ pub fn test_10() {
             match { selector } {
                 __v if __v == 2 => {
                     (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
-                    ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
+                    ({ LifetimeTracked::use_(guard.as_pointer()) });
                     assert!(({ (*guard.borrow()).uses } == 1));
                     assert!((selector == 2));
                     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));

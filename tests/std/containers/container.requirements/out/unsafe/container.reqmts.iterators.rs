@@ -11,7 +11,7 @@ pub unsafe fn test_0() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -30,7 +30,7 @@ pub unsafe fn test_1() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -39,7 +39,8 @@ pub unsafe fn test_1() {
     });
     object!(it, (RandomAccessIterator<i32>), |it| (it)
         .write(CxxVector::begin((&mut src).bind_lvalue())));
-    &mut *MoveAssignable::move_assign((&mut dst).bind_lvalue(), (&mut src).bind_rvalue()).as_ptr();
+    &mut *MoveAssignable::move_assign((&mut dst).bind_lvalue().as_ptr(), (&mut src).bind_rvalue())
+        .as_ptr();
     assert!(
         ((&mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) as *mut i32)
             == (&mut (*CxxVector::element((&mut dst).bind_lvalue(), 0_usize)) as *mut i32))
@@ -51,13 +52,16 @@ pub unsafe fn test_2() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2,]) as *const i32, 2)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b),
-        ((&mut (CxxInitializerList::new(&mut ([3,]) as *const i32, 1))).bind_parameter_object(),)
+        (
+            (&mut (CxxInitializerList::new((&mut ([3,]) as *const i32), 1)))
+                .bind_parameter_object(),
+        )
     ));
     object!(it_a, (RandomAccessIterator<i32>), |it_a| (it_a)
         .write(CxxVector::begin((&mut a).bind_lvalue())));

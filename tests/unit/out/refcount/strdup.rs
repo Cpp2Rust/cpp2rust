@@ -18,14 +18,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut d: Ptr<i8> = libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello").decay());
+    let mut d: Ptr<i8> = libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello"));
     assert!((!((d).is_null())));
     assert!(
         ({
             let mut __it1 = d.to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .decay()
-                .to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello").to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -39,7 +37,7 @@ fn main_0() -> i32 {
         } == 0)
     );
     libcc2rs::c_free((d).to_any());
-    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world").decay();
+    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world");
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         (('a' as i32) as i8),
         (('b' as i32) as i8),

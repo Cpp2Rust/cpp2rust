@@ -307,10 +307,9 @@ impl p5_erase_range_counts_Element {
 }
 impl CopyAssignable for p5_erase_range_counts_Element {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        this: *mut Self,
         other: LvalueRef<Const<p5_erase_range_counts_Element>>,
     ) -> LvalueRef<p5_erase_range_counts_Element> {
-        let this = (this.as_ptr() as *mut p5_erase_range_counts_Element);
         let other = (other.as_ptr() as *const p5_erase_range_counts_Element);
         (*this).value = (*other).value;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)).prefix_inc();

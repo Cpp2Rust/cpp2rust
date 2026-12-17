@@ -15,17 +15,14 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Lt>>) -> bool {
-        let this = (this.as_ptr() as *const Lt);
+    pub unsafe fn operator_lt(this: *const Self, o: LvalueRef<Const<Lt>>) -> bool {
         let o = (o.as_ptr() as *const Lt);
         return (((*this).v) < ((*o).v));
     }
 }
 operators!(
     Lt,
-    is_less = |__lhs, __rhs| {
-        Lt::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
+    is_less = |__lhs, __rhs| { Lt::operator_lt(&raw const (*__lhs), LvalueRef::bind(__rhs),) },
 );
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -35,20 +32,16 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq>>) -> bool {
-        let this = (this.as_ptr() as *const Eq);
+    pub unsafe fn operator_eq(this: *const Self, o: LvalueRef<Const<Eq>>) -> bool {
         let o = (o.as_ptr() as *const Eq);
         return (((*this).v) == ((*o).v));
     }
 }
 operators!(
     Eq,
-    is_equal = |__lhs, __rhs| {
-        Eq::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(Eq::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs)))
-    },
+    is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs),) },
+    is_not_equal =
+        |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs),)) },
 );
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -60,53 +53,48 @@ pub struct Cmp {
 }
 impl Cmp {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         o: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Cmp);
         let o = (o.as_ptr() as *const Cmp);
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).v), &((*o).v)));
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Cmp>>) -> bool {
-        let this = (this.as_ptr() as *const Cmp);
+    pub unsafe fn operator_eq(this: *const Self, o: LvalueRef<Const<Cmp>>) -> bool {
         let o = (o.as_ptr() as *const Cmp);
         return (((*this).v) == ((*o).v));
     }
 }
 operators!(
     Cmp,
-    is_equal = |__lhs, __rhs| {
-        Cmp::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(Cmp::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs)))
-    },
+    is_equal = |__lhs, __rhs| { Cmp::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs),) },
+    is_not_equal =
+        |__lhs, __rhs| { !(Cmp::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs),)) },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(Cmp::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(Cmp::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(Cmp::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(Cmp::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        Cmp::operator_cmp(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+        Cmp::operator_cmp(&raw const (*__lhs), LvalueRef::bind(__rhs))
     },
 );
 #[repr(C)]
@@ -203,7 +191,7 @@ unsafe fn main_0() -> i32 {
     object!(lts, (CxxVector<Lt>), |lts| Constructor::constructor(
         (lts),
         ((&mut (CxxInitializerList::new(
-            &mut ([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 },]) as *const Lt,
+            (&mut ([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 },]) as *const Lt),
             3
         )))
             .bind_parameter_object(),)
@@ -266,7 +254,7 @@ unsafe fn main_0() -> i32 {
     object!(eqs, (CxxVector<Eq>), |eqs| Constructor::constructor(
         (eqs),
         ((&mut (CxxInitializerList::new(
-            &mut ([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 },]) as *const Eq,
+            (&mut ([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 },]) as *const Eq),
             3
         )))
             .bind_parameter_object(),)
@@ -354,7 +342,7 @@ unsafe fn main_0() -> i32 {
     object!(cmps, (CxxVector<Cmp>), |cmps| Constructor::constructor(
         (cmps),
         ((&mut (CxxInitializerList::new(
-            &mut ([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 },]) as *const Cmp,
+            (&mut ([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 },]) as *const Cmp),
             3
         )))
             .bind_parameter_object(),)
@@ -455,7 +443,7 @@ unsafe fn main_0() -> i32 {
     object!(frees, (CxxVector<Free>), |frees| Constructor::constructor(
         (frees),
         ((&mut (CxxInitializerList::new(
-            &mut ([Free { v: 2 }, Free { v: 1 },]) as *const Free,
+            (&mut ([Free { v: 2 }, Free { v: 1 },]) as *const Free),
             2
         )))
             .bind_parameter_object(),)

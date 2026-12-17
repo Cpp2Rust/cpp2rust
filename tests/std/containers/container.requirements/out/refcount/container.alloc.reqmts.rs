@@ -36,14 +36,12 @@ impl Alloc_int_ {
     pub fn constructor_2(this: Ptr<Self>, mut id: i32) {
         field!(this, id).write(id);
     }
-    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
         (*allocations_0.with(Value::clone).borrow_mut())[(this.with(|__s| __s.id)) as usize]
             .prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
-        let this = this.as_pointer();
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
         (*deallocations_1.with(Value::clone).borrow_mut())[(this.with(|__s| __s.id)) as usize]
             .prefix_inc();
         p.delete();
@@ -216,7 +214,7 @@ pub fn test_7() {
     );
     let mut p: Ptr<i32> = CxxVector::data((b.as_pointer()).bind_lvalue());
     MoveAssignable::move_assign(
-        (a.as_pointer()).bind_lvalue(),
+        (a.as_pointer()).bind_lvalue().as_pointer(),
         (b.as_pointer()).bind_rvalue(),
     )
     .as_pointer();
@@ -269,7 +267,7 @@ pub fn test_8() {
     );
     let mut p: Ptr<i32> = CxxVector::data((b.as_pointer()).bind_lvalue());
     MoveAssignable::move_assign(
-        (a.as_pointer()).bind_lvalue(),
+        (a.as_pointer()).bind_lvalue().as_pointer(),
         (b.as_pointer()).bind_rvalue(),
     )
     .as_pointer();
@@ -304,13 +302,11 @@ pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     pub id: i32,
 }
 impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
-    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
         (*always_equal_allocations_9.with(Value::clone).borrow_mut()).prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
-        let this = this.as_pointer();
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
         p.delete();
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -370,7 +366,7 @@ pub fn test_11() {
     );
     let mut p: Ptr<i32> = CxxVector::data((b.as_pointer()).bind_lvalue());
     MoveAssignable::move_assign(
-        (a.as_pointer()).bind_lvalue(),
+        (a.as_pointer()).bind_lvalue().as_pointer(),
         (b.as_pointer()).bind_rvalue(),
     )
     .as_pointer();
@@ -389,13 +385,11 @@ thread_local!(
 #[byte_size(1)]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
-    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
         (*empty_allocations_12.with(Value::clone).borrow_mut()).prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
-        let this = this.as_pointer();
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut n: usize) {
         p.delete();
     }
 }
@@ -447,7 +441,7 @@ pub fn test_14() {
     );
     let mut p: Ptr<i32> = CxxVector::data((b.as_pointer()).bind_lvalue());
     MoveAssignable::move_assign(
-        (a.as_pointer()).bind_lvalue(),
+        (a.as_pointer()).bind_lvalue().as_pointer(),
         (b.as_pointer()).bind_rvalue(),
     )
     .as_pointer();

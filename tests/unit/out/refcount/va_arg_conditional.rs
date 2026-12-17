@@ -26,7 +26,7 @@ fn main_0() -> i32 {
         (({
             conditional_log_0(
                 1,
-                Ptr::<i8>::from_string_literal(b"%d").decay(),
+                Ptr::<i8>::from_string_literal(b"%d"),
                 Box::new([(42).into()]),
             )
         }) == 42)
@@ -35,7 +35,7 @@ fn main_0() -> i32 {
         (({
             conditional_log_0(
                 0,
-                Ptr::<i8>::from_string_literal(b"%d").decay(),
+                Ptr::<i8>::from_string_literal(b"%d"),
                 Box::new([(99).into()]),
             )
         }) == -1_i32)

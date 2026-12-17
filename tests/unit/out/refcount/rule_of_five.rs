@@ -84,8 +84,7 @@ impl Destructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
-        let this = this.as_pointer();
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
         let o = o.as_pointer();
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
@@ -105,8 +104,7 @@ impl CopyAssignable for Buffer {
     }
 }
 impl MoveAssignable for Buffer {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
-        let this = this.as_pointer();
+    fn move_assign(this: Ptr<Self>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
         let o = o.as_pointer();
         if (this == (o)) {
             return LvalueRef::bind((this).clone());

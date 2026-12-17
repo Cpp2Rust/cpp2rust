@@ -17,7 +17,7 @@ unsafe fn main_0() -> i32 {
     object!(v1, (CxxVector<bool>), |v1| Constructor::constructor(
         (v1),
         (
-            (&mut (CxxInitializerList::new(&mut ([true,]) as *const bool, 1)))
+            (&mut (CxxInitializerList::new((&mut ([true,]) as *const bool), 1)))
                 .bind_parameter_object(),
         )
     ));
@@ -53,7 +53,7 @@ unsafe fn main_0() -> i32 {
         object!(v, (CxxVector<bool>), |v| Constructor::constructor(
             (v),
             (
-                (&mut (CxxInitializerList::new(&mut ([false, false, false,]) as *const bool, 3)))
+                (&mut (CxxInitializerList::new((&mut ([false, false, false,]) as *const bool), 3)))
                     .bind_parameter_object(),
             )
         ));

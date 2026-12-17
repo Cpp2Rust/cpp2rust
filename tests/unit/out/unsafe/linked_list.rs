@@ -16,8 +16,7 @@ pub struct Node {
     pub next: *mut Node,
 }
 impl Node {
-    pub unsafe fn SetNext(this: LvalueRef<Self>, mut next: *mut Node) {
-        let this = (this.as_ptr() as *mut Node);
+    pub unsafe fn SetNext(this: *mut Self, mut next: *mut Node) {
         (*this).next = next;
     }
 }
@@ -41,7 +40,7 @@ pub unsafe fn Append_1(head: LvalueRef<Node>, new_node: LvalueRef<Node>) {
     'loop_: while !(((*curr).next).is_null()) {
         curr = (*curr).next;
     }
-    Node::SetNext(LvalueRef::bind(&raw mut (*curr)), (new_node));
+    Node::SetNext(&raw mut (*curr), (new_node));
 }
 pub unsafe fn Delete_2(mut head: *mut Node, mut val: i32) -> *mut Node {
     let mut curr: *mut Node = head;

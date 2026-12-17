@@ -77,9 +77,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
             3
         ))))
         .as_pointer())
@@ -90,9 +88,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(h.clone(), vec_)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5]))))
-                    .as_pointer()
-                    .decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
                 2,
             ))))
             .as_pointer())

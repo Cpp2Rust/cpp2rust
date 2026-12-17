@@ -11,7 +11,7 @@ pub unsafe fn test_0() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 1, 3, 1,]) as *const i32, 5)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 1, 3, 1,]) as *const i32), 5)))
                 .bind_parameter_object(),
         )
     ));
@@ -40,10 +40,9 @@ pub struct p1_erase_records_Item {
 }
 impl p1_erase_records_Item {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<p1_erase_records_Item>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const p1_erase_records_Item);
         let other = (other.as_ptr() as *const p1_erase_records_Item);
         return (((*this).key) == ((*other).key));
     }
@@ -51,16 +50,10 @@ impl p1_erase_records_Item {
 operators!(
     p1_erase_records_Item,
     is_equal = |__lhs, __rhs| {
-        p1_erase_records_Item::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
+        p1_erase_records_Item::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs))
     },
     is_not_equal = |__lhs, __rhs| {
-        !(p1_erase_records_Item::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        !(p1_erase_records_Item::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs)))
     },
 );
 pub unsafe fn test_1() {
@@ -68,7 +61,7 @@ pub unsafe fn test_1() {
         Constructor::constructor(
             (v),
             ((&mut (CxxInitializerList::new(
-                &mut ([
+                (&mut ([
                     p1_erase_records_Item {
                         key: 1,
                         payload: 10,
@@ -85,7 +78,7 @@ pub unsafe fn test_1() {
                         key: 3,
                         payload: 40,
                     },
-                ]) as *const p1_erase_records_Item,
+                ]) as *const p1_erase_records_Item),
                 4,
             )))
                 .bind_parameter_object(),),

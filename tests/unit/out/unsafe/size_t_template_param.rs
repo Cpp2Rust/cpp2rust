@@ -7,8 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn array_ref_0(a: LvalueRef<[u64; 3]>) -> u64 {
-    let a = (a.as_ptr() as *mut [u64; 3]);
+pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
     (*a)[(0) as usize] = ((*a)[(0) as usize]).wrapping_add(1_u64);
     return (*a)[((3_u64 as u64).wrapping_sub(1_u64)) as usize];
 }
@@ -56,7 +55,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a1: [usize; 3] = [1_usize, 2_usize, 3_usize];
-    assert!(((array_ref_0(LvalueRef::bind(&mut *(&raw mut a1).cast::<[u64; 3]>()),)) == (3_u64)));
+    assert!(((array_ref_0(&mut *(&raw mut a1).cast::<[u64; 3]>(),)) == (3_u64)));
     assert!(((a1[(0) as usize]) == (2_usize)));
     let mut a2: [usize; 2] = [4_usize, 5_usize];
     object!(

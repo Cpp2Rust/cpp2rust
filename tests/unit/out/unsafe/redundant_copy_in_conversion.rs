@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
     object!(values, (CxxVector<u32>), |values| Constructor::constructor(
         (values),
         (
-            (&mut (CxxInitializerList::new(&mut ([7_u32, 8_u32, 9_u32,]) as *const u32, 3)))
+            (&mut (CxxInitializerList::new((&mut ([7_u32, 8_u32, 9_u32,]) as *const u32), 3)))
                 .bind_parameter_object(),
         )
     ));

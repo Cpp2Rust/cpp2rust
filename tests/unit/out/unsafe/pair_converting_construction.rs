@@ -28,36 +28,29 @@ pub struct Meters {
     pub value: i32,
 }
 impl Meters {
-    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Meters);
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (*this).value;
     }
 }
 operators!(
     Meters,
     is_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            == (Meters::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
+        ((Meters::to_i32(&raw const (*__lhs))) == (Meters::to_i32(&raw const (*__rhs))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            != (Meters::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
+        ((Meters::to_i32(&raw const (*__lhs))) != (Meters::to_i32(&raw const (*__rhs))))
     },
     is_less = |__lhs, __rhs| {
-        ((Meters::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            < (Meters::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
+        ((Meters::to_i32(&raw const (*__lhs))) < (Meters::to_i32(&raw const (*__rhs))))
     },
     is_greater = |__lhs, __rhs| {
-        ((Meters::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            > (Meters::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
+        ((Meters::to_i32(&raw const (*__lhs))) > (Meters::to_i32(&raw const (*__rhs))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            <= (Meters::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
+        ((Meters::to_i32(&raw const (*__lhs))) <= (Meters::to_i32(&raw const (*__rhs))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((Meters::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            >= (Meters::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
+        ((Meters::to_i32(&raw const (*__lhs))) >= (Meters::to_i32(&raw const (*__rhs))))
     },
 );
 #[repr(C)]
@@ -148,8 +141,7 @@ pub struct Gauge {
     pub value: i32,
 }
 impl Gauge {
-    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, mut v: i32) -> LvalueRef<Gauge> {
-        let this = (this.as_ptr() as *mut Gauge);
+    pub unsafe fn operator_assign_1(this: *mut Self, mut v: i32) -> LvalueRef<Gauge> {
         (*this).value = ((v) * (2));
         return LvalueRef::bind(&mut (*this));
     }
@@ -232,8 +224,8 @@ unsafe fn main_0() -> i32 {
     assert!(((from_ints.1.degrees) == (2)));
     let mut m: Meters = Meters { value: 7 };
     let mut from_operators: (i32, i64) = (
-        Meters::to_i32(LvalueRef::bind(&raw const m)),
-        (Meters::to_i32(LvalueRef::bind(&raw const m)) as i64),
+        Meters::to_i32(&raw const m),
+        (Meters::to_i32(&raw const m) as i64),
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
@@ -291,7 +283,7 @@ unsafe fn main_0() -> i32 {
                 ((&meters.0).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Meters);
-            __return.write(Meters::to_i32(LvalueRef::bind(&raw const (*__arg0))));
+            __return.write(Meters::to_i32(&raw const (*__arg0)));
         };
         {
             let (__return, (__arg0,)) = (
@@ -299,7 +291,7 @@ unsafe fn main_0() -> i32 {
                 ((&meters.1).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Meters);
-            __return.write(Meters::to_i32(LvalueRef::bind(&raw const (*__arg0))));
+            __return.write(Meters::to_i32(&raw const (*__arg0)));
         };
     });
     assert!(((from_operator_pair.0) == (8)));
@@ -503,7 +495,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__lhs, __arg0) = (&raw mut assigned.0, (&ints.0).bind_lvalue_const());
             let __arg0 = (__arg0.as_ptr() as *const i32);
-            Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0));
+            Gauge::operator_assign_1(&raw mut (*__lhs), (*__arg0));
         };
         {
             let (__lhs, __arg0) = (&raw mut assigned.1, (&ints.1).bind_lvalue_const());
@@ -520,7 +512,7 @@ unsafe fn main_0() -> i32 {
                 {
                     let (__lhs, __arg0) = (&raw mut assigned.0, (&mut (*__tmp_6).0).bind_rvalue());
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0));
+                    Gauge::operator_assign_1(&raw mut (*__lhs), (*__arg0));
                 };
                 {
                     let (__lhs, __arg0) = (&raw mut assigned.1, (&mut (*__tmp_6).1).bind_rvalue());

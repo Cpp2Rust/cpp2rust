@@ -10,9 +10,7 @@ pub fn test_0() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
             2
         ))))
         .as_pointer())
@@ -21,9 +19,7 @@ pub fn test_0() {
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 3,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 3,])))).decay(),
             2
         ))))
         .as_pointer())
@@ -32,9 +28,7 @@ pub fn test_0() {
     object!(c, (CxxVector<i32>), |c| Constructor::constructor(
         (c.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 0,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 0,])))).decay(),
             3
         ))))
         .as_pointer())
@@ -107,10 +101,9 @@ pub struct p4_less_than_comparable_elements_Key {
 }
 impl p4_less_than_comparable_elements_Key {
     pub fn operator_lt(
-        this: LvalueRef<Const<Self>>,
+        this: Ptr<Self>,
         o: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
     ) -> bool {
-        let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
@@ -120,7 +113,7 @@ operators!(
     is_less = |__lhs, __rhs| {
         ({
             p4_less_than_comparable_elements_Key::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
+                (__lhs).clone(),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -135,7 +128,6 @@ pub fn test_1() {
                     p4_less_than_comparable_elements_Key { v: 1 },
                     p4_less_than_comparable_elements_Key { v: 2 },
                 ]))))
-                .as_pointer()
                 .decay(),
                 2,
             ))))
@@ -151,7 +143,6 @@ pub fn test_1() {
                     p4_less_than_comparable_elements_Key { v: 1 },
                     p4_less_than_comparable_elements_Key { v: 3 },
                 ]))))
-                .as_pointer()
                 .decay(),
                 2,
             ))))
@@ -228,10 +219,9 @@ pub struct p4_user_three_way_elements_Version {
 }
 impl p4_user_three_way_elements_Version {
     pub fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        this: Ptr<Self>,
         o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
         let o = o.as_pointer();
         if ({ this.with(|__s| __s.major) } < { o.with(|__s| __s.major) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
@@ -242,10 +232,9 @@ impl p4_user_three_way_elements_Version {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        this: Ptr<Self>,
         o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> bool {
-        let this = this.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.major) } == { o.with(|__s| __s.major) });
     }
@@ -255,7 +244,7 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             p4_user_three_way_elements_Version::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
+                (__lhs).clone(),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -263,7 +252,7 @@ operators!(
     is_not_equal = |__lhs, __rhs| {
         !({
             p4_user_three_way_elements_Version::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
+                (__lhs).clone(),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -272,7 +261,7 @@ operators!(
         libcc2rs::is_lt(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -282,7 +271,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -292,7 +281,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -302,7 +291,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
+                    (__lhs).clone(),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -311,7 +300,7 @@ operators!(
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         ({
             p4_user_three_way_elements_Version::operator_cmp(
-                LvalueRef::bind((__lhs).clone()),
+                (__lhs).clone(),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -326,7 +315,6 @@ pub fn test_2() {
                     p4_user_three_way_elements_Version { major: 1 },
                     p4_user_three_way_elements_Version { major: 2 },
                 ]))))
-                .as_pointer()
                 .decay(),
                 2,
             ))))
@@ -342,7 +330,6 @@ pub fn test_2() {
                     p4_user_three_way_elements_Version { major: 1 },
                     p4_user_three_way_elements_Version { major: 3 },
                 ]))))
-                .as_pointer()
                 .decay(),
                 2,
             ))))
@@ -384,7 +371,6 @@ pub fn test_3() {
             (Rc::new(RefCell::new(Box::<[_]>::from(
                 [((f32::NAN) as f64), 1_f64,]
             ))))
-            .as_pointer()
             .decay(),
             2
         ))))
@@ -397,7 +383,6 @@ pub fn test_3() {
             (Rc::new(RefCell::new(Box::<[_]>::from(
                 [((f32::NAN) as f64), 2_f64,]
             ))))
-            .as_pointer()
             .decay(),
             2
         ))))
@@ -446,9 +431,7 @@ pub fn test_4() {
                     Constructor::constructor(
                         (__tmp_0.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([1]))))
-                                .as_pointer()
-                                .decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay(),
                             1,
                         ))))
                         .as_pointer())
@@ -457,9 +440,7 @@ pub fn test_4() {
                     Constructor::constructor(
                         (__tmp_0.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([2]))))
-                                .as_pointer()
-                                .decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([2])))).decay(),
                             1,
                         ))))
                         .as_pointer())
@@ -482,9 +463,7 @@ pub fn test_4() {
                     Constructor::constructor(
                         (__tmp_1.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([1]))))
-                                .as_pointer()
-                                .decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay(),
                             1,
                         ))))
                         .as_pointer())
@@ -493,9 +472,7 @@ pub fn test_4() {
                     Constructor::constructor(
                         (__tmp_1.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([2, 0]))))
-                                .as_pointer()
-                                .decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([2, 0])))).decay(),
                             2,
                         ))))
                         .as_pointer())

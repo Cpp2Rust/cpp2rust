@@ -56,8 +56,7 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+    pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -118,7 +117,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
-    ({ LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer())) });
+    ({ LifetimeTracked::use_(({ instance_4() }).as_pointer()) });
     ({ b_use_7() });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
@@ -129,7 +128,7 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn b_use_7() {
-    ({ LifetimeTracked::use_(LvalueRef::bind(({ instance_4() }).as_pointer())) });
+    ({ LifetimeTracked::use_(({ instance_4() }).as_pointer()) });
 }
 pub fn b_address_8() -> Ptr<LifetimeTracked> {
     return (({ instance_4() }).as_pointer());

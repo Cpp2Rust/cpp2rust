@@ -97,8 +97,7 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
 pub struct Item {
     pub value: i32,
 }
-pub unsafe fn read_array_7(value: LvalueRef<Const<[i32; 1]>>) -> i32 {
-    let value = (value.as_ptr() as *const [i32; 1]);
+pub unsafe fn read_array_7(value: *const [i32; 1]) -> i32 {
     return (*value)[(0) as usize];
 }
 pub unsafe fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
@@ -133,7 +132,7 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                         })
                     },]
                 );
-                read_array_7(LvalueRef::bind(&mut __tmp_7))
+                read_array_7(&mut __tmp_7)
             }) + ({
                 temporary!(
                     __tmp_10 = Item {
@@ -250,7 +249,7 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                     })
                 },]
             );
-            read_array_7(LvalueRef::bind(&mut __tmp_15))
+            read_array_7(&mut __tmp_15)
         }) + ({
             temporary!(
                 __tmp_18 = Item {

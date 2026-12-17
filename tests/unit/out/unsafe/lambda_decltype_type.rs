@@ -18,8 +18,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_22_18__);
+    pub unsafe fn insert(this: *mut Self, mut v: i32) {
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
             && ({
@@ -56,8 +55,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_19_23__);
+    pub unsafe fn insert(this: *mut Self, mut v: i32) {
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
             && ({
@@ -100,9 +98,9 @@ unsafe fn main_0() -> i32 {
         desc,
         Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::constructor_1()
     );
-    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 2);
-    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 7);
-    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 4);
+    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 2);
+    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 7);
+    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 4);
     assert!(((desc.items[(0) as usize]) == (7)));
     assert!(((desc.items[(1) as usize]) == (4)));
     assert!(((desc.items[(2) as usize]) == (2)));
@@ -110,9 +108,9 @@ unsafe fn main_0() -> i32 {
         asc,
         Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::constructor_1()
     );
-    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 2);
-    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 7);
-    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 4);
+    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 2);
+    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 7);
+    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 4);
     assert!(((asc.items[(0) as usize]) == (2)));
     assert!(((asc.items[(1) as usize]) == (4)));
     assert!(((asc.items[(2) as usize]) == (7)));

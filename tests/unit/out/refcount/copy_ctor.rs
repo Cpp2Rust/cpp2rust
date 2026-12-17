@@ -212,8 +212,7 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
-        let this = this.as_pointer();
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let o = o.as_pointer();
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();

@@ -21,12 +21,10 @@ pub struct Node {
     pub prev: Ptr<Node>,
 }
 impl Node {
-    pub fn SetNext(this: LvalueRef<Self>, mut n: Ptr<Node>) {
-        let this = this.as_pointer();
+    pub fn SetNext(this: Ptr<Self>, mut n: Ptr<Node>) {
         field!(this, next).write((n).clone());
     }
-    pub fn SetPrev(this: LvalueRef<Self>, mut p: Ptr<Node>) {
-        let this = this.as_pointer();
+    pub fn SetPrev(this: Ptr<Self>, mut p: Ptr<Node>) {
         field!(this, prev).write((p).clone());
     }
 }
@@ -63,8 +61,8 @@ pub fn Append_2(head: LvalueRef<Node>, new_node: LvalueRef<Node>) {
     'loop_: while !((curr.with(|__s| __s.next.clone())).is_null()) {
         curr = curr.with(|__s| __s.next.clone());
     }
-    ({ Node::SetNext(LvalueRef::bind((curr).clone()), (new_node).clone()) });
-    ({ Node::SetPrev(LvalueRef::bind((new_node).clone()), (curr).clone()) });
+    ({ Node::SetNext((curr).clone(), (new_node).clone()) });
+    ({ Node::SetPrev((new_node).clone(), (curr).clone()) });
 }
 pub fn Delete_3(mut head: Ptr<Node>, mut val: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();

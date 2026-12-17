@@ -624,7 +624,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_62: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_61: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         MoveAssignable::move_assign(
-            (next.as_pointer()).bind_lvalue(),
+            (next.as_pointer()).bind_lvalue().as_pointer(),
             (temporary!(
                 __tmp_61,
                 (__tmp_61.as_pointer()).write(

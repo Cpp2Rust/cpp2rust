@@ -43,7 +43,7 @@ fn main_0() -> i32 {
             (row.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_0 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"a").decay().to_c_bytes();
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
             (row.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_1 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").decay().to_c_bytes();
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
@@ -73,7 +73,7 @@ fn main_0() -> i32 {
             (row.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_2 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"def").decay().to_c_bytes();
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"def").to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
@@ -122,9 +122,7 @@ fn main_0() -> i32 {
                         .clone()
                     });
                     r.pop();
-                    Ptr::<i8>::from_string_literal(b"x")
-                        .decay()
-                        .with_c_str(|__s| r.extend_from_slice(__s));
+                    Ptr::<i8>::from_string_literal(b"x").with_c_str(|__s| r.extend_from_slice(__s));
                     r.push(0);
                     r
                 }))
@@ -158,15 +156,11 @@ fn main_0() -> i32 {
                     2_usize,
                 ),)
                 {
-                    (__tmp_9,) => {
-                        Ptr::<i8>::from_string_literal(b"def")
-                            .decay()
-                            .with_c_str(|__s| {
-                                (*__tmp_9.upgrade().deref())
-                                    [..(*__tmp_9.upgrade().deref()).len().saturating_sub(1)]
-                                    == *__s
-                            })
-                    }
+                    (__tmp_9,) => Ptr::<i8>::from_string_literal(b"def").with_c_str(|__s| {
+                        (*__tmp_9.upgrade().deref())
+                            [..(*__tmp_9.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    }),
                 })
         })
     );
@@ -185,13 +179,11 @@ fn main_0() -> i32 {
                 0_usize,
             ),)
             {
-                (__tmp_11,) => Ptr::<i8>::from_string_literal(b"bcx")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*__tmp_11.upgrade().deref())
-                            [..(*__tmp_11.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                (__tmp_11,) => Ptr::<i8>::from_string_literal(b"bcx").with_c_str(|__s| {
+                    (*__tmp_11.upgrade().deref())
+                        [..(*__tmp_11.upgrade().deref()).len().saturating_sub(1)]
+                        == *__s
+                }),
             }
         })
     );
@@ -214,7 +206,7 @@ fn main_0() -> i32 {
             ),
             temporary!(
                 __tmp_16 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"z").decay().to_c_bytes();
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"z").to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
@@ -251,13 +243,11 @@ fn main_0() -> i32 {
                 0_usize,
             ),)
             {
-                (__tmp_19,) => Ptr::<i8>::from_string_literal(b"a")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*__tmp_19.upgrade().deref())
-                            [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                (__tmp_19,) => Ptr::<i8>::from_string_literal(b"a").with_c_str(|__s| {
+                    (*__tmp_19.upgrade().deref())
+                        [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
+                        == *__s
+                }),
             }) && (match (CxxVector::element(
                 (match (CxxVector::element(
                     (copy.as_pointer()).bind_lvalue(),
@@ -270,13 +260,11 @@ fn main_0() -> i32 {
                 0_usize,
             ),)
             {
-                (__tmp_21,) => Ptr::<i8>::from_string_literal(b"z")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*__tmp_21.upgrade().deref())
-                            [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                (__tmp_21,) => Ptr::<i8>::from_string_literal(b"z").with_c_str(|__s| {
+                    (*__tmp_21.upgrade().deref())
+                        [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
+                        == *__s
+                }),
             })
         })
     );
@@ -290,13 +278,11 @@ fn main_0() -> i32 {
                 1_usize,
             ),)
             {
-                (__tmp_23,) => Ptr::<i8>::from_string_literal(b"Bc")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*__tmp_23.upgrade().deref())
-                            [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                (__tmp_23,) => Ptr::<i8>::from_string_literal(b"Bc").with_c_str(|__s| {
+                    (*__tmp_23.upgrade().deref())
+                        [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
+                        == *__s
+                }),
             }) && (match (CxxVector::element(
                 (match (CxxVector::element(
                     (copy.as_pointer()).bind_lvalue(),
@@ -309,13 +295,11 @@ fn main_0() -> i32 {
                 1_usize,
             ),)
             {
-                (__tmp_25,) => Ptr::<i8>::from_string_literal(b"bc")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*__tmp_25.upgrade().deref())
-                            [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                (__tmp_25,) => Ptr::<i8>::from_string_literal(b"bc").with_c_str(|__s| {
+                    (*__tmp_25.upgrade().deref())
+                        [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
+                        == *__s
+                }),
             })
         })
     );
@@ -331,13 +315,11 @@ fn main_0() -> i32 {
                 0_usize,
             ),)
             {
-                (__tmp_27,) => Ptr::<i8>::from_string_literal(b"bcx")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*__tmp_27.upgrade().deref())
-                            [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                (__tmp_27,) => Ptr::<i8>::from_string_literal(b"bcx").with_c_str(|__s| {
+                    (*__tmp_27.upgrade().deref())
+                        [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
+                        == *__s
+                }),
             }
         })
     );

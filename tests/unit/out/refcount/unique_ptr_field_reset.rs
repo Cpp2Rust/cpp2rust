@@ -29,8 +29,7 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub fn set(this: LvalueRef<Self>, mut p: Ptr<Data>) {
-        let this = this.as_pointer();
+    pub fn set(this: Ptr<Self>, mut p: Ptr<Data>) {
         field_ptr!(this, data).write(p.to_owned_opt());
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -64,7 +63,7 @@ fn main_0() -> i32 {
             .with(|__s| __s.v)
             == 3)
     );
-    ({ Holder::set(LvalueRef::bind(h.as_pointer()), Ptr::alloc(Data { v: 4 })) });
+    ({ Holder::set(h.as_pointer(), Ptr::alloc(Data { v: 4 })) });
     assert!(
         (hp.with(|__s| __s.data.clone())
             .as_pointer()

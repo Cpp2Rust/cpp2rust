@@ -56,8 +56,7 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+    pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -85,7 +84,7 @@ pub fn test_6() {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
+            ({ LifetimeTracked::use_(guard.as_pointer()) });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 0));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
@@ -99,7 +98,7 @@ pub fn test_6() {
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
+            ({ LifetimeTracked::use_(guard.as_pointer()) });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 4));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));

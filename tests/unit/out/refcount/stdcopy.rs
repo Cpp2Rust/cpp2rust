@@ -40,19 +40,14 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub fn operator_assign_1(this: LvalueRef<Self>, c: LvalueRef<Counter>) -> LvalueRef<Tally> {
-        let this = this.as_pointer();
+    pub fn operator_assign_1(this: Ptr<Self>, c: LvalueRef<Counter>) -> LvalueRef<Tally> {
         let c = c.as_pointer();
         let __rhs = field!(c, hits).with_mut(|__v| __v.postfix_inc());
         field!(this, seen).write(__rhs);
         field!(this, mutated).write(true);
         return LvalueRef::bind((this).clone());
     }
-    pub fn operator_assign_2(
-        this: LvalueRef<Self>,
-        c: LvalueRef<Const<Counter>>,
-    ) -> LvalueRef<Tally> {
-        let this = this.as_pointer();
+    pub fn operator_assign_2(this: Ptr<Self>, c: LvalueRef<Const<Counter>>) -> LvalueRef<Tally> {
         let c = c.as_pointer();
         field!(this, seen).write(c.with(|__s| __s.hits));
         field!(this, mutated).write(false);
@@ -336,7 +331,7 @@ fn main_0() -> i32 {
                         );
                         let __arg0 = __arg0.as_pointer();
                         Tally::operator_assign_1(
-                            LvalueRef::bind((__lhs).clone()),
+                            (__lhs).clone(),
                             LvalueRef::bind((__arg0).clone()),
                         );
                     };
@@ -392,7 +387,7 @@ fn main_0() -> i32 {
                         );
                         let __arg0 = __arg0.as_pointer();
                         Tally::operator_assign_2(
-                            LvalueRef::bind((__lhs).clone()),
+                            (__lhs).clone(),
                             LvalueRef::bind((__arg0).clone()),
                         );
                     };

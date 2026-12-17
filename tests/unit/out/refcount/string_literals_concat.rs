@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut joined: Ptr<i8> = Ptr::<i8>::from_string_literal(b"alpha\nbeta\ngamma\n").decay();
+    let mut joined: Ptr<i8> = Ptr::<i8>::from_string_literal(b"alpha\nbeta\ngamma\n");
     assert!((((elem!(joined, 0).read()) as i32) == (('a' as i8) as i32)));
     assert!((((elem!(joined, 5).read()) as i32) == (('\n' as i8) as i32)));
     assert!((((elem!(joined, 6).read()) as i32) == (('b' as i8) as i32)));
@@ -20,7 +20,7 @@ fn main_0() -> i32 {
     assert!(((arr[(3) as usize] as i32) == (('b' as i8) as i32)));
     assert!(((arr[(5) as usize] as i32) == (('r' as i8) as i32)));
     assert!(((arr[(6) as usize] as i32) == (('\0' as i8) as i32)));
-    let mut split_pieces: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcdefghi").decay();
+    let mut split_pieces: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcdefghi");
     assert!((((elem!(split_pieces, 0).read()) as i32) == (('a' as i8) as i32)));
     assert!((((elem!(split_pieces, 3).read()) as i32) == (('d' as i8) as i32)));
     assert!((((elem!(split_pieces, 6).read()) as i32) == (('g' as i8) as i32)));

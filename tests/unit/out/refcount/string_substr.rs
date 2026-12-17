@@ -29,9 +29,7 @@ pub fn temporary_1(__return: Ptr<Vec<i8>>, calls: LvalueRef<i32>) {
         __v.prefix_inc();
     });
     __return.write({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
-            .decay()
-            .to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
         __bytes
     });
@@ -43,9 +41,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
-            .decay()
-            .to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -151,9 +147,7 @@ fn main_0() -> i32 {
                 __tmp_5 = Rc::new(RefCell::new(
                     temporary!(
                         __tmp_6 = Rc::new(RefCell::new({
-                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
-                                .decay()
-                                .to_c_bytes();
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
                             __bytes.push(0);
                             __bytes
                         }))
@@ -191,9 +185,7 @@ fn main_0() -> i32 {
     };
     printf!(b"empty: %zu\n", ((*out.borrow()).len() - 1));
     let field: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
-            .decay()
-            .to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -224,16 +216,12 @@ fn main_0() -> i32 {
                 temporary!(
                     __tmp_8 = Rc::new(RefCell::new(Box::<[_]>::from([
                         {
-                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello")
-                                .decay()
-                                .to_c_bytes();
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
                             __bytes.push(0);
                             __bytes
                         },
                         {
-                            let mut __bytes = Ptr::<i8>::from_string_literal(b"world")
-                                .decay()
-                                .to_c_bytes();
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
                             __bytes.push(0);
                             __bytes
                         },

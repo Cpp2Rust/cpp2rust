@@ -69,7 +69,6 @@ pub fn test_1() {
                 (Rc::new(RefCell::new(Box::<[_]>::from([
                     p18_copy_insertable_only_Fixed { v: 1 },
                 ]))))
-                .as_pointer()
                 .decay(),
                 1,
             ))))

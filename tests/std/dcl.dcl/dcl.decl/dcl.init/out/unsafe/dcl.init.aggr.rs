@@ -391,9 +391,8 @@ impl p4_2_array_elements_from_initializer_clauses_WithArray {
     }
 }
 pub unsafe fn second_of_6(
-    items: LvalueRef<Const<[p4_2_array_elements_from_initializer_clauses_S; 2]>>,
+    items: *const [p4_2_array_elements_from_initializer_clauses_S; 2],
 ) -> i32 {
-    let items = (items.as_ptr() as *const [p4_2_array_elements_from_initializer_clauses_S; 2]);
     return (*items)[(1) as usize].value;
 }
 pub unsafe fn test_7() {
@@ -509,7 +508,7 @@ pub unsafe fn test_7() {
                         16,
                     );
                 });
-                second_of_6(LvalueRef::bind(&mut __tmp_3))
+                second_of_6(&mut __tmp_3)
             }) == (16))
         )
     };

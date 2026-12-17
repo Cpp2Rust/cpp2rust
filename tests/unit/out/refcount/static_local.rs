@@ -31,13 +31,13 @@ pub fn from_local_class_6() -> i32 {
         temporary!(__tmp_0: Value<S_8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<S_8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
-            S_8::get(LvalueRef::bind(temporary!(
+            S_8::get(temporary!(
                 __tmp_0 = Rc::new(RefCell::new(<S_8>::default()))
-            )))
+            ))
         }) + ({
-            S_8::get(LvalueRef::bind(temporary!(
+            S_8::get(temporary!(
                 __tmp_1 = Rc::new(RefCell::new(<S_8>::default()))
-            )))
+            ))
         }))
     };
 }
@@ -50,8 +50,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct S_8 {}
 impl S_8 {
-    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(this: Ptr<Self>) -> i32 {
         return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
     }
 }

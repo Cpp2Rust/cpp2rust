@@ -14,9 +14,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4,])))).decay(),
             4
         ))))
         .as_pointer())
@@ -61,7 +59,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         MoveAssignable::move_assign(
-            (r.as_pointer()).bind_lvalue(),
+            (r.as_pointer()).bind_lvalue().as_pointer(),
             (temporary!(
                 __tmp_2,
                 (__tmp_2.as_pointer()).write(CxxVector::insert_rvalue(
@@ -110,9 +108,7 @@ fn main_0() -> i32 {
     object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([10, 20, 30, 40,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([10, 20, 30, 40,])))).decay(),
             4
         ))))
         .as_pointer())

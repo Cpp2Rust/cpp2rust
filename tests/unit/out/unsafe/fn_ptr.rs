@@ -149,7 +149,7 @@ unsafe fn main_0() -> i32 {
                     Constructor::constructor(
                         (&raw mut __tmp_3),
                         (
-                            (&mut (CxxInitializerList::new(&mut ([1, 2,]) as *const i32, 2)))
+                            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                                 .bind_parameter_object(),
                         )
                     )

@@ -133,8 +133,7 @@ fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_2 = Rc::new(RefCell::new({
-                        let mut __bytes =
-                            Ptr::<i8>::from_string_literal(b"abc").decay().to_c_bytes();
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
@@ -154,9 +153,7 @@ fn main_0() -> i32 {
                     Constructor::constructor(
                         (__tmp_3.as_pointer()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,]))))
-                                .as_pointer()
-                                .decay(),
+                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
                             2
                         ))))
                         .as_pointer())

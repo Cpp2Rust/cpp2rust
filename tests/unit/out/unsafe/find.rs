@@ -15,17 +15,14 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
-        let this = (this.as_ptr() as *const P);
+    pub unsafe fn operator_eq(this: *const Self, o: LvalueRef<Const<P>>) -> bool {
         let o = (o.as_ptr() as *const P);
         return (((*this).x) == ((*o).x));
     }
 }
 operators!(
     P,
-    is_equal = |__lhs, __rhs| {
-        P::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
+    is_equal = |__lhs, __rhs| { P::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs),) },
 );
 pub fn main() {
     unsafe {
@@ -166,7 +163,7 @@ unsafe fn main_0() -> i32 {
     object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4, 5,]) as *const i32, 5)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5,]) as *const i32), 5)))
                 .bind_parameter_object(),
         )
     ));
@@ -381,7 +378,7 @@ unsafe fn main_0() -> i32 {
     object!(p, (CxxVector<P>), |p| Constructor::constructor(
         (p),
         ((&mut (CxxInitializerList::new(
-            &mut ([P { x: 0 }, P { x: 1 }, P { x: 2 },]) as *const P,
+            (&mut ([P { x: 0 }, P { x: 1 }, P { x: 2 },]) as *const P),
             3
         )))
             .bind_parameter_object(),)

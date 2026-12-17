@@ -48,8 +48,7 @@ pub struct T {
     pub v: CxxVector<i32>,
 }
 impl T {
-    pub fn size(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn size(this: Ptr<Self>) -> i32 {
         return ((CxxVector::size((field_ptr!(this, v)).bind_lvalue_const())) as i32);
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -76,16 +75,14 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2]))))
-                    .as_pointer()
-                    .decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay(),
                 2,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         );
     });
-    assert!((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 2));
+    assert!((({ T::size(t.as_pointer(),) }) == 2));
     return 0;
 }
 impl S {}
@@ -108,9 +105,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1]))))
-                    .as_pointer()
-                    .decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay(),
                 1,
             ))))
             .as_pointer())
@@ -124,9 +119,8 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
-        ((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 0)
-            && (({ T::size(LvalueRef::bind(u.as_pointer()),) }) == 0))
-            && (({ T::size(LvalueRef::bind(w.as_pointer()),) }) == 1)
+        ((({ T::size(t.as_pointer(),) }) == 0) && (({ T::size(u.as_pointer(),) }) == 0))
+            && (({ T::size(w.as_pointer(),) }) == 1)
     );
     return ({ sum_0(LvalueRef::bind(c.as_pointer())) });
 }

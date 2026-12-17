@@ -30,13 +30,12 @@ pub struct Flag {
     pub v: i32,
 }
 impl Flag {
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Flag);
+    pub unsafe fn to_bool(this: *const Self) -> bool {
         return (((*this).v) != (0));
     }
 }
 pub unsafe fn use_4(mut f: Flag) -> i32 {
-    assert!(Flag::to_bool(LvalueRef::bind(&raw const f),));
+    assert!(Flag::to_bool(&raw const f,));
     return f.v;
 }
 pub unsafe fn checked_5(mut x: i32) -> i32 {
@@ -59,8 +58,7 @@ pub struct P {
     pub v: i32,
 }
 impl P {
-    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const P);
+    pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).v;
     }
 }
@@ -88,7 +86,7 @@ unsafe fn main_0() -> i32 {
     let mut ptr: *mut i32 = arr.as_mut_ptr();
     assert!(!(ptr).is_null());
     let mut p: P = P { v: 9 };
-    assert!(((P::get(LvalueRef::bind(&raw const p),)) == (9)));
+    assert!(((P::get(&raw const p,)) == (9)));
     let k: i32 = scaled_2(4);
     assert!(((k) == (4)));
     let ce: bool = true;

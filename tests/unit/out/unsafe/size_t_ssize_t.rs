@@ -365,7 +365,7 @@ pub unsafe fn size_t_in_rules_3() {
     object!(v3, (CxxVector<u64>), |v3| Constructor::constructor(
         (v3),
         (
-            (&mut (CxxInitializerList::new(&mut ([(k as u64), (k as u64),]) as *const u64, 2)))
+            (&mut (CxxInitializerList::new((&mut ([(k as u64), (k as u64),]) as *const u64), 2)))
                 .bind_parameter_object(),
         )
     ));
@@ -690,8 +690,7 @@ unsafe fn main_0() -> i32 {
     assert!(((pr.0) == (21_u64)));
     let sizes: [usize; 4] = [1_usize, 2_usize, 3_usize, 4_usize];
     let mut sizes_end: *const usize =
-        (((&sizes as *const [usize; 4]).cast::<[u64; 4]>() as *const u64).add(4) as *const u64)
-            .cast::<usize>();
+        (sizes.as_ptr().add(sizes.len()) as *const u64).cast::<usize>();
     assert!(
         ((((sizes_end as usize)
             .wrapping_sub(sizes.as_ptr() as usize)

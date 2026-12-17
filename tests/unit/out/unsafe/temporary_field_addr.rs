@@ -48,7 +48,7 @@ pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {
         Constructor::constructor(
             (&raw mut (*__return).values),
             (
-                (&mut (CxxInitializerList::new(&mut ([1, 2, 3]) as *const i32, 3)))
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
                     .bind_parameter_object(),
             ),
         );
@@ -56,14 +56,12 @@ pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {
             Constructor::constructor(
                 (&raw mut (*&raw mut (*__return).inner).values),
                 (
-                    (&mut (CxxInitializerList::new(&mut ([4, 5, 6]) as *const i32, 3)))
+                    (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))
                         .bind_parameter_object(),
                 ),
             );
         };
-        (&raw mut (*__return).name).write(std::mem::transmute::<_, [libc::c_char; 8]>(
-            *b"abc\0\0\0\0\0",
-        ));
+        (&raw mut (*__return).name).write(std::mem::transmute(*b"abc\0\0\0\0\0"));
     };
     return;
 }
@@ -146,7 +144,7 @@ unsafe fn main_0() -> i32 {
                 Constructor::constructor(
                     (&raw mut (*&raw mut __tmp_4).values),
                     (
-                        (&mut (CxxInitializerList::new(&mut ([7]) as *const i32, 1)))
+                        (&mut (CxxInitializerList::new((&mut ([7]) as *const i32), 1)))
                             .bind_parameter_object(),
                     ),
                 );
@@ -154,15 +152,12 @@ unsafe fn main_0() -> i32 {
                     Constructor::constructor(
                         (&raw mut (*&raw mut (*&raw mut __tmp_4).inner).values),
                         (
-                            (&mut (CxxInitializerList::new(&mut ([8, 9]) as *const i32, 2)))
+                            (&mut (CxxInitializerList::new((&mut ([8, 9]) as *const i32), 2)))
                                 .bind_parameter_object(),
                         ),
                     );
                 };
-                (&raw mut (*&raw mut __tmp_4).name)
-                    .write(std::mem::transmute::<_, [libc::c_char; 8]>(
-                        *b"x\0\0\0\0\0\0\0",
-                    ));
+                (&raw mut (*&raw mut __tmp_4).name).write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
             })))
             .inner
             .values,

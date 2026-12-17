@@ -41,7 +41,7 @@ fn f11<T1: ByteRepr>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> Ptr<Vec<
 where
     Vec<T1>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0, a1).as_pointer()
+    MoveAssignable::move_assign(a0.as_pointer(), a1).as_pointer()
 }
 
 fn f12<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {

@@ -15,19 +15,15 @@ pub struct table {
 }
 pub static mut T1_0: std::cell::LazyCell<table> = std::cell::LazyCell::new(|| unsafe {
     table {
-        rows: [
-            std::mem::transmute::<_, [libc::c_char; 10]>(*b"alpha\0\0\0\0\0"),
-            [0; 10],
-            [0; 10],
-        ],
+        rows: [std::mem::transmute(*b"alpha\0\0\0\0\0"), [0; 10], [0; 10]],
         count: 1_usize,
     }
 });
 pub static mut T2_1: std::cell::LazyCell<table> = std::cell::LazyCell::new(|| unsafe {
     table {
         rows: [
-            std::mem::transmute::<_, [libc::c_char; 10]>(*b"alpha\0\0\0\0\0"),
-            std::mem::transmute::<_, [libc::c_char; 10]>(*b"beta\0\0\0\0\0\0"),
+            std::mem::transmute(*b"alpha\0\0\0\0\0"),
+            std::mem::transmute(*b"beta\0\0\0\0\0\0"),
             [0; 10],
         ],
         count: 2_usize,
@@ -72,9 +68,9 @@ unsafe fn main_0() -> i32 {
     );
     let mut local: table = table {
         rows: [
-            std::mem::transmute::<_, [libc::c_char; 10]>(*b"one\0\0\0\0\0\0\0"),
-            std::mem::transmute::<_, [libc::c_char; 10]>(*b"two\0\0\0\0\0\0\0"),
-            std::mem::transmute::<_, [libc::c_char; 10]>(*b"three\0\0\0\0\0"),
+            std::mem::transmute(*b"one\0\0\0\0\0\0\0"),
+            std::mem::transmute(*b"two\0\0\0\0\0\0\0"),
+            std::mem::transmute(*b"three\0\0\0\0\0"),
         ],
         count: 3_usize,
     };

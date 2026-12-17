@@ -18,8 +18,7 @@ pub struct MinHeapNode {
     pub right: *mut MinHeapNode,
 }
 impl MinHeapNode {
-    pub unsafe fn IsLeaf(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const MinHeapNode);
+    pub unsafe fn IsLeaf(this: *const Self) -> bool {
         return (((*this).left).is_null()) && (((*this).right).is_null());
     }
 }
@@ -61,11 +60,10 @@ pub struct MinHeap {
 }
 impl MinHeap {
     pub unsafe fn Alloc(
-        this: LvalueRef<Self>,
+        this: *mut Self,
         mut data: libc::c_char,
         mut freq: i32,
     ) -> *mut MinHeapNode {
-        let this = (this.as_ptr() as *mut MinHeap);
         (*(*this)
             .alloc
             .as_deref()
@@ -82,8 +80,7 @@ impl MinHeap {
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
             .add(((*this).next.postfix_inc() as usize))) as *mut MinHeapNode);
     }
-    pub unsafe fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
-        let this = (this.as_ptr() as *mut MinHeap);
+    pub unsafe fn Heapify(this: *mut Self, mut idx: i32) {
         let mut smallest: i32 = idx;
         let mut left: i32 = (((2) * (idx)) + (1));
         let mut right: i32 = (((2) * (idx)) + (2));
@@ -145,11 +142,10 @@ impl MinHeap {
                     .add((idx as usize))));
                 Swap_0(LvalueRef::bind(_a), LvalueRef::bind(_b))
             });
-            MinHeap::Heapify(LvalueRef::bind(this), smallest);
+            MinHeap::Heapify(this, smallest);
         }
     }
-    pub unsafe fn ExtractMin(this: LvalueRef<Self>) -> *mut MinHeapNode {
-        let this = (this.as_ptr() as *mut MinHeap);
+    pub unsafe fn ExtractMin(this: *mut Self) -> *mut MinHeapNode {
         let mut out: *mut MinHeapNode = (*(*this)
             .arr
             .as_deref()
@@ -171,11 +167,10 @@ impl MinHeap {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
             .add(((*this).size as usize)));
-        MinHeap::Heapify(LvalueRef::bind(this), 0);
+        MinHeap::Heapify(this, 0);
         return out;
     }
-    pub unsafe fn Insert(this: LvalueRef<Self>, mut node: *mut MinHeapNode) {
-        let this = (this.as_ptr() as *mut MinHeap);
+    pub unsafe fn Insert(this: *mut Self, mut node: *mut MinHeapNode) {
         (*this).size.prefix_inc();
         let mut i: i32 = (((*this).size) - (1));
         'loop_: while ((i) != (0))
@@ -213,12 +208,11 @@ impl MinHeap {
             .add((i as usize))) = node;
     }
     pub unsafe fn Build(
-        this: LvalueRef<Self>,
+        this: *mut Self,
         data: LvalueRef<Option<Box<[libc::c_char]>>>,
         freq: LvalueRef<Option<Box<[i32]>>>,
         mut n: i32,
     ) {
-        let this = (this.as_ptr() as *mut MinHeap);
         let data = (data.as_ptr() as *mut Option<Box<[libc::c_char]>>);
         let freq = (freq.as_ptr() as *mut Option<Box<[i32]>>);
         {
@@ -240,7 +234,7 @@ impl MinHeap {
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                             .add((i as usize)));
-                        MinHeap::Alloc(LvalueRef::bind(this), _data, _freq)
+                        MinHeap::Alloc(this, _data, _freq)
                     });
                 }
                 i.prefix_inc();
@@ -250,7 +244,7 @@ impl MinHeap {
             let mut i: i32 = ((((*this).size) - (2)) / (2));
             'loop_: while ((i) >= (0)) {
                 'for_body: {
-                    MinHeap::Heapify(LvalueRef::bind(this), i);
+                    MinHeap::Heapify(this, i);
                 }
                 i.prefix_dec();
             }
@@ -298,11 +292,9 @@ pub unsafe fn Huffman_2(
         minHeap, size,
     ));
     MinHeap::Build(
-        LvalueRef::bind(
-            &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                v as *const MinHeap as *mut MinHeap
-            })),
-        ),
+        &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
+            v as *const MinHeap as *mut MinHeap
+        })),
         LvalueRef::bind(data),
         LvalueRef::bind(freq),
         size,
@@ -313,33 +305,29 @@ pub unsafe fn Huffman_2(
     .size)
         != (1))
     {
-        let mut left: *mut MinHeapNode = MinHeap::ExtractMin(LvalueRef::bind(
+        let mut left: *mut MinHeapNode = MinHeap::ExtractMin(
             &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
                 v as *const MinHeap as *mut MinHeap
             })),
-        ));
-        let mut right: *mut MinHeapNode = MinHeap::ExtractMin(LvalueRef::bind(
+        );
+        let mut right: *mut MinHeapNode = MinHeap::ExtractMin(
             &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
                 v as *const MinHeap as *mut MinHeap
             })),
-        ));
+        );
         let mut top: *mut MinHeapNode = MinHeap::Alloc(
-            LvalueRef::bind(
-                &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                    v as *const MinHeap as *mut MinHeap
-                })),
-            ),
+            &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
+                v as *const MinHeap as *mut MinHeap
+            })),
             ('$' as libc::c_char),
             (((*left).freq) + ((*right).freq)),
         );
         (*top).left = left;
         (*top).right = right;
         MinHeap::Insert(
-            LvalueRef::bind(
-                &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                    v as *const MinHeap as *mut MinHeap
-                })),
-            ),
+            &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
+                v as *const MinHeap as *mut MinHeap
+            })),
             top,
         );
     }
@@ -424,7 +412,7 @@ pub unsafe fn CollectCodes_4(
             LvalueRef::bind(next),
         );
     }
-    if MinHeapNode::IsLeaf(LvalueRef::bind(&raw const (*(root).cast_const()))) {
+    if MinHeapNode::IsLeaf(&raw const (*(root).cast_const())) {
         CollectCode_3(
             LvalueRef::bind(arr),
             top,
@@ -447,11 +435,11 @@ pub unsafe fn HuffmanCodes_5(
         LvalueRef::bind(freq),
         size,
     ));
-    let mut root: *mut MinHeapNode = MinHeap::ExtractMin(LvalueRef::bind(
+    let mut root: *mut MinHeapNode = MinHeap::ExtractMin(
         &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const MinHeap as *mut MinHeap
         })),
-    ));
+    );
     let mut arr: Option<Box<[i32]>> = Some((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>());
     let _dtor_arr =
         std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });

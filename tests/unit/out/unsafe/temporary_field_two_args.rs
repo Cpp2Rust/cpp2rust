@@ -44,7 +44,7 @@ pub unsafe fn make_0(__return: *mut Outer) {
         Constructor::constructor(
             (&raw mut (*__return).values),
             (
-                (&mut (CxxInitializerList::new(&mut ([1, 2, 3]) as *const i32, 3)))
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
                     .bind_parameter_object(),
             ),
         );
@@ -52,7 +52,7 @@ pub unsafe fn make_0(__return: *mut Outer) {
             Constructor::constructor(
                 (&raw mut (*&raw mut (*__return).inner).values),
                 (
-                    (&mut (CxxInitializerList::new(&mut ([4, 5, 6]) as *const i32, 3)))
+                    (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))
                         .bind_parameter_object(),
                 ),
             );

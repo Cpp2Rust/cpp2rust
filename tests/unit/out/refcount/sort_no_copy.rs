@@ -39,8 +39,7 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
-        let this = this.as_pointer();
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -48,8 +47,7 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
-        let this = this.as_pointer();
+    fn move_assign(this: Ptr<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         return LvalueRef::bind((this).clone());
@@ -761,7 +759,7 @@ fn main_0() -> i32 {
                                 .bind_lvalue_const(),
                         ) {
                             CopyAssignable::copy_assign(
-                                __best.as_pointer().bind_lvalue(),
+                                __best.as_pointer(),
                                 __it.as_pointer().bind_lvalue_const(),
                             );
                         }

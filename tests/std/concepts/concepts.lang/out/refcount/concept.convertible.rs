@@ -46,47 +46,46 @@ pub struct p1_convertible_to_Ratio {
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
 operators!(
     p1_convertible_to_Ratio,
     is_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } == {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } != {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_less = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } < {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_greater = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } > {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_less_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } <= {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_greater_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } >= {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
         })
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }),
-            &({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) }),
+            &({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }),
+            &({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) }),
         ))
     },
 );
@@ -110,7 +109,7 @@ pub fn test_1() {
         numerator: 8,
         denominator: 4,
     }));
-    let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind(ratio.as_pointer())) });
+    let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(ratio.as_pointer()) });
     assert!((value == 2));
     object!(
         converted,
@@ -144,11 +143,7 @@ pub fn test_1() {
                             ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                         );
                         let __arg0 = __arg0.as_pointer();
-                        __return.write(
-                            ({
-                                p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__arg0).clone()))
-                            }),
-                        );
+                        __return.write(({ p1_convertible_to_Ratio::to_i32((__arg0).clone()) }));
                     };
                 }
             }

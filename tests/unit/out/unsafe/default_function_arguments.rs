@@ -56,8 +56,7 @@ pub unsafe fn by_global_ref_7(b: LvalueRef<Const<Bar>>) -> i32 {
 pub unsafe fn shifted_8(mut x: i32, mut y: i32) -> i32 {
     return ((x) + (y));
 }
-pub unsafe fn first_9(r: RvalueRef<[i32; 3]>) -> i32 {
-    let r = (r.as_ptr() as *mut [i32; 3]);
+pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     return (*r)[(0) as usize];
 }
 #[repr(C)]
@@ -151,7 +150,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_5 = [4, 5, 6,]);
-                first_9(RvalueRef::bind(&mut __tmp_5))
+                first_9(&mut __tmp_5)
             }) == (4))
         )
     };

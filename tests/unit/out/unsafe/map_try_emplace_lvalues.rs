@@ -109,8 +109,7 @@ impl Owner {
             __v
         })));
     }
-    pub unsafe fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *mut Owner);
+    pub unsafe fn value(this: *mut Self) -> LvalueRef<Const<i32>> {
         return LvalueRef::bind(
             &(*(*this).ptr.as_deref().map_or(::std::ptr::null_mut(), |v| {
                 v as *const Temporary as *mut Temporary
@@ -152,8 +151,7 @@ impl Held {
         let n = (n.as_ptr() as *const i32);
         (&raw mut (*this).ptr).write((n));
     }
-    pub unsafe fn constructor_3(this: *mut Self, n: LvalueRef<Const<[i32; 2]>>, mut _a1: i32) {
-        let n = (n.as_ptr() as *const [i32; 2]);
+    pub unsafe fn constructor_3(this: *mut Self, n: *const [i32; 2], mut _a1: i32) {
         (&raw mut (*this).ptr).write((*n).as_ptr());
     }
 }
@@ -1089,7 +1087,7 @@ unsafe fn main_0() -> i32 {
                                             let mut __v: Held = ZeroInitialization::zero_init();
                                             Held::constructor_3(
                                                 &raw mut __v,
-                                                LvalueRef::bind(&ordinary_array),
+                                                &ordinary_array,
                                                 (*__tmp_100),
                                             );
                                             __v
@@ -1117,7 +1115,7 @@ unsafe fn main_0() -> i32 {
                                             let mut __v: Held = ZeroInitialization::zero_init();
                                             Held::constructor_3(
                                                 &raw mut __v,
-                                                LvalueRef::bind(__tmp_102),
+                                                __tmp_102,
                                                 (*__tmp_104),
                                             );
                                             __v
@@ -1403,12 +1401,12 @@ unsafe fn main_0() -> i32 {
                             {
                                 temporary!(__tmp_122: Owner = ZeroInitialization::zero_init());
                                 {
-                                    match ((((Owner::value(LvalueRef::bind(
+                                    match ((((Owner::value(
                                         &mut (*(temporary!(
                                             __tmp_122,
                                             Owner::constructor_1(&raw mut __tmp_122)
                                         ))),
-                                    )))
+                                    ))
                                     .as_ptr()
                                         as *const i32)
                                         as *const i32),)

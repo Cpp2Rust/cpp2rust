@@ -47,8 +47,7 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub fn inc(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn inc(this: Ptr<Self>) {
         field!(this, n).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -124,7 +123,7 @@ fn main_0() -> i32 {
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
     let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::default()));
-    ({ Counter::inc(LvalueRef::bind(counter.as_pointer())) });
+    ({ Counter::inc(counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;
 }

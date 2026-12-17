@@ -50,8 +50,7 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
 #[byte_size(1)]
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
 impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
-    pub fn scale(this: LvalueRef<Const<Self>>, mut count: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn scale(this: Ptr<Self>, mut count: i32) -> i32 {
         return (count
             * (p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32));
     }
@@ -70,10 +69,7 @@ pub fn test_5() {
     );
     assert!(
         (({
-            p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum::scale(
-                LvalueRef::bind(object.as_pointer()),
-                2,
-            )
+            p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum::scale(object.as_pointer(), 2)
         }) == 16)
     );
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small as i32) == 3));
@@ -150,8 +146,7 @@ pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub anon_9: anon_9,
 }
 impl p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
-    pub fn read_count(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn read_count(this: Ptr<Self>) -> i32 {
         return (anon_9::member_count(field_ptr!(this, anon_9)).read());
     }
 }
@@ -169,7 +164,7 @@ pub fn test_10() {
     assert!(
         (({
             p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion::read_count(
-                LvalueRef::bind(object.as_pointer()),
+                object.as_pointer(),
             )
         }) == 6)
     );
@@ -212,15 +207,13 @@ pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub const_calls: i32,
 }
 impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    pub fn get_1(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_1(this: Ptr<Self>) -> i32 {
         field!(this, plain_calls).with_mut(|__v| {
             __v.prefix_inc();
         });
         return 1;
     }
-    pub fn get_2(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_2(this: Ptr<Self>) -> i32 {
         field!(this, const_calls).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -247,19 +240,14 @@ pub fn test_12() {
     let view: Ptr<p3_2_const_qualified_member_is_distinct_HasConstOverload> = object.as_pointer();
     assert!(
         (({
-            p3_2_const_qualified_member_is_distinct_HasConstOverload::get_1(LvalueRef::bind(
-                object.as_pointer(),
-            ))
+            p3_2_const_qualified_member_is_distinct_HasConstOverload::get_1(object.as_pointer())
         }) == 1)
     );
     assert!(({ (*object.borrow()).plain_calls } == 1));
     assert!(({ (*object.borrow()).const_calls } == 0));
     assert!(
-        (({
-            p3_2_const_qualified_member_is_distinct_HasConstOverload::get_2(LvalueRef::bind(
-                (view).clone(),
-            ))
-        }) == 2)
+        (({ p3_2_const_qualified_member_is_distinct_HasConstOverload::get_2((view).clone(),) })
+            == 2)
     );
     assert!(({ (*object.borrow()).plain_calls } == 1));
     assert!(({ (*object.borrow()).const_calls } == 1));
@@ -290,8 +278,7 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         (*explicit_calls_13.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ self_.with(|__s| __s.base) } + { amount });
     }
-    pub fn pick_2(this: RvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn pick_2(this: Ptr<Self>, mut amount: i32) -> i32 {
         (*rvalue_calls_14.with(Value::clone).borrow_mut()).prefix_inc();
         return ((this.with(|__s| __s.base) + amount) + 100);
     }
@@ -328,7 +315,7 @@ pub fn test_15() {
         temporary!(__tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( RvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )))) , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() ))) , 2 , )
             }) == 112)
         )
     };
@@ -347,13 +334,11 @@ thread_local!(
 #[byte_size(1)]
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
-    pub fn get_1(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_1(this: Ptr<Self>) -> i32 {
         (*lvalue_calls_16.with(Value::clone).borrow_mut()).prefix_inc();
         return 3;
     }
-    pub fn get_2(this: RvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_2(this: Ptr<Self>) -> i32 {
         (*rvalue_calls_17.with(Value::clone).borrow_mut()).prefix_inc();
         return 4;
     }
@@ -365,7 +350,7 @@ pub fn test_18() {
     assert!(
         (({
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_1(
-                LvalueRef::bind(object.as_pointer()),
+                object.as_pointer(),
             )
         }) == 3)
     );
@@ -375,7 +360,12 @@ pub fn test_18() {
         temporary!(__tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads :: get_2 ( RvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >::default() )))) , )
+                p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(temporary!(
+                    __tmp_1 = Rc::new(RefCell::new(
+                        <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default(
+                        )
+                    ))
+                ))
             }) == 4)
         )
     };
@@ -384,7 +374,7 @@ pub fn test_18() {
     assert!(
         (({
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(
-                RvalueRef::bind(object.as_pointer()),
+                object.as_pointer(),
             )
         }) == 4)
     );
@@ -406,15 +396,13 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn get_1_int(this: LvalueRef<Self>, mut value: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_1_int(this: Ptr<Self>, mut value: i32) -> i32 {
         field!(this, plain_calls).with_mut(|__v| {
             __v.prefix_inc();
         });
         return (value + 1);
     }
-    pub fn get_2_int(this: LvalueRef<Const<Self>>, mut value: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_2_int(this: Ptr<Self>, mut value: i32) -> i32 {
         field!(this, const_calls).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -442,7 +430,7 @@ pub fn test_19() {
     assert!(
         (({
             p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload::get_1_int(
-                LvalueRef::bind(object.as_pointer()),
+                object.as_pointer(),
                 10,
             )
         }) == 11)
@@ -452,7 +440,7 @@ pub fn test_19() {
     assert!(
         (({
             p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload::get_2_int(
-                LvalueRef::bind((view).clone()),
+                (view).clone(),
                 10,
             )
         }) == 12)
@@ -472,13 +460,11 @@ thread_local!(
 #[byte_size(1)]
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
-    pub fn get_1_int(this: LvalueRef<Self>, mut value: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_1_int(this: Ptr<Self>, mut value: i32) -> i32 {
         (*lvalue_calls_20.with(Value::clone).borrow_mut()).prefix_inc();
         return (value + 3);
     }
-    pub fn get_2_int(this: RvalueRef<Self>, mut value: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn get_2_int(this: Ptr<Self>, mut value: i32) -> i32 {
         (*rvalue_calls_21.with(Value::clone).borrow_mut()).prefix_inc();
         return (value + 4);
     }
@@ -487,7 +473,7 @@ pub fn test_22() {
     let object : Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )) ;
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_1_int ( LvalueRef::bind(object .as_pointer() ) , 10 , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_1_int ( object .as_pointer() , 10 , )
         }) == 13)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
@@ -496,7 +482,7 @@ pub fn test_22() {
         temporary!(__tmp_2: Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( RvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )))) , 10 , )
+                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ))) , 10 , )
             }) == 14)
         )
     };
@@ -504,7 +490,7 @@ pub fn test_22() {
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 1));
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( RvalueRef::bind(object .as_pointer() ) , 10 , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( object .as_pointer() , 10 , )
         }) == 14)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));

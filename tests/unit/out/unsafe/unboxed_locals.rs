@@ -126,7 +126,7 @@ unsafe fn main_0() -> i32 {
     p = (&mut elem[(0) as usize] as *mut i32);
     (*p) = 9;
     assert!(((elem[(0) as usize]) == (9)));
-    let mut str: [libc::c_char; 8] = std::mem::transmute::<_, [libc::c_char; 8]>(*b"abc\0\0\0\0\0");
+    let mut str: [libc::c_char; 8] = std::mem::transmute(*b"abc\0\0\0\0\0");
     str[(0) as usize] = ('x' as libc::c_char);
     assert!(
         ((str[(0) as usize] as i32) == (('x' as libc::c_char) as i32))

@@ -17,7 +17,7 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3, 4,]) as *const i32, 4)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4,]) as *const i32), 4)))
                 .bind_parameter_object(),
         )
     ));
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         &mut *MoveAssignable::move_assign(
-            (&mut r).bind_lvalue(),
+            (&mut r).bind_lvalue().as_ptr(),
             (temporary!(
                 __tmp_2,
                 (&raw mut __tmp_2).write(CxxVector::insert_rvalue(
@@ -96,7 +96,7 @@ unsafe fn main_0() -> i32 {
     object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w),
         (
-            (&mut (CxxInitializerList::new(&mut ([10, 20, 30, 40,]) as *const i32, 4)))
+            (&mut (CxxInitializerList::new((&mut ([10, 20, 30, 40,]) as *const i32), 4)))
                 .bind_parameter_object(),
         )
     ));

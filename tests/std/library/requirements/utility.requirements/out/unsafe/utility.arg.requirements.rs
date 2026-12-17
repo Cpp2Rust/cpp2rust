@@ -16,10 +16,9 @@ pub struct table28_equal_operator_Ticket {
 }
 impl table28_equal_operator_Ticket {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<table28_equal_operator_Ticket>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const table28_equal_operator_Ticket);
         let other = (other.as_ptr() as *const table28_equal_operator_Ticket);
         return (((*this).number) == ((*other).number));
     }
@@ -27,16 +26,10 @@ impl table28_equal_operator_Ticket {
 operators!(
     table28_equal_operator_Ticket,
     is_equal = |__lhs, __rhs| {
-        table28_equal_operator_Ticket::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
+        table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs))
     },
     is_not_equal = |__lhs, __rhs| {
-        !(table28_equal_operator_Ticket::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        !(table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs)))
     },
 );
 pub unsafe fn test_0() {
@@ -46,13 +39,13 @@ pub unsafe fn test_0() {
         |tickets| Constructor::constructor(
             (tickets),
             ((&mut (CxxInitializerList::new(
-                &mut ([
+                (&mut ([
                     table28_equal_operator_Ticket { number: 4 },
                     table28_equal_operator_Ticket { number: 4 },
                     table28_equal_operator_Ticket { number: 7 },
                     table28_equal_operator_Ticket { number: 9 },
                     table28_equal_operator_Ticket { number: 9 },
-                ]) as *const table28_equal_operator_Ticket,
+                ]) as *const table28_equal_operator_Ticket),
                 5
             )))
                 .bind_parameter_object(),)
@@ -257,63 +250,40 @@ pub struct table28_result_convertible_to_bool_Truth {
     pub value: bool,
 }
 impl table28_result_convertible_to_bool_Truth {
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Truth);
+    pub unsafe fn to_bool(this: *const Self) -> bool {
         return (*this).value;
     }
 }
 operators!(
     table28_result_convertible_to_bool_Truth,
     is_equal = |__lhs, __rhs| {
-        ((table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            == (table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            == (table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            != (table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            != (table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_less = |__lhs, __rhs| {
-        ((table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            < (table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            < (table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_greater = |__lhs, __rhs| {
-        ((table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            > (table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            > (table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            <= (table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            <= (table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            >= (table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            >= (table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__lhs),
-            )) as i32),
-            &(table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32),
+            &(table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32),
+            &(table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32),
         ))
     },
 );
@@ -326,10 +296,9 @@ pub struct table28_result_convertible_to_bool_Ticket {
 }
 impl table28_result_convertible_to_bool_Ticket {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
     ) -> table28_result_convertible_to_bool_Truth {
-        let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
         let other = (other.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
         return table28_result_convertible_to_bool_Truth {
             value: (((*this).number) == ((*other).number)),
@@ -340,21 +309,21 @@ operators!(
     table28_result_convertible_to_bool_Ticket,
     equal = |__return, __lhs, __rhs| -> table28_result_convertible_to_bool_Truth {
         __return.write(table28_result_convertible_to_bool_Ticket::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ));
     },
     is_equal = |__lhs, __rhs| {
         {
             temporary!(__tmp_14: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
-            table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
+            table28_result_convertible_to_bool_Truth::to_bool(
                 &(*(temporary!(
                     __tmp_14 = table28_result_convertible_to_bool_Ticket::operator_eq(
-                        LvalueRef::bind(&raw const (*__lhs)),
+                        &raw const (*__lhs),
                         LvalueRef::bind(__rhs),
                     )
                 ))),
-            ))
+            )
         }
     },
 );
@@ -367,10 +336,9 @@ pub struct table28_result_convertible_to_bool_Badge {
 }
 impl table28_result_convertible_to_bool_Badge {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<i32>>,
     ) -> table28_result_convertible_to_bool_Truth {
-        let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Badge);
         let other = (other.as_ptr() as *const i32);
         return table28_result_convertible_to_bool_Truth {
             value: (((*this).id) == (*other)),
@@ -382,21 +350,21 @@ operators!(
     i32,
     equal = |__return, __lhs, __rhs| -> table28_result_convertible_to_bool_Truth {
         __return.write(table28_result_convertible_to_bool_Badge::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ));
     },
     is_equal = |__lhs, __rhs| {
         {
             temporary!(__tmp_15: table28_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
-            table28_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
+            table28_result_convertible_to_bool_Truth::to_bool(
                 &(*(temporary!(
                     __tmp_15 = table28_result_convertible_to_bool_Badge::operator_eq(
-                        LvalueRef::bind(&raw const (*__lhs)),
+                        &raw const (*__lhs),
                         LvalueRef::bind(__rhs),
                     )
                 ))),
-            ))
+            )
         }
     },
 );
@@ -407,11 +375,11 @@ pub unsafe fn test_1() {
         |tickets| Constructor::constructor(
             (tickets),
             ((&mut (CxxInitializerList::new(
-                &mut ([
+                (&mut ([
                     table28_result_convertible_to_bool_Ticket { number: 4 },
                     table28_result_convertible_to_bool_Ticket { number: 7 },
                     table28_result_convertible_to_bool_Ticket { number: 9 },
-                ]) as *const table28_result_convertible_to_bool_Ticket,
+                ]) as *const table28_result_convertible_to_bool_Ticket),
                 3
             )))
                 .bind_parameter_object(),)
@@ -534,11 +502,11 @@ pub unsafe fn test_1() {
         |badges| Constructor::constructor(
             (badges),
             ((&mut (CxxInitializerList::new(
-                &mut ([
+                (&mut ([
                     table28_result_convertible_to_bool_Badge { id: 1 },
                     table28_result_convertible_to_bool_Badge { id: 2 },
                     table28_result_convertible_to_bool_Badge { id: 3 },
-                ]) as *const table28_result_convertible_to_bool_Badge,
+                ]) as *const table28_result_convertible_to_bool_Badge),
                 3
             )))
                 .bind_parameter_object(),)
@@ -659,10 +627,9 @@ pub struct table29_member_operator_Version {
 }
 impl table29_member_operator_Version {
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<table29_member_operator_Version>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const table29_member_operator_Version);
         let other = (other.as_ptr() as *const table29_member_operator_Version);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)).prefix_inc();
         return (((*this).major) < ((*other).major))
@@ -672,10 +639,7 @@ impl table29_member_operator_Version {
 operators!(
     table29_member_operator_Version,
     is_less = |__lhs, __rhs| {
-        table29_member_operator_Version::operator_lt(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
+        table29_member_operator_Version::operator_lt(&raw const (*__lhs), LvalueRef::bind(__rhs))
     },
 );
 pub unsafe fn test_3() {
@@ -716,11 +680,11 @@ pub unsafe fn test_3() {
         |versions| Constructor::constructor(
             (versions),
             ((&mut (CxxInitializerList::new(
-                &mut ([
+                (&mut ([
                     table29_member_operator_Version { major: 2, minor: 1 },
                     table29_member_operator_Version { major: 1, minor: 9 },
                     table29_member_operator_Version { major: 2, minor: 0 },
-                ]) as *const table29_member_operator_Version,
+                ]) as *const table29_member_operator_Version),
                 3
             )))
                 .bind_parameter_object(),)
@@ -829,7 +793,7 @@ pub unsafe fn test_3() {
                                     .bind_lvalue_const(),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_38).bind_lvalue(),
+                                    (&raw mut __tmp_38),
                                     __it.bind_lvalue_const(),
                                 );
                             }
@@ -877,20 +841,16 @@ pub struct table29_other_operator_shapes_Weight {
 }
 impl table29_other_operator_shapes_Weight {
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         mut other: table29_other_operator_shapes_Weight,
     ) -> bool {
-        let this = (this.as_ptr() as *const table29_other_operator_shapes_Weight);
         return (((*this).grams) < (other.grams));
     }
 }
 operators!(
     table29_other_operator_shapes_Weight,
     is_less = |__lhs, __rhs| {
-        table29_other_operator_shapes_Weight::operator_lt(
-            LvalueRef::bind(&raw const (*__lhs)),
-            (*__rhs),
-        )
+        table29_other_operator_shapes_Weight::operator_lt(&raw const (*__lhs), (*__rhs))
     },
 );
 #[repr(C)]
@@ -926,10 +886,9 @@ pub struct table29_other_operator_shapes_Depth {
 }
 impl table29_other_operator_shapes_Depth {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const table29_other_operator_shapes_Depth);
         let other = (other.as_ptr() as *const table29_other_operator_shapes_Depth);
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &((*this).millimeters),
@@ -941,25 +900,25 @@ operators!(
     table29_other_operator_shapes_Depth,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(table29_other_operator_shapes_Depth::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(table29_other_operator_shapes_Depth::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(table29_other_operator_shapes_Depth::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(table29_other_operator_shapes_Depth::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
@@ -974,10 +933,9 @@ pub struct table29_other_operator_shapes_Length {
 }
 impl table29_other_operator_shapes_Length {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const table29_other_operator_shapes_Length);
         let _a0 = (_a0.as_ptr() as *const table29_other_operator_shapes_Length);
         {
             let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
@@ -990,10 +948,9 @@ impl table29_other_operator_shapes_Length {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const table29_other_operator_shapes_Length);
         let _a0 = (_a0.as_ptr() as *const table29_other_operator_shapes_Length);
         return (((*this).meters) == ((*_a0).meters));
     }
@@ -1002,43 +959,43 @@ operators!(
     table29_other_operator_shapes_Length,
     is_equal = |__lhs, __rhs| {
         table29_other_operator_shapes_Length::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         )
     },
     is_not_equal = |__lhs, __rhs| {
         !(table29_other_operator_shapes_Length::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(table29_other_operator_shapes_Length::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_greater = |__lhs, __rhs| {
         libcc2rs::is_gt(table29_other_operator_shapes_Length::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(table29_other_operator_shapes_Length::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(table29_other_operator_shapes_Length::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         table29_other_operator_shapes_Length::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         )
     },
@@ -1138,63 +1095,40 @@ pub struct table29_result_convertible_to_bool_Truth {
     pub value: bool,
 }
 impl table29_result_convertible_to_bool_Truth {
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const table29_result_convertible_to_bool_Truth);
+    pub unsafe fn to_bool(this: *const Self) -> bool {
         return (*this).value;
     }
 }
 operators!(
     table29_result_convertible_to_bool_Truth,
     is_equal = |__lhs, __rhs| {
-        ((table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            == (table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            == (table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            != (table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            != (table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_less = |__lhs, __rhs| {
-        ((table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            < (table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            < (table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_greater = |__lhs, __rhs| {
-        ((table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            > (table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            > (table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            <= (table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            <= (table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(&raw const (*__lhs)))
-            as i32)
-            >= (table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32))
+        ((table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32)
+            >= (table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__lhs),
-            )) as i32),
-            &(table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
-                &raw const (*__rhs),
-            )) as i32),
+            &(table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) as i32),
+            &(table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) as i32),
         ))
     },
 );
@@ -1207,10 +1141,9 @@ pub struct table29_result_convertible_to_bool_Priority {
 }
 impl table29_result_convertible_to_bool_Priority {
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
     ) -> table29_result_convertible_to_bool_Truth {
-        let this = (this.as_ptr() as *const table29_result_convertible_to_bool_Priority);
         let other = (other.as_ptr() as *const table29_result_convertible_to_bool_Priority);
         return table29_result_convertible_to_bool_Truth {
             value: (((*this).level) < ((*other).level)),
@@ -1221,21 +1154,21 @@ operators!(
     table29_result_convertible_to_bool_Priority,
     less = |__return, __lhs, __rhs| -> table29_result_convertible_to_bool_Truth {
         __return.write(table29_result_convertible_to_bool_Priority::operator_lt(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         ));
     },
     is_less = |__lhs, __rhs| {
         {
             temporary!(__tmp_50: table29_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
-            table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
+            table29_result_convertible_to_bool_Truth::to_bool(
                 &(*(temporary!(
                     __tmp_50 = table29_result_convertible_to_bool_Priority::operator_lt(
-                        LvalueRef::bind(&raw const (*__lhs)),
+                        &raw const (*__lhs),
                         LvalueRef::bind(__rhs),
                     )
                 ))),
-            ))
+            )
         }
     },
 );
@@ -1288,11 +1221,11 @@ pub unsafe fn test_6() {
         |priorities| Constructor::constructor(
             (priorities),
             ((&mut (CxxInitializerList::new(
-                &mut ([
+                (&mut ([
                     table29_result_convertible_to_bool_Priority { level: 5 },
                     table29_result_convertible_to_bool_Priority { level: 1 },
                     table29_result_convertible_to_bool_Priority { level: 3 },
-                ]) as *const table29_result_convertible_to_bool_Priority,
+                ]) as *const table29_result_convertible_to_bool_Priority),
                 3
             )))
                 .bind_parameter_object(),)
@@ -1393,7 +1326,7 @@ pub unsafe fn test_6() {
                                     .bind_lvalue_const(),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_57).bind_lvalue(),
+                                    (&raw mut __tmp_57),
                                     __it.bind_lvalue_const(),
                                 );
                             }
@@ -1418,10 +1351,9 @@ pub struct pairs_spec_p3_members_order_pairs_Rank {
 }
 impl pairs_spec_p3_members_order_pairs_Rank {
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Self>>,
+        this: *const Self,
         other: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
         let other = (other.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
         return (((*this).value) < ((*other).value));
     }
@@ -1430,7 +1362,7 @@ operators!(
     pairs_spec_p3_members_order_pairs_Rank,
     is_less = |__lhs, __rhs| {
         pairs_spec_p3_members_order_pairs_Rank::operator_lt(
-            LvalueRef::bind(&raw const (*__lhs)),
+            &raw const (*__lhs),
             LvalueRef::bind(__rhs),
         )
     },

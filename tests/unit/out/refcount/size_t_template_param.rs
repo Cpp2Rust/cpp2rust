@@ -6,10 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn array_ref_0(a: LvalueRef<Box<[u64]>>) -> u64 {
-    let a = a.as_pointer();
-    elem!(a.decay(), 0).write({ (elem!(a.decay(), 0).read()).wrapping_add(1_u64) });
-    return (elem!(a.decay(), (3_u64 as u64).wrapping_sub(1_u64)).read());
+pub fn array_ref_0(a: Ptr<u64>) -> u64 {
+    elem!(a, 0).write({ (elem!(a, 0).read()).wrapping_add(1_u64) });
+    return (elem!(a, (3_u64 as u64).wrapping_sub(1_u64)).read());
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -56,13 +55,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let a1: Value<Box<[usize]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([1_usize, 2_usize, 3_usize])));
-    assert!(
-        (({
-            array_ref_0(LvalueRef::bind(
-                (a1.as_pointer()).reinterpret_cast::<Box<[u64]>>(),
-            ))
-        }) == 3_u64)
-    );
+    assert!((({ array_ref_0((a1.decay()).reinterpret_cast::<u64>(),) }) == 3_u64));
     assert!(({ ((*a1.borrow())[(0) as usize] == 2_usize) }));
     let a2: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::<[_]>::from([4_usize, 5_usize])));
     object!(

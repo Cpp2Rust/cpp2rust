@@ -118,7 +118,7 @@ pub fn test_4() {
         DefaultConstructible::default_constructor((strings.clone()))
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"text").decay().to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"text").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -135,13 +135,11 @@ pub fn test_4() {
                 0_usize,
             ),)
             {
-                (__tmp_0,) => Ptr::<i8>::from_string_literal(b"text")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*__tmp_0.upgrade().deref())
-                            [..(*__tmp_0.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    }),
+                (__tmp_0,) => Ptr::<i8>::from_string_literal(b"text").with_c_str(|__s| {
+                    (*__tmp_0.upgrade().deref())
+                        [..(*__tmp_0.upgrade().deref()).len().saturating_sub(1)]
+                        == *__s
+                }),
             }
         })
     );

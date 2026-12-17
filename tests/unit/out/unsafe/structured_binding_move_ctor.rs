@@ -50,8 +50,7 @@ pub struct Holder {
     pub ys: CxxVector<i32>,
 }
 impl Holder {
-    pub unsafe fn extract(this: RvalueRef<Self>, __return: *mut Holder) {
-        let this = (this.as_ptr() as *mut Holder);
+    pub unsafe fn extract(this: *mut Self, __return: *mut Holder) {
         {
             MoveConstructible::move_constructor(
                 (&raw mut (*__return).xs),
@@ -88,21 +87,20 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor(
             (&raw mut (*h).xs),
             (
-                (&mut (CxxInitializerList::new(&mut ([1, 2, 3]) as *const i32, 3)))
+                (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
                     .bind_parameter_object(),
             ),
         );
         Constructor::constructor(
             (&raw mut (*h).ys),
             (
-                (&mut (CxxInitializerList::new(&mut ([4, 5]) as *const i32, 2)))
+                (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2)))
                     .bind_parameter_object(),
             ),
         );
     });
     object!(__decomp_3, (Holder), |__decomp_3| Holder::extract(
-        RvalueRef::bind(&raw mut h),
-        __decomp_3,
+        &raw mut h, __decomp_3,
     ));
     assert!(((CxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));

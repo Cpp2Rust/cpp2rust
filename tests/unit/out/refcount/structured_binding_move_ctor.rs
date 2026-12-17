@@ -59,8 +59,7 @@ pub struct Holder {
     pub ys: CxxVector<i32>,
 }
 impl Holder {
-    pub fn extract(this: RvalueRef<Self>, __return: Ptr<Holder>) {
-        let this = this.as_pointer();
+    pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
         {
             MoveConstructible::move_constructor(
                 (field_ptr!(__return.clone(), xs)),
@@ -98,9 +97,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(h.clone(), xs)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3]))))
-                    .as_pointer()
-                    .decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
                 3,
             ))))
             .as_pointer())
@@ -109,9 +106,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(h.clone(), ys)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5]))))
-                    .as_pointer()
-                    .decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
                 2,
             ))))
             .as_pointer())
@@ -119,7 +114,7 @@ fn main_0() -> i32 {
         );
     });
     object!(__decomp_3, (Holder), |__decomp_3| ({
-        Holder::extract(RvalueRef::bind(h.as_pointer()), __decomp_3.clone())
+        Holder::extract(h.as_pointer(), __decomp_3.clone())
     }));
     assert!(
         (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue_const()) == 3_usize)

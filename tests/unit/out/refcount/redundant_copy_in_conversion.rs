@@ -128,9 +128,7 @@ fn main_0() -> i32 {
     object!(values, (CxxVector<u32>), |values| Constructor::constructor(
         (values.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([7_u32, 8_u32, 9_u32,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([7_u32, 8_u32, 9_u32,])))).decay(),
             3
         ))))
         .as_pointer())

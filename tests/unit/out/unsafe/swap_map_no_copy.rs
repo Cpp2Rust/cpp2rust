@@ -37,11 +37,7 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    unsafe fn copy_assign(
-        this: LvalueRef<Self>,
-        o: LvalueRef<Const<Tracked>>,
-    ) -> LvalueRef<Tracked> {
-        let this = (this.as_ptr() as *mut Tracked);
+    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
@@ -49,8 +45,7 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
-        let this = (this.as_ptr() as *mut Tracked);
+    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
         return LvalueRef::bind(&mut (*this));
@@ -148,11 +143,7 @@ impl Destructible for CopyOnly {
     }
 }
 impl CopyAssignable for CopyOnly {
-    unsafe fn copy_assign(
-        this: LvalueRef<Self>,
-        o: LvalueRef<Const<CopyOnly>>,
-    ) -> LvalueRef<CopyOnly> {
-        let this = (this.as_ptr() as *mut CopyOnly);
+    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<CopyOnly>>) -> LvalueRef<CopyOnly> {
         let o = (o.as_ptr() as *const CopyOnly);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)).prefix_inc();
@@ -197,8 +188,7 @@ impl Moved {
     }
 }
 impl CopyAssignable for Moved {
-    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
-        let this = (this.as_ptr() as *mut Moved);
+    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
         let o = (o.as_ptr() as *const Moved);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
@@ -206,8 +196,7 @@ impl CopyAssignable for Moved {
     }
 }
 impl MoveAssignable for Moved {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
-        let this = (this.as_ptr() as *mut Moved);
+    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
         let o = (o.as_ptr() as *mut Moved);
         (*this).v = (*o).v;
         (*o).v = -1_i32;

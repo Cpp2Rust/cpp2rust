@@ -15,101 +15,40 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.num);
     }
 }
 operators!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } == {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } != {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_less = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } < {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_greater = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } > {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_less_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } <= {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
         })
     },
     is_greater_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } >= {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
         })
     },
 );
@@ -151,9 +90,7 @@ pub fn test_0() {
                     let __arg0 = __arg0.as_pointer();
                     __return.write(
                         (({
-                            p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                                (__arg0).clone(),
-                            ))
+                            p38_insert_range_by_conversion_function_Ratio::to_i32((__arg0).clone())
                         }) as i64),
                     );
                 },
@@ -174,12 +111,10 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
-        let this = this.as_pointer();
+    pub fn to_i16(this: Ptr<Self>) -> i16 {
         return (this.with(|__s| __s.raw_) as i16);
     }
-    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
+    pub fn to_i64(this: Ptr<Self>) -> i64 {
         return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
 }
@@ -222,7 +157,7 @@ pub fn test_1() {
                     __return.write(
                         (({
                             p38_insert_range_best_conversion_function_Level::to_i16(
-                                LvalueRef::bind((__arg0).clone()),
+                                (__arg0).clone(),
                             )
                         }) as i32),
                     );
@@ -239,9 +174,7 @@ pub fn test_2() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
             3
         ))))
         .as_pointer())
@@ -308,9 +241,7 @@ pub fn test_3() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,])))).decay(),
             5
         ))))
         .as_pointer())
@@ -516,9 +447,7 @@ pub fn test_4() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
             3
         ))))
         .as_pointer())
@@ -527,9 +456,7 @@ pub fn test_4() {
     CxxVector::assign_list(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([4, 5]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
             2,
         ))))
         .as_pointer())
@@ -543,9 +470,7 @@ pub fn test_4() {
     CxxVector::assign_list(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([6, 7, 8, 9]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([6, 7, 8, 9])))).decay(),
             4,
         ))))
         .as_pointer())
@@ -585,10 +510,9 @@ impl p67_assign_fill_Element {
 }
 impl CopyAssignable for p67_assign_fill_Element {
     fn copy_assign(
-        this: LvalueRef<Self>,
+        this: Ptr<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> LvalueRef<p67_assign_fill_Element> {
-        let this = this.as_pointer();
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
         return LvalueRef::bind((this).clone());
@@ -680,9 +604,7 @@ pub fn test_6() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([4, 5,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([4, 5,])))).decay(),
             2
         ))))
         .as_pointer())

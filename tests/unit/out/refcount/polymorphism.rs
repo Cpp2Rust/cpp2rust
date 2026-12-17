@@ -29,8 +29,7 @@ impl Dog {
 #[byte_size(8)]
 pub struct Cat {}
 impl Cat {
-    fn meow(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    fn meow(this: Ptr<Self>) -> bool {
         return true;
     }
     pub fn constructor_1(this: Ptr<Self>) {}

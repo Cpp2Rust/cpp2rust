@@ -61,7 +61,7 @@ fn main_0() -> i32 {
     ({
         set_error_0(
             (ctx.as_pointer()),
-            Ptr::<i8>::from_string_literal(b"error %d").decay(),
+            Ptr::<i8>::from_string_literal(b"error %d"),
             Box::new([(42).into()]),
         )
     });
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     ({
         set_error_0(
             (ctx.as_pointer()),
-            Ptr::<i8>::from_string_literal(b"error %d").decay(),
+            Ptr::<i8>::from_string_literal(b"error %d"),
             Box::new([(99).into()]),
         )
     });

@@ -81,7 +81,7 @@ thread_local!(
 );
 thread_local!(
     pub static static_foo_3: Value<Foo> = Rc::new(RefCell::new(Foo {
-        s1: Ptr::<i8>::from_string_literal(b"hello").decay(),
+        s1: Ptr::<i8>::from_string_literal(b"hello"),
         s2: Ptr::<i8>::null(),
         fn1: FnPtr::<fn(i32) -> i32>::null(),
         fn2: FnPtr::<fn(i32) -> i32>::null(),
@@ -91,14 +91,14 @@ thread_local!(
 thread_local!(
     pub static static_foo_array_4: Value<Box<[Foo]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Foo {
-            s1: Ptr::<i8>::from_string_literal(b"first").decay(),
+            s1: Ptr::<i8>::from_string_literal(b"first"),
             s2: Ptr::<i8>::null(),
             fn1: FnPtr::<fn(i32) -> i32>::null(),
             fn2: FnPtr::<fn(i32) -> i32>::null(),
             n: 1,
         },
         Foo {
-            s1: Ptr::<i8>::from_string_literal(b"second").decay(),
+            s1: Ptr::<i8>::from_string_literal(b"second"),
             s2: Ptr::<i8>::null(),
             fn1: FnPtr::<fn(i32) -> i32>::null(),
             fn2: FnPtr::<fn(i32) -> i32>::null(),

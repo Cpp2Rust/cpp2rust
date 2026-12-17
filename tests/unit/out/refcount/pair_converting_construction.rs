@@ -29,42 +29,29 @@ pub struct Meters {
     pub value: i32,
 }
 impl Meters {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.value);
     }
 }
 operators!(
     Meters,
     is_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } == {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } == { ({ Meters::to_i32((__rhs).clone()) }) })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } != {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } != { ({ Meters::to_i32((__rhs).clone()) }) })
     },
     is_less = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } < {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } < { ({ Meters::to_i32((__rhs).clone()) }) })
     },
     is_greater = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } > {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } > { ({ Meters::to_i32((__rhs).clone()) }) })
     },
     is_less_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } <= {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } <= { ({ Meters::to_i32((__rhs).clone()) }) })
     },
     is_greater_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } >= {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } >= { ({ Meters::to_i32((__rhs).clone()) }) })
     },
 );
 #[derive(TypeTraits)]
@@ -162,8 +149,7 @@ pub struct Gauge {
     pub value: i32,
 }
 impl Gauge {
-    pub fn operator_assign_1(this: LvalueRef<Self>, mut v: i32) -> LvalueRef<Gauge> {
-        let this = this.as_pointer();
+    pub fn operator_assign_1(this: Ptr<Self>, mut v: i32) -> LvalueRef<Gauge> {
         field!(this, value).write((v * 2));
         return LvalueRef::bind((this).clone());
     }
@@ -253,12 +239,8 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2));
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
-            ({ Meters::to_i32(LvalueRef::bind(m.as_pointer())) }),
-        )),
-        Rc::new(RefCell::new(
-            (({ Meters::to_i32(LvalueRef::bind(m.as_pointer())) }) as i64),
-        )),
+        Rc::new(RefCell::new(({ Meters::to_i32(m.as_pointer()) }))),
+        Rc::new(RefCell::new((({ Meters::to_i32(m.as_pointer()) }) as i64))),
     )));
     assert!(({ ((*(*from_operators.borrow()).0.borrow()) == 7) }));
     assert!(({ ((*(*from_operators.borrow()).1.borrow()) == 7_i64) }));
@@ -339,7 +321,7 @@ fn main_0() -> i32 {
                     ((*meters.borrow()).0.as_pointer().bind_lvalue_const(),),
                 );
                 let __arg0 = __arg0.as_pointer();
-                __return.write(({ Meters::to_i32(LvalueRef::bind((__arg0).clone())) }));
+                __return.write(({ Meters::to_i32((__arg0).clone()) }));
             };
             {
                 let (__return, (__arg0,)) = (
@@ -347,7 +329,7 @@ fn main_0() -> i32 {
                     ((*meters.borrow()).1.as_pointer().bind_lvalue_const(),),
                 );
                 let __arg0 = __arg0.as_pointer();
-                __return.write(({ Meters::to_i32(LvalueRef::bind((__arg0).clone())) }));
+                __return.write(({ Meters::to_i32((__arg0).clone()) }));
             };
         }
     );
@@ -566,7 +548,7 @@ fn main_0() -> i32 {
                 (*ints.borrow()).0.as_pointer().bind_lvalue_const(),
             );
             let __arg0 = __arg0.as_pointer();
-            Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
+            Gauge::operator_assign_1((__lhs).clone(), (__arg0.read()));
         };
         {
             let (__lhs, __arg0) = (
@@ -595,7 +577,7 @@ fn main_0() -> i32 {
                         (*__tmp_6.upgrade().deref()).0.as_pointer().bind_rvalue(),
                     );
                     let __arg0 = __arg0.as_pointer();
-                    Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
+                    Gauge::operator_assign_1((__lhs).clone(), (__arg0.read()));
                 };
                 {
                     let (__lhs, __arg0) = (
@@ -668,18 +650,12 @@ fn main_0() -> i32 {
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Name::constructor_1(
-                __v.as_pointer(),
-                Ptr::<i8>::from_string_literal(b"ab").decay(),
-            );
+            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"ab"));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Name::constructor_1(
-                __v.as_pointer(),
-                Ptr::<i8>::from_string_literal(b"cde").decay(),
-            );
+            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"cde"));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));

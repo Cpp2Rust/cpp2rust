@@ -43,8 +43,7 @@ fn main_0() -> i32 {
                 == (*sentinel.borrow()))
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value before insert",
-                )
-                .decay())
+                ))
                 .is_null())
         })
     );
@@ -53,8 +52,7 @@ fn main_0() -> i32 {
             ({ (p.read()) } == { (*sentinel.borrow()) })
                 && (!(Ptr::<i8>::from_string_literal(
                     b"pointer does not have correct value before insert",
-                )
-                .decay())
+                ))
                 .is_null())
         })
     );
@@ -89,8 +87,7 @@ fn main_0() -> i32 {
                 != 0)
                 && (!(Ptr::<i8>::from_string_literal(
                     b"in refcount, iterator points to index 0 instead of sentinel",
-                )
-                .decay())
+                ))
                 .is_null())
         })
     );
@@ -105,8 +102,7 @@ fn main_0() -> i32 {
                 == (*sentinel.borrow()))
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value after insert",
-                )
-                .decay())
+                ))
                 .is_null())
         })
     );
@@ -115,8 +111,7 @@ fn main_0() -> i32 {
             ({ (p.read()) } == { (*sentinel.borrow()) })
                 && (!(Ptr::<i8>::from_string_literal(
                     b"pointer does not have correct value after insert",
-                )
-                .decay())
+                ))
                 .is_null())
         })
     );

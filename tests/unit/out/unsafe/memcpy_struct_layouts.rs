@@ -178,11 +178,11 @@ unsafe fn main_0() -> i32 {
     );
     let mut a: [array; 2] = [
         array {
-            name: std::mem::transmute::<_, [libc::c_char; 3]>(*b"ab\0"),
+            name: std::mem::transmute(*b"ab\0"),
             x: 1,
         },
         array {
-            name: std::mem::transmute::<_, [libc::c_char; 3]>(*b"cd\0"),
+            name: std::mem::transmute(*b"cd\0"),
             x: 2,
         },
     ];

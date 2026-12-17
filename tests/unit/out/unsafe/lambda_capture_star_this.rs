@@ -15,12 +15,10 @@ pub struct S {
     pub n: i32,
 }
 impl S {
-    pub unsafe fn twice(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn twice(this: *const Self) -> i32 {
         return (((*this).n) * (2));
     }
-    pub unsafe fn modify_copy(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn modify_copy(this: *mut Self) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: S = (*this);
@@ -33,21 +31,19 @@ impl S {
         let mut r: i32 = f.call();
         return (((r) * (100)) + ((*this).n));
     }
-    pub unsafe fn snapshot(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn snapshot(this: *mut Self) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: S = (*this);
             },
             || -> i32 {
-                return S::twice(LvalueRef::bind(&raw const (*(&raw mut this_))));
+                return S::twice(&raw const (*(&raw mut this_)));
             }
         );
         (*this).n = 99;
         return f.call();
     }
-    pub unsafe fn mixed(this: LvalueRef<Self>, mut k: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn mixed(this: *mut Self, mut k: i32) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: S = (*this);
@@ -69,11 +65,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 1 };
-    assert!(((S::modify_copy(LvalueRef::bind(&raw mut s),)) == (1101)));
+    assert!(((S::modify_copy(&raw mut s,)) == (1101)));
     assert!(((s.n) == (1)));
-    assert!(((S::snapshot(LvalueRef::bind(&raw mut s),)) == (2)));
+    assert!(((S::snapshot(&raw mut s,)) == (2)));
     assert!(((s.n) == (99)));
-    assert!(((S::mixed(LvalueRef::bind(&raw mut s), 1,)) == (100)));
+    assert!(((S::mixed(&raw mut s, 1,)) == (100)));
     assert!(((s.n) == (0)));
     return 0;
 }

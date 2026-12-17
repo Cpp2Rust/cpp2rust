@@ -163,9 +163,8 @@ pub fn test_strftime_5() {
             let mut __tmp_4 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"%Y-%m-%d %H:%M:%S")
-                    .decay()
-                    .with_c_bytes(|__fmt| {
+                Ok(__d) => {
+                    Ptr::<i8>::from_string_literal(b"%Y-%m-%d %H:%M:%S").with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
                             .map(|__c| {
@@ -174,7 +173,8 @@ pub fn test_strftime_5() {
                             })
                             .collect::<Result<Vec<_>, _>>()
                             .map_or(Vec::new(), |__v| __v.concat())
-                    }),
+                    })
+                }
                 Err(_) => Vec::new(),
             };
             if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
@@ -192,9 +192,8 @@ pub fn test_strftime_5() {
             let mut __tmp_5 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"%a, %d %b %Y %T")
-                    .decay()
-                    .with_c_bytes(|__fmt| {
+                Ok(__d) => {
+                    Ptr::<i8>::from_string_literal(b"%a, %d %b %Y %T").with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
                             .map(|__c| {
@@ -203,7 +202,8 @@ pub fn test_strftime_5() {
                             })
                             .collect::<Result<Vec<_>, _>>()
                             .map_or(Vec::new(), |__v| __v.concat())
-                    }),
+                    })
+                }
                 Err(_) => Vec::new(),
             };
             if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
@@ -221,18 +221,16 @@ pub fn test_strftime_5() {
             let mut __tmp_6 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"day %j 100%%")
-                    .decay()
-                    .with_c_bytes(|__fmt| {
-                        __fmt
-                            .utf8_chunks()
-                            .map(|__c| {
-                                jiff::fmt::strtime::format(__c.valid(), __d)
-                                    .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
-                            })
-                            .collect::<Result<Vec<_>, _>>()
-                            .map_or(Vec::new(), |__v| __v.concat())
-                    }),
+                Ok(__d) => Ptr::<i8>::from_string_literal(b"day %j 100%%").with_c_bytes(|__fmt| {
+                    __fmt
+                        .utf8_chunks()
+                        .map(|__c| {
+                            jiff::fmt::strtime::format(__c.valid(), __d)
+                                .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
+                        })
+                        .collect::<Result<Vec<_>, _>>()
+                        .map_or(Vec::new(), |__v| __v.concat())
+                }),
                 Err(_) => Vec::new(),
             };
             if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
@@ -250,18 +248,16 @@ pub fn test_strftime_5() {
             let mut __tmp_7 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"%e")
-                    .decay()
-                    .with_c_bytes(|__fmt| {
-                        __fmt
-                            .utf8_chunks()
-                            .map(|__c| {
-                                jiff::fmt::strtime::format(__c.valid(), __d)
-                                    .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
-                            })
-                            .collect::<Result<Vec<_>, _>>()
-                            .map_or(Vec::new(), |__v| __v.concat())
-                    }),
+                Ok(__d) => Ptr::<i8>::from_string_literal(b"%e").with_c_bytes(|__fmt| {
+                    __fmt
+                        .utf8_chunks()
+                        .map(|__c| {
+                            jiff::fmt::strtime::format(__c.valid(), __d)
+                                .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
+                        })
+                        .collect::<Result<Vec<_>, _>>()
+                        .map_or(Vec::new(), |__v| __v.concat())
+                }),
                 Err(_) => Vec::new(),
             };
             if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
@@ -279,9 +275,8 @@ pub fn test_strftime_5() {
             let mut __tmp_8 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"\xff%Y\xc3\xa9")
-                    .decay()
-                    .with_c_bytes(|__fmt| {
+                Ok(__d) => {
+                    Ptr::<i8>::from_string_literal(b"\xff%Y\xc3\xa9").with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
                             .map(|__c| {
@@ -290,7 +285,8 @@ pub fn test_strftime_5() {
                             })
                             .collect::<Result<Vec<_>, _>>()
                             .map_or(Vec::new(), |__v| __v.concat())
-                    }),
+                    })
+                }
                 Err(_) => Vec::new(),
             };
             if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
@@ -305,9 +301,8 @@ pub fn test_strftime_5() {
     assert!(
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"\xff2024\xc3\xa9")
-                .decay()
-                .to_c_string_iterator();
+            let mut __it2 =
+                Ptr::<i8>::from_string_literal(b"\xff2024\xc3\xa9").to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -327,18 +322,16 @@ pub fn test_strftime_5() {
             let mut __tmp_9 = { small.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"%Y-%m-%d")
-                    .decay()
-                    .with_c_bytes(|__fmt| {
-                        __fmt
-                            .utf8_chunks()
-                            .map(|__c| {
-                                jiff::fmt::strtime::format(__c.valid(), __d)
-                                    .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
-                            })
-                            .collect::<Result<Vec<_>, _>>()
-                            .map_or(Vec::new(), |__v| __v.concat())
-                    }),
+                Ok(__d) => Ptr::<i8>::from_string_literal(b"%Y-%m-%d").with_c_bytes(|__fmt| {
+                    __fmt
+                        .utf8_chunks()
+                        .map(|__c| {
+                            jiff::fmt::strtime::format(__c.valid(), __d)
+                                .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
+                        })
+                        .collect::<Result<Vec<_>, _>>()
+                        .map_or(Vec::new(), |__v| __v.concat())
+                }),
                 Err(_) => Vec::new(),
             };
             if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 4]>() {

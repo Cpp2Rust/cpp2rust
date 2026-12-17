@@ -16,8 +16,7 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).v;
     }
 }
@@ -67,10 +66,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    assert!(((S::get(LvalueRef::bind(&raw const s),)) == (1)));
-    S::set(LvalueRef::bind(&raw mut s), 4);
-    assert!(((S::get(LvalueRef::bind(&raw const s),)) == (4)));
-    assert!(((S::add(LvalueRef::bind(&raw mut s), 2,)) == (6)));
+    assert!(((S::get(&raw const s,)) == (1)));
+    S::set(&raw mut s, 4);
+    assert!(((S::get(&raw const s,)) == (4)));
+    assert!(((S::add(&raw mut s, 2,)) == (6)));
     object!(m, M::constructor_1(2));
     object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
     assert!(((n.v) == (2)));
@@ -124,14 +123,12 @@ impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {}
 }
 impl S {
-    pub unsafe fn set(this: LvalueRef<Self>, mut x: i32) {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn set(this: *mut Self, mut x: i32) {
         (*this).v = x;
     }
 }
 impl S {
-    pub unsafe fn add(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn add(this: *mut Self, mut x: i32) -> i32 {
         (*this).v += x;
         return (*this).v;
     }

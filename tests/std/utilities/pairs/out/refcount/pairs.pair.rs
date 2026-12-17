@@ -47,7 +47,7 @@ pub fn test_1() {
     assert!(((({ (*(*moved.borrow()).0.borrow()).as_pointer() }).read()) == 3));
     assert!(({ ((*(*moved.borrow()).1.borrow()) == 1) }));
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").decay().to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -65,13 +65,11 @@ pub fn test_1() {
     });
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"abc")
-                .decay()
-                .with_c_str(|__s| {
-                    (*(*moved_text.borrow()).0.borrow())
-                        [..(*(*moved_text.borrow()).0.borrow()).len().saturating_sub(1)]
-                        == *__s
-                })
+            Ptr::<i8>::from_string_literal(b"abc").with_c_str(|__s| {
+                (*(*moved_text.borrow()).0.borrow())
+                    [..(*(*moved_text.borrow()).0.borrow()).len().saturating_sub(1)]
+                    == *__s
+            })
         })
     );
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(

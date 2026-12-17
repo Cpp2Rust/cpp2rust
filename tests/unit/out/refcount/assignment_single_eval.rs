@@ -1391,8 +1391,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
-        let this = this.as_pointer();
+    pub fn get_1_0(this: Ptr<Self>) -> LvalueRef<u32> {
         return LvalueRef::bind(selected_values_34.with(|v| v.decay()).offset(
             ({
                 let __idx0 = (0) as usize;
@@ -1404,11 +1403,10 @@ impl IndexedBinding {
 pub fn test_binding_35() {
     let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
     let __decomp_36: Ptr<IndexedBinding> = owner.as_pointer();
-    let value: Ptr<u32> =
-        ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer();
+    let value: Ptr<u32> = ({ IndexedBinding::get_1_0((__decomp_36).clone()) }).as_pointer();
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer()
+            ({ IndexedBinding::get_1_0((__decomp_36).clone()) }).as_pointer()
         }) {
             (__tmp_101, __tmp_102) => __tmp_102.with_mut(|__tmp_102| {
                 (*__tmp_102) = (*__tmp_102).wrapping_add(__tmp_101);
@@ -2127,7 +2125,7 @@ pub fn test_stable_containers_58() {
     (*a.borrow_mut())[((*k.borrow()) as usize)] =
         { ({ (*a.borrow())[((*k.borrow()) as usize)] }).wrapping_add((1_u32 as u32)) };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").decay().to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -2139,9 +2137,7 @@ pub fn test_stable_containers_58() {
         Constructor::constructor(
             (field_ptr!(owner.clone(), counts)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32]))))
-                    .as_pointer()
-                    .decay(),
+                (Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])))).decay(),
                 2,
             ))))
             .as_pointer())
@@ -2383,9 +2379,7 @@ pub fn test_library_call_61() {
     let n: Value<i32> = Rc::new(RefCell::new(0));
     let mut p: Ptr<i32> = (n.as_pointer());
     (*n.borrow_mut()) = ((({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"library call")
-            .decay()
-            .to_c_u8_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"library call").to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
             true => 0,
@@ -2461,14 +2455,14 @@ fn main_0() -> i32 {
         (*a.borrow())[(1) as usize]
     );
     let mut pointer: Ptr<i32> = a.decay();
-    let reference: Ptr<Box<[i32]>> = a.as_pointer();
+    let reference: Ptr<i32> = a.decay();
     value = ({
         elem!(pointer, index).write(66);
         (elem!(pointer, index).read())
     });
     let mut reference_value: i32 = ({
-        elem!(reference.decay(), index).write(77);
-        (elem!(reference.decay(), index).read())
+        elem!(reference, index).write(77);
+        (elem!(reference, index).read())
     });
     let mut deref_value: i32 = ({
         pointer.write(55);
@@ -2488,8 +2482,8 @@ fn main_0() -> i32 {
         (elem!(pointer, selector.value).read())
     });
     reference_value = ({
-        elem!(reference.decay(), indices[(0) as usize]).write(44);
-        (elem!(reference.decay(), indices[(0) as usize]).read())
+        elem!(reference, indices[(0) as usize]).write(44);
+        (elem!(reference, indices[(0) as usize]).read())
     });
     deref_value = ({
         (pointer.offset((selector.value) as isize)).write(33);
@@ -2597,7 +2591,7 @@ fn main_0() -> i32 {
     ({ test_comma_3() });
     ({ test_comma_4() });
     let values: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])));
-    let ref_: Ptr<Box<[u32]>> = values.as_pointer();
+    let ref_: Ptr<u32> = values.decay();
     let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 5_u32 }, {
@@ -2605,7 +2599,6 @@ fn main_0() -> i32 {
                 i.prefix_inc();
                 (ref_).clone()
             }
-            .decay()
             .offset((0) as isize)
         }) {
             (__tmp_167, __tmp_168) => __tmp_168.with_mut(|__tmp_168| {

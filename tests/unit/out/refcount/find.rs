@@ -15,22 +15,15 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_eq(this: Ptr<Self>, o: LvalueRef<Const<P>>) -> bool {
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
 operators!(
     P,
-    is_equal = |__lhs, __rhs| {
-        ({
-            P::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
+    is_equal =
+        |__lhs, __rhs| { ({ P::operator_eq((__lhs).clone(), LvalueRef::bind((__rhs).clone()),) }) },
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -212,9 +205,7 @@ fn main_0() -> i32 {
     object!(w, (CxxVector<i32>), |w| Constructor::constructor(
         (w.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,]))))
-                .as_pointer()
-                .decay(),
+            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,])))).decay(),
             5
         ))))
         .as_pointer())
@@ -438,7 +429,6 @@ fn main_0() -> i32 {
                 P { x: 1 },
                 P { x: 2 },
             ]))))
-            .as_pointer()
             .decay(),
             3
         ))))

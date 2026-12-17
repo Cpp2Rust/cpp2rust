@@ -494,9 +494,7 @@ pub fn c_strings_8() {
     assert!(
         ({
             let mut __it1 = p.to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .decay()
-                .to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello").to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -524,9 +522,7 @@ pub fn c_strings_8() {
     assert!(
         ({
             let mut __it1 = d.decay().to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .decay()
-                .to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello").to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();

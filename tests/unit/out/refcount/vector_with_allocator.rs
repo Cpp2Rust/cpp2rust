@@ -14,12 +14,10 @@ use std::rc::{Rc, Weak};
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
-    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut _a1: usize) {
-        let this = this.as_pointer();
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut _a1: usize) {
         p.delete();
     }
 }
@@ -31,12 +29,10 @@ impl TestAllocator_int_ {
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
-    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<f64> {
-        let this = this.as_pointer();
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<f64> {
         return Ptr::alloc_array((0..n).map(|_| 0_f64).collect::<Box<[f64]>>());
     }
-    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<f64>, mut _a1: usize) {
-        let this = this.as_pointer();
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<f64>, mut _a1: usize) {
         p.delete();
     }
 }
@@ -443,7 +439,7 @@ fn main_0() -> i32 {
                 ParameterObject::bind(__pos.as_pointer()),
                 (temporary!(__tmp_12 = Rc::new(RefCell::new(src1.decay()))))
                     .bind_parameter_object(),
-                (temporary!(__tmp_13 = Rc::new(RefCell::new(src1.as_pointer().decay().to_end()))))
+                (temporary!(__tmp_13 = Rc::new(RefCell::new(src1.decay().to_end()))))
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));

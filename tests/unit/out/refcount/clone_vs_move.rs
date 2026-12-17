@@ -465,7 +465,7 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v4.clone()))
     });
     CopyAssignable::copy_assign(
-        (v4.as_pointer()).bind_lvalue(),
+        (v4.as_pointer()).bind_lvalue().as_pointer(),
         (v2.as_pointer()).bind_lvalue_const(),
     )
     .as_pointer();

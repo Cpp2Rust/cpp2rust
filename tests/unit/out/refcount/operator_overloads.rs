@@ -15,56 +15,42 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_eq_1(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_eq_1(this: Ptr<Self>, mut o: i32) -> i32 {
         return if (this.with(|__s| __s.v) == o) { 1 } else { 0 };
     }
-    pub fn operator_eq_2(this: LvalueRef<Const<Self>>, mut o: i64) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_eq_2(this: Ptr<Self>, mut o: i64) -> i32 {
         return if ((this.with(|__s| __s.v) as i64) == o) {
             2
         } else {
             0
         };
     }
-    pub fn operator_eq_3(this: LvalueRef<Const<Self>>, mut o: f64) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_eq_3(this: Ptr<Self>, mut o: f64) -> i32 {
         return if ((this.with(|__s| __s.v) as f64) == o) {
             3
         } else {
             0
         };
     }
-    pub fn operator_add(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_add(this: Ptr<Self>, o: LvalueRef<Const<S>>) -> i32 {
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) });
     }
-    pub fn operator_sub(this: LvalueRef<Const<Self>>, mut o: S) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_sub(this: Ptr<Self>, mut o: S) -> i32 {
         return (this.with(|__s| __s.v) - o.v);
     }
-    pub fn operator_mul_6(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_mul_6(this: Ptr<Self>, o: LvalueRef<Const<S>>) -> i32 {
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) });
     }
-    pub fn operator_mul_7(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_mul_7(this: Ptr<Self>, mut o: i32) -> i32 {
         return ((this.with(|__s| __s.v) * o) + 1);
     }
 }
 operators!(
     S,
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                S::operator_mul_6(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        );
+        __return.write(({ S::operator_mul_6((__lhs).clone(), LvalueRef::bind((__rhs).clone())) }));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
@@ -86,36 +72,21 @@ operators!(
         );
     },
     addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                S::operator_add(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        );
+        __return.write(({ S::operator_add((__lhs).clone(), LvalueRef::bind((__rhs).clone())) }));
     },
     subtraction = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                S::operator_sub(LvalueRef::bind((__lhs).clone()), {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
+        __return.write(({ S::operator_sub((__lhs).clone(), { (*__rhs.upgrade().deref()) }) }));
     },
 );
 operators!(
     S,
     i32,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_eq_1(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
+        __return.write(({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) }));
     },
-    is_equal = |__lhs, __rhs| {
-        (({ S::operator_eq_1(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }) != 0)
-    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_1((__lhs).clone(), (__rhs.read()),) }) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_mul_7(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
+        __return.write(({ S::operator_mul_7((__lhs).clone(), (__rhs.read())) }));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(({ operator_div_2({ (*__lhs.upgrade().deref()) }, (__rhs.read())) }));
@@ -138,15 +109,11 @@ operators!(
     S,
     i64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_eq_2(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
+        __return.write(({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) }));
     },
-    is_equal = |__lhs, __rhs| {
-        (({ S::operator_eq_2(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }) != 0)
-    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_2((__lhs).clone(), (__rhs.read()),) }) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({ S::operator_mul_7(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) }),
-        );
+        __return.write(({ S::operator_mul_7((__lhs).clone(), ((__rhs.read()) as i32)) }));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return
@@ -171,15 +138,11 @@ operators!(
     S,
     f64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_eq_3(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
+        __return.write(({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) }));
     },
-    is_equal = |__lhs, __rhs| {
-        (({ S::operator_eq_3(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }) != 0)
-    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_3((__lhs).clone(), (__rhs.read()),) }) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({ S::operator_mul_7(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) }),
-        );
+        __return.write(({ S::operator_mul_7((__lhs).clone(), ((__rhs.read()) as i32)) }));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return
@@ -223,28 +186,14 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 6 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-    assert!((({ S::operator_eq_1(LvalueRef::bind(s.as_pointer()), 6,) }) == 1));
-    assert!((({ S::operator_eq_2(LvalueRef::bind(s.as_pointer()), 6_i64,) }) == 2));
-    assert!((({ S::operator_eq_3(LvalueRef::bind(s.as_pointer()), 6_f64,) }) == 3));
-    assert!((({ S::operator_eq_1(LvalueRef::bind(s.as_pointer()), 7,) }) == 0));
-    assert!(
-        (({
-            S::operator_add(
-                LvalueRef::bind(s.as_pointer()),
-                LvalueRef::bind(t.as_pointer()),
-            )
-        }) == 10)
-    );
-    assert!((({ S::operator_sub(LvalueRef::bind(s.as_pointer()), { (*t.borrow()) },) }) == 2));
-    assert!(
-        (({
-            S::operator_mul_6(
-                LvalueRef::bind(s.as_pointer()),
-                LvalueRef::bind(t.as_pointer()),
-            )
-        }) == 24)
-    );
-    assert!((({ S::operator_mul_7(LvalueRef::bind(s.as_pointer()), 2,) }) == 13));
+    assert!((({ S::operator_eq_1(s.as_pointer(), 6,) }) == 1));
+    assert!((({ S::operator_eq_2(s.as_pointer(), 6_i64,) }) == 2));
+    assert!((({ S::operator_eq_3(s.as_pointer(), 6_f64,) }) == 3));
+    assert!((({ S::operator_eq_1(s.as_pointer(), 7,) }) == 0));
+    assert!((({ S::operator_add(s.as_pointer(), LvalueRef::bind(t.as_pointer()),) }) == 10));
+    assert!((({ S::operator_sub(s.as_pointer(), { (*t.borrow()) },) }) == 2));
+    assert!((({ S::operator_mul_6(s.as_pointer(), LvalueRef::bind(t.as_pointer()),) }) == 24));
+    assert!((({ S::operator_mul_7(s.as_pointer(), 2,) }) == 13));
     assert!(
         (({
             operator_div_0(

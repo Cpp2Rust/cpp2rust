@@ -253,7 +253,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_15: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_14: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         &mut *MoveAssignable::move_assign(
-            (&mut next).bind_lvalue(),
+            (&mut next).bind_lvalue().as_ptr(),
             (temporary!(
                 __tmp_14,
                 (&raw mut __tmp_14).write(

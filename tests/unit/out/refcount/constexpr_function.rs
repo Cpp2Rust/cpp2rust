@@ -30,14 +30,13 @@ pub struct Flag {
     pub v: i32,
 }
 impl Flag {
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.v) != 0);
     }
 }
 pub fn use_4(f: Flag) -> i32 {
     let f: Value<Flag> = Rc::new(RefCell::new(f));
-    assert!(({ Flag::to_bool(LvalueRef::bind(f.as_pointer()),) }));
+    assert!(({ Flag::to_bool(f.as_pointer(),) }));
     return { (*f.borrow()).v };
 }
 pub fn checked_5(mut x: i32) -> i32 {
@@ -61,8 +60,7 @@ pub struct P {
     pub v: i32,
 }
 impl P {
-    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.v);
     }
 }
@@ -88,7 +86,7 @@ fn main_0() -> i32 {
     let mut ptr: Ptr<i32> = arr.decay();
     assert!(!(ptr).is_null());
     let p: Value<P> = Rc::new(RefCell::new(P { v: 9 }));
-    assert!((({ P::get(LvalueRef::bind(p.as_pointer()),) }) == 9));
+    assert!((({ P::get(p.as_pointer(),) }) == 9));
     let mut k: i32 = ({ scaled_2(4) });
     assert!((k == 4));
     let mut ce: bool = true;

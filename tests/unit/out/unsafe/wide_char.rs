@@ -22,24 +22,19 @@ pub unsafe fn get_3(mut s: *const u16) -> *const u16 {
 pub unsafe fn get_4(mut s: *const u32) -> *const u32 {
     return s;
 }
-pub unsafe fn second_5(s: LvalueRef<Const<[libc::c_char; 3]>>) -> libc::c_char {
-    let s = (s.as_ptr() as *const [libc::c_char; 3]);
+pub unsafe fn second_5(s: *const [libc::c_char; 3]) -> libc::c_char {
     return (*s)[(1) as usize];
 }
-pub unsafe fn second_6(s: LvalueRef<Const<[i32; 3]>>) -> i32 {
-    let s = (s.as_ptr() as *const [i32; 3]);
+pub unsafe fn second_6(s: *const [i32; 3]) -> i32 {
     return (*s)[(1) as usize];
 }
-pub unsafe fn second_7(s: LvalueRef<Const<[u8; 3]>>) -> u8 {
-    let s = (s.as_ptr() as *const [u8; 3]);
+pub unsafe fn second_7(s: *const [u8; 3]) -> u8 {
     return (*s)[(1) as usize];
 }
-pub unsafe fn second_8(s: LvalueRef<Const<[u16; 3]>>) -> u16 {
-    let s = (s.as_ptr() as *const [u16; 3]);
+pub unsafe fn second_8(s: *const [u16; 3]) -> u16 {
     return (*s)[(1) as usize];
 }
-pub unsafe fn second_9(s: LvalueRef<Const<[u32; 3]>>) -> u32 {
-    let s = (s.as_ptr() as *const [u32; 3]);
+pub unsafe fn second_9(s: *const [u32; 3]) -> u32 {
     return (*s)[(1) as usize];
 }
 pub fn main() {
@@ -76,16 +71,11 @@ unsafe fn main_0() -> i32 {
     );
     assert!((((*get_3([258 as u16, 0 as u16,].as_ptr(),).offset((0) as isize)) as i32) == (258)));
     assert!(((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((0) as isize)) == (258_u32)));
-    assert!(
-        ((second_5(LvalueRef::bind(
-            &std::mem::transmute::<_, [libc::c_char; 3]>(*b"AB\0")
-        ),) as i32)
-            == (('B' as libc::c_char) as i32))
-    );
-    assert!(((second_6(LvalueRef::bind(&[65 as i32, 258 as i32, 0 as i32,]),)) == (258)));
-    assert!(((second_7(LvalueRef::bind(&[196 as u8, 130 as u8, 0 as u8,]),) as i32) == (130)));
-    assert!(((second_8(LvalueRef::bind(&[65 as u16, 258 as u16, 0 as u16,]),) as i32) == (258)));
-    assert!(((second_9(LvalueRef::bind(&[65 as u32, 258 as u32, 0 as u32,]),)) == (258_u32)));
+    assert!(((second_5(&std::mem::transmute(*b"AB\0"),) as i32) == (('B' as libc::c_char) as i32)));
+    assert!(((second_6(&[65 as i32, 258 as i32, 0 as i32,],)) == (258)));
+    assert!(((second_7(&[196 as u8, 130 as u8, 0 as u8,],) as i32) == (130)));
+    assert!(((second_8(&[65 as u16, 258 as u16, 0 as u16,],) as i32) == (258)));
+    assert!(((second_9(&[65 as u32, 258 as u32, 0 as u32,],)) == (258_u32)));
     let nw: usize = ((::std::mem::size_of::<[i32; 4]>() as usize)
         .wrapping_div((::std::mem::size_of::<i32>() as usize)) as usize)
         .wrapping_sub(1_usize);
@@ -138,9 +128,8 @@ unsafe fn main_0() -> i32 {
             && (((*b.offset((1) as isize)) as i32) == ((130 as u8) as i32))
     );
     assert!(
-        ((second_6(LvalueRef::bind(&[65 as i32, 258 as i32, 0 as i32,]),)) == (258 as i32))
-            && ((second_8(LvalueRef::bind(&[65 as u16, 258 as u16, 0 as u16,]),) as i32)
-                == ((258 as u16) as i32))
+        ((second_6(&[65 as i32, 258 as i32, 0 as i32,],)) == (258 as i32))
+            && ((second_8(&[65 as u16, 258 as u16, 0 as u16,],) as i32) == ((258 as u16) as i32))
     );
     assert!(
         ((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((0) as isize)) == (258 as u32))

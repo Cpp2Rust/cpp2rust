@@ -19,26 +19,24 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn const_method(this: *const Self) -> i32 {
         return (((*this).v) * (2));
     }
-    pub unsafe fn mut_method(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn mut_method(this: *mut Self) {
         (*this).v += 1;
     }
     pub unsafe fn constructor_1(this: *mut Self, mut init: i32) {
         (&raw mut (*this).v).write(init);
-        S::mut_method(LvalueRef::bind(this));
+        S::mut_method(this);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            S::const_method(LvalueRef::bind((this).cast_const()));
+            S::const_method((this).cast_const());
     }
 }
 impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {
-        S::mut_method(LvalueRef::bind(this));
+        S::mut_method(this);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            S::const_method(LvalueRef::bind((this).cast_const()));
+            S::const_method((this).cast_const());
     }
 }
 #[repr(C)]

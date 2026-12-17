@@ -126,8 +126,7 @@ impl Owner {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
     }
-    pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+    pub fn value(this: Ptr<Self>) -> LvalueRef<Const<i32>> {
         return LvalueRef::bind(field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n));
     }
 }
@@ -167,9 +166,8 @@ impl Held {
         let n = n.as_pointer();
         field!(this, ptr).write((n).clone());
     }
-    pub fn constructor_3(this: Ptr<Self>, n: LvalueRef<Const<Box<[i32]>>>, mut _a1: i32) {
-        let n = n.as_pointer();
-        field!(this, ptr).write(n.decay());
+    pub fn constructor_3(this: Ptr<Self>, n: Ptr<i32>, mut _a1: i32) {
+        field!(this, ptr).write((n).clone());
     }
 }
 impl Default for Held {
@@ -2073,9 +2071,7 @@ fn main_0() -> i32 {
                                                                 ));
                                                             Held::constructor_3(
                                                                 __v.as_pointer(),
-                                                                LvalueRef::bind(
-                                                                    ordinary_array.as_pointer(),
-                                                                ),
+                                                                ordinary_array.decay(),
                                                                 (__tmp_116.read()),
                                                             );
                                                             Rc::try_unwrap(__v)
@@ -2106,16 +2102,17 @@ fn main_0() -> i32 {
                                                 __tmp_120 =
                                                     Rc::new(RefCell::new(({ make_nested_6() })))
                                             ) {
-                                                __tmp_119 => {
-                                                    field_ptr!(field_ptr!(__tmp_119, inner), data)
-                                                }
+                                                __tmp_119 => array_field_ptr!(
+                                                    field_ptr!(__tmp_119, inner),
+                                                    data
+                                                ),
                                             })
                                         } else {
                                             (match temporary!(
                                                 __tmp_122 =
                                                     Rc::new(RefCell::new(({ make_temporary_5() })))
                                             ) {
-                                                __tmp_121 => field_ptr!(__tmp_121, data),
+                                                __tmp_121 => array_field_ptr!(__tmp_121, data),
                                             })
                                         },
                                         temporary!(__tmp_124 = Rc::new(RefCell::new(0))),
@@ -2136,9 +2133,7 @@ fn main_0() -> i32 {
                                                                 ));
                                                             Held::constructor_3(
                                                                 __v.as_pointer(),
-                                                                LvalueRef::bind(
-                                                                    (__tmp_118).clone(),
-                                                                ),
+                                                                (__tmp_118).clone(),
                                                                 (__tmp_123.read()),
                                                             );
                                                             Rc::try_unwrap(__v)
@@ -2654,10 +2649,10 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_141: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (({
-                                        Owner::value(LvalueRef::bind(temporary!(
+                                        Owner::value(temporary!(
                                             __tmp_141,
                                             Owner::constructor_1(__tmp_141.as_pointer())
-                                        )))
+                                        ))
                                     })
                                     .as_pointer(),)
                                     {
@@ -2847,9 +2842,7 @@ fn main_0() -> i32 {
         Destructible::destroy(__p.as_pointer())
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"value")
-            .decay()
-            .to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"value").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -2863,9 +2856,7 @@ fn main_0() -> i32 {
                 (
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
-                        let mut __bytes = Ptr::<i8>::from_string_literal(b"original")
-                            .decay()
-                            .to_c_bytes();
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"original").to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     })),
@@ -2916,11 +2907,9 @@ fn main_0() -> i32 {
     assert!(
         ({
             ((visits_1.with(|rc| *rc.borrow()) == 3) && (!(*(*string_hit.borrow()).1.borrow())))
-                && (Ptr::<i8>::from_string_literal(b"value")
-                    .decay()
-                    .with_c_str(|__s| {
-                        (*text.borrow())[..(*text.borrow()).len().saturating_sub(1)] == *__s
-                    }))
+                && (Ptr::<i8>::from_string_literal(b"value").with_c_str(|__s| {
+                    (*text.borrow())[..(*text.borrow()).len().saturating_sub(1)] == *__s
+                }))
         })
     );
     (*key.borrow_mut()).prefix_inc();
@@ -2972,15 +2961,11 @@ fn main_0() -> i32 {
                 .1
                 .as_pointer(),)
                 {
-                    (__tmp_152,) => {
-                        Ptr::<i8>::from_string_literal(b"value")
-                            .decay()
-                            .with_c_str(|__s| {
-                                (*__tmp_152.upgrade().deref())
-                                    [..(*__tmp_152.upgrade().deref()).len().saturating_sub(1)]
-                                    == *__s
-                            })
-                    }
+                    (__tmp_152,) => Ptr::<i8>::from_string_literal(b"value").with_c_str(|__s| {
+                        (*__tmp_152.upgrade().deref())
+                            [..(*__tmp_152.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    }),
                 })
         })
     );

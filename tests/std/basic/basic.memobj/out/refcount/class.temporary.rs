@@ -39,12 +39,10 @@ impl Tracked {
         field!(this, id).write(id);
         (*constructions_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.id);
     }
-    pub fn bump(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn bump(this: Ptr<Self>) -> i32 {
         return field!(this, id).with_mut(|__v| __v.prefix_inc().clone());
     }
 }
@@ -88,8 +86,7 @@ pub struct Source {
     pub id: i32,
 }
 impl Source {
-    pub fn to_Tracked(this: LvalueRef<Const<Self>>, __return: Ptr<Tracked>) {
-        let this = this.as_pointer();
+    pub fn to_Tracked(this: Ptr<Self>, __return: Ptr<Tracked>) {
         Tracked::constructor_1(__return.clone(), this.with(|__s| __s.id));
         return;
     }
@@ -110,15 +107,11 @@ operators!(
             ({
                 temporary!(
                     __tmp_0,
-                    ({
-                        Source::to_Tracked(LvalueRef::bind((__lhs).clone()), __tmp_0.as_pointer())
-                    })
+                    ({ Source::to_Tracked((__lhs).clone(), __tmp_0.as_pointer(),) })
                 );
                 temporary!(
                     __tmp_1,
-                    ({
-                        Source::to_Tracked(LvalueRef::bind((__rhs).clone()), __tmp_1.as_pointer())
-                    })
+                    ({ Source::to_Tracked((__rhs).clone(), __tmp_1.as_pointer(),) })
                 );
                 operator_lt_5(
                     LvalueRef::bind(__tmp_0.as_pointer()),
@@ -128,7 +121,7 @@ operators!(
         }
     },
     addition = |__return, __lhs, __rhs| -> i32 {
-        __return .write ( { temporary!(__tmp_2: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_2, ( { Source :: to_Tracked ( LvalueRef::bind((__lhs ).clone()) , __tmp_2.as_pointer() , ) } ) ); temporary!(__tmp_3, ( { Source :: to_Tracked ( LvalueRef::bind((__rhs ).clone()) , __tmp_3.as_pointer() , ) } ) ); operator_add_6 ( LvalueRef ::bind ( __tmp_2.as_pointer() ) , LvalueRef ::bind ( __tmp_3.as_pointer() ) , ) } ) } ) ;
+        __return .write ( { temporary!(__tmp_2: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_2, ( { Source :: to_Tracked ( (__lhs ).clone() , __tmp_2.as_pointer() , ) } ) ); temporary!(__tmp_3, ( { Source :: to_Tracked ( (__rhs ).clone() , __tmp_3.as_pointer() , ) } ) ); operator_add_6 ( LvalueRef ::bind ( __tmp_2.as_pointer() ) , LvalueRef ::bind ( __tmp_3.as_pointer() ) , ) } ) } ) ;
     },
 );
 #[derive(TypeTraits)]
@@ -278,12 +271,7 @@ pub fn test_15() {
     assert!((id == 1) && (({ count_4() }) == 1));
     let mut alive: bool = {
         temporary!(__tmp_9: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (({
-            Tracked::get(LvalueRef::bind(temporary!(
-                __tmp_9,
-                ({ make_7(__tmp_9.as_pointer(), 2,) })
-            )))
-        }) == 2)
+        (({ Tracked::get(temporary!(__tmp_9, ({ make_7(__tmp_9.as_pointer(), 2,) }))) }) == 2)
             && (({ count_4() }) == 1)
     };
     assert!(alive);
@@ -297,10 +285,10 @@ pub fn test_15() {
     let mut bumped: i32 = {
         temporary!(__tmp_10: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            Tracked::bump(LvalueRef::bind(temporary!(
+            Tracked::bump(temporary!(
                 __tmp_10,
                 ({ make_7(__tmp_10.as_pointer(), 3,) })
-            )))
+            ))
         })
     };
     assert!(
@@ -570,19 +558,18 @@ impl p4_pointer_into_argument_temporary_Text {
             }
         };
     }
-    pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.as_pointer();
+    pub fn data(this: Ptr<Self>) -> Ptr<i8> {
         return CxxVector::data_const((field_ptr!(this, chars)).bind_lvalue_const());
     }
 }
 pub fn data_of_23(text: LvalueRef<Const<p4_pointer_into_argument_temporary_Text>>) -> Ptr<i8> {
     let text = text.as_pointer();
-    return ({ p4_pointer_into_argument_temporary_Text::data(LvalueRef::bind((text).clone())) });
+    return ({ p4_pointer_into_argument_temporary_Text::data((text).clone()) });
 }
 pub fn make_24(__return: Ptr<p4_pointer_into_argument_temporary_Text>) {
     p4_pointer_into_argument_temporary_Text::constructor_1(
         __return.clone(),
-        Ptr::<i8>::from_string_literal(b"hello").decay(),
+        Ptr::<i8>::from_string_literal(b"hello"),
     );
     return;
 }
@@ -645,8 +632,7 @@ impl p4_pointer_into_conditional_temporary_Text {
     pub fn constructor_1(this: Ptr<Self>, mut first: i8) {
         field!(this, chars).write(Box::<[_]>::from([first, 0_i8]));
     }
-    pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.as_pointer();
+    pub fn data(this: Ptr<Self>) -> Ptr<i8> {
         return array_field_ptr!(this, chars);
     }
 }
@@ -657,14 +643,14 @@ impl Destructible for p4_pointer_into_conditional_temporary_Text {
 }
 pub fn data_of_27(text: LvalueRef<Const<p4_pointer_into_conditional_temporary_Text>>) -> Ptr<i8> {
     let text = text.as_pointer();
-    return ({ p4_pointer_into_conditional_temporary_Text::data(LvalueRef::bind((text).clone())) });
+    return ({ p4_pointer_into_conditional_temporary_Text::data((text).clone()) });
 }
 pub fn make_28(__return: Ptr<p4_pointer_into_conditional_temporary_Text>, mut first: i8) {
     p4_pointer_into_conditional_temporary_Text::constructor_1(__return.clone(), first);
     return;
 }
 pub fn test_29(mut flag: bool) {
-    let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x").decay();
+    let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x");
     let mut first: i8 = {
         temporary!(__tmp_29: Value<p4_pointer_into_conditional_temporary_Text > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ((if flag {
@@ -1340,8 +1326,7 @@ pub fn test_52(mut flag: bool) {
 #[byte_size(1)]
 pub struct p4_member_function_and_pointer_arguments_Receiver {}
 impl p4_member_function_and_pointer_arguments_Receiver {
-    pub fn id_of(this: LvalueRef<Const<Self>>, tracked: LvalueRef<Const<Tracked>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn id_of(this: Ptr<Self>, tracked: LvalueRef<Const<Tracked>>) -> i32 {
         let tracked = tracked.as_pointer();
         return tracked.with(|__s| __s.id);
     }
@@ -1356,7 +1341,7 @@ pub fn test_53() {
         (({
             temporary!(__tmp_70, Tracked::constructor_1(__tmp_70.as_pointer(), 1));
             p4_member_function_and_pointer_arguments_Receiver::id_of(
-                LvalueRef::bind(receiver.as_pointer()),
+                receiver.as_pointer(),
                 LvalueRef::bind(__tmp_70.as_pointer()),
             )
         }) == 1)
@@ -1456,9 +1441,7 @@ pub fn test_61() {
                 __tmp_75,
                 ({
                     Source::to_Tracked(
-                        LvalueRef::bind(temporary!(
-                            __tmp_76 = Rc::new(RefCell::new(Source { id: 1 }))
-                        )),
+                        temporary!(__tmp_76 = Rc::new(RefCell::new(Source { id: 1 }))),
                         __tmp_75.as_pointer(),
                     )
                 })
@@ -1594,8 +1577,7 @@ pub struct p4_contextual_conversion_Truthy {
     pub tracked: Tracked,
 }
 impl p4_contextual_conversion_Truthy {
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(this: Ptr<Self>) -> bool {
         return (({ count_4() }) == 0);
     }
 }
@@ -1604,9 +1586,9 @@ pub fn test_65() {
     if {
         temporary!(__tmp_81: Value<p4_contextual_conversion_Truthy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            p4_contextual_conversion_Truthy::to_bool(LvalueRef::bind(temporary!(__tmp_81, {
+            p4_contextual_conversion_Truthy::to_bool(temporary!(__tmp_81, {
                 Tracked::constructor_1(field_ptr!(__tmp_81.as_pointer(), tracked), 1);
-            })))
+            }))
         })
     } {
         assert!((({ count_4() }) == 1));
@@ -1942,9 +1924,7 @@ pub fn test_76() {
                 __tmp_100,
                 ({
                     Source::to_Tracked(
-                        LvalueRef::bind(temporary!(
-                            __tmp_101 = Rc::new(RefCell::new(Source { id: 1 }))
-                        )),
+                        temporary!(__tmp_101 = Rc::new(RefCell::new(Source { id: 1 }))),
                         __tmp_100.as_pointer(),
                     )
                 })
@@ -2273,8 +2253,7 @@ pub struct p7_range_initializer_Holder {
     pub values: Box<[i32]>,
 }
 impl p7_range_initializer_Holder {
-    pub fn self_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<p7_range_initializer_Holder>> {
-        let this = this.as_pointer();
+    pub fn self_(this: Ptr<Self>) -> LvalueRef<Const<p7_range_initializer_Holder>> {
         return LvalueRef::bind((this).clone());
     }
 }
@@ -2283,19 +2262,18 @@ pub fn test_88() {
     let mut sum: i32 = 0;
     {
         temporary!(__tmp_124: Value<p7_range_initializer_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let __range1: Ptr<Box<[i32]>> = field_ptr!(
+        let __range1: Ptr<i32> = array_field_ptr!(
             ({
-                p7_range_initializer_Holder::self_(LvalueRef::bind(temporary!(__tmp_124, {
+                p7_range_initializer_Holder::self_(temporary!(__tmp_124, {
                     Tracked::constructor_1(field_ptr!(__tmp_124.as_pointer(), tracked), 1);
                     (field_ptr!(__tmp_124.as_pointer(), values)).write(Box::<[_]>::from([2, 3]));
-                })))
+                }))
             })
             .as_pointer(),
             values
         );
-        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.decay()));
-        let __end1: Value<Ptr<i32>> =
-            Rc::new(RefCell::new(__range1.decay().offset((2_i64) as isize)));
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new((__range1).clone()));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.offset((2_i64) as isize)));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -2336,28 +2314,24 @@ pub struct p7_reference_argument_extended_Holder {
     #[array_len(2)]
     pub values: Box<[i32]>,
 }
-pub fn values_in_89(
-    holder: LvalueRef<Const<p7_reference_argument_extended_Holder>>,
-) -> LvalueRef<Const<Box<[i32]>>> {
+pub fn values_in_89(holder: LvalueRef<Const<p7_reference_argument_extended_Holder>>) -> Ptr<i32> {
     let holder = holder.as_pointer();
-    return LvalueRef::bind(field_ptr!(holder, values));
+    return array_field_ptr!(holder, values);
 }
 pub fn test_90() {
     ({ reset_3() });
     let mut sum: i32 = 0;
     {
         temporary!(__tmp_125: Value<p7_reference_argument_extended_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let __range1: Ptr<Box<[i32]>> = ({
+        let __range1: Ptr<i32> = ({
             temporary!(__tmp_125, {
                 Tracked::constructor_1(field_ptr!(__tmp_125.as_pointer(), tracked), 1);
                 (field_ptr!(__tmp_125.as_pointer(), values)).write(Box::<[_]>::from([2, 3]));
             });
             values_in_89(LvalueRef::bind(__tmp_125.as_pointer()))
-        })
-        .as_pointer();
-        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.decay()));
-        let __end1: Value<Ptr<i32>> =
-            Rc::new(RefCell::new(__range1.decay().offset((2_i64) as isize)));
+        });
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new((__range1).clone()));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.offset((2_i64) as isize)));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -2421,17 +2395,15 @@ pub struct p7_parameter_object_not_extended_Holder {
     #[byte_size(4)]
     pub tracked: Tracked,
 }
-pub fn values_of_92(
-    holder: ParameterObject<p7_parameter_object_not_extended_Holder>,
-) -> LvalueRef<Const<Box<[i32]>>> {
+pub fn values_of_92(holder: ParameterObject<p7_parameter_object_not_extended_Holder>) -> Ptr<i32> {
     let holder = holder.as_pointer();
-    return LvalueRef::bind(values_93.with(|v| v.as_pointer()));
+    return values_93.with(|v| v.decay());
 }
 pub fn test_94() {
     ({ reset_3() });
     let mut sum: i32 = 0;
     {
-        let __range1: Ptr<Box<[i32]>> = {
+        let __range1: Ptr<i32> = {
             temporary!(__tmp_128: Value<p7_parameter_object_not_extended_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(__tmp_128, {
@@ -2439,11 +2411,9 @@ pub fn test_94() {
                 });
                 values_of_92(ParameterObject::bind(__tmp_128.as_pointer()))
             })
-            .as_pointer()
         };
-        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.decay()));
-        let __end1: Value<Ptr<i32>> =
-            Rc::new(RefCell::new(__range1.decay().offset((2_i64) as isize)));
+        let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new((__range1).clone()));
+        let __end1: Value<Ptr<i32>> = Rc::new(RefCell::new(__range1.offset((2_i64) as isize)));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

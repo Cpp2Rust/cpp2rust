@@ -53,8 +53,7 @@ impl MoveOnly {
         (&raw mut (*this).data_).write((*x).data_);
         (*x).data_ = 0;
     }
-    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const MoveOnly);
+    pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).data_;
     }
 }
@@ -64,10 +63,7 @@ pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
 }
 pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: ParameterObject<MoveOnly>) {
     let x = (x.as_ptr() as *mut MoveOnly);
-    MoveOnly::constructor_1(
-        __return,
-        ((MoveOnly::get(LvalueRef::bind(&raw const (*x)))) * (10)),
-    );
+    MoveOnly::constructor_1(__return, ((MoveOnly::get(&raw const (*x))) * (10)));
     return;
 }
 pub fn main() {
@@ -103,7 +99,7 @@ unsafe fn main_0() -> i32 {
     assert!(((h1.cb) == (h2.cb)));
     let mut mk: Option<unsafe fn(*mut MoveOnly)> = Some(make_move_only_2);
     object!(m, (MoveOnly), |m| (mk).unwrap()(m,));
-    assert!(((MoveOnly::get(LvalueRef::bind(&raw const m),)) == (4)));
+    assert!(((MoveOnly::get(&raw const m,)) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
         Some(scale_move_only_3);
     object!(n, (MoveOnly), |n| {
@@ -116,8 +112,8 @@ unsafe fn main_0() -> i32 {
             (sc).unwrap()(n, ParameterObject::bind(&mut __tmp_0))
         })
     });
-    assert!(((MoveOnly::get(LvalueRef::bind(&raw const n),)) == (40)));
-    assert!(((MoveOnly::get(LvalueRef::bind(&raw const m),)) == (0)));
+    assert!(((MoveOnly::get(&raw const n,)) == (40)));
+    assert!(((MoveOnly::get(&raw const m,)) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

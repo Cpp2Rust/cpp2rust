@@ -27,11 +27,7 @@ pub struct Holder {
     pub p: Pair,
 }
 impl Holder {
-    pub unsafe fn operator_assign_1(
-        this: LvalueRef<Self>,
-        o: RvalueRef<Pair>,
-    ) -> LvalueRef<Holder> {
-        let this = (this.as_ptr() as *mut Holder);
+    pub unsafe fn operator_assign_1(this: *mut Self, o: RvalueRef<Pair>) -> LvalueRef<Holder> {
         let o = (o.as_ptr() as *mut Pair);
         (*this).p = (*o);
         return LvalueRef::bind(&mut (*this));
@@ -77,7 +73,7 @@ unsafe fn main_0() -> i32 {
     object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -87,14 +83,14 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_0 =
-                    CxxInitializerList::new(temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32, 4)
+                    CxxInitializerList::new((temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32), 4)
             );
             f_0(ParameterObject::bind(&mut __tmp_0))
         })
     };
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
-    Holder::operator_assign_1(LvalueRef::bind(&raw mut h), RvalueRef::bind(&mut p));
+    Holder::operator_assign_1(&raw mut h, RvalueRef::bind(&mut p));
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
     assert!(((sum_1(LvalueRef::bind(&p),)) == (3)));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];

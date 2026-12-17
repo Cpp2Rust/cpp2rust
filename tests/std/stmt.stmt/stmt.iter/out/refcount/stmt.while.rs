@@ -28,8 +28,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
         field!(this, value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.value) != 0);
     }
 }
@@ -47,9 +46,9 @@ pub fn test_2() {
             p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
         if !({
-            p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(LvalueRef::bind(
+            p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
                 condition.as_pointer(),
-            ))
+            )
         }) {
             break;
         }
@@ -85,8 +84,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
         field!(this, value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.value) != 0);
     }
 }
@@ -105,9 +103,7 @@ pub fn test_5() {
             p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
         if !({
-            p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(LvalueRef::bind(
-                condition.as_pointer(),
-            ))
+            p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(condition.as_pointer())
         }) {
             break;
         }

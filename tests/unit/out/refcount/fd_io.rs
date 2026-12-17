@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fd_io_test.tmp").decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fd_io_test.tmp");
     let mut fd: i32 = {
         let __mode = match Box::<[VaArg]>::from([(420).into()]).first() {
             Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
     assert!((fd >= 0));
     assert!(
         (match FdRegistry::with_fd(fd, |__fd| {
-            (Ptr::<i8>::from_string_literal(b"hello world").decay())
+            (Ptr::<i8>::from_string_literal(b"hello world"))
                 .to_any()
                 .reinterpret_cast::<u8>()
                 .with_slice(11_usize, |__buf| nix::unistd::write(__fd, __buf))
@@ -96,9 +96,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __it1 = buf.decay().to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello world")
-                .decay()
-                .to_c_string_iterator();
+            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello world").to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();

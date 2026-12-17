@@ -16,16 +16,13 @@ pub struct S {
     pub step: i32,
 }
 impl S {
-    pub unsafe fn add(this: LvalueRef<Self>, mut k: i32) {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn add(this: *mut Self, mut k: i32) {
         (*this).n += k;
     }
-    pub unsafe fn scaled(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn scaled(this: *const Self) -> i32 {
         return (((*this).n) * ((*this).step));
     }
-    pub unsafe fn bump(this: LvalueRef<Self>, mut by: i32) {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn bump(this: *mut Self, mut by: i32) {
         let mut inc: FnPtr<fn(i32)> = lambda!(
             {
                 let this_: *mut S = this;
@@ -37,26 +34,24 @@ impl S {
         inc.call(by);
         inc.call(by);
     }
-    pub unsafe fn bump_via_method(this: LvalueRef<Self>, mut by: i32) {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn bump_via_method(this: *mut Self, mut by: i32) {
         let mut inc: FnPtr<fn(i32)> = lambda!(
             {
                 let this_: *mut S = this;
             },
             |mut k: i32| {
-                S::add(LvalueRef::bind(&raw mut (*this_)), k);
+                S::add(&raw mut (*this_), k);
             }
         );
         inc.call(by);
     }
-    pub unsafe fn read_scaled(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn read_scaled(this: *const Self) -> i32 {
         let mut get: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: *const S = this;
             },
             || -> i32 {
-                return S::scaled(LvalueRef::bind(&raw const (*this_)));
+                return S::scaled(&raw const (*this_));
             }
         );
         return get.call();
@@ -70,11 +65,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 0, step: 2 };
-    S::bump(LvalueRef::bind(&raw mut s), 3);
+    S::bump(&raw mut s, 3);
     assert!(((s.n) == (6)));
-    S::bump_via_method(LvalueRef::bind(&raw mut s), 4);
+    S::bump_via_method(&raw mut s, 4);
     assert!(((s.n) == (10)));
-    assert!(((S::read_scaled(LvalueRef::bind(&raw const s),)) == (20)));
+    assert!(((S::read_scaled(&raw const s,)) == (20)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -34,16 +34,16 @@ unsafe fn main_0() -> i32 {
                     Constructor::constructor(
                         (rows),
                         ((&mut (CxxInitializerList::new(
-                            temporary!(__tmp_0, {
+                            (temporary!(__tmp_0, {
                                 Constructor::constructor(
                                     (&raw mut (*&raw mut __tmp_0)[0]),
                                     ((&mut (CxxInitializerList::new(
-                                        &mut ([1, 2, 3]) as *const i32,
+                                        (&mut ([1, 2, 3]) as *const i32),
                                         3,
                                     )))
                                         .bind_parameter_object(),),
                                 );
-                            }) as *const CxxVector<i32>,
+                            }) as *const CxxVector<i32>),
                             1,
                         )))
                             .bind_parameter_object(),),

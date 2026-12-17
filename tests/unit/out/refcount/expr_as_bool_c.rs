@@ -62,7 +62,7 @@ fn main_0() -> i32 {
     assert!((eq == 1));
     assert!((lt == 0));
     assert!((neq == 0));
-    let mut p1: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hi").decay();
+    let mut p1: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hi");
     let mut p2: Ptr<i8> = Ptr::<i8>::null();
     let mut either: i32 = (((!(p1).is_null()) || (!(p2).is_null())) as i32);
     let mut both: i32 = (((!(p1).is_null()) && (!(p2).is_null())) as i32);

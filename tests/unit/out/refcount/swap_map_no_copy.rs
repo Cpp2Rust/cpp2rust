@@ -39,8 +39,7 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
-        let this = this.as_pointer();
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -48,8 +47,7 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
-        let this = this.as_pointer();
+    fn move_assign(this: Ptr<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         return LvalueRef::bind((this).clone());
@@ -164,8 +162,7 @@ impl Destructible for CopyOnly {
     }
 }
 impl CopyAssignable for CopyOnly {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<CopyOnly>>) -> LvalueRef<CopyOnly> {
-        let this = this.as_pointer();
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<CopyOnly>>) -> LvalueRef<CopyOnly> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
@@ -221,8 +218,7 @@ impl Moved {
     }
 }
 impl CopyAssignable for Moved {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
-        let this = this.as_pointer();
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -230,8 +226,7 @@ impl CopyAssignable for Moved {
     }
 }
 impl MoveAssignable for Moved {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
-        let this = this.as_pointer();
+    fn move_assign(this: Ptr<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);

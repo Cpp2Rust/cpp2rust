@@ -7,12 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_fputc_fputs_0() {
-    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_puts.tmp").decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_puts.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -29,7 +27,6 @@ pub fn test_fputc_fputs_0() {
     );
     assert!(
         (match Ptr::<i8>::from_string_literal(b"BCD\n")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
@@ -45,9 +42,7 @@ pub fn test_fputc_fputs_0() {
     );
     fp = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"rb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -59,7 +54,7 @@ pub fn test_fputc_fputs_0() {
     );
     assert!(
         ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"ABCD\n").decay()).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"ABCD\n")).to_any(),
             5_usize
         ) == 0)
     );
@@ -80,7 +75,7 @@ pub fn test_fputc_fputs_0() {
     );
     assert!(
         ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"\x02AB").decay()).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"\x02AB")).to_any(),
             3_usize
         ) == 0)
     );
@@ -104,9 +99,7 @@ pub fn test_fputc_fputs_0() {
 pub fn test_puts_1() {
     assert!(
         ({
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello from puts")
-                .decay()
-                .to_c_u8_bytes();
+            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello from puts").to_c_u8_bytes();
             __bytes.push(b'\n');
             match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
                 true => 0,
@@ -116,12 +109,10 @@ pub fn test_puts_1() {
     );
 }
 pub fn test_fgets_getc_2() {
-    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_gets.tmp").decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_gets.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -129,7 +120,6 @@ pub fn test_fgets_getc_2() {
     assert!((!((fp).is_null())));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"line1\nline2\n")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
@@ -145,9 +135,7 @@ pub fn test_fgets_getc_2() {
     );
     fp = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"rb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -194,7 +182,7 @@ pub fn test_fgets_getc_2() {
     );
     assert!(
         ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"line1\n").decay()).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"line1\n")).to_any(),
             7_usize
         ) == 0)
     );
@@ -238,10 +226,10 @@ pub fn test_fgets_getc_2() {
         .is_null()))
     );
     assert!(
-        ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"ine").decay()).to_any(),
-            4_usize
-        ) == 0)
+        ((buf.decay())
+            .to_any()
+            .memcmp(&(Ptr::<i8>::from_string_literal(b"ine")).to_any(), 4_usize)
+            == 0)
     );
     assert!(
         (!(({
@@ -282,10 +270,10 @@ pub fn test_fgets_getc_2() {
         .is_null()))
     );
     assert!(
-        ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"2\n").decay()).to_any(),
-            3_usize
-        ) == 0)
+        ((buf.decay())
+            .to_any()
+            .memcmp(&(Ptr::<i8>::from_string_literal(b"2\n")).to_any(), 3_usize)
+            == 0)
     );
     assert!(
         (({
@@ -344,13 +332,10 @@ pub fn test_fgets_getc_2() {
     );
 }
 pub fn test_fgets_size_one_and_error_flag_3() {
-    let mut path: Ptr<i8> =
-        Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_gets_flag.tmp").decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_gets_flag.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -358,7 +343,6 @@ pub fn test_fgets_size_one_and_error_flag_3() {
     assert!((!((fp).is_null())));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"line1\n")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
@@ -374,9 +358,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
     );
     fp = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"rb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -426,7 +408,6 @@ pub fn test_fgets_size_one_and_error_flag_3() {
     assert!(({ (((*buf.borrow())[(0) as usize] as i32) == ('\0' as i32)) }));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"x")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
@@ -475,7 +456,7 @@ pub fn test_fgets_size_one_and_error_flag_3() {
     );
     assert!(
         ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"line1\n").decay()).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"line1\n")).to_any(),
             7_usize
         ) == 0)
     );
@@ -498,13 +479,10 @@ pub fn test_fgets_size_one_and_error_flag_3() {
     );
 }
 pub fn test_freopen_4() {
-    let mut path: Ptr<i8> =
-        Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_reopen.tmp").decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_reopen.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -512,7 +490,6 @@ pub fn test_freopen_4() {
     assert!((!((fp).is_null())));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"hello")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
@@ -529,9 +506,7 @@ pub fn test_freopen_4() {
         }
         match CFile::open(
             &path.to_c_u8_bytes(),
-            &Ptr::<i8>::from_string_literal(b"rb")
-                .decay()
-                .to_c_u8_bytes(),
+            &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
         ) {
             Some(__f) => {
                 fp.write(__f);
@@ -547,7 +522,7 @@ pub fn test_freopen_4() {
     );
     assert!(
         ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"hello").decay()).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"hello")).to_any(),
             5_usize
         ) == 0)
     );
@@ -569,12 +544,10 @@ pub fn test_freopen_4() {
     );
 }
 pub fn test_fseeko_5() {
-    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_seek.tmp").decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_seek.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -582,7 +555,6 @@ pub fn test_fseeko_5() {
     assert!((!((fp).is_null())));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"hello world")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
@@ -598,9 +570,7 @@ pub fn test_fseeko_5() {
     );
     fp = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"rb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -616,7 +586,7 @@ pub fn test_fseeko_5() {
     assert!((libcc2rs::c_fread((buf.decay()).to_any(), 1_usize, 5_usize, (fp).clone()) == 5_usize));
     assert!(
         ((buf.decay()).to_any().memcmp(
-            &(Ptr::<i8>::from_string_literal(b"world").decay()).to_any(),
+            &(Ptr::<i8>::from_string_literal(b"world")).to_any(),
             5_usize
         ) == 0)
     );
@@ -652,13 +622,11 @@ pub fn test_fseeko_5() {
     );
 }
 pub fn test_rename_6() {
-    let mut from: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_from.tmp").decay();
-    let mut to: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_to.tmp").decay();
+    let mut from: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_from.tmp");
+    let mut to: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_to.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &from.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -666,7 +634,6 @@ pub fn test_rename_6() {
     assert!((!((fp).is_null())));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"data")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
@@ -693,9 +660,7 @@ pub fn test_rename_6() {
     assert!(
         ((match CFile::open(
             &from.to_c_u8_bytes(),
-            &Ptr::<i8>::from_string_literal(b"rb")
-                .decay()
-                .to_c_u8_bytes()
+            &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes()
         ) {
             Some(__f) => Ptr::alloc(__f),
             None => Ptr::null(),
@@ -704,9 +669,7 @@ pub fn test_rename_6() {
     );
     fp = match CFile::open(
         &to.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"rb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -740,12 +703,10 @@ pub fn test_rename_6() {
     );
 }
 pub fn test_setvbuf_7() {
-    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_vbuf.tmp").decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stdio_nofd_vbuf.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb")
-            .decay()
-            .to_c_u8_bytes(),
+        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -754,7 +715,6 @@ pub fn test_setvbuf_7() {
     assert!((0 == 0));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"x")
-            .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,

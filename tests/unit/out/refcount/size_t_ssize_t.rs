@@ -503,7 +503,6 @@ pub fn size_t_in_rules_3() {
                 ((*k.borrow()) as u64),
                 ((*k.borrow()) as u64),
             ]))))
-            .as_pointer()
             .decay(),
             2
         ))))
@@ -878,11 +877,7 @@ fn main_0() -> i32 {
     let sizes: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_usize, 2_usize, 3_usize, 4_usize,
     ])));
-    let mut sizes_end: Ptr<usize> = ((sizes.as_pointer())
-        .reinterpret_cast::<Box<[u64]>>()
-        .decay()
-        .to_end())
-    .reinterpret_cast::<usize>();
+    let mut sizes_end: Ptr<usize> = (sizes.decay().to_end()).reinterpret_cast::<usize>();
     assert!((((sizes_end).clone() - sizes.decay()) as i64 == 4_i64));
     assert!((((sizes_end.offset(-((1) as isize))).read()) == 4_usize));
     let set: Value<CFdSet> = Rc::new(RefCell::new(Default::default()));

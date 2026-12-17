@@ -272,7 +272,7 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor(
             (strings),
             ((&mut (CxxInitializerList::new(
-                temporary!(
+                (temporary!(
                     __tmp_10 = [
                         std::slice::from_raw_parts(
                             c"hello".as_ptr(),
@@ -291,7 +291,7 @@ unsafe fn main_0() -> i32 {
                         )
                         .to_vec(),
                     ]
-                ) as *const Vec<libc::c_char>,
+                ) as *const Vec<libc::c_char>),
                 2,
             )))
                 .bind_parameter_object(),),

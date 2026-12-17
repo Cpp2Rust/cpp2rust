@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_memcpy_0() {
-    let src: [libc::c_char; 6] = std::mem::transmute::<_, [libc::c_char; 6]>(*b"hello\0");
+    let src: [libc::c_char; 6] = std::mem::transmute(*b"hello\0");
     let mut dst: [libc::c_char; 6] = [(0 as libc::c_char); 6];
     let mut r: *mut ::libc::c_void = {
         let mut __tmp_0 = { (dst.as_mut_ptr() as *mut ::libc::c_void) };
@@ -169,12 +169,12 @@ pub unsafe fn test_strlen_5() {
     assert!(((libc::strlen((c"".as_ptr().cast_mut()).cast_const())) == (0_usize)));
     assert!(((libc::strlen((c"hello".as_ptr().cast_mut()).cast_const())) == (5_usize)));
     assert!(((libc::strlen((c"hello world".as_ptr().cast_mut()).cast_const())) == (11_usize)));
-    let buf: [libc::c_char; 8] = std::mem::transmute::<_, [libc::c_char; 8]>(*b"one\0two\0");
+    let buf: [libc::c_char; 8] = std::mem::transmute(*b"one\0two\0");
     let mut first: *const libc::c_char = buf.as_ptr();
     let mut second: *const libc::c_char =
         (&buf[((libc::strlen(first)).wrapping_add(1_usize))] as *const libc::c_char);
     assert!(((libc::strcmp(second, (c"two".as_ptr().cast_mut()).cast_const())) == (0)));
-    let mut big : [ libc::c_char ; 64] = std::mem::transmute::<_, [ libc::c_char ; 64] >(*b"hi\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") ;
+    let mut big : [ libc::c_char ; 64] = std::mem::transmute(*b"hi\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") ;
     assert!(((libc::strlen((big.as_mut_ptr()).cast_const())) == (2_usize)));
     big[(2) as usize] = (('x' as i32) as libc::c_char);
     big[(3) as usize] = (('\0' as i32) as libc::c_char);

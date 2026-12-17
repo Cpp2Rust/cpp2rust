@@ -11,21 +11,21 @@ pub unsafe fn test_0() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2,]) as *const i32, 2)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2,]) as *const i32, 2)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
     object!(c, (CxxVector<i32>), |c| Constructor::constructor(
         (c),
         (
-            (&mut (CxxInitializerList::new(&mut ([1, 2, 3,]) as *const i32, 3)))
+            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
@@ -56,26 +56,21 @@ pub struct ordering_Key {
     pub v: i32,
 }
 impl ordering_Key {
-    pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Self>>,
-        o: LvalueRef<Const<ordering_Key>>,
-    ) -> bool {
-        let this = (this.as_ptr() as *const ordering_Key);
+    pub unsafe fn operator_lt(this: *const Self, o: LvalueRef<Const<ordering_Key>>) -> bool {
         let o = (o.as_ptr() as *const ordering_Key);
         return (((*this).v) < ((*o).v));
     }
 }
 operators!(
     ordering_Key,
-    is_less = |__lhs, __rhs| {
-        ordering_Key::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
+    is_less =
+        |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), LvalueRef::bind(__rhs),) },
 );
 pub unsafe fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a),
         ((&mut (CxxInitializerList::new(
-            &mut ([ordering_Key { v: 1 }, ordering_Key { v: 2 },]) as *const ordering_Key,
+            (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 2 },]) as *const ordering_Key),
             2
         )))
             .bind_parameter_object(),)
@@ -83,7 +78,7 @@ pub unsafe fn test_1() {
     object!(b, (CxxVector<ordering_Key>), |b| Constructor::constructor(
         (b),
         ((&mut (CxxInitializerList::new(
-            &mut ([ordering_Key { v: 1 }, ordering_Key { v: 3 },]) as *const ordering_Key,
+            (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 3 },]) as *const ordering_Key),
             2
         )))
             .bind_parameter_object(),)
@@ -91,11 +86,11 @@ pub unsafe fn test_1() {
     object!(c, (CxxVector<ordering_Key>), |c| Constructor::constructor(
         (c),
         ((&mut (CxxInitializerList::new(
-            &mut ([
+            (&mut ([
                 ordering_Key { v: 1 },
                 ordering_Key { v: 2 },
                 ordering_Key { v: 0 },
-            ]) as *const ordering_Key,
+            ]) as *const ordering_Key),
             3
         )))
             .bind_parameter_object(),)
@@ -149,14 +144,20 @@ pub unsafe fn test_2() {
     object!(a, (CxxVector<f64>), |a| Constructor::constructor(
         (a),
         (
-            (&mut (CxxInitializerList::new(&mut ([((f32::NAN) as f64), 1_f64,]) as *const f64, 2)))
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 1_f64,]) as *const f64),
+                2
+            )))
                 .bind_parameter_object(),
         )
     ));
     object!(b, (CxxVector<f64>), |b| Constructor::constructor(
         (b),
         (
-            (&mut (CxxInitializerList::new(&mut ([((f32::NAN) as f64), 2_f64,]) as *const f64, 2)))
+            (&mut (CxxInitializerList::new(
+                (&mut ([((f32::NAN) as f64), 2_f64,]) as *const f64),
+                2
+            )))
                 .bind_parameter_object(),
         )
     ));

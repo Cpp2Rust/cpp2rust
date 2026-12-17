@@ -39,7 +39,6 @@ fn main_0() -> i32 {
                                     (__tmp_0.as_pointer().decay().offset(0)),
                                     (((Rc::new(RefCell::new(CxxInitializerList::new(
                                         (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3]))))
-                                            .as_pointer()
                                             .decay(),
                                         3,
                                     ))))

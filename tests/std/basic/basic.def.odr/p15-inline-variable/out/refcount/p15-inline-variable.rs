@@ -56,8 +56,7 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+    pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -114,7 +113,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer()))) });
+    ({ LifetimeTracked::use_(shared_5.with(|v| v.as_pointer())) });
     ({ b_use_6() });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
@@ -124,7 +123,7 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn b_use_6() {
-    ({ LifetimeTracked::use_(LvalueRef::bind(shared_5.with(|v| v.as_pointer()))) });
+    ({ LifetimeTracked::use_(shared_5.with(|v| v.as_pointer())) });
 }
 pub fn b_address_7() -> Ptr<LifetimeTracked> {
     return (shared_5.with(|v| v.as_pointer()));
