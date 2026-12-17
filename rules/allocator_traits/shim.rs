@@ -7,9 +7,8 @@ use crate::{
     AnyPtr, BoolConstant, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable,
     CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Cpp17EqualityComparable,
     Cpp17EqualityComparableUnsafe, Destructible, DestructibleUnsafe, FalseType, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NumericLimits,
-    Ptr, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, TrueType,
-    ZeroInitializationUnsafe,
+    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NumericLimits, Ptr, RvalueRef,
+    RvalueRefUnsafe, Swappable, SwappableUnsafe, TrueType, ZeroInitializationUnsafe,
 };
 
 // [allocator.requirements.general]: an allocator class. The member types are
@@ -65,19 +64,12 @@ pub trait Cpp17AllocatorUnsafe: Sized {
 
     /// # Safety
     /// `this` must refer to a live allocator.
-    unsafe fn allocate(
-        this: LvalueRefUnsafe<Self>,
-        n: Self::SizeType,
-    ) -> *mut Self::ValueType;
+    unsafe fn allocate(this: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType;
 
     /// # Safety
     /// `p` must come from `allocate(n)` of an allocator equal to `this`, and its objects must
     /// be destroyed.
-    unsafe fn deallocate(
-        this: LvalueRefUnsafe<Self>,
-        p: *mut Self::ValueType,
-        n: Self::SizeType,
-    );
+    unsafe fn deallocate(this: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
 }
 
 pub trait Cpp17AllocatorAllocateHintUnsafe: Cpp17AllocatorUnsafe {
@@ -260,11 +252,7 @@ pub trait AllocatorTraits: ByteRepr + Sized {
 
     fn allocate(a: LvalueRef<Self>, n: Self::SizeType) -> Ptr<Self::ValueType>;
 
-    fn allocate_hint(
-        a: LvalueRef<Self>,
-        n: Self::SizeType,
-        hint: AnyPtr,
-    ) -> Ptr<Self::ValueType>;
+    fn allocate_hint(a: LvalueRef<Self>, n: Self::SizeType, hint: AnyPtr) -> Ptr<Self::ValueType>;
 
     fn allocate_at_least(
         a: LvalueRef<Self>,
@@ -273,11 +261,7 @@ pub trait AllocatorTraits: ByteRepr + Sized {
 
     fn deallocate(a: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType);
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(
-        a: LvalueRef<Self>,
-        p: Ptr<C>,
-        args: Args,
-    );
+    fn construct<C: Constructor<Args> + ByteRepr, Args>(a: LvalueRef<Self>, p: Ptr<C>, args: Args);
 
     fn destroy<C: Destructible + ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>);
 
@@ -304,11 +288,7 @@ where
         <A as Cpp17Allocator>::allocate(a, n)
     }
 
-    fn allocate_hint(
-        a: LvalueRef<Self>,
-        n: Self::SizeType,
-        hint: AnyPtr,
-    ) -> Ptr<Self::ValueType> {
+    fn allocate_hint(a: LvalueRef<Self>, n: Self::SizeType, hint: AnyPtr) -> Ptr<Self::ValueType> {
         <A::HasAllocateHint as AllocateHint<A>>::allocate_hint(a, n, hint)
     }
 
@@ -326,11 +306,7 @@ where
         <A as Cpp17Allocator>::deallocate(a, p, n)
     }
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(
-        _: LvalueRef<Self>,
-        p: Ptr<C>,
-        args: Args,
-    ) {
+    fn construct<C: Constructor<Args> + ByteRepr, Args>(_: LvalueRef<Self>, p: Ptr<C>, args: Args) {
         C::constructor(p, args)
     }
 
@@ -358,10 +334,7 @@ pub trait AllocatorTraitsUnsafe: Sized {
 
     /// # Safety
     /// `a` must refer to a live allocator.
-    unsafe fn allocate(
-        a: LvalueRefUnsafe<Self>,
-        n: Self::SizeType,
-    ) -> *mut Self::ValueType;
+    unsafe fn allocate(a: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType;
 
     /// # Safety
     /// `a` must refer to a live allocator.
@@ -381,11 +354,7 @@ pub trait AllocatorTraitsUnsafe: Sized {
     /// # Safety
     /// `p` must come from `allocate(n)` of an allocator equal to `a`, and its objects must
     /// be destroyed.
-    unsafe fn deallocate(
-        a: LvalueRefUnsafe<Self>,
-        p: *mut Self::ValueType,
-        n: Self::SizeType,
-    );
+    unsafe fn deallocate(a: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
 
     /// # Safety
     /// `p` is storage for a `C`, and `args` refer to live objects.
@@ -428,10 +397,7 @@ where
     type PropagateOnContainerSwap = A::PropagateOnContainerSwap;
     type IsAlwaysEqual = A::IsAlwaysEqual;
 
-    unsafe fn allocate(
-        a: LvalueRefUnsafe<Self>,
-        n: Self::SizeType,
-    ) -> *mut Self::ValueType {
+    unsafe fn allocate(a: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType {
         unsafe { <A as Cpp17AllocatorUnsafe>::allocate(a, n) }
     }
 
@@ -453,11 +419,7 @@ where
         }
     }
 
-    unsafe fn deallocate(
-        a: LvalueRefUnsafe<Self>,
-        p: *mut Self::ValueType,
-        n: Self::SizeType,
-    ) {
+    unsafe fn deallocate(a: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType) {
         unsafe { <A as Cpp17AllocatorUnsafe>::deallocate(a, p, n) }
     }
 

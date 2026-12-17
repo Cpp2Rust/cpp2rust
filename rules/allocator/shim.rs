@@ -8,8 +8,8 @@ use crate::{
     ByteRepr, Const, Constructor, ConstructorUnsafe, Cpp17Allocator, Cpp17AllocatorUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Destructible, DestructibleUnsafe,
     LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NotEqualComparable,
-    NotEqualComparableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
-    ZeroInitialization, ZeroInitializationUnsafe,
+    NotEqualComparableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, ZeroInitialization,
+    ZeroInitializationUnsafe,
 };
 
 // std::allocator<T> in the refcount model.
@@ -181,7 +181,10 @@ impl<T: 'static> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> MoveAssignableUnsafe for CxxAllocatorUnsafe<T> {
-    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, _: RvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        _: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
         this
     }
 }

@@ -5,28 +5,27 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::{
-    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr,
-    Const, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, Constructor,
+    ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
     CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
     Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe,
     CppRange, CxxAllocator, CxxAllocatorUnsafe, CxxInitializerList, CxxInitializerListUnsafe,
     DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
     Disjunction, FalseType, FnPtrArg, ForwardIteratorCategory, Indirection, IndirectionResult,
-    IndirectionResultUnsafe, IndirectionUnsafe,
-    InputIteratorTag, IsThreeWayComparable, IteratorTraits, LessThanComparable,
-    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
-    ParameterObject, ParameterObjectUnsafe, PrefixIncrement,
-    PrefixIncrementUnsafe, PropagateCopyAssignment, PropagateCopyAssignmentUnsafe,
+    IndirectionResultUnsafe, IndirectionUnsafe, InputIteratorTag, IsThreeWayComparable,
+    IteratorTraits, LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe,
+    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
+    NotEqualComparable, NotEqualComparableUnsafe, ParameterObject, ParameterObjectUnsafe,
+    PrefixIncrement, PrefixIncrementUnsafe, PropagateCopyAssignment, PropagateCopyAssignmentUnsafe,
     PropagateMoveAssignment, PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe,
     Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe, ReferenceBinding, RvalueRef,
-    RvalueRefUnsafe,
-    StrongOrdering, Swappable, SwappableUnsafe, SynthThreeWay, SynthThreeWayResult,
-    SynthThreeWayResultUnsafe, SynthThreeWayUnsafe, ThreeWayComparable, ThreeWayComparableUnsafe,
-    TrueType, Value, ValueInitialization, ValueInitializationUnsafe, ZeroInitialization,
-    ZeroInitializationUnsafe, copy_constructed_unsafe, is_neq, move_if_noexcept,
-    move_if_noexcept_unsafe, record_from_repr, synth_three_way, synth_three_way_unsafe,
+    RvalueRefUnsafe, StrongOrdering, Swappable, SwappableUnsafe, SynthThreeWay,
+    SynthThreeWayResult, SynthThreeWayResultUnsafe, SynthThreeWayUnsafe, ThreeWayComparable,
+    ThreeWayComparableUnsafe, TrueType, Value, ValueInitialization, ValueInitializationUnsafe,
+    ZeroInitialization, ZeroInitializationUnsafe, copy_constructed_unsafe, is_neq,
+    move_if_noexcept, move_if_noexcept_unsafe, record_from_repr, synth_three_way,
+    synth_three_way_unsafe,
 };
 
 // std::vector<T, A> in the refcount model. The elements are in an array of
@@ -347,7 +346,10 @@ impl<
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in p + 1..len {
-            T::move_assign(LvalueRef::bind(start.offset(i - 1)), RvalueRef::bind(start.offset(i)));
+            T::move_assign(
+                LvalueRef::bind(start.offset(i - 1)),
+                RvalueRef::bind(start.offset(i)),
+            );
         }
         destroy_at(alloc, start.offset(len - 1));
         Self::set_len(LvalueRef::bind(this.clone()), len - 1);
@@ -388,7 +390,10 @@ impl<
         let l = last.as_pointer().with(RandomAccessIterator::index);
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in l..len {
-            T::move_assign(LvalueRef::bind(start.offset(f + i - l)), RvalueRef::bind(start.offset(i)));
+            T::move_assign(
+                LvalueRef::bind(start.offset(f + i - l)),
+                RvalueRef::bind(start.offset(i)),
+            );
         }
         Self::truncate(LvalueRef::bind(this), len - (l - f));
         RandomAccessIterator::Vec(start.offset(f))
@@ -411,7 +416,10 @@ impl<
                 continue;
             }
             if kept != i {
-                T::move_assign(LvalueRef::bind(start.offset(kept)), RvalueRef::bind(start.offset(i)));
+                T::move_assign(
+                    LvalueRef::bind(start.offset(kept)),
+                    RvalueRef::bind(start.offset(i)),
+                );
             }
             kept += 1;
         }
@@ -1023,7 +1031,10 @@ impl<
         let (from, n) = Self::live(LvalueRef::bind(src));
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in 0..len.min(n) {
-            T::move_assign(LvalueRef::bind(start.offset(i)), RvalueRef::bind(from.offset(i)));
+            T::move_assign(
+                LvalueRef::bind(start.offset(i)),
+                RvalueRef::bind(from.offset(i)),
+            );
         }
         if n <= len {
             Self::truncate(LvalueRef::bind(this), n);
@@ -1571,7 +1582,10 @@ impl<
             let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
             let (start, len) = ((*this).start, (*this).len);
             for i in p + 1..len {
-                T::move_assign(LvalueRefUnsafe::bind(start.add(i - 1)), RvalueRefUnsafe::bind(start.add(i)));
+                T::move_assign(
+                    LvalueRefUnsafe::bind(start.add(i - 1)),
+                    RvalueRefUnsafe::bind(start.add(i)),
+                );
             }
             destroy_at_unsafe(&raw mut (*this).alloc, start.add(len - 1));
             (*this).len = len - 1;
@@ -1627,7 +1641,10 @@ impl<
             let l = Self::position(LvalueRefUnsafe::bind(this), &*last.as_ptr());
             let (start, len) = ((*this).start, (*this).len);
             for i in l..len {
-                T::move_assign(LvalueRefUnsafe::bind(start.add(f + i - l)), RvalueRefUnsafe::bind(start.add(i)));
+                T::move_assign(
+                    LvalueRefUnsafe::bind(start.add(f + i - l)),
+                    RvalueRefUnsafe::bind(start.add(i)),
+                );
             }
             Self::truncate(LvalueRefUnsafe::bind(this), len - (l - f));
             RandomAccessIteratorUnsafe::Vec(start.wrapping_add(f))
@@ -1657,7 +1674,10 @@ impl<
                     continue;
                 }
                 if kept != i {
-                    T::move_assign(LvalueRefUnsafe::bind(start.add(kept)), RvalueRefUnsafe::bind(start.add(i)));
+                    T::move_assign(
+                        LvalueRefUnsafe::bind(start.add(kept)),
+                        RvalueRefUnsafe::bind(start.add(i)),
+                    );
                 }
                 kept += 1;
             }
@@ -1726,7 +1746,10 @@ impl<
                 return;
             }
             for i in 0..n.min(len) {
-                T::copy_assign(LvalueRefUnsafe::bind(start.add(i)), LvalueRefUnsafe::bind(src(i)));
+                T::copy_assign(
+                    LvalueRefUnsafe::bind(start.add(i)),
+                    LvalueRefUnsafe::bind(src(i)),
+                );
             }
             if n <= len {
                 Self::truncate(LvalueRefUnsafe::bind(this), n);
@@ -2081,7 +2104,10 @@ where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>:
         MoveAssignStorageUnsafe<T, A>,
 {
-    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
         unsafe {
             <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as
                 MoveAssignStorageUnsafe<T, A>>::move_assign(this.as_ptr(), src.as_ptr());
@@ -2142,7 +2168,10 @@ where
         MoveAssignStorageUnsafe<T, A>,
     A::PropagateOnContainerCopyAssignment: PropagateCopyAssignmentUnsafe<A>,
 {
-    unsafe fn copy_assign(this: LvalueRefUnsafe<Self>, src: LvalueRefUnsafe<Const<Self>>) -> LvalueRefUnsafe<Self> {
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<Const<Self>>,
+    ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         if std::ptr::eq(this.as_ptr(), src) {
             return this;
@@ -2359,7 +2388,10 @@ impl<
             let (from, n) = ((*src).start, (*src).len);
             let (start, len) = ((*this).start, (*this).len);
             for i in 0..len.min(n) {
-                T::move_assign(LvalueRefUnsafe::bind(start.add(i)), RvalueRefUnsafe::bind(from.add(i)));
+                T::move_assign(
+                    LvalueRefUnsafe::bind(start.add(i)),
+                    RvalueRefUnsafe::bind(from.add(i)),
+                );
             }
             if n <= len {
                 Self::truncate(LvalueRefUnsafe::bind(this), n);
@@ -2609,7 +2641,9 @@ impl<
             LvalueRef::bind(it.clone()),
             LvalueRef::bind(last.clone()),
         ) {
-            let mut from = Some(Indirection::indirection(LvalueRef::<Const<I>>::bind(it.clone())));
+            let mut from = Some(Indirection::indirection(LvalueRef::<Const<I>>::bind(
+                it.clone(),
+            )));
             CxxVector::<T, A>::append_with(LvalueRef::bind(this.clone()), 1, |dst| {
                 construct(dst, from.take().unwrap())
             });
@@ -2656,7 +2690,9 @@ impl<
             LvalueRef::bind(it.clone()),
             LvalueRef::bind(last.clone()),
         ) {
-            from.push(Indirection::indirection(LvalueRef::<Const<I>>::bind(it.clone())));
+            from.push(Indirection::indirection(LvalueRef::<Const<I>>::bind(
+                it.clone(),
+            )));
             PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.clone()));
         }
         let mut from = from.into_iter();
@@ -2705,8 +2741,9 @@ impl<
                 LvalueRefUnsafe::bind(it),
                 LvalueRefUnsafe::bind(last),
             ) {
-                let mut from =
-                    Some(IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(it)));
+                let mut from = Some(IndirectionUnsafe::indirection(
+                    LvalueRefUnsafe::<Const<I>>::bind(it),
+                ));
                 CxxVectorUnsafe::<T, A>::append_with(LvalueRefUnsafe::bind(this), 1, |dst| {
                     construct(dst, from.take().unwrap())
                 });
@@ -2757,7 +2794,9 @@ impl<
                 LvalueRefUnsafe::bind(it),
                 LvalueRefUnsafe::bind(last),
             ) {
-                from.push(IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(it)));
+                from.push(IndirectionUnsafe::indirection(
+                    LvalueRefUnsafe::<Const<I>>::bind(it),
+                ));
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(it));
             }
             let mut from = from.into_iter();
@@ -2904,13 +2943,7 @@ unsafe fn construct_at_unsafe<
     p: *mut T,
     args: Args,
 ) {
-    unsafe {
-        A::construct::<T, Args>(
-            LvalueRefUnsafe::bind(alloc),
-            p,
-            args,
-        )
-    }
+    unsafe { A::construct::<T, Args>(LvalueRefUnsafe::bind(alloc), p, args) }
 }
 
 /// # Safety
@@ -2924,10 +2957,7 @@ unsafe fn destroy_at_unsafe<
     p: *mut T,
 ) {
     unsafe {
-        <A as AllocatorTraitsUnsafe>::destroy::<T>(
-            LvalueRefUnsafe::bind(alloc),
-            p,
-        );
+        <A as AllocatorTraitsUnsafe>::destroy::<T>(LvalueRefUnsafe::bind(alloc), p);
         std::ptr::drop_in_place(p);
     }
 }
@@ -3038,7 +3068,10 @@ impl<T: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>
 }
 
 impl<T: CopyConstructibleUnsafe> CopyAssignableUnsafe for Vec<T> {
-    unsafe fn copy_assign(this: LvalueRefUnsafe<Self>, src: LvalueRefUnsafe<Const<Self>>) -> LvalueRefUnsafe<Self> {
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<Const<Self>>,
+    ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         unsafe { *this.as_ptr() = copied_elems_unsafe(src) };
         this

@@ -120,8 +120,14 @@ fn f23<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer().bind_rvalue(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer().bind_rvalue(),));
+    T1::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_rvalue(),),
+    );
+    T2::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_rvalue(),),
+    );
 }
 
 fn f24<
@@ -133,8 +139,14 @@ fn f24<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer().bind_lvalue_const(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer().bind_lvalue_const(),));
+    T1::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue_const(),),
+    );
+    T2::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue_const(),),
+    );
 }
 
 fn f25<
@@ -198,8 +210,14 @@ fn f34<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer().bind_lvalue(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer().bind_lvalue(),));
+    T1::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue(),),
+    );
+    T2::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue(),),
+    );
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
