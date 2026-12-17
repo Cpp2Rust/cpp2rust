@@ -42,7 +42,8 @@ impl LifetimeTracked {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
-    pub unsafe fn use_(this: *const Self) {
+    pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
+        let this = (this.as_ptr() as *const LifetimeTracked);
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }

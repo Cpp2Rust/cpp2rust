@@ -15,40 +15,101 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub fn to_i32(this: Ptr<Self>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.num);
     }
 }
 operators!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        ({
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            })
+        } == {
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__rhs).clone(),
+                ))
+            })
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        ({
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            })
+        } != {
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__rhs).clone(),
+                ))
+            })
         })
     },
     is_less = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        ({
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            })
+        } < {
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__rhs).clone(),
+                ))
+            })
         })
     },
     is_greater = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        ({
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            })
+        } > {
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__rhs).clone(),
+                ))
+            })
         })
     },
     is_less_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        ({
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            })
+        } <= {
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__rhs).clone(),
+                ))
+            })
         })
     },
     is_greater_equal = |__lhs, __rhs| {
-        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
-            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        ({
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            })
+        } >= {
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (__rhs).clone(),
+                ))
+            })
         })
     },
 );
@@ -89,7 +150,9 @@ pub fn test_0() {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     __return.write(
                         (({
-                            p38_insert_range_by_conversion_function_Ratio::to_i32((__arg0).clone())
+                            p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                                (__arg0).clone(),
+                            ))
                         }) as i64),
                     );
                 },
@@ -110,10 +173,12 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub fn to_i16(this: Ptr<Self>) -> i16 {
+    pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.raw_) as i16);
     }
-    pub fn to_i64(this: Ptr<Self>) -> i64 {
+    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = this.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
 }
@@ -155,7 +220,7 @@ pub fn test_1() {
                     __return.write(
                         (({
                             p38_insert_range_best_conversion_function_Level::to_i16(
-                                (__arg0).clone(),
+                                LvalueRef::bind((__arg0).clone()),
                             )
                         }) as i32),
                     );
@@ -508,9 +573,10 @@ impl p67_assign_fill_Element {
 }
 impl CopyAssignable for p67_assign_fill_Element {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> Ptr<p67_assign_fill_Element> {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
         return (this).clone();

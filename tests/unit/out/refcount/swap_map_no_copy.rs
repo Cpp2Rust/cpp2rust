@@ -39,7 +39,8 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -47,7 +48,8 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         return (this).clone();
@@ -162,7 +164,8 @@ impl Destructible for CopyOnly {
     }
 }
 impl CopyAssignable for CopyOnly {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<CopyOnly>>) -> Ptr<CopyOnly> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<CopyOnly>>) -> Ptr<CopyOnly> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
@@ -218,7 +221,8 @@ impl Moved {
     }
 }
 impl CopyAssignable for Moved {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Moved>>) -> Ptr<Moved> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> Ptr<Moved> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -226,7 +230,8 @@ impl CopyAssignable for Moved {
     }
 }
 impl MoveAssignable for Moved {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Moved>) -> Ptr<Moved> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> Ptr<Moved> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);

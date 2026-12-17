@@ -29,7 +29,8 @@ pub struct p1_constructible_from_Ratio {
     pub denominator: i32,
 }
 impl p1_constructible_from_Ratio {
-    pub unsafe fn to_i32(this: *const Self) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const p1_constructible_from_Ratio);
         return (((*this).numerator) / ((*this).denominator));
     }
 }
@@ -54,7 +55,9 @@ pub unsafe fn test_0() {
             };
             {
                 let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
-                __return.write(p1_constructible_from_Ratio::to_i32(&raw const (*__arg0)));
+                __return.write(p1_constructible_from_Ratio::to_i32(LvalueRef::bind(
+                    &raw const (*__arg0),
+                )));
             };
         }
     );

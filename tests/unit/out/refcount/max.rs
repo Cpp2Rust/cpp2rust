@@ -159,7 +159,7 @@ fn main_0() -> i32 {
                             .bind_lvalue_const(),
                     ) {
                         CopyAssignable::copy_assign(
-                            __best.as_pointer(),
+                            __best.as_pointer().bind_lvalue(),
                             __it.as_pointer().bind_lvalue_const(),
                         );
                     }

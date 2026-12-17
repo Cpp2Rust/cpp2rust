@@ -107,7 +107,8 @@ impl Owner {
             __v
         })));
     }
-    pub unsafe fn value(this: *mut Self) -> *const i32 {
+    pub unsafe fn value(this: LvalueRef<Self>) -> *const i32 {
+        let this = (this.as_ptr() as *mut Owner);
         return &(*(*this).ptr.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const Temporary as *mut Temporary
         }))
@@ -1396,12 +1397,12 @@ unsafe fn main_0() -> i32 {
                             {
                                 temporary!(__tmp_122: Owner = ZeroInitialization::zero_init());
                                 {
-                                    match ((Owner::value(
+                                    match ((Owner::value(LvalueRef::bind(
                                         &mut (*(temporary!(
                                             __tmp_122,
                                             Owner::constructor_1(&raw mut __tmp_122)
                                         ))),
-                                    ) as *const i32),)
+                                    )) as *const i32),)
                                     {
                                         (__tmp_121,) => owners.try_emplace(key, || {
                                             let mut __v: Held = ZeroInitialization::zero_init();

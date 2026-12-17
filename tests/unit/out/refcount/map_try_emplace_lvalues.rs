@@ -124,7 +124,8 @@ impl Owner {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
     }
-    pub fn value(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn value(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
     }
 }
@@ -2534,10 +2535,10 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_141: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (({
-                                        Owner::value(temporary!(
+                                        Owner::value(LvalueRef::bind(temporary!(
                                             __tmp_141,
                                             Owner::constructor_1(__tmp_141.as_pointer())
-                                        ))
+                                        )))
                                     }),)
                                     {
                                         (__tmp_140,) => {

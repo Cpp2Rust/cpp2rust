@@ -62,13 +62,16 @@ pub struct ordering_Key {
     pub v: i32,
 }
 impl ordering_Key {
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<ordering_Key>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<ordering_Key>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
 operators!(
     ordering_Key,
-    is_less = |__lhs, __rhs| { ({ ordering_Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        ({ ordering_Key::operator_lt(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
 );
 pub fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(

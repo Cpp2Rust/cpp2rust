@@ -98,7 +98,11 @@ impl DefaultCopyUserMove {
     }
 }
 impl MoveAssignable for DefaultCopyUserMove {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<DefaultCopyUserMove>) -> Ptr<DefaultCopyUserMove> {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        o: RvalueRef<DefaultCopyUserMove>,
+    ) -> Ptr<DefaultCopyUserMove> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
@@ -128,9 +132,10 @@ impl UserCopyDefaultMove {
 }
 impl CopyAssignable for UserCopyDefaultMove {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
     ) -> Ptr<UserCopyDefaultMove> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
         return (this).clone();
@@ -267,14 +272,16 @@ impl SeesThis {
     }
 }
 impl CopyAssignable for SeesThis {
-    fn copy_assign(this: Ptr<Self>, _a0: LvalueRef<Const<SeesThis>>) -> Ptr<SeesThis> {
+    fn copy_assign(this: LvalueRef<Self>, _a0: LvalueRef<Const<SeesThis>>) -> Ptr<SeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
         return (this).clone();
     }
 }
 impl MoveAssignable for SeesThis {
-    fn move_assign(this: Ptr<Self>, _a0: RvalueRef<SeesThis>) -> Ptr<SeesThis> {
+    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> Ptr<SeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
         return (this).clone();
@@ -329,7 +336,8 @@ impl Counted_int_ {
     }
 }
 impl MoveAssignable for Counted_int_ {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Counted_int_>) -> Ptr<Counted_int_> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted_int_>) -> Ptr<Counted_int_> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
@@ -394,13 +402,18 @@ impl CtorSeesThis {
     }
 }
 impl CopyAssignable for CtorSeesThis {
-    fn copy_assign(this: Ptr<Self>, _a0: LvalueRef<Const<CtorSeesThis>>) -> Ptr<CtorSeesThis> {
+    fn copy_assign(
+        this: LvalueRef<Self>,
+        _a0: LvalueRef<Const<CtorSeesThis>>,
+    ) -> Ptr<CtorSeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return (this).clone();
     }
 }
 impl MoveAssignable for CtorSeesThis {
-    fn move_assign(this: Ptr<Self>, _a0: RvalueRef<CtorSeesThis>) -> Ptr<CtorSeesThis> {
+    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<CtorSeesThis>) -> Ptr<CtorSeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return (this).clone();
     }
@@ -504,28 +517,32 @@ impl OutOfLineAssign {
 }
 impl CopyAssignable for OutOfLineAssign {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> Ptr<OutOfLineAssign> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         assign!(*field_ptr!(this, s) = *field_ptr!(_a0, s));
         field!(this, v).write(_a0.with(|__s| __s.v));
         CopyAssignable::copy_assign(
-            (field_ptr!(this, w)).bind_lvalue().as_pointer(),
+            (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_lvalue_const(),
-        );
+        )
+        .as_pointer();
         return (this).clone();
     }
 }
 impl MoveAssignable for OutOfLineAssign {
-    fn move_assign(this: Ptr<Self>, _a0: RvalueRef<OutOfLineAssign>) -> Ptr<OutOfLineAssign> {
+    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<OutOfLineAssign>) -> Ptr<OutOfLineAssign> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         assign!(*field_ptr!(this, s) = RvalueRef(*field_ptr!(_a0, s)));
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
         MoveAssignable::move_assign(
-            (field_ptr!(this, w)).bind_lvalue().as_pointer(),
+            (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_rvalue(),
-        );
+        )
+        .as_pointer();
         return (this).clone();
     }
 }

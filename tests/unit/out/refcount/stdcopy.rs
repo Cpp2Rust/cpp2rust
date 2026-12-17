@@ -40,13 +40,15 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub fn operator_assign_1(this: Ptr<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+    pub fn operator_assign_1(this: LvalueRef<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+        let this = this.as_pointer();
         let __rhs = field!(c, hits).with_mut(|__v| __v.postfix_inc());
         field!(this, seen).write(__rhs);
         field!(this, mutated).write(true);
         return (this).clone();
     }
-    pub fn operator_assign_2(this: Ptr<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+    pub fn operator_assign_2(this: LvalueRef<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+        let this = this.as_pointer();
         field!(this, seen).write(c.with(|__s| __s.hits));
         field!(this, mutated).write(false);
         return (this).clone();
@@ -328,7 +330,10 @@ fn main_0() -> i32 {
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
                         );
-                        Tally::operator_assign_1((__lhs).clone(), (__arg0).clone());
+                        Tally::operator_assign_1(
+                            LvalueRef::bind((__lhs).clone()),
+                            (__arg0).clone(),
+                        );
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
@@ -381,7 +386,10 @@ fn main_0() -> i32 {
                             Indirection::indirection(__first.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
                         );
-                        Tally::operator_assign_2((__lhs).clone(), (__arg0).clone());
+                        Tally::operator_assign_2(
+                            LvalueRef::bind((__lhs).clone()),
+                            (__arg0).clone(),
+                        );
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());

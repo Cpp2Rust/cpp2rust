@@ -22,7 +22,8 @@ impl Tracker {
         field!(this, tag).write(tag);
         printf!(b"construct %d\n", tag);
     }
-    pub fn touch(this: Ptr<Self>) {
+    pub fn touch(this: LvalueRef<Const<Self>>) {
+        let this = this.as_pointer();
         printf!(b"touch %d\n", this.with(|__s| __s.tag));
     }
 }
@@ -72,10 +73,14 @@ thread_local!(
     };
 );
 pub fn never_called_1() {
-    ({ Tracker::touch(never_constructed_2.with(|v| v.as_pointer())) });
+    ({
+        Tracker::touch(LvalueRef::bind(
+            never_constructed_2.with(|v| v.as_pointer()),
+        ))
+    });
 }
 pub fn test_3() {
-    ({ Tracker::touch(global_0.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(LvalueRef::bind(global_0.with(|v| v.as_pointer()))) });
 }
 thread_local!(
     static never_constructed_2: Value<Tracker> = {
@@ -181,14 +186,14 @@ thread_local!(
     };
 );
 pub fn run_local_static_12() {
-    ({ Tracker::touch(during_main_13.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(LvalueRef::bind(during_main_13.with(|v| v.as_pointer()))) });
 }
 pub fn test_14() {
     ({ run_local_static_12() });
     ({ run_local_static_12() });
-    ({ Tracker::touch(({ local_static_during_global_init_4() })) });
+    ({ Tracker::touch(LvalueRef::bind(({ local_static_during_global_init_4() }))) });
     printf!(b"trivial %d\n", { trivial_9.with(|rc| *rc.borrow()).value });
-    ({ Tracker::touch(member_10.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(LvalueRef::bind(member_10.with(|v| v.as_pointer()))) });
     printf!(
         b"captured %d\n",
         ({ (*capturing_11.with(Value::clone).borrow()).call() })

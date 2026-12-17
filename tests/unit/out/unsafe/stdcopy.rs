@@ -37,12 +37,14 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub unsafe fn operator_assign_1(this: *mut Self, c: *mut Counter) -> *mut Tally {
+    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, c: *mut Counter) -> *mut Tally {
+        let this = (this.as_ptr() as *mut Tally);
         (*this).seen = (*c).hits.postfix_inc();
         (*this).mutated = true;
         return &mut (*this);
     }
-    pub unsafe fn operator_assign_2(this: *mut Self, c: *const Counter) -> *mut Tally {
+    pub unsafe fn operator_assign_2(this: LvalueRef<Self>, c: *const Counter) -> *mut Tally {
+        let this = (this.as_ptr() as *mut Tally);
         (*this).seen = (*c).hits;
         (*this).mutated = false;
         return &mut (*this);
@@ -278,7 +280,7 @@ unsafe fn main_0() -> i32 {
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
                             Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
                         );
-                        Tally::operator_assign_1(&raw mut (*__lhs), __arg0);
+                        Tally::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), __arg0);
                     };
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
@@ -321,7 +323,7 @@ unsafe fn main_0() -> i32 {
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
                             Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
                         );
-                        Tally::operator_assign_2(&raw mut (*__lhs), __arg0);
+                        Tally::operator_assign_2(LvalueRef::bind(&raw mut (*__lhs)), __arg0);
                     };
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());

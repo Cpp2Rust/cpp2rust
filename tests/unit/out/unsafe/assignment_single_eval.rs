@@ -1217,7 +1217,8 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub unsafe fn get_1_0(this: *mut Self) -> *mut u32 {
+    pub unsafe fn get_1_0(this: LvalueRef<Self>) -> *mut u32 {
+        let this = (this.as_ptr() as *mut IndexedBinding);
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))[(0) as usize])
                 as usize];
@@ -1226,10 +1227,10 @@ impl IndexedBinding {
 pub unsafe fn test_binding_35() {
     let mut owner: IndexedBinding = <IndexedBinding>::default();
     let __decomp_36: *mut IndexedBinding = &mut owner;
-    let value: *mut u32 = IndexedBinding::get_1_0(&raw mut (*__decomp_36));
+    let value: *mut u32 = IndexedBinding::get_1_0(LvalueRef::bind(&raw mut (*__decomp_36)));
     let mut result: u32 = (match (
         { 1_u32 },
-        &mut (*IndexedBinding::get_1_0(&raw mut (*__decomp_36))),
+        &mut (*IndexedBinding::get_1_0(LvalueRef::bind(&raw mut (*__decomp_36)))),
     ) {
         (__tmp_101, __tmp_102) => {
             (*__tmp_102) = (*__tmp_102).wrapping_add(__tmp_101);

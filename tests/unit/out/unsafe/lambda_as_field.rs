@@ -43,7 +43,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
+    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_39_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
     }
@@ -57,7 +58,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
+    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_51_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
     }
@@ -132,7 +134,10 @@ unsafe fn main_0() -> i32 {
             }),
             calls: 0,
         };
-    assert!(((Holder__lambda_at_lambda_as_field_cpp_39_12__::call(&raw mut n, 2,)) == (3)));
+    assert!(
+        ((Holder__lambda_at_lambda_as_field_cpp_39_12__::call(LvalueRef::bind(&raw mut n), 2,))
+            == (3))
+    );
     assert!(((n.calls) == (1)));
     let mut cleaned: i32 = 0;
     {
@@ -166,8 +171,14 @@ unsafe fn main_0() -> i32 {
             calls: 0,
         };
     factor = 100;
-    assert!(((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 2,)) == (6)));
-    assert!(((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 5,)) == (15)));
+    assert!(
+        ((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(&raw mut h), 2,))
+            == (6))
+    );
+    assert!(
+        ((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(&raw mut h), 5,))
+            == (15))
+    );
     assert!(((h.calls) == (2)));
     let mut w: FnPtr<fn(i32) -> i32> = wrap_0(lambda!(
         {

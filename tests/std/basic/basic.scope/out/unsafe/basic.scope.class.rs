@@ -17,11 +17,13 @@ pub struct p1_member_hides_namespace_variable_HasBalance {
     pub balance: i32,
 }
 impl p1_member_hides_namespace_variable_HasBalance {
-    pub unsafe fn deposit(this: *mut Self, mut amount: i32) -> i32 {
+    pub unsafe fn deposit(this: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = (this.as_ptr() as *mut p1_member_hides_namespace_variable_HasBalance);
         (*this).balance += amount;
         return (*this).balance;
     }
-    pub unsafe fn deposit_globally(this: *mut Self, mut amount: i32) -> i32 {
+    pub unsafe fn deposit_globally(this: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = (this.as_ptr() as *mut p1_member_hides_namespace_variable_HasBalance);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) += amount;
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0));
     }
@@ -38,13 +40,18 @@ pub unsafe fn test_1() {
     let mut object: p1_member_hides_namespace_variable_HasBalance =
         <p1_member_hides_namespace_variable_HasBalance>::default();
     assert!(
-        ((p1_member_hides_namespace_variable_HasBalance::deposit(&raw mut object, 3,)) == (10))
+        ((p1_member_hides_namespace_variable_HasBalance::deposit(
+            LvalueRef::bind(&raw mut object),
+            3,
+        )) == (10))
     );
     assert!(((object.balance) == (10)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) == (50)));
     assert!(
-        ((p1_member_hides_namespace_variable_HasBalance::deposit_globally(&raw mut object, 4,))
-            == (54))
+        ((p1_member_hides_namespace_variable_HasBalance::deposit_globally(
+            LvalueRef::bind(&raw mut object),
+            4,
+        )) == (54))
     );
     assert!(((object.balance) == (10)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) == (54)));
@@ -73,7 +80,9 @@ pub static mut total_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     ((*std::cell::LazyCell::force_mut(&mut *&raw mut initial_3)) + (1))
 });
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
+    pub unsafe fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this =
+            (this.as_ptr() as *mut p1_out_of_class_definition_is_in_class_scope_HasStaticTotal);
         (*this).held += amount;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_4)) +=
             (*std::cell::LazyCell::force_mut(&mut *&raw mut initial_3));
@@ -85,8 +94,10 @@ pub unsafe fn test_5() {
     let mut object: p1_out_of_class_definition_is_in_class_scope_HasStaticTotal =
         <p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default();
     assert!(
-        ((p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(&raw mut object, 4,))
-            == (5))
+        ((p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(
+            LvalueRef::bind(&raw mut object),
+            4,
+        )) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_4)) == (13)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut initial_3)) == (6)));

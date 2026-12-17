@@ -15,16 +15,20 @@ pub struct Test {
     pub x: i32,
 }
 impl Test {
-    pub unsafe fn inc(this: *mut Self) {
+    pub unsafe fn inc(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Test);
         (*this).x.postfix_inc();
     }
-    pub unsafe fn dec(this: *mut Self) {
+    pub unsafe fn dec(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Test);
         (*this).x.postfix_dec();
     }
-    pub unsafe fn as_ptr(this: *mut Self) -> *mut i32 {
+    pub unsafe fn as_ptr(this: LvalueRef<Self>) -> *mut i32 {
+        let this = (this.as_ptr() as *mut Test);
         return (&mut (*this).x as *mut i32);
     }
-    pub unsafe fn update(this: *mut Self, mut x: i32, mut y: i32) {
+    pub unsafe fn update(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
+        let this = (this.as_ptr() as *mut Test);
         (*this).x = ((x) + (y));
     }
 }
@@ -32,10 +36,10 @@ pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     x.prefix_inc();
-    Test::update(&raw mut (*t), x, y);
+    Test::update(LvalueRef::bind(&raw mut (*t)), x, y);
     x = (*t).x;
     y = (*t).x;
-    Test::update(&raw mut (*t), x, y);
+    Test::update(LvalueRef::bind(&raw mut (*t)), x, y);
     return t;
 }
 pub fn main() {
@@ -50,7 +54,7 @@ unsafe fn main_0() -> i32 {
     let mut t3: *mut Test = std::ptr::null_mut();
     t3 = t2;
     (*t3).x = 15;
-    (*Test::as_ptr(&raw mut (*t3))) += 10;
+    (*Test::as_ptr(LvalueRef::bind(&raw mut (*t3)))) += 10;
     assert!((((((*t3).x) + ((*t2).x)) + (t1.x)) == (75)));
     return 0;
 }

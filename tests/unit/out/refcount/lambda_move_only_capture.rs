@@ -24,7 +24,8 @@ impl Owner {
         field!(this, p).write(o.with(|__s| __s.p.clone()));
         field!(o, p).write(Ptr::<i32>::null());
     }
-    pub fn take(this: Ptr<Self>) -> FnPtr<fn() -> i32> {
+    pub fn take(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
+        let this = this.as_pointer();
         return lambda!(
             {
                 let self_: Value<Owner> = Rc::new(RefCell::new({
@@ -95,7 +96,9 @@ fn main_0() -> i32 {
     ({ (*consume.borrow()).call() });
     assert!(({ ((*total.borrow()) == 7) }));
     object!(o2, Owner::constructor_1(9));
-    let t: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(({ Owner::take(o2.as_pointer()) })));
+    let t: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(
+        ({ Owner::take(LvalueRef::bind(o2.as_pointer())) }),
+    ));
     let _dtor_t =
         std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(({ (*o2.borrow()).p.clone() }).is_null());

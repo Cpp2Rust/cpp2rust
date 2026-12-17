@@ -41,49 +41,61 @@ pub struct S {
     pub inner: Inner,
 }
 impl S {
-    pub fn operator_index_1(this: Ptr<Self>, mut i: i32) -> Ptr<i32> {
+    pub fn operator_index_1(this: LvalueRef<Self>, mut i: i32) -> Ptr<i32> {
+        let this = this.as_pointer();
         return array_field_ptr!(this, data).offset((i) as isize);
     }
-    pub fn operator_index_2(this: Ptr<Self>, mut i: i32) -> Ptr<i32> {
+    pub fn operator_index_2(this: LvalueRef<Const<Self>>, mut i: i32) -> Ptr<i32> {
+        let this = this.as_pointer();
         return array_field_ptr!(this, data).offset((i) as isize);
     }
-    pub fn operator_deref(this: Ptr<Self>) -> Ptr<Inner> {
+    pub fn operator_deref(this: LvalueRef<Self>) -> Ptr<Inner> {
+        let this = this.as_pointer();
         return field_ptr!(this, inner);
     }
-    pub fn operator_arrow(this: Ptr<Self>) -> Ptr<Inner> {
+    pub fn operator_arrow(this: LvalueRef<Self>) -> Ptr<Inner> {
+        let this = this.as_pointer();
         return (field_ptr!(this, inner));
     }
-    pub fn operator_addr(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn operator_addr(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (array_field_ptr!(this, data).offset((0) as isize));
     }
 }
 operators!(
     S,
     indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
-        (LvalueRef::bind(({ S::operator_deref((__lhs).clone()) })))
+        (LvalueRef::bind(({ S::operator_deref(LvalueRef::bind((__lhs).clone())) })))
     },
 );
 operators!(
     S,
-    class_member_access =
-        |__lhs: LvalueRef<S>| -> Ptr<Inner> { ({ S::operator_arrow((__lhs).clone(),) }) },
+    class_member_access = |__lhs: LvalueRef<S>| -> Ptr<Inner> {
+        ({ S::operator_arrow(LvalueRef::bind((__lhs).clone())) })
+    },
 );
 operators!(
     S,
-    address_of = |__lhs: LvalueRef<S>| -> Ptr<i32> { ({ S::operator_addr((__lhs).clone(),) }) },
+    address_of = |__lhs: LvalueRef<S>| -> Ptr<i32> {
+        ({ S::operator_addr(LvalueRef::bind((__lhs).clone())) })
+    },
 );
 operators!(
     S,
     i32,
     subscripting = |__lhs, __rhs| -> LvalueRef<Const<i32>> {
-        (LvalueRef::bind(({ S::operator_index_2((__lhs).clone(), (__rhs.read())) })))
+        (LvalueRef::bind(
+            ({ S::operator_index_2(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }),
+        ))
     },
 );
 operators!(
     S,
     i32,
     subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> LvalueRef<i32> {
-        (LvalueRef::bind(({ S::operator_index_1((__lhs).clone(), (__rhs.read())) })))
+        (LvalueRef::bind(
+            ({ S::operator_index_1(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }),
+        ))
     },
 );
 pub fn main() {
@@ -95,17 +107,17 @@ fn main_0() -> i32 {
         data: Box::<[_]>::from([1, 2, 3]),
         inner: Inner { x: 9 },
     }));
-    assert!(((({ S::operator_index_1(s.as_pointer(), 1,) }).read()) == 2));
-    ({ S::operator_index_1(s.as_pointer(), 1) }).write(20);
-    assert!(((({ S::operator_index_1(s.as_pointer(), 1,) }).read()) == 20));
+    assert!(((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) }).read()) == 2));
+    ({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1) }).write(20);
+    assert!(((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) }).read()) == 20));
     let cs: Ptr<S> = s.as_pointer();
-    assert!(((({ S::operator_index_2((cs).clone(), 2,) }).read()) == 3));
-    assert!((({ S::operator_deref(s.as_pointer(),) }).with(|__s| (__s).x) == 9));
-    field!(({ S::operator_deref(s.as_pointer(),) }), x).write(10);
-    assert!((({ S::operator_arrow(s.as_pointer(),) }).with(|__s| __s.x) == 10));
-    field!(({ S::operator_arrow(s.as_pointer(),) }), x).write(11);
+    assert!(((({ S::operator_index_2(LvalueRef::bind((cs).clone()), 2,) }).read()) == 3));
+    assert!((({ S::operator_deref(LvalueRef::bind(s.as_pointer()),) }).with(|__s| (__s).x) == 9));
+    field!(({ S::operator_deref(LvalueRef::bind(s.as_pointer()),) }), x).write(10);
+    assert!((({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }).with(|__s| __s.x) == 10));
+    field!(({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }), x).write(11);
     assert!(({ (*s.borrow()).inner.x } == 11));
-    let mut p: Ptr<i32> = ({ S::operator_addr(s.as_pointer()) });
+    let mut p: Ptr<i32> = ({ S::operator_addr(LvalueRef::bind(s.as_pointer())) });
     assert!(((p.read()) == 1));
     p.write(5);
     assert!(((array_elem!(s.as_pointer(), data, 0).read()) == 5));

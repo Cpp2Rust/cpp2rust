@@ -15,13 +15,14 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub unsafe fn operator_eq(this: *const Self, o: *const P) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: *const P) -> bool {
+        let this = (this.as_ptr() as *const P);
         return (((*this).x) == ((*o).x));
     }
 }
 operators!(
     P,
-    is_equal = |__lhs, __rhs| { P::operator_eq(&raw const (*__lhs), __rhs,) },
+    is_equal = |__lhs, __rhs| { P::operator_eq(LvalueRef::bind(&raw const (*__lhs)), __rhs,) },
 );
 pub fn main() {
     unsafe {

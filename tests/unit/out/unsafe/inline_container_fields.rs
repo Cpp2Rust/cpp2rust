@@ -147,7 +147,8 @@ impl Counted {
     }
 }
 impl CopyAssignable for Counted {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Counted>>) -> *mut Counted {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Counted>>) -> *mut Counted {
+        let this = (this.as_ptr() as *mut Counted);
         let o = (o.as_ptr() as *const Counted);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)).prefix_inc();
@@ -155,7 +156,8 @@ impl CopyAssignable for Counted {
     }
 }
 impl MoveAssignable for Counted {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Counted>) -> *mut Counted {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted>) -> *mut Counted {
+        let this = (this.as_ptr() as *mut Counted);
         let o = (o.as_ptr() as *mut Counted);
         (*this).v = (*o).v;
         (*o).v = -1_i32;

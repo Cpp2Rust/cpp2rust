@@ -21,10 +21,7 @@ pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) 
     x = (*CxxVector::element((v).bind_lvalue(), 2_usize));
     (*CxxVector::element((&mut v2).bind_lvalue(), 0_usize)) = 1;
     (*CxxVector::element((if true { (v3) } else { (v) }).bind_lvalue(), 0_usize)) = 7;
-    {
-        CopyAssignable::copy_assign((&mut v2).bind_lvalue().as_ptr(), (v).bind_lvalue_const());
-        &mut *(&mut v2).bind_lvalue().as_ptr()
-    };
+    &mut *CopyAssignable::copy_assign((&mut v2).bind_lvalue(), (v).bind_lvalue_const()).as_ptr();
     (*CxxVector::element((v4).bind_lvalue(), 1_usize)) = 13;
     assert!(((x) == (6)));
     assert!(((*CxxVector::front((v).bind_lvalue())) == (4)));

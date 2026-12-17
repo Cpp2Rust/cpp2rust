@@ -19,7 +19,8 @@ pub struct SafePointer {
     pub ptr: Option<Value<i32>>,
 }
 impl SafePointer {
-    pub fn inc(this: Ptr<Self>) {
+    pub fn inc(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         this.with(|__s| __s.ptr.clone())
             .as_pointer()
             .with_mut(|__v| {
@@ -41,7 +42,8 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub fn inc(this: Ptr<Self>, mut k: i32) {
+    pub fn inc(this: LvalueRef<Self>, mut k: i32) {
+        let this = this.as_pointer();
         {
             field!(this, x).with_mut(|__v| *__v = *__v + k)
         };
@@ -74,8 +76,16 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
             (*__b0) = (*x1.borrow_mut()).take();
         }),
     };
-    ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
-    ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
+    ({
+        SafePointer::inc(LvalueRef::bind(
+            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
+        ))
+    });
+    ({
+        SafePointer::inc(LvalueRef::bind(
+            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
+        ))
+    });
     let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))));
     let _dtor_x3 =
         std::mem::DropGuard::new(x3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
@@ -99,7 +109,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         })))));
     let _dtor_pair =
         std::mem::DropGuard::new(pair.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    ({ Pair::inc(({ (*pair.borrow()).as_pointer() }), 10) });
+    ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
     ({ (*safe_ptr.upgrade().deref()).as_pointer() })
         .with(|__s| (__s).ptr.clone())
         .as_pointer()
@@ -194,7 +204,12 @@ pub fn RndStuff_2() {
             'for_body: {
                 assert!((elem!(p3_0, i).with(|__s| __s.x) == 1));
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 2));
-                ({ Pair::inc(({ (*x3.borrow()).decay().offset((i as usize)) }), 10) });
+                ({
+                    Pair::inc(
+                        LvalueRef::bind(({ (*x3.borrow()).decay().offset((i as usize)) })),
+                        10,
+                    )
+                });
                 assert!((elem!(p3_0, i).with(|__s| __s.x) == 11));
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 12));
             }
@@ -229,7 +244,12 @@ pub fn RndStuff_2() {
             'for_body: {
                 assert!((elem!(p3_1, i).with(|__s| __s.x) == -1_i32));
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -2_i32));
-                ({ Pair::inc(({ (*x3.borrow()).decay().offset((i as usize)) }), -10_i32) });
+                ({
+                    Pair::inc(
+                        LvalueRef::bind(({ (*x3.borrow()).decay().offset((i as usize)) })),
+                        -10_i32,
+                    )
+                });
                 assert!((elem!(p3_1, i).with(|__s| __s.x) == -11_i32));
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -12_i32));
             }

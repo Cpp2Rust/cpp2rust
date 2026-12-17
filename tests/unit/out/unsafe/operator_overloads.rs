@@ -15,32 +15,42 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_eq_1(this: *const Self, mut o: i32) -> i32 {
+    pub unsafe fn operator_eq_1(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
+        let this = (this.as_ptr() as *const S);
         return if (((*this).v) == (o)) { 1 } else { 0 };
     }
-    pub unsafe fn operator_eq_2(this: *const Self, mut o: i64) -> i32 {
+    pub unsafe fn operator_eq_2(this: LvalueRef<Const<Self>>, mut o: i64) -> i32 {
+        let this = (this.as_ptr() as *const S);
         return if (((*this).v as i64) == (o)) { 2 } else { 0 };
     }
-    pub unsafe fn operator_eq_3(this: *const Self, mut o: f64) -> i32 {
+    pub unsafe fn operator_eq_3(this: LvalueRef<Const<Self>>, mut o: f64) -> i32 {
+        let this = (this.as_ptr() as *const S);
         return if (((*this).v as f64) == (o)) { 3 } else { 0 };
     }
-    pub unsafe fn operator_add(this: *const Self, o: *const S) -> i32 {
+    pub unsafe fn operator_add(this: LvalueRef<Const<Self>>, o: *const S) -> i32 {
+        let this = (this.as_ptr() as *const S);
         return (((*this).v) + ((*o).v));
     }
-    pub unsafe fn operator_sub(this: *const Self, mut o: S) -> i32 {
+    pub unsafe fn operator_sub(this: LvalueRef<Const<Self>>, mut o: S) -> i32 {
+        let this = (this.as_ptr() as *const S);
         return (((*this).v) - (o.v));
     }
-    pub unsafe fn operator_mul_6(this: *const Self, o: *const S) -> i32 {
+    pub unsafe fn operator_mul_6(this: LvalueRef<Const<Self>>, o: *const S) -> i32 {
+        let this = (this.as_ptr() as *const S);
         return (((*this).v) * ((*o).v));
     }
-    pub unsafe fn operator_mul_7(this: *const Self, mut o: i32) -> i32 {
+    pub unsafe fn operator_mul_7(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
+        let this = (this.as_ptr() as *const S);
         return ((((*this).v) * (o)) + (1));
     }
 }
 operators!(
     S,
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_6(&raw const (*__lhs), __rhs));
+        __return.write(S::operator_mul_6(
+            LvalueRef::bind(&raw const (*__lhs)),
+            __rhs,
+        ));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
@@ -59,21 +69,31 @@ operators!(
         );
     },
     addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_add(&raw const (*__lhs), __rhs));
+        __return.write(S::operator_add(LvalueRef::bind(&raw const (*__lhs)), __rhs));
     },
     subtraction = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_sub(&raw const (*__lhs), (*__rhs)));
+        __return.write(S::operator_sub(
+            LvalueRef::bind(&raw const (*__lhs)),
+            (*__rhs),
+        ));
     },
 );
 operators!(
     S,
     i32,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_eq_1(&raw const (*__lhs), (*__rhs)));
+        __return.write(S::operator_eq_1(
+            LvalueRef::bind(&raw const (*__lhs)),
+            (*__rhs),
+        ));
     },
-    is_equal = |__lhs, __rhs| { (S::operator_eq_1(&raw const (*__lhs), (*__rhs),) != 0) },
+    is_equal =
+        |__lhs, __rhs| { (S::operator_eq_1(LvalueRef::bind(&raw const (*__lhs)), (*__rhs),) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_7(&raw const (*__lhs), (*__rhs)));
+        __return.write(S::operator_mul_7(
+            LvalueRef::bind(&raw const (*__lhs)),
+            (*__rhs),
+        ));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
@@ -114,11 +134,18 @@ operators!(
     S,
     i64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_eq_2(&raw const (*__lhs), (*__rhs)));
+        __return.write(S::operator_eq_2(
+            LvalueRef::bind(&raw const (*__lhs)),
+            (*__rhs),
+        ));
     },
-    is_equal = |__lhs, __rhs| { (S::operator_eq_2(&raw const (*__lhs), (*__rhs),) != 0) },
+    is_equal =
+        |__lhs, __rhs| { (S::operator_eq_2(LvalueRef::bind(&raw const (*__lhs)), (*__rhs),) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_7(&raw const (*__lhs), ((*__rhs) as i32)));
+        __return.write(S::operator_mul_7(
+            LvalueRef::bind(&raw const (*__lhs)),
+            ((*__rhs) as i32),
+        ));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
@@ -159,11 +186,18 @@ operators!(
     S,
     f64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_eq_3(&raw const (*__lhs), (*__rhs)));
+        __return.write(S::operator_eq_3(
+            LvalueRef::bind(&raw const (*__lhs)),
+            (*__rhs),
+        ));
     },
-    is_equal = |__lhs, __rhs| { (S::operator_eq_3(&raw const (*__lhs), (*__rhs),) != 0) },
+    is_equal =
+        |__lhs, __rhs| { (S::operator_eq_3(LvalueRef::bind(&raw const (*__lhs)), (*__rhs),) != 0) },
     multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(S::operator_mul_7(&raw const (*__lhs), ((*__rhs) as i32)));
+        __return.write(S::operator_mul_7(
+            LvalueRef::bind(&raw const (*__lhs)),
+            ((*__rhs) as i32),
+        ));
     },
     division = |__return, __lhs, __rhs| -> i32 {
         __return.write(
@@ -209,14 +243,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 6 };
     let mut t: S = S { v: 4 };
-    assert!(((S::operator_eq_1(&raw const s, 6,)) == (1)));
-    assert!(((S::operator_eq_2(&raw const s, 6_i64,)) == (2)));
-    assert!(((S::operator_eq_3(&raw const s, 6_f64,)) == (3)));
-    assert!(((S::operator_eq_1(&raw const s, 7,)) == (0)));
-    assert!(((S::operator_add(&raw const s, &t,)) == (10)));
-    assert!(((S::operator_sub(&raw const s, t,)) == (2)));
-    assert!(((S::operator_mul_6(&raw const s, &t,)) == (24)));
-    assert!(((S::operator_mul_7(&raw const s, 2,)) == (13)));
+    assert!(((S::operator_eq_1(LvalueRef::bind(&raw const s), 6,)) == (1)));
+    assert!(((S::operator_eq_2(LvalueRef::bind(&raw const s), 6_i64,)) == (2)));
+    assert!(((S::operator_eq_3(LvalueRef::bind(&raw const s), 6_f64,)) == (3)));
+    assert!(((S::operator_eq_1(LvalueRef::bind(&raw const s), 7,)) == (0)));
+    assert!(((S::operator_add(LvalueRef::bind(&raw const s), &t,)) == (10)));
+    assert!(((S::operator_sub(LvalueRef::bind(&raw const s), t,)) == (2)));
+    assert!(((S::operator_mul_6(LvalueRef::bind(&raw const s), &t,)) == (24)));
+    assert!(((S::operator_mul_7(LvalueRef::bind(&raw const s), 2,)) == (13)));
     assert!(
         (({
             let _a: *const S = &s;

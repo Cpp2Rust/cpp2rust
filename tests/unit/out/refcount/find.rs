@@ -15,13 +15,15 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<P>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<P>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
 operators!(
     P,
-    is_equal = |__lhs, __rhs| { ({ P::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal =
+        |__lhs, __rhs| { ({ P::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone(),) }) },
 );
 pub fn main() {
     __cpp2rust_init_globals();

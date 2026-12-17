@@ -37,7 +37,8 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+        let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
@@ -45,7 +46,8 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Tracked>) -> *mut Tracked {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> *mut Tracked {
+        let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
         return &mut (*this);
@@ -794,7 +796,7 @@ unsafe fn main_0() -> i32 {
                                 .bind_lvalue_const(),
                         ) {
                             CopyAssignable::copy_assign(
-                                (&raw mut __tmp_21),
+                                (&raw mut __tmp_21).bind_lvalue(),
                                 __it.bind_lvalue_const(),
                             );
                         }

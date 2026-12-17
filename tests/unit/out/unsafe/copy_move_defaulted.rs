@@ -86,9 +86,10 @@ impl DefaultCopyUserMove {
 }
 impl MoveAssignable for DefaultCopyUserMove {
     unsafe fn move_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         o: RvalueRef<DefaultCopyUserMove>,
     ) -> *mut DefaultCopyUserMove {
+        let this = (this.as_ptr() as *mut DefaultCopyUserMove);
         let o = (o.as_ptr() as *mut DefaultCopyUserMove);
         (*this).v = (*o).v;
         (*o).v = 0;
@@ -117,9 +118,10 @@ impl UserCopyDefaultMove {
 }
 impl CopyAssignable for UserCopyDefaultMove {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
     ) -> *mut UserCopyDefaultMove {
+        let this = (this.as_ptr() as *mut UserCopyDefaultMove);
         let o = (o.as_ptr() as *const UserCopyDefaultMove);
         (*this).v = (((*o).v) + (100));
         return &mut (*this);
@@ -225,14 +227,16 @@ impl SeesThis {
     }
 }
 impl CopyAssignable for SeesThis {
-    unsafe fn copy_assign(this: *mut Self, _a0: LvalueRef<Const<SeesThis>>) -> *mut SeesThis {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _a0: LvalueRef<Const<SeesThis>>) -> *mut SeesThis {
+        let this = (this.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *const SeesThis);
         (*this).self_ = this;
         return &mut (*this);
     }
 }
 impl MoveAssignable for SeesThis {
-    unsafe fn move_assign(this: *mut Self, _a0: RvalueRef<SeesThis>) -> *mut SeesThis {
+    unsafe fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> *mut SeesThis {
+        let this = (this.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *mut SeesThis);
         (*this).self_ = this;
         return &mut (*this);
@@ -281,7 +285,8 @@ impl Counted_int_ {
     }
 }
 impl MoveAssignable for Counted_int_ {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Counted_int_>) -> *mut Counted_int_ {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted_int_>) -> *mut Counted_int_ {
+        let this = (this.as_ptr() as *mut Counted_int_);
         let o = (o.as_ptr() as *mut Counted_int_);
         (*this).v = (*o).v;
         (*this).moves = (((*o).moves) + (1));
@@ -340,15 +345,20 @@ impl CtorSeesThis {
 }
 impl CopyAssignable for CtorSeesThis {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<CtorSeesThis>>,
     ) -> *mut CtorSeesThis {
+        let this = (this.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
         return &mut (*this);
     }
 }
 impl MoveAssignable for CtorSeesThis {
-    unsafe fn move_assign(this: *mut Self, _a0: RvalueRef<CtorSeesThis>) -> *mut CtorSeesThis {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        _a0: RvalueRef<CtorSeesThis>,
+    ) -> *mut CtorSeesThis {
+        let this = (this.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
         return &mut (*this);
     }
@@ -436,43 +446,41 @@ impl OutOfLineAssign {
 }
 impl CopyAssignable for OutOfLineAssign {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> *mut OutOfLineAssign {
+        let this = (this.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *const OutOfLineAssign);
         ({
             let _arg0: *const SeesThis = &(*_a0).s;
             assign!((*this).s = *_arg0)
         });
         (*this).v = (*_a0).v;
-        {
-            CopyAssignable::copy_assign(
-                (&mut (*this).w).bind_lvalue().as_ptr(),
-                (&(*_a0).w).bind_lvalue_const(),
-            );
-            &mut *(&mut (*this).w).bind_lvalue().as_ptr()
-        };
+        &mut *CopyAssignable::copy_assign(
+            (&mut (*this).w).bind_lvalue(),
+            (&(*_a0).w).bind_lvalue_const(),
+        )
+        .as_ptr();
         return &mut (*this);
     }
 }
 impl MoveAssignable for OutOfLineAssign {
     unsafe fn move_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         _a0: RvalueRef<OutOfLineAssign>,
     ) -> *mut OutOfLineAssign {
+        let this = (this.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *mut OutOfLineAssign);
         ({
             let _arg0: *mut SeesThis = &mut (*_a0).s;
             assign!((*this).s = RvalueRef(*_arg0))
         });
         (*this).v = (*_a0).v;
-        {
-            MoveAssignable::move_assign(
-                (&mut (*this).w).bind_lvalue().as_ptr(),
-                (&mut (*_a0).w).bind_rvalue(),
-            );
-            &mut *(&mut (*this).w).bind_lvalue().as_ptr()
-        };
+        &mut *MoveAssignable::move_assign(
+            (&mut (*this).w).bind_lvalue(),
+            (&mut (*_a0).w).bind_rvalue(),
+        )
+        .as_ptr();
         return &mut (*this);
     }
 }

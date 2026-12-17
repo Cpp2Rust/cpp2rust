@@ -190,7 +190,8 @@ impl Counted {
     }
 }
 impl CopyAssignable for Counted {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -198,7 +199,8 @@ impl CopyAssignable for Counted {
     }
 }
 impl MoveAssignable for Counted {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Counted>) -> Ptr<Counted> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted>) -> Ptr<Counted> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);

@@ -18,7 +18,8 @@ pub struct Guard {
     pub digit: i32,
 }
 impl Guard {
-    pub fn to_bool(this: Ptr<Self>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.digit) != 0);
     }
 }
@@ -164,7 +165,7 @@ fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(__p.as_pointer())
             });
-            if !({ Guard::to_bool(condition.as_pointer()) }) {
+            if !({ Guard::to_bool(LvalueRef::bind(condition.as_pointer())) }) {
                 break;
             }
             'for_body: {

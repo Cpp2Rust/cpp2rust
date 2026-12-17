@@ -18,7 +18,8 @@ pub struct Guard {
     pub digit: i32,
 }
 impl Guard {
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const Guard);
         return (((*this).digit) != (0));
     }
 }
@@ -164,7 +165,7 @@ unsafe fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
                 Destructible::destroy(__p)
             });
-            if !(Guard::to_bool(&raw const condition)) {
+            if !(Guard::to_bool(LvalueRef::bind(&raw const condition))) {
                 break;
             }
             'for_body: {

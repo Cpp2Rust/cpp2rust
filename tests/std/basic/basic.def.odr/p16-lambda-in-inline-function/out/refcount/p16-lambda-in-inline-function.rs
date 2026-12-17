@@ -56,7 +56,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<Self>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -90,7 +91,7 @@ pub fn f_4(mut cond: bool, mut p: FnPtr<fn()>) {
             f_4(
                 false,
                 FnPtr::<fn()>::new(|| {
-                    ({ LifetimeTracked::use_(local_5.with(|v| v.as_pointer())) });
+                    ({ LifetimeTracked::use_(LvalueRef::bind(local_5.with(|v| v.as_pointer()))) });
                 }),
             )
         });

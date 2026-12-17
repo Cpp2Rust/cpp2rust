@@ -34,7 +34,8 @@ pub struct Pair {
     pub ap: Box<[Ptr<i32>]>,
 }
 impl Pair {
-    pub fn method(this: Ptr<Self>) {
+    pub fn method(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_inc());
         field!(this, y).with_mut(|__v| {
             __v.prefix_inc();
@@ -45,13 +46,16 @@ impl Pair {
         field!(this, pair).write(Ptr::<Pair>::null());
         array_elem!(this, ap, 0).write(Ptr::<i32>::null());
     }
-    pub fn as_val(this: Ptr<Self>) -> i32 {
+    pub fn as_val(this: LvalueRef<Self>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.x);
     }
-    pub fn as_ref(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn as_ref(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return field_ptr!(this, x);
     }
-    pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn as_ptr(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (field_ptr!(this, x));
     }
 }
@@ -234,10 +238,14 @@ fn main_0() -> i32 {
         x
     )
     .write(10);
-    ({ Pair::method(y1.as_pointer()) });
+    ({ Pair::method(LvalueRef::bind(y1.as_pointer())) });
     (*y1.borrow_mut()).pair = (y2.as_pointer());
     (*y2.borrow_mut()).pair = (y3.as_pointer());
-    ({ Pair::method({ (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone())) });
+    ({
+        Pair::method(LvalueRef::bind(
+            { (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone()),
+        ))
+    });
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();
     let __rhs = (({ zero_0() }) + { (*y1.borrow()).x });

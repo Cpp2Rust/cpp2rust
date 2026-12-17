@@ -21,25 +21,27 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn const_method(this: Ptr<Self>) -> i32 {
+    pub fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) * 2);
     }
-    pub fn mut_method(this: Ptr<Self>) {
+    pub fn mut_method(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v + 1)
         };
     }
     pub fn constructor_1(this: Ptr<Self>, mut init: i32) {
         field!(this, v).write(init);
-        ({ S::mut_method(this.clone()) });
-        let __rhs = ({ S::const_method(this.clone()) });
+        ({ S::mut_method(LvalueRef::bind(this.clone())) });
+        let __rhs = ({ S::const_method(LvalueRef::bind(this.clone())) });
         total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
 impl Destructible for S {
     fn destroy(this: Ptr<Self>) {
-        ({ S::mut_method(this.clone()) });
-        let __rhs = ({ S::const_method(this.clone()) });
+        ({ S::mut_method(LvalueRef::bind(this.clone())) });
+        let __rhs = ({ S::const_method(LvalueRef::bind(this.clone())) });
         total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
