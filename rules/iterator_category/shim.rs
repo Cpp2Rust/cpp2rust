@@ -350,10 +350,10 @@ macro_rules! iterator_copy_move {
         }
 
         impl<T: 'static> CopyAssignable for $ty {
-            fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+            fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
                 let value = src.as_pointer().with(|$src: &Self| $copy);
                 this.as_pointer().with_mut(|dst| *dst = value);
-                this
+                this.as_pointer()
             }
         }
 
@@ -361,10 +361,10 @@ macro_rules! iterator_copy_move {
             fn move_assign(
                 this: crate::LvalueRef<Self>,
                 src: crate::RvalueRef<Self>,
-            ) -> crate::LvalueRef<Self> {
+            ) -> crate::Ptr<Self> {
                 let value = src.as_pointer().with(|$src: &Self| $copy);
                 this.as_pointer().with_mut(|dst| *dst = value);
-                this
+                this.as_pointer()
             }
         }
 
@@ -401,10 +401,10 @@ macro_rules! iterator_copy_move_unsafe {
             unsafe fn copy_assign(
                 this: LvalueRefUnsafe<Self>,
                 src: LvalueRefUnsafe<Const<Self>>,
-            ) -> LvalueRefUnsafe<Self> {
+            ) -> *mut Self {
                 let $src: &Self = unsafe { &*src.as_const_ptr() };
                 unsafe { *this.as_ptr() = $copy };
-                this
+                this.as_ptr()
             }
         }
 
@@ -412,10 +412,10 @@ macro_rules! iterator_copy_move_unsafe {
             unsafe fn move_assign(
                 this: crate::LvalueRefUnsafe<Self>,
                 src: crate::RvalueRefUnsafe<Self>,
-            ) -> crate::LvalueRefUnsafe<Self> {
+            ) -> *mut Self {
                 let $src: &Self = unsafe { &*src.as_ptr() };
                 unsafe { *this.as_ptr() = $copy };
-                this
+                this.as_ptr()
             }
         }
 

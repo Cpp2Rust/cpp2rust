@@ -3601,7 +3601,7 @@ std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
 
 std::string
 ConverterRefCount::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("fn {}(this: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
+  return std::format("fn {}(this: LvalueRef<Self>, src: {}) -> Ptr<Self>",
                      trait.method, GetCopyOrMoveSourceType(trait));
 }
 

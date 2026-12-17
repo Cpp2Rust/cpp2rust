@@ -46,7 +46,6 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
                     ::libcc2rs::BindToUnsafe::bind_lvalue(&raw mut #left),
                     #src_name,
                 )
-                .as_ptr()
             },
             None => quote! {
                 let #src_name = ::libcc2rs::LvalueRefUnsafe::bind(&raw const #right);
@@ -54,7 +53,6 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
                     ::libcc2rs::BindToUnsafe::bind_lvalue(&raw mut #left),
                     #src_name,
                 )
-                .as_ptr()
             },
         };
         quote!(unsafe { #assign })
@@ -66,7 +64,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
                 quote! {
                     {
                         let #src_name = ::libcc2rs::RvalueRef::bind(#ptr);
-                        ::libcc2rs::MoveAssignable::move_assign(::libcc2rs::BindTo::bind_lvalue(#dst), #src_name).as_pointer()
+                        ::libcc2rs::MoveAssignable::move_assign(::libcc2rs::BindTo::bind_lvalue(#dst), #src_name)
                     }
                 }
             }
@@ -75,7 +73,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
                 quote! {
                     {
                         let #src_name = ::libcc2rs::LvalueRef::bind(#ptr);
-                        ::libcc2rs::CopyAssignable::copy_assign(::libcc2rs::BindTo::bind_lvalue(#dst), #src_name).as_pointer()
+                        ::libcc2rs::CopyAssignable::copy_assign(::libcc2rs::BindTo::bind_lvalue(#dst), #src_name)
                     }
                 }
             }

@@ -278,42 +278,42 @@ impl<S> BindTo<S> for Ptr<S> {
 }
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for LvalueRef<T> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         T::copy_assign(
             LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
             LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        this.as_pointer()
     }
 }
 
 impl<T: CopyAssignable + ByteRepr> MoveAssignable for LvalueRef<T> {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         T::copy_assign(
             LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
             LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        this.as_pointer()
     }
 }
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for RvalueRef<T> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         T::copy_assign(
             LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
             LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        this.as_pointer()
     }
 }
 
 impl<T: CopyAssignable + ByteRepr> MoveAssignable for RvalueRef<T> {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         T::move_assign(
             LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
             RvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
         );
-        this
+        this.as_pointer()
     }
 }
 
@@ -766,7 +766,7 @@ impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
-    ) -> LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         unsafe {
             T::copy_assign(
@@ -774,15 +774,12 @@ impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
                 LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        this.as_ptr()
     }
 }
 
 impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for LvalueRefUnsafe<T> {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>) -> *mut Self {
         let src = src.as_ptr();
         unsafe {
             T::copy_assign(
@@ -790,7 +787,7 @@ impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for LvalueRefUnsafe<T> {
                 LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        this.as_ptr()
     }
 }
 
@@ -798,7 +795,7 @@ impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for RvalueRefUnsafe<T> {
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
-    ) -> LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         unsafe {
             T::copy_assign(
@@ -806,15 +803,12 @@ impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for RvalueRefUnsafe<T> {
                 LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        this.as_ptr()
     }
 }
 
 impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for RvalueRefUnsafe<T> {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>) -> *mut Self {
         let src = src.as_ptr();
         unsafe {
             T::move_assign(
@@ -822,7 +816,7 @@ impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for RvalueRefUnsafe<T> {
                 RvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
             )
         };
-        this
+        this.as_ptr()
     }
 }
 

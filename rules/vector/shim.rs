@@ -752,12 +752,12 @@ impl<T: Cpp17Erasable<A> + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType 
 where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
 {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as MoveAssignStorage<
             T,
             A,
         >>::move_assign(this.as_pointer(), src.as_pointer());
-        this
+        this.as_pointer()
     }
 }
 
@@ -801,10 +801,10 @@ where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
     A::PropagateOnContainerCopyAssignment: PropagateCopyAssignment<A>,
 {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         let src = src.as_pointer();
         if this.as_pointer() == src {
-            return this;
+            return this.as_pointer();
         }
         let alloc = Self::allocator(LvalueRef::bind(this.as_pointer()));
         let (old, old_len, old_cap) = Self::take(LvalueRef::bind(this.as_pointer()));
@@ -816,7 +816,7 @@ where
         );
         let (start, len) = Self::copied(alloc, LvalueRef::bind(src));
         Self::set(LvalueRef::bind(this.as_pointer()), start, len, len);
-        this
+        this.as_pointer()
     }
 }
 
@@ -2103,15 +2103,12 @@ where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>:
         MoveAssignStorageUnsafe<T, A>,
 {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
+    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>) -> *mut Self {
         unsafe {
             <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as
                 MoveAssignStorageUnsafe<T, A>>::move_assign(this.as_ptr(), src.as_ptr());
         }
-        this
+        this.as_ptr()
     }
 }
 
@@ -2170,10 +2167,10 @@ where
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
-    ) -> LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         if std::ptr::eq(this.as_ptr(), src) {
-            return this;
+            return this.as_ptr();
         }
         unsafe {
             let alloc = &raw mut (*this.as_ptr()).alloc;
@@ -2187,7 +2184,7 @@ where
             let (start, len) = Self::copied(alloc, LvalueRefUnsafe::bind(src));
             Self::set(LvalueRefUnsafe::bind(this.as_ptr()), start, len, len);
         }
-        this
+        this.as_ptr()
     }
 }
 
@@ -3051,9 +3048,9 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRe
 }
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Vec<T> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         this.as_pointer().write(T::copied_elems(&src.as_pointer()));
-        this
+        this.as_pointer()
     }
 }
 
@@ -3077,9 +3074,9 @@ impl<T: CopyConstructibleUnsafe> CopyAssignableUnsafe for Vec<T> {
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
-    ) -> LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         unsafe { *this.as_ptr() = copied_elems_unsafe(src) };
-        this
+        this.as_ptr()
     }
 }

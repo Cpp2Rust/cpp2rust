@@ -111,13 +111,13 @@ pub trait TriviallyCopyConstructible: CopyConstructible {
 }
 
 pub trait CopyAssignable: MoveAssignable {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self>;
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self>;
 }
 
 pub trait TriviallyCopyAssignable: CopyAssignable {}
 
 pub trait MoveAssignable: ByteRepr + Sized {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self>;
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self>;
 }
 
 pub trait TriviallyMoveAssignable: MoveAssignable {}
@@ -270,7 +270,7 @@ pub trait CopyAssignableUnsafe: MoveAssignableUnsafe {
     unsafe fn copy_assign(
         this: crate::LvalueRefUnsafe<Self>,
         src: crate::LvalueRefUnsafe<crate::Const<Self>>,
-    ) -> crate::LvalueRefUnsafe<Self>;
+    ) -> *mut Self;
 }
 
 pub trait TriviallyCopyAssignableUnsafe: CopyAssignableUnsafe {}
@@ -281,7 +281,7 @@ pub trait MoveAssignableUnsafe: Sized {
     unsafe fn move_assign(
         this: crate::LvalueRefUnsafe<Self>,
         src: crate::RvalueRefUnsafe<Self>,
-    ) -> crate::LvalueRefUnsafe<Self>;
+    ) -> *mut Self;
 }
 
 pub trait TriviallyMoveAssignableUnsafe: MoveAssignableUnsafe {}
@@ -401,9 +401,9 @@ macro_rules! impl_copy_by_clone {
         where
             $ty: Clone + $crate::ByteRepr,
         {
-            fn copy_assign(this: $crate::LvalueRef<Self>, src: $crate::LvalueRef<$crate::Const<Self>>) -> $crate::LvalueRef<Self> {
+            fn copy_assign(this: $crate::LvalueRef<Self>, src: $crate::LvalueRef<$crate::Const<Self>>) -> $crate::Ptr<Self> {
                 this.as_pointer().write(src.as_pointer().with(Self::clone));
-                this
+                this.as_pointer()
             }
         }
 
@@ -413,10 +413,10 @@ macro_rules! impl_copy_by_clone {
         where
             $ty: Clone,
         {
-            unsafe fn copy_assign(this: $crate::LvalueRefUnsafe<Self>, src: $crate::LvalueRefUnsafe<$crate::Const<Self>>) -> $crate::LvalueRefUnsafe<Self> {
+            unsafe fn copy_assign(this: $crate::LvalueRefUnsafe<Self>, src: $crate::LvalueRefUnsafe<$crate::Const<Self>>) -> *mut Self {
  let src = src.as_const_ptr();
                 unsafe { *this.as_ptr() = (*src).clone() };
-                this
+                this.as_ptr()
             }
         }
     )*};
@@ -432,9 +432,9 @@ macro_rules! impl_move_by_clone {
         where
             $ty: Clone + $crate::ByteRepr,
         {
-            fn move_assign(this: $crate::LvalueRef<Self>, src: $crate::RvalueRef<Self>) -> $crate::LvalueRef<Self> {
+            fn move_assign(this: $crate::LvalueRef<Self>, src: $crate::RvalueRef<Self>) -> $crate::Ptr<Self> {
                 this.as_pointer().write(src.as_pointer().with(Self::clone));
-                this
+                this.as_pointer()
             }
         }
 
@@ -444,10 +444,10 @@ macro_rules! impl_move_by_clone {
         where
             $ty: Clone,
         {
-            unsafe fn move_assign(this: $crate::LvalueRefUnsafe<Self>, src: $crate::RvalueRefUnsafe<Self>) -> $crate::LvalueRefUnsafe<Self> {
+            unsafe fn move_assign(this: $crate::LvalueRefUnsafe<Self>, src: $crate::RvalueRefUnsafe<Self>) -> *mut Self {
  let src = src.as_ptr();
                 unsafe { *this.as_ptr() = (*src).clone() };
-                this
+                this.as_ptr()
             }
         }
 
@@ -578,10 +578,10 @@ macro_rules! impl_move_by_take {
         where
             $ty: Default + $crate::ByteRepr,
         {
-            fn move_assign(this: $crate::LvalueRef<Self>, src: $crate::RvalueRef<Self>) -> $crate::LvalueRef<Self> {
+            fn move_assign(this: $crate::LvalueRef<Self>, src: $crate::RvalueRef<Self>) -> $crate::Ptr<Self> {
                 let value = src.as_pointer().with_mut(std::mem::take);
                 this.as_pointer().with_mut(|dst| *dst = value);
-                this
+                this.as_pointer()
             }
         }
 
@@ -600,10 +600,10 @@ macro_rules! impl_move_by_take {
         where
             $ty: Default,
         {
-            unsafe fn move_assign(this: $crate::LvalueRefUnsafe<Self>, src: $crate::RvalueRefUnsafe<Self>) -> $crate::LvalueRefUnsafe<Self> {
+            unsafe fn move_assign(this: $crate::LvalueRefUnsafe<Self>, src: $crate::RvalueRefUnsafe<Self>) -> *mut Self {
  let src = src.as_ptr();
                 unsafe { *this.as_ptr() = std::mem::take(&mut *src) };
-                this
+                this.as_ptr()
             }
         }
 
@@ -940,18 +940,18 @@ impl<T: FnSig> TriviallyCopyConstructible for FnPtr<T> {
 }
 
 impl<T: FnSig> MoveAssignable for FnPtr<T> {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         <Self as Constructor<(RvalueRef<Self>,)>>::constructor(this.as_pointer(), (src,));
-        this
+        this.as_pointer()
     }
 }
 
 impl<T: FnSig> TriviallyMoveAssignable for FnPtr<T> {}
 
 impl<T: FnSig> CopyAssignable for FnPtr<T> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         <Self as Constructor<(LvalueRef<Const<Self>>,)>>::constructor(this.as_pointer(), (src,));
-        this
+        this.as_pointer()
     }
 }
 
@@ -1000,10 +1000,10 @@ impl<T: FnSig> MoveAssignableUnsafe for FnPtr<T> {
     unsafe fn move_assign(
         this: crate::LvalueRefUnsafe<Self>,
         src: crate::RvalueRefUnsafe<Self>,
-    ) -> crate::LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_ptr();
         unsafe { *this.as_ptr() = (*src).move_from() };
-        this
+        this.as_ptr()
     }
 }
 
@@ -1011,10 +1011,10 @@ impl<T: FnSig> CopyAssignableUnsafe for FnPtr<T> {
     unsafe fn copy_assign(
         this: crate::LvalueRefUnsafe<Self>,
         src: crate::LvalueRefUnsafe<crate::Const<Self>>,
-    ) -> crate::LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         unsafe { *this.as_ptr() = (*src).copy_from() };
-        this
+        this.as_ptr()
     }
 }
 
@@ -1085,22 +1085,20 @@ impl<T: TriviallyCopyConstructible + ZeroInitialization + ByteRepr> TriviallyCop
 }
 
 impl<T: MoveAssignable + ByteRepr> MoveAssignable for Box<[T]> {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         assign_elems(&this.as_pointer(), &src.as_pointer(), |dst, src| {
-            T::move_assign(LvalueRef::bind(dst), RvalueRef::bind(src)).as_pointer()
-        });
-        this
+            T::move_assign(LvalueRef::bind(dst), RvalueRef::bind(src))
+        })
     }
 }
 
 impl<T: TriviallyMoveAssignable + ByteRepr> TriviallyMoveAssignable for Box<[T]> {}
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         assign_elems(&this.as_pointer(), &src.as_pointer(), |dst, src| {
-            T::copy_assign(LvalueRef::bind(dst), LvalueRef::bind(src)).as_pointer()
-        });
-        this
+            T::copy_assign(LvalueRef::bind(dst), LvalueRef::bind(src))
+        })
     }
 }
 
@@ -1191,7 +1189,7 @@ impl<T: MoveAssignableUnsafe, const N: usize> MoveAssignableUnsafe for [T; N] {
     unsafe fn move_assign(
         this: crate::LvalueRefUnsafe<Self>,
         src: crate::RvalueRefUnsafe<Self>,
-    ) -> crate::LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_ptr();
         let src = src as *mut T;
         for (i, elem) in unsafe { (*this.as_ptr()).iter_mut() }.enumerate() {
@@ -1202,7 +1200,7 @@ impl<T: MoveAssignableUnsafe, const N: usize> MoveAssignableUnsafe for [T; N] {
                 )
             };
         }
-        this
+        this.as_ptr()
     }
 }
 
@@ -1210,7 +1208,7 @@ impl<T: CopyAssignableUnsafe, const N: usize> CopyAssignableUnsafe for [T; N] {
     unsafe fn copy_assign(
         this: crate::LvalueRefUnsafe<Self>,
         src: crate::LvalueRefUnsafe<crate::Const<Self>>,
-    ) -> crate::LvalueRefUnsafe<Self> {
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         let src = src as *const T;
         for (i, elem) in unsafe { (*this.as_ptr()).iter_mut() }.enumerate() {
@@ -1221,7 +1219,7 @@ impl<T: CopyAssignableUnsafe, const N: usize> CopyAssignableUnsafe for [T; N] {
                 )
             };
         }
-        this
+        this.as_ptr()
     }
 }
 

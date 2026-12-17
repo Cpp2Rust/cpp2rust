@@ -1144,24 +1144,23 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
         arg = std::format("{}::bind({})", GetParameterObjectMarker(), arg);
       }
     }
+    auto self = GetReferredObjectPointer(
+        "this", ctx_.getLValueReferenceType(ctx_.getCanonicalTagType(decl)));
     std::string receiver = spelling.receiver;
     if (method->getRefQualifier() == clang::RQ_RValue) {
-      receiver = std::format("{}::bind({})", GetReferenceMarker(true),
-                             GetReferredObjectPointer(
-                                 "this", ctx_.getLValueReferenceType(
-                                             ctx_.getCanonicalTagType(decl))));
+      receiver = std::format("{}::bind({})", GetReferenceMarker(true), self);
     }
     StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
                        GetMethodName(method), receiver, arg),
-           "this");
+           self);
   }
 }
 
 std::string
 Converter::GetAssignmentTraitSignature(const RecordTrait &trait) const {
   return std::format(
-      "unsafe fn {}(this: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
-      trait.method, GetCopyOrMoveSourceType(trait));
+      "unsafe fn {}(this: LvalueRef<Self>, src: {}) -> *mut Self", trait.method,
+      GetCopyOrMoveSourceType(trait));
 }
 
 std::string Converter::GetCopyOrMoveSourceType(const RecordTrait &trait,

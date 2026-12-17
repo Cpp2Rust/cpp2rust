@@ -70,7 +70,7 @@ unsafe fn f11<'a, T1>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> &'a mut
 where
     Vec<T1>: MoveAssignable,
 {
-    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
+    &mut *MoveAssignable::move_assign(a0, a1)
 }
 
 fn f12<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {

@@ -159,19 +159,19 @@ inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     "CopyAssignable",
     {"fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> "
-     "LvalueRef<Self>",
+     "Ptr<Self>",
      "this.clone()"},
     {"unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) "
-     "-> LvalueRef<Self>",
+     "-> *mut Self",
      "this"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     "MoveAssignable",
     {"fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
-     "LvalueRef<Self>",
+     "Ptr<Self>",
      "this.clone()"},
     {"unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
-     "LvalueRef<Self>",
+     "*mut Self",
      "this"}};
 inline constexpr RecordTrait kSwappable{
     "swap",

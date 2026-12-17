@@ -78,8 +78,8 @@ impl<T: 'static> NotEqualComparable for CxxAllocator<T> {
 }
 
 impl<T: 'static> MoveAssignable for CxxAllocator<T> {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        this
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> Ptr<Self> {
+        this.as_pointer()
     }
 }
 
@@ -179,11 +179,8 @@ impl<T> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> MoveAssignableUnsafe for CxxAllocatorUnsafe<T> {
-    unsafe fn move_assign(
-        this: LvalueRefUnsafe<Self>,
-        _: RvalueRefUnsafe<Self>,
-    ) -> LvalueRefUnsafe<Self> {
-        this
+    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, _: RvalueRefUnsafe<Self>) -> *mut Self {
+        this.as_ptr()
     }
 }
 
