@@ -242,7 +242,9 @@ unsafe fn main_0() -> i32 {
         )) == (9))
     );
     let mut t: State = s.clone();
-    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     (*CxxVector::element((&mut t.elems).bind_lvalue(), 2_usize)).hist[(0) as usize] = 100;
     t.grid[(0) as usize][(0) as usize] = 100;
     (*CxxVector::element(
@@ -394,8 +396,9 @@ unsafe fn main_0() -> i32 {
     );
     let mut va: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
-    let _dtor_va =
-        std::mem::DropGuard::new(&raw mut va, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_va = std::mem::DropGuard::new(&raw mut va, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     CxxVector::push_back_rvalue((&mut va[(0_usize)]).bind_lvalue(), (&mut (1)).bind_rvalue());
     object!(vb, ([CxxVector<i32>; 2]), |vb| for __i in 0..2 {
         MoveConstructible::move_constructor(
@@ -409,8 +412,9 @@ unsafe fn main_0() -> i32 {
     );
     let mut vc: [CxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
-    let _dtor_vc =
-        std::mem::DropGuard::new(&raw mut vc, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_vc = std::mem::DropGuard::new(&raw mut vc, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     {
         for __i in 0..2 {
             assign!(vc[__i] = RvalueRef(vb[__i]));

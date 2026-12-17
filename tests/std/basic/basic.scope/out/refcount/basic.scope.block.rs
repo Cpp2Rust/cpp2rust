@@ -65,7 +65,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -96,7 +97,8 @@ impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
     }
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -106,7 +108,7 @@ pub fn test_7() {
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 0 }),
         );
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(__p.as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
         });
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(LvalueRef::bind(
@@ -128,7 +130,7 @@ pub fn test_7() {
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 6 }),
         );
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(__p.as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
         });
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(LvalueRef::bind(

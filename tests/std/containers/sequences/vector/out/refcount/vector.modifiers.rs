@@ -347,7 +347,8 @@ impl CopyAssignable for p5_erase_range_counts_Element {
     }
 }
 impl Destructible for p5_erase_range_counts_Element {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*destructions_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

@@ -30,7 +30,8 @@ impl p13_array_elements_in_reverse_order_Tracked {
     }
 }
 impl Destructible for p13_array_elements_in_reverse_order_Tracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*order_0.with(Value::clone).borrow_mut())
             [((*next_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.id);
@@ -98,8 +99,9 @@ pub fn local_array_4() {
                 3,
             );
         };
-        let _dtor_elems =
-            std::mem::DropGuard::new(elems.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_elems = std::mem::DropGuard::new(elems.clone(), |__p| {
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        });
         assert!((next_1.with(|rc| *rc.borrow()) == 0));
     }
     assert!((next_1.with(|rc| *rc.borrow()) == 3));
@@ -149,8 +151,9 @@ pub fn nested_local_array_5() {
                 );
             };
         };
-        let _dtor_elems =
-            std::mem::DropGuard::new(elems.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_elems = std::mem::DropGuard::new(elems.clone(), |__p| {
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        });
         assert!((next_1.with(|rc| *rc.borrow()) == 0));
     }
     assert!((next_1.with(|rc| *rc.borrow()) == 4));
@@ -249,7 +252,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct p14_1_static_array_Checker {}
 impl Destructible for p14_1_static_array_Checker {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         assert!((next_10.with(|rc| *rc.borrow()) == 3));
         assert!(
             ((({
@@ -284,7 +288,8 @@ impl p14_1_static_array_Tracked {
     }
 }
 impl Destructible for p14_1_static_array_Tracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*order_9.with(Value::clone).borrow_mut())
             [((*next_10.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.id);
@@ -295,7 +300,9 @@ thread_local!(
         let __static: Value<p14_1_static_array_Checker> =
             Rc::new(RefCell::new(<p14_1_static_array_Checker>::default()));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(checker_11.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                checker_11.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -314,7 +321,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(elems_12.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                elems_12.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };

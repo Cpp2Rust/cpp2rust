@@ -18,7 +18,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_34_13__);
         (*this).f.call();
     }
 }
@@ -30,7 +31,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_45_13__);
         (*this).f.call();
     }
 }
@@ -120,8 +122,9 @@ unsafe fn main_0() -> i32 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).postfix_inc();
                 }),
             };
-        let _dtor_g =
-            std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+            Destructible::destroy(BindTo::bind_lvalue(__p))
+        });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (1)));
@@ -152,8 +155,9 @@ unsafe fn main_0() -> i32 {
                     }
                 ),
             };
-        let _dtor_g =
-            std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+            Destructible::destroy(BindTo::bind_lvalue(__p))
+        });
         assert!(((cleaned) == (0)));
     }
     assert!(((cleaned) == (1)));

@@ -19,7 +19,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
@@ -33,7 +34,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
@@ -137,8 +139,9 @@ fn main_0() -> i32 {
                     (*count_2.with(Value::clone).borrow_mut()).postfix_inc();
                 }),
             }));
-        let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        });
         assert!((count_2.with(|rc| *rc.borrow()) == 0));
     }
     assert!((count_2.with(|rc| *rc.borrow()) == 1));
@@ -171,8 +174,9 @@ fn main_0() -> i32 {
                     }
                 ),
             }));
-        let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        });
         assert!(({ ((*cleaned.borrow()) == 0) }));
     }
     assert!(({ ((*cleaned.borrow()) == 1) }));

@@ -79,7 +79,8 @@ impl Buffer {
     }
 }
 impl Destructible for Buffer {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }

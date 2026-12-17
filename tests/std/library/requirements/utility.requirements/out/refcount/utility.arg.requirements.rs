@@ -943,7 +943,7 @@ pub fn test_3() {
         Map<table29_member_operator_Version, (Value<table29_member_operator_Version>, Value<i32>)>,
     > = Rc::new(RefCell::new(Map::new()));
     let _dtor_downloads = std::mem::DropGuard::new(downloads.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     match (new_version.as_pointer(),) {
         (__tmp_41,) => ({ (*downloads.borrow_mut()).subscript(__tmp_41, || 0_i32) }),

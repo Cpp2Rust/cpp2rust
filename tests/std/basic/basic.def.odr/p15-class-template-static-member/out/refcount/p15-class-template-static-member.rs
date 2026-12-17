@@ -65,7 +65,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -78,7 +79,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(member_4.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                member_4.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -97,7 +100,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(member_5.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                member_5.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };

@@ -81,8 +81,9 @@ pub fn test_2() {
 }
 pub fn test_3() {
     let src: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_src =
-        std::mem::DropGuard::new(src.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_src = std::mem::DropGuard::new(src.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {
@@ -345,7 +346,8 @@ impl p10_non_trivial_input_iterators_Input {
     }
 }
 impl Destructible for p10_non_trivial_input_iterators_Input {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*live_5.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }

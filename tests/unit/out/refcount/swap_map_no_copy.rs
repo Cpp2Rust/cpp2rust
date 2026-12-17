@@ -159,7 +159,8 @@ impl CopyOnly {
     }
 }
 impl Destructible for CopyOnly {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*copy_only_dtors_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -240,7 +241,8 @@ impl MoveAssignable for Moved {
     }
 }
 impl Destructible for Moved {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*moved_dtors_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -306,8 +308,9 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 2) && ({ (*b.borrow()).v } == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let m1: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m1 =
-        std::mem::DropGuard::new(m1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m1 = std::mem::DropGuard::new(m1.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_0: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -343,8 +346,9 @@ fn main_0() -> i32 {
         })
     };
     let m2: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m2 =
-        std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m2 = std::mem::DropGuard::new(m2.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_6: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -653,8 +657,9 @@ fn main_0() -> i32 {
             .map(|_| Map::new())
             .collect::<Box<[Map<i32, (Value<i32>, Value<Tracked>)>]>>(),
     ));
-    let _dtor_maps =
-        std::mem::DropGuard::new(maps.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_maps = std::mem::DropGuard::new(maps.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_16: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_18: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -751,8 +756,9 @@ fn main_0() -> i32 {
         CopyOnly::constructor_1(carr.as_pointer().decay().offset(0), 5);
         CopyOnly::constructor_1(carr.as_pointer().decay().offset(1), 6);
     };
-    let _dtor_carr =
-        std::mem::DropGuard::new(carr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_carr = std::mem::DropGuard::new(carr.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     Swappable::swap(
         (carr.decay().offset(0)).bind_lvalue(),
         (carr.decay().offset(1)).bind_lvalue(),
@@ -789,8 +795,9 @@ fn main_0() -> i32 {
         Moved::constructor_1(marr.as_pointer().decay().offset(0), 5);
         Moved::constructor_1(marr.as_pointer().decay().offset(1), 6);
     };
-    let _dtor_marr =
-        std::mem::DropGuard::new(marr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_marr = std::mem::DropGuard::new(marr.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     Swappable::swap(
         (marr.decay().offset(0)).bind_lvalue(),
         (marr.decay().offset(1)).bind_lvalue(),
@@ -809,13 +816,15 @@ fn main_0() -> i32 {
     let o1: Value<Owner> = Rc::new(RefCell::new(Owner {
         p: Some(Rc::new(RefCell::new(1))),
     }));
-    let _dtor_o1 =
-        std::mem::DropGuard::new(o1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_o1 = std::mem::DropGuard::new(o1.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     let o2: Value<Owner> = Rc::new(RefCell::new(Owner {
         p: Some(Rc::new(RefCell::new(2))),
     }));
-    let _dtor_o2 =
-        std::mem::DropGuard::new(o2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_o2 = std::mem::DropGuard::new(o2.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     Swappable::swap(
         (o1.as_pointer()).bind_lvalue(),
         (o2.as_pointer()).bind_lvalue(),

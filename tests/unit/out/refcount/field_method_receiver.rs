@@ -170,7 +170,7 @@ fn main_0() -> i32 {
     {
         let __p = heap;
         if !__p.is_null() {
-            Destructible::destroy(__p.clone());
+            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };

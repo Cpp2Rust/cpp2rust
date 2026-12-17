@@ -2130,8 +2130,9 @@ pub fn test_stable_containers_58() {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_s =
-        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     (*s.borrow_mut())[((*k.borrow()) as usize)] =
         { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
     object!(owner, (Counts_59), |owner| {
@@ -2334,8 +2335,9 @@ pub fn test_stable_containers_58() {
         }
     }) as u32);
     let m: Value<Map<i32, (Value<i32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     ({ (*m.borrow_mut()).subscript(k.as_pointer(), || 0_u32) }).write(10_u32);
     let mut mapped_value: u32 = ({
         match ({ 1_u32 }, {

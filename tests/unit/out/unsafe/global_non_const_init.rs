@@ -63,7 +63,9 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
             )
             .to_vec();
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut str_9))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut str_9,
+                )))
             });
             __static
         }

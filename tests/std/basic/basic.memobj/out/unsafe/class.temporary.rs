@@ -45,7 +45,8 @@ impl Tracked {
     }
 }
 impl Destructible for Tracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Tracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
                 as usize] = (*this).id;
@@ -86,7 +87,8 @@ impl Source {
     }
 }
 impl Destructible for Source {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Source);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
                 as usize] = -(*this).id;
@@ -140,7 +142,8 @@ pub struct Plain {
     pub id: i32,
 }
 impl Destructible for Plain {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Plain);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
                 as usize] = (*this).id;
@@ -573,7 +576,8 @@ impl p4_pointer_into_conditional_temporary_Text {
     }
 }
 impl Destructible for p4_pointer_into_conditional_temporary_Text {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p4_pointer_into_conditional_temporary_Text);
         (*this).chars[(0) as usize] = (0 as libc::c_char);
     }
 }
@@ -2310,7 +2314,8 @@ impl p8_extended_order_with_statics_Static {
     }
 }
 impl Destructible for p8_extended_order_with_statics_Static {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p8_extended_order_with_statics_Static);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)).postfix_inc()) as usize] =
             (*this).id;
@@ -2339,7 +2344,9 @@ pub static mut first_100: std::cell::LazyCell<p8_extended_order_with_statics_Sta
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut first_100))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut first_100,
+                )))
             });
             __static
         }
@@ -2354,7 +2361,9 @@ static mut __tmp_134: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_134))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut __tmp_134,
+                )))
             });
             __static
         }
@@ -2373,7 +2382,9 @@ pub static mut last_102: std::cell::LazyCell<p8_extended_order_with_statics_Stat
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut last_102))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut last_102,
+                )))
             });
             __static
         }
@@ -2400,7 +2411,9 @@ static mut __tmp_135: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_135))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut __tmp_135,
+                )))
             });
             __static
         }

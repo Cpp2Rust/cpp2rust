@@ -19,8 +19,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_arr =
-        std::mem::DropGuard::new(&raw mut arr, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     arr[(1_usize)] = ('b' as libc::c_char);
     let mut p: *const libc::c_char = arr.as_ptr().offset((1) as isize);
     assert!((((*p) as i32) == (('b' as libc::c_char) as i32)));
@@ -42,8 +43,9 @@ unsafe fn main_0() -> i32 {
         )
         .to_vec()
     };
-    let _dtor_copy =
-        std::mem::DropGuard::new(&raw mut copy, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_copy = std::mem::DropGuard::new(&raw mut copy, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     assert!(
         copy == {
             std::slice::from_raw_parts(

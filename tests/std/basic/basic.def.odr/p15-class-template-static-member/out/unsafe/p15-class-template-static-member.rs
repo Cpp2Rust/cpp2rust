@@ -49,7 +49,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut LifetimeTracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -62,7 +63,9 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut member_4))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut member_4,
+                )))
             });
             __static
         }
@@ -81,7 +84,9 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut member_5))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut member_5,
+                )))
             });
             __static
         }

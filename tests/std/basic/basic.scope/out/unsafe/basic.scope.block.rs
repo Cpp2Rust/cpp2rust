@@ -49,7 +49,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut LifetimeTracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -75,7 +76,8 @@ impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
     }
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p1_1_condition_variable_visible_in_else_ConvertsToBool);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
@@ -84,7 +86,7 @@ pub unsafe fn test_7() {
         let mut condition: p1_1_condition_variable_visible_in_else_ConvertsToBool =
             p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 0 };
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            Destructible::destroy(__p)
+            Destructible::destroy(BindTo::bind_lvalue(__p))
         });
         if p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(LvalueRef::bind(
             &raw const condition,
@@ -103,7 +105,7 @@ pub unsafe fn test_7() {
         let mut condition: p1_1_condition_variable_visible_in_else_ConvertsToBool =
             p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 6 };
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            Destructible::destroy(__p)
+            Destructible::destroy(BindTo::bind_lvalue(__p))
         });
         if p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(LvalueRef::bind(
             &raw const condition,

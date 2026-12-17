@@ -73,7 +73,7 @@ thread_local!(
             __bytes
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(str_9.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(str_9.with(Value::clone).as_pointer()))
         });
         __static
     };

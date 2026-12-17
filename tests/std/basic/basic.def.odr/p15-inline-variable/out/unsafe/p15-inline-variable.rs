@@ -49,7 +49,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut LifetimeTracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -64,7 +65,8 @@ pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
 impl Destructible for AssertsDtorCountAtExit {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut AssertsDtorCountAtExit);
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == ((*this).expected))
         );
@@ -75,7 +77,9 @@ pub static mut check_4: std::cell::LazyCell<AssertsDtorCountAtExit> =
         {
             let __static: AssertsDtorCountAtExit = AssertsDtorCountAtExit { expected: 1 };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut check_4))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut check_4,
+                )))
             });
             __static
         }
@@ -89,7 +93,9 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut shared_5,
+                )))
             });
             __static
         }

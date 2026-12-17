@@ -65,7 +65,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

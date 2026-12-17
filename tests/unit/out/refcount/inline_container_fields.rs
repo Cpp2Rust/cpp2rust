@@ -310,8 +310,9 @@ fn main_0() -> i32 {
             == 9)
     );
     let t: Value<State> = Rc::new(RefCell::new((*s.borrow()).clone()));
-    let _dtor_t =
-        std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     array_elem!(
         CxxVector::element((field_ptr!(t.as_pointer(), elems)).bind_lvalue(), 2_usize),
         hist,
@@ -563,8 +564,9 @@ fn main_0() -> i32 {
     let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
-    let _dtor_va =
-        std::mem::DropGuard::new(va.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_va = std::mem::DropGuard::new(va.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     CxxVector::push_back_rvalue(
         (va.decay().offset(0_usize)).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
@@ -583,8 +585,9 @@ fn main_0() -> i32 {
     let vc: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
-    let _dtor_vc =
-        std::mem::DropGuard::new(vc.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_vc = std::mem::DropGuard::new(vc.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         for __i in 0..2 {
             assign!(*vc.as_pointer().decay().offset(__i) = RvalueRef(*vb.decay().offset(__i)));

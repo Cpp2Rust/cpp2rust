@@ -26,7 +26,8 @@ impl p13_array_elements_in_reverse_order_Tracked {
     }
 }
 impl Destructible for p13_array_elements_in_reverse_order_Tracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p13_array_elements_in_reverse_order_Tracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)).postfix_inc()) as usize] =
             (*this).id;
@@ -93,8 +94,9 @@ pub unsafe fn local_array_4() {
                 3,
             );
         };
-        let _dtor_elems =
-            std::mem::DropGuard::new(&raw mut elems, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
+            Destructible::destroy(BindTo::bind_lvalue(__p))
+        });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (3)));
@@ -131,8 +133,9 @@ pub unsafe fn nested_local_array_5() {
                 );
             };
         };
-        let _dtor_elems =
-            std::mem::DropGuard::new(&raw mut elems, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
+            Destructible::destroy(BindTo::bind_lvalue(__p))
+        });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (4)));
@@ -203,7 +206,8 @@ pub static mut next_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[memberwise(copy_assign)]
 pub struct p14_1_static_array_Checker {}
 impl Destructible for p14_1_static_array_Checker {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p14_1_static_array_Checker);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_10)) == (3)));
         assert!(
             ((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_9))[(0) as usize]) == (3))
@@ -230,7 +234,8 @@ impl p14_1_static_array_Tracked {
     }
 }
 impl Destructible for p14_1_static_array_Tracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p14_1_static_array_Tracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_9))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_10)).postfix_inc()) as usize] =
             (*this).id;
@@ -241,7 +246,9 @@ pub static mut checker_11: std::cell::LazyCell<p14_1_static_array_Checker> =
         {
             let __static: p14_1_static_array_Checker = <p14_1_static_array_Checker>::default();
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut checker_11))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut checker_11,
+                )))
             });
             __static
         }
@@ -259,7 +266,9 @@ pub static mut elems_12: std::cell::LazyCell<[p14_1_static_array_Tracked; 3]> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut elems_12))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut elems_12,
+                )))
             });
             __static
         }

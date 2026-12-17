@@ -120,8 +120,9 @@ pub fn test_4() {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_text =
-        std::mem::DropGuard::new(text.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_text = std::mem::DropGuard::new(text.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     CxxVector::push_back_rvalue(
         (strings.as_pointer()).bind_lvalue(),
         (text.as_pointer()).bind_rvalue(),

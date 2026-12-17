@@ -65,7 +65,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -96,7 +97,8 @@ impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     }
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -200,7 +202,7 @@ pub fn test_7() {
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 },
             ));
         let _dtor_selector = std::mem::DropGuard::new(selector.clone(), |__p| {
-            Destructible::destroy(__p.as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
         });
         'switch: {
             match {

@@ -34,7 +34,8 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     }
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -91,7 +92,8 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
     }
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

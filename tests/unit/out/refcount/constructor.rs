@@ -39,7 +39,8 @@ impl S {
     }
 }
 impl Destructible for S {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         ({ S::mut_method(LvalueRef::bind(this.clone())) });
         let __rhs = ({ S::const_method(LvalueRef::bind(this.clone())) });
         total_0.with(|rc| *rc.borrow_mut() += __rhs);

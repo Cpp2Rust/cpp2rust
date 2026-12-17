@@ -49,7 +49,8 @@ impl Tracked {
     }
 }
 impl Destructible for Tracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*destroyed_0.with(Value::clone).borrow_mut())
             [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.id);
@@ -81,7 +82,8 @@ impl Source {
     }
 }
 impl Destructible for Source {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*destroyed_0.with(Value::clone).borrow_mut())
             [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             -this.with(|__s| __s.id);
@@ -126,7 +128,8 @@ pub struct Plain {
     pub id: i32,
 }
 impl Destructible for Plain {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*destroyed_0.with(Value::clone).borrow_mut())
             [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.id);
@@ -623,7 +626,8 @@ impl p4_pointer_into_conditional_temporary_Text {
     }
 }
 impl Destructible for p4_pointer_into_conditional_temporary_Text {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         array_elem!(this, chars, 0).write(0_i8);
     }
 }
@@ -2520,7 +2524,8 @@ impl p8_extended_order_with_statics_Static {
     }
 }
 impl Destructible for p8_extended_order_with_statics_Static {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*order_98.with(Value::clone).borrow_mut())
             [((*next_99.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.id);
@@ -2552,7 +2557,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(first_100.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                first_100.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -2566,7 +2573,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(__tmp_134.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                __tmp_134.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -2582,7 +2591,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(last_102.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                last_102.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -2608,7 +2619,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(__tmp_135.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                __tmp_135.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };

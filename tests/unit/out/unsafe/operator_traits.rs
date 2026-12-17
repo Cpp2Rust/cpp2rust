@@ -525,7 +525,9 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut m: Map<Lt, (Lt, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     (*m.subscript_move((&mut (Lt { v: 2 })), || 0_i32)) = 20;
     (*m.subscript_move((&mut (Lt { v: 1 })), || 0_i32)) = 10;
     {

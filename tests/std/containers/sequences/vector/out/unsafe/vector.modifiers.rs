@@ -318,7 +318,8 @@ impl CopyAssignable for p5_erase_range_counts_Element {
     }
 }
 impl Destructible for p5_erase_range_counts_Element {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p5_erase_range_counts_Element);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)).prefix_inc();
     }
 }

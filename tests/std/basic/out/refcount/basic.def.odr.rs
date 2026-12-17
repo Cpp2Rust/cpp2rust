@@ -100,7 +100,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -256,7 +257,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_12.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                global_12.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -290,8 +293,9 @@ pub fn test_14() {
             ({ LifetimeTracked::use_(LvalueRef::bind(r.as_pointer())) });
         }
     )));
-    let _dtor_f =
-        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
     ({ (*f.borrow()).call() });
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
@@ -816,7 +820,7 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct p13_pointer_to_incomplete_class_X;
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
         unreachable!(
             "p9_destructor_not_potentially_invoked_HasUndefinedDestructor::destroy is never defined"
         )

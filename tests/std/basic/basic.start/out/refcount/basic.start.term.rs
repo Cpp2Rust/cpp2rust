@@ -28,7 +28,8 @@ impl Tracker {
     }
 }
 impl Destructible for Tracker {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
@@ -67,7 +68,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_0.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                global_0.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -90,7 +93,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(never_constructed_2.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                never_constructed_2.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -106,7 +111,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(before_6.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                before_6.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -122,7 +129,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(after_7.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(after_7.with(Value::clone).as_pointer()))
         });
         __static
     };
@@ -137,7 +144,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(holder_8.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                holder_8.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -159,7 +168,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(member_10.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                member_10.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -180,7 +191,9 @@ thread_local!(
             }
         )));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(capturing_11.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                capturing_11.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -207,7 +220,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(during_init_5.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                during_init_5.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -220,7 +235,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(during_main_13.with(Value::clone).as_pointer())
+            Destructible::destroy(BindTo::bind_lvalue(
+                during_main_13.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };

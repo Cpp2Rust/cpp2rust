@@ -35,7 +35,8 @@ impl S {
     }
 }
 impl Destructible for S {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut S);
         S::mut_method(LvalueRef::bind(this));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
             S::const_method(LvalueRef::bind((this).cast_const()));

@@ -49,7 +49,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut LifetimeTracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -76,7 +77,9 @@ impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     }
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this =
+            (this.as_ptr() as *mut p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
@@ -130,7 +133,7 @@ pub unsafe fn test_7() {
         let mut selector: p2_condition_variable_lives_for_whole_statement_ConvertsToInt =
             p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 };
         let _dtor_selector = std::mem::DropGuard::new(&raw mut selector, |__p| unsafe {
-            Destructible::destroy(__p)
+            Destructible::destroy(BindTo::bind_lvalue(__p))
         });
         'switch: {
             match {

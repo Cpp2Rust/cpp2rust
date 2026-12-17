@@ -31,7 +31,9 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     }
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this =
+            (this.as_ptr() as *mut p2_condition_variable_created_each_iteration_ConvertsToBool);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
 }
@@ -83,7 +85,8 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
     }
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p2_continue_destroys_condition_variable_ConvertsToBool);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
     }
 }

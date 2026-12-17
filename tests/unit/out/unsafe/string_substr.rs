@@ -47,7 +47,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     let mut calls: i32 = 0;
     let mut out: Vec<libc::c_char> = match (
         (receiver_0(&mut s, &mut calls) as *const Vec<libc::c_char>),
@@ -64,8 +66,9 @@ unsafe fn main_0() -> i32 {
             __tmp1
         }
     };
-    let _dtor_out =
-        std::mem::DropGuard::new(&raw mut out, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_out = std::mem::DropGuard::new(&raw mut out, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     libc::printf(
         c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
         (out.as_ptr()),
@@ -239,8 +242,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_field =
-        std::mem::DropGuard::new(&raw mut field, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_field = std::mem::DropGuard::new(&raw mut field, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     let mut text: Text = Text { value: &mut field };
     {
         out = {

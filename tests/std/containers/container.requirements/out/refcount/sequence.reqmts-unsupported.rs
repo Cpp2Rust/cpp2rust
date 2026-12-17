@@ -12,7 +12,7 @@ pub fn test_0() {
         Rc::new(RefCell::new(2)),
     )));
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     object!(
         pairs,
@@ -65,7 +65,7 @@ pub fn test_1() {
         Rc::new(RefCell::new(2)),
     )));
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     object!(
         pairs,

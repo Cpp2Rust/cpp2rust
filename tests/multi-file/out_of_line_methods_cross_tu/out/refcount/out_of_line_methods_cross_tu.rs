@@ -126,7 +126,9 @@ impl Derived {
 }
 impl S {}
 impl Destructible for S {
-    fn destroy(this: Ptr<Self>) {}
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+    }
 }
 impl S {
     pub fn set(this: LvalueRef<Self>, mut x: i32) {
@@ -148,7 +150,9 @@ impl M {}
 impl M {}
 impl D {}
 impl Destructible for D {
-    fn destroy(this: Ptr<Self>) {}
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+    }
 }
 pub fn move_m_1(mut x: i32) -> i32 {
     object!(m, M::constructor_1(x));

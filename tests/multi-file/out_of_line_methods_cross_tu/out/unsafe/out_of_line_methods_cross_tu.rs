@@ -121,7 +121,9 @@ impl Derived {
 }
 impl S {}
 impl Destructible for S {
-    unsafe fn destroy(this: *mut Self) {}
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut S);
+    }
 }
 impl S {
     pub unsafe fn set(this: LvalueRef<Self>, mut x: i32) {
@@ -141,7 +143,9 @@ impl M {}
 impl M {}
 impl D {}
 impl Destructible for D {
-    unsafe fn destroy(this: *mut Self) {}
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut D);
+    }
 }
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
     object!(m, M::constructor_1(x));

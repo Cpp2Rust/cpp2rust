@@ -76,8 +76,9 @@ pub unsafe fn test_2() {
 }
 pub unsafe fn test_3() {
     let mut src: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_src =
-        std::mem::DropGuard::new(&raw mut src, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_src = std::mem::DropGuard::new(&raw mut src, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {
@@ -300,7 +301,8 @@ impl p10_non_trivial_input_iterators_Input {
     }
 }
 impl Destructible for p10_non_trivial_input_iterators_Input {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut live_5)).prefix_dec();
     }
 }
