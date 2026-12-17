@@ -21,7 +21,7 @@ pub fn sum_bytes_0(mut buf: Ptr<i8>, mut len: u32) -> i32 {
 }
 thread_local!(
     pub static g_packet_1: Value<Ptr<i8>> = Rc::new(RefCell::new(
-        Ptr::<i8>::from_string_literal(b"\x01\0").cast_mut().decay(),
+        Ptr::<i8>::from_string_literal(b"\x01\0").decay(),
     ));
 );
 pub fn main() {
@@ -29,46 +29,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut a: i32 = ({
-        sum_bytes_0(
-            Ptr::<i8>::from_string_literal(b"\x01\0").cast_mut().decay(),
-            2_u32,
-        )
-    });
+    let mut a: i32 = ({ sum_bytes_0(Ptr::<i8>::from_string_literal(b"\x01\0").decay(), 2_u32) });
     let mut b: i32 =
         ({ sum_bytes_0({ (*g_packet_1.with(Value::clone).borrow()).clone() }, 2_u32) });
     assert!((a == b));
     assert!((a == 1));
-    let mut high: i32 = ({
-        sum_bytes_0(
-            Ptr::<i8>::from_string_literal(b"\xc2\0A")
-                .cast_mut()
-                .decay(),
-            3_u32,
-        )
-    });
+    let mut high: i32 =
+        ({ sum_bytes_0(Ptr::<i8>::from_string_literal(b"\xc2\0A").decay(), 3_u32) });
     assert!((high == (194 + 65)));
-    let mut c: i32 = (((elem!(
-        Ptr::<i8>::from_string_literal(b"\r\n.\r\n")
-            .cast_mut()
-            .decay(),
-        0
-    )
-    .read()) as i32)
-        + ((elem!(
-            Ptr::<i8>::from_string_literal(b"\r\n.\r\n")
-                .cast_mut()
-                .decay(),
-            3
-        )
-        .read()) as i32));
+    let mut c: i32 = (((elem!(Ptr::<i8>::from_string_literal(b"\r\n.\r\n").decay(), 0).read())
+        as i32)
+        + ((elem!(Ptr::<i8>::from_string_literal(b"\r\n.\r\n").decay(), 3).read()) as i32));
     assert!((c == ((('\r' as i8) as i32) + (('\r' as i8) as i32))));
     let mut idx: i32 = 1;
-    let mut d: i32 = ((elem!(
-        Ptr::<i8>::from_string_literal(b"abcd").cast_mut().decay(),
-        idx
-    )
-    .read()) as i32);
+    let mut d: i32 = ((elem!(Ptr::<i8>::from_string_literal(b"abcd").decay(), idx).read()) as i32);
     assert!((d == (('b' as i8) as i32)));
     return 0;
 }

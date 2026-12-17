@@ -37,22 +37,16 @@ pub fn test_ipv4_literal_0() {
             } else {
                 __tmp_0.with(|__h| __h.ai_protocol)
             };
-            let __port: u16 = if Ptr::<i8>::from_string_literal(b"8080")
-                .cast_mut()
-                .decay()
-                .is_null()
-            {
+            let __port: u16 = if Ptr::<i8>::from_string_literal(b"8080").decay().is_null() {
                 0
             } else {
                 Ptr::<i8>::from_string_literal(b"8080")
-                    .cast_mut()
                     .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
             if Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                .cast_mut()
                 .decay()
                 .is_null()
             {
@@ -63,7 +57,6 @@ pub fn test_ipv4_literal_0() {
                 }
             } else {
                 match Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                    .cast_mut()
                     .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
@@ -195,25 +188,16 @@ pub fn test_ipv6_literal_1() {
             } else {
                 __tmp_2.with(|__h| __h.ai_protocol)
             };
-            let __port: u16 = if Ptr::<i8>::from_string_literal(b"443")
-                .cast_mut()
-                .decay()
-                .is_null()
-            {
+            let __port: u16 = if Ptr::<i8>::from_string_literal(b"443").decay().is_null() {
                 0
             } else {
                 Ptr::<i8>::from_string_literal(b"443")
-                    .cast_mut()
                     .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
-            if Ptr::<i8>::from_string_literal(b"::1")
-                .cast_mut()
-                .decay()
-                .is_null()
-            {
+            if Ptr::<i8>::from_string_literal(b"::1").decay().is_null() {
                 if __family == ::libc::AF_INET6 {
                     __addrs.push(::std::net::IpAddr::V6(::std::net::Ipv6Addr::UNSPECIFIED));
                 } else {
@@ -221,7 +205,6 @@ pub fn test_ipv6_literal_1() {
                 }
             } else {
                 match Ptr::<i8>::from_string_literal(b"::1")
-                    .cast_mut()
                     .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
@@ -344,22 +327,16 @@ pub fn test_null_hints_2() {
             } else {
                 Ptr::<libcc2rs::Addrinfo>::null().with(|__h| __h.ai_protocol)
             };
-            let __port: u16 = if Ptr::<i8>::from_string_literal(b"80")
-                .cast_mut()
-                .decay()
-                .is_null()
-            {
+            let __port: u16 = if Ptr::<i8>::from_string_literal(b"80").decay().is_null() {
                 0
             } else {
                 Ptr::<i8>::from_string_literal(b"80")
-                    .cast_mut()
                     .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
             if Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                .cast_mut()
                 .decay()
                 .is_null()
             {
@@ -370,7 +347,6 @@ pub fn test_null_hints_2() {
                 }
             } else {
                 match Ptr::<i8>::from_string_literal(b"127.0.0.1")
-                    .cast_mut()
                     .decay()
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {

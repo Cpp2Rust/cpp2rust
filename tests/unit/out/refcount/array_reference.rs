@@ -112,13 +112,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(
-        (({
-            len_0(LvalueRef::bind(
-                Ptr::<i8>::from_string_literal(b"beta").cast_mut(),
-            ))
-        }) == 4)
-    );
+    assert!((({ len_0(LvalueRef::bind(Ptr::<i8>::from_string_literal(b"beta")),) }) == 4));
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"abcd\0")));
     assert!((({ len_0(LvalueRef::bind(buf.as_pointer()),) }) == 4));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
@@ -145,17 +139,13 @@ fn main_0() -> i32 {
     });
     assert!(({ ((*out.borrow()) == 12) }));
     assert!(({ ((*arr.borrow())[(0) as usize] == 2) }));
-    let lit: Ptr<Box<[i8]>> = Ptr::<i8>::from_string_literal(b"beta").cast_mut();
+    let lit: Ptr<Box<[i8]>> = Ptr::<i8>::from_string_literal(b"beta");
     assert!((({ len_0(LvalueRef::bind((lit).clone()),) }) == 4));
     assert!(
         (((elem!(
-            ({
-                pick_10(LvalueRef::bind(
-                    Ptr::<i8>::from_string_literal(b"beta").cast_mut(),
-                ))
-            })
-            .as_pointer()
-            .decay(),
+            ({ pick_10(LvalueRef::bind(Ptr::<i8>::from_string_literal(b"beta")),) })
+                .as_pointer()
+                .decay(),
             0
         )
         .read()) as i32)
@@ -184,8 +174,8 @@ fn main_0() -> i32 {
     ({ bump_decayed_8(LvalueRef::bind(arr.as_pointer())) });
     assert!(({ ((*arr.borrow())[(0) as usize] == 3) }));
     let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        Ptr::<i8>::from_string_literal(b"ab").cast_mut().decay(),
-        Ptr::<i8>::from_string_literal(b"cde").cast_mut().decay(),
+        Ptr::<i8>::from_string_literal(b"ab").decay(),
+        Ptr::<i8>::from_string_literal(b"cde").decay(),
     ])));
     assert!((({ total_len_13(LvalueRef::bind(names.as_pointer()),) }) == 5));
     let rows: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::<[_]>::from([

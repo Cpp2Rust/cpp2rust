@@ -29,15 +29,13 @@ fn main_0() -> i32 {
         (ulit[(0) as usize] as i32)
     );
     printf!(b"%d\n", (({ is_negative_1(lit.decay(),) }) as i32));
-    let mut u8s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xc3\xa9")
-        .cast_mut()
-        .decay();
+    let mut u8s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xc3\xa9").decay();
     printf!(
         b"%d %d\n",
         ((elem!(u8s, 0).read()) as i32),
         ((elem!(u8s, 1).read()) as i32)
     );
-    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\x80").cast_mut().decay();
+    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\x80").decay();
     printf!(
         b"%d %d\n",
         ((elem!(p, 0).read()) as i32),
@@ -47,11 +45,9 @@ fn main_0() -> i32 {
         b"%d\n",
         (({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"\x80")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"a")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -68,7 +64,6 @@ fn main_0() -> i32 {
     );
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"\xfe!")
-            .cast_mut()
             .decay()
             .to_c_bytes();
         __bytes.push(0);

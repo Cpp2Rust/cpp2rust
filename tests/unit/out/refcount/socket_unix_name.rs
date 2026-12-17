@@ -63,11 +63,9 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
     printf!(
         b"%s: length %u\n",
         if !(path).is_null() {
-            Ptr::<i8>::from_string_literal(b"named").cast_mut().decay()
+            Ptr::<i8>::from_string_literal(b"named").decay()
         } else {
-            Ptr::<i8>::from_string_literal(b"unnamed")
-                .cast_mut()
-                .decay()
+            Ptr::<i8>::from_string_literal(b"unnamed").decay()
         },
         ((*actual.borrow()) as u32)
     );
@@ -199,10 +197,7 @@ fn main_0() -> i32 {
     {
         let mut __tmp_9 = { (array_field_ptr!(un, sun_path)).to_any() };
         __tmp_9.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"socket-unix-name")
-                .cast_mut()
-                .decay())
-            .to_any(),
+            &(Ptr::<i8>::from_string_literal(b"socket-unix-name").decay()).to_any(),
             ::std::mem::size_of::<[i8; 17]>(),
         );
         (__tmp_9).clone()

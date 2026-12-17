@@ -2127,10 +2127,7 @@ pub fn test_stable_containers_58() {
     (*a.borrow_mut())[((*k.borrow()) as usize)] =
         { ({ (*a.borrow())[((*k.borrow()) as usize)] }).wrapping_add((1_u32 as u32)) };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab")
-            .cast_mut()
-            .decay()
-            .to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").decay().to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -2387,7 +2384,6 @@ pub fn test_library_call_61() {
     let mut p: Ptr<i32> = (n.as_pointer());
     (*n.borrow_mut()) = ((({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"library call")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes();
         __bytes.push(b'\n');

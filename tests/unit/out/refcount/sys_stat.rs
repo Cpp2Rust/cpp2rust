@@ -7,13 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_stat_0() {
-    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stat_test.tmp")
-        .cast_mut()
-        .decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_stat_test.tmp").decay();
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"wb")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
     ) {
@@ -22,7 +19,6 @@ pub fn test_stat_0() {
     };
     assert!((!((fp).is_null())));
     match Ptr::<i8>::from_string_literal(b"hello")
-        .cast_mut()
         .decay()
         .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
     {
@@ -63,13 +59,10 @@ pub fn test_stat_0() {
     };
 }
 pub fn test_fstat_1() {
-    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fstat_test.tmp")
-        .cast_mut()
-        .decay();
+    let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fstat_test.tmp").decay();
     let mut fp: Ptr<CFile> = match CFile::open(
         &path.to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"wb")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
     ) {
@@ -78,7 +71,6 @@ pub fn test_fstat_1() {
     };
     assert!((!((fp).is_null())));
     match Ptr::<i8>::from_string_literal(b"hello world")
-        .cast_mut()
         .decay()
         .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
     {

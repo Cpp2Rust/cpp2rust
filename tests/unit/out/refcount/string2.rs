@@ -12,10 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let arr: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"foo")
-            .cast_mut()
-            .decay()
-            .to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").decay().to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -27,7 +24,6 @@ fn main_0() -> i32 {
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"fbo")
-                .cast_mut()
                 .decay()
                 .with_c_str(|__s| {
                     (*arr.borrow())[..(*arr.borrow()).len().saturating_sub(1)] == *__s
@@ -45,7 +41,6 @@ fn main_0() -> i32 {
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"fbo")
-                .cast_mut()
                 .decay()
                 .with_c_str(|__s| {
                     (*copy.borrow())[..(*copy.borrow()).len().saturating_sub(1)] == *__s

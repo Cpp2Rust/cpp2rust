@@ -36,10 +36,7 @@ fn main_0() -> i32 {
     ));
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"foo.")
-            .cast_mut()
-            .decay()
-            .to_c_bytes();
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"foo.").decay().to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -95,7 +92,7 @@ fn main_0() -> i32 {
                     ({
                         make_1(
                             __tmp_0.as_pointer(),
-                            Ptr::<i8>::from_string_literal(b"once").cast_mut().decay(),
+                            Ptr::<i8>::from_string_literal(b"once").decay(),
                         )
                     })
                 )
@@ -120,7 +117,7 @@ fn main_0() -> i32 {
                 ({
                     make_1(
                         __tmp_1.as_pointer(),
-                        Ptr::<i8>::from_string_literal(b"alone").cast_mut().decay(),
+                        Ptr::<i8>::from_string_literal(b"alone").decay(),
                     )
                 })
             )
@@ -136,9 +133,7 @@ fn main_0() -> i32 {
     };
     write!(libcc2rs::cout(), "\n",);
     assert!((made_0.with(|rc| *rc.borrow()) == 2));
-    let mut bytes: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xe9\xc3\xa9")
-        .cast_mut()
-        .decay();
+    let mut bytes: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xe9\xc3\xa9").decay();
     let mut ubytes: Ptr<u8> = bytes.reinterpret_cast::<u8>();
     libcc2rs::cout().write_all(
         &([

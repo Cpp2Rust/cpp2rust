@@ -49,7 +49,6 @@ fn main_0() -> i32 {
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"alpha")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -78,7 +77,6 @@ fn main_0() -> i32 {
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"alpha")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -100,7 +98,6 @@ fn main_0() -> i32 {
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"beta")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -136,7 +133,6 @@ fn main_0() -> i32 {
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"three")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -159,7 +155,6 @@ fn main_0() -> i32 {
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"Two")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -181,7 +176,6 @@ fn main_0() -> i32 {
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"one")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -215,7 +209,6 @@ fn main_0() -> i32 {
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"Two")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -235,7 +228,6 @@ fn main_0() -> i32 {
                     .decay()
                     .to_c_string_iterator();
                 let mut __it2 = Ptr::<i8>::from_string_literal(b"three")
-                    .cast_mut()
                     .decay()
                     .to_c_string_iterator();
                 loop {

@@ -20,18 +20,18 @@ pub struct Entry {
 }
 thread_local!(
     pub static single_entry_0: Value<Entry> = Rc::new(RefCell::new(Entry {
-        name: Ptr::<i8>::from_string_literal(b"alone").cast_mut().decay(),
+        name: Ptr::<i8>::from_string_literal(b"alone").decay(),
         p: Ptr::<i32>::null(),
     }));
 );
 thread_local!(
     pub static entries_1: Value<Box<[Entry]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Entry {
-            name: Ptr::<i8>::from_string_literal(b"first").cast_mut().decay(),
+            name: Ptr::<i8>::from_string_literal(b"first").decay(),
             p: Ptr::<i32>::null(),
         },
         Entry {
-            name: Ptr::<i8>::from_string_literal(b"second").cast_mut().decay(),
+            name: Ptr::<i8>::from_string_literal(b"second").decay(),
             p: Ptr::<i32>::null(),
         },
     ])));

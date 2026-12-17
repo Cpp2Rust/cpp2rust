@@ -44,7 +44,6 @@ fn main_0() -> i32 {
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value before insert",
                 )
-                .cast_mut()
                 .decay())
                 .is_null())
         })
@@ -55,7 +54,6 @@ fn main_0() -> i32 {
                 && (!(Ptr::<i8>::from_string_literal(
                     b"pointer does not have correct value before insert",
                 )
-                .cast_mut()
                 .decay())
                 .is_null())
         })
@@ -92,7 +90,6 @@ fn main_0() -> i32 {
                 && (!(Ptr::<i8>::from_string_literal(
                     b"in refcount, iterator points to index 0 instead of sentinel",
                 )
-                .cast_mut()
                 .decay())
                 .is_null())
         })
@@ -109,7 +106,6 @@ fn main_0() -> i32 {
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value after insert",
                 )
-                .cast_mut()
                 .decay())
                 .is_null())
         })
@@ -120,7 +116,6 @@ fn main_0() -> i32 {
                 && (!(Ptr::<i8>::from_string_literal(
                     b"pointer does not have correct value after insert",
                 )
-                .cast_mut()
                 .decay())
                 .is_null())
         })

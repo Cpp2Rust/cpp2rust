@@ -495,7 +495,6 @@ pub fn c_strings_8() {
         ({
             let mut __it1 = p.to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -526,7 +525,6 @@ pub fn c_strings_8() {
         ({
             let mut __it1 = d.decay().to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {

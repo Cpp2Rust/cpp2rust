@@ -2848,7 +2848,6 @@ fn main_0() -> i32 {
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"value")
-            .cast_mut()
             .decay()
             .to_c_bytes();
         __bytes.push(0);
@@ -2865,7 +2864,6 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
                         let mut __bytes = Ptr::<i8>::from_string_literal(b"original")
-                            .cast_mut()
                             .decay()
                             .to_c_bytes();
                         __bytes.push(0);
@@ -2919,7 +2917,6 @@ fn main_0() -> i32 {
         ({
             ((visits_1.with(|rc| *rc.borrow()) == 3) && (!(*(*string_hit.borrow()).1.borrow())))
                 && (Ptr::<i8>::from_string_literal(b"value")
-                    .cast_mut()
                     .decay()
                     .with_c_str(|__s| {
                         (*text.borrow())[..(*text.borrow()).len().saturating_sub(1)] == *__s
@@ -2975,14 +2972,15 @@ fn main_0() -> i32 {
                 .1
                 .as_pointer(),)
                 {
-                    (__tmp_152,) => Ptr::<i8>::from_string_literal(b"value")
-                        .cast_mut()
-                        .decay()
-                        .with_c_str(|__s| {
-                            (*__tmp_152.upgrade().deref())
-                                [..(*__tmp_152.upgrade().deref()).len().saturating_sub(1)]
-                                == *__s
-                        }),
+                    (__tmp_152,) => {
+                        Ptr::<i8>::from_string_literal(b"value")
+                            .decay()
+                            .with_c_str(|__s| {
+                                (*__tmp_152.upgrade().deref())
+                                    [..(*__tmp_152.upgrade().deref()).len().saturating_sub(1)]
+                                    == *__s
+                            })
+                    }
                 })
         })
     );

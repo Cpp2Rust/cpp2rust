@@ -16,10 +16,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut fp: Ptr<CFile> = ({
         fopen_0(
-            Ptr::<i8>::from_string_literal(b"irrelevant-file")
-                .cast_mut()
-                .decay(),
-            Ptr::<i8>::from_string_literal(b"r").cast_mut().decay(),
+            Ptr::<i8>::from_string_literal(b"irrelevant-file").decay(),
+            Ptr::<i8>::from_string_literal(b"r").decay(),
         )
     });
     assert!(((fp).is_null()));

@@ -1,4 +1,4 @@
-// XFAIL
+// translation-fail
 // Depends on Ptr<Const> being spelled in the converter
 #include <cassert>
 

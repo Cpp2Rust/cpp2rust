@@ -26,7 +26,7 @@ fn main_0() -> i32 {
             extract_first_0(
                 buf.decay(),
                 1,
-                Ptr::<i8>::from_string_literal(b"%d").cast_mut().decay(),
+                Ptr::<i8>::from_string_literal(b"%d").decay(),
                 Box::new([(42).into()]),
             )
         }) == 42)
@@ -37,7 +37,7 @@ fn main_0() -> i32 {
             extract_first_0(
                 buf.decay(),
                 1,
-                Ptr::<i8>::from_string_literal(b"%d").cast_mut().decay(),
+                Ptr::<i8>::from_string_literal(b"%d").decay(),
                 Box::new([(65).into()]),
             )
         }) == 65)

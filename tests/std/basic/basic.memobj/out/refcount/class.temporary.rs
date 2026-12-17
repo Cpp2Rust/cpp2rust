@@ -582,7 +582,7 @@ pub fn data_of_23(text: LvalueRef<Const<p4_pointer_into_argument_temporary_Text>
 pub fn make_24(__return: Ptr<p4_pointer_into_argument_temporary_Text>) {
     p4_pointer_into_argument_temporary_Text::constructor_1(
         __return.clone(),
-        Ptr::<i8>::from_string_literal(b"hello").cast_mut().decay(),
+        Ptr::<i8>::from_string_literal(b"hello").decay(),
     );
     return;
 }
@@ -664,7 +664,7 @@ pub fn make_28(__return: Ptr<p4_pointer_into_conditional_temporary_Text>, mut fi
     return;
 }
 pub fn test_29(mut flag: bool) {
-    let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x").cast_mut().decay();
+    let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x").decay();
     let mut first: i8 = {
         temporary!(__tmp_29: Value<p4_pointer_into_conditional_temporary_Text > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ((if flag {

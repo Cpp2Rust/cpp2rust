@@ -7,20 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn get_greeting_0() -> Ptr<i8> {
-    return Ptr::<i8>::from_string_literal(b"hello").cast_mut().decay();
+    return Ptr::<i8>::from_string_literal(b"hello").decay();
 }
 pub fn get_empty_1() -> Ptr<i8> {
-    return Ptr::<i8>::from_string_literal(b"").cast_mut().decay();
+    return Ptr::<i8>::from_string_literal(b"").decay();
 }
 pub fn get_branch_2(mut x: i32) -> Ptr<i8> {
     if (x > 0) {
-        return Ptr::<i8>::from_string_literal(b"positive")
-            .cast_mut()
-            .decay();
+        return Ptr::<i8>::from_string_literal(b"positive").decay();
     }
-    return Ptr::<i8>::from_string_literal(b"non-positive")
-        .cast_mut()
-        .decay();
+    return Ptr::<i8>::from_string_literal(b"non-positive").decay();
 }
 pub fn main() {
     __cpp2rust_init_globals();

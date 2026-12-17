@@ -237,10 +237,7 @@ fn main_0() -> i32 {
             && ((CxxVector::element((v4.as_pointer()).bind_lvalue(), 1_usize).read()) == 2_u32))
             && ((CxxVector::element((v4.as_pointer()).bind_lvalue(), 2_usize).read()) == 3_u32)
     );
-    let mut lit_end: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abc")
-        .cast_mut()
-        .decay()
-        .to_end();
+    let mut lit_end: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abc").decay().to_end();
     assert!(((((lit_end.offset(-((1) as isize))).read()) as i32) == (('\0' as i8) as i32)));
     assert!(((((lit_end.offset(-((4) as isize))).read()) as i32) == (('a' as i8) as i32)));
     let buf: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([

@@ -86,9 +86,7 @@ pub fn test_memmove_3() {
     );
 }
 pub fn test_strchr_4() {
-    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world")
-        .cast_mut()
-        .decay();
+    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world").decay();
     let mut r: Ptr<i8> = {
         let __t = (('w' as i8) as i32) as i8;
         match s.to_c_string_iterator().position(|__c| __c == __t) {
@@ -124,7 +122,6 @@ pub fn test_strchr_4() {
 pub fn test_strlen_5() {
     assert!(
         (Ptr::<i8>::from_string_literal(b"")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .count()
@@ -132,7 +129,6 @@ pub fn test_strlen_5() {
     );
     assert!(
         (Ptr::<i8>::from_string_literal(b"hello")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .count()
@@ -140,7 +136,6 @@ pub fn test_strlen_5() {
     );
     assert!(
         (Ptr::<i8>::from_string_literal(b"hello world")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .count()
@@ -151,11 +146,9 @@ pub fn test_strcmp_6() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abc")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abc")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -173,11 +166,9 @@ pub fn test_strcmp_6() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abc")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abd")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -195,11 +186,9 @@ pub fn test_strcmp_6() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abd")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abc")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -214,8 +203,8 @@ pub fn test_strcmp_6() {
             }
         } > 0)
     );
-    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abc").cast_mut().decay();
-    let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abd").cast_mut().decay();
+    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abc").decay();
+    let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abd").decay();
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('a' as i8),
         ('b' as i8),
@@ -275,12 +264,10 @@ pub fn test_strncmp_7() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abcdef")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .take(3_usize);
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abcxyz")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .take(3_usize);
@@ -299,12 +286,10 @@ pub fn test_strncmp_7() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abcdef")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .take(4_usize);
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abcxyz")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .take(4_usize);
@@ -323,12 +308,10 @@ pub fn test_strncmp_7() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abcxyz")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .take(4_usize);
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abcdef")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .take(4_usize);
@@ -344,8 +327,8 @@ pub fn test_strncmp_7() {
             }
         } > 0)
     );
-    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcdef").cast_mut().decay();
-    let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcxyz").cast_mut().decay();
+    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcdef").decay();
+    let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"abcxyz").decay();
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('a' as i8),
         ('b' as i8),
@@ -463,9 +446,7 @@ pub fn test_memchr_8() {
     );
 }
 pub fn test_strrchr_9() {
-    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world")
-        .cast_mut()
-        .decay();
+    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world").decay();
     let mut r: Ptr<i8> = {
         let __t = (('l' as i8) as i32) as i8;
         match s
@@ -537,14 +518,12 @@ pub fn test_strrchr_9() {
     );
 }
 pub fn test_strdup_10() {
-    let mut d: Ptr<i8> =
-        libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello").cast_mut().decay());
+    let mut d: Ptr<i8> = libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello").decay());
     assert!(!((d).is_null()));
     assert!(
         ({
             let mut __it1 = d.to_c_string_iterator();
             let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator();
             loop {
@@ -560,7 +539,7 @@ pub fn test_strdup_10() {
         } == 0)
     );
     libcc2rs::c_free((d).to_any());
-    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world").cast_mut().decay();
+    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world").decay();
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ('a' as i8),
         ('b' as i8),
@@ -609,11 +588,9 @@ pub fn test_strdup_10() {
 pub fn test_strcspn_11() {
     assert!(
         (Ptr::<i8>::from_string_literal(b"hello")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .take_while(|__c| !Ptr::<i8>::from_string_literal(b"el")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
@@ -622,11 +599,9 @@ pub fn test_strcspn_11() {
     );
     assert!(
         (Ptr::<i8>::from_string_literal(b"abc")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .take_while(|__c| !Ptr::<i8>::from_string_literal(b"xyz")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
@@ -635,19 +610,17 @@ pub fn test_strcspn_11() {
     );
     assert!(
         (Ptr::<i8>::from_string_literal(b"")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .take_while(|__c| !Ptr::<i8>::from_string_literal(b"abc")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
             == 0_usize)
     );
-    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello").cast_mut().decay();
-    let mut rej: Ptr<i8> = Ptr::<i8>::from_string_literal(b"el").cast_mut().decay();
+    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello").decay();
+    let mut rej: Ptr<i8> = Ptr::<i8>::from_string_literal(b"el").decay();
     assert!(
         (s.to_c_string_iterator()
             .take_while(|__c| !rej.to_c_string_iterator().any(|__r| __r == *__c))
@@ -658,11 +631,9 @@ pub fn test_strcspn_11() {
 pub fn test_strspn_12() {
     assert!(
         (Ptr::<i8>::from_string_literal(b"hello")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .take_while(|__c| Ptr::<i8>::from_string_literal(b"hel")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
@@ -671,11 +642,9 @@ pub fn test_strspn_12() {
     );
     assert!(
         (Ptr::<i8>::from_string_literal(b"abc")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .take_while(|__c| Ptr::<i8>::from_string_literal(b"xyz")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
@@ -684,19 +653,17 @@ pub fn test_strspn_12() {
     );
     assert!(
         (Ptr::<i8>::from_string_literal(b"aaa")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .take_while(|__c| Ptr::<i8>::from_string_literal(b"a")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .any(|__r| __r == *__c))
             .count()
             == 3_usize)
     );
-    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello").cast_mut().decay();
-    let mut acc: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hel").cast_mut().decay();
+    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello").decay();
+    let mut acc: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hel").decay();
     assert!(
         (s.to_c_string_iterator()
             .take_while(|__c| acc.to_c_string_iterator().any(|__r| __r == *__c))
@@ -705,15 +672,12 @@ pub fn test_strspn_12() {
     );
 }
 pub fn test_strstr_13() {
-    let mut h: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world")
-        .cast_mut()
-        .decay();
+    let mut h: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world").decay();
     let mut r: Ptr<i8> = {
         let mut __p = (h).clone();
         loop {
             let mut __h = __p.to_c_string_iterator();
             if Ptr::<i8>::from_string_literal(b"world")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .all(|__c| __h.next() == Some(__c))
@@ -734,7 +698,6 @@ pub fn test_strstr_13() {
             loop {
                 let mut __h = __p.to_c_string_iterator();
                 if Ptr::<i8>::from_string_literal(b"xyz")
-                    .cast_mut()
                     .decay()
                     .to_c_string_iterator()
                     .all(|__c| __h.next() == Some(__c))
@@ -763,7 +726,6 @@ pub fn test_strstr_13() {
             loop {
                 let mut __h = __p.to_c_string_iterator();
                 if Ptr::<i8>::from_string_literal(b"ll")
-                    .cast_mut()
                     .decay()
                     .to_c_string_iterator()
                     .all(|__c| __h.next() == Some(__c))
@@ -779,12 +741,9 @@ pub fn test_strstr_13() {
     );
 }
 pub fn test_strpbrk_14() {
-    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world")
-        .cast_mut()
-        .decay();
+    let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"hello world").decay();
     let mut r: Ptr<i8> = match s.to_c_string_iterator().position(|__c| {
         Ptr::<i8>::from_string_literal(b"wo")
-            .cast_mut()
             .decay()
             .to_c_string_iterator()
             .any(|__r| __r == __c)
@@ -798,7 +757,6 @@ pub fn test_strpbrk_14() {
         (match s
             .to_c_string_iterator()
             .position(|__c| Ptr::<i8>::from_string_literal(b"xyz")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .any(|__r| __r == __c))
@@ -819,7 +777,6 @@ pub fn test_strpbrk_14() {
             let mut __tmp_5 = { buf.decay() };
             match __tmp_5.to_c_string_iterator().position(|__c| {
                 Ptr::<i8>::from_string_literal(b"b")
-                    .cast_mut()
                     .decay()
                     .to_c_string_iterator()
                     .any(|__r| __r == __c)
@@ -834,12 +791,10 @@ pub fn test_strcasecmp_15() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"HELLO")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
             let mut __it2 = Ptr::<i8>::from_string_literal(b"hello")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
@@ -858,12 +813,10 @@ pub fn test_strcasecmp_15() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abc")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abd")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
@@ -882,12 +835,10 @@ pub fn test_strcasecmp_15() {
     assert!(
         ({
             let mut __it1 = Ptr::<i8>::from_string_literal(b"abd")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
             let mut __it2 = Ptr::<i8>::from_string_literal(b"abc")
-                .cast_mut()
                 .decay()
                 .to_c_string_iterator()
                 .map(|__c| (__c as u8).to_ascii_lowercase());
@@ -903,8 +854,8 @@ pub fn test_strcasecmp_15() {
             }
         } > 0)
     );
-    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"FOO").cast_mut().decay();
-    let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"foo").cast_mut().decay();
+    let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"FOO").decay();
+    let mut q: Ptr<i8> = Ptr::<i8>::from_string_literal(b"foo").decay();
     assert!(
         ({
             let mut __it1 = p

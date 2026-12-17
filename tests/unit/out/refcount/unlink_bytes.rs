@@ -11,13 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut sibling: Ptr<i8> = Ptr::<i8>::from_string_literal(b"unlink-\xef\xbf\xbd.tmp")
-        .cast_mut()
-        .decay();
+    let mut sibling: Ptr<i8> = Ptr::<i8>::from_string_literal(b"unlink-\xef\xbf\xbd.tmp").decay();
     let mut fp: Ptr<CFile> = match CFile::open(
         &sibling.to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"wb")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
     ) {
@@ -27,7 +24,6 @@ fn main_0() -> i32 {
     assert!((!((fp).is_null())));
     assert!(
         (match Ptr::<i8>::from_string_literal(b"sentinel")
-            .cast_mut()
             .decay()
             .with_c_bytes(|__bytes| fp.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
@@ -45,7 +41,6 @@ fn main_0() -> i32 {
     libcc2rs::cpp2rust_errno().write(0);
     assert!(
         (match Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")
-            .cast_mut()
             .decay()
             .with_c_bytes(|__path| nix::unistd::unlink(__path))
         {
@@ -60,7 +55,6 @@ fn main_0() -> i32 {
     fp = match CFile::open(
         &sibling.to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"rb")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
     ) {
@@ -77,11 +71,9 @@ fn main_0() -> i32 {
     );
     fp = match CFile::open(
         &Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"wb")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
     ) {
@@ -101,7 +93,6 @@ fn main_0() -> i32 {
             (({
                 let mut __tmp_0 = { (st.as_pointer()) };
                 match Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")
-                    .cast_mut()
                     .decay()
                     .with_c_bytes(nix::sys::stat::stat)
                 {
@@ -119,10 +110,8 @@ fn main_0() -> i32 {
         );
         assert!(
             (match Ptr::<i8>::from_string_literal(b"unlink-\xff.tmp")
-                .cast_mut()
                 .decay()
                 .with_c_os_str(|__from| Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")
-                    .cast_mut()
                     .decay()
                     .with_c_os_str(|__to| ::std::fs::rename(__from, __to)))
             {
@@ -141,7 +130,6 @@ fn main_0() -> i32 {
                 None => nix::sys::stat::Mode::empty(),
             };
             match Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")
-                .cast_mut()
                 .decay()
                 .with_c_bytes(|__path| {
                     nix::fcntl::open(
@@ -160,7 +148,6 @@ fn main_0() -> i32 {
         assert!((fd >= 0));
         assert!((FdRegistry::close(fd) == 0));
         let mut path: Ptr<i8> = match Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")
-            .cast_mut()
             .decay()
             .with_c_os_str(|__path| ::std::fs::canonicalize(__path))
         {
@@ -203,7 +190,6 @@ fn main_0() -> i32 {
                 }
                 .to_c_string_iterator();
                 let mut __it2 = Ptr::<i8>::from_string_literal(b"/unlink-\xfe.tmp")
-                    .cast_mut()
                     .decay()
                     .to_c_string_iterator();
                 loop {
@@ -221,7 +207,6 @@ fn main_0() -> i32 {
         libcc2rs::c_free((path).to_any());
         assert!(
             (match Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")
-                .cast_mut()
                 .decay()
                 .with_c_bytes(|__path| nix::unistd::unlink(__path))
             {

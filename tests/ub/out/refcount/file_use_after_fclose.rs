@@ -13,11 +13,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut fp: Ptr<CFile> = match CFile::open(
         &Ptr::<i8>::from_string_literal(b"/tmp/cpp2rust_uafc_test.tmp")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
         &Ptr::<i8>::from_string_literal(b"wb")
-            .cast_mut()
             .decay()
             .to_c_u8_bytes(),
     ) {
