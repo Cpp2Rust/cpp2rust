@@ -2887,6 +2887,13 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
          clang::isa<clang::CXXConstructorDecl>(method);
 }
 
+bool TakesReferenceReceiver(const clang::CXXMethodDecl *method) {
+  return method->isImplicitObjectMemberFunction() && !method->isVirtual() &&
+         !method->getParent()->isLambda() &&
+         !clang::isa<clang::CXXConstructorDecl, clang::CXXDestructorDecl>(
+             method);
+}
+
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
   if (method->isDeleted() || method->isStatic() || method->isVirtual() ||
       clang::isa<clang::CXXConstructorDecl>(method)) {

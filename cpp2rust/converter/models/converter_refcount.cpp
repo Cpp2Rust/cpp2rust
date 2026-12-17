@@ -743,6 +743,9 @@ void ConverterRefCount::EmitByteSizeAttr(const clang::RecordDecl *decl) {
 
 std::string
 ConverterRefCount::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
+  if (TakesReferenceReceiver(decl)) {
+    return Converter::GetSelfMaybeWithMut(decl);
+  }
   if (GetRecordTrait(decl)) {
     return "this: Ptr<Self>";
   }
@@ -3535,7 +3538,7 @@ bool ConverterRefCount::ThisIsRustPtr() const {
 
 void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                                         const clang::CXXMethodDecl *method) {
-  if (!IsMethodOnPtr(method)) {
+  if (!TakesReferenceReceiver(method)) {
     Converter::SetUFCSReceiver(base, is_arrow, method);
     return;
   }
@@ -3598,7 +3601,7 @@ std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
 
 std::string
 ConverterRefCount::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("fn {}(this: Ptr<Self>, src: {}) -> Ptr<Self>",
+  return std::format("fn {}(this: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
                      trait.method, GetCopyOrMoveSourceType(trait));
 }
 
