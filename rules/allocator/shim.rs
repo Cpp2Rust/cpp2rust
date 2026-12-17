@@ -37,8 +37,8 @@ impl<T: 'static> Constructor<()> for CxxAllocator<T> {
     }
 }
 
-impl<T> Destructible for CxxAllocator<T> {
-    fn destroy(_: Ptr<Self>) {}
+impl<T: 'static> Destructible for CxxAllocator<T> {
+    fn destroy(_: LvalueRef<Self>) {}
 }
 
 impl<T: 'static> Constructor<(RvalueRef<Self>,)> for CxxAllocator<T> {
@@ -128,7 +128,7 @@ impl<T> ConstructorUnsafe<()> for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> DestructibleUnsafe for CxxAllocatorUnsafe<T> {
-    unsafe fn destroy(_: *mut Self) {}
+    unsafe fn destroy(_: LvalueRefUnsafe<Self>) {}
 }
 
 impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxAllocatorUnsafe<T> {

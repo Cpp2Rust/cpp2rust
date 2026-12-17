@@ -2888,10 +2888,11 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
 }
 
 bool TakesReferenceReceiver(const clang::CXXMethodDecl *method) {
-  return method->isImplicitObjectMemberFunction() && !method->isVirtual() &&
+  return method->isImplicitObjectMemberFunction() &&
+         (!method->isVirtual() ||
+          clang::isa<clang::CXXDestructorDecl>(method)) &&
          !method->getParent()->isLambda() &&
-         !clang::isa<clang::CXXConstructorDecl, clang::CXXDestructorDecl>(
-             method);
+         !clang::isa<clang::CXXConstructorDecl>(method);
 }
 
 bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {

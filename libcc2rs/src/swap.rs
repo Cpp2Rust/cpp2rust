@@ -174,7 +174,7 @@ where
     );
     T::move_assign(this, crate::RvalueRef::bind(other.as_pointer()));
     T::move_assign(other, crate::RvalueRef::bind(tmp.clone()));
-    T::destroy(tmp.clone());
+    T::destroy(crate::LvalueRef::bind(tmp.clone()));
 }
 
 /// # Safety
@@ -193,6 +193,6 @@ pub unsafe fn swap_by_move_unsafe<T>(
         );
         MoveAssignableUnsafe::move_assign(this, crate::RvalueRefUnsafe::bind(other.as_ptr()));
         MoveAssignableUnsafe::move_assign(other, crate::RvalueRefUnsafe::bind(tmp.as_mut_ptr()));
-        DestructibleUnsafe::destroy(tmp.as_mut_ptr());
+        T::destroy(crate::LvalueRefUnsafe::bind(tmp.as_mut_ptr()));
     }
 }

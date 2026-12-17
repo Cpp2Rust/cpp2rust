@@ -298,13 +298,13 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn destroy(_: *mut Self) {}
+                unsafe fn destroy(_: ::libcc2rs::LvalueRefUnsafe<Self>) {}
             }
         }
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(_: ::libcc2rs::Ptr<Self>) {}
+                fn destroy(_: ::libcc2rs::LvalueRef<Self>) {}
             }
         }
     };

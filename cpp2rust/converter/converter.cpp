@@ -894,8 +894,8 @@ bool Converter::TemporaryNeedsDestructor(clang::QualType type) const {
 }
 
 std::string Converter::StaticDestructorCall(std::string_view name) {
-  return std::format("Destructible::destroy("
-                     "std::cell::LazyCell::force_mut(&mut *&raw mut {}))",
+  return std::format("Destructible::destroy(BindTo::bind_lvalue("
+                     "std::cell::LazyCell::force_mut(&mut *&raw mut {})))",
                      name);
 }
 
@@ -910,7 +910,8 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
 
 std::string Converter::DestructorGuard(std::string_view name) {
   return std::format("std::mem::DropGuard::new(&raw mut {}, "
-                     "|__p| unsafe {{ Destructible::destroy(__p) }})",
+                     "|__p| unsafe {{ "
+                     "Destructible::destroy(BindTo::bind_lvalue(__p)) }})",
                      name);
 }
 
@@ -1233,7 +1234,9 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
     auto name = GetNamedDeclAsString(field);
-    out += std::format("Destructible::destroy(&raw mut (*this).{});\n", name);
+    out += std::format(
+        "Destructible::destroy(BindTo::bind_lvalue(&raw mut (*this).{}));\n",
+        name);
   }
   return out;
 }
@@ -4861,10 +4864,12 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     StrCat(
         std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
                     "::libc::c_void) / ::std::mem::size_of::<{0}>()).rev() {{ "
-                    "Destructible::destroy(__p.add(__i)); }}",
+                    "Destructible::destroy(BindTo::bind_lvalue(__p.add(__i))); "
+                    "}}",
                     record_name));
   } else {
-    StrCat("Destructible::destroy(__p)", token::kSemiColon);
+    StrCat("Destructible::destroy(BindTo::bind_lvalue(__p))",
+           token::kSemiColon);
   }
   EmitDeallocation(expr, "__p");
   return false;

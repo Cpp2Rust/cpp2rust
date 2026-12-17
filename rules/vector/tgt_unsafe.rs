@@ -382,7 +382,7 @@ unsafe fn f114<
 ) -> &'a mut T1 {
     let mut __init: T1 = init;
     let __elem = CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
-    Destructible::destroy(&raw mut __init);
+    Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
     &mut *__elem
 }
 
@@ -395,7 +395,7 @@ unsafe fn f122<
 ) {
     let mut __init: T1 = init;
     CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(&raw mut __init));
-    Destructible::destroy(&raw mut __init);
+    Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
 }
 
 unsafe fn f115<
@@ -728,5 +728,5 @@ unsafe fn f154<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    Destructible::destroy(a0.as_ptr())
+    Destructible::destroy(a0)
 }

@@ -531,15 +531,22 @@ macro_rules! impl_trivially_copyable_by_clone {
         {
         }
 
-        impl<$($param),*> $crate::Destructible for $ty {
-            fn destroy(_this: $crate::Ptr<Self>) {}
+        impl<$($param),*> $crate::Destructible for $ty
+        where
+            $ty: $crate::ByteRepr,
+        {
+            fn destroy(_this: $crate::LvalueRef<Self>) {}
         }
 
         impl<$($param),*> $crate::DestructibleUnsafe for $ty {
-            unsafe fn destroy(_this: *mut Self) {}
+            unsafe fn destroy(_this: $crate::LvalueRefUnsafe<Self>) {}
         }
 
-        impl<$($param),*> $crate::capture::TriviallyDestructible for $ty {}
+        impl<$($param),*> $crate::capture::TriviallyDestructible for $ty
+        where
+            $ty: $crate::ByteRepr,
+        {
+        }
 
         impl<$($param),*> $crate::capture::TriviallyDestructibleUnsafe for $ty {}
     )*};
@@ -897,15 +904,15 @@ where
 }
 
 // TODO: destroy the members; this destructor does nothing.
-impl<A, B> Destructible for (A, B) {
-    fn destroy(_this: Ptr<Self>) {}
+impl<A: ByteRepr, B: ByteRepr> Destructible for (A, B) {
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 impl<A: TriviallyDestructible, B: TriviallyDestructible> TriviallyDestructible for (A, B) {}
 
 // TODO: destroy the members; this destructor does nothing.
 impl<A, B> DestructibleUnsafe for (A, B) {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 impl<A: TriviallyDestructibleUnsafe, B: TriviallyDestructibleUnsafe> TriviallyDestructibleUnsafe

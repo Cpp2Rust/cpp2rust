@@ -335,7 +335,7 @@ where
     }
 
     fn destroy<C: Destructible + ByteRepr>(_: LvalueRef<Self>, p: Pointer<C>) {
-        C::destroy(p.as_pointer())
+        C::destroy(LvalueRef::bind(p.as_pointer()))
     }
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType {
@@ -473,7 +473,7 @@ where
         _: LvalueRefUnsafe<Self>,
         p: PointerUnsafe<C>,
     ) {
-        unsafe { C::destroy(p.as_ptr()) }
+        unsafe { C::destroy(LvalueRefUnsafe::bind(p.as_ptr())) }
     }
 
     unsafe fn max_size(a: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType {

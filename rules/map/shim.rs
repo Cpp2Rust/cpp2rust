@@ -701,31 +701,34 @@ crate::constructor::impl_move_by_take!(
 );
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<K, V> crate::Destructible for BTreeMap<K, V> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<K: 'static, V: 'static> crate::Destructible for BTreeMap<K, V> {
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K, V> crate::DestructibleUnsafe for BTreeMap<K, V> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<K, T> crate::Destructible for Map<K, T> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<K: 'static, T: 'static> crate::Destructible for Map<K, T> {
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K, T> crate::DestructibleUnsafe for Map<K, T> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<K, T> crate::Destructible for MapUnsafe<K, T> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<K, T> crate::Destructible for MapUnsafe<K, T>
+where
+    Self: ByteRepr,
+{
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K, T> crate::DestructibleUnsafe for MapUnsafe<K, T> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }

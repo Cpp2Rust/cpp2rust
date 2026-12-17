@@ -69,8 +69,8 @@ impl<T> Clone for CxxInitializerList<T> {
     }
 }
 
-impl<T> Destructible for CxxInitializerList<T> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<T: 'static> Destructible for CxxInitializerList<T> {
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 impl<T: 'static> Constructor<()> for CxxInitializerList<T> {
@@ -165,7 +165,7 @@ impl<T> Clone for CxxInitializerListUnsafe<T> {
 }
 
 impl<T> DestructibleUnsafe for CxxInitializerListUnsafe<T> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 impl<T> ConstructorUnsafe<()> for CxxInitializerListUnsafe<T> {

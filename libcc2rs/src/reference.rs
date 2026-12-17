@@ -110,7 +110,7 @@ macro_rules! reference {
         where
             T::Object: ByteRepr,
         {
-            fn destroy(_this: Ptr<Self>) {}
+            fn destroy(_this: LvalueRef<Self>) {}
         }
 
         impl<T: Cv + 'static> TriviallyDestructible for $name<T> where T::Object: ByteRepr {}
@@ -384,7 +384,7 @@ macro_rules! reference_unsafe {
         }
 
         impl<T> DestructibleUnsafe for $name<T> {
-            unsafe fn destroy(_this: *mut Self) {}
+            unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
         }
 
         impl<T> TriviallyDestructibleUnsafe for $name<T> {}

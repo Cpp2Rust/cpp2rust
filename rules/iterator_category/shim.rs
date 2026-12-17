@@ -375,8 +375,8 @@ macro_rules! iterator_copy_move {
             }
         }
 
-        impl<T> Destructible for $ty {
-            fn destroy(_this: Ptr<Self>) {}
+        impl<T: 'static> Destructible for $ty {
+            fn destroy(_this: LvalueRef<Self>) {}
         }
     };
 }
@@ -426,7 +426,7 @@ macro_rules! iterator_copy_move_unsafe {
         }
 
         impl<T> DestructibleUnsafe for $ty {
-            unsafe fn destroy(_this: *mut Self) {}
+            unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
         }
     };
 }

@@ -722,5 +722,5 @@ fn f154<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    Destructible::destroy(a0.as_pointer())
+    Destructible::destroy(a0)
 }

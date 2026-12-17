@@ -549,12 +549,13 @@ impl<
     A: AllocatorTraits<ValueType = T, SizeType = usize> + Destructible,
 > Destructible for CxxVector<T, A>
 {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (start, len, cap) = Self::take(LvalueRef::bind(this.clone()));
         destroy_range(alloc.clone(), start.clone(), len);
         deallocate_with(alloc.clone(), start, cap);
-        <A as Destructible>::destroy(alloc);
+        <A as Destructible>::destroy(LvalueRef::bind(alloc));
     }
 }
 
@@ -1821,13 +1822,14 @@ impl<
     A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + DestructibleUnsafe,
 > DestructibleUnsafe for CxxVectorUnsafe<T, A>
 {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRefUnsafe<Self>) {
+        let this = this.as_ptr();
         unsafe {
             let alloc = &raw mut (*this).alloc;
             let (start, len, cap) = Self::take(LvalueRefUnsafe::bind(this));
             destroy_range_unsafe(alloc, start, len);
             deallocate_with_unsafe(alloc, start, cap);
-            <A as DestructibleUnsafe>::destroy(alloc);
+            <A as DestructibleUnsafe>::destroy(LvalueRefUnsafe::bind(alloc));
         }
     }
 }
@@ -3029,13 +3031,13 @@ impl<T: 'static> FnPtrArg for Vec<T> {
 crate::constructor::impl_move_by_take!(<T> Vec<T>);
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<T> crate::Destructible for Vec<T> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<T: ByteRepr> crate::Destructible for Vec<T> {
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<T> crate::DestructibleUnsafe for Vec<T> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 // A vector is copied by copying its elements, each with its copy constructor.

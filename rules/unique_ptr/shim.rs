@@ -33,13 +33,16 @@ impl<T> crate::IsCopyConstructible for Option<Box<[T]>> {
 }
 
 // TODO: destroy the owned object; this destructor does nothing.
-impl<T> crate::Destructible for Option<Value<T>> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<T> crate::Destructible for Option<Value<T>>
+where
+    Self: ByteRepr,
+{
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the owned object; this destructor does nothing.
 impl<T: ?Sized> crate::DestructibleUnsafe for Option<Box<T>> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 impl<T> Constructor<(RvalueRef<Self>,)> for Option<Value<T>>

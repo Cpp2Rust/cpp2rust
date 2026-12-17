@@ -181,8 +181,8 @@ inline constexpr RecordTrait kSwappable{
 inline constexpr RecordTrait kDestructible{
     "destroy",
     "Destructible",
-    {"fn destroy(this: Ptr<Self>)", "this.clone()"},
-    {"unsafe fn destroy(this: *mut Self)", "this"}};
+    {"fn destroy(this: LvalueRef<Self>)", "this.clone()"},
+    {"unsafe fn destroy(this: LvalueRef<Self>)", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr, "TriviallyDefaultConstructible"};
 inline constexpr RecordTrait kTriviallyDestructible{nullptr,
