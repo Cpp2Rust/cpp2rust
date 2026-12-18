@@ -99,33 +99,31 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                         ))
                     )
                 };
+                let mut pos: u32 = 0_u32;
+                {
+                    object!(j, (RandomAccessIterator<u32>), |j| (j)
+                        .write(CxxVector::begin((&mut items).bind_lvalue())));
+                    'loop_: while NotEqualComparable::is_not_equal(
+                        (&mut j).bind_lvalue_const(),
+                        (&mut it).bind_lvalue_const(),
+                    ) {
+                        'for_body: {
+                            pos.prefix_inc();
+                        }
+                        PrefixIncrement::prefix_increment((&mut j).bind_lvalue()).as_ptr();
+                    }
+                }
+                (*code.offset((i) as isize)) = pos;
                 {
                     temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    (*code.offset((i) as isize)) = (({
-                        let mut __v: i64 = ZeroInitialization::zero_init();
-                        Subtraction::subtraction(
-                            (&raw mut __v),
-                            (&mut it).bind_lvalue_const(),
-                            (temporary!(
-                                __tmp_3,
-                                (&raw mut __tmp_3)
-                                    .write(CxxVector::begin((&mut items).bind_lvalue()))
-                            ))
-                            .bind_lvalue_const(),
-                        );
-                        __v
-                    }) as u32)
-                };
-                {
-                    temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
                     {
                         let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
                         (&raw mut __v).write(CxxVector::erase(
                             (&mut items).bind_lvalue(),
                             (temporary!(
-                                __tmp_4,
+                                __tmp_3,
                                 CopyConstructible::copy_constructor(
-                                    (&raw mut __tmp_4),
+                                    (&raw mut __tmp_3),
                                     (&mut it).bind_lvalue_const()
                                 )
                             ))
@@ -144,12 +142,12 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
         object!(it, (RandomAccessIterator<i32>), |it| (it)
             .write(CxxVector::begin((v).bind_lvalue())));
         'loop_: while {
-            temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             NotEqualComparable::is_not_equal(
                 (&mut it).bind_lvalue_const(),
                 (temporary!(
-                    __tmp_5,
-                    (&raw mut __tmp_5).write(CxxVector::end((v).bind_lvalue()))
+                    __tmp_4,
+                    (&raw mut __tmp_4).write(CxxVector::end((v).bind_lvalue()))
                 ))
                 .bind_lvalue_const(),
             )

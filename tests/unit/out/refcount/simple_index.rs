@@ -39,9 +39,8 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
         (0_usize)
     )));
-    object!(copy, (Ptr<bool>), |copy| (copy.clone())
-        .write(({ (*r.borrow()).clone() })));
-    assert!(({ (*copy.borrow()).read() }));
+    let mut copy: bool = (*r.borrow()).read();
+    assert!((copy));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}
