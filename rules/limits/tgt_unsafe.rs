@@ -1,30 +1,12 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-pub trait HasMinMax {
-    const MIN: Self;
-    const MAX: Self;
+use libcc2rs::unsafe_model::*;
+
+unsafe fn f1<T1: NumericLimits>(ret: *mut T1) {
+    ret.write(NumericLimits::max())
 }
 
-macro_rules! impl_hasminmax {
-    ($($t:ty),* $(,)?) => {
-        $(
-            impl HasMinMax for $t {
-                const MIN: Self = <$t>::MIN;
-                const MAX: Self = <$t>::MAX;
-            }
-        )*
-    };
-}
-
-impl_hasminmax!(
-    u8, i8, u16, i16, u32, i32, u64, i64, u128, i128, usize, isize
-);
-
-fn f1<T1: HasMinMax>() -> T1 {
-    <T1>::MAX
-}
-
-fn f2<T1: HasMinMax>() -> T1 {
-    <T1>::MIN
+unsafe fn f2<T1: NumericLimits>(ret: *mut T1) {
+    ret.write(NumericLimits::min())
 }

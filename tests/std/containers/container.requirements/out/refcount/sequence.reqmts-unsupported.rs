@@ -7,13 +7,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
-        Rc::new(RefCell::new((2))),
-    )));
-    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    object!(
+        source,
+        ((Value<Option<Value<i32>>>, Value<i32>)),
+        |source| (source.clone()).write((
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Option<Value<i32>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    (__v.as_pointer()).write((Ptr::alloc(1)).to_owned_opt());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })
+            )),
+            Rc::new(RefCell::new((2)))
+        ))
+    );
     object!(
         pairs,
         (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),
@@ -60,13 +68,21 @@ pub fn test_0() {
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
 pub fn test_1() {
-    let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
-        Rc::new(RefCell::new((2))),
-    )));
-    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    object!(
+        source,
+        ((Value<Option<Value<i32>>>, Value<i32>)),
+        |source| (source.clone()).write((
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Option<Value<i32>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    (__v.as_pointer()).write((Ptr::alloc(1)).to_owned_opt());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })
+            )),
+            Rc::new(RefCell::new((2)))
+        ))
+    );
     object!(
         pairs,
         (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),

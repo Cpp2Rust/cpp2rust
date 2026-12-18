@@ -13,11 +13,9 @@ pub unsafe fn matalloc_0(
     mut p: i32,
     mut e: i32,
 ) {
-    let mut m: Option<Box<[Option<Box<[i32]>>]>> =
-        Some((0..(n as usize)).map(|_| None).collect::<Box<[_]>>());
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(m, (Option<Box<[Option<Box<[i32]>>]>>), |m| (m).write(Some(
+        (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
+    )));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (n)) {
@@ -31,7 +29,10 @@ pub unsafe fn matalloc_0(
                             })
                             .add((i as usize)) as *mut Option<Box<[i32]>>),
                         (temporary!(
-                            __tmp_2 = Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
+                            __tmp_2,
+                            (&raw mut __tmp_2).write(Some(
+                                (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+                            ))
                         ) as *mut Option<Box<[i32]>>),
                     ) {
                         (__tmp_0, __tmp_1) => {
@@ -60,7 +61,7 @@ pub unsafe fn matalloc_0(
             i.prefix_inc();
         }
     }
-    __return.write((m).take());
+    (__return).write((m).take());
     return;
 }
 pub unsafe fn matmul_1(
@@ -131,7 +132,7 @@ pub unsafe fn matmul_1(
             i.prefix_inc();
         }
     }
-    __return.write((m3).take());
+    (__return).write((m3).take());
     return;
 }
 pub fn main() {
@@ -153,10 +154,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
         temporary!(__tmp_4: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_3 = (m1).take());
+            temporary!(__tmp_3, (&raw mut __tmp_3).write((m1).take()));
             let _n1: i32 = n;
             let _p1: i32 = p;
-            temporary!(__tmp_4 = (m2).take());
+            temporary!(__tmp_4, (&raw mut __tmp_4).write((m2).take()));
             let _n2: i32 = p;
             let _p2: i32 = n;
             matmul_1(

@@ -40,15 +40,19 @@ const _: () = assert!(true, "std::constructible_from<Meters, int>");
 const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
 const _: () = assert!(!(false), "!std::constructible_from<Meters, const Ratio &>");
 pub fn test_0() {
-    let source: Value<(Value<i32>, Value<p1_constructible_from_Ratio>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((2))),
-        Rc::new(RefCell::new(
-            (p1_constructible_from_Ratio {
-                numerator: 9,
-                denominator: 3,
-            }),
-        )),
-    )));
+    object!(
+        source,
+        ((Value<i32>, Value<p1_constructible_from_Ratio>)),
+        |source| (source.clone()).write((
+            Rc::new(RefCell::new((2))),
+            Rc::new(RefCell::new(
+                (p1_constructible_from_Ratio {
+                    numerator: 9,
+                    denominator: 3,
+                })
+            ))
+        ))
+    );
     object!(
         converted,
         ((Value<p1_constructible_from_Meters>, Value<i32>)),

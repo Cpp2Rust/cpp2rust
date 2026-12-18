@@ -118,7 +118,8 @@ pub fn test_1() {
         |converted| {
             temporary!(__tmp_1: Value<(Value<i32>, Value<p1_convertible_to_Ratio>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
-                __tmp_1 = Rc::new(RefCell::new((
+                __tmp_1,
+                (__tmp_1.as_pointer()).write((
                     Rc::new(RefCell::new((3))),
                     Rc::new(RefCell::new(
                         (p1_convertible_to_Ratio {
@@ -126,7 +127,7 @@ pub fn test_1() {
                             denominator: 5,
                         })
                     ))
-                )))
+                ))
             ),)
             {
                 (__tmp_0,) => {
@@ -162,9 +163,11 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new((
+    object!(source, ((Value<i32>, Value<i16>)), |source| (source
+        .clone())
+    .write((
         Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((2 as i16))),
+        Rc::new(RefCell::new((2 as i16)))
     )));
     object!(converted, ((Value<i64>, Value<i32>)), |converted| {
         {
@@ -193,10 +196,8 @@ pub fn test_2() {
     object!(flags, ((Value<bool>, Value<f64>)), |flags| {
         temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
-            __tmp_3 = Rc::new(RefCell::new((
-                Rc::new(RefCell::new((3))),
-                Rc::new(RefCell::new((4)))
-            )))
+            __tmp_3,
+            (__tmp_3.as_pointer()).write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4)))))
         ),)
         {
             (__tmp_2,) => {

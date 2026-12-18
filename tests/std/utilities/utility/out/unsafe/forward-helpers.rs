@@ -116,17 +116,16 @@ pub unsafe fn test_4() {
     object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
         DefaultConstructible::default_constructor((strings))
     });
-    let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"text".as_ptr()),
-        (0..)
-            .take_while(|&i| *(c"text".as_ptr()).add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_text = std::mem::DropGuard::new(&raw mut text, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(text, (Vec<libc::c_char>), |text| (text).write(
+        std::slice::from_raw_parts(
+            (c"text".as_ptr()),
+            (0..)
+                .take_while(|&i| *(c"text".as_ptr()).add(i) != 0)
+                .count()
+                + 1
+        )
+        .to_vec(),
+    ));
     CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
         ((*CxxVector::element((&mut strings).bind_lvalue(), (0_usize))) == {

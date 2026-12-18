@@ -2287,8 +2287,7 @@ void Converter::ConvertVAArgCall(clang::CallExpr *expr) {
 }
 
 bool Converter::VisitCallExpr(clang::CallExpr *expr) {
-  if ((IsReturnSlotCall(expr) || IsSlotRuleCall(expr)) &&
-      ConvertInBlockStorage(expr)) {
+  if (BuildsInStorage(expr) && ConvertInBlockStorage(expr)) {
     return false;
   }
   if (ConvertSpecialCall(expr)) {
@@ -2677,7 +2676,7 @@ void Converter::EmitArgList(const CallInfo &info) {
     StrCat(receiver, token::kComma);
   }
 
-  if (IsReturnSlotCall(info.expr)) {
+  if (BuildsInStorage(info.expr)) {
     assert(in_place_.expr == info.expr);
     StrCat(in_place_.receiver, token::kComma);
   }
@@ -3805,6 +3804,7 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
   // The value is assigned, so it needs no parentheses unless it is cast.
   bool is_bool = lhs->getType()->isBooleanType();
   Buffer buf(*this);
+  PushExprKind push(*this, ExprKind::RValue);
   {
     PushParen outer(*this, cast || is_bool);
     {
@@ -5134,6 +5134,12 @@ bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
   if (in_place_.expr == producer) {
     return false;
   }
+  if (auto type = producer->getType(); type->isScalarType()) {
+    auto temporary = CreateTemporary(producer, type).Expression();
+    StrCat(isVoid() ? temporary : DerefPtrExpr(temporary, type));
+    MarkFresh();
+    return true;
+  }
   PushBrace block(*this);
   StrCat(CreatePlacementStorage(producer->getType()));
   ConvertIntoStorage(producer, GetPlacementReceiver());
@@ -5256,13 +5262,21 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
-  if (RuleRegistry::ReturnsInSlot(ctx_, expr) && ConvertInBlockStorage(expr)) {
+  bool return_slot = !IsUserDefinedDecl(expr->getConstructor()->getParent()) &&
+                     UsesReturnSlot(expr->getType());
+  if (return_slot && ConvertInBlockStorage(expr)) {
+    return false;
+  }
+
+  if (expr->getType()->isArrayType() && BuildsInStorage(expr)) {
+    ConvertArrayConstruct(expr);
+    MarkFresh();
     return false;
   }
 
   auto *ctor = expr->getConstructor();
-  bool trivial_move = ctor->isMoveConstructor() && ctor->isTrivial() &&
-                      !RuleRegistry::ReturnsInSlot(ctx_, expr);
+  bool trivial_move =
+      ctor->isMoveConstructor() && ctor->isTrivial() && !return_slot;
   if (auto str = trivial_move ? std::string()
                               : GetMappedAsString(expr, expr->getArgs(),
                                                   expr->getNumArgs());
@@ -5272,6 +5286,10 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
       MarkFresh();
     }
     return false;
+  }
+  if (return_slot) {
+    expr->dump();
+    llvm::report_fatal_error("no rule for the constructor of a library class");
   }
 
   if (IsLambdaCopyOrMoveConstructor(ctor)) {
@@ -7324,6 +7342,9 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   if (borrows_ && tgt_ir->return_type.is_pointer() &&
       llvm::none_of(all_args,
                     [&](clang::Expr *arg) { return CreatesTemporary(arg); })) {
+    if (IsPassThroughRule(expr)) {
+      result = MakeFresh(std::move(result));
+    }
     result = std::format("({{ {} }})", result);
     borrows_ = false;
   }

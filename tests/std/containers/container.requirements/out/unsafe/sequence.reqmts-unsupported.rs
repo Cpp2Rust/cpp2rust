@@ -8,13 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let mut source: (Option<Box<i32>>, i32) = (
-        (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)))),
-        (2),
-    );
-    let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(source, ((Option<Box<i32>>, i32)), |source| (source).write(
+        (
+            ({
+                let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))));
+                __v
+            }),
+            (2)
+        )
+    ));
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
@@ -52,13 +55,16 @@ pub unsafe fn test_0() {
     assert!((((source).1) == (2)));
 }
 pub unsafe fn test_1() {
-    let mut source: (Option<Box<i32>>, i32) = (
-        (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)))),
-        (2),
-    );
-    let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(source, ((Option<Box<i32>>, i32)), |source| (source).write(
+        (
+            ({
+                let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))));
+                __v
+            }),
+            (2)
+        )
+    ));
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });

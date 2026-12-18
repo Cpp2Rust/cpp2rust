@@ -14,17 +14,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut x: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"hello".as_ptr()),
-        (0..)
-            .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(x, (Vec<libc::c_char>), |x| (x).write(
+        std::slice::from_raw_parts(
+            (c"hello".as_ptr()),
+            (0..)
+                .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
+                .count()
+                + 1
+        )
+        .to_vec(),
+    ));
     {
         object!(__begin1, (RandomAccessIterator<libc::c_char>), |__begin1| {
             (__begin1).write(RandomAccessIterator::Vec((x).as_mut_ptr()))

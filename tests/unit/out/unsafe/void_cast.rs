@@ -110,11 +110,8 @@ unsafe fn main_0() -> i32 {
     object!(nt, NonTrivial::constructor_1());
     unused_ref_param_1(LvalueRef::bind(&nt));
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
-    let mut g: NonCopyable = NonCopyable {
-        value: Some(Box::new(9)),
-    };
-    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    object!(g, (NonCopyable), |g| {
+        (&raw mut (*g).value).write(Some(Box::new(9)));
     });
     ();
     unused_noncopyable_param_5(LvalueRef::bind(&g));

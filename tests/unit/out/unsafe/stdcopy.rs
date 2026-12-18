@@ -81,59 +81,57 @@ unsafe fn main_0() -> i32 {
     let mut input: [i32; 3] = [1, 2, 3];
     let mut output: [i32; 3] = [0_i32; 3];
     {
-        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
-        {
-            let mut __v: *mut i32 = ZeroInitialization::zero_init();
-            {
-                let __first = (temporary!(__tmp_0 = input.as_mut_ptr()))
-                    .bind_parameter_object()
-                    .as_ptr();
-                let __last = (temporary!(__tmp_1 = input.as_mut_ptr().offset((3) as isize)))
-                    .bind_parameter_object()
-                    .as_ptr();
-                let __out = (temporary!(__tmp_2 = output.as_mut_ptr()))
-                    .bind_parameter_object()
-                    .as_ptr();
-                while NotEqualComparable::is_not_equal(
-                    __first.bind_lvalue_const(),
-                    __last.bind_lvalue_const(),
-                ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = (*__arg0);
-                    };
-                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
-                }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
-            };
-        }
+        temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0, {
+            let __first = (temporary!(__tmp_1 = input.as_mut_ptr()))
+                .bind_parameter_object()
+                .as_ptr();
+            let __last = (temporary!(__tmp_2 = input.as_mut_ptr().offset((3) as isize)))
+                .bind_parameter_object()
+                .as_ptr();
+            let __out = (temporary!(__tmp_3 = output.as_mut_ptr()))
+                .bind_parameter_object()
+                .as_ptr();
+            while NotEqualComparable::is_not_equal(
+                __first.bind_lvalue_const(),
+                __last.bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
+                    (*__lhs) = (*__arg0);
+                };
+                PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.bind_lvalue());
+            }
+            MoveConstructible::move_constructor((&raw mut __tmp_0), __out.bind_rvalue());
+        })
     };
     object!(widened, (CxxVector<i64>), |widened| {
         Constructor::constructor((widened), ((3_usize), (&mut (0_i64)).bind_lvalue_const()))
     });
     {
-        temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_4: *mut i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
             {
-                let __first = (temporary!(__tmp_3 = input.as_mut_ptr()))
+                let __first = (temporary!(__tmp_4 = input.as_mut_ptr()))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_4 = input.as_mut_ptr().offset((3) as isize)))
+                let __last = (temporary!(__tmp_5 = input.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
                 let __out = (temporary!(
-                    __tmp_5,
-                    (&raw mut __tmp_5).write(CxxVector::begin((&mut widened).bind_lvalue()))
+                    __tmp_6,
+                    (&raw mut __tmp_6).write(CxxVector::begin((&mut widened).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -161,32 +159,32 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut widened).bind_lvalue(), (2_usize))) == (3_i64)))
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
-        temporary!(__tmp_6: Degrees = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: Degrees = ZeroInitialization::zero_init());
         Constructor::constructor(
             (constructed),
             (
                 (3_usize),
-                (temporary!(__tmp_6, Degrees::constructor_1(&raw mut __tmp_6, 0)))
+                (temporary!(__tmp_7, Degrees::constructor_1(&raw mut __tmp_7, 0)))
                     .bind_lvalue_const(),
             ),
         )
     });
     {
-        temporary!(__tmp_7: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_8: *mut i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: RandomAccessIterator<Degrees> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<Degrees> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<Degrees> = ZeroInitialization::zero_init();
             {
-                let __first = (temporary!(__tmp_7 = input.as_mut_ptr()))
+                let __first = (temporary!(__tmp_8 = input.as_mut_ptr()))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_8 = input.as_mut_ptr().offset((3) as isize)))
+                let __last = (temporary!(__tmp_9 = input.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
                 let __out = (temporary!(
-                    __tmp_9,
-                    (&raw mut __tmp_9).write(CxxVector::begin((&mut constructed).bind_lvalue()))
+                    __tmp_10,
+                    (&raw mut __tmp_10).write(CxxVector::begin((&mut constructed).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -222,21 +220,21 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor((floating), ((2_usize), (&mut (0_f64)).bind_lvalue_const()))
     });
     {
-        temporary!(__tmp_10: *mut i64 = ZeroInitialization::zero_init());
         temporary!(__tmp_11: *mut i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: RandomAccessIterator<f64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: *mut i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: RandomAccessIterator<f64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<f64> = ZeroInitialization::zero_init();
             {
-                let __first = (temporary!(__tmp_10 = wide.as_mut_ptr()))
+                let __first = (temporary!(__tmp_11 = wide.as_mut_ptr()))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_11 = wide.as_mut_ptr().offset((2) as isize)))
+                let __last = (temporary!(__tmp_12 = wide.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
                 let __out = (temporary!(
-                    __tmp_12,
-                    (&raw mut __tmp_12).write(CxxVector::begin((&mut floating).bind_lvalue()))
+                    __tmp_13,
+                    (&raw mut __tmp_13).write(CxxVector::begin((&mut floating).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -265,21 +263,21 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor((tallies), ((2_usize),))
     });
     {
-        temporary!(__tmp_13: *mut Counter = ZeroInitialization::zero_init());
         temporary!(__tmp_14: *mut Counter = ZeroInitialization::zero_init());
-        temporary!(__tmp_15: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: *mut Counter = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<Tally> = ZeroInitialization::zero_init();
             {
-                let __first = (temporary!(__tmp_13 = counters.as_mut_ptr()))
+                let __first = (temporary!(__tmp_14 = counters.as_mut_ptr()))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_14 = counters.as_mut_ptr().offset((2) as isize)))
+                let __last = (temporary!(__tmp_15 = counters.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
                 let __out = (temporary!(
-                    __tmp_15,
-                    (&raw mut __tmp_15).write(CxxVector::begin((&mut tallies).bind_lvalue()))
+                    __tmp_16,
+                    (&raw mut __tmp_16).write(CxxVector::begin((&mut tallies).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -312,21 +310,21 @@ unsafe fn main_0() -> i32 {
     );
     let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
     {
-        temporary!(__tmp_16: *const Counter = ZeroInitialization::zero_init());
         temporary!(__tmp_17: *const Counter = ZeroInitialization::zero_init());
-        temporary!(__tmp_18: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: *const Counter = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: RandomAccessIterator<Tally> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<Tally> = ZeroInitialization::zero_init();
             {
-                let __first = (temporary!(__tmp_16 = const_counters))
+                let __first = (temporary!(__tmp_17 = const_counters))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_17 = const_counters.offset((2) as isize)))
+                let __last = (temporary!(__tmp_18 = const_counters.offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
                 let __out = (temporary!(
-                    __tmp_18,
-                    (&raw mut __tmp_18).write(CxxVector::begin((&mut tallies).bind_lvalue()))
+                    __tmp_19,
+                    (&raw mut __tmp_19).write(CxxVector::begin((&mut tallies).bind_lvalue()))
                 ))
                 .bind_parameter_object()
                 .as_ptr();

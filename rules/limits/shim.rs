@@ -25,3 +25,19 @@ macro_rules! impl_numeric_limits {
 impl_numeric_limits!(
     u8, i8, u16, i16, u32, i32, u64, i64, u128, i128, usize, isize
 );
+
+macro_rules! impl_numeric_limits_float {
+    ($($ty:ty),* $(,)?) => {$(
+        impl NumericLimits for $ty {
+            fn min() -> Self {
+                <$ty>::MIN_POSITIVE
+            }
+
+            fn max() -> Self {
+                <$ty>::MAX
+            }
+        }
+    )*};
+}
+
+impl_numeric_limits_float!(f32, f64);

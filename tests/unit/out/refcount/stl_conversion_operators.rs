@@ -15,19 +15,16 @@ fn main_0() -> i32 {
     let d: Value<u32> = Rc::new(RefCell::new((n)));
     assert!((({ (*d.borrow()) }) == 17_u32));
     let mut name: Ptr<i8> = Ptr::<i8>::from_string_literal(b"dir/file.txt");
-    let p: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(p, (Vec<i8>), |p| {
         let mut __v = Vec::new();
         (name).with_c_str(|__s| __v.extend_from_slice(__s));
         __v.push(0);
-        __v
-    }));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (p.clone()).write(__v)
     });
-    let s: Value<Vec<i8>> = Rc::new(RefCell::new((*p.borrow()).clone()));
-    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    object!(s, (Vec<i8>), |s| CopyConstructible::copy_constructor(
+        (s.clone()),
+        (p.as_pointer()).bind_lvalue_const()
+    ));
     assert!(({ (((*s.borrow()).len() - 1) == 12_usize) }));
     assert!(
         ({

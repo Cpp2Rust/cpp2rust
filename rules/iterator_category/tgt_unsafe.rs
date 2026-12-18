@@ -62,8 +62,8 @@ unsafe fn f7<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<T1>) {
     PostfixIncrement::postfix_increment(ret, a0)
 }
 
-unsafe fn f8<T1: CppInputIterator<T2>, T2>(a0: LvalueRef<Const<T1>>) -> *mut T2 {
-    Indirection::indirection(a0).as_ptr()
+unsafe fn f8<T1: CppInputIterator<T2>, T2>(ret: *mut *mut T2, a0: LvalueRef<Const<T1>>) {
+    ret.write(Indirection::indirection(a0).as_ptr())
 }
 
 unsafe fn f9<T1: CppInputIterator<T2>, T2>(
@@ -178,8 +178,20 @@ unsafe fn f27<
     T2: CppInputIterator<T3>,
     T3,
 >(
+    ret: *mut bool,
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T2>>,
-) -> bool {
-    Cpp17EqualityComparable::is_equal(a0, a1)
+) {
+    ret.write(Cpp17EqualityComparable::is_equal(a0, a1))
+}
+
+unsafe fn f28<T1: CppIterator<T2>, T2>(ret: *mut *mut T2, a0: LvalueRef<Const<T1>>) {
+    ret.write(Indirection::indirection(a0).as_ptr())
+}
+
+unsafe fn f29<T1: CppIterator<T2>, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<T1>>) {
+    CopyConstructible::copy_constructor(
+        ret,
+        Indirection::indirection(a0).as_ptr().bind_lvalue_const(),
+    )
 }

@@ -255,10 +255,7 @@ unsafe fn main_0() -> i32 {
         ((((*CxxVector::element((&mut v5).bind_lvalue(), (0_usize))) as i32) == (10))
             && (((*CxxVector::element((&mut v5).bind_lvalue(), (4_usize))) as i32) == (50)))
     );
-    let mut m: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(m, (Map<i32, (i32, i32)>), |m| (m).write(Map::new()));
     (*(m).subscript_move((&mut (1)), || 0_i32)) = 10;
     (*(m).subscript_move((&mut (2)), || 0_i32)) = 20;
     (*(m).subscript_move((&mut (3)), || 0_i32)) = 30;

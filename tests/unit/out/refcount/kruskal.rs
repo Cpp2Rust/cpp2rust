@@ -222,8 +222,8 @@ impl DisjointSet {
         }
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, rank).write(None);
-        field!(this, parent).write(None);
+        (field_ptr!(this, rank)).write(None);
+        (field_ptr!(this, parent)).write(None);
         field!(this, n).write(0_i32);
     }
 }
@@ -245,7 +245,7 @@ pub struct Graph {
 }
 impl Graph {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, edges).write(None);
+        (field_ptr!(this, edges)).write(None);
         field!(this, V).write(0_i32);
         field!(this, E).write(0_i32);
     }
@@ -259,21 +259,18 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
             (graph.with(|__s| __s.E) - 1),
         )
     });
-    let set: Value<DisjointSet> = Rc::new(RefCell::new(DisjointSet {
-        rank: Some(Rc::new(RefCell::new(
+    object!(set, (DisjointSet), |set| {
+        (field_ptr!(set.clone(), rank)).write(Some(Rc::new(RefCell::new(
             (0..(graph.with(|__s| __s.V) as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        ))),
-        parent: Some(Rc::new(RefCell::new(
+        ))));
+        (field_ptr!(set.clone(), parent)).write(Some(Rc::new(RefCell::new(
             (0..(graph.with(|__s| __s.V) as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        ))),
-        n: graph.with(|__s| __s.V),
-    }));
-    let _dtor_set = std::mem::DropGuard::new(set.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        ))));
+        (field_ptr!(set.clone(), n)).write(graph.with(|__s| __s.V));
     });
     ({ DisjointSet::makeSet(LvalueRef::bind(set.as_pointer())) });
     let mut total_weight: f64 = 0_f64;
@@ -312,17 +309,14 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut V: i32 = 4;
     let mut E: i32 = 5;
-    let graph: Value<Graph> = Rc::new(RefCell::new(Graph {
-        edges: Some(Rc::new(RefCell::new(
+    object!(graph, (Graph), |graph| {
+        (field_ptr!(graph.clone(), edges)).write(Some(Rc::new(RefCell::new(
             (0..(E as usize))
                 .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
-        ))),
-        V: V,
-        E: E,
-    }));
-    let _dtor_graph = std::mem::DropGuard::new(graph.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        ))));
+        (field_ptr!(graph.clone(), V)).write(V);
+        (field_ptr!(graph.clone(), E)).write(E);
     });
     ({ (*graph.borrow()).edges.clone() })
         .decay()

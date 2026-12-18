@@ -117,13 +117,10 @@ pub fn test_4() {
     object!(strings, (CxxVector<Vec<i8>>), |strings| {
         DefaultConstructible::default_constructor((strings.clone()))
     });
-    let text: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(text, (Vec<i8>), |text| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"text")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_text = std::mem::DropGuard::new(text.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (text.clone()).write(__bytes)
     });
     CxxVector::push_back_rvalue(
         (strings.as_pointer()).bind_lvalue(),

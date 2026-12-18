@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+#include <cstddef>
 #include <iterator>
 #include <map>
 #include <type_traits>
@@ -23,8 +24,7 @@ template <typename T1, typename T2> T2 &f1(std::map<T1, T2> &o, const T1 &key) {
 }
 
 template <typename T1, typename T2, typename T3, typename T4>
-typename std::map<T1, T2, T3, T4>::size_type
-f2(const std::map<T1, T2, T3, T4> &a0) {
+std::size_t f2(const std::map<T1, T2, T3, T4> &a0) {
   return a0.size();
 }
 

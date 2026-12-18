@@ -68,9 +68,13 @@ thread_local!(
 thread_local!(
     pub static str_9: Value<Vec<i8>> = {
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
-            let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
-            __bytes.push(0);
-            __bytes
+            let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            {
+                let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
+                __bytes.push(0);
+                (__v.as_pointer()).write(__bytes)
+            };
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(

@@ -30,7 +30,7 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, inner).write(None);
+        (field_ptr!(this, inner)).write(None);
     }
 }
 pub fn main() {
@@ -38,13 +38,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Option<Value<Outer>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Outer {
-            inner: Some(Rc::new(RefCell::new(Inner { x: 10, y: 20 }))),
-        })))));
-    let _dtor_o = std::mem::DropGuard::new(o.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    object!(o, (Option<Value<Outer>>), |o| (o.clone()).write(Some(
+        Rc::new(RefCell::new({
+            let __v: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            {
+                (field_ptr!(__v.as_pointer(), inner))
+                    .write(Some(Rc::new(RefCell::new(Inner { x: 10, y: 20 }))));
+            };
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }))
+    )));
     {
         field!(
             (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone())).as_pointer(),
@@ -58,14 +61,10 @@ fn main_0() -> i32 {
         + (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
             .as_pointer()
             .with(|__s| __s.y));
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(100)))));
-    let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
-    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    object!(a, (Option<Value<i32>>), |a| (a.clone())
+        .write(Some(Rc::new(RefCell::new(100)))));
+    object!(b, (Option<Value<i32>>), |b| (b.clone())
+        .write(Some(Rc::new(RefCell::new(0)))));
     ({ (*b.borrow()).as_pointer() }).write((({ (*a.borrow()).as_pointer() }).read()));
     assert!(((sum + (({ (*b.borrow()).as_pointer() }).read())) == 135));
     return 0;

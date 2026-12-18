@@ -9,10 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
     let n = (n.as_ptr() as *mut Option<Box<i32>>);
-    let mut m: Option<Box<i32>> = Some(Box::new(20));
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(m, (Option<Box<i32>>), |m| (m).write(Some(Box::new(20))));
     {
         (*n) = (m).take();
     };
@@ -30,10 +27,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut n: Option<Box<i32>> = Some(Box::new(10));
-    let _dtor_n = std::mem::DropGuard::new(&raw mut n, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(n, (Option<Box<i32>>), |n| (n).write(Some(Box::new(10))));
     change_0(LvalueRef::bind(&mut n));
     assert!(
         ((*(n)

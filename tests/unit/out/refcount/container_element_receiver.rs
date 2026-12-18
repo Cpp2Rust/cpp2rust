@@ -120,10 +120,9 @@ fn main_0() -> i32 {
         ((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), (0_usize)).read())
             == 7)
     );
-    let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| (m
+        .clone())
+    .write(Map::new()));
     CxxVector::push_back_rvalue(
         (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_1,) => {

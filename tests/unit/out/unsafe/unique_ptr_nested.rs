@@ -37,12 +37,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Option<Box<Outer>> = Some(Box::new(Outer {
-        inner: Some(Box::new(Inner { x: 10, y: 20 })),
-    }));
-    let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(o, (Option<Box<Outer>>), |o| (o).write(Some(Box::new({
+        let mut __v: Outer = ZeroInitialization::zero_init();
+        {
+            (&raw mut (*&raw mut __v).inner).write(Some(Box::new(Inner { x: 10, y: 20 })));
+        };
+        __v
+    }))));
     (*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
@@ -63,14 +64,8 @@ unsafe fn main_0() -> i32 {
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .y));
-    let mut a: Option<Box<i32>> = Some(Box::new(100));
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
-    let mut b: Option<Box<i32>> = Some(Box::new(0));
-    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(a, (Option<Box<i32>>), |a| (a).write(Some(Box::new(100))));
+    object!(b, (Option<Box<i32>>), |b| (b).write(Some(Box::new(0))));
     (*(b)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*(a)

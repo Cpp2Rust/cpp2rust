@@ -282,31 +282,40 @@ pub unsafe fn test_3() {
             ))
         )
     };
-    assert!(
-        (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
-    );
     {
-        temporary!(__tmp_11: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: *mut p1_different_types_Meters = ZeroInitialization::zero_init());
+        assert!(
+            (((*(*temporary!(
+                __tmp_9,
+                (&raw mut __tmp_9)
+                    .write(Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr())
+            )))
+            .value)
+                == (2))
+        )
+    };
+    {
         temporary!(__tmp_12: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         temporary!(__tmp_13: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(
-                    __tmp_9,
+                    __tmp_10,
                     match ((&mut (7) as *const i32),) {
-                        (__tmp_10,) => {
+                        (__tmp_11,) => {
                             {
                                 let __it = (temporary!(
-                                    __tmp_11,
-                                    (&raw mut __tmp_11)
+                                    __tmp_12,
+                                    (&raw mut __tmp_12)
                                         .write(CxxVector::begin((&mut lengths).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
                                 .as_ptr();
                                 let __last = (temporary!(
-                                    __tmp_12,
-                                    (&raw mut __tmp_12)
+                                    __tmp_13,
+                                    (&raw mut __tmp_13)
                                         .write(CxxVector::end((&mut lengths).bind_lvalue()))
                                 ))
                                 .bind_parameter_object()
@@ -318,12 +327,12 @@ pub unsafe fn test_3() {
                                     Indirection::indirection(__it.bind_lvalue_const())
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                    (&(*__tmp_10)).bind_lvalue_const(),
+                                    (&(*__tmp_11)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
                                 MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_9),
+                                    (&raw mut __tmp_10),
                                     __it.bind_rvalue(),
                                 );
                             }
@@ -332,8 +341,8 @@ pub unsafe fn test_3() {
                 ))
                 .bind_lvalue_const(),
                 (temporary!(
-                    __tmp_13,
-                    (&raw mut __tmp_13).write(CxxVector::end((&mut lengths).bind_lvalue()))
+                    __tmp_14,
+                    (&raw mut __tmp_14).write(CxxVector::end((&mut lengths).bind_lvalue()))
                 ))
                 .bind_lvalue_const()
             ))

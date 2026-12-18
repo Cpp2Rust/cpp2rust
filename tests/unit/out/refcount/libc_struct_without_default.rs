@@ -24,9 +24,10 @@ pub struct UserDefined {
 }
 impl UserDefined {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
-            0_i32
-        })));
+        {
+            (field_ptr!(this, a)).write((0..1).map(|_| ZeroInitialization::zero_init()).collect());
+            DefaultConstructible::default_constructor((field_ptr!(this, a)))
+        };
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }

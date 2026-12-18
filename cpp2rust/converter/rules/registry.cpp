@@ -667,26 +667,17 @@ clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr) {
   return inner ? inner : arg;
 }
 
-bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr) {
-  auto rule = Search(ctx, expr).first;
-  return rule && rule->usesRet();
-}
-
-const std::vector<std::string> *
-GetMappedTypeTraits(const clang::CXXRecordDecl *record) {
-  auto &ctx = record->getASTContext();
-  auto rule = Search(ctx, ctx.getCanonicalTagType(record)).first;
-  return rule ? &rule->type_info.derives : nullptr;
+const clang::FunctionDecl *GetRuleFunction(const clang::Expr *expr) {
+  if (ExprHasUserDefinedDecl(expr)) {
+    return nullptr;
+  }
+  auto *rule_decl = findExpr(expr).rule_decl;
+  return rule_decl ? rule_decl->decl->getAsFunction() : nullptr;
 }
 
 bool ReturnsReference(const clang::Expr *expr) {
-  if (ExprHasUserDefinedDecl(expr)) {
-    return false;
-  }
-  auto match = findExpr(expr);
-  return match.rule_decl && match.rule_decl->decl->getAsFunction()
-                                ->getReturnType()
-                                ->isReferenceType();
+  auto *rule = GetRuleFunction(expr);
+  return rule && rule->getReturnType()->isReferenceType();
 }
 
 clang::QualType GetReferenceReturnedByReference(const clang::Expr *expr) {

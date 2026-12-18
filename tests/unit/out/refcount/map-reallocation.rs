@@ -13,10 +13,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut N: i32 = 10000;
     let sentinel: Value<i32> = Rc::new(RefCell::new((N / 2)));
-    let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    object!(m, (Map<i32, (Value<i32>, Value<i32>)>), |m| (m.clone())
+        .write(Map::new()));
     let __rhs = (*sentinel.borrow());
     ({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).write(__rhs);
     object!(
@@ -30,27 +28,44 @@ fn main_0() -> i32 {
             )
         }
     );
-    let mut p: Ptr<i32> = ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-        .as_pointer()
+    let mut p: Ptr<i32> = {
+        temporary!(__tmp_0: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ((*(temporary!(
+            __tmp_0,
+            (__tmp_0.as_pointer()).write(
+                Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+            )
+        )
+        .read())
         .upgrade()
         .deref())
-    .1
-    .as_pointer());
-    assert!(
-        ({
-            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
+        .1
+        .as_pointer())
+    };
+    {
+        temporary!(__tmp_1: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                ((*(*(temporary!(
+                    __tmp_1,
+                    (__tmp_1.as_pointer()).write(
+                        Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                            .as_pointer()
+                    )
+                )
+                .read())
                 .upgrade()
                 .deref())
-            .1
-            .borrow())
-                == (*sentinel.borrow()))
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"iterator does not have correct value before insert",
-                ))
-                .is_null())
-        })
-    );
+                .1
+                .borrow())
+                    == (*sentinel.borrow()))
+                    && (!(Ptr::<i8>::from_string_literal(
+                        b"iterator does not have correct value before insert",
+                    ))
+                    .is_null())
+            })
+        )
+    };
     assert!(
         ({
             ({ (p.read()) } == { (*sentinel.borrow()) })
@@ -80,36 +95,54 @@ fn main_0() -> i32 {
             (*i.borrow_mut()).prefix_inc();
         }
     }
-    assert!(
-        ({
-            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
+    {
+        temporary!(__tmp_2: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                ((*(*(temporary!(
+                    __tmp_2,
+                    (__tmp_2.as_pointer()).write(
+                        Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                            .as_pointer()
+                    )
+                )
+                .read())
                 .upgrade()
                 .deref())
-            .1
-            .borrow())
-                != 0)
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"in refcount, iterator points to index 0 instead of sentinel",
-                ))
-                .is_null())
-        })
-    );
-    assert!(
-        ({
-            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                .as_pointer()
+                .1
+                .borrow())
+                    != 0)
+                    && (!(Ptr::<i8>::from_string_literal(
+                        b"in refcount, iterator points to index 0 instead of sentinel",
+                    ))
+                    .is_null())
+            })
+        )
+    };
+    {
+        temporary!(__tmp_3: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                ((*(*(temporary!(
+                    __tmp_3,
+                    (__tmp_3.as_pointer()).write(
+                        Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                            .as_pointer()
+                    )
+                )
+                .read())
                 .upgrade()
                 .deref())
-            .1
-            .borrow())
-                == (*sentinel.borrow()))
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"iterator does not have correct value after insert",
-                ))
-                .is_null())
-        })
-    );
+                .1
+                .borrow())
+                    == (*sentinel.borrow()))
+                    && (!(Ptr::<i8>::from_string_literal(
+                        b"iterator does not have correct value after insert",
+                    ))
+                    .is_null())
+            })
+        )
+    };
     assert!(
         ({
             ({ (p.read()) } == { (*sentinel.borrow()) })
@@ -119,12 +152,20 @@ fn main_0() -> i32 {
                 .is_null())
         })
     );
-    (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-        .as_pointer()
+    {
+        temporary!(__tmp_4: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (*(*(temporary!(
+            __tmp_4,
+            (__tmp_4.as_pointer()).write(
+                Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+            )
+        )
+        .read())
         .upgrade()
         .deref())
-    .1
-    .borrow_mut()) = 57005;
+        .1
+        .borrow_mut()) = 57005
+    };
     assert!(
         ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).read()) == 57005)
     );

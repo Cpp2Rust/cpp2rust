@@ -31,8 +31,8 @@ fn f3<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     ret.write(a1.as_pointer().with(|__it| Map::erase(a0, __it)))
 }
 
-fn f5<T1: ByteRepr, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
-    Map::new()
+fn f5<T1: ByteRepr, T2: ByteRepr>(ret: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) {
+    ret.write(Map::new())
 }
 
 fn f6<
@@ -107,9 +107,10 @@ fn f17<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
 }
 
 fn f24<T1: ByteRepr, T2: ByteRepr>(
+    ret: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> Map<T1, (Value<T1>, Value<T2>)> {
-    a0.with_mut(|__m: &mut Map<T1, (Value<T1>, Value<T2>)>| std::mem::take(__m))
+) {
+    ret.write(a0.with_mut(|__m: &mut Map<T1, (Value<T1>, Value<T2>)>| std::mem::take(__m)))
 }
 
 fn f25<T1: ByteRepr, T2: ByteRepr>(
@@ -156,20 +157,21 @@ fn f29<T1: ByteRepr, T2: ByteRepr>(
 }
 
 fn f67<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
+    ret: Ptr<(
+        Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
+        Value<bool>,
+    )>,
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     init: cpp_type!(
         "typename std::map<T1, T2, T3, T4>::value_type",
         (Value<T1>, Value<T2>)
     ),
-) -> (
-    Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-    Value<bool>,
 ) {
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &init.0.as_pointer(), || init);
-    (
+    ret.write((
         Rc::new(RefCell::new(__it)),
         Rc::new(RefCell::new(__inserted)),
-    )
+    ))
 }
 
 fn f68<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
@@ -186,12 +188,13 @@ fn f68<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
 }
 
 fn f73<T1: LessThanComparable + ZeroInitialization + CopyConstructible + ByteRepr, T2: ByteRepr>(
+    ret: Ptr<(
+        Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
+        Value<bool>,
+    )>,
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
     init: T2,
-) -> (
-    Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-    Value<bool>,
 ) {
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &a1, || {
         (
@@ -199,8 +202,8 @@ fn f73<T1: LessThanComparable + ZeroInitialization + CopyConstructible + ByteRep
             Rc::new(RefCell::new(init)),
         )
     });
-    (
+    ret.write((
         Rc::new(RefCell::new(__it)),
         Rc::new(RefCell::new(__inserted)),
-    )
+    ))
 }

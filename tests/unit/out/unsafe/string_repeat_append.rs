@@ -87,18 +87,13 @@ unsafe fn main_0() -> i32 {
                                 let mut shrink: i32 = 0;
                                 'loop_: while ((shrink) < (2)) {
                                     'for_body: {
-                                        let mut s: Vec<libc::c_char> =
+                                        object!(s, (Vec<libc::c_char>), |s| (s).write(
                                             vec![('x' as libc::c_char); (length) as usize]
                                                 .iter()
                                                 .cloned()
                                                 .chain(std::iter::once(0))
-                                                .collect();
-                                        let _dtor_s =
-                                            std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-                                                Destructible::destroy(
-                                                    ReferenceBinding::bind_lvalue(__p),
-                                                )
-                                            });
+                                                .collect(),
+                                        ));
                                         {
                                             let mut i: usize = 0_usize;
                                             'loop_: while ((i) < (length)) {
@@ -171,14 +166,13 @@ unsafe fn main_0() -> i32 {
             }
         }
     }
-    let mut unboxed: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"a".as_ptr()),
-        (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1,
-    )
-    .to_vec();
-    let _dtor_unboxed = std::mem::DropGuard::new(&raw mut unboxed, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(unboxed, (Vec<libc::c_char>), |unboxed| (unboxed).write(
+        std::slice::from_raw_parts(
+            (c"a".as_ptr()),
+            (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
+        )
+        .to_vec(),
+    ));
     {
         (unboxed).splice(
             (unboxed).len() - 1..(unboxed).len() - 1,
@@ -197,14 +191,13 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         })
     );
-    let mut indirect: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"c".as_ptr()),
-        (0..).take_while(|&i| *(c"c".as_ptr()).add(i) != 0).count() + 1,
-    )
-    .to_vec();
-    let _dtor_indirect = std::mem::DropGuard::new(&raw mut indirect, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(indirect, (Vec<libc::c_char>), |indirect| (indirect).write(
+        std::slice::from_raw_parts(
+            (c"c".as_ptr()),
+            (0..).take_while(|&i| *(c"c".as_ptr()).add(i) != 0).count() + 1
+        )
+        .to_vec(),
+    ));
     append_to_reference_0(LvalueRef::bind(&mut indirect));
     assert!(
         ((indirect) == {
@@ -231,14 +224,13 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         })
     );
-    let mut chained: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"a".as_ptr()),
-        (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1,
-    )
-    .to_vec();
-    let _dtor_chained = std::mem::DropGuard::new(&raw mut chained, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(chained, (Vec<libc::c_char>), |chained| (chained).write(
+        std::slice::from_raw_parts(
+            (c"a".as_ptr()),
+            (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
+        )
+        .to_vec(),
+    ));
     {
         {
             (chained).splice(

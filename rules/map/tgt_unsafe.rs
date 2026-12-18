@@ -38,8 +38,8 @@ unsafe fn f3<T1: LessThanComparable, T2>(
     ret.write(a0.erase(&*a1.as_ptr()))
 }
 
-fn f5<T1, T2>() -> Map<T1, (T1, T2)> {
-    Map::new()
+unsafe fn f5<T1, T2>(ret: *mut Map<T1, (T1, T2)>) {
+    ret.write(Map::new())
 }
 
 unsafe fn f6<T1: LessThanComparable + CopyConstructible, T2: CopyConstructible>(
@@ -130,11 +130,12 @@ unsafe fn f29<T1, T2>(ret: *mut BidirectionalIterator<(T1, T2)>, a0: Map<T1, (T1
     ret.write(a0.begin())
 }
 
-fn f67<T1: LessThanComparable, T2>(
+unsafe fn f67<T1: LessThanComparable, T2>(
+    ret: *mut (BidirectionalIterator<(T1, T2)>, bool),
     a0: &mut Map<T1, (T1, T2)>,
     init: cpp_type!("typename std::map<T1, T2, T3, T4>::value_type", (T1, T2)),
-) -> (BidirectionalIterator<(T1, T2)>, bool) {
-    a0.emplace(init)
+) {
+    ret.write(a0.emplace(init))
 }
 
 unsafe fn f68<T1: LessThanComparable, T2>(
@@ -147,10 +148,11 @@ unsafe fn f68<T1: LessThanComparable, T2>(
     ret.write(a0.emplace(init).0)
 }
 
-fn f73<T1: LessThanComparable, T2>(
+unsafe fn f73<T1: LessThanComparable, T2>(
+    ret: *mut (BidirectionalIterator<(T1, T2)>, bool),
     a0: &mut Map<T1, (T1, T2)>,
     a1: T1,
     init: T2,
-) -> (BidirectionalIterator<(T1, T2)>, bool) {
-    a0.try_emplace(a1, || init)
+) {
+    ret.write(a0.try_emplace(a1, || init))
 }

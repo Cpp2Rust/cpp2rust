@@ -58,13 +58,10 @@ fn main_0() -> i32 {
             }
         } > 0) as i32)
     );
-    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(s, (Vec<i8>), |s| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"\xfe!")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (s.clone()).write(__bytes)
     });
     printf!(
         b"%d %d\n",

@@ -629,10 +629,7 @@ unsafe fn main_0() -> i32 {
         ((((*CxxVector::element((&mut pairs).bind_lvalue(), (2_usize))).first) == (4))
             && (((*CxxVector::element((&mut pairs).bind_lvalue(), (2_usize))).second) == (10)))
     );
-    let mut queue: Vec<Pair> = Vec::new();
-    let _dtor_queue = std::mem::DropGuard::new(&raw mut queue, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(queue, (Vec<Pair>), |queue| (queue).write(Vec::new()));
     emplace_deque_8((&mut queue as *mut Vec<Pair>));
     assert!((((((queue)[0]).first) == (6)) && ((((queue)[0]).second) == (14))));
     assert!(
@@ -685,10 +682,8 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut ints).bind_lvalue(), (1_usize))) == (5)))
             && ((*CxxVector::element((&mut ints).bind_lvalue(), (2_usize))) == (10)))
     );
-    let mut ints_queue: Vec<i32> = Vec::new();
-    let _dtor_ints_queue = std::mem::DropGuard::new(&raw mut ints_queue, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(ints_queue, (Vec<i32>), |ints_queue| (ints_queue)
+        .write(Vec::new()));
     (*(ints_queue).push_mut(2)) += 3;
     assert!((((ints_queue)[0]) == (5)));
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {

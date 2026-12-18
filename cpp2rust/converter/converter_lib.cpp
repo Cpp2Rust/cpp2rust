@@ -1226,32 +1226,23 @@ bool UsesReturnSlot(clang::QualType type) {
   if (!record || !record->hasDefinition() || record->isLambda()) {
     return false;
   }
-  if (IsUserDefinedDecl(record)) {
-    return !record->canPassInRegisters();
+  if (!IsUserDefinedDecl(record) && record->getTemplateInstantiationPattern()) {
+    return true;
   }
-  auto *traits = RuleRegistry::GetMappedTypeTraits(record);
-  return traits && !llvm::is_contained(*traits, kTriviallyCopyable.name);
+  return !record->canPassInRegisters();
 }
 
-bool IsReturnSlotCall(const clang::Expr *expr) {
-  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
-  if (!call || !call->isPRValue() || !UsesReturnSlot(call->getType())) {
-    return false;
-  }
-  auto *callee = call->getDirectCallee();
-  return !callee || IsUserDefinedDecl(callee);
-}
-
-bool IsSlotRuleCall(const clang::Expr *expr) {
-  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
-  auto *callee = call ? call->getDirectCallee() : nullptr;
-  return callee && call->isPRValue() && !IsUserDefinedDecl(callee) &&
-         RuleRegistry::ReturnsInSlot(callee->getASTContext(), call);
+bool IsDependentValue(clang::QualType type) {
+  return type->isDependentType() && !type->isReferenceType() &&
+         !type->isPointerType();
 }
 
 static bool IsStorageConstructor(const clang::CXXConstructorDecl *ctor) {
   auto *parent = ctor->getParent();
-  if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
+  if (!IsUserDefinedDecl(parent)) {
+    return UsesReturnSlot(parent->getASTContext().getCanonicalTagType(parent));
+  }
+  if (parent->isLambda()) {
     return false;
   }
   if (ctor->isCopyOrMoveConstructor()) {
@@ -1331,9 +1322,7 @@ public:
     if (expr->isElidable()) {
       return Visit(expr->getArg(0)->IgnoreImplicit());
     }
-    return IsStorageConstruct(expr) || IsStorageArrayConstruct(expr) ||
-           RuleRegistry::ReturnsInSlot(expr->getConstructor()->getASTContext(),
-                                       expr);
+    return IsStorageConstruct(expr) || IsStorageArrayConstruct(expr);
   }
 
   bool VisitInitListExpr(const clang::InitListExpr *expr) {
@@ -1354,7 +1343,14 @@ public:
   }
 
   bool VisitCallExpr(const clang::CallExpr *expr) {
-    return IsReturnSlotCall(expr) || IsSlotRuleCall(expr);
+    if (!expr->isPRValue() || expr->getType()->isVoidType()) {
+      return false;
+    }
+    if (UsesReturnSlot(expr->getType())) {
+      return true;
+    }
+    auto *rule = RuleRegistry::GetRuleFunction(expr);
+    return rule && IsDependentValue(rule->getReturnType());
   }
 };
 } // namespace

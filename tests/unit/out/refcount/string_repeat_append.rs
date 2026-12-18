@@ -87,18 +87,13 @@ fn main_0() -> i32 {
                                 let mut shrink: i32 = 0;
                                 'loop_: while (shrink < 2) {
                                     'for_body: {
-                                        let s: Value<Vec<i8>> = Rc::new(RefCell::new(
+                                        object!(s, (Vec<i8>), |s| (s.clone()).write(
                                             vec![('x' as i8); (length) as usize]
                                                 .iter()
                                                 .cloned()
                                                 .chain(std::iter::once(0))
                                                 .collect(),
                                         ));
-                                        let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-                                            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                                                __p.as_pointer(),
-                                            ))
-                                        });
                                         {
                                             let mut i: usize = 0_usize;
                                             'loop_: while (i < length) {
@@ -169,13 +164,10 @@ fn main_0() -> i32 {
             }
         }
     }
-    let unboxed: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(unboxed, (Vec<i8>), |unboxed| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_unboxed = std::mem::DropGuard::new(unboxed.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (unboxed.clone()).write(__bytes)
     });
     unboxed.with_mut(|__b0| {
         (*__b0).pop();
@@ -189,13 +181,10 @@ fn main_0() -> i32 {
             })
         })
     );
-    let indirect: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(indirect, (Vec<i8>), |indirect| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_indirect = std::mem::DropGuard::new(indirect.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (indirect.clone()).write(__bytes)
     });
     ({ append_to_reference_0(LvalueRef::bind(indirect.as_pointer())) });
     assert!(
@@ -218,13 +207,10 @@ fn main_0() -> i32 {
             })
         })
     );
-    let chained: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(chained, (Vec<i8>), |chained| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_chained = std::mem::DropGuard::new(chained.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (chained.clone()).write(__bytes)
     });
     {
         chained.with_mut(|__b0| {

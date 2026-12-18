@@ -11,62 +11,67 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let str: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(str, (Vec<i8>), |str| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"Hello, world!\n")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_str = std::mem::DropGuard::new(str.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (str.clone()).write(__bytes)
     });
     let file: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(
         b"test_stdcopy_ostream\xc3\xa9.txt\0",
     )));
     {
-        let ofs: Value<::std::fs::File> = Rc::new(RefCell::new(
+        object!(ofs, (::std::fs::File), |ofs| (ofs.clone()).write(
             (file.decay())
                 .with_c_os_str(|__path| ::std::fs::File::create(__path))
                 .expect("Failed to open file"),
         ));
-        let _dtor_ofs = std::mem::DropGuard::new(ofs.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
         {
             temporary!(__tmp_1: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (
-                temporary!(
-                    __tmp_1,
-                    (__tmp_1.as_pointer()).write(RandomAccessIterator::Vec((str.decay())))
-                ),
-                temporary!(
-                    __tmp_3,
-                    (__tmp_3.as_pointer())
-                        .write(RandomAccessIterator::Vec((str.decay()).to_last()))
-                ),
-                { (ofs.as_pointer()).bind_lvalue().as_pointer() },
-            ) {
-                (__tmp_0, __tmp_2, mut __tmp_4) => {
-                    let __it = ((__tmp_0).clone()).bind_parameter_object();
-                    let __last = ((__tmp_2).clone()).bind_parameter_object();
-                    let mut __bytes: Vec<u8> = Vec::new();
-                    while NotEqualComparable::is_not_equal(
-                        __it.as_pointer().bind_lvalue_const(),
-                        __last.as_pointer().bind_lvalue_const(),
-                    ) {
-                        __bytes.push(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .read() as u8,
-                        );
-                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+            {
+                let __v: Value<Ptr<::std::fs::File>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                match (
+                    temporary!(
+                        __tmp_1,
+                        (__tmp_1.as_pointer()).write(RandomAccessIterator::Vec((str.decay())))
+                    ),
+                    temporary!(
+                        __tmp_3,
+                        (__tmp_3.as_pointer())
+                            .write(RandomAccessIterator::Vec((str.decay()).to_last()))
+                    ),
+                    {
+                        {
+                            let __v: Value<Ptr<::std::fs::File>> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            (__v.as_pointer()).write((ofs.as_pointer()).bind_lvalue().as_pointer());
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }
+                    },
+                ) {
+                    (__tmp_0, __tmp_2, mut __tmp_4) => {
+                        let __it = ((__tmp_0).clone()).bind_parameter_object();
+                        let __last = ((__tmp_2).clone()).bind_parameter_object();
+                        let mut __bytes: Vec<u8> = Vec::new();
+                        while NotEqualComparable::is_not_equal(
+                            __it.as_pointer().bind_lvalue_const(),
+                            __last.as_pointer().bind_lvalue_const(),
+                        ) {
+                            __bytes.push(
+                                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                    .as_pointer()
+                                    .read() as u8,
+                            );
+                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                        }
+                        (__tmp_4).with(|__out| {
+                            let mut __out: &::std::fs::File = __out;
+                            __out.write_all(&__bytes)
+                        });
+                        (__v.as_pointer()).write(((__tmp_4).clone()))
                     }
-                    (__tmp_4).with(|__out| {
-                        let mut __out: &::std::fs::File = __out;
-                        __out.write_all(&__bytes)
-                    });
-                    ((__tmp_4).clone())
-                }
+                };
             }
         };
         write!(ofs.as_pointer(), "{:}", 42,);

@@ -57,7 +57,7 @@ pub struct NonCopyable {
 }
 impl NonCopyable {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(None);
+        (field_ptr!(this, value)).write(None);
     }
 }
 pub fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {
@@ -113,11 +113,8 @@ fn main_0() -> i32 {
     object!(nt, NonTrivial::constructor_1());
     ({ unused_ref_param_1(LvalueRef::bind(nt.as_pointer())) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
-    let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {
-        value: Some(Rc::new(RefCell::new(9))),
-    }));
-    let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    object!(g, (NonCopyable), |g| {
+        (field_ptr!(g.clone(), value)).write(Some(Rc::new(RefCell::new(9))));
     });
     ();
     ({ unused_noncopyable_param_5(LvalueRef::bind(g.as_pointer())) });

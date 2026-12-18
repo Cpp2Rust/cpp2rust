@@ -81,6 +81,6 @@ fn f15<T1>(a0: &mut Vec<T1>, init: T1) {
     a0.push(init)
 }
 
-fn f14<T1>() -> Vec<T1> {
-    Vec::new()
+unsafe fn f14<T1>(ret: *mut Vec<T1>) {
+    ret.write(Vec::new())
 }

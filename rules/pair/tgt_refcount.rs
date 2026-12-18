@@ -29,16 +29,16 @@ fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     );
 }
 
-fn f7<T1, T2>(a0: T1, a1: T2) -> (Value<T1>, Value<T2>) {
-    (Rc::new(RefCell::new(a0)), Rc::new(RefCell::new(a1)))
+fn f7<T1: ByteRepr, T2: ByteRepr>(ret: Ptr<(Value<T1>, Value<T2>)>, a0: T1, a1: T2) {
+    ret.write((Rc::new(RefCell::new(a0)), Rc::new(RefCell::new(a1))))
 }
 
-fn f9<T1, T2>(a0: T1, a1: T2) -> (Value<T1>, Value<T2>) {
-    (Rc::new(RefCell::new(a0)), Rc::new(RefCell::new(a1)))
+fn f9<T1: ByteRepr, T2: ByteRepr>(ret: Ptr<(Value<T1>, Value<T2>)>, a0: T1, a1: T2) {
+    ret.write((Rc::new(RefCell::new(a0)), Rc::new(RefCell::new(a1))))
 }
 
-fn f10<T1, T2>(a0: T1, a1: T2) -> (Value<T1>, Value<T2>) {
-    (Rc::new(RefCell::new(a0)), Rc::new(RefCell::new(a1)))
+fn f10<T1: ByteRepr, T2: ByteRepr>(ret: Ptr<(Value<T1>, Value<T2>)>, a0: T1, a1: T2) {
+    ret.write((Rc::new(RefCell::new(a0)), Rc::new(RefCell::new(a1))))
 }
 
 fn f12<T1: MoveConstructible, T2: MoveConstructible>(
@@ -259,4 +259,10 @@ fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
         a0.1.as_pointer().bind_lvalue_const(),
         a1.1.as_pointer().bind_lvalue_const(),
     )
+}
+
+fn f35<T1: DefaultConstructible + ByteRepr, T2: DefaultConstructible + ByteRepr>(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
+) {
+    DefaultConstructible::default_constructor(ret)
 }

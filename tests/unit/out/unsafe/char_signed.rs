@@ -58,17 +58,16 @@ unsafe fn main_0() -> i32 {
         c"%d\n".as_ptr() as *const libc::c_char,
         (((libc::strcmp((c"\x80".as_ptr()), (c"a".as_ptr()))) > (0)) as i32),
     );
-    let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"\xfe!".as_ptr()),
-        (0..)
-            .take_while(|&i| *(c"\xfe!".as_ptr()).add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    object!(s, (Vec<libc::c_char>), |s| (s).write(
+        std::slice::from_raw_parts(
+            (c"\xfe!".as_ptr()),
+            (0..)
+                .take_while(|&i| *(c"\xfe!".as_ptr()).add(i) != 0)
+                .count()
+                + 1
+        )
+        .to_vec(),
+    ));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (s[(0_usize)] as i32),

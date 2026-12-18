@@ -11,11 +11,11 @@ thread_local!(
 );
 pub fn make_1(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {
     (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
-    __return.write({
+    {
         let mut __bytes = (s).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    });
+        (__return.clone()).write(__bytes)
+    };
     return;
 }
 pub fn main() {
@@ -33,13 +33,10 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     let mut i: i32 = 27;
-    let str: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(str, (Vec<i8>), |str| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo.")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_str = std::mem::DropGuard::new(str.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        (str.clone()).write(__bytes)
     });
     write!(libcc2rs::cout(), "{:} a", i,);
     libcc2rs::cout().write_all(
