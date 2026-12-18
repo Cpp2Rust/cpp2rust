@@ -1037,28 +1037,18 @@ pub fn test_3() {
         }
         .with_mut(|__v| *__v = *__v + 1)
     };
+    assert!(({ ((*downloads.borrow()).len() == 2_usize) }));
     {
-        temporary!(__tmp_48: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((temporary!(
-                __tmp_48,
-                (__tmp_48.as_pointer()).write((*downloads.borrow()).len())
-            )
-            .read())
-                == 2_usize)
-        )
-    };
-    {
-        temporary!(__tmp_50: Value<BidirectionalIterator<(Value<table29_member_operator_Version>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_49: Value<Ptr< (Value<table29_member_operator_Version>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_49: Value<BidirectionalIterator<(Value<table29_member_operator_Version>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_48: Value<Ptr< (Value<table29_member_operator_Version>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*(*(temporary!(
-                __tmp_49,
-                (__tmp_49.as_pointer()).write(
+                __tmp_48,
+                (__tmp_48.as_pointer()).write(
                     Indirection::indirection(
                         (temporary!(
-                            __tmp_50,
-                            (__tmp_50.as_pointer()).write((downloads.as_pointer()).with(
+                            __tmp_49,
+                            (__tmp_49.as_pointer()).write((downloads.as_pointer()).with(
                                 |__m: &Map<
                                     table29_member_operator_Version,
                                     (Value<table29_member_operator_Version>, Value<i32>),
@@ -1080,8 +1070,8 @@ pub fn test_3() {
     };
     assert!(
         ((match (new_version.as_pointer(),) {
-            (__tmp_51,) => {
-                ({ (*downloads.borrow_mut()).subscript((__tmp_51), || 0_i32) })
+            (__tmp_50,) => {
+                ({ (*downloads.borrow_mut()).subscript((__tmp_50), || 0_i32) })
             }
         }
         .read())
@@ -1323,14 +1313,14 @@ pub fn test_5() {
             })))
             .as_pointer(),
         ) {
-            (__tmp_52, __tmp_53) => {
+            (__tmp_51, __tmp_52) => {
                 if LessThanComparable::is_less(
+                    ((__tmp_51).clone()).clone().bind_lvalue_const(),
                     ((__tmp_52).clone()).clone().bind_lvalue_const(),
-                    ((__tmp_53).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_53).clone())
-                } else {
                     ((__tmp_52).clone())
+                } else {
+                    ((__tmp_51).clone())
                 }
             }
         }
@@ -1348,14 +1338,14 @@ pub fn test_5() {
             })))
             .as_pointer(),
         ) {
-            (__tmp_54, __tmp_55) => {
+            (__tmp_53, __tmp_54) => {
                 if LessThanComparable::is_less(
-                    ((__tmp_55).clone()).clone().bind_lvalue_const(),
                     ((__tmp_54).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_53).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_55).clone())
-                } else {
                     ((__tmp_54).clone())
+                } else {
+                    ((__tmp_53).clone())
                 }
             }
         }
@@ -1373,14 +1363,14 @@ pub fn test_5() {
             })))
             .as_pointer(),
         ) {
-            (__tmp_56, __tmp_57) => {
+            (__tmp_55, __tmp_56) => {
                 if LessThanComparable::is_less(
+                    ((__tmp_55).clone()).clone().bind_lvalue_const(),
                     ((__tmp_56).clone()).clone().bind_lvalue_const(),
-                    ((__tmp_57).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_57).clone())
-                } else {
                     ((__tmp_56).clone())
+                } else {
+                    ((__tmp_55).clone())
                 }
             }
         }
@@ -1398,14 +1388,14 @@ pub fn test_5() {
             })))
             .as_pointer(),
         ) {
-            (__tmp_58, __tmp_59) => {
+            (__tmp_57, __tmp_58) => {
                 if LessThanComparable::is_less(
-                    ((__tmp_59).clone()).clone().bind_lvalue_const(),
                     ((__tmp_58).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_57).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_59).clone())
-                } else {
                     ((__tmp_58).clone())
+                } else {
+                    ((__tmp_57).clone())
                 }
             }
         }
@@ -1541,10 +1531,10 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            temporary!(__tmp_60: Value<table29_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_59: Value<table29_result_convertible_to_bool_Truth > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(temporary!(
-                    __tmp_60 = Rc::new(RefCell::new(
+                    __tmp_59 = Rc::new(RefCell::new(
                         ({
                             table29_result_convertible_to_bool_Priority::operator_lt(
                                 LvalueRef::bind((__lhs).clone()),
@@ -1569,14 +1559,14 @@ pub fn test_6() {
             })))
             .as_pointer(),
         ) {
-            (__tmp_61, __tmp_62) => {
+            (__tmp_60, __tmp_61) => {
                 if LessThanComparable::is_less(
+                    ((__tmp_60).clone()).clone().bind_lvalue_const(),
                     ((__tmp_61).clone()).clone().bind_lvalue_const(),
-                    ((__tmp_62).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_62).clone())
-                } else {
                     ((__tmp_61).clone())
+                } else {
+                    ((__tmp_60).clone())
                 }
             }
         }
@@ -1594,14 +1584,14 @@ pub fn test_6() {
             })))
             .as_pointer(),
         ) {
-            (__tmp_63, __tmp_64) => {
+            (__tmp_62, __tmp_63) => {
                 if LessThanComparable::is_less(
-                    ((__tmp_64).clone()).clone().bind_lvalue_const(),
                     ((__tmp_63).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_62).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_64).clone())
-                } else {
                     ((__tmp_63).clone())
+                } else {
+                    ((__tmp_62).clone())
                 }
             }
         }
@@ -1627,18 +1617,18 @@ pub fn test_6() {
         )
     );
     {
+        temporary!(__tmp_64: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_65: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_66: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __first = (temporary!(
-                __tmp_65,
-                (__tmp_65.as_pointer())
+                __tmp_64,
+                (__tmp_64.as_pointer())
                     .write(CxxVector::begin((priorities.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
             let __last = (temporary!(
-                __tmp_66,
-                (__tmp_66.as_pointer())
+                __tmp_65,
+                (__tmp_65.as_pointer())
                     .write(CxxVector::end((priorities.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
@@ -1678,26 +1668,26 @@ pub fn test_6() {
             == 5)
     );
     {
-        temporary!(__tmp_69: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_70: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_68: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_67: Value<Ptr< table29_result_convertible_to_bool_Priority > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_69: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_67: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_66: Value<Ptr< table29_result_convertible_to_bool_Priority > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((temporary!(
-                __tmp_67,
-                (__tmp_67.as_pointer()).write(
+                __tmp_66,
+                (__tmp_66.as_pointer()).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_68, {
+                        (temporary!(__tmp_67, {
                             let __it = (temporary!(
-                                __tmp_69,
-                                (__tmp_69.as_pointer()).write(CxxVector::begin(
+                                __tmp_68,
+                                (__tmp_68.as_pointer()).write(CxxVector::begin(
                                     (priorities.as_pointer()).bind_lvalue()
                                 ))
                             ))
                             .bind_parameter_object();
                             let __last = (temporary!(
-                                __tmp_70,
-                                (__tmp_70.as_pointer())
+                                __tmp_69,
+                                (__tmp_69.as_pointer())
                                     .write(CxxVector::end((priorities.as_pointer()).bind_lvalue()))
                             ))
                             .bind_parameter_object();
@@ -1741,7 +1731,7 @@ pub fn test_6() {
                                 }
                             }
                             MoveConstructible::move_constructor(
-                                (__tmp_68.as_pointer()),
+                                (__tmp_67.as_pointer()),
                                 __best.as_pointer().bind_rvalue(),
                             );
                         }))

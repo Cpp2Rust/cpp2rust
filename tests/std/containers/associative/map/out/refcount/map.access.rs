@@ -25,21 +25,15 @@ pub fn test_0() {
             as i32)
             == (('\0' as i8) as i32))
     );
-    {
-        temporary!(__tmp_0: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((temporary!(__tmp_0, (__tmp_0.as_pointer()).write((*m.borrow()).len())).read())
-                == 1_usize)
-        )
-    };
+    assert!(({ ((*m.borrow()).len() == 1_usize) }));
 }
 pub fn test_1() {
     object!(m, (Map<i32, (Value<i32>, Value<Vec<i8>>)>), |m| (m.clone())
         .write(Map::new()));
     assert!(
         (((*match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-            (__tmp_1,) => {
-                ({ (*m.borrow_mut()).subscript_move((__tmp_1), || vec![0]) })
+            (__tmp_0,) => {
+                ({ (*m.borrow_mut()).subscript_move((__tmp_0), || vec![0]) })
             }
         }
         .upgrade()
@@ -49,11 +43,11 @@ pub fn test_1() {
             == 0_usize)
     );
     {
-        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((((match (temporary!(__tmp_3 = Rc::new(RefCell::new(1))),) {
-                (__tmp_2,) => {
-                    ({ (*m.borrow_mut()).subscript_move((__tmp_2), || vec![0]) })
+            ((((match (temporary!(__tmp_2 = Rc::new(RefCell::new(1))),) {
+                (__tmp_1,) => {
+                    ({ (*m.borrow_mut()).subscript_move((__tmp_1), || vec![0]) })
                 }
             }
             .decay())
@@ -61,13 +55,7 @@ pub fn test_1() {
                 == (('\0' as i8) as i32))
         )
     };
-    {
-        temporary!(__tmp_4: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((temporary!(__tmp_4, (__tmp_4.as_pointer()).write((*m.borrow()).len())).read())
-                == 1_usize)
-        )
-    };
+    assert!(({ ((*m.borrow()).len() == 1_usize) }));
 }
 pub fn main() {
     __cpp2rust_init_globals();

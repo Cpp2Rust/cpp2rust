@@ -896,21 +896,16 @@ pub unsafe fn test_3() {
     (*(downloads).subscript(&(new_version), || 0_i32)) = 7;
     (*(downloads).subscript(&(old_version), || 0_i32)) = 3;
     (*(downloads).subscript(&(new_version), || 0_i32)) += 1;
+    assert!((((downloads).len()) == (2_usize)));
     {
-        temporary!(__tmp_45: usize = ZeroInitialization::zero_init());
-        assert!(
-            ((*temporary!(__tmp_45, (&raw mut __tmp_45).write((downloads).len()))) == (2_usize))
-        )
-    };
-    {
-        temporary!(__tmp_47: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_46: *mut (table29_member_operator_Version, i32) = ZeroInitialization::zero_init());
+        temporary!(__tmp_46: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_45: *mut (table29_member_operator_Version, i32) = ZeroInitialization::zero_init());
         assert!(
             (((*(*temporary!(
-                __tmp_46,
-                (&raw mut __tmp_46).write(
+                __tmp_45,
+                (&raw mut __tmp_45).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_47, (&raw mut __tmp_47).write((downloads).begin())))
+                        (temporary!(__tmp_46, (&raw mut __tmp_46).write((downloads).begin())))
                             .bind_lvalue_const()
                     )
                     .as_ptr()
@@ -1114,15 +1109,15 @@ operators!(
 );
 pub unsafe fn test_5() {
     {
+        temporary!(__tmp_47: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
         temporary!(__tmp_48: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
-        temporary!(__tmp_49: table29_other_operator_shapes_Weight = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_48 = table29_other_operator_shapes_Weight { grams: 3 });
-                temporary!(__tmp_49 = table29_other_operator_shapes_Weight { grams: 5 });
+                temporary!(__tmp_47 = table29_other_operator_shapes_Weight { grams: 3 });
+                temporary!(__tmp_48 = table29_other_operator_shapes_Weight { grams: 5 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_48);
-                    let __b: *const _ = (&mut __tmp_49);
+                    let __a: *const _ = (&mut __tmp_47);
+                    let __b: *const _ = (&mut __tmp_48);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1135,15 +1130,15 @@ pub unsafe fn test_5() {
         )
     };
     {
+        temporary!(__tmp_49: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
         temporary!(__tmp_50: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
-        temporary!(__tmp_51: table29_other_operator_shapes_Height = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_50 = table29_other_operator_shapes_Height { millimeters: 30 });
-                temporary!(__tmp_51 = table29_other_operator_shapes_Height { millimeters: 50 });
+                temporary!(__tmp_49 = table29_other_operator_shapes_Height { millimeters: 30 });
+                temporary!(__tmp_50 = table29_other_operator_shapes_Height { millimeters: 50 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_50);
-                    let __b: *const _ = (&mut __tmp_51);
+                    let __a: *const _ = (&mut __tmp_49);
+                    let __b: *const _ = (&mut __tmp_50);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1156,15 +1151,15 @@ pub unsafe fn test_5() {
         )
     };
     {
+        temporary!(__tmp_51: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
         temporary!(__tmp_52: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
-        temporary!(__tmp_53: table29_other_operator_shapes_Depth = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_52 = table29_other_operator_shapes_Depth { millimeters: 7 });
-                temporary!(__tmp_53 = table29_other_operator_shapes_Depth { millimeters: 4 });
+                temporary!(__tmp_51 = table29_other_operator_shapes_Depth { millimeters: 7 });
+                temporary!(__tmp_52 = table29_other_operator_shapes_Depth { millimeters: 4 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_52);
-                    let __b: *const _ = (&mut __tmp_53);
+                    let __a: *const _ = (&mut __tmp_51);
+                    let __b: *const _ = (&mut __tmp_52);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1177,15 +1172,15 @@ pub unsafe fn test_5() {
         )
     };
     {
+        temporary!(__tmp_53: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
         temporary!(__tmp_54: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
-        temporary!(__tmp_55: table29_other_operator_shapes_Length = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_54 = table29_other_operator_shapes_Length { meters: 2 });
-                temporary!(__tmp_55 = table29_other_operator_shapes_Length { meters: 9 });
+                temporary!(__tmp_53 = table29_other_operator_shapes_Length { meters: 2 });
+                temporary!(__tmp_54 = table29_other_operator_shapes_Length { meters: 9 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_54);
-                    let __b: *const _ = (&mut __tmp_55);
+                    let __a: *const _ = (&mut __tmp_53);
+                    let __b: *const _ = (&mut __tmp_54);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1296,10 +1291,10 @@ operators!(
     },
     is_less = |__lhs, __rhs| {
         {
-            temporary!(__tmp_56: table29_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
+            temporary!(__tmp_55: table29_result_convertible_to_bool_Truth = ZeroInitialization::zero_init());
             table29_result_convertible_to_bool_Truth::to_bool(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_56 = table29_result_convertible_to_bool_Priority::operator_lt(
+                    __tmp_55 = table29_result_convertible_to_bool_Priority::operator_lt(
                         LvalueRef::bind(&raw const (*__lhs)),
                         LvalueRef::bind(__rhs),
                     )
@@ -1310,15 +1305,15 @@ operators!(
 );
 pub unsafe fn test_6() {
     {
+        temporary!(__tmp_56: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         temporary!(__tmp_57: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
-        temporary!(__tmp_58: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_57 = table29_result_convertible_to_bool_Priority { level: 2 });
-                temporary!(__tmp_58 = table29_result_convertible_to_bool_Priority { level: 6 });
+                temporary!(__tmp_56 = table29_result_convertible_to_bool_Priority { level: 2 });
+                temporary!(__tmp_57 = table29_result_convertible_to_bool_Priority { level: 6 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_57);
-                    let __b: *const _ = (&mut __tmp_58);
+                    let __a: *const _ = (&mut __tmp_56);
+                    let __b: *const _ = (&mut __tmp_57);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -1331,15 +1326,15 @@ pub unsafe fn test_6() {
         )
     };
     {
+        temporary!(__tmp_58: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         temporary!(__tmp_59: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
-        temporary!(__tmp_60: table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_59 = table29_result_convertible_to_bool_Priority { level: 2 });
-                temporary!(__tmp_60 = table29_result_convertible_to_bool_Priority { level: 6 });
+                temporary!(__tmp_58 = table29_result_convertible_to_bool_Priority { level: 2 });
+                temporary!(__tmp_59 = table29_result_convertible_to_bool_Priority { level: 6 });
                 (*{
-                    let __a: *const _ = (&mut __tmp_59);
-                    let __b: *const _ = (&mut __tmp_60);
+                    let __a: *const _ = (&mut __tmp_58);
+                    let __b: *const _ = (&mut __tmp_59);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -1368,18 +1363,18 @@ pub unsafe fn test_6() {
         )
     );
     {
+        temporary!(__tmp_60: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_61: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
-        temporary!(__tmp_62: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
-                __tmp_61,
-                (&raw mut __tmp_61).write(CxxVector::begin((&mut priorities).bind_lvalue()))
+                __tmp_60,
+                (&raw mut __tmp_60).write(CxxVector::begin((&mut priorities).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
-                __tmp_62,
-                (&raw mut __tmp_62).write(CxxVector::end((&mut priorities).bind_lvalue()))
+                __tmp_61,
+                (&raw mut __tmp_61).write(CxxVector::end((&mut priorities).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -1421,32 +1416,32 @@ pub unsafe fn test_6() {
     assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), (1_usize))).level) == (3)));
     assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), (2_usize))).level) == (5)));
     {
-        temporary!(__tmp_65: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
-        temporary!(__tmp_66: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_64: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
-        temporary!(__tmp_63: *mut table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
+        temporary!(__tmp_65: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
+        temporary!(__tmp_63: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
+        temporary!(__tmp_62: *mut table29_result_convertible_to_bool_Priority = ZeroInitialization::zero_init());
         assert!(
             (((*(*temporary!(
-                __tmp_63,
-                (&raw mut __tmp_63).write(
+                __tmp_62,
+                (&raw mut __tmp_62).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_64, {
+                        (temporary!(__tmp_63, {
                             let __it = (temporary!(
-                                __tmp_65,
-                                (&raw mut __tmp_65)
+                                __tmp_64,
+                                (&raw mut __tmp_64)
                                     .write(CxxVector::begin((&mut priorities).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
-                                __tmp_66,
-                                (&raw mut __tmp_66)
+                                __tmp_65,
+                                (&raw mut __tmp_65)
                                     .write(CxxVector::end((&mut priorities).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             CopyConstructible::copy_constructor(
-                                (&raw mut __tmp_64),
+                                (&raw mut __tmp_63),
                                 __it.bind_lvalue_const(),
                             );
                             if NotEqualComparable::is_not_equal(
@@ -1460,7 +1455,7 @@ pub unsafe fn test_6() {
                                 ) {
                                     if LessThanComparable::is_less(
                                         Indirection::indirection(
-                                            (&raw mut __tmp_64).bind_lvalue_const(),
+                                            (&raw mut __tmp_63).bind_lvalue_const(),
                                         )
                                         .as_ptr()
                                         .bind_lvalue_const(),
@@ -1469,7 +1464,7 @@ pub unsafe fn test_6() {
                                             .bind_lvalue_const(),
                                     ) {
                                         CopyAssignable::copy_assign(
-                                            (&raw mut __tmp_64).bind_lvalue(),
+                                            (&raw mut __tmp_63).bind_lvalue(),
                                             __it.bind_lvalue_const(),
                                         );
                                     }

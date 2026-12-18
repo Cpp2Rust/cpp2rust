@@ -174,27 +174,18 @@ fn main_0() -> i32 {
                 && ({ (*c.borrow()).k } == 3)) as i32))
             != 0
     };
+    ok = { ((ok as i32) & (((*m.borrow()).len() == 4_usize) as i32)) != 0 };
     {
-        temporary!(__tmp_11: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ok = {
-            ((ok as i32)
-                & (((temporary!(__tmp_11, (__tmp_11.as_pointer()).write((*m.borrow()).len()))
-                    .read())
-                    == 4_usize) as i32))
-                != 0
-        }
-    };
-    {
-        temporary!(__tmp_14: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_13: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_12: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match ((*(temporary!(
-                __tmp_13,
-                (__tmp_13.as_pointer()).write(
+                __tmp_12,
+                (__tmp_12.as_pointer()).write(
                     Indirection::indirection(
                         (temporary!(
-                            __tmp_14,
-                            (__tmp_14.as_pointer()).write(
+                            __tmp_13,
+                            (__tmp_13.as_pointer()).write(
                                 (m.as_pointer())
                                     .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
                             )
@@ -210,7 +201,7 @@ fn main_0() -> i32 {
             .0
             .as_pointer(),)
             {
-                (__tmp_12,) => ({ (*m.borrow_mut()).subscript((__tmp_12), || 0_i32) }),
+                (__tmp_11,) => ({ (*m.borrow_mut()).subscript((__tmp_11), || 0_i32) }),
             }
             .with_mut(|__v| *__v = *__v + 1)
         }
@@ -219,22 +210,22 @@ fn main_0() -> i32 {
         ((ok as i32)
             & (((copies_0.with(|rc| *rc.borrow()) == 2)
                 && ((match (a.as_pointer(),) {
-                    (__tmp_15,) => ({ (*m.borrow_mut()).subscript((__tmp_15), || 0_i32) }),
+                    (__tmp_14,) => ({ (*m.borrow_mut()).subscript((__tmp_14), || 0_i32) }),
                 }
                 .read())
                     == 12)) as i32))
             != 0
     };
     let mut first: Ptr<Key> = {
-        temporary!(__tmp_17: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_16: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ((*(temporary!(
-            __tmp_16,
-            (__tmp_16.as_pointer()).write(
+            __tmp_15,
+            (__tmp_15.as_pointer()).write(
                 Indirection::indirection(
                     (temporary!(
-                        __tmp_17,
-                        (__tmp_17.as_pointer()).write(
+                        __tmp_16,
+                        (__tmp_16.as_pointer()).write(
                             (m.as_pointer())
                                 .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
                         )
@@ -251,30 +242,30 @@ fn main_0() -> i32 {
         .as_pointer())
     };
     {
-        temporary!(__tmp_19: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
-            __tmp_19,
-            Key::constructor_1(__tmp_19.as_pointer(), 0)
+            __tmp_18,
+            Key::constructor_1(__tmp_18.as_pointer(), 0)
         ),)
         {
-            (__tmp_18,) => ({ (*m.borrow_mut()).subscript_move((__tmp_18), || 0_i32) }),
+            (__tmp_17,) => ({ (*m.borrow_mut()).subscript_move((__tmp_17), || 0_i32) }),
         }
         .write(0)
     };
     ok = { ((ok as i32) & ((moves_1.with(|rc| *rc.borrow()) == 3) as i32)) != 0 };
     {
-        temporary!(__tmp_21: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_20: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_20: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_19: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & (({
                     ((*(temporary!(
-                        __tmp_20,
-                        (__tmp_20.as_pointer()).write(
+                        __tmp_19,
+                        (__tmp_19.as_pointer()).write(
                             Indirection::indirection(
                                 (temporary!(
-                                    __tmp_21,
-                                    (__tmp_21.as_pointer()).write((m.as_pointer()).with(
+                                    __tmp_20,
+                                    (__tmp_20.as_pointer()).write((m.as_pointer()).with(
                                         |__m: &Map<Key, (Value<Key>, Value<i32>)>| {
                                             __m.find(&(a.as_pointer()))
                                         }
@@ -298,30 +289,25 @@ fn main_0() -> i32 {
         CopyConstructible::copy_constructor((n.clone()), (m.as_pointer()).bind_lvalue_const())
     });
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == (2 + 5)) as i32)) != 0 };
-    {
-        temporary!(__tmp_22: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ok = {
-            ((ok as i32)
-                & ((((temporary!(__tmp_22, (__tmp_22.as_pointer()).write((*n.borrow()).len()))
-                    .read())
-                    == 5_usize)
-                    && ((match (a.as_pointer(),) {
-                        (__tmp_23,) => ({ (*n.borrow_mut()).subscript((__tmp_23), || 0_i32) }),
-                    }
-                    .read())
-                        == 12)) as i32))
-                != 0
-        }
+    ok = {
+        ((ok as i32)
+            & ((((*n.borrow()).len() == 5_usize)
+                && ((match (a.as_pointer(),) {
+                    (__tmp_21,) => ({ (*n.borrow_mut()).subscript((__tmp_21), || 0_i32) }),
+                }
+                .read())
+                    == 12)) as i32))
+            != 0
     };
     {
-        temporary!(__tmp_24: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_22: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<BidirectionalIterator<(Value<Key>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (__v.as_pointer()).write(
                 (temporary!(
-                    __tmp_24,
-                    (__tmp_24.as_pointer()).write((m.as_pointer()).with(
+                    __tmp_22,
+                    (__tmp_22.as_pointer()).write((m.as_pointer()).with(
                         |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&(a.as_pointer()))
                     ))
                 ))
@@ -340,19 +326,19 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        temporary!(__tmp_26: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_25: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_24: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<Ptr< (Value<Key>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ok = {
             ((ok as i32)
                 & ((Map::erase_key(
                     (m.as_pointer()),
                     &((*(temporary!(
-                        __tmp_25,
-                        (__tmp_25.as_pointer()).write(
+                        __tmp_23,
+                        (__tmp_23.as_pointer()).write(
                             Indirection::indirection(
                                 (temporary!(
-                                    __tmp_26,
-                                    (__tmp_26.as_pointer()).write((m.as_pointer()).with(
+                                    __tmp_24,
+                                    (__tmp_24.as_pointer()).write((m.as_pointer()).with(
                                         |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()
                                     ))
                                 ))
@@ -376,19 +362,10 @@ fn main_0() -> i32 {
                 as i32))
             != 0
     };
-    {
-        temporary!(__tmp_27: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_28: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ok = {
-            ((ok as i32)
-                & ((((temporary!(__tmp_27, (__tmp_27.as_pointer()).write((*m.borrow()).len()))
-                    .read())
-                    == 2_usize)
-                    && ((temporary!(__tmp_28, (__tmp_28.as_pointer()).write((*n.borrow()).len()))
-                        .read())
-                        == 5_usize)) as i32))
-                != 0
-        }
+    ok = {
+        ((ok as i32)
+            & ((((*m.borrow()).len() == 2_usize) && ((*n.borrow()).len() == 5_usize)) as i32))
+            != 0
     };
     let mut sum: i32 = 0;
     {

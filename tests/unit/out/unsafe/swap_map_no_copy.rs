@@ -318,24 +318,18 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap((&mut m1).bind_lvalue(), (&mut m2).bind_lvalue());
-    {
-        temporary!(__tmp_3: usize = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(__tmp_3, (&raw mut __tmp_3).write((m1).len()))) == (1_usize))
-                && (((*(m1).subscript_move((&mut (3)), || <Tracked>::default_constructed())).v)
-                    == (30)))
-        )
-    };
-    {
-        temporary!(__tmp_4: usize = ZeroInitialization::zero_init());
-        assert!(
-            ((((*temporary!(__tmp_4, (&raw mut __tmp_4).write((m2).len()))) == (2_usize))
-                && (((*(m2).subscript_move((&mut (1)), || <Tracked>::default_constructed())).v)
-                    == (20)))
-                && (((*(m2).subscript_move((&mut (2)), || <Tracked>::default_constructed())).v)
-                    == (10)))
-        )
-    };
+    assert!(
+        ((((m1).len()) == (1_usize))
+            && (((*(m1).subscript_move((&mut (3)), || <Tracked>::default_constructed())).v)
+                == (30)))
+    );
+    assert!(
+        (((((m2).len()) == (2_usize))
+            && (((*(m2).subscript_move((&mut (1)), || <Tracked>::default_constructed())).v)
+                == (20)))
+            && (((*(m2).subscript_move((&mut (2)), || <Tracked>::default_constructed())).v)
+                == (10)))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut arr: [Tracked; 3] = ZeroInitialization::zero_init();
     {
@@ -522,31 +516,31 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [Map<i32, (i32, Tracked)>; 2] = ZeroInitialization::zero_init();
-    for __tmp_5 in 0..2 {
-        (&raw mut (*&raw mut maps)[__tmp_5]).write(Map::new());
+    for __tmp_3 in 0..2 {
+        (&raw mut (*&raw mut maps)[__tmp_3]).write(Map::new());
     }
     let _dtor_maps = std::mem::DropGuard::new(&raw mut maps, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
-        temporary!(__tmp_6: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_6, Tracked::constructor_2(&raw mut __tmp_6, 1));
+            temporary!(__tmp_4, Tracked::constructor_2(&raw mut __tmp_4, 1));
             assign!(
                 (*(maps[(0) as usize])
                     .subscript_move((&mut (1)), || <Tracked>::default_constructed())) =
-                    RvalueRef(__tmp_6)
+                    RvalueRef(__tmp_4)
             )
         })
     };
     {
-        temporary!(__tmp_7: Tracked = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: Tracked = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_7, Tracked::constructor_2(&raw mut __tmp_7, 2));
+            temporary!(__tmp_5, Tracked::constructor_2(&raw mut __tmp_5, 2));
             assign!(
                 (*(maps[(1) as usize])
                     .subscript_move((&mut (2)), || <Tracked>::default_constructed())) =
-                    RvalueRef(__tmp_7)
+                    RvalueRef(__tmp_5)
             )
         })
     };
@@ -554,30 +548,18 @@ unsafe fn main_0() -> i32 {
         (&mut maps[(0) as usize]).bind_lvalue(),
         (&mut maps[(1) as usize]).bind_lvalue(),
     );
-    {
-        temporary!(__tmp_8: usize = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_8,
-                (&raw mut __tmp_8).write((maps[(0) as usize]).len())
-            )) == (1_usize))
-                && (((*(maps[(0) as usize])
-                    .subscript_move((&mut (2)), || <Tracked>::default_constructed()))
-                .v) == (2)))
-        )
-    };
-    {
-        temporary!(__tmp_9: usize = ZeroInitialization::zero_init());
-        assert!(
-            (((*temporary!(
-                __tmp_9,
-                (&raw mut __tmp_9).write((maps[(1) as usize]).len())
-            )) == (1_usize))
-                && (((*(maps[(1) as usize])
-                    .subscript_move((&mut (1)), || <Tracked>::default_constructed()))
-                .v) == (1)))
-        )
-    };
+    assert!(
+        ((((maps[(0) as usize]).len()) == (1_usize))
+            && (((*(maps[(0) as usize])
+                .subscript_move((&mut (2)), || <Tracked>::default_constructed()))
+            .v) == (2)))
+    );
+    assert!(
+        ((((maps[(1) as usize]).len()) == (1_usize))
+            && (((*(maps[(1) as usize])
+                .subscript_move((&mut (1)), || <Tracked>::default_constructed()))
+            .v) == (1)))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(c1, CopyOnly::constructor_1(1));
     object!(c2, CopyOnly::constructor_1(2));

@@ -121,11 +121,12 @@ unsafe fn f17<T1: CppRandomAccessIterator<T2>, T2>(
 }
 
 unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2>(
-    ret: *mut isize,
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T1>>,
-) {
-    Subtraction::subtraction(ret, a0, a1)
+) -> isize {
+    let mut __r: isize = 0;
+    Subtraction::subtraction(&raw mut __r, a0, a1);
+    __r
 }
 
 unsafe fn f19<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<Const<T1>>, a1: isize) -> *mut T2 {

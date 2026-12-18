@@ -19,8 +19,8 @@ fn f1<
     a0.subscript(a1, || <T2>::default_constructed())
 }
 
-fn f2<T1: ByteRepr, T2>(ret: Ptr<usize>, a0: Map<T1, (Value<T1>, Value<T2>)>) {
-    ret.write(a0.len())
+fn f2<T1: ByteRepr, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
+    a0.len()
 }
 
 fn f3<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(

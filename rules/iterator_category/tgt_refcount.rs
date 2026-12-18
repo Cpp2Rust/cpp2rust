@@ -126,11 +126,12 @@ fn f17<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
 }
 
 fn f18<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
-    ret: Ptr<isize>,
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T1>>,
-) {
-    Subtraction::subtraction(ret, a0, a1)
+) -> isize {
+    let __r: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(__r.as_pointer(), a0, a1);
+    __r.as_pointer().read()
 }
 
 fn f19<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(

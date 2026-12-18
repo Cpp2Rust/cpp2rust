@@ -26,8 +26,8 @@ unsafe fn f1<T1: LessThanComparable + CopyConstructible, T2: DefaultConstructibl
     &mut (*a0.subscript(&a1, || <T2>::default_constructed()))
 }
 
-unsafe fn f2<T1, T2>(ret: *mut usize, a0: Map<T1, (T1, T2)>) {
-    ret.write(a0.len())
+fn f2<T1, T2>(a0: Map<T1, (T1, T2)>) -> usize {
+    a0.len()
 }
 
 unsafe fn f3<T1: LessThanComparable, T2>(

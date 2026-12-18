@@ -170,13 +170,7 @@ fn main_0() -> i32 {
         ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).read()) == 57005)
     );
     assert!(((p.read()) == 57005));
-    {
-        temporary!(__tmp_5: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((temporary!(__tmp_5, (__tmp_5.as_pointer()).write((*m.borrow()).len())).read())
-                == (((N + 1) as u32) as usize))
-        )
-    };
+    assert!(({ ((*m.borrow()).len() == (((N + 1) as u32) as usize)) }));
     let mut prev: i32 = -1_i32;
     {
         object!(

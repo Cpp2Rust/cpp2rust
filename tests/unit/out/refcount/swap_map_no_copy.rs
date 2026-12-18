@@ -412,58 +412,42 @@ fn main_0() -> i32 {
         (m1.as_pointer()).bind_lvalue(),
         (m2.as_pointer()).bind_lvalue(),
     );
-    {
-        temporary!(__tmp_13: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (((temporary!(
-                __tmp_13,
-                (__tmp_13.as_pointer()).write((*m1.borrow()).len())
-            )
-            .read())
-                == 1_usize)
-                && (match ((Rc::new(RefCell::new(3))).as_pointer(),) {
-                    (__tmp_14,) => {
-                        ({
-                            (*m1.borrow_mut())
-                                .subscript_move((__tmp_14), || <Tracked>::default_constructed())
-                        })
-                    }
+    assert!(
+        (((*m1.borrow()).len() == 1_usize)
+            && (match ((Rc::new(RefCell::new(3))).as_pointer(),) {
+                (__tmp_13,) => {
+                    ({
+                        (*m1.borrow_mut())
+                            .subscript_move((__tmp_13), || <Tracked>::default_constructed())
+                    })
                 }
-                .with(|__s| __s.v)
-                    == 30))
-        )
-    };
-    {
-        temporary!(__tmp_15: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            ((((temporary!(
-                __tmp_15,
-                (__tmp_15.as_pointer()).write((*m2.borrow()).len())
-            )
-            .read())
-                == 2_usize)
-                && (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-                    (__tmp_16,) => {
-                        ({
-                            (*m2.borrow_mut())
-                                .subscript_move((__tmp_16), || <Tracked>::default_constructed())
-                        })
-                    }
+            }
+            .with(|__s| __s.v)
+                == 30))
+    );
+    assert!(
+        ((((*m2.borrow()).len() == 2_usize)
+            && (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+                (__tmp_14,) => {
+                    ({
+                        (*m2.borrow_mut())
+                            .subscript_move((__tmp_14), || <Tracked>::default_constructed())
+                    })
                 }
-                .with(|__s| __s.v)
-                    == 20))
-                && (match ((Rc::new(RefCell::new(2))).as_pointer(),) {
-                    (__tmp_17,) => {
-                        ({
-                            (*m2.borrow_mut())
-                                .subscript_move((__tmp_17), || <Tracked>::default_constructed())
-                        })
-                    }
+            }
+            .with(|__s| __s.v)
+                == 20))
+            && (match ((Rc::new(RefCell::new(2))).as_pointer(),) {
+                (__tmp_15,) => {
+                    ({
+                        (*m2.borrow_mut())
+                            .subscript_move((__tmp_15), || <Tracked>::default_constructed())
+                    })
                 }
-                .with(|__s| __s.v)
-                    == 10))
-        )
-    };
+            }
+            .with(|__s| __s.v)
+                == 10))
+    );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
@@ -673,43 +657,43 @@ fn main_0() -> i32 {
     let maps: Value<Box<[Map<i32, (Value<i32>, Value<Tracked>)>]>> = Rc::new(RefCell::new(
         (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
-    for __tmp_18 in 0..2 {
-        (maps.as_pointer().decay().offset(__tmp_18)).write(Map::new());
+    for __tmp_16 in 0..2 {
+        (maps.as_pointer().decay().offset(__tmp_16)).write(Map::new());
     }
     let _dtor_maps = std::mem::DropGuard::new(maps.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
-        temporary!(__tmp_19: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_21: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_17: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_19: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_19, Tracked::constructor_2(__tmp_19.as_pointer(), 1));
+            temporary!(__tmp_17, Tracked::constructor_2(__tmp_17.as_pointer(), 1));
             assign!(
-                *match (temporary!(__tmp_21 = Rc::new(RefCell::new(1))),) {
-                    (__tmp_20,) => {
+                *match (temporary!(__tmp_19 = Rc::new(RefCell::new(1))),) {
+                    (__tmp_18,) => {
                         ({
                             ((*maps.borrow_mut())[(0) as usize])
-                                .subscript_move((__tmp_20), || <Tracked>::default_constructed())
+                                .subscript_move((__tmp_18), || <Tracked>::default_constructed())
                         })
                     }
-                } = RvalueRef(__tmp_19)
+                } = RvalueRef(__tmp_17)
             )
         })
     };
     {
-        temporary!(__tmp_22: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_20: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_22: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_22, Tracked::constructor_2(__tmp_22.as_pointer(), 2));
+            temporary!(__tmp_20, Tracked::constructor_2(__tmp_20.as_pointer(), 2));
             assign!(
-                *match (temporary!(__tmp_24 = Rc::new(RefCell::new(2))),) {
-                    (__tmp_23,) => {
+                *match (temporary!(__tmp_22 = Rc::new(RefCell::new(2))),) {
+                    (__tmp_21,) => {
                         ({
                             ((*maps.borrow_mut())[(1) as usize])
-                                .subscript_move((__tmp_23), || <Tracked>::default_constructed())
+                                .subscript_move((__tmp_21), || <Tracked>::default_constructed())
                         })
                     }
-                } = RvalueRef(__tmp_22)
+                } = RvalueRef(__tmp_20)
             )
         })
     };
@@ -717,48 +701,32 @@ fn main_0() -> i32 {
         (maps.decay().offset(0)).bind_lvalue(),
         (maps.decay().offset(1)).bind_lvalue(),
     );
-    {
-        temporary!(__tmp_25: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (((temporary!(
-                __tmp_25,
-                (__tmp_25.as_pointer()).write(((*maps.borrow())[(0) as usize]).len())
-            )
-            .read())
-                == 1_usize)
-                && (match ((Rc::new(RefCell::new(2))).as_pointer(),) {
-                    (__tmp_26,) => {
-                        ({
-                            ((*maps.borrow_mut())[(0) as usize])
-                                .subscript_move((__tmp_26), || <Tracked>::default_constructed())
-                        })
-                    }
+    assert!(
+        ((((*maps.borrow())[(0) as usize]).len() == 1_usize)
+            && (match ((Rc::new(RefCell::new(2))).as_pointer(),) {
+                (__tmp_23,) => {
+                    ({
+                        ((*maps.borrow_mut())[(0) as usize])
+                            .subscript_move((__tmp_23), || <Tracked>::default_constructed())
+                    })
                 }
-                .with(|__s| __s.v)
-                    == 2))
-        )
-    };
-    {
-        temporary!(__tmp_27: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (((temporary!(
-                __tmp_27,
-                (__tmp_27.as_pointer()).write(((*maps.borrow())[(1) as usize]).len())
-            )
-            .read())
-                == 1_usize)
-                && (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-                    (__tmp_28,) => {
-                        ({
-                            ((*maps.borrow_mut())[(1) as usize])
-                                .subscript_move((__tmp_28), || <Tracked>::default_constructed())
-                        })
-                    }
+            }
+            .with(|__s| __s.v)
+                == 2))
+    );
+    assert!(
+        ((((*maps.borrow())[(1) as usize]).len() == 1_usize)
+            && (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+                (__tmp_24,) => {
+                    ({
+                        ((*maps.borrow_mut())[(1) as usize])
+                            .subscript_move((__tmp_24), || <Tracked>::default_constructed())
+                    })
                 }
-                .with(|__s| __s.v)
-                    == 1))
-        )
-    };
+            }
+            .with(|__s| __s.v)
+                == 1))
+    );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(c1, CopyOnly::constructor_1(1));
     object!(c2, CopyOnly::constructor_1(2));

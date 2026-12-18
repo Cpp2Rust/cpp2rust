@@ -103,13 +103,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*(m).subscript(&(sentinel), || 0_i32)) == (57005)));
     assert!(((*p) == (57005)));
-    {
-        temporary!(__tmp_5: usize = ZeroInitialization::zero_init());
-        assert!(
-            ((*temporary!(__tmp_5, (&raw mut __tmp_5).write((m).len())))
-                == ((((N) + (1)) as u32) as usize))
-        )
-    };
+    assert!((((m).len()) == ((((N) + (1)) as u32) as usize)));
     let mut prev: i32 = -1_i32;
     {
         object!(__begin1, (BidirectionalIterator<(i32, i32)>), |__begin1| {

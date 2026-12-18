@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+#include <cstddef>
 #include <iterator>
 #include <type_traits>
 #include <utility>
@@ -303,8 +304,7 @@ template <
               typename std::iterator_traits<T1>::reference,
               const typename std::iterator_traits<T1>::value_type &>::value)) &&
         !std::is_pointer<T1>::value>::type>
-typename std::iterator_traits<T1>::difference_type f18(const T1 &a0,
-                                                       const T1 &a1) {
+std::ptrdiff_t f18(const T1 &a0, const T1 &a1) {
   return a0 - a1;
 }
 
