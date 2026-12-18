@@ -44,7 +44,7 @@ pub fn test_0() {
         source,
         ((Value<i32>, Value<p1_constructible_from_Ratio>)),
         |source| (source.clone()).write((
-            Rc::new(RefCell::new(2)),
+            Rc::new(RefCell::new((2))),
             Rc::new(RefCell::new(
                 (p1_constructible_from_Ratio {
                     numerator: 9,

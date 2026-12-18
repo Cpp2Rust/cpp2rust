@@ -18,8 +18,8 @@ fn main_0() -> i32 {
             let mut __tmp_0 = { fds.decay() };
             match nix::unistd::pipe() {
                 Ok((__r, __w)) => {
-                    __tmp_0.write(FdRegistry::register(__r));
-                    elem!(__tmp_0, 1).write(FdRegistry::register(__w));
+                    (__tmp_0).write(FdRegistry::register(__r));
+                    elem!((__tmp_0), 1).write(FdRegistry::register(__w));
                     0
                 }
                 Err(__e) => {
@@ -33,13 +33,13 @@ fn main_0() -> i32 {
     (rset.as_pointer()).with_mut(|__s| __s.zero());
     {
         let mut __tmp_1 = { (*fds.borrow())[(0) as usize] };
-        (rset.as_pointer()).with_mut(|__s| __s.set(__tmp_1));
+        (rset.as_pointer()).with_mut(|__s| __s.set((__tmp_1)));
     };
     let tv: Value<libcc2rs::Timeval> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_2 = { (tv.as_pointer()).to_any() };
-        __tmp_2.memset((0) as u8, 16usize);
-        (__tmp_2).clone()
+        (__tmp_2).memset((0) as u8, (16usize));
+        ((__tmp_2).clone())
     };
     (*tv.borrow_mut()).tv_sec = (0 as ::libc::time_t);
     assert!(
@@ -48,21 +48,20 @@ fn main_0() -> i32 {
                 let mut __tmp_3 = { ((*fds.borrow())[(0) as usize] + 1) };
                 let mut __tmp_4 = { (rset.as_pointer()) };
                 let mut __tmp_5 = { (tv.as_pointer()) };
-                let __r_fds: Vec<i32> = match __tmp_4.is_null() {
+                let __r_fds: Vec<i32> = match (__tmp_4).is_null() {
                     true => Vec::new(),
-                    false => {
-                        __tmp_4.with(|__s| (0..__tmp_3).filter(|&__fd| __s.isset(__fd)).collect())
-                    }
+                    false => (__tmp_4)
+                        .with(|__s| (0..(__tmp_3)).filter(|&__fd| __s.isset(__fd)).collect()),
                 };
-                let __w_fds: Vec<i32> = match Ptr::<CFdSet>::null().is_null() {
+                let __w_fds: Vec<i32> = match (Ptr::<CFdSet>::null()).is_null() {
                     true => Vec::new(),
-                    false => Ptr::<CFdSet>::null()
-                        .with(|__s| (0..__tmp_3).filter(|&__fd| __s.isset(__fd)).collect()),
+                    false => (Ptr::<CFdSet>::null())
+                        .with(|__s| (0..(__tmp_3)).filter(|&__fd| __s.isset(__fd)).collect()),
                 };
-                let __e_fds: Vec<i32> = match Ptr::<CFdSet>::null().is_null() {
+                let __e_fds: Vec<i32> = match (Ptr::<CFdSet>::null()).is_null() {
                     true => Vec::new(),
-                    false => Ptr::<CFdSet>::null()
-                        .with(|__s| (0..__tmp_3).filter(|&__fd| __s.isset(__fd)).collect()),
+                    false => (Ptr::<CFdSet>::null())
+                        .with(|__s| (0..(__tmp_3)).filter(|&__fd| __s.isset(__fd)).collect()),
                 };
                 let mut __wanted = Vec::new();
                 __wanted.extend(&__r_fds);
@@ -83,31 +82,31 @@ fn main_0() -> i32 {
                     for __bfd in &__b[__rn + __wn..] {
                         __es.insert(*__bfd);
                     }
-                    let mut __tv = match __tmp_5.is_null() {
+                    let mut __tv = match (__tmp_5).is_null() {
                         true => None,
-                        false => Some(__tmp_5.with(|__t| {
+                        false => Some((__tmp_5).with(|__t| {
                             nix::sys::time::TimeVal::new(__t.tv_sec as _, __t.tv_usec as _)
                         })),
                     };
                     match nix::sys::select::select(
-                        __tmp_3,
-                        match __tmp_4.is_null() {
+                        (__tmp_3),
+                        match (__tmp_4).is_null() {
                             true => None,
                             false => Some(&mut __rs),
                         },
-                        match Ptr::<CFdSet>::null().is_null() {
+                        match (Ptr::<CFdSet>::null()).is_null() {
                             true => None,
                             false => Some(&mut __ws),
                         },
-                        match Ptr::<CFdSet>::null().is_null() {
+                        match (Ptr::<CFdSet>::null()).is_null() {
                             true => None,
                             false => Some(&mut __es),
                         },
                         __tv.as_mut(),
                     ) {
                         Ok(__n) => {
-                            if !__tmp_4.is_null() {
-                                __tmp_4.with_mut(|__s| {
+                            if !(__tmp_4).is_null() {
+                                (__tmp_4).with_mut(|__s| {
                                     __s.zero();
                                     for (__fd, __bfd) in __r_fds.iter().zip(&__b[..__rn]) {
                                         if __rs.contains(*__bfd) {
@@ -116,8 +115,8 @@ fn main_0() -> i32 {
                                     }
                                 });
                             }
-                            if !Ptr::<CFdSet>::null().is_null() {
-                                Ptr::<CFdSet>::null().with_mut(|__s| {
+                            if !(Ptr::<CFdSet>::null()).is_null() {
+                                (Ptr::<CFdSet>::null()).with_mut(|__s| {
                                     __s.zero();
                                     for (__fd, __bfd) in __w_fds.iter().zip(&__b[__rn..__rn + __wn])
                                     {
@@ -127,8 +126,8 @@ fn main_0() -> i32 {
                                     }
                                 });
                             }
-                            if !Ptr::<CFdSet>::null().is_null() {
-                                Ptr::<CFdSet>::null().with_mut(|__s| {
+                            if !(Ptr::<CFdSet>::null()).is_null() {
+                                (Ptr::<CFdSet>::null()).with_mut(|__s| {
                                     __s.zero();
                                     for (__fd, __bfd) in __e_fds.iter().zip(&__b[__rn + __wn..]) {
                                         if __es.contains(*__bfd) {
@@ -137,8 +136,8 @@ fn main_0() -> i32 {
                                     }
                                 });
                             }
-                            match (__tmp_5.is_null(), __tv.as_ref()) {
-                                (false, Some(__t)) => __tmp_5.with_mut(|__dst| {
+                            match ((__tmp_5).is_null(), __tv.as_ref()) {
+                                (false, Some(__t)) => (__tmp_5).with_mut(|__dst| {
                                     __dst.tv_sec = __t.tv_sec() as i64;
                                     __dst.tv_usec = __t.tv_usec() as i64;
                                 }),
@@ -159,7 +158,7 @@ fn main_0() -> i32 {
         ({
             !({
                 let mut __tmp_6 = { (*fds.borrow())[(0) as usize] };
-                if (rset.as_pointer()).with(|__s| __s.isset(__tmp_6)) {
+                if (rset.as_pointer()).with(|__s| __s.isset((__tmp_6))) {
                     1
                 } else {
                     0
@@ -169,10 +168,9 @@ fn main_0() -> i32 {
     );
     assert!(
         (match FdRegistry::with_fd(({ (*fds.borrow())[(1) as usize] }), |__fd| {
-            (Ptr::<i8>::from_string_literal(b"x"))
-                .to_any()
+            ((Ptr::<i8>::from_string_literal(b"x")).to_any())
                 .reinterpret_cast::<u8>()
-                .with_slice(1_usize, |__buf| nix::unistd::write(__fd, __buf))
+                .with_slice((1_usize), |__buf| nix::unistd::write(__fd, __buf))
         }) {
             Ok(__n) => __n as isize,
             Err(__e) => {
@@ -184,7 +182,7 @@ fn main_0() -> i32 {
     (rset.as_pointer()).with_mut(|__s| __s.zero());
     {
         let mut __tmp_7 = { (*fds.borrow())[(0) as usize] };
-        (rset.as_pointer()).with_mut(|__s| __s.set(__tmp_7));
+        (rset.as_pointer()).with_mut(|__s| __s.set((__tmp_7)));
     };
     (*tv.borrow_mut()).tv_sec = (1 as ::libc::time_t);
     assert!(
@@ -193,21 +191,20 @@ fn main_0() -> i32 {
                 let mut __tmp_8 = { ((*fds.borrow())[(0) as usize] + 1) };
                 let mut __tmp_9 = { (rset.as_pointer()) };
                 let mut __tmp_10 = { (tv.as_pointer()) };
-                let __r_fds: Vec<i32> = match __tmp_9.is_null() {
+                let __r_fds: Vec<i32> = match (__tmp_9).is_null() {
                     true => Vec::new(),
-                    false => {
-                        __tmp_9.with(|__s| (0..__tmp_8).filter(|&__fd| __s.isset(__fd)).collect())
-                    }
+                    false => (__tmp_9)
+                        .with(|__s| (0..(__tmp_8)).filter(|&__fd| __s.isset(__fd)).collect()),
                 };
-                let __w_fds: Vec<i32> = match Ptr::<CFdSet>::null().is_null() {
+                let __w_fds: Vec<i32> = match (Ptr::<CFdSet>::null()).is_null() {
                     true => Vec::new(),
-                    false => Ptr::<CFdSet>::null()
-                        .with(|__s| (0..__tmp_8).filter(|&__fd| __s.isset(__fd)).collect()),
+                    false => (Ptr::<CFdSet>::null())
+                        .with(|__s| (0..(__tmp_8)).filter(|&__fd| __s.isset(__fd)).collect()),
                 };
-                let __e_fds: Vec<i32> = match Ptr::<CFdSet>::null().is_null() {
+                let __e_fds: Vec<i32> = match (Ptr::<CFdSet>::null()).is_null() {
                     true => Vec::new(),
-                    false => Ptr::<CFdSet>::null()
-                        .with(|__s| (0..__tmp_8).filter(|&__fd| __s.isset(__fd)).collect()),
+                    false => (Ptr::<CFdSet>::null())
+                        .with(|__s| (0..(__tmp_8)).filter(|&__fd| __s.isset(__fd)).collect()),
                 };
                 let mut __wanted = Vec::new();
                 __wanted.extend(&__r_fds);
@@ -228,31 +225,31 @@ fn main_0() -> i32 {
                     for __bfd in &__b[__rn + __wn..] {
                         __es.insert(*__bfd);
                     }
-                    let mut __tv = match __tmp_10.is_null() {
+                    let mut __tv = match (__tmp_10).is_null() {
                         true => None,
-                        false => Some(__tmp_10.with(|__t| {
+                        false => Some((__tmp_10).with(|__t| {
                             nix::sys::time::TimeVal::new(__t.tv_sec as _, __t.tv_usec as _)
                         })),
                     };
                     match nix::sys::select::select(
-                        __tmp_8,
-                        match __tmp_9.is_null() {
+                        (__tmp_8),
+                        match (__tmp_9).is_null() {
                             true => None,
                             false => Some(&mut __rs),
                         },
-                        match Ptr::<CFdSet>::null().is_null() {
+                        match (Ptr::<CFdSet>::null()).is_null() {
                             true => None,
                             false => Some(&mut __ws),
                         },
-                        match Ptr::<CFdSet>::null().is_null() {
+                        match (Ptr::<CFdSet>::null()).is_null() {
                             true => None,
                             false => Some(&mut __es),
                         },
                         __tv.as_mut(),
                     ) {
                         Ok(__n) => {
-                            if !__tmp_9.is_null() {
-                                __tmp_9.with_mut(|__s| {
+                            if !(__tmp_9).is_null() {
+                                (__tmp_9).with_mut(|__s| {
                                     __s.zero();
                                     for (__fd, __bfd) in __r_fds.iter().zip(&__b[..__rn]) {
                                         if __rs.contains(*__bfd) {
@@ -261,8 +258,8 @@ fn main_0() -> i32 {
                                     }
                                 });
                             }
-                            if !Ptr::<CFdSet>::null().is_null() {
-                                Ptr::<CFdSet>::null().with_mut(|__s| {
+                            if !(Ptr::<CFdSet>::null()).is_null() {
+                                (Ptr::<CFdSet>::null()).with_mut(|__s| {
                                     __s.zero();
                                     for (__fd, __bfd) in __w_fds.iter().zip(&__b[__rn..__rn + __wn])
                                     {
@@ -272,8 +269,8 @@ fn main_0() -> i32 {
                                     }
                                 });
                             }
-                            if !Ptr::<CFdSet>::null().is_null() {
-                                Ptr::<CFdSet>::null().with_mut(|__s| {
+                            if !(Ptr::<CFdSet>::null()).is_null() {
+                                (Ptr::<CFdSet>::null()).with_mut(|__s| {
                                     __s.zero();
                                     for (__fd, __bfd) in __e_fds.iter().zip(&__b[__rn + __wn..]) {
                                         if __es.contains(*__bfd) {
@@ -282,8 +279,8 @@ fn main_0() -> i32 {
                                     }
                                 });
                             }
-                            match (__tmp_10.is_null(), __tv.as_ref()) {
-                                (false, Some(__t)) => __tmp_10.with_mut(|__dst| {
+                            match ((__tmp_10).is_null(), __tv.as_ref()) {
+                                (false, Some(__t)) => (__tmp_10).with_mut(|__dst| {
                                     __dst.tv_sec = __t.tv_sec() as i64;
                                     __dst.tv_usec = __t.tv_usec() as i64;
                                 }),
@@ -304,7 +301,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let mut __tmp_11 = { (*fds.borrow())[(0) as usize] };
-                if (rset.as_pointer()).with(|__s| __s.isset(__tmp_11)) {
+                if (rset.as_pointer()).with(|__s| __s.isset((__tmp_11))) {
                     1
                 } else {
                     0

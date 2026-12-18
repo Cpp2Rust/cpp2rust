@@ -11,7 +11,7 @@ pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::ne
     {
         let __static: CxxVector<u8> = {
             let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
-            Constructor::constructor((&raw mut __v), (3_usize,));
+            Constructor::constructor((&raw mut __v), ((3_usize),));
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -32,29 +32,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (*CxxVector::element((get_1()).bind_lvalue(), 1_usize)) = 4_u8;
+    (*CxxVector::element((get_1()).bind_lvalue(), (1_usize))) = 4_u8;
     object!(v, (Option<Box<CxxVector<u8>>>), |v| (v).write(Some(
-        Box::from_raw({
-            let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
-            Constructor::constructor((__p), (3_usize,));
-            __p
-        })
+        Box::from_raw(
+            ({
+                let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
+                Constructor::constructor((__p), ((3_usize),));
+                __p
+            })
+        )
     )));
     (*CxxVector::element(
-        (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
+        ((v).as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const CxxVector<u8> as *mut CxxVector<u8>
         }))
         .bind_lvalue(),
-        2_usize,
+        (2_usize),
     )) = 5_u8;
-    assert!((((*CxxVector::element((get_1()).bind_lvalue(), 1_usize)) as i32) == (4)));
+    assert!((((*CxxVector::element((get_1()).bind_lvalue(), (1_usize))) as i32) == (4)));
     assert!(
         (((*CxxVector::element(
-            (v.as_deref()
+            ((v).as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const CxxVector<u8>
                     as *mut CxxVector<u8>))
             .bind_lvalue(),
-            2_usize
+            (2_usize)
         )) as i32)
             == (5))
     );

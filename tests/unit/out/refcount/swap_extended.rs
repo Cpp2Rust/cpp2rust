@@ -64,7 +64,7 @@ fn main_0() -> i32 {
         )
     });
     object!(j, (Option<Value<i32>>), |j| (j.clone())
-        .write(Ptr::alloc(11).to_owned_opt()));
+        .write((Ptr::alloc(11)).to_owned_opt()));
     let mut k: Ptr<i32> = ({ (*j.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
     object!(l, (Option<Value<i32>>), |l| (l.clone())

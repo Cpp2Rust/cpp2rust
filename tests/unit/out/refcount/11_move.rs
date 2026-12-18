@@ -12,7 +12,7 @@ pub fn change_0(n: Ptr<Option<Value<i32>>>) {
     n.with_mut(|__b0| {
         (*__b0) = (*m.borrow_mut()).take();
     });
-    assert!(({ (*m.borrow()).as_pointer() }).is_null());
+    assert!((({ (*m.borrow()).as_pointer() }).is_null()));
 }
 pub fn main() {
     __cpp2rust_init_globals();

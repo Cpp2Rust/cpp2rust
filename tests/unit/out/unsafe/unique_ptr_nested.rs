@@ -44,35 +44,36 @@ unsafe fn main_0() -> i32 {
         };
         __v
     }))));
-    (*(*o
+    (*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner
-    .as_deref()
-    .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
+    .inner)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .x += 5;
-    let mut sum: i32 = (((*(*o
+    let mut sum: i32 = (((*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner
-    .as_deref()
-    .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
-    .x) + ((*(*o
+    .inner)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
+    .x) + ((*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner
-    .as_deref()
-    .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
+    .inner)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .y));
     object!(a, (Option<Box<i32>>), |a| (a).write(Some(Box::new(100))));
     object!(b, (Option<Box<i32>>), |b| (b).write(Some(Box::new(0))));
-    (*b.as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*a
+    (*(b)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*(a)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32));
     assert!(
         (((sum)
-            + (*b
+            + (*(b)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)))
             == (135))

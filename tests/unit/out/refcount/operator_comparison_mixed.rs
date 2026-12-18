@@ -189,7 +189,7 @@ fn main_0() -> i32 {
     assert!(({ operator_le_4(5_i64, s.as_pointer(),) }));
     assert!(({ operator_ge_6(Ptr::<i8>::from_string_literal(b"7"), s.as_pointer(),) }));
     assert!(({ operator_lt_5(s.as_pointer(), 7,) }));
-    assert!(!({ operator_lt_5(s.as_pointer(), 6,) }));
+    assert!((!({ operator_lt_5(s.as_pointer(), 6,) })));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

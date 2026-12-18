@@ -29,7 +29,7 @@ pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::
 });
 pub unsafe fn make_array_6(__return: *mut [i32; 3], mut calls: *mut i32) {
     (*calls).prefix_inc();
-    __return.write([1, 2, 3]);
+    __return.write(([1, 2, 3]));
     return;
 }
 pub unsafe fn tag_7(mut calls: *mut i32) -> *const libc::c_char {
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
     let mut result: i64 = {
         let mut __tmp_2 = { (bump_0((&mut calls as *mut i32), 1) as i64) };
         let mut __tmp_3 = { (bump_0((&mut calls as *mut i32), 2) as i64) };
-        __tmp_2
+        (__tmp_2)
     };
     libc::printf(
         c"order value=%ld calls=%d\n".as_ptr() as *const libc::c_char,
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
     result = {
         let mut __tmp_7 = { (read_calls_8((&mut calls as *mut i32)) as i64) };
         let mut __tmp_8 = { (bump_0((&mut calls as *mut i32), 2) as i64) };
-        __tmp_7
+        (__tmp_7)
     };
     libc::printf(
         c"snapshot value=%ld state=%d\n".as_ptr() as *const libc::c_char,
@@ -111,7 +111,7 @@ unsafe fn main_0() -> i32 {
         (calls),
     );
     calls = 0;
-    result = 1_i64;
+    result = (1_i64);
     libc::printf(
         c"pure n=%zu value=%ld folded=%ld calls=%d\n".as_ptr() as *const libc::c_char,
         (1),

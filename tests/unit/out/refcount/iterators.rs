@@ -12,17 +12,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(x, (Vec<i8>), |x| {
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"hello")).to_c_bytes();
         __bytes.push(0);
         (x.clone()).write(__bytes)
     });
     {
         object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1
             .clone())
-        .write(RandomAccessIterator::Vec(x.decay())));
+        .write(RandomAccessIterator::Vec((x.decay()))));
         object!(__end1, (RandomAccessIterator<i8>), |__end1| (__end1
             .clone())
-        .write(RandomAccessIterator::Vec(x.decay().to_last())));
+        .write(RandomAccessIterator::Vec((x.decay()).to_last())));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -37,10 +37,10 @@ fn main_0() -> i32 {
     {
         object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1
             .clone())
-        .write(RandomAccessIterator::Vec(x.decay())));
+        .write(RandomAccessIterator::Vec((x.decay()))));
         object!(__end1, (RandomAccessIterator<i8>), |__end1| (__end1
             .clone())
-        .write(RandomAccessIterator::Vec(x.decay().to_last())));
+        .write(RandomAccessIterator::Vec((x.decay()).to_last())));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -53,10 +53,10 @@ fn main_0() -> i32 {
     {
         object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1
             .clone())
-        .write(RandomAccessIterator::Vec(x.decay())));
+        .write(RandomAccessIterator::Vec((x.decay()))));
         object!(__end1, (RandomAccessIterator<i8>), |__end1| (__end1
             .clone())
-        .write(RandomAccessIterator::Vec(x.decay().to_last())));
+        .write(RandomAccessIterator::Vec((x.decay()).to_last())));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

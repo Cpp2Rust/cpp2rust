@@ -18,11 +18,11 @@ unsafe fn main_0() -> i32 {
         Box::leak((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     {
         let mut __tmp_0 = { (array as *mut ::libc::c_void) };
-        let byte_0 = __tmp_0 as *mut u8;
-        for offset in 0..(::std::mem::size_of::<i32>() as usize).wrapping_mul(100_usize) {
-            *byte_0.offset(offset as isize) = 0 as u8;
+        let byte_0 = (__tmp_0) as *mut u8;
+        for offset in 0..((::std::mem::size_of::<i32>() as usize).wrapping_mul(100_usize)) {
+            *byte_0.offset(offset as isize) = (0) as u8;
         }
-        __tmp_0
+        (__tmp_0)
     };
     (*array.offset((99) as isize)) = -1_i32;
     {

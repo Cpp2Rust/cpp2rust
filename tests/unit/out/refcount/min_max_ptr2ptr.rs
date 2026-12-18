@@ -43,12 +43,12 @@ fn main_0() -> i32 {
         ({
             ({
                 (if LessThanComparable::is_less(
-                    high.as_pointer().clone().bind_lvalue_const(),
-                    low.as_pointer().clone().bind_lvalue_const(),
+                    (high.as_pointer()).clone().bind_lvalue_const(),
+                    (low.as_pointer()).clone().bind_lvalue_const(),
                 ) {
-                    high.as_pointer()
+                    (high.as_pointer())
                 } else {
-                    low.as_pointer()
+                    (low.as_pointer())
                 }
                 .read())
             } == { (*low.borrow()).clone() })
@@ -58,12 +58,12 @@ fn main_0() -> i32 {
         ({
             ({
                 (if LessThanComparable::is_less(
-                    low.as_pointer().clone().bind_lvalue_const(),
-                    high.as_pointer().clone().bind_lvalue_const(),
+                    (low.as_pointer()).clone().bind_lvalue_const(),
+                    (high.as_pointer()).clone().bind_lvalue_const(),
                 ) {
-                    low.as_pointer()
+                    (low.as_pointer())
                 } else {
-                    high.as_pointer()
+                    (high.as_pointer())
                 }
                 .read())
             } == { (*low.borrow()).clone() })
@@ -73,12 +73,12 @@ fn main_0() -> i32 {
         ({
             ({
                 (if LessThanComparable::is_less(
-                    low.as_pointer().clone().bind_lvalue_const(),
-                    high.as_pointer().clone().bind_lvalue_const(),
+                    (low.as_pointer()).clone().bind_lvalue_const(),
+                    (high.as_pointer()).clone().bind_lvalue_const(),
                 ) {
-                    high.as_pointer()
+                    (high.as_pointer())
                 } else {
-                    low.as_pointer()
+                    (low.as_pointer())
                 }
                 .read())
             } == { (*high.borrow()).clone() })
@@ -88,12 +88,12 @@ fn main_0() -> i32 {
         ({
             ({
                 (if LessThanComparable::is_less(
-                    high.as_pointer().clone().bind_lvalue_const(),
-                    low.as_pointer().clone().bind_lvalue_const(),
+                    (high.as_pointer()).clone().bind_lvalue_const(),
+                    (low.as_pointer()).clone().bind_lvalue_const(),
                 ) {
-                    low.as_pointer()
+                    (low.as_pointer())
                 } else {
-                    high.as_pointer()
+                    (high.as_pointer())
                 }
                 .read())
             } == { (*high.borrow()).clone() })

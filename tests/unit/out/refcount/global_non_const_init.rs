@@ -70,7 +70,7 @@ thread_local!(
         let __static: Value<Vec<i8>> = Rc::new(RefCell::new({
             let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
+                let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
                 __bytes.push(0);
                 (__v.as_pointer()).write(__bytes)
             };
@@ -161,7 +161,7 @@ fn main_0() -> i32 {
     assert!(({ arg_ctor_8.with(|rc| *rc.borrow()).v } == 7));
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"abc").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"abc")).with_c_str(|__s| {
                 (*str_9.with(Value::clone).borrow())
                     [..(*str_9.with(Value::clone).borrow()).len().saturating_sub(1)]
                     == *__s

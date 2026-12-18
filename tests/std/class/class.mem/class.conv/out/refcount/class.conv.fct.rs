@@ -185,11 +185,11 @@ pub fn test_2() {
         }));
     assert!(({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(on.as_pointer()),) }));
     assert!(
-        !({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(off.as_pointer()),) })
+        (!({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(off.as_pointer()),) }))
     );
     let mut cast: bool =
         ({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(on.as_pointer())) });
-    assert!(cast);
+    assert!((cast));
 }
 #[derive(
     TypeTraits,

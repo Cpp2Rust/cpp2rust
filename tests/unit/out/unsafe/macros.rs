@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn base_name_0(mut path: *const libc::c_char) -> *const libc::c_char {
     let mut slash: *const libc::c_char =
-        (libc::strrchr(path, (('/' as libc::c_char) as i32)) as *const libc::c_char);
+        (libc::strrchr((path), (('/' as libc::c_char) as i32)) as *const libc::c_char);
     return if !(slash).is_null() {
         slash.offset((1) as isize)
     } else {

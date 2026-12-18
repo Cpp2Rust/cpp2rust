@@ -56,12 +56,13 @@ unsafe fn main_0() -> i32 {
             };
         },
         || -> i32 {
-            return if !(u
+            return if !((u)
                 .as_deref_mut()
                 .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
             .is_null()
             {
-                (*u.as_deref()
+                (*(u)
+                    .as_deref()
                     .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             } else {
                 0

@@ -165,7 +165,7 @@ pub unsafe fn make_1() -> p5_rvalue_binds_to_unqualified_implicit_object_paramet
 pub unsafe fn test_2() {
     {
         temporary!(__tmp_0: p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter = ZeroInitialization::zero_init());
-        assert!(( ( p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter :: bump ( LvalueRef::bind(&mut ( * (temporary!(__tmp_0 = <p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter >::default() ) ) ) ) , ) ) == ( 2 ) ) )
+        assert!((( ( p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter :: bump ( LvalueRef::bind(&mut ( * (temporary!(__tmp_0 = <p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter >::default() ) ) ) ) , ) ) == ( 2 ) ) ))
     };
     {
         temporary!(__tmp_1: p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter = ZeroInitialization::zero_init());

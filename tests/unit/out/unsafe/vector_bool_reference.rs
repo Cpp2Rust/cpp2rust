@@ -22,27 +22,27 @@ unsafe fn main_0() -> i32 {
         )
     ));
     object!(r1, (*mut bool), |r1| (r1)
-        .write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
+        .write(CxxVector::element((&mut v1).bind_lvalue(), (0_usize))));
     {
         temporary!(__tmp_0: *mut bool = ZeroInitialization::zero_init());
         assert!(
-            (*(*temporary!(
+            ((*(*temporary!(
                 __tmp_0,
-                (&raw mut __tmp_0).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            ))) && (*r1)
+                (&raw mut __tmp_0).write(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)))
+            ))) && (*(r1)))
         )
     };
     {
-        *r1 = false;
-        r1
+        *(r1) = (false);
+        (r1)
     };
     {
         temporary!(__tmp_1: *mut bool = ZeroInitialization::zero_init());
         assert!(
-            !(*(*temporary!(
+            (!(*(*temporary!(
                 __tmp_1,
-                (&raw mut __tmp_1).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            )))
+                (&raw mut __tmp_1).write(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)))
+            ))))
         )
     };
     object!(it, (RandomAccessIterator<bool>), |it| (it)
@@ -51,27 +51,27 @@ unsafe fn main_0() -> i32 {
         Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()
     ));
     {
-        *r2 = true;
-        r2
+        *(r2) = (true);
+        (r2)
     };
     {
         temporary!(__tmp_2: *mut bool = ZeroInitialization::zero_init());
         assert!(
-            *(*temporary!(
+            (*(*temporary!(
                 __tmp_2,
-                (&raw mut __tmp_2).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            ))
+                (&raw mut __tmp_2).write(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)))
+            )))
         )
     };
     {
         temporary!(__tmp_4: *mut bool = ZeroInitialization::zero_init());
         match ((temporary!(
             __tmp_4,
-            (&raw mut __tmp_4).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
+            (&raw mut __tmp_4).write(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)))
         ) as *mut *mut bool),)
         {
             (__tmp_3,) => {
-                *(*__tmp_3) = false;
+                *(*__tmp_3) = (false);
                 (*__tmp_3)
             }
         }
@@ -79,10 +79,10 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_5: *mut bool = ZeroInitialization::zero_init());
         assert!(
-            !(*(*temporary!(
+            (!(*(*temporary!(
                 __tmp_5,
-                (&raw mut __tmp_5).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            )))
+                (&raw mut __tmp_5).write(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)))
+            ))))
         )
     };
     {
@@ -96,7 +96,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         let mut b: bool = {
             temporary!(__tmp_7: *mut bool = ZeroInitialization::zero_init());
-            *match ((temporary!(
+            *(match ((temporary!(
                 __tmp_7,
                 (&raw mut __tmp_7).write(CxxVector::element(
                     (&mut v).bind_lvalue(),
@@ -105,12 +105,12 @@ unsafe fn main_0() -> i32 {
             ) as *mut *mut bool),)
             {
                 (__tmp_6,) => {
-                    *(*__tmp_6) = true;
+                    *(*__tmp_6) = (true);
                     (*__tmp_6)
                 }
-            }
+            })
         };
-        assert!((b) && ((i) == (1)));
+        assert!(((b) && ((i) == (1))));
     }
     return 0;
 }

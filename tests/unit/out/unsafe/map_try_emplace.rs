@@ -178,8 +178,10 @@ unsafe fn main_0() -> i32 {
                                                             'for_body: {
                                                                 if (((subset) & ((1) << (k))) != 0)
                                                                 {
-                                                                    (*m.subscript(&k, || 0_i32)) =
-                                                                        ((10) + (k));
+                                                                    (*(m)
+                                                                        .subscript(&(k), || {
+                                                                            0_i32
+                                                                        })) = ((10) + (k));
                                                                     size.prefix_inc();
                                                                 }
                                                             }
@@ -199,9 +201,10 @@ unsafe fn main_0() -> i32 {
                                                                     as *mut i32),)
                                                                 {
                                                                     (__tmp_2,) => (result).write(
-                                                                        m.try_emplace(key, || {
-                                                                            (*__tmp_2)
-                                                                        }),
+                                                                        (m).try_emplace(
+                                                                            (key),
+                                                                            || (*__tmp_2),
+                                                                        ),
                                                                     ),
                                                                 };
                                                             } else {
@@ -213,9 +216,10 @@ unsafe fn main_0() -> i32 {
                                                                     as *mut i32),)
                                                                 {
                                                                     (__tmp_4,) => (result).write(
-                                                                        m.try_emplace(key, || {
-                                                                            (*__tmp_4)
-                                                                        }),
+                                                                        (m).try_emplace(
+                                                                            (key),
+                                                                            || (*__tmp_4),
+                                                                        ),
                                                                     ),
                                                                 };
                                                             }
@@ -228,17 +232,18 @@ unsafe fn main_0() -> i32 {
                                                             as i32))
                                                         != 0;
                                                     ok = ((ok as i32)
-                                                        & ((((result.1) as i32) == (!(hit) as i32))
+                                                        & (((((result).1) as i32)
+                                                            == (!(hit) as i32))
                                                             as i32))
                                                         != 0;
                                                     let mut found: bool = {
                                                         temporary!(__tmp_6: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
                                                         Cpp17EqualityComparable::is_equal(
-                                                            (&mut result.0).bind_lvalue_const(),
+                                                            (&mut (result).0).bind_lvalue_const(),
                                                             (temporary!(
                                                                 __tmp_6,
                                                                 (&raw mut __tmp_6)
-                                                                    .write(m.find(&key))
+                                                                    .write((m).find(&(key)))
                                                             ))
                                                             .bind_lvalue_const(),
                                                         )
@@ -250,7 +255,7 @@ unsafe fn main_0() -> i32 {
                                                                 ZeroInitialization::zero_init();
                                                             (&raw mut __v).write(
                                                                 Indirection::indirection(
-                                                                    (&mut result.0)
+                                                                    (&mut (result).0)
                                                                         .bind_lvalue_const(),
                                                                 )
                                                                 .as_ptr(),
@@ -266,7 +271,7 @@ unsafe fn main_0() -> i32 {
                                                                 ZeroInitialization::zero_init();
                                                             (&raw mut __v).write(
                                                                 Indirection::indirection(
-                                                                    (&mut result.0)
+                                                                    (&mut (result).0)
                                                                         .bind_lvalue_const(),
                                                                 )
                                                                 .as_ptr(),
@@ -284,7 +289,7 @@ unsafe fn main_0() -> i32 {
                                                         & ((({
                                                             let mut __v: usize =
                                                                 ZeroInitialization::zero_init();
-                                                            (&raw mut __v).write(m.len());
+                                                            (&raw mut __v).write((m).len());
                                                             __v
                                                         }) == (((size) + (!(hit) as i32))
                                                             as usize))
@@ -316,7 +321,7 @@ unsafe fn main_0() -> i32 {
             let mut __v: (BidirectionalIterator<(i32, Item)>, bool) =
                 ZeroInitialization::zero_init();
             match ((temporary!(__tmp_8 = 10) as *mut i32),) {
-                (__tmp_7,) => (&raw mut __v).write(items.try_emplace(key, || {
+                (__tmp_7,) => (&raw mut __v).write((items).try_emplace((key), || {
                     let mut __v: Item = ZeroInitialization::zero_init();
                     Item::constructor_2(&raw mut __v, (*__tmp_7));
                     __v
@@ -337,7 +342,7 @@ unsafe fn main_0() -> i32 {
         ((BidirectionalIterator<(i32, Item)>, bool)),
         |hit| match ((argument_4(&mut source,) as *mut Item),) {
             (__tmp_9,) => {
-                (hit).write(items.try_emplace(key, || {
+                (hit).write((items).try_emplace((key), || {
                     let mut __v: Item = ZeroInitialization::zero_init();
                     Item::constructor_3(&raw mut __v, LvalueRef::bind(__tmp_9));
                     __v
@@ -353,11 +358,11 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32)
-        & (((!(hit.1))
+        & (((!((hit).1))
             && (((*{
                 let mut __v: *mut (i32, Item) = ZeroInitialization::zero_init();
                 (&raw mut __v)
-                    .write(Indirection::indirection((&mut hit.0).bind_lvalue_const()).as_ptr());
+                    .write(Indirection::indirection((&mut (hit).0).bind_lvalue_const()).as_ptr());
                 __v
             })
             .1
@@ -369,7 +374,7 @@ unsafe fn main_0() -> i32 {
         ((BidirectionalIterator<(i32, Item)>, bool)),
         |move_hit| match ((argument_4(&mut source,) as *mut Item),) {
             (__tmp_10,) => {
-                (move_hit).write(items.try_emplace(key, || {
+                (move_hit).write((items).try_emplace((key), || {
                     let mut __v: Item = ZeroInitialization::zero_init();
                     Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_10));
                     __v
@@ -384,14 +389,14 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (0)))
             as i32))
         != 0;
-    ok = ((ok as i32) & (((!(move_hit.1)) && ((source.value) == (20))) as i32)) != 0;
+    ok = ((ok as i32) & (((!((move_hit).1)) && ((source.value) == (20))) as i32)) != 0;
     key.prefix_inc();
     object!(
         copied,
         ((BidirectionalIterator<(i32, Item)>, bool)),
         |copied| match ((argument_4(&mut source,) as *mut Item),) {
             (__tmp_11,) => {
-                (copied).write(items.try_emplace(key, || {
+                (copied).write((items).try_emplace((key), || {
                     let mut __v: Item = ZeroInitialization::zero_init();
                     Item::constructor_3(&raw mut __v, LvalueRef::bind(__tmp_11));
                     __v
@@ -407,11 +412,12 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32)
-        & (((copied.1)
+        & ((((copied).1)
             && (((*{
                 let mut __v: *mut (i32, Item) = ZeroInitialization::zero_init();
-                (&raw mut __v)
-                    .write(Indirection::indirection((&mut copied.0).bind_lvalue_const()).as_ptr());
+                (&raw mut __v).write(
+                    Indirection::indirection((&mut (copied).0).bind_lvalue_const()).as_ptr(),
+                );
                 __v
             })
             .1
@@ -424,7 +430,7 @@ unsafe fn main_0() -> i32 {
         ((BidirectionalIterator<(i32, Item)>, bool)),
         |moved| match ((argument_4(&mut source,) as *mut Item),) {
             (__tmp_12,) => {
-                (moved).write(items.try_emplace(key, || {
+                (moved).write((items).try_emplace((key), || {
                     let mut __v: Item = ZeroInitialization::zero_init();
                     Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_12));
                     __v
@@ -440,11 +446,11 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((moved.1)
+        & (((((moved).1)
             && (((*{
                 let mut __v: *mut (i32, Item) = ZeroInitialization::zero_init();
                 (&raw mut __v)
-                    .write(Indirection::indirection((&mut moved.0).bind_lvalue_const()).as_ptr());
+                    .write(Indirection::indirection((&mut (moved).0).bind_lvalue_const()).as_ptr());
                 __v
             })
             .1
@@ -462,7 +468,7 @@ unsafe fn main_0() -> i32 {
             let mut __v: (BidirectionalIterator<(i32, RefItem)>, bool) =
                 ZeroInitialization::zero_init();
             match ((temporary!(__tmp_14 = 5) as *mut i32),) {
-                (__tmp_13,) => (&raw mut __v).write(refs.try_emplace(key, || {
+                (__tmp_13,) => (&raw mut __v).write((refs).try_emplace((key), || {
                     let mut __v: RefItem = ZeroInitialization::zero_init();
                     RefItem::constructor_2(
                         &raw mut __v,
@@ -484,7 +490,7 @@ unsafe fn main_0() -> i32 {
                 (reference_5(&mut counter) as *mut i32),
                 (temporary!(__tmp_17 = 2) as *mut i32),
             ) {
-                (__tmp_15, __tmp_16) => (ref_hit).write(refs.try_emplace(key, || {
+                (__tmp_15, __tmp_16) => (ref_hit).write((refs).try_emplace((key), || {
                     let mut __v: RefItem = ZeroInitialization::zero_init();
                     RefItem::constructor_2(&raw mut __v, LvalueRef::bind(__tmp_15), (*__tmp_16));
                     __v
@@ -496,7 +502,7 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (5))
             && ((counter) == (5)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (0)))
-            && (!(ref_hit.1))) as i32))
+            && (!((ref_hit).1))) as i32))
         != 0;
     key.prefix_inc();
     object!(
@@ -508,7 +514,7 @@ unsafe fn main_0() -> i32 {
                 (reference_5(&mut counter) as *mut i32),
                 (temporary!(__tmp_20 = 2) as *mut i32),
             ) {
-                (__tmp_18, __tmp_19) => (ref_new).write(refs.try_emplace(key, || {
+                (__tmp_18, __tmp_19) => (ref_new).write((refs).try_emplace((key), || {
                     let mut __v: RefItem = ZeroInitialization::zero_init();
                     RefItem::constructor_2(&raw mut __v, LvalueRef::bind(__tmp_18), (*__tmp_19));
                     __v
@@ -520,13 +526,13 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (6))
             && ((counter) == (7)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (1)))
-            && (ref_new.1)) as i32))
+            && ((ref_new).1)) as i32))
         != 0;
     ok = ((ok as i32)
         & (((((*{
             let mut __v: *mut (i32, RefItem) = ZeroInitialization::zero_init();
             (&raw mut __v)
-                .write(Indirection::indirection((&mut ref_hit.0).bind_lvalue_const()).as_ptr());
+                .write(Indirection::indirection((&mut (ref_hit).0).bind_lvalue_const()).as_ptr());
             __v
         })
         .1
@@ -534,8 +540,9 @@ unsafe fn main_0() -> i32 {
             == (5))
             && (((*{
                 let mut __v: *mut (i32, RefItem) = ZeroInitialization::zero_init();
-                (&raw mut __v)
-                    .write(Indirection::indirection((&mut ref_new.0).bind_lvalue_const()).as_ptr());
+                (&raw mut __v).write(
+                    Indirection::indirection((&mut (ref_new).0).bind_lvalue_const()).as_ptr(),
+                );
                 __v
             })
             .1
@@ -557,7 +564,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_22: Item = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_22, Item::constructor_2(&raw mut __tmp_22, 30)) as *mut Item),)
             {
-                (__tmp_21,) => (temporary_hit).write(items.try_emplace(key, || {
+                (__tmp_21,) => (temporary_hit).write((items).try_emplace((key), || {
                     let mut __v: Item = ZeroInitialization::zero_init();
                     Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_21));
                     __v
@@ -569,7 +576,7 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (0)))
-            && (!(temporary_hit.1))) as i32))
+            && (!((temporary_hit).1))) as i32))
         != 0;
     key.prefix_inc();
     key.prefix_inc();
@@ -581,7 +588,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_24: Item = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_24, Item::constructor_2(&raw mut __tmp_24, 40)) as *mut Item),)
             {
-                (__tmp_23,) => (temporary_new).write(items.try_emplace(key, || {
+                (__tmp_23,) => (temporary_new).write((items).try_emplace((key), || {
                     let mut __v: Item = ZeroInitialization::zero_init();
                     Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_23));
                     __v
@@ -593,13 +600,13 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (1)))
-            && (temporary_new.1)) as i32))
+            && ((temporary_new).1)) as i32))
         != 0;
     ok = ((ok as i32)
         & ((((*{
             let mut __v: *mut (i32, Item) = ZeroInitialization::zero_init();
             (&raw mut __v).write(
-                Indirection::indirection((&mut temporary_new.0).bind_lvalue_const()).as_ptr(),
+                Indirection::indirection((&mut (temporary_new).0).bind_lvalue_const()).as_ptr(),
             );
             __v
         })

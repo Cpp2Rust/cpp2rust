@@ -21,7 +21,7 @@ pub struct SafePointer {
 impl SafePointer {
     pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.ptr.clone())
+        (this.with(|__s| __s.ptr.clone()))
             .as_pointer()
             .with_mut(|__v| {
                 __v.prefix_inc();
@@ -105,16 +105,15 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         })))
     ));
     ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
-    ({ (*safe_ptr.upgrade().deref()).as_pointer() })
-        .with(|__s| (__s).ptr.clone())
+    (({ (*safe_ptr.upgrade().deref()).as_pointer() }).with(|__s| (__s).ptr.clone()))
         .as_pointer()
         .write(
             ({
                 ({
-                    (({ (*safe_ptr.upgrade().deref()).as_pointer() })
-                        .with(|__s| (__s).ptr.clone())
-                        .as_pointer()
-                        .read())
+                    ((({ (*safe_ptr.upgrade().deref()).as_pointer() })
+                        .with(|__s| (__s).ptr.clone()))
+                    .as_pointer()
+                    .read())
                 } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).x) })
             } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).y) }),
         );
@@ -125,9 +124,8 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
         safe_ptr.with_mut(|__v: &mut Option<Value<SafePointer>>| __v.take())
     ));
     object!(p, (Option<Value<Pair>>), |p| (p.clone())
-        .write(Ptr::alloc(<Pair>::default()).to_owned_opt()));
-    return ((({ (*x.borrow()).as_pointer() })
-        .with(|__s| (__s).ptr.clone())
+        .write((Ptr::alloc(<Pair>::default())).to_owned_opt()));
+    return (((({ (*x.borrow()).as_pointer() }).with(|__s| (__s).ptr.clone()))
         .as_pointer()
         .read())
         + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x));
@@ -136,7 +134,7 @@ pub fn RndStuff_2() {
     object!(x1, (Option<Value<Box<[i32]>>>), |x1| (x1.clone())
         .write(None));
     object!(x2, (Option<Value<Box<[i32]>>>), |x2| (x2.clone()).write(
-        Ptr::alloc_array((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).to_owned_opt()
+        (Ptr::alloc_array((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>())).to_owned_opt()
     ));
     {
         let mut i: i32 = 0;
@@ -147,8 +145,8 @@ pub fn RndStuff_2() {
             i.prefix_inc();
         }
     }
-    x2.as_pointer().write(
-        Ptr::alloc_array((0..200_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).to_owned_opt(),
+    (x2.as_pointer()).write(
+        (Ptr::alloc_array((0..200_usize).map(|_| 0_i32).collect::<Box<[i32]>>())).to_owned_opt(),
     );
     {
         let mut i: i32 = 0;
@@ -171,7 +169,7 @@ pub fn RndStuff_2() {
     }
     object!(x3, (Option<Value<Box<[Pair]>>>), |x3| (x3.clone()).write(
         Some(Rc::new(RefCell::new(
-            (0..10_usize)
+            (0..(10_usize))
                 .map(|_| <Pair>::default())
                 .collect::<Box<[_]>>(),
         )))
@@ -204,12 +202,12 @@ pub fn RndStuff_2() {
             i.prefix_inc();
         }
     }
-    x3.as_pointer().write(
-        Ptr::alloc_array(
+    (x3.as_pointer()).write(
+        (Ptr::alloc_array(
             (0..50_usize)
                 .map(|_| <Pair>::default())
                 .collect::<Box<[Pair]>>(),
-        )
+        ))
         .to_owned_opt(),
     );
     {
@@ -248,12 +246,12 @@ pub fn RndStuff_2() {
 pub fn unique_ptr_that_wraps_container_3() {
     object!(v, (Option<Value<Box<[Vec<i8>]>>>), |v| (v.clone()).write(
         Some(Rc::new(RefCell::new(
-            (0..2_usize).map(|_| vec![0]).collect::<Box<[_]>>(),
+            (0..(2_usize)).map(|_| vec![0]).collect::<Box<[_]>>(),
         )))
     ));
     assert!(
         ({
-            (((*({ (*v.borrow()).decay().offset(0_usize) })
+            (((*({ (*v.borrow()).decay().offset((0_usize)) })
                 .upgrade()
                 .deref())
             .len()
@@ -263,7 +261,7 @@ pub fn unique_ptr_that_wraps_container_3() {
     );
     assert!(
         ({
-            (((*({ (*v.borrow()).decay().offset(1_usize) })
+            (((*({ (*v.borrow()).decay().offset((1_usize)) })
                 .upgrade()
                 .deref())
             .len()
@@ -302,10 +300,10 @@ fn main_0() -> i32 {
         )
     };
     object!(p, (Option<Value<i32>>), |p| (p.clone())
-        .write(Ptr::alloc(1).to_owned_opt()));
-    p.as_pointer().write(Ptr::alloc(2).to_owned_opt());
+        .write((Ptr::alloc(1)).to_owned_opt()));
+    (p.as_pointer()).write((Ptr::alloc(2)).to_owned_opt());
     assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));
-    p.as_pointer().write(None);
+    (p.as_pointer()).write(None);
     assert!(({ (*p.borrow()).is_none() }));
     ({ unique_ptr_that_wraps_container_3() });
     return 0;

@@ -44,7 +44,7 @@ pub unsafe fn test_1() {
     {
         object!(v, (CxxVector<Counted>), |v| Constructor::constructor(
             (v),
-            (3_usize,)
+            ((3_usize),)
         ));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
     }
@@ -53,7 +53,7 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     {
         object!(h, (Holder), |h| {
-            Constructor::constructor((&raw mut (*h).items), (2_usize,));
+            Constructor::constructor((&raw mut (*h).items), ((2_usize),));
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     }
@@ -63,7 +63,7 @@ pub unsafe fn test_3() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     let mut p: *mut CxxVector<Counted> = {
         let __p: *mut CxxVector<Counted> = Box::leak(Box::new(<CxxVector<Counted>>::zero_init()));
-        Constructor::constructor((__p), (4_usize,));
+        Constructor::constructor((__p), ((4_usize),));
         __p
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));

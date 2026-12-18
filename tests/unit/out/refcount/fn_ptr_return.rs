@@ -24,7 +24,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut f: FnPtr<fn(i32) -> i32> = ({ pick_2(1) });
-    assert!(!((f).is_null()));
+    assert!((!((f).is_null())));
     assert!(({ (f).clone() } == { FnPtr::<fn(i32) -> i32>::new(inc_0) }));
     assert!((({ f.call(10,) }) == 11));
     let mut g: FnPtr<fn(i32) -> i32> = ({ pick_2(0) });

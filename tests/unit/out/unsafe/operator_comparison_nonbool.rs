@@ -483,8 +483,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((xs[(0) as usize].v) == (1)) && ((xs[(1) as usize].v) == (2)))
-            && ((xs[(2) as usize].v) == (3))
+        ((((xs[(0) as usize].v) == (1)) && ((xs[(1) as usize].v) == (2)))
+            && ((xs[(2) as usize].v) == (3)))
     );
     let mut p: Custom = Custom { v: 5 };
     let mut q: Custom = Custom { v: 2 };
@@ -540,8 +540,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((ms[(0) as usize].v) == (4)) && ((ms[(1) as usize].v) == (5)))
-            && ((ms[(2) as usize].v) == (6))
+        ((((ms[(0) as usize].v) == (4)) && ((ms[(1) as usize].v) == (5)))
+            && ((ms[(2) as usize].v) == (6)))
     );
     assert!(
         (({
@@ -553,33 +553,35 @@ unsafe fn main_0() -> i32 {
     let mut b2: Boolish = Boolish { v: 2 };
     {
         temporary!(__tmp_6: MyBool = ZeroInitialization::zero_init());
-        assert!(MyBool::to_bool(LvalueRef::bind(
-            &(*(temporary!(
-                __tmp_6 = ({
-                    let _a: Boolish = b1;
-                    operator_eq_6(_a, Boolish { v: 1 })
-                })
-            )))
-        ),))
+        assert!(
+            (MyBool::to_bool(LvalueRef::bind(
+                &(*(temporary!(
+                    __tmp_6 = ({
+                        let _a: Boolish = b1;
+                        operator_eq_6(_a, Boolish { v: 1 })
+                    })
+                )))
+            ),))
+        )
     };
     {
         temporary!(__tmp_7: MyBool = ZeroInitialization::zero_init());
         assert!(
-            !(MyBool::to_bool(LvalueRef::bind(
+            (!(MyBool::to_bool(LvalueRef::bind(
                 &(*(temporary!(
                     __tmp_7 = ({
                         let _a: Boolish = b2;
                         operator_lt_7(_a, b1)
                     })
                 )))
-            ),))
+            ),)))
         )
     };
     let mut lt: MyBool = ({
         let _a: Boolish = b1;
         operator_lt_7(_a, b2)
     });
-    assert!(lt.value);
+    assert!((lt.value));
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
     {
         temporary!(__tmp_8: *mut Boolish = ZeroInitialization::zero_init());
@@ -626,14 +628,16 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((bs[(0) as usize].v) == (1)) && ((bs[(1) as usize].v) == (2)))
-            && ((bs[(2) as usize].v) == (3))
+        ((((bs[(0) as usize].v) == (1)) && ((bs[(1) as usize].v) == (2)))
+            && ((bs[(2) as usize].v) == (3)))
     );
     let mut ri1: RefInt = RefInt { v: 1 };
     let mut ri2: RefInt = RefInt { v: 2 };
-    assert!(RefBool::to_bool(LvalueRef::bind(
-        &raw const (*RefInt::operator_eq(LvalueRef::bind(&raw const ri1), &ri2,))
-    ),));
+    assert!(
+        (RefBool::to_bool(LvalueRef::bind(
+            &raw const (*RefInt::operator_eq(LvalueRef::bind(&raw const ri1), &ri2,))
+        ),))
+    );
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     {
         temporary!(__tmp_10: *mut RefInt = ZeroInitialization::zero_init());
@@ -655,7 +659,7 @@ unsafe fn main_0() -> i32 {
                         Indirection::indirection(__it.bind_lvalue_const())
                             .as_ptr()
                             .bind_lvalue_const(),
-                        (&ri2).bind_lvalue_const(),
+                        (&(ri2)).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }

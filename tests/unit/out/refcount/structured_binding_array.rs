@@ -28,7 +28,7 @@ fn main_0() -> i32 {
     };
     assert!(({ ((*arr.borrow())[(0) as usize] == 7) }));
     assert!(({ ((*arr.borrow())[(2) as usize] == 5) }));
-    let std_arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([4, 5, 6])));
+    let std_arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(([4, 5, 6]))));
     let mut last: i32 = (std_arr.decay().offset((2) as isize).read());
     std_arr.decay().write(8);
     let __decomp_2: Ptr<Box<[i32]>> = std_arr.as_pointer();

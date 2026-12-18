@@ -22,9 +22,9 @@ pub unsafe fn temporary_1(__return: *mut Vec<libc::c_char>, calls: *mut i32) {
     (*calls).prefix_inc();
     (__return).write(
         std::slice::from_raw_parts(
-            c"hello".as_ptr(),
+            (c"hello".as_ptr()),
             (0..)
-                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
                 .count()
                 + 1,
         )
@@ -41,9 +41,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, (Vec<libc::c_char>), |s| (s).write(
         std::slice::from_raw_parts(
-            c"hello".as_ptr(),
+            (c"hello".as_ptr()),
             (0..)
-                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
                 .count()
                 + 1
         )
@@ -56,9 +56,9 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_0, mut __tmp_1) => {
             {
-                let __range = __tmp_1
+                let __range = (__tmp_1)
                     ..::std::cmp::min(
-                        __tmp_1 + 2_usize,
+                        (__tmp_1) + (2_usize),
                         (*(__tmp_0 as *const Vec<libc::c_char>)).len() - 1,
                     );
                 let mut __tmp1 = (&*(__tmp_0 as *const Vec<libc::c_char>))[__range].to_vec();
@@ -69,23 +69,23 @@ unsafe fn main_0() -> i32 {
     });
     libc::printf(
         c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
+        ((out).as_ptr()),
         (calls),
     );
     calls = 0;
     {
         temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            out = {
+            (out) = ({
                 let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
                 match (
                     (temporary!(__tmp_3, temporary_1(&raw mut __tmp_3, &mut calls,))
                         as *const Vec<libc::c_char>),
                 ) {
                     (__tmp_2,) => {
-                        let __range = 1_usize
+                        let __range = (1_usize)
                             ..::std::cmp::min(
-                                1_usize + 2_usize,
+                                (1_usize) + (2_usize),
                                 (*(__tmp_2 as *const Vec<libc::c_char>)).len() - 1,
                             );
                         let mut __tmp1 =
@@ -95,16 +95,16 @@ unsafe fn main_0() -> i32 {
                     }
                 };
                 __v
-            };
+            });
         }
     };
     libc::printf(
         c"temporary: %s %d\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
+        ((out).as_ptr()),
         (calls),
     );
     {
-        out = {
+        (out) = ({
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             {
                 let mut __tmp_4 = {
@@ -113,9 +113,9 @@ unsafe fn main_0() -> i32 {
                         0
                     } as usize)
                 };
-                let __range = __tmp_4
+                let __range = (__tmp_4)
                     ..::std::cmp::min(
-                        __tmp_4 + 2_usize,
+                        (__tmp_4) + (2_usize),
                         (*(&mut s as *const Vec<libc::c_char>)).len() - 1,
                     );
                 let mut __tmp1 = (&*(&mut s as *const Vec<libc::c_char>))[__range].to_vec();
@@ -123,20 +123,20 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __v).write(__tmp1)
             };
             __v
-        };
+        });
     };
     libc::printf(
         c"position mutation: %s %s\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
-        (s.as_ptr()),
+        ((out).as_ptr()),
+        ((s).as_ptr()),
     );
     {
-        out = {
+        (out) = ({
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             {
-                let __range = 0_usize
+                let __range = (0_usize)
                     ..::std::cmp::min(
-                        0_usize
+                        (0_usize)
                             + ({
                                 s[(1_usize)] = ('a' as libc::c_char);
                                 2
@@ -148,28 +148,28 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __v).write(__tmp1)
             };
             __v
-        };
+        });
     };
     libc::printf(
         c"count mutation: %s %s\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
-        (s.as_ptr()),
+        ((out).as_ptr()),
+        ((s).as_ptr()),
     );
     out[(0_usize)] = ('X' as libc::c_char);
     s[(1_usize)] = ('b' as libc::c_char);
     libc::printf(
         c"independent: %s %s\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
-        (s.as_ptr()),
+        ((out).as_ptr()),
+        ((s).as_ptr()),
     );
     let mut p: *const Vec<libc::c_char> = (&mut s as *mut Vec<libc::c_char>).cast_const();
     {
-        out = {
+        (out) = ({
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             {
-                let __range = 1_usize
+                let __range = (1_usize)
                     ..::std::cmp::min(
-                        1_usize + 2_usize,
+                        (1_usize) + (2_usize),
                         (*(p as *const Vec<libc::c_char>)).len() - 1,
                     );
                 let mut __tmp1 = (&*(p as *const Vec<libc::c_char>))[__range].to_vec();
@@ -177,17 +177,17 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __v).write(__tmp1)
             };
             __v
-        };
+        });
     };
     libc::printf(
         c"pointer: %s\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
+        ((out).as_ptr()),
     );
     {
         temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            out = {
+            (out) = ({
                 let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
                 match ((temporary!(
                     __tmp_6,
@@ -195,9 +195,9 @@ unsafe fn main_0() -> i32 {
                         __tmp_8,
                         (&raw mut __tmp_8).write(
                             std::slice::from_raw_parts(
-                                c"hello".as_ptr(),
+                                (c"hello".as_ptr()),
                                 (0..)
-                                    .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                                    .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
                                     .count()
                                     + 1
                             )
@@ -207,9 +207,9 @@ unsafe fn main_0() -> i32 {
                     {
                         (__tmp_7,) => {
                             {
-                                let __range = 1_usize
+                                let __range = (1_usize)
                                     ..::std::cmp::min(
-                                        1_usize + 3_usize,
+                                        (1_usize) + (3_usize),
                                         (*(__tmp_7 as *const Vec<libc::c_char>)).len() - 1,
                                     );
                                 let mut __tmp1 =
@@ -222,9 +222,9 @@ unsafe fn main_0() -> i32 {
                 ) as *const Vec<libc::c_char>),)
                 {
                     (__tmp_5,) => {
-                        let __range = 1_usize
+                        let __range = (1_usize)
                             ..::std::cmp::min(
-                                1_usize + 1_usize,
+                                (1_usize) + (1_usize),
                                 (*(__tmp_5 as *const Vec<libc::c_char>)).len() - 1,
                             );
                         let mut __tmp1 =
@@ -234,21 +234,21 @@ unsafe fn main_0() -> i32 {
                     }
                 };
                 __v
-            };
+            });
         }
     };
     libc::printf(
         c"nested: %s\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
+        ((out).as_ptr()),
     );
     {
-        out = {
+        (out) = ({
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             {
-                let mut __tmp_9 = { (s.len() - 1) };
-                let __range = __tmp_9
+                let mut __tmp_9 = { ((s).len() - 1) };
+                let __range = (__tmp_9)
                     ..::std::cmp::min(
-                        __tmp_9 + 0_usize,
+                        (__tmp_9) + (0_usize),
                         (*(&mut s as *const Vec<libc::c_char>)).len() - 1,
                     );
                 let mut __tmp1 = (&*(&mut s as *const Vec<libc::c_char>))[__range].to_vec();
@@ -256,17 +256,17 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __v).write(__tmp1)
             };
             __v
-        };
+        });
     };
     libc::printf(
         c"empty: %zu\n".as_ptr() as *const libc::c_char,
-        (out.len() - 1),
+        ((out).len() - 1),
     );
     object!(field, (Vec<libc::c_char>), |field| (field).write(
         std::slice::from_raw_parts(
-            c"hello".as_ptr(),
+            (c"hello".as_ptr()),
             (0..)
-                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
                 .count()
                 + 1
         )
@@ -274,12 +274,12 @@ unsafe fn main_0() -> i32 {
     ));
     let mut text: Text = Text { value: &mut field };
     {
-        out = {
+        (out) = ({
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             {
-                let __range = 1_usize
+                let __range = (1_usize)
                     ..::std::cmp::min(
-                        1_usize + 2_usize,
+                        (1_usize) + (2_usize),
                         (*(text.value as *const Vec<libc::c_char>)).len() - 1,
                     );
                 let mut __tmp1 = (&*(text.value as *const Vec<libc::c_char>))[__range].to_vec();
@@ -287,11 +287,11 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __v).write(__tmp1)
             };
             __v
-        };
+        });
     };
     libc::printf(
         c"field: %s %s\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
+        ((out).as_ptr()),
         ((*text.value).as_ptr()),
     );
     object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
@@ -302,9 +302,9 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_10, {
                     (&raw mut (*&raw mut __tmp_10)[0]).write(
                         std::slice::from_raw_parts(
-                            c"hello".as_ptr(),
+                            (c"hello".as_ptr()),
                             (0..)
-                                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                                .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
                                 .count()
                                 + 1,
                         )
@@ -312,9 +312,9 @@ unsafe fn main_0() -> i32 {
                     );
                     (&raw mut (*&raw mut __tmp_10)[1]).write(
                         std::slice::from_raw_parts(
-                            c"world".as_ptr(),
+                            (c"world".as_ptr()),
                             (0..)
-                                .take_while(|&i| *c"world".as_ptr().add(i) != 0)
+                                .take_while(|&i| *(c"world".as_ptr()).add(i) != 0)
                                 .count()
                                 + 1,
                         )
@@ -328,16 +328,16 @@ unsafe fn main_0() -> i32 {
     });
     let mut index: usize = 0_usize;
     {
-        out = {
+        (out) = ({
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             match (
-                (&mut *CxxVector::element((&mut strings).bind_lvalue(), index.postfix_inc())
+                (&mut *CxxVector::element((&mut strings).bind_lvalue(), (index.postfix_inc()))
                     as *const Vec<libc::c_char>),
             ) {
                 (__tmp_11,) => {
-                    let __range = 1_usize
+                    let __range = (1_usize)
                         ..::std::cmp::min(
-                            1_usize + 2_usize,
+                            (1_usize) + (2_usize),
                             (*(__tmp_11 as *const Vec<libc::c_char>)).len() - 1,
                         );
                     let mut __tmp1 = (&*(__tmp_11 as *const Vec<libc::c_char>))[__range].to_vec();
@@ -346,11 +346,11 @@ unsafe fn main_0() -> i32 {
                 }
             };
             __v
-        };
+        });
     };
     libc::printf(
         c"element: %s %zu\n".as_ptr() as *const libc::c_char,
-        (out.as_ptr()),
+        ((out).as_ptr()),
         (index),
     );
     return 0;

@@ -17,9 +17,9 @@ unsafe fn main_0() -> i32 {
     let N: i32 = 10000;
     let sentinel: i32 = ((N) / (2));
     object!(m, (Map<i32, (i32, i32)>), |m| (m).write(Map::new()));
-    (*m.subscript(&sentinel, || 0_i32)) = sentinel;
+    (*(m).subscript(&(sentinel), || 0_i32)) = sentinel;
     object!(it, (BidirectionalIterator<(i32, i32)>), |it| (it)
-        .write(m.find(&sentinel)));
+        .write((m).find(&(sentinel))));
     let mut p: *mut i32 = (&mut (*{
         let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
         (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
@@ -27,23 +27,23 @@ unsafe fn main_0() -> i32 {
     })
     .1 as *mut i32);
     assert!(
-        (((*{
+        ((((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
             (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (sentinel))
-            && (!(c"iterator does not have correct value before insert".as_ptr()).is_null())
+            && (!(c"iterator does not have correct value before insert".as_ptr()).is_null()))
     );
     assert!(
-        ((*p) == (sentinel))
-            && (!(c"pointer does not have correct value before insert".as_ptr()).is_null())
+        (((*p) == (sentinel))
+            && (!(c"pointer does not have correct value before insert".as_ptr()).is_null()))
     );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (sentinel)) {
             'for_body: {
-                (*m.subscript(&i, || 0_i32)) = i;
+                (*(m).subscript(&(i), || 0_i32)) = i;
             }
             i.prefix_inc();
         }
@@ -52,33 +52,33 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = ((sentinel) + (1));
         'loop_: while ((i) <= (N)) {
             'for_body: {
-                (*m.subscript(&i, || 0_i32)) = i;
+                (*(m).subscript(&(i), || 0_i32)) = i;
             }
             i.prefix_inc();
         }
     }
     assert!(
-        (((*{
+        ((((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
             (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) != (0))
             && (!(c"in refcount, iterator points to index 0 instead of sentinel".as_ptr())
-                .is_null())
+                .is_null()))
     );
     assert!(
-        (((*{
+        ((((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
             (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (sentinel))
-            && (!(c"iterator does not have correct value after insert".as_ptr()).is_null())
+            && (!(c"iterator does not have correct value after insert".as_ptr()).is_null()))
     );
     assert!(
-        ((*p) == (sentinel))
-            && (!(c"pointer does not have correct value after insert".as_ptr()).is_null())
+        (((*p) == (sentinel))
+            && (!(c"pointer does not have correct value after insert".as_ptr()).is_null()))
     );
     (*{
         let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
@@ -86,22 +86,22 @@ unsafe fn main_0() -> i32 {
         __v
     })
     .1 = 57005;
-    assert!(((*m.subscript(&sentinel, || 0_i32)) == (57005)));
+    assert!(((*(m).subscript(&(sentinel), || 0_i32)) == (57005)));
     assert!(((*p) == (57005)));
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            (&raw mut __v).write(m.len());
+            (&raw mut __v).write((m).len());
             __v
         }) == ((((N) + (1)) as u32) as usize))
     );
     let mut prev: i32 = -1_i32;
     {
         object!(__begin1, (BidirectionalIterator<(i32, i32)>), |__begin1| {
-            (__begin1).write(m.begin())
+            (__begin1).write((m).begin())
         });
         object!(__end1, (BidirectionalIterator<(i32, i32)>), |__end1| {
-            (__end1).write(m.end())
+            (__end1).write((m).end())
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),

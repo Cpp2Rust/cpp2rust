@@ -23,7 +23,7 @@ pub unsafe fn matalloc_0(
                 {
                     temporary!(__tmp_2: Option<Box<[i32]>> = ZeroInitialization::zero_init());
                     match (
-                        (m.as_deref()
+                        ((m).as_deref()
                             .map_or(::std::ptr::null_mut(), |s| {
                                 s.as_ptr() as *mut Option<Box<[i32]>>
                             })
@@ -44,7 +44,7 @@ pub unsafe fn matalloc_0(
                     let mut j: i32 = 0;
                     'loop_: while ((j) < (p)) {
                         'for_body: {
-                            (*(*m
+                            (*(*(m)
                                 .as_deref()
                                 .map_or(::std::ptr::null_mut(), |s| {
                                     s.as_ptr() as *mut Option<Box<[i32]>>
@@ -61,7 +61,7 @@ pub unsafe fn matalloc_0(
             i.prefix_inc();
         }
     }
-    (__return).write(m.take());
+    (__return).write((m).take());
     return;
 }
 pub unsafe fn matmul_1(
@@ -115,7 +115,7 @@ pub unsafe fn matmul_1(
                                     k.prefix_inc();
                                 }
                             }
-                            (*(*m3
+                            (*(*(m3)
                                 .as_deref()
                                 .map_or(::std::ptr::null_mut(), |s| {
                                     s.as_ptr() as *mut Option<Box<[i32]>>
@@ -132,7 +132,7 @@ pub unsafe fn matmul_1(
             i.prefix_inc();
         }
     }
-    (__return).write(m3.take());
+    (__return).write((m3).take());
     return;
 }
 pub fn main() {
@@ -154,10 +154,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
         temporary!(__tmp_4: Option<Box<[Option<Box<[i32]>>]>> = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_3, (&raw mut __tmp_3).write(m1.take()));
+            temporary!(__tmp_3, (&raw mut __tmp_3).write((m1).take()));
             let _n1: i32 = n;
             let _p1: i32 = p;
-            temporary!(__tmp_4, (&raw mut __tmp_4).write(m2.take()));
+            temporary!(__tmp_4, (&raw mut __tmp_4).write((m2).take()));
             let _n2: i32 = p;
             let _p2: i32 = n;
             matmul_1(
@@ -172,14 +172,14 @@ unsafe fn main_0() -> i32 {
         })
     });
     assert!(
-        ((*(*m3
+        ((*(*(m3)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr()
                 as *mut Option<Box<[i32]>>)
-            .add(0_usize))
+            .add((0_usize)))
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add(0_usize))
+        .add((0_usize)))
             == (20))
     );
     return 0;

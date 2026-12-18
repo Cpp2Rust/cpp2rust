@@ -18,7 +18,7 @@ fn main_0() -> i32 {
         let mut k: i32 = 100;
         'loop_: while ((*i.borrow()) < 100) {
             'for_body: {
-                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_f64) })
+                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_f64) })
                     .write(((k as f64) / 2_f64));
             }
             {
@@ -33,17 +33,14 @@ fn main_0() -> i32 {
             __begin1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
             |__begin1| (__begin1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
+                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
             )
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
-            |__end1| (__end1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end())
-            )
+            |__end1| (__end1.clone())
+                .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
@@ -59,17 +56,14 @@ fn main_0() -> i32 {
             __begin1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
             |__begin1| (__begin1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
+                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
             )
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
-            |__end1| (__end1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end())
-            )
+            |__end1| (__end1.clone())
+                .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
@@ -111,17 +105,14 @@ fn main_0() -> i32 {
             __begin1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
             |__begin1| (__begin1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
+                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
             )
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
-            |__end1| (__end1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end())
-            )
+            |__end1| (__end1.clone())
+                .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
@@ -163,17 +154,14 @@ fn main_0() -> i32 {
             __begin1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
             |__begin1| (__begin1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
+                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin())
             )
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<i32>, Value<f64>)>),
-            |__end1| (__end1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end())
-            )
+            |__end1| (__end1.clone())
+                .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),

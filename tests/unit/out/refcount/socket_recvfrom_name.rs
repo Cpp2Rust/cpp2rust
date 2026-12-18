@@ -16,12 +16,12 @@ pub fn check_from_0(
     let received: Value<i8> = Rc::new(RefCell::new(0_i8));
     assert!(
         ({
-            let __buf = (sent.as_pointer()).to_any().reinterpret_cast::<u8>();
-            match __buf.with_slice(1_usize, |__s| {
+            let __buf = ((sent.as_pointer()).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice((1_usize), |__s| {
                 nix::sys::socket::send(
-                    sender,
+                    (sender),
                     __s,
-                    nix::sys::socket::MsgFlags::from_bits_truncate(0),
+                    nix::sys::socket::MsgFlags::from_bits_truncate((0)),
                 )
             }) {
                 Ok(__n) => __n as isize,
@@ -35,23 +35,23 @@ pub fn check_from_0(
     let from: Value<libcc2rs::SockaddrStorage> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_0 = { (from.as_pointer()).to_any() };
-        __tmp_0.memset((165) as u8, 128usize);
-        (__tmp_0).clone()
+        (__tmp_0).memset((165) as u8, (128usize));
+        ((__tmp_0).clone())
     };
     let len: Value<libc::socklen_t> = Rc::new(RefCell::new((128usize as libc::socklen_t)));
     assert!(
         ({
             let mut __tmp_1 = { (from.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_2 = { (len.as_pointer()) };
-            let __buf = (received.as_pointer()).to_any().reinterpret_cast::<u8>();
-            match __buf.with_slice_mut(1_usize, |__s| {
-                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>(receiver, __s)
+            let __buf = ((received.as_pointer()).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice_mut((1_usize), |__s| {
+                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>((receiver), __s)
             }) {
                 Ok((__n, __from)) => {
                     match __from {
                         Some(__ss) => {
-                            if !__tmp_1.is_null() {
-                                Sockaddr::encode(&__ss, &__tmp_1, &__tmp_2)
+                            if !(__tmp_1).is_null() {
+                                Sockaddr::encode(&__ss, &(__tmp_1), &(__tmp_2))
                             }
                         }
                         None => {}
@@ -68,9 +68,8 @@ pub fn check_from_0(
     assert!(({ ((*len.borrow()) == expected_len) }));
     assert!(({ (((*received.borrow()) as i32) == ((*sent.borrow()) as i32)) }));
     assert!(
-        ((from.as_pointer())
-            .to_any()
-            .memcmp(&(expected).to_any(), ({ ((*len.borrow()) as usize) }))
+        (((from.as_pointer()).to_any())
+            .memcmp(&((expected).to_any()), ({ ((*len.borrow()) as usize) }))
             == 0)
     );
     {
@@ -92,19 +91,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut receiver: i32 = {
-        let __family = match 1 {
+        let __family = match (1) {
             ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
             ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
             ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
             __d => panic!("socket: unsupported domain {__d}"),
         };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate(libc::SOCK_DGRAM);
-        let __ty = match libc::SOCK_DGRAM & !nix::sys::socket::SockFlag::all().bits() {
+        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_DGRAM));
+        let __ty = match (libc::SOCK_DGRAM) & !nix::sys::socket::SockFlag::all().bits() {
             ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
             ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
             __t => panic!("socket: unsupported type {__t}"),
         };
-        let __proto = match 0 {
+        let __proto = match (0) {
             0 => None,
             ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
             ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
@@ -119,19 +118,19 @@ fn main_0() -> i32 {
         }
     };
     let mut sender: i32 = {
-        let __family = match 1 {
+        let __family = match (1) {
             ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
             ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
             ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
             __d => panic!("socket: unsupported domain {__d}"),
         };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate(libc::SOCK_DGRAM);
-        let __ty = match libc::SOCK_DGRAM & !nix::sys::socket::SockFlag::all().bits() {
+        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_DGRAM));
+        let __ty = match (libc::SOCK_DGRAM) & !nix::sys::socket::SockFlag::all().bits() {
             ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
             ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
             __t => panic!("socket: unsupported type {__t}"),
         };
-        let __proto = match 0 {
+        let __proto = match (0) {
             0 => None,
             ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
             ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
@@ -153,9 +152,9 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_3 = { (addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_4 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(receiver) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((receiver)) {
                 Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &__tmp_3, &__tmp_4);
+                    Sockaddr::encode(&__ss, &(__tmp_3), &(__tmp_4));
                     0
                 }
                 Err(__e) => {
@@ -169,24 +168,24 @@ fn main_0() -> i32 {
         (addr.as_pointer()).reinterpret_cast::<libcc2rs::SockaddrUn>();
     {
         let mut __tmp_5 = { (array_field_ptr!(un, sun_path)).to_any() };
-        __tmp_5.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"recvfrom-receiver")).to_any(),
-            ::std::mem::size_of::<[i8; 18]>(),
+        (__tmp_5).memcpy(
+            &((Ptr::<i8>::from_string_literal(b"recvfrom-receiver")).to_any()),
+            (::std::mem::size_of::<[i8; 18]>()),
         );
-        (__tmp_5).clone()
+        ((__tmp_5).clone())
     };
     (*len.borrow_mut()) = ((((2_usize as usize).wrapping_add(
-        array_field_ptr!(un, sun_path)
+        (array_field_ptr!(un, sun_path))
             .to_c_string_iterator()
             .count(),
     ))
     .wrapping_add(1_usize)) as libc::socklen_t);
     assert!(
         (match Sockaddr::decode(
-            &(addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            &((addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>()),
             ({ (*len.borrow()) })
         ) {
-            Some(__addr) => match nix::sys::socket::bind(receiver, &*__addr) {
+            Some(__addr) => match nix::sys::socket::bind((receiver), &*__addr) {
                 Ok(()) => 0,
                 Err(__e) => {
                     libcc2rs::cpp2rust_errno().write(__e as i32);
@@ -201,10 +200,10 @@ fn main_0() -> i32 {
     );
     assert!(
         (match Sockaddr::decode(
-            &(addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            &((addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>()),
             ({ (*len.borrow()) })
         ) {
-            Some(__addr) => match nix::sys::socket::connect(sender, &*__addr) {
+            Some(__addr) => match nix::sys::socket::connect((sender), &*__addr) {
                 Ok(()) => 0,
                 Err(__e) => {
                     libcc2rs::cpp2rust_errno().write(__e as i32);
@@ -220,14 +219,12 @@ fn main_0() -> i32 {
     let received: Value<i8> = Rc::new(RefCell::new(0_i8));
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
-                .to_any()
-                .reinterpret_cast::<u8>();
-            match __buf.with_slice(1_usize, |__s| {
+            let __buf = ((Ptr::<i8>::from_string_literal(b"x")).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice((1_usize), |__s| {
                 nix::sys::socket::send(
-                    sender,
+                    (sender),
                     __s,
-                    nix::sys::socket::MsgFlags::from_bits_truncate(0),
+                    nix::sys::socket::MsgFlags::from_bits_truncate((0)),
                 )
             }) {
                 Ok(__n) => __n as isize,
@@ -244,15 +241,15 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_6 = { (from.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_7 = { (from_len.as_pointer()) };
-            let __buf = (received.as_pointer()).to_any().reinterpret_cast::<u8>();
-            match __buf.with_slice_mut(1_usize, |__s| {
-                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>(receiver, __s)
+            let __buf = ((received.as_pointer()).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice_mut((1_usize), |__s| {
+                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>((receiver), __s)
             }) {
                 Ok((__n, __from)) => {
                     match __from {
                         Some(__ss) => {
-                            if !__tmp_6.is_null() {
-                                Sockaddr::encode(&__ss, &__tmp_6, &__tmp_7)
+                            if !(__tmp_6).is_null() {
+                                Sockaddr::encode(&__ss, &(__tmp_6), &(__tmp_7))
                             }
                         }
                         None => {}
@@ -269,14 +266,12 @@ fn main_0() -> i32 {
     assert!(({ (((*received.borrow()) as i32) == ('x' as i32)) }));
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
-                .to_any()
-                .reinterpret_cast::<u8>();
-            match __buf.with_slice(1_usize, |__s| {
+            let __buf = ((Ptr::<i8>::from_string_literal(b"x")).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice((1_usize), |__s| {
                 nix::sys::socket::send(
-                    sender,
+                    (sender),
                     __s,
-                    nix::sys::socket::MsgFlags::from_bits_truncate(0),
+                    nix::sys::socket::MsgFlags::from_bits_truncate((0)),
                 )
             }) {
                 Ok(__n) => __n as isize,
@@ -289,18 +284,18 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            let __buf = (received.as_pointer()).to_any().reinterpret_cast::<u8>();
-            match __buf.with_slice_mut(1_usize, |__s| {
-                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>(receiver, __s)
+            let __buf = ((received.as_pointer()).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice_mut((1_usize), |__s| {
+                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>((receiver), __s)
             }) {
                 Ok((__n, __from)) => {
                     match __from {
                         Some(__ss) => {
-                            if !Ptr::<libcc2rs::Sockaddr>::null().is_null() {
+                            if !(Ptr::<libcc2rs::Sockaddr>::null()).is_null() {
                                 Sockaddr::encode(
                                     &__ss,
-                                    &Ptr::<libcc2rs::Sockaddr>::null(),
-                                    &Ptr::<libc::socklen_t>::null(),
+                                    &(Ptr::<libcc2rs::Sockaddr>::null()),
+                                    &(Ptr::<libc::socklen_t>::null()),
                                 )
                             }
                         }
@@ -320,14 +315,12 @@ fn main_0() -> i32 {
     (*len.borrow_mut()) = (77 as libc::socklen_t);
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
-                .to_any()
-                .reinterpret_cast::<u8>();
-            match __buf.with_slice(1_usize, |__s| {
+            let __buf = ((Ptr::<i8>::from_string_literal(b"x")).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice((1_usize), |__s| {
                 nix::sys::socket::send(
-                    sender,
+                    (sender),
                     __s,
-                    nix::sys::socket::MsgFlags::from_bits_truncate(0),
+                    nix::sys::socket::MsgFlags::from_bits_truncate((0)),
                 )
             }) {
                 Ok(__n) => __n as isize,
@@ -341,18 +334,18 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_8 = { (len.as_pointer()) };
-            let __buf = (received.as_pointer()).to_any().reinterpret_cast::<u8>();
-            match __buf.with_slice_mut(1_usize, |__s| {
-                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>(receiver, __s)
+            let __buf = ((received.as_pointer()).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice_mut((1_usize), |__s| {
+                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>((receiver), __s)
             }) {
                 Ok((__n, __from)) => {
                     match __from {
                         Some(__ss) => {
-                            if !Ptr::<libcc2rs::Sockaddr>::null().is_null() {
+                            if !(Ptr::<libcc2rs::Sockaddr>::null()).is_null() {
                                 Sockaddr::encode(
                                     &__ss,
-                                    &Ptr::<libcc2rs::Sockaddr>::null(),
-                                    &__tmp_8,
+                                    &(Ptr::<libcc2rs::Sockaddr>::null()),
+                                    &(__tmp_8),
                                 )
                             }
                         }
@@ -371,24 +364,24 @@ fn main_0() -> i32 {
     assert!(({ (((*received.borrow()) as i32) == ('x' as i32)) }));
     {
         let mut __tmp_9 = { (array_field_ptr!(un, sun_path)).to_any() };
-        __tmp_9.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"recvfrom-sender")).to_any(),
-            ::std::mem::size_of::<[i8; 16]>(),
+        (__tmp_9).memcpy(
+            &((Ptr::<i8>::from_string_literal(b"recvfrom-sender")).to_any()),
+            (::std::mem::size_of::<[i8; 16]>()),
         );
-        (__tmp_9).clone()
+        ((__tmp_9).clone())
     };
     (*len.borrow_mut()) = ((((2_usize as usize).wrapping_add(
-        array_field_ptr!(un, sun_path)
+        (array_field_ptr!(un, sun_path))
             .to_c_string_iterator()
             .count(),
     ))
     .wrapping_add(1_usize)) as libc::socklen_t);
     assert!(
         (match Sockaddr::decode(
-            &(addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            &((addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>()),
             ({ (*len.borrow()) })
         ) {
-            Some(__addr) => match nix::sys::socket::bind(sender, &*__addr) {
+            Some(__addr) => match nix::sys::socket::bind((sender), &*__addr) {
                 Ok(()) => 0,
                 Err(__e) => {
                     libcc2rs::cpp2rust_errno().write(__e as i32);
@@ -406,9 +399,9 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_10 = { (addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_11 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(sender) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((sender)) {
                 Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &__tmp_10, &__tmp_11);
+                    Sockaddr::encode(&__ss, &(__tmp_10), &(__tmp_11));
                     0
                 }
                 Err(__e) => {
@@ -422,14 +415,12 @@ fn main_0() -> i32 {
     (*received.borrow_mut()) = 0_i8;
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
-                .to_any()
-                .reinterpret_cast::<u8>();
-            match __buf.with_slice(1_usize, |__s| {
+            let __buf = ((Ptr::<i8>::from_string_literal(b"x")).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice((1_usize), |__s| {
                 nix::sys::socket::send(
-                    sender,
+                    (sender),
                     __s,
-                    nix::sys::socket::MsgFlags::from_bits_truncate(0),
+                    nix::sys::socket::MsgFlags::from_bits_truncate((0)),
                 )
             }) {
                 Ok(__n) => __n as isize,
@@ -442,18 +433,18 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            let __buf = (received.as_pointer()).to_any().reinterpret_cast::<u8>();
-            match __buf.with_slice_mut(1_usize, |__s| {
-                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>(receiver, __s)
+            let __buf = ((received.as_pointer()).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice_mut((1_usize), |__s| {
+                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>((receiver), __s)
             }) {
                 Ok((__n, __from)) => {
                     match __from {
                         Some(__ss) => {
-                            if !Ptr::<libcc2rs::Sockaddr>::null().is_null() {
+                            if !(Ptr::<libcc2rs::Sockaddr>::null()).is_null() {
                                 Sockaddr::encode(
                                     &__ss,
-                                    &Ptr::<libcc2rs::Sockaddr>::null(),
-                                    &Ptr::<libc::socklen_t>::null(),
+                                    &(Ptr::<libcc2rs::Sockaddr>::null()),
+                                    &(Ptr::<libc::socklen_t>::null()),
                                 )
                             }
                         }
@@ -473,14 +464,12 @@ fn main_0() -> i32 {
     (*len.borrow_mut()) = (77 as libc::socklen_t);
     assert!(
         ({
-            let __buf = (Ptr::<i8>::from_string_literal(b"x"))
-                .to_any()
-                .reinterpret_cast::<u8>();
-            match __buf.with_slice(1_usize, |__s| {
+            let __buf = ((Ptr::<i8>::from_string_literal(b"x")).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice((1_usize), |__s| {
                 nix::sys::socket::send(
-                    sender,
+                    (sender),
                     __s,
-                    nix::sys::socket::MsgFlags::from_bits_truncate(0),
+                    nix::sys::socket::MsgFlags::from_bits_truncate((0)),
                 )
             }) {
                 Ok(__n) => __n as isize,
@@ -494,18 +483,18 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_12 = { (len.as_pointer()) };
-            let __buf = (received.as_pointer()).to_any().reinterpret_cast::<u8>();
-            match __buf.with_slice_mut(1_usize, |__s| {
-                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>(receiver, __s)
+            let __buf = ((received.as_pointer()).to_any()).reinterpret_cast::<u8>();
+            match __buf.with_slice_mut((1_usize), |__s| {
+                nix::sys::socket::recvfrom::<nix::sys::socket::SockaddrStorage>((receiver), __s)
             }) {
                 Ok((__n, __from)) => {
                     match __from {
                         Some(__ss) => {
-                            if !Ptr::<libcc2rs::Sockaddr>::null().is_null() {
+                            if !(Ptr::<libcc2rs::Sockaddr>::null()).is_null() {
                                 Sockaddr::encode(
                                     &__ss,
-                                    &Ptr::<libcc2rs::Sockaddr>::null(),
-                                    &__tmp_12,
+                                    &(Ptr::<libcc2rs::Sockaddr>::null()),
+                                    &(__tmp_12),
                                 )
                             }
                         }
@@ -522,10 +511,10 @@ fn main_0() -> i32 {
     );
     assert!(({ ((*len.borrow()) == (77 as libc::socklen_t)) }));
     assert!(({ (((*received.borrow()) as i32) == ('x' as i32)) }));
-    assert!((FdRegistry::close(sender) == 0));
-    assert!((FdRegistry::close(receiver) == 0));
+    assert!((FdRegistry::close((sender)) == 0));
+    assert!((FdRegistry::close((receiver)) == 0));
     assert!(
-        (match Ptr::<i8>::from_string_literal(b"recvfrom-sender")
+        (match (Ptr::<i8>::from_string_literal(b"recvfrom-sender"))
             .with_c_bytes(|__path| nix::unistd::unlink(__path))
         {
             Ok(()) => 0,
@@ -536,7 +525,7 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(
-        (match Ptr::<i8>::from_string_literal(b"recvfrom-receiver")
+        (match (Ptr::<i8>::from_string_literal(b"recvfrom-receiver"))
             .with_c_bytes(|__path| nix::unistd::unlink(__path))
         {
             Ok(()) => 0,

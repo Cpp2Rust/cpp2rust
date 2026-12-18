@@ -96,7 +96,7 @@ unsafe fn main_0() -> i32 {
         })
     };
     assign!(c = RvalueRef((*assign!(a = RvalueRef(b)))));
-    assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
+    assert!(((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3))));
     {
         temporary!(__tmp_1: MoveOnly = ZeroInitialization::zero_init());
         ({
@@ -129,8 +129,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     object!(d, MoveOnly::constructor_1(8));
-    assign!((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) = RvalueRef(d));
-    assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8)));
+    assign!((*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))) = RvalueRef(d));
+    assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).v) == (8)));
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();

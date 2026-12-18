@@ -57,7 +57,7 @@ pub fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
 pub fn test_3() {
     temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
     let source: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new(
-        temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+        (temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
         3,
     )));
     object!(moved, (CxxInitializerList<i32>), |moved| {
@@ -68,7 +68,7 @@ pub fn test_3() {
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay()),
             2
         ))))
         .as_pointer())
@@ -271,7 +271,7 @@ pub fn test_6() {
     assert!(({ (*grid_copy.borrow()).grid[(1) as usize][(0) as usize].value } == 105));
     {
         temporary!(__tmp_2: Value<p14_array_member_copied_elementwise_WithArray > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(( array_elem!(temporary!(__tmp_2, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_2.as_pointer(), LvalueRef::bind(source .as_pointer() )) ) , items, 1 ) .with(|__s| __s . value ) == 102 ) )
+        assert!((( array_elem!(temporary!(__tmp_2, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(__tmp_2.as_pointer(), LvalueRef::bind(source .as_pointer() )) ) , items, 1 ) .with(|__s| __s . value ) == 102 ) ))
     };
     assert!((copies_4.with(|rc| *rc.borrow()) == 8));
 }

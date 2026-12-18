@@ -183,7 +183,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_1, (&raw mut __tmp_1).write((1, 2)));
+                temporary!(__tmp_1, (&raw mut __tmp_1).write(((1), (2))));
                 S::pick_8(
                     LvalueRef::bind(&raw const s),
                     ParameterObject::bind(&mut __tmp_1),
@@ -195,7 +195,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: (i32, i64) = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_2, (&raw mut __tmp_2).write((1, 2_i64)));
+                temporary!(__tmp_2, (&raw mut __tmp_2).write(((1), (2_i64))));
                 S::pick_9(
                     LvalueRef::bind(&raw const s),
                     ParameterObject::bind(&mut __tmp_2),
@@ -211,7 +211,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: (i32, i64) = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_3, (&raw mut __tmp_3).write((1, 2_i64)));
+                temporary!(__tmp_3, (&raw mut __tmp_3).write(((1), (2_i64))));
                 S::combine_13(
                     LvalueRef::bind(&raw const s),
                     &mut __tmp_3,
@@ -227,7 +227,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: (i32, i32) = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_4, (&raw mut __tmp_4).write((1, 2)));
+                temporary!(__tmp_4, (&raw mut __tmp_4).write(((1), (2))));
                 S::combine_14(
                     LvalueRef::bind(&raw const s),
                     &mut __tmp_4,

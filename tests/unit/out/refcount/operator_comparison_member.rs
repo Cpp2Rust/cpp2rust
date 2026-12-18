@@ -81,7 +81,7 @@ fn main_0() -> i32 {
     assert!(({ S::operator_gt(LvalueRef::bind(b.as_pointer()), a.as_pointer(),) }));
     assert!(({ S::operator_le(LvalueRef::bind(a.as_pointer()), c.as_pointer(),) }));
     assert!(({ S::operator_ge(LvalueRef::bind(a.as_pointer()), c.as_pointer(),) }));
-    assert!(!({ S::operator_lt_3(LvalueRef::bind(b.as_pointer()), a.as_pointer(),) }));
+    assert!((!({ S::operator_lt_3(LvalueRef::bind(b.as_pointer()), a.as_pointer(),) })));
     assert!(({ S::operator_lt_7(LvalueRef::bind(a.as_pointer()), 5,) }));
     return 0;
 }

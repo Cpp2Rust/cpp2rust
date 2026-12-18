@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn change_0(p: *mut Option<Box<i32>>) {
     object!(q, (Option<Box<i32>>), |q| (q).write(Some(Box::new(7))));
     {
-        (*p) = q.take();
+        (*p) = (q).take();
     };
 }
 pub fn main() {
@@ -23,7 +23,8 @@ unsafe fn main_0() -> i32 {
     object!(a, (Option<Box<i32>>), |a| (a).write(Some(Box::new(5))));
     change_0(&mut a);
     assert!(
-        ((*a.as_deref()
+        ((*(a)
+            .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (7))
     );

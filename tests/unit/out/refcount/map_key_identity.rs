@@ -70,15 +70,16 @@ fn main_0() -> i32 {
         |distinct| (distinct.clone()).write(Map::new())
     );
     let a: Ptr<Mapped> = ({
-        (*distinct.borrow_mut())
-            .subscript(distinct_a.as_pointer(), || <Mapped>::default_constructed())
+        (*distinct.borrow_mut()).subscript((distinct_a.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     });
     field!(a, value).write(11);
     object!(
         a_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |a_it| (a_it.clone()).write(distinct.as_pointer().with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_a.as_pointer())
+        |a_it| (a_it.clone()).write((distinct.as_pointer()).with(
+            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(distinct_a.as_pointer()))
         ))
     );
     let mut a_value: Ptr<Mapped> = ((*{
@@ -94,15 +95,16 @@ fn main_0() -> i32 {
     .as_pointer());
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 1) as i32)) != 0 };
     let b: Ptr<Mapped> = ({
-        (*distinct.borrow_mut())
-            .subscript(distinct_b.as_pointer(), || <Mapped>::default_constructed())
+        (*distinct.borrow_mut()).subscript((distinct_b.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     });
     field!(b, value).write(22);
     object!(
         b_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |b_it| (b_it.clone()).write(distinct.as_pointer().with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_b.as_pointer())
+        |b_it| (b_it.clone()).write((distinct.as_pointer()).with(
+            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(distinct_b.as_pointer()))
         ))
     );
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
@@ -129,9 +131,9 @@ fn main_0() -> i32 {
                     (a_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_0,
-                        (__tmp_0.as_pointer()).write(distinct.as_pointer().with(
+                        (__tmp_0.as_pointer()).write((distinct.as_pointer()).with(
                             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&distinct_a.as_pointer())
+                                __m.find(&(distinct_a.as_pointer()))
                             }
                         ))
                     ))
@@ -148,9 +150,9 @@ fn main_0() -> i32 {
                     (b_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_1,
-                        (__tmp_1.as_pointer()).write(distinct.as_pointer().with(
+                        (__tmp_1.as_pointer()).write((distinct.as_pointer()).with(
                             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&distinct_b.as_pointer())
+                                __m.find(&(distinct_b.as_pointer()))
                             }
                         ))
                     ))
@@ -168,8 +170,7 @@ fn main_0() -> i32 {
                     (temporary!(
                         __tmp_2,
                         (__tmp_2.as_pointer()).write(
-                            distinct
-                                .as_pointer()
+                            (distinct.as_pointer())
                                 .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
                         )
                     ))
@@ -207,7 +208,7 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
-            .with(|__s| (*__s.1.borrow()).value)
+            .with(|__s| (*(__s).1.borrow()).value)
                 == 11) as i32))
             != 0
     };
@@ -222,8 +223,7 @@ fn main_0() -> i32 {
             __begin1,
             (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
             |__begin1| (__begin1.clone()).write(
-                distinct
-                    .as_pointer()
+                (distinct.as_pointer())
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin())
             )
         );
@@ -231,8 +231,7 @@ fn main_0() -> i32 {
             __end1,
             (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
             |__end1| (__end1.clone()).write(
-                distinct
-                    .as_pointer()
+                (distinct.as_pointer())
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
             )
         );
@@ -283,7 +282,7 @@ fn main_0() -> i32 {
     );
     let mut before_equivalent: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let first: Ptr<Mapped> = ({
-        (*equivalent.borrow_mut()).subscript(equivalent_a.as_pointer(), || {
+        (*equivalent.borrow_mut()).subscript((equivalent_a.as_pointer()), || {
             <Mapped>::default_constructed()
         })
     });
@@ -291,8 +290,8 @@ fn main_0() -> i32 {
     object!(
         first_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |first_it| (first_it.clone()).write(equivalent.as_pointer().with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&equivalent_a.as_pointer())
+        |first_it| (first_it.clone()).write((equivalent.as_pointer()).with(
+            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(equivalent_a.as_pointer()))
         ))
     );
     let mut first_value: Ptr<Mapped> = ((*{
@@ -313,7 +312,7 @@ fn main_0() -> i32 {
             != 0
     };
     let second: Ptr<Mapped> = ({
-        (*equivalent.borrow_mut()).subscript(equivalent_b.as_pointer(), || {
+        (*equivalent.borrow_mut()).subscript((equivalent_b.as_pointer()), || {
             <Mapped>::default_constructed()
         })
     });
@@ -339,8 +338,7 @@ fn main_0() -> i32 {
                         (temporary!(
                             __tmp_3,
                             (__tmp_3.as_pointer()).write(
-                                equivalent
-                                    .as_pointer()
+                                (equivalent.as_pointer())
                                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
                             )
                         ))
@@ -358,9 +356,9 @@ fn main_0() -> i32 {
                         (first_it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
                             __tmp_4,
-                            (__tmp_4.as_pointer()).write(equivalent.as_pointer().with(
+                            (__tmp_4.as_pointer()).write((equivalent.as_pointer()).with(
                                 |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&equivalent_a.as_pointer())
+                                    __m.find(&(equivalent_a.as_pointer()))
                                 }
                             ))
                         ))
@@ -377,9 +375,9 @@ fn main_0() -> i32 {
                         (first_it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
                             __tmp_5,
-                            (__tmp_5.as_pointer()).write(equivalent.as_pointer().with(
+                            (__tmp_5.as_pointer()).write((equivalent.as_pointer()).with(
                                 |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&equivalent_b.as_pointer())
+                                    __m.find(&(equivalent_b.as_pointer()))
                                 }
                             ))
                         ))
@@ -418,7 +416,7 @@ fn main_0() -> i32 {
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
-                .with(|__s| (*__s.1.borrow()).value)
+                .with(|__s| (*(__s).1.borrow()).value)
                     == 31)
                     && (second.with(|__s| __s.value) == 31)) as i32))
                 != 0
@@ -429,8 +427,7 @@ fn main_0() -> i32 {
                 __begin2,
                 (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
                 |__begin2| (__begin2.clone()).write(
-                    equivalent
-                        .as_pointer()
+                    (equivalent.as_pointer())
                         .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin())
                 )
             );
@@ -438,8 +435,7 @@ fn main_0() -> i32 {
                 __end2,
                 (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
                 |__end2| (__end2.clone()).write(
-                    equivalent
-                        .as_pointer()
+                    (equivalent.as_pointer())
                         .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
                 )
             );
@@ -473,7 +469,7 @@ fn main_0() -> i32 {
     }));
     let later: Ptr<Mapped> = ({
         (*equivalent.borrow_mut())
-            .subscript(later_key.as_pointer(), || <Mapped>::default_constructed())
+            .subscript((later_key.as_pointer()), || <Mapped>::default_constructed())
     });
     field!(later, value).write(41);
     ok = {
@@ -499,9 +495,9 @@ fn main_0() -> i32 {
                         (first_it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
                             __tmp_6,
-                            (__tmp_6.as_pointer()).write(equivalent.as_pointer().with(
+                            (__tmp_6.as_pointer()).write((equivalent.as_pointer()).with(
                                 |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&equivalent_a.as_pointer())
+                                    __m.find(&(equivalent_a.as_pointer()))
                                 }
                             ))
                         ))
@@ -540,7 +536,7 @@ fn main_0() -> i32 {
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
-                .with(|__s| (*__s.1.borrow()).value)
+                .with(|__s| (*(__s).1.borrow()).value)
                     == 31) as i32))
                 != 0
         };
@@ -564,15 +560,16 @@ fn main_0() -> i32 {
         |matching| (matching.clone()).write(Map::new())
     );
     let matched: Ptr<Mapped> = ({
-        (*matching.borrow_mut())
-            .subscript(matching_a.as_pointer(), || <Mapped>::default_constructed())
+        (*matching.borrow_mut()).subscript((matching_a.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     });
     field!(matched, value).write(51);
     object!(
         matched_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |matched_it| (matched_it.clone()).write(matching.as_pointer().with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_a.as_pointer())
+        |matched_it| (matched_it.clone()).write((matching.as_pointer()).with(
+            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(matching_a.as_pointer()))
         ))
     );
     let mut matched_value: Ptr<Mapped> = ((*{
@@ -593,8 +590,9 @@ fn main_0() -> i32 {
             != 0
     };
     let matched_again: Ptr<Mapped> = ({
-        (*matching.borrow_mut())
-            .subscript(matching_b.as_pointer(), || <Mapped>::default_constructed())
+        (*matching.borrow_mut()).subscript((matching_b.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     });
     ok = {
         ((ok as i32)
@@ -619,9 +617,9 @@ fn main_0() -> i32 {
                     (matched_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_7,
-                        (__tmp_7.as_pointer()).write(matching.as_pointer().with(
+                        (__tmp_7.as_pointer()).write((matching.as_pointer()).with(
                             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&matching_b.as_pointer())
+                                __m.find(&(matching_b.as_pointer()))
                             }
                         ))
                     ))
@@ -660,13 +658,14 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
-            .with(|__s| (*__s.1.borrow()).value)
+            .with(|__s| (*(__s).1.borrow()).value)
                 == 51) as i32))
             != 0
     };
     let other: Ptr<Mapped> = ({
-        (*matching.borrow_mut())
-            .subscript(matching_c.as_pointer(), || <Mapped>::default_constructed())
+        (*matching.borrow_mut()).subscript((matching_c.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     });
     field!(other, value).write(61);
     ok = {
@@ -691,9 +690,9 @@ fn main_0() -> i32 {
                     (matched_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_8,
-                        (__tmp_8.as_pointer()).write(matching.as_pointer().with(
+                        (__tmp_8.as_pointer()).write((matching.as_pointer()).with(
                             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&matching_a.as_pointer())
+                                __m.find(&(matching_a.as_pointer()))
                             }
                         ))
                     ))
@@ -732,7 +731,7 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
-            .with(|__s| (*__s.1.borrow()).value)
+            .with(|__s| (*(__s).1.borrow()).value)
                 == 51) as i32))
             != 0
     };

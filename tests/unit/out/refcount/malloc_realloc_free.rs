@@ -15,12 +15,12 @@ fn main_0() -> i32 {
     'loop_: while __do_while || (false) {
         __do_while = false;
         let mut p: Ptr<i32> =
-            libcc2rs::c_malloc(::std::mem::size_of::<i32>()).reinterpret_cast::<i32>();
+            libcc2rs::c_malloc((::std::mem::size_of::<i32>())).reinterpret_cast::<i32>();
         p.write(42);
         assert!(((p.read()) == 42));
-        libcc2rs::c_free((p).to_any());
+        libcc2rs::c_free(((p).to_any()));
         let mut arr: Ptr<i32> =
-            libcc2rs::c_malloc((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
+            libcc2rs::c_malloc(((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
                 .reinterpret_cast::<i32>();
         {
             let mut i: i32 = 0;
@@ -33,15 +33,15 @@ fn main_0() -> i32 {
         }
         assert!(((elem!(arr, 0).read()) == 0));
         assert!(((elem!(arr, 3).read()) == 30));
-        libcc2rs::c_free((arr).to_any());
+        libcc2rs::c_free(((arr).to_any()));
         let mut grow: Ptr<i32> =
-            libcc2rs::c_malloc((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
+            libcc2rs::c_malloc(((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
                 .reinterpret_cast::<i32>();
         elem!(grow, 0).write(1);
         elem!(grow, 1).write(2);
         grow = libcc2rs::c_realloc(
-            (grow).to_any(),
-            (4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)),
+            ((grow).to_any()),
+            ((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))),
         )
         .reinterpret_cast::<i32>();
         elem!(grow, 2).write(3);
@@ -50,9 +50,9 @@ fn main_0() -> i32 {
         assert!(((elem!(grow, 1).read()) == 2));
         assert!(((elem!(grow, 2).read()) == 3));
         assert!(((elem!(grow, 3).read()) == 4));
-        libcc2rs::c_free((grow).to_any());
+        libcc2rs::c_free(((grow).to_any()));
         let mut zeros: Ptr<i32> =
-            libcc2rs::c_calloc(4_usize, ::std::mem::size_of::<i32>()).reinterpret_cast::<i32>();
+            libcc2rs::c_calloc((4_usize), (::std::mem::size_of::<i32>())).reinterpret_cast::<i32>();
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
@@ -62,7 +62,7 @@ fn main_0() -> i32 {
                 i.postfix_inc();
             }
         }
-        libcc2rs::c_free((zeros).to_any());
+        libcc2rs::c_free(((zeros).to_any()));
     }
     let mut pmalloc: FnPtr<fn(usize) -> AnyPtr> = FnPtr::<fn(usize) -> AnyPtr>::new(c_malloc);
     let mut pfree: FnPtr<fn(AnyPtr)> = FnPtr::<fn(AnyPtr)>::new(c_free);

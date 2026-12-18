@@ -28,15 +28,15 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
         let mut __tmp_0 = { (*argv.offset((0) as isize)).cast_const() };
         (s).write(
             std::slice::from_raw_parts(
-                __tmp_0,
-                (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,
+                (__tmp_0),
+                (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
             )
             .to_vec(),
         )
     });
     assert!(((argc) == (1)));
-    assert!(((s.len() - 1) > (0_usize)));
-    assert!((((argc) + (((s.len() - 1) > (0_usize)) as i32)) == (2)));
+    assert!((((s).len() - 1) > (0_usize)));
+    assert!((((argc) + ((((s).len() - 1) > (0_usize)) as i32)) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

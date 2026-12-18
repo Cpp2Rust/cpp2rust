@@ -27,20 +27,23 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(p, (Option<Box<Point>>), |p| (p)
         .write(Some(Box::new(Point { x: 3, y: 4 }))));
-    (*p.as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .x += 10;
-    (*p.as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .y = (((*p
+    (*(p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .x) + ((*p
+    .x += 10;
+    (*(p)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+    .y = (((*(p)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+    .x) + ((*(p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
     .y));
     let mut s: i32 = sum_0(
-        (*p.as_deref()
+        (*(p)
+            .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)),
     );
     assert!(((s) == (30)));

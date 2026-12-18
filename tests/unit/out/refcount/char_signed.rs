@@ -44,8 +44,8 @@ fn main_0() -> i32 {
     printf!(
         b"%d\n",
         (({
-            let mut __it1 = Ptr::<i8>::from_string_literal(b"\x80").to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"a").to_c_string_iterator();
+            let mut __it1 = (Ptr::<i8>::from_string_literal(b"\x80")).to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"a")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -59,7 +59,7 @@ fn main_0() -> i32 {
         } > 0) as i32)
     );
     object!(s, (Vec<i8>), |s| {
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"\xfe!").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"\xfe!")).to_c_bytes();
         __bytes.push(0);
         (s.clone()).write(__bytes)
     });

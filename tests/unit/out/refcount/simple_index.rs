@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<bool>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay()),
             1
         ))))
         .as_pointer())
@@ -23,22 +23,24 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (*temporary!(
+            ((*temporary!(
                 __tmp_0,
-                (__tmp_0.as_pointer())
-                    .write(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize))
+                (__tmp_0.as_pointer()).write(CxxVector::element(
+                    (v.as_pointer()).bind_lvalue(),
+                    (0_usize)
+                ))
             )
             .upgrade()
             .deref())
-            .read()
+            .read())
         )
     };
     object!(r, (Ptr<bool>), |r| (r.clone()).write(CxxVector::element(
         (v.as_pointer()).bind_lvalue(),
-        0_usize
+        (0_usize)
     )));
-    let mut copy: Ptr<bool> = ({ (*r.borrow()).clone() });
-    assert!(copy.read());
+    object!(copy, (Ptr<bool>), |copy| ({ (*r.borrow()).clone() }));
+    assert!(({ (*copy.borrow()).read() }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

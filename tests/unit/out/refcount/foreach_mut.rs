@@ -103,7 +103,7 @@ fn main_0() -> i32 {
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(
-            (CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)),
+            (CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))),
         )))
         .as_pointer())
         .bind_rvalue(),
@@ -111,7 +111,7 @@ fn main_0() -> i32 {
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(
-            (CxxVector::element((v1.as_pointer()).bind_lvalue(), 1_usize)),
+            (CxxVector::element((v1.as_pointer()).bind_lvalue(), (1_usize))),
         )))
         .as_pointer())
         .bind_rvalue(),
@@ -119,7 +119,7 @@ fn main_0() -> i32 {
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(
-            (CxxVector::element((v1.as_pointer()).bind_lvalue(), 2_usize)),
+            (CxxVector::element((v1.as_pointer()).bind_lvalue(), (2_usize))),
         )))
         .as_pointer())
         .bind_rvalue(),

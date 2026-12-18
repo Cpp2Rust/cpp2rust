@@ -18,8 +18,8 @@ fn main_0() -> i32 {
             let mut __tmp_0 = { fds.decay() };
             match nix::unistd::pipe() {
                 Ok((__r, __w)) => {
-                    __tmp_0.write(FdRegistry::register(__r));
-                    elem!(__tmp_0, 1).write(FdRegistry::register(__w));
+                    (__tmp_0).write(FdRegistry::register(__r));
+                    elem!((__tmp_0), 1).write(FdRegistry::register(__w));
                     0
                 }
                 Err(__e) => {
@@ -31,10 +31,9 @@ fn main_0() -> i32 {
     );
     assert!(
         (match FdRegistry::with_fd(({ (*fds.borrow())[(1) as usize] }), |__fd| {
-            (Ptr::<i8>::from_string_literal(b"x"))
-                .to_any()
+            ((Ptr::<i8>::from_string_literal(b"x")).to_any())
                 .reinterpret_cast::<u8>()
-                .with_slice(1_usize, |__buf| nix::unistd::write(__fd, __buf))
+                .with_slice((1_usize), |__buf| nix::unistd::write(__fd, __buf))
         }) {
             Ok(__n) => __n as isize,
             Err(__e) => {
@@ -57,16 +56,16 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_1 = { pfd.decay() };
-            let __timeout = match nix::poll::PollTimeout::try_from(0) {
+            let __timeout = match nix::poll::PollTimeout::try_from((0)) {
                 Ok(__t) => __t,
-                Err(_) => panic!("poll: unsupported timeout {}", 0),
+                Err(_) => panic!("poll: unsupported timeout {}", (0)),
             };
             let mut __idx = Vec::new();
             let mut __wanted = Vec::new();
             let mut __events = Vec::new();
             for __i in 0..((2 as ::libc::nfds_t) as usize) {
-                let (__fd, __ev) = __tmp_1.offset(__i).with(|__e| (__e.fd, __e.events));
-                __tmp_1.offset(__i).with_mut(|__e| __e.revents = 0);
+                let (__fd, __ev) = (__tmp_1).offset(__i).with(|__e| (__e.fd, __e.events));
+                (__tmp_1).offset(__i).with_mut(|__e| __e.revents = 0);
                 if __fd >= 0 {
                     __idx.push(__i);
                     __wanted.push(__fd);
@@ -88,7 +87,7 @@ fn main_0() -> i32 {
                                 Some(__r) => __r.bits(),
                                 None => 0,
                             };
-                            __tmp_1.offset(__i).with_mut(|__e| __e.revents = __rev);
+                            (__tmp_1).offset(__i).with_mut(|__e| __e.revents = __rev);
                         }
                         __count
                     }
@@ -107,9 +106,9 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_2 = { (ch.as_pointer()).to_any() };
             match FdRegistry::with_fd(({ (*fds.borrow())[(0) as usize] }), |__fd| {
-                __tmp_2
+                (__tmp_2)
                     .reinterpret_cast::<u8>()
-                    .with_slice_mut(1_usize, |__buf| nix::unistd::read(__fd, __buf))
+                    .with_slice_mut((1_usize), |__buf| nix::unistd::read(__fd, __buf))
             }) {
                 Ok(__n) => __n as isize,
                 Err(__e) => {

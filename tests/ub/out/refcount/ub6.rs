@@ -27,9 +27,9 @@ pub fn mkPair_0(x1: Ptr<i32>, x2: Ptr<i32>) -> Pair {
 pub fn fill_1(arr: Ptr<Option<Value<Box<[Ptr<i32>]>>>>, n1: Ptr<i32>) {
     let n2: Value<i32> = Rc::new(RefCell::new((n1.read())));
     let pair: Value<Pair> = Rc::new(RefCell::new(({ mkPair_0((n1).clone(), n2.as_pointer()) })));
-    ({ (*arr.upgrade().deref()).decay().offset(0_usize) })
+    ({ (*arr.upgrade().deref()).decay().offset((0_usize)) })
         .write(({ (*pair.borrow()).x1.clone() }).clone());
-    ({ (*arr.upgrade().deref()).decay().offset(1_usize) })
+    ({ (*arr.upgrade().deref()).decay().offset((1_usize)) })
         .write(({ (*pair.borrow()).x2.clone() }).clone());
 }
 pub fn any_2(arr: Ptr<Option<Value<Box<[Ptr<i32>]>>>>, n1: Ptr<i32>) -> bool {

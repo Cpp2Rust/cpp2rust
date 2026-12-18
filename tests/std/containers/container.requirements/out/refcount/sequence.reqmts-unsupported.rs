@@ -11,13 +11,15 @@ pub fn test_0() {
         source,
         ((Value<Option<Value<i32>>>, Value<i32>)),
         |source| (source.clone()).write((
-            Rc::new(RefCell::new({
-                let __v: Value<Option<Value<i32>>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(Ptr::alloc(1).to_owned_opt());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })),
-            Rc::new(RefCell::new(2))
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Option<Value<i32>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    (__v.as_pointer()).write((Ptr::alloc(1)).to_owned_opt());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })
+            )),
+            Rc::new(RefCell::new((2)))
         ))
     );
     object!(
@@ -52,7 +54,7 @@ pub fn test_0() {
     };
     assert!(
         ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
                 .upgrade()
                 .deref())
             .0
@@ -70,13 +72,15 @@ pub fn test_1() {
         source,
         ((Value<Option<Value<i32>>>, Value<i32>)),
         |source| (source.clone()).write((
-            Rc::new(RefCell::new({
-                let __v: Value<Option<Value<i32>>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(Ptr::alloc(1).to_owned_opt());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })),
-            Rc::new(RefCell::new(2))
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Option<Value<i32>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    (__v.as_pointer()).write((Ptr::alloc(1)).to_owned_opt());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })
+            )),
+            Rc::new(RefCell::new((2)))
         ))
     );
     object!(
@@ -90,7 +94,7 @@ pub fn test_1() {
     );
     assert!(
         ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
                 .upgrade()
                 .deref())
             .0

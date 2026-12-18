@@ -181,11 +181,11 @@ fn main_0() -> i32 {
     );
     assert!(
         ((({
-            (*({ (*m3.borrow()).decay().offset(0_usize) })
+            (*({ (*m3.borrow()).decay().offset((0_usize)) })
                 .upgrade()
                 .deref())
             .decay()
-            .offset(0_usize)
+            .offset((0_usize))
         })
         .read())
             == 20)

@@ -28,7 +28,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((*CxxVector::at(
             (&mut *CxxVector::back((&mut v1).bind_lvalue())).bind_lvalue(),
-            0_usize
+            (0_usize)
         )) == (1))
     );
     return 0;

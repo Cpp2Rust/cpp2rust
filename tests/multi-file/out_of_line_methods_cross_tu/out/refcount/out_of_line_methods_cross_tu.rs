@@ -83,7 +83,7 @@ fn main_0() -> i32 {
     assert!(({ (*c.borrow()).v } == 3));
     assert!((({ move_m_1(5,) }) == 5));
     object!(d, D::constructor_1());
-    assert!(({ (*d.borrow()).n } == 0) && (({ (*d.borrow()).p.clone() }).is_null()));
+    assert!((({ (*d.borrow()).n } == 0) && (({ (*d.borrow()).p.clone() }).is_null())));
     object!(derived, Derived::constructor_1(3));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));

@@ -10,12 +10,12 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     object!(source, ((Option<Box<i32>>, i32)), |source| (source).write(
         (
-            {
+            ({
                 let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
                 (&raw mut __v).write(Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))));
                 __v
-            },
-            2
+            }),
+            (2)
         )
     ));
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
@@ -46,24 +46,23 @@ pub unsafe fn test_0() {
         }
     };
     assert!(
-        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
-            .0
+        ((*((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).0)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (1))
     );
-    assert!(source.0.is_none());
-    assert!(((source.1) == (2)));
+    assert!((((source).0).is_none()));
+    assert!((((source).1) == (2)));
 }
 pub unsafe fn test_1() {
     object!(source, ((Option<Box<i32>>, i32)), |source| (source).write(
         (
-            {
+            ({
                 let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
                 (&raw mut __v).write(Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))));
                 __v
-            },
-            2
+            }),
+            (2)
         )
     ));
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
@@ -71,14 +70,13 @@ pub unsafe fn test_1() {
     });
     CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
-            .0
+        ((*((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).0)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (1))
     );
-    assert!(source.0.is_none());
-    assert!(((source.1) == (2)));
+    assert!((((source).0).is_none()));
+    assert!((((source).1) == (2)));
 }
 pub fn main() {
     unsafe {

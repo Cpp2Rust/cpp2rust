@@ -77,8 +77,8 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_0 = { (buf.decay()).to_any() };
-        __tmp_0.memcpy(&(p.decay()).to_any(), 16usize);
-        (__tmp_0).clone()
+        (__tmp_0).memcpy(&((p.decay()).to_any()), (16usize));
+        ((__tmp_0).clone())
     };
     assert!(
         ({ (((*buf.borrow())[((8usize as usize).wrapping_add(4_usize)) as usize] as i32) == 6) })
@@ -90,8 +90,8 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_1 = { (p2.decay()).to_any() };
-        __tmp_1.memcpy(&(buf.decay()).to_any(), 16usize);
-        (__tmp_1).clone()
+        (__tmp_1).memcpy(&((buf.decay()).to_any()), (16usize));
+        ((__tmp_1).clone())
     };
     assert!(
         (((({ (*p2.borrow())[(1) as usize].a } == 5)
@@ -113,8 +113,8 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_2 = { (buf.decay()).to_any() };
-        __tmp_2.memcpy(&(r.decay()).to_any(), 24usize);
-        (__tmp_2).clone()
+        (__tmp_2).memcpy(&((r.decay()).to_any()), (24usize));
+        ((__tmp_2).clone())
     };
     assert!(
         ({ (((*buf.borrow())[((12usize as usize).wrapping_add(8_usize)) as usize] as i32) == 6) })
@@ -126,8 +126,8 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_3 = { (r2.decay()).to_any() };
-        __tmp_3.memcpy(&(buf.decay()).to_any(), 24usize);
-        (__tmp_3).clone()
+        (__tmp_3).memcpy(&((buf.decay()).to_any()), (24usize));
+        ((__tmp_3).clone())
     };
     assert!(
         (((({ (*r2.borrow())[(1) as usize].a } as i32) == 4)
@@ -152,8 +152,8 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_4 = { (buf.decay()).to_any() };
-        __tmp_4.memcpy(&(n.decay()).to_any(), 48usize);
-        (__tmp_4).clone()
+        (__tmp_4).memcpy(&((n.decay()).to_any()), (48usize));
+        ((__tmp_4).clone())
     };
     assert!(
         ({ (((*buf.borrow())[((24usize as usize).wrapping_add(16_usize)) as usize] as i32) == 6) })
@@ -165,8 +165,8 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_5 = { (n2.decay()).to_any() };
-        __tmp_5.memcpy(&(buf.decay()).to_any(), 48usize);
-        (__tmp_5).clone()
+        (__tmp_5).memcpy(&((buf.decay()).to_any()), (48usize));
+        ((__tmp_5).clone())
     };
     assert!(
         (((({ (*n2.borrow())[(1) as usize].t.a } as i32) == 4)
@@ -185,8 +185,8 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_6 = { (buf.decay()).to_any() };
-        __tmp_6.memcpy(&(a.decay()).to_any(), 16usize);
-        (__tmp_6).clone()
+        (__tmp_6).memcpy(&((a.decay()).to_any()), (16usize));
+        ((__tmp_6).clone())
     };
     assert!(
         ({
@@ -199,8 +199,8 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_7 = { (a2.decay()).to_any() };
-        __tmp_7.memcpy(&(buf.decay()).to_any(), 16usize);
-        (__tmp_7).clone()
+        (__tmp_7).memcpy(&((buf.decay()).to_any()), (16usize));
+        ((__tmp_7).clone())
     };
     assert!(
         (((((array_elem!(a2.decay().offset(1), name, 1).read()) as i32) == ('d' as i32))

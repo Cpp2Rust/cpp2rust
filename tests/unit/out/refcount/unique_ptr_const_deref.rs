@@ -24,10 +24,10 @@ impl Holder {
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
-    return (h.with(|__s| __s.val.clone()).as_pointer().read());
+    return ((h.with(|__s| __s.val.clone())).as_pointer().read());
 }
 pub fn write_val_1(mut h: Ptr<Holder>, mut v: i32) {
-    h.with(|__s| __s.val.clone()).as_pointer().write(v);
+    (h.with(|__s| __s.val.clone())).as_pointer().write(v);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -38,7 +38,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (*h.borrow_mut()).val = (temporary!(
+            ((*h.borrow_mut()).val) = (temporary!(
                 __tmp_0,
                 (__tmp_0.as_pointer()).write(Some(Rc::new(RefCell::new(10))))
             ))

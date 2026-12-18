@@ -24,16 +24,16 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: *mut bool = ZeroInitialization::zero_init());
         assert!(
-            *(*temporary!(
+            (*(*temporary!(
                 __tmp_0,
-                (&raw mut __tmp_0).write(CxxVector::element((&mut v).bind_lvalue(), 0_usize))
-            ))
+                (&raw mut __tmp_0).write(CxxVector::element((&mut v).bind_lvalue(), (0_usize)))
+            )))
         )
     };
     object!(r, (*mut bool), |r| (r)
-        .write(CxxVector::element((&mut v).bind_lvalue(), 0_usize)));
-    let mut copy: *mut bool = r;
-    assert!(*copy);
+        .write(CxxVector::element((&mut v).bind_lvalue(), (0_usize))));
+    object!(copy, (*mut bool), |copy| (r));
+    assert!((*(copy)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

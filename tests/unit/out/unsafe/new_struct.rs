@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((t.a) == (1)));
     assert!(((t.b) == (0)));
-    assert!(((t.p.x) == (0)) && ((t.p.y) == (0)));
+    assert!((((t.p.x) == (0)) && ((t.p.y) == (0))));
     let mut q: *mut Triple = (Box::leak(Box::new(Triple {
         a: 2,
         b: 3,
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
     })) as *mut Triple);
     assert!((((*q).a) == (2)));
     assert!((((*q).b) == (3)));
-    assert!((((*q).p.x) == (0)) && (((*q).p.y) == (0)));
+    assert!(((((*q).p.x) == (0)) && (((*q).p.y) == (0))));
     {
         let __p = q;
         if !__p.is_null() {

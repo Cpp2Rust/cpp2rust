@@ -18,8 +18,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(p, ((Value<f64>, Value<i32>)), |p| (p.clone()).write((
-        Rc::new(RefCell::new(1.5_f64)),
-        Rc::new(RefCell::new(2))
+        Rc::new(RefCell::new((1.5_f64))),
+        Rc::new(RefCell::new((2)))
     )));
     assert!(((({ (*p.borrow()).get_value::<0>().as_pointer() }).read()) == 1.5_f64));
     assert!(((({ (*p.borrow()).get_value::<1>().as_pointer() }).read()) == 2));

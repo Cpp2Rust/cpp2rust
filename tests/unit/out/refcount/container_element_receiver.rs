@@ -63,7 +63,7 @@ pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
         }
     }
     return ({ total } + {
-        (CxxVector::at_const(((v).clone()).bind_lvalue_const(), 0_usize).read())
+        (CxxVector::at_const(((v).clone()).bind_lvalue_const(), (0_usize)).read())
     });
 }
 pub fn main() {
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3
         ))))
         .as_pointer())
@@ -85,7 +85,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(h.clone(), vec_)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay()),
                 2,
             ))))
             .as_pointer())
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
         ((CxxVector::data((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).read()) == 1)
     );
     CxxVector::front((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).write(9);
-    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 9));
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 9));
     CxxVector::front((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).write(1);
     assert!(((CxxVector::back((field_ptr!(h.as_pointer(), vec_)).bind_lvalue()).read()) == 5));
     let mut p: Ptr<CxxVector<i32>> = (field_ptr!(h.as_pointer(), vec_));
@@ -106,7 +106,7 @@ fn main_0() -> i32 {
     )
     .write(7);
     assert!(
-        ((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), 0_usize).read())
+        ((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), (0_usize)).read())
             == 7)
     );
     object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| (m
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
     CxxVector::push_back_rvalue(
         (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_1,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_1, || CxxVector::zero_init()) })
+                ({ (*m.borrow_mut()).subscript_move((__tmp_1), || CxxVector::zero_init()) })
             }
         })
         .bind_lvalue(),
@@ -132,7 +132,7 @@ fn main_0() -> i32 {
                             (__tmp_3,) => {
                                 ({
                                     (*m.borrow_mut())
-                                        .subscript_move(__tmp_3, || CxxVector::zero_init())
+                                        .subscript_move((__tmp_3), || CxxVector::zero_init())
                                 })
                             }
                         })
@@ -147,7 +147,7 @@ fn main_0() -> i32 {
         )
     };
     let c: Ptr<CxxVector<i32>> = v.as_pointer();
-    assert!(((CxxVector::at_const(((c).clone()).bind_lvalue_const(), 2_usize).read()) == 3));
+    assert!(((CxxVector::at_const(((c).clone()).bind_lvalue_const(), (2_usize)).read()) == 3));
     assert!((({ sum_1(v.as_pointer(),) }) == 7));
     return 0;
 }

@@ -129,13 +129,13 @@ fn main_0() -> i32 {
     assert!((({ ret_global_7() }) == (a.as_pointer())));
     assert!((({ address_taken_8((a.as_pointer()),) }) == (a.as_pointer())));
     let mut p: pair_t = ({ ret_struct_9(4, (a.as_pointer())) });
-    assert!((p.a == 4) && ({ (p.n).clone() } == { (a.as_pointer()) }));
+    assert!(((p.a == 4) && ({ (p.n).clone() } == { (a.as_pointer()) })));
     let q: Value<pair_t> = Rc::new(RefCell::new(({ ret_struct_param_10((p).clone()) })));
     assert!(
-        ({ (*q.borrow()).a } == 4) && ({ { (*q.borrow()).n.clone() } } == { (a.as_pointer()) })
+        (({ (*q.borrow()).a } == 4) && ({ { (*q.borrow()).n.clone() } } == { (a.as_pointer()) }))
     );
     let mut r: pair_t = ({ ret_struct_ref_11(q.as_pointer()) });
-    assert!((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));
+    assert!(((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) })));
     {
         temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

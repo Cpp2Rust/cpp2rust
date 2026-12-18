@@ -65,7 +65,7 @@ pub fn test_1() {
     assert!(({ (*m.borrow()).value } == 5));
     object!(source, ((Value<i32>, Value<i32>)), |source| (source
         .clone())
-    .write((Rc::new(RefCell::new(3)), Rc::new(RefCell::new(4)))));
+    .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     object!(
         copied,
         (
@@ -112,7 +112,8 @@ pub fn test_1() {
             temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_1,
-                (__tmp_1.as_pointer()).write((Rc::new(RefCell::new(6)), Rc::new(RefCell::new(7))))
+                (__tmp_1.as_pointer())
+                    .write((Rc::new(RefCell::new((6))), Rc::new(RefCell::new((7)))))
             ),)
             {
                 (__tmp_0,) => {
@@ -170,7 +171,8 @@ pub fn test_2() {
             temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_3,
-                (__tmp_3.as_pointer()).write((Rc::new(RefCell::new(5)), Rc::new(RefCell::new(6))))
+                (__tmp_3.as_pointer())
+                    .write((Rc::new(RefCell::new((5))), Rc::new(RefCell::new((6)))))
             ),)
             {
                 (__tmp_2,) => {
