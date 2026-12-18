@@ -14,95 +14,39 @@ pub fn test_s6_addr_access_0() {
     let addr: Value<libcc2rs::In6Addr> = Rc::new(RefCell::new(Default::default()));
     let mut ap: Ptr<libcc2rs::In6Addr> = (addr.as_pointer());
     {
-        let mut __tmp_0 =
-            { (anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer())).to_any() };
+        let mut __tmp_0 = { (In6Addr::s6_addr(addr.as_pointer())).to_any() };
         __tmp_0.memcpy(&(loopback.decay()).to_any(), 16_usize);
         (__tmp_0).clone()
     };
     assert!(
-        ((anon_1::__u6_addr8((In6Addr::s6_addr((ap).clone())).as_pointer()))
+        ((In6Addr::s6_addr((ap).clone()))
             .to_any()
             .memcmp(&(loopback.decay()).to_any(), 16_usize)
             == 0)
     );
-    elem!(
-        anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer()),
-        0
-    )
-    .write(32_u8);
-    elem!(
-        anon_1::__u6_addr8((In6Addr::s6_addr((ap).clone())).as_pointer()),
-        1
-    )
-    .write(1_u8);
+    elem!(In6Addr::s6_addr(addr.as_pointer()), 0).write(32_u8);
+    elem!(In6Addr::s6_addr((ap).clone()), 1).write(1_u8);
     assert!(
-        ((((elem!(
-            anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer()),
-            0
-        )
-        .read()) as i32)
-            == 32)
-            && (((elem!(
-                anon_1::__u6_addr8((In6Addr::s6_addr((ap).clone())).as_pointer()),
-                1
-            )
-            .read()) as i32)
-                == 1))
+        ((((elem!(In6Addr::s6_addr(addr.as_pointer()), 0).read()) as i32) == 32)
+            && (((elem!(In6Addr::s6_addr((ap).clone()), 1).read()) as i32) == 1))
     );
-    elem!(
-        anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer()),
-        15
-    )
-    .write({
-        (((elem!(
-            anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer()),
-            15
-        )
-        .read()) as i32)
-            + 4) as u8
-    });
-    elem!(
-        anon_1::__u6_addr8((In6Addr::s6_addr((ap).clone())).as_pointer()),
-        15
-    )
-    .with_mut(|__v| __v.postfix_inc());
-    assert!(
-        (((elem!(
-            anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer()),
-            15
-        )
-        .read()) as i32)
-            == 6)
-    );
-    let mut bytes: Ptr<u8> = anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer());
+    elem!(In6Addr::s6_addr(addr.as_pointer()), 15)
+        .write({ (((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) + 4) as u8 });
+    elem!(In6Addr::s6_addr((ap).clone()), 15).with_mut(|__v| __v.postfix_inc());
+    assert!((((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) == 6));
+    let mut bytes: Ptr<u8> = In6Addr::s6_addr(addr.as_pointer());
     elem!(bytes, 2).write(7_u8);
-    assert!(
-        (((elem!(
-            anon_1::__u6_addr8((In6Addr::s6_addr((ap).clone())).as_pointer()),
-            2
-        )
-        .read()) as i32)
-            == 7)
-    );
-    let mut fourth: Ptr<u8> =
-        (anon_1::__u6_addr8((In6Addr::s6_addr((ap).clone())).as_pointer()).offset((3) as isize));
+    assert!((((elem!(In6Addr::s6_addr((ap).clone()), 2).read()) as i32) == 7));
+    let mut fourth: Ptr<u8> = (In6Addr::s6_addr((ap).clone()).offset((3) as isize));
     fourth.write(8_u8);
-    assert!(
-        (((elem!(
-            anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer()),
-            3
-        )
-        .read()) as i32)
-            == 8)
-    );
+    assert!((((elem!(In6Addr::s6_addr(addr.as_pointer()), 3).read()) as i32) == 8));
     {
-        let mut __tmp_1 =
-            { (anon_1::__u6_addr8((In6Addr::s6_addr((ap).clone())).as_pointer())).to_any() };
+        let mut __tmp_1 = { (In6Addr::s6_addr((ap).clone())).to_any() };
         __tmp_1.memcpy(&(loopback.decay()).to_any(), 16_usize);
         (__tmp_1).clone()
     };
     assert!(
-        ((anon_1::__u6_addr8((In6Addr::s6_addr(addr.as_pointer())).as_pointer()))
+        ((In6Addr::s6_addr(addr.as_pointer()))
             .to_any()
             .memcmp(&(loopback.decay()).to_any(), 16_usize)
             == 0)

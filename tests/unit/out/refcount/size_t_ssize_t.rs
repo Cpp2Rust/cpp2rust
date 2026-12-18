@@ -536,7 +536,7 @@ pub fn size_t_in_rules_3() {
     )));
     ({ (*pk.borrow()).0 })
         .as_pointer()
-        .write({ ((*k.borrow()) as u64) });
+        .write(((*k.borrow()) as u64));
     ({ (*u.borrow()).as_pointer() })
         .as_pointer()
         .write({ ((*k.borrow()) as u64) });
