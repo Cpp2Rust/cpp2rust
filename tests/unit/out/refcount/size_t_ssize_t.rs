@@ -103,9 +103,9 @@ pub fn size_t_in_rules_3() {
         (ar3.as_pointer())
     };
     assert!(((ar3.decay().offset((1) as isize).read()) == 2_u64));
-    object!(mx, (u64), |mx| (mx.clone()).write(NumericLimits::max()));
-    object!(mn, (u64), |mn| (mn.clone()).write(NumericLimits::min()));
-    assert!(({ ((*mx.borrow()) > (*mn.borrow())) }));
+    let mut mx: usize = ((<u64>::MAX) as usize);
+    let mut mn: usize = ((<u64>::MIN) as usize);
+    assert!((mx > mn));
     let m: Value<Map<u64, (Value<u64>, Value<u64>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
