@@ -315,7 +315,7 @@ fn f103<
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0.as_pointer(), a1)
+    MoveAssignable::move_assign(a0, a1)
 }
 
 fn f104<T1: 'static, T2: 'static>(
@@ -335,7 +335,7 @@ fn f105<
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    CopyAssignable::copy_assign(a0.as_pointer(), a1)
+    CopyAssignable::copy_assign(a0, a1)
 }
 
 fn f106<
@@ -717,5 +717,5 @@ fn f154<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    Destructible::destroy(a0.as_pointer())
+    Destructible::destroy(a0)
 }

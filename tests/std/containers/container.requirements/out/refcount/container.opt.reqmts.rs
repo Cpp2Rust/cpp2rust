@@ -100,7 +100,11 @@ pub struct p4_less_than_comparable_elements_Key {
     pub v: i32,
 }
 impl p4_less_than_comparable_elements_Key {
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<p4_less_than_comparable_elements_Key>) -> bool {
+    pub fn operator_lt(
+        this: LvalueRef<Const<Self>>,
+        o: Ptr<p4_less_than_comparable_elements_Key>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
@@ -204,9 +208,10 @@ pub struct p4_user_three_way_elements_Version {
 }
 impl p4_user_three_way_elements_Version {
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         o: Ptr<p4_user_three_way_elements_Version>,
     ) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
         if ({ this.with(|__s| __s.major) } < { o.with(|__s| __s.major) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
@@ -215,7 +220,11 @@ impl p4_user_three_way_elements_Version {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<p4_user_three_way_elements_Version>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        o: Ptr<p4_user_three_way_elements_Version>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.major) } == { o.with(|__s| __s.major) });
     }
 }
@@ -450,8 +459,14 @@ impl
     ) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return
-            .write(({ p4_user_three_way_elements_Version::operator_eq((a).clone(), (b).clone()) }));
+        __return.write(
+            ({
+                p4_user_three_way_elements_Version::operator_eq(
+                    LvalueRef::bind((a).clone()),
+                    (b).clone(),
+                )
+            }),
+        );
     }
 }
 impl
@@ -470,7 +485,12 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(
-            ({ p4_less_than_comparable_elements_Key::operator_lt((a).clone(), (b).clone()) }),
+            ({
+                p4_less_than_comparable_elements_Key::operator_lt(
+                    LvalueRef::bind((a).clone()),
+                    (b).clone(),
+                )
+            }),
         );
     }
 }
@@ -482,7 +502,12 @@ impl ThreeWayComparable for p4_user_three_way_elements_Version {
     ) -> libcc2rs::StrongOrdering {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) })
+        ({
+            p4_user_three_way_elements_Version::operator_cmp(
+                LvalueRef::bind((a).clone()),
+                (b).clone(),
+            )
+        })
     }
 }
 impl
@@ -501,7 +526,12 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(libcc2rs::is_lt(
-            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+            ({
+                p4_user_three_way_elements_Version::operator_cmp(
+                    LvalueRef::bind((a).clone()),
+                    (b).clone(),
+                )
+            }),
         ));
     }
 }
@@ -521,7 +551,12 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(libcc2rs::is_gt(
-            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+            ({
+                p4_user_three_way_elements_Version::operator_cmp(
+                    LvalueRef::bind((a).clone()),
+                    (b).clone(),
+                )
+            }),
         ));
     }
 }
@@ -541,7 +576,12 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(libcc2rs::is_lteq(
-            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+            ({
+                p4_user_three_way_elements_Version::operator_cmp(
+                    LvalueRef::bind((a).clone()),
+                    (b).clone(),
+                )
+            }),
         ));
     }
 }
@@ -561,7 +601,12 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(libcc2rs::is_gteq(
-            ({ p4_user_three_way_elements_Version::operator_cmp((a).clone(), (b).clone()) }),
+            ({
+                p4_user_three_way_elements_Version::operator_cmp(
+                    LvalueRef::bind((a).clone()),
+                    (b).clone(),
+                )
+            }),
         ));
     }
 }
@@ -581,7 +626,12 @@ impl
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(
-            !({ p4_user_three_way_elements_Version::operator_eq((a).clone(), (b).clone()) }),
+            !({
+                p4_user_three_way_elements_Version::operator_eq(
+                    LvalueRef::bind((a).clone()),
+                    (b).clone(),
+                )
+            }),
         );
     }
 }

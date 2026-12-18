@@ -49,7 +49,8 @@ pub struct Custom {
     pub v: i32,
 }
 impl Custom {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Custom>) -> Result {
+    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: Ptr<Custom>) -> Result {
+        let this = this.as_pointer();
         return Result {
             r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
@@ -64,19 +65,22 @@ pub struct Mixed {
     pub v: i32,
 }
 impl Mixed {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Mixed>) -> Result {
+    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: Ptr<Mixed>) -> Result {
+        let this = this.as_pointer();
         return Result {
             r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Mixed>) -> i32 {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<Mixed>) -> i32 {
+        let this = this.as_pointer();
         return if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
             8
         } else {
             0
         };
     }
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Mixed>) -> i32 {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Mixed>) -> i32 {
+        let this = this.as_pointer();
         return if ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) }) {
             9
         } else {
@@ -98,7 +102,8 @@ impl MyBool {
     pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
-    pub fn to_bool(this: Ptr<Self>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }
 }
@@ -139,7 +144,8 @@ impl RefBool {
     pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
-    pub fn to_bool(this: Ptr<Self>) -> bool {
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }
 }
@@ -159,7 +165,8 @@ pub struct RefInt {
     pub v: i32,
 }
 impl RefInt {
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<RefInt>) -> Ptr<RefBool> {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: Ptr<RefInt>) -> Ptr<RefBool> {
+        let this = this.as_pointer();
         return ref_true_8.with(|v| v.as_pointer());
     }
 }
@@ -218,12 +225,14 @@ fn main_0() -> i32 {
     );
     let p: Value<Custom> = Rc::new(RefCell::new(Custom { v: 5 }));
     let q: Value<Custom> = Rc::new(RefCell::new(Custom { v: 2 }));
-    let mut r: Result = ({ Custom::operator_cmp(p.as_pointer(), q.as_pointer()) });
+    let mut r: Result = ({ Custom::operator_cmp(LvalueRef::bind(p.as_pointer()), q.as_pointer()) });
     assert!((r.r == 3));
     let m: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
     let n: Value<Mixed> = Rc::new(RefCell::new(Mixed { v: 4 }));
-    assert!((({ Mixed::operator_eq(m.as_pointer(), n.as_pointer(),) }) == 9));
-    assert!(({ ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) }).r } == 0));
+    assert!((({ Mixed::operator_eq(LvalueRef::bind(m.as_pointer()), n.as_pointer(),) }) == 9));
+    assert!(
+        ({ ({ Mixed::operator_cmp(LvalueRef::bind(m.as_pointer()), n.as_pointer(),) }).r } == 0)
+    );
     let ms: Value<Box<[Mixed]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Mixed { v: 6 },
         Mixed { v: 4 },
@@ -262,16 +271,19 @@ fn main_0() -> i32 {
         (({ (*ms.borrow())[(0) as usize].v } == 4) && ({ (*ms.borrow())[(1) as usize].v } == 5))
             && ({ (*ms.borrow())[(2) as usize].v } == 6)
     );
-    assert!((({ Mixed::operator_lt(ms.decay().offset(0), ms.decay().offset(1),) }) == 8));
+    assert!(
+        (({ Mixed::operator_lt(LvalueRef::bind(ms.decay().offset(0)), ms.decay().offset(1),) })
+            == 8)
+    );
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
         temporary!(__tmp_4: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                MyBool::to_bool(temporary!(
+                MyBool::to_bool(LvalueRef::bind(temporary!(
                     __tmp_4 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
-                ))
+                )))
             })
         )
     };
@@ -279,9 +291,9 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             !({
-                MyBool::to_bool(temporary!(
+                MyBool::to_bool(LvalueRef::bind(temporary!(
                     __tmp_5 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
-                ))
+                )))
             })
         )
     };
@@ -328,7 +340,11 @@ fn main_0() -> i32 {
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
     assert!(
-        ({ RefBool::to_bool(({ RefInt::operator_eq(ri1.as_pointer(), ri2.as_pointer(),) }),) })
+        ({
+            RefBool::to_bool(LvalueRef::bind(
+                ({ RefInt::operator_eq(LvalueRef::bind(ri1.as_pointer()), ri2.as_pointer()) }),
+            ))
+        })
     );
     let ris: Value<Box<[RefInt]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         RefInt { v: 1 },
@@ -381,7 +397,7 @@ impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>>
     fn less(__return: Ptr<i32>, a: LvalueRef<Const<Mixed>>, b: LvalueRef<Const<Mixed>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Mixed::operator_lt((a).clone(), (b).clone()) }));
+        __return.write(({ Mixed::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Boolish>>> for Boolish {
@@ -398,20 +414,20 @@ impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(LvalueRef::bind(
-            ({ RefInt::operator_eq((a).clone(), (b).clone()) }),
+            ({ RefInt::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }),
         ));
     }
 }
 impl ConvertibleTo<bool> for MyBool {
     fn convert(__return: Ptr<bool>, from: RvalueRef<MyBool>) {
         let from = from.as_pointer();
-        __return.write(({ MyBool::to_bool((from).clone()) }));
+        __return.write(({ MyBool::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
 impl ConvertibleTo<bool> for RefBool {
     fn convert(__return: Ptr<bool>, from: RvalueRef<RefBool>) {
         let from = from.as_pointer();
-        __return.write(({ RefBool::to_bool((from).clone()) }));
+        __return.write(({ RefBool::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {

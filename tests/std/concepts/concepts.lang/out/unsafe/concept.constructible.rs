@@ -29,7 +29,8 @@ pub struct p1_constructible_from_Ratio {
     pub denominator: i32,
 }
 impl p1_constructible_from_Ratio {
-    pub unsafe fn to_i32(this: *const Self) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const p1_constructible_from_Ratio);
         return (((*this).numerator) / ((*this).denominator));
     }
 }
@@ -124,7 +125,9 @@ impl ConstructibleFrom<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
 impl ConversionFunction<i32> for p1_constructible_from_Ratio {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<p1_constructible_from_Ratio>) {
         let from = (from.as_ptr() as *mut p1_constructible_from_Ratio);
-        __return.write(p1_constructible_from_Ratio::to_i32(&(*from)));
+        __return.write(p1_constructible_from_Ratio::to_i32(LvalueRef::bind(
+            &(*from),
+        )));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

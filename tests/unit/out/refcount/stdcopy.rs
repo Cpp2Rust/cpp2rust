@@ -40,13 +40,15 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub fn operator_assign_1(this: Ptr<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+    pub fn operator_assign_1(this: LvalueRef<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+        let this = this.as_pointer();
         let __rhs = field!(c, hits).with_mut(|__v| __v.postfix_inc());
         field!(this, seen).write(__rhs);
         field!(this, mutated).write(true);
         return (this).clone();
     }
-    pub fn operator_assign_2(this: Ptr<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+    pub fn operator_assign_2(this: LvalueRef<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+        let this = this.as_pointer();
         field!(this, seen).write(c.with(|__s| __s.hits));
         field!(this, mutated).write(false);
         return (this).clone();
@@ -390,14 +392,18 @@ impl AssignableFrom<LvalueRef<Counter>> for Tally {
     fn assign_from(lhs: LvalueRef<Tally>, rhs: LvalueRef<Counter>) -> LvalueRef<Tally> {
         let lhs = lhs.as_pointer();
         let rhs = rhs.as_pointer();
-        LvalueRef::bind(({ Tally::operator_assign_1((lhs).clone(), (rhs).clone()) }))
+        LvalueRef::bind(
+            ({ Tally::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs).clone()) }),
+        )
     }
 }
 impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
     fn assign_from(lhs: LvalueRef<Tally>, rhs: LvalueRef<Const<Counter>>) -> LvalueRef<Tally> {
         let lhs = lhs.as_pointer();
         let rhs = rhs.as_pointer();
-        LvalueRef::bind(({ Tally::operator_assign_2((lhs).clone(), (rhs).clone()) }))
+        LvalueRef::bind(
+            ({ Tally::operator_assign_2(LvalueRef::bind((lhs).clone()), (rhs).clone()) }),
+        )
     }
 }
 pub fn __cpp2rust_init_globals() {}

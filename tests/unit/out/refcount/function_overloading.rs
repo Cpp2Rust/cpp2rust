@@ -27,12 +27,24 @@ pub fn bar_4(x: Ptr<i32>) -> i32 {
 #[byte_size(1)]
 pub struct Foo {}
 impl Foo {
-    pub fn foo_1(this: Ptr<Self>) {}
-    pub fn foo_2(this: Ptr<Self>) {}
-    pub fn method_3(this: Ptr<Self>, mut x: i32) {}
-    pub fn method_4(this: Ptr<Self>, mut x: i32) {}
-    pub fn method2_5(this: Ptr<Self>, mut x: i32, mut y: i32) {}
-    pub fn method2_6(this: Ptr<Self>, mut x: f64, mut y: f64) {}
+    pub fn foo_1(this: LvalueRef<Const<Self>>) {
+        let this = this.as_pointer();
+    }
+    pub fn foo_2(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+    }
+    pub fn method_3(this: LvalueRef<Self>, mut x: i32) {
+        let this = this.as_pointer();
+    }
+    pub fn method_4(this: LvalueRef<Const<Self>>, mut x: i32) {
+        let this = this.as_pointer();
+    }
+    pub fn method2_5(this: LvalueRef<Const<Self>>, mut x: i32, mut y: i32) {
+        let this = this.as_pointer();
+    }
+    pub fn method2_6(this: LvalueRef<Const<Self>>, mut x: f64, mut y: f64) {
+        let this = this.as_pointer();
+    }
 }
 pub fn func_5(mut x: i32) -> i32 {
     return 1;
@@ -56,10 +68,10 @@ fn main_0() -> i32 {
     out += ((bar + ({ foo_0(0) })) + ({ foo_1((x.as_pointer())) }));
     let foo1: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
     let foo2: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
-    ({ Foo::foo_2(foo1.as_pointer()) });
-    ({ Foo::method_3(foo1.as_pointer(), 1) });
-    ({ Foo::foo_1(foo2.as_pointer()) });
-    ({ Foo::method_4(foo2.as_pointer(), 2) });
+    ({ Foo::foo_2(LvalueRef::bind(foo1.as_pointer())) });
+    ({ Foo::method_3(LvalueRef::bind(foo1.as_pointer()), 1) });
+    ({ Foo::foo_1(LvalueRef::bind(foo2.as_pointer())) });
+    ({ Foo::method_4(LvalueRef::bind(foo2.as_pointer()), 2) });
     assert!((out == 13));
     return 0;
 }

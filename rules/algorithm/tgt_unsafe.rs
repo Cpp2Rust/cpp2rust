@@ -152,7 +152,7 @@ unsafe fn f8<
                 Indirection::indirection(ret.bind_lvalue_const()),
                 Indirection::indirection(__it.bind_lvalue_const()),
             ) {
-                CopyAssignable::copy_assign(ret, __it.bind_lvalue_const());
+                CopyAssignable::copy_assign(ret.bind_lvalue(), __it.bind_lvalue_const());
             }
             PrefixIncrement::prefix_increment(__it.bind_lvalue());
         }

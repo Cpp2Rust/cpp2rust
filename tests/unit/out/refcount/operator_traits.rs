@@ -15,7 +15,8 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<Lt>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
@@ -28,7 +29,8 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Eq>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
@@ -42,13 +44,15 @@ pub struct Cmp {
     pub v: i32,
 }
 impl Cmp {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.v)),
             &(o.with(|__s| __s.v)),
         ));
     }
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Cmp>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
@@ -418,8 +422,9 @@ fn main_0() -> i32 {
         )
     };
     let m: Value<Map<Lt, (Value<Lt>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_20: Value<Lt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_20 = Rc::new(RefCell::new(Lt { v: 2 }))),) {
@@ -471,7 +476,7 @@ impl LessThanComparable<Lt, LvalueRef<Const<Lt>>, LvalueRef<Const<Lt>>> for Lt {
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Lt>>, b: LvalueRef<Const<Lt>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Lt::operator_lt((a).clone(), (b).clone()) }));
+        __return.write(({ Lt::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 impl Cpp17EqualityComparable<Eq, LvalueRef<Eq>, LvalueRef<Const<Eq>>> for Eq {
@@ -479,7 +484,7 @@ impl Cpp17EqualityComparable<Eq, LvalueRef<Eq>, LvalueRef<Const<Eq>>> for Eq {
     fn equal(__return: Ptr<bool>, a: LvalueRef<Eq>, b: LvalueRef<Const<Eq>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Eq::operator_eq((a).clone(), (b).clone()) }));
+        __return.write(({ Eq::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 impl LessThanComparable<Cmp, LvalueRef<Const<Cmp>>, LvalueRef<Const<Cmp>>> for Cmp {
@@ -488,7 +493,7 @@ impl LessThanComparable<Cmp, LvalueRef<Const<Cmp>>, LvalueRef<Const<Cmp>>> for C
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(libcc2rs::is_lt(
-            ({ Cmp::operator_cmp((a).clone(), (b).clone()) }),
+            ({ Cmp::operator_cmp(LvalueRef::bind((a).clone()), (b).clone()) }),
         ));
     }
 }
@@ -497,7 +502,7 @@ impl Cpp17EqualityComparable<Cmp, LvalueRef<Cmp>, LvalueRef<Const<Cmp>>> for Cmp
     fn equal(__return: Ptr<bool>, a: LvalueRef<Cmp>, b: LvalueRef<Const<Cmp>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Cmp::operator_eq((a).clone(), (b).clone()) }));
+        __return.write(({ Cmp::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 impl LessThanComparable<Free, LvalueRef<Const<Free>>, LvalueRef<Const<Free>>> for Free {

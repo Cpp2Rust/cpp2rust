@@ -34,13 +34,16 @@ impl<T> crate::IsCopyConstructible for Option<Box<[T]>> {
 }
 
 // TODO: destroy the owned object; this destructor does nothing.
-impl<T> crate::Destructible for Option<Value<T>> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<T> crate::Destructible for Option<Value<T>>
+where
+    Self: ByteRepr,
+{
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the owned object; this destructor does nothing.
 impl<T: ?Sized> crate::DestructibleUnsafe for Option<Box<T>> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 impl<T> Constructor<(RvalueRef<Self>,)> for Option<Value<T>>
@@ -57,10 +60,10 @@ impl<T> MoveAssignable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         let value = src.as_pointer().with_mut(Option::take);
-        this.with_mut(|dst| *dst = value);
-        this.clone()
+        this.as_pointer().with_mut(|dst| *dst = value);
+        this.as_pointer()
     }
 }
 
@@ -72,10 +75,10 @@ impl<T: ?Sized> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
 }
 
 impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
-    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>) -> *mut Self {
         let src = src.as_ptr();
-        unsafe { *this = (*src).take() };
-        this
+        unsafe { *this.as_ptr() = (*src).take() };
+        this.as_ptr()
     }
 }
 
@@ -93,7 +96,7 @@ where
     Self: ByteRepr,
 {
     fn assign_from(this: LvalueRef<Self>, rhs: RvalueRef<Self>) -> LvalueRef<Self> {
-        <Self as MoveAssignable>::move_assign(this.as_pointer(), rhs);
+        <Self as MoveAssignable>::move_assign(LvalueRef::bind(this.as_pointer()), rhs);
         this
     }
 }
@@ -109,7 +112,9 @@ impl<T: ?Sized> AssignableFromUnsafe<RvalueRefUnsafe<Self>> for Option<Box<T>> {
         this: LvalueRefUnsafe<Self>,
         rhs: RvalueRefUnsafe<Self>,
     ) -> LvalueRefUnsafe<Self> {
-        unsafe { <Self as MoveAssignableUnsafe>::move_assign(this.as_ptr(), rhs) };
+        unsafe {
+            <Self as MoveAssignableUnsafe>::move_assign(LvalueRefUnsafe::bind(this.as_ptr()), rhs)
+        };
         this
     }
 }

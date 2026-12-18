@@ -144,7 +144,7 @@ unsafe fn main_0() -> i32 {
                         Indirection::indirection((max).bind_lvalue_const()),
                         Indirection::indirection(__it.bind_lvalue_const()),
                     ) {
-                        CopyAssignable::copy_assign((max), __it.bind_lvalue_const());
+                        CopyAssignable::copy_assign((max).bind_lvalue(), __it.bind_lvalue_const());
                     }
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }

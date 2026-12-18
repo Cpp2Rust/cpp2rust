@@ -40,7 +40,8 @@ impl Partial {
     }
 }
 impl CopyAssignable for Partial {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Partial>>) -> Ptr<Partial> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Partial>>) -> Ptr<Partial> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
             return (this).clone();
@@ -65,11 +66,13 @@ impl NonConstAssign {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn operator_assign_2(this: Ptr<Self>, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
+    pub fn operator_assign_2(this: LvalueRef<Self>, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
+        let this = this.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
         return (this).clone();
     }
-    pub fn operator_assign_3(this: Ptr<Self>, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
+    pub fn operator_assign_3(this: LvalueRef<Self>, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
+        let this = this.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
         return (this).clone();
     }
@@ -104,7 +107,8 @@ impl RefQualified {
     }
 }
 impl CopyAssignable for RefQualified {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<RefQualified>>) -> Ptr<RefQualified> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<RefQualified>>) -> Ptr<RefQualified> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
         return (this).clone();
@@ -194,12 +198,13 @@ impl ExplicitOperatorCall {
 }
 impl CopyAssignable for ExplicitOperatorCall {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<ExplicitOperatorCall>>,
     ) -> Ptr<ExplicitOperatorCall> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         CopyAssignable::copy_assign(
-            (field_ptr!(this, w)).bind_lvalue().as_pointer(),
+            (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(o, w)).bind_lvalue_const(),
         );
         return (this).clone();
@@ -233,8 +238,9 @@ impl Swapped {
         field!(this, v).write(o.with(|__s| __s.v));
         (*swap_copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn copy_assign(this: Ptr<Self>, o: ParameterObject<Swapped>) -> Ptr<Swapped> {
+    pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<Swapped>) -> Ptr<Swapped> {
         let o = o.as_pointer();
+        let this = this.as_pointer();
         let mut t: i32 = this.with(|__s| __s.v);
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(t);
@@ -242,23 +248,23 @@ impl Swapped {
     }
 }
 impl CopyAssignable for Swapped {
-    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         object!(__o, Swapped, LvalueRef::bind(src.as_pointer()));
         Swapped::copy_assign(
             this.clone(),
             ParameterObject::bind(Ptr::clone(&__o.as_pointer())),
         );
-        Ptr::clone(&this.clone())
+        this.as_pointer()
     }
 }
 impl MoveAssignable for Swapped {
-    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         object!(__o, Swapped, RvalueRef::bind(src.as_pointer()));
         Swapped::copy_assign(
             this.clone(),
             ParameterObject::bind(Ptr::clone(&__o.as_pointer())),
         );
-        Ptr::clone(&this.clone())
+        this.as_pointer()
     }
 }
 #[derive(
@@ -296,20 +302,21 @@ impl VoidAssign {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn copy_assign(this: Ptr<Self>, o: Ptr<VoidAssign>) {
+    pub fn copy_assign(this: LvalueRef<Self>, o: Ptr<VoidAssign>) {
+        let this = this.as_pointer();
         field!(this, x).write((o.with(|__s| __s.x) + 5));
     }
 }
 impl CopyAssignable for VoidAssign {
-    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         VoidAssign::copy_assign(this.clone(), src.as_pointer());
-        Ptr::clone(&this.clone())
+        this.as_pointer()
     }
 }
 impl MoveAssignable for VoidAssign {
-    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         VoidAssign::copy_assign(this.clone(), src.as_pointer());
-        Ptr::clone(&this.clone())
+        this.as_pointer()
     }
 }
 impl Default for VoidAssign {
@@ -407,8 +414,8 @@ fn main_0() -> i32 {
     let n1: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
     let n2: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
     let cn: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
-    NonConstAssign::operator_assign_2(n1.as_pointer(), n.as_pointer());
-    NonConstAssign::operator_assign_3(n2.as_pointer(), cn.as_pointer());
+    NonConstAssign::operator_assign_2(LvalueRef::bind(n1.as_pointer()), n.as_pointer());
+    NonConstAssign::operator_assign_3(LvalueRef::bind(n2.as_pointer()), cn.as_pointer());
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
     let r: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::default()));
@@ -478,7 +485,7 @@ fn main_0() -> i32 {
                 Swapped::constructor_2(__tmp_1.as_pointer(), LvalueRef::bind(sw2.as_pointer()))
             );
             Swapped::copy_assign(
-                sw1.as_pointer(),
+                LvalueRef::bind(sw1.as_pointer()),
                 ParameterObject::bind(__tmp_1.as_pointer()),
             )
         })

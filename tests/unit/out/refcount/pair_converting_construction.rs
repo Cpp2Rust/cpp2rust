@@ -29,7 +29,8 @@ pub struct Meters {
     pub value: i32,
 }
 impl Meters {
-    pub fn to_i32(this: Ptr<Self>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }
 }
@@ -128,7 +129,8 @@ pub struct Gauge {
     pub value: i32,
 }
 impl Gauge {
-    pub fn operator_assign_1(this: Ptr<Self>, mut v: i32) -> Ptr<Gauge> {
+    pub fn operator_assign_1(this: LvalueRef<Self>, mut v: i32) -> Ptr<Gauge> {
+        let this = this.as_pointer();
         field!(this, value).write((v * 2));
         return (this).clone();
     }
@@ -219,8 +221,12 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2));
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(({ Meters::to_i32(m.as_pointer()) }))),
-        Rc::new(RefCell::new((({ Meters::to_i32(m.as_pointer()) }) as i64))),
+        Rc::new(RefCell::new(
+            ({ Meters::to_i32(LvalueRef::bind(m.as_pointer())) }),
+        )),
+        Rc::new(RefCell::new(
+            (({ Meters::to_i32(LvalueRef::bind(m.as_pointer())) }) as i64),
+        )),
     )));
     assert!(({ ((*(*from_operators.borrow()).0.borrow()) == 7) }));
     assert!(({ ((*(*from_operators.borrow()).1.borrow()) == 7_i64) }));
@@ -620,14 +626,18 @@ impl AssignableFrom<LvalueRef<Const<i32>>> for Gauge {
     fn assign_from(lhs: LvalueRef<Gauge>, rhs: LvalueRef<Const<i32>>) -> LvalueRef<Gauge> {
         let lhs = lhs.as_pointer();
         let rhs = rhs.as_pointer();
-        LvalueRef::bind(({ Gauge::operator_assign_1((lhs).clone(), (rhs.read())) }))
+        LvalueRef::bind(
+            ({ Gauge::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) }),
+        )
     }
 }
 impl AssignableFrom<RvalueRef<i32>> for Gauge {
     fn assign_from(lhs: LvalueRef<Gauge>, rhs: RvalueRef<i32>) -> LvalueRef<Gauge> {
         let lhs = lhs.as_pointer();
         let rhs = rhs.as_pointer();
-        LvalueRef::bind(({ Gauge::operator_assign_1((lhs).clone(), (rhs.read())) }))
+        LvalueRef::bind(
+            ({ Gauge::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) }),
+        )
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
@@ -640,7 +650,7 @@ impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
 impl ConversionFunction<i32> for Meters {
     fn convert(__return: Ptr<i32>, from: RvalueRef<Meters>) {
         let from = from.as_pointer();
-        __return.write(({ Meters::to_i32((from).clone()) }));
+        __return.write(({ Meters::to_i32(LvalueRef::bind((from).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

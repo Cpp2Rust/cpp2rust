@@ -15,16 +15,20 @@ pub struct Test {
     pub x: i32,
 }
 impl Test {
-    pub fn inc(this: Ptr<Self>) {
+    pub fn inc(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_inc());
     }
-    pub fn dec(this: Ptr<Self>) {
+    pub fn dec(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_dec());
     }
-    pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn as_ptr(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (field_ptr!(this, x));
     }
-    pub fn update(this: Ptr<Self>, mut x: i32, mut y: i32) {
+    pub fn update(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
+        let this = this.as_pointer();
         field!(this, x).write((x + y));
     }
 }
@@ -32,10 +36,10 @@ pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     x.prefix_inc();
-    ({ Test::update((t).clone(), x, y) });
+    ({ Test::update(LvalueRef::bind((t).clone()), x, y) });
     x = t.with(|__s| (__s).x);
     y = t.with(|__s| __s.x);
-    ({ Test::update((t).clone(), x, y) });
+    ({ Test::update(LvalueRef::bind((t).clone()), x, y) });
     return t;
 }
 pub fn main() {
@@ -49,7 +53,7 @@ fn main_0() -> i32 {
     t3 = (t2).clone();
     field!(t3, x).write(15);
     {
-        ({ Test::as_ptr((t3).clone()) }).with_mut(|__v| *__v = *__v + 10)
+        ({ Test::as_ptr(LvalueRef::bind((t3).clone())) }).with_mut(|__v| *__v = *__v + 10)
     };
     assert!(
         (({ ({ t3.with(|__s| __s.x) } + { t2.with(|__s| __s.x) }) } + { { (*t1.borrow()).x } })

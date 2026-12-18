@@ -15,61 +15,72 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_add_1(this: Ptr<Self>, o: Ptr<S>) -> S {
+    pub fn operator_add_1(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> S {
+        let this = this.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_sub_2(this: Ptr<Self>, o: Ptr<S>) -> S {
+    pub fn operator_sub_2(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> S {
+        let this = this.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_mul(this: Ptr<Self>, o: Ptr<S>) -> S {
+    pub fn operator_mul(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> S {
+        let this = this.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_div(this: Ptr<Self>, o: Ptr<S>) -> S {
+    pub fn operator_div(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> S {
+        let this = this.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } / { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_rem(this: Ptr<Self>, o: Ptr<S>) -> S {
+    pub fn operator_rem(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> S {
+        let this = this.as_pointer();
         return S {
             v: ({ this.with(|__s| __s.v) } % { o.with(|__s| __s.v) }),
         };
     }
-    pub fn operator_pos_6(this: Ptr<Self>) -> S {
+    pub fn operator_pos_6(this: LvalueRef<Const<Self>>) -> S {
+        let this = this.as_pointer();
         return S {
             v: this.with(|__s| __s.v),
         };
     }
-    pub fn operator_neg_7(this: Ptr<Self>) -> S {
+    pub fn operator_neg_7(this: LvalueRef<Const<Self>>) -> S {
+        let this = this.as_pointer();
         return S {
             v: -this.with(|__s| __s.v),
         };
     }
-    pub fn operator_inc_8(this: Ptr<Self>) -> Ptr<S> {
+    pub fn operator_inc_8(this: LvalueRef<Self>) -> Ptr<S> {
+        let this = this.as_pointer();
         field!(this, v).with_mut(|__v| {
             __v.prefix_inc();
         });
         return (this).clone();
     }
-    pub fn operator_post_inc_9(this: Ptr<Self>, mut _a0: i32) -> S {
+    pub fn operator_post_inc_9(this: LvalueRef<Self>, mut _a0: i32) -> S {
+        let this = this.as_pointer();
         let mut old: S = (*this.upgrade().deref());
         field!(this, v).with_mut(|__v| {
             __v.prefix_inc();
         });
         return old;
     }
-    pub fn operator_dec_10(this: Ptr<Self>) -> Ptr<S> {
+    pub fn operator_dec_10(this: LvalueRef<Self>) -> Ptr<S> {
+        let this = this.as_pointer();
         field!(this, v).with_mut(|__v| {
             __v.prefix_dec();
         });
         return (this).clone();
     }
-    pub fn operator_post_dec_11(this: Ptr<Self>, mut _a0: i32) -> S {
+    pub fn operator_post_dec_11(this: LvalueRef<Self>, mut _a0: i32) -> S {
+        let this = this.as_pointer();
         let mut old: S = (*this.upgrade().deref());
         field!(this, v).with_mut(|__v| {
             __v.prefix_dec();
@@ -84,21 +95,26 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-    assert!(({ ({ S::operator_add_1(a.as_pointer(), b.as_pointer(),) }).v } == 9));
-    assert!(({ ({ S::operator_sub_2(a.as_pointer(), b.as_pointer(),) }).v } == 5));
-    assert!(({ ({ S::operator_mul(a.as_pointer(), b.as_pointer(),) }).v } == 14));
-    assert!(({ ({ S::operator_div(a.as_pointer(), b.as_pointer(),) }).v } == 3));
-    assert!(({ ({ S::operator_rem(a.as_pointer(), b.as_pointer(),) }).v } == 1));
-    assert!(({ ({ S::operator_pos_6(a.as_pointer(),) }).v } == 7));
-    assert!(({ ({ S::operator_neg_7(a.as_pointer(),) }).v } == -7_i32));
-    assert!((({ S::operator_inc_8(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    assert!(({ ({ S::operator_post_inc_9(a.as_pointer(), 0,) }).v } == 8));
+    assert!(({ ({ S::operator_add_1(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) }).v } == 9));
+    assert!(({ ({ S::operator_sub_2(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) }).v } == 5));
+    assert!(({ ({ S::operator_mul(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) }).v } == 14));
+    assert!(({ ({ S::operator_div(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) }).v } == 3));
+    assert!(({ ({ S::operator_rem(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) }).v } == 1));
+    assert!(({ ({ S::operator_pos_6(LvalueRef::bind(a.as_pointer()),) }).v } == 7));
+    assert!(({ ({ S::operator_neg_7(LvalueRef::bind(a.as_pointer()),) }).v } == -7_i32));
+    assert!((({ S::operator_inc_8(LvalueRef::bind(a.as_pointer()),) }).with(|__s| (__s).v) == 8));
+    assert!(({ ({ S::operator_post_inc_9(LvalueRef::bind(a.as_pointer()), 0,) }).v } == 8));
     assert!(({ (*a.borrow()).v } == 9));
-    assert!((({ S::operator_dec_10(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    assert!(({ ({ S::operator_post_dec_11(a.as_pointer(), 0,) }).v } == 8));
+    assert!((({ S::operator_dec_10(LvalueRef::bind(a.as_pointer()),) }).with(|__s| (__s).v) == 8));
+    assert!(({ ({ S::operator_post_dec_11(LvalueRef::bind(a.as_pointer()), 0,) }).v } == 8));
     assert!(({ (*a.borrow()).v } == 7));
     assert!(
-        (({ S::operator_inc_8(({ S::operator_inc_8(a.as_pointer(),) }),) }).with(|__s| (__s).v)
+        (({
+            S::operator_inc_8(LvalueRef::bind(
+                ({ S::operator_inc_8(LvalueRef::bind(a.as_pointer())) }),
+            ))
+        })
+        .with(|__s| (__s).v)
             == 9)
     );
     {
@@ -109,7 +125,7 @@ fn main_0() -> i32 {
                 ({
                     temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 4 })));
                     S::operator_add_1(
-                        temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 3 }))),
+                        LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 3 })))),
                         __tmp_0.as_pointer(),
                     )
                 })

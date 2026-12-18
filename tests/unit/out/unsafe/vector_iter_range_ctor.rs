@@ -28,7 +28,8 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = (this.as_ptr() as *const Reading);
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
@@ -203,7 +204,9 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v5).bind_lvalue(), 4_usize)) as i32) == (50))
     );
     let mut m: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     (*m.subscript_move(&mut (1), || 0_i32)) = 10;
     (*m.subscript_move(&mut (2), || 0_i32)) = 20;
     (*m.subscript_move(&mut (3), || 0_i32)) = 30;
@@ -463,7 +466,7 @@ impl ConstructibleFrom<(LvalueRef<Const<(i32, i32)>>,)> for Entry {
 impl ConversionFunction<i64> for Reading {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Reading>) {
         let from = (from.as_ptr() as *mut Reading);
-        __return.write(Reading::to_i64(&(*from)));
+        __return.write(Reading::to_i64(LvalueRef::bind(&(*from))));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

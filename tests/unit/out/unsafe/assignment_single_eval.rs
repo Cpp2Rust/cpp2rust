@@ -1217,7 +1217,8 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub unsafe fn get_1_0(this: *mut Self) -> *mut u32 {
+    pub unsafe fn get_1_0(this: LvalueRef<Self>) -> *mut u32 {
+        let this = (this.as_ptr() as *mut IndexedBinding);
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))[(0) as usize])
                 as usize];
@@ -1226,10 +1227,10 @@ impl IndexedBinding {
 pub unsafe fn test_binding_35() {
     let mut owner: IndexedBinding = <IndexedBinding>::default();
     let __decomp_36: *mut IndexedBinding = &mut owner;
-    let value: *mut u32 = IndexedBinding::get_1_0(&raw mut (*__decomp_36));
+    let value: *mut u32 = IndexedBinding::get_1_0(LvalueRef::bind(&raw mut (*__decomp_36)));
     let mut result: u32 = (match (
         { 1_u32 },
-        &mut (*IndexedBinding::get_1_0(&raw mut (*__decomp_36))),
+        &mut (*IndexedBinding::get_1_0(LvalueRef::bind(&raw mut (*__decomp_36)))),
     ) {
         (__tmp_101, __tmp_102) => {
             (*__tmp_102) = (*__tmp_102).wrapping_add(__tmp_101);
@@ -1733,7 +1734,9 @@ pub unsafe fn test_stable_containers_58() {
         (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, (Counts_59), |owner| {
         Constructor::constructor(
@@ -1877,7 +1880,9 @@ pub unsafe fn test_stable_containers_58() {
         }
     }) as u32);
     let mut m: Map<i32, (i32, u32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     (*m.subscript(&k, || 0_u32)) = 10_u32;
     let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
         (__tmp_155, __tmp_156) => {

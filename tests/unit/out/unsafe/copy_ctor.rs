@@ -196,7 +196,8 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+        let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *const Tracked);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
         return &mut (*this);

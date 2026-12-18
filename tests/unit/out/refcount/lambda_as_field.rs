@@ -19,7 +19,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
@@ -33,7 +34,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
@@ -49,7 +51,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
+    pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
@@ -66,7 +69,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
+    pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
@@ -135,8 +139,9 @@ fn main_0() -> i32 {
                     (*count_2.with(Value::clone).borrow_mut()).postfix_inc();
                 }),
             }));
-        let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        });
         assert!((count_2.with(|rc| *rc.borrow()) == 0));
     }
     assert!((count_2.with(|rc| *rc.borrow()) == 1));
@@ -150,7 +155,11 @@ fn main_0() -> i32 {
             calls: 0,
         },
     ));
-    assert!((({ Holder__lambda_at_lambda_as_field_cpp_39_12__::call(n.as_pointer(), 2,) }) == 3));
+    assert!(
+        (({
+            Holder__lambda_at_lambda_as_field_cpp_39_12__::call(LvalueRef::bind(n.as_pointer()), 2)
+        }) == 3)
+    );
     assert!(({ (*n.borrow()).calls } == 1));
     let cleaned: Value<i32> = Rc::new(RefCell::new(0));
     {
@@ -165,8 +174,9 @@ fn main_0() -> i32 {
                     }
                 ),
             }));
-        let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
+            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        });
         assert!(({ ((*cleaned.borrow()) == 0) }));
     }
     assert!(({ ((*cleaned.borrow()) == 1) }));
@@ -185,8 +195,16 @@ fn main_0() -> i32 {
         },
     ));
     (*factor.borrow_mut()) = 100;
-    assert!((({ Holder__lambda_at_lambda_as_field_cpp_51_12__::call(h.as_pointer(), 2,) }) == 6));
-    assert!((({ Holder__lambda_at_lambda_as_field_cpp_51_12__::call(h.as_pointer(), 5,) }) == 15));
+    assert!(
+        (({
+            Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(h.as_pointer()), 2)
+        }) == 6)
+    );
+    assert!(
+        (({
+            Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(h.as_pointer()), 5)
+        }) == 15)
+    );
     assert!(({ (*h.borrow()).calls } == 2));
     let w: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         ({

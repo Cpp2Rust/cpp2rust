@@ -8,8 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn change_0(p: Ptr<Option<Value<i32>>>) {
     let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(7)))));
-    let _dtor_q =
-        std::mem::DropGuard::new(q.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_q = std::mem::DropGuard::new(q.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     p.with_mut(|__b0| {
         (*__b0) = (*q.borrow_mut()).take();
     });
@@ -20,8 +21,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(5)))));
-    let _dtor_a =
-        std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     ({ change_0(a.as_pointer()) });
     assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
     return 0;

@@ -46,7 +46,8 @@ pub struct p1_convertible_to_Ratio {
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub fn to_i32(this: Ptr<Self>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
@@ -70,7 +71,7 @@ pub fn test_1() {
         numerator: 8,
         denominator: 4,
     }));
-    let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(ratio.as_pointer()) });
+    let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind(ratio.as_pointer())) });
     assert!((value == 2));
     object!(
         converted,
@@ -172,7 +173,7 @@ impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
 impl ConversionFunction<i32> for p1_convertible_to_Ratio {
     fn convert(__return: Ptr<i32>, from: RvalueRef<p1_convertible_to_Ratio>) {
         let from = from.as_pointer();
-        __return.write(({ p1_convertible_to_Ratio::to_i32((from).clone()) }));
+        __return.write(({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((from).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -87,9 +87,10 @@ pub struct p4_less_than_comparable_elements_Key {
 }
 impl p4_less_than_comparable_elements_Key {
     pub unsafe fn operator_lt(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         o: *const p4_less_than_comparable_elements_Key,
     ) -> bool {
+        let this = (this.as_ptr() as *const p4_less_than_comparable_elements_Key);
         return (((*this).v) < ((*o).v));
     }
 }
@@ -182,9 +183,10 @@ pub struct p4_user_three_way_elements_Version {
 }
 impl p4_user_three_way_elements_Version {
     pub unsafe fn operator_cmp(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         o: *const p4_user_three_way_elements_Version,
     ) -> libcc2rs::StrongOrdering {
+        let this = (this.as_ptr() as *const p4_user_three_way_elements_Version);
         if (((*this).major) < ((*o).major)) {
             return (libcc2rs::STRONG_ORDERING_LESS);
         }
@@ -194,9 +196,10 @@ impl p4_user_three_way_elements_Version {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         o: *const p4_user_three_way_elements_Version,
     ) -> bool {
+        let this = (this.as_ptr() as *const p4_user_three_way_elements_Version);
         return (((*this).major) == ((*o).major));
     }
 }
@@ -408,7 +411,7 @@ impl
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
         __return.write(p4_user_three_way_elements_Version::operator_eq(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -429,7 +432,7 @@ impl
         let a = (a.as_ptr() as *const p4_less_than_comparable_elements_Key);
         let b = (b.as_ptr() as *const p4_less_than_comparable_elements_Key);
         __return.write(p4_less_than_comparable_elements_Key::operator_lt(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -442,7 +445,7 @@ impl ThreeWayComparable for p4_user_three_way_elements_Version {
     ) -> libcc2rs::StrongOrdering {
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b)
+        p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b)
     }
 }
 impl
@@ -461,7 +464,7 @@ impl
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
         __return.write(libcc2rs::is_lt(
-            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
         ));
     }
 }
@@ -481,7 +484,7 @@ impl
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
         __return.write(libcc2rs::is_gt(
-            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
         ));
     }
 }
@@ -501,7 +504,7 @@ impl
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
         __return.write(libcc2rs::is_lteq(
-            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
         ));
     }
 }
@@ -521,7 +524,7 @@ impl
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
         __return.write(libcc2rs::is_gteq(
-            p4_user_three_way_elements_Version::operator_cmp(&raw const (*a), b),
+            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
         ));
     }
 }
@@ -540,7 +543,9 @@ impl
     ) {
         let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
         let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(!(p4_user_three_way_elements_Version::operator_eq(&raw const (*a), b)));
+        __return.write(
+            !(p4_user_three_way_elements_Version::operator_eq(LvalueRef::bind(&raw const (*a)), b)),
+        );
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

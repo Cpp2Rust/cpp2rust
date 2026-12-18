@@ -263,6 +263,7 @@ macro_rules! scalar_requirements {
     (@refcount <$($param:ident),*> $ty:ty, $reference:ident) => {
         impl<$($param,)* M: Cv> ConstructibleFrom<($reference<M>,)> for $ty
         where
+            $ty: ByteRepr,
             M::Object: ConversionFunction<$ty>,
         {
             #[inline]

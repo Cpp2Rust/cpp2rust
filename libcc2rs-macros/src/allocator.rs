@@ -53,7 +53,7 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
                     this: ::libcc2rs::LvalueRefUnsafe<Self>,
                     n: #size_type,
                 ) -> ::libcc2rs::PointerUnsafe<#value_type> {
-                    unsafe { ::libcc2rs::PointerUnsafe::bind(#name::allocate(this.as_ptr(), n)) }
+                    unsafe { ::libcc2rs::PointerUnsafe::bind(#name::allocate(::libcc2rs::LvalueRefUnsafe::bind(this.as_ptr()), n)) }
                 }
 
                 unsafe fn deallocate(
@@ -61,7 +61,7 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
                     p: ::libcc2rs::PointerUnsafe<#value_type>,
                     n: #size_type,
                 ) {
-                    unsafe { #name::deallocate(this.as_ptr(), p.as_ptr(), n) }
+                    unsafe { #name::deallocate(::libcc2rs::LvalueRefUnsafe::bind(this.as_ptr()), p.as_ptr(), n) }
                 }
             }
         }
@@ -74,7 +74,7 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
                     this: ::libcc2rs::LvalueRef<Self>,
                     n: #size_type,
                 ) -> ::libcc2rs::Pointer<#value_type> {
-                    ::libcc2rs::Pointer::bind(#name::allocate(this.as_pointer(), n))
+                    ::libcc2rs::Pointer::bind(#name::allocate(::libcc2rs::LvalueRef::bind(this.as_pointer()), n))
                 }
 
                 fn deallocate(
@@ -82,7 +82,7 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
                     p: ::libcc2rs::Pointer<#value_type>,
                     n: #size_type,
                 ) {
-                    #name::deallocate(this.as_pointer(), p.as_pointer(), n)
+                    #name::deallocate(::libcc2rs::LvalueRef::bind(this.as_pointer()), p.as_pointer(), n)
                 }
             }
         }

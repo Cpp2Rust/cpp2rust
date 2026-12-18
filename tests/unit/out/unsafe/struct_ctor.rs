@@ -23,10 +23,12 @@ impl StructWithCtor {
         (*this).x1_.prefix_inc();
         (*this).x2_.prefix_dec();
     }
-    pub unsafe fn x1(this: *const Self) -> *const i32 {
+    pub unsafe fn x1(this: LvalueRef<Const<Self>>) -> *const i32 {
+        let this = (this.as_ptr() as *const StructWithCtor);
         return &(*this).x1_;
     }
-    pub unsafe fn x2(this: *const Self) -> *const i32 {
+    pub unsafe fn x2(this: LvalueRef<Const<Self>>) -> *const i32 {
+        let this = (this.as_ptr() as *const StructWithCtor);
         return &(*this).x2_;
     }
 }
@@ -72,8 +74,8 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 3;
     assert!(
         (((*foo_0(&mut x,)) == (3))
-            && ((*StructWithCtor::x1(&raw const struct_with_ctor,)) == (2)))
-            && ((*StructWithCtor::x2(&raw const struct_with_ctor,)) == (1))
+            && ((*StructWithCtor::x1(LvalueRef::bind(&raw const struct_with_ctor),)) == (2)))
+            && ((*StructWithCtor::x2(LvalueRef::bind(&raw const struct_with_ctor),)) == (1))
     );
     object!(p, Ptr_::constructor_1());
     assert!(((p.v1.v) == (11)));

@@ -112,7 +112,8 @@ pub fn test_29() {
 #[byte_size(1)]
 pub struct Tally_31 {}
 impl Tally_31 {
-    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = this.as_pointer();
         total_32.with(|rc| *rc.borrow_mut() += amount);
         return total_32.with(|rc| *rc.borrow());
     }
@@ -122,7 +123,7 @@ thread_local!(
 );
 pub fn test_33() {
     let tally: Value<Tally_31> = Rc::new(RefCell::new(<Tally_31>::default()));
-    assert!((({ Tally_31::add(tally.as_pointer(), 1,) }) == 11));
+    assert!((({ Tally_31::add(LvalueRef::bind(tally.as_pointer()), 1,) }) == 11));
     assert!((({ add_in_b_34(1,) }) == 102));
     assert!((total_32.with(|rc| *rc.borrow()) == 11));
 }
@@ -386,7 +387,8 @@ pub fn raise_30(mut by: i32) -> i32 {
 #[byte_size(1)]
 pub struct Tally_67 {}
 impl Tally_67 {
-    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = this.as_pointer();
         total_68.with(|rc| *rc.borrow_mut() += (amount * 2));
         return total_68.with(|rc| *rc.borrow());
     }
@@ -396,7 +398,7 @@ thread_local!(
 );
 pub fn add_in_b_34(mut amount: i32) -> i32 {
     let tally: Value<Tally_67> = Rc::new(RefCell::new(<Tally_67>::default()));
-    return ({ Tally_67::add(tally.as_pointer(), amount) });
+    return ({ Tally_67::add(LvalueRef::bind(tally.as_pointer()), amount) });
 }
 thread_local!(
     pub static balance_35: Value<i32> = Rc::new(RefCell::new(50));

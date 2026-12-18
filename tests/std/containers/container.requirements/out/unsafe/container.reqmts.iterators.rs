@@ -43,10 +43,7 @@ pub unsafe fn test_1() {
     });
     object!(it, (RandomAccessIterator<i32>), |it| (it)
         .write(CxxVector::begin((&mut src).bind_lvalue())));
-    {
-        MoveAssignable::move_assign((&mut dst).bind_lvalue().as_ptr(), (&mut src).bind_rvalue());
-        &mut *(&mut dst).bind_lvalue().as_ptr()
-    };
+    &mut *MoveAssignable::move_assign((&mut dst).bind_lvalue(), (&mut src).bind_rvalue());
     assert!(
         ((&mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)

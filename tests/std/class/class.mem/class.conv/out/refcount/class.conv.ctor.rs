@@ -209,8 +209,9 @@ impl p2_explicit_constructor_and_conversion_function_Target {
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
     pub fn to_p2_explicit_constructor_and_conversion_function_Target(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
     ) -> p2_explicit_constructor_and_conversion_function_Target {
+        let this = this.as_pointer();
         return {
             let __v: Value<p2_explicit_constructor_and_conversion_function_Target> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -234,7 +235,7 @@ pub fn test_3() {
     );
     assert!(({ (*direct.borrow()).from } == 1));
     let mut copied: p2_explicit_constructor_and_conversion_function_Target = ({
-        p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( source .as_pointer() , )
+        p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( LvalueRef::bind(source .as_pointer() ) , )
     });
     assert!((copied.from == 2));
 }

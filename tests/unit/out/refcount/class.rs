@@ -17,26 +17,45 @@ pub struct Pair {
     pub second: i32,
 }
 impl Pair {
-    pub fn NOP(this: Ptr<Self>) {}
-    pub fn GetFirst(this: Ptr<Self>) -> i32 {
+    pub fn NOP(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+    }
+    pub fn GetFirst(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.first);
     }
-    pub fn GetSecond(this: Ptr<Self>) -> i32 {
+    pub fn GetSecond(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.second);
     }
-    pub fn Set(this: Ptr<Self>, field: Ptr<i32>, mut new_val: i32) -> i32 {
-        ({ Pair::NOP(this.clone()) });
+    pub fn Set(this: LvalueRef<Self>, field: Ptr<i32>, mut new_val: i32) -> i32 {
+        let this = this.as_pointer();
+        ({ Pair::NOP(LvalueRef::bind(this.clone())) });
         let mut old_val: i32 = (field.read());
         field.write(new_val);
         return old_val;
     }
-    pub fn SetFirst(this: Ptr<Self>, mut new_first: i32) -> i32 {
-        return (({ Pair::GetFirst(this.clone()) })
-            + ({ Pair::Set(this.clone(), field_ptr!(this, first), new_first) }));
+    pub fn SetFirst(this: LvalueRef<Self>, mut new_first: i32) -> i32 {
+        let this = this.as_pointer();
+        return (({ Pair::GetFirst(LvalueRef::bind(this.clone())) })
+            + ({
+                Pair::Set(
+                    LvalueRef::bind(this.clone()),
+                    field_ptr!(this, first),
+                    new_first,
+                )
+            }));
     }
-    pub fn SetSecond(this: Ptr<Self>, mut new_second: i32) -> i32 {
-        return (({ Pair::GetSecond(this.clone()) })
-            + ({ Pair::Set(this.clone(), field_ptr!(this, second), new_second) }));
+    pub fn SetSecond(this: LvalueRef<Self>, mut new_second: i32) -> i32 {
+        let this = this.as_pointer();
+        return (({ Pair::GetSecond(LvalueRef::bind(this.clone())) })
+            + ({
+                Pair::Set(
+                    LvalueRef::bind(this.clone()),
+                    field_ptr!(this, second),
+                    new_second,
+                )
+            }));
     }
 }
 #[derive(TypeTraits)]
@@ -51,7 +70,8 @@ pub struct Route {
     pub cost: f64,
 }
 impl Route {
-    pub fn SetCost(this: Ptr<Self>, mut new_cost: f64) -> f64 {
+    pub fn SetCost(this: LvalueRef<Self>, mut new_cost: f64) -> f64 {
+        let this = this.as_pointer();
         let mut old_cost: f64 = this.with(|__s| __s.cost);
         field!(this, cost).write(new_cost);
         return old_cost;
@@ -68,13 +88,15 @@ pub struct Counter {
     pub calls: i32,
 }
 impl Counter {
-    pub fn Get(this: Ptr<Self>) -> i32 {
+    pub fn Get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
         return this.with(|__s| __s.v);
     }
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Counter>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Counter>) -> bool {
+        let this = this.as_pointer();
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -90,13 +112,15 @@ pub struct Tally {
     pub calls: i32,
 }
 impl Tally {
-    pub fn SameNameBetweenConstAndNonConst_1(this: Ptr<Self>) -> i32 {
+    pub fn SameNameBetweenConstAndNonConst_1(this: LvalueRef<Self>) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, calls).with_mut(|__v| *__v = *__v + 1)
         };
         return 1;
     }
-    pub fn SameNameBetweenConstAndNonConst_2(this: Ptr<Self>) -> i32 {
+    pub fn SameNameBetweenConstAndNonConst_2(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, calls).with_mut(|__v| *__v = *__v + 10)
         };
@@ -107,15 +131,15 @@ pub fn RandomRoute_0(route: Ptr<Route>) -> i32 {
     if ((route.with(|__s| __s.path.first) % 2) != 0) {
         return ({
             Pair::SetFirst(
-                field_ptr!(route, path),
-                ({ Pair::SetSecond(field_ptr!(route, path), 10) }),
+                LvalueRef::bind(field_ptr!(route, path)),
+                ({ Pair::SetSecond(LvalueRef::bind(field_ptr!(route, path)), 10) }),
             )
         });
     } else {
         return ({
             Pair::SetSecond(
-                field_ptr!(route, path),
-                ({ Pair::SetFirst(field_ptr!(route, path), -10_i32) }),
+                LvalueRef::bind(field_ptr!(route, path)),
+                ({ Pair::SetFirst(LvalueRef::bind(field_ptr!(route, path)), -10_i32) }),
             )
         });
     }
@@ -142,8 +166,8 @@ fn main_0() -> i32 {
     }));
     let mut old_cost: f64 = ({
         Route::SetCost(
-            route1.as_pointer(),
-            ({ Route::SetCost(route2.as_pointer(), 15_f64) }),
+            LvalueRef::bind(route1.as_pointer()),
+            ({ Route::SetCost(LvalueRef::bind(route2.as_pointer()), 15_f64) }),
         )
     });
     assert!(
@@ -155,19 +179,23 @@ fn main_0() -> i32 {
     let c1: Value<Counter> = Rc::new(RefCell::new(Counter { v: 3, calls: 0 }));
     let c2: Value<Counter> = Rc::new(RefCell::new(Counter { v: 3, calls: 0 }));
     let mut pc: Ptr<Counter> = (c1.as_pointer());
-    assert!((({ Counter::Get(c1.as_pointer(),) }) == 3));
-    assert!((({ Counter::Get(c2.as_pointer(),) }) == 3));
-    assert!((({ Counter::Get((pc).clone(),) }) == 3));
-    assert!(({ Counter::operator_eq(c1.as_pointer(), c2.as_pointer(),) }));
-    assert!(({ Counter::operator_eq(c2.as_pointer(), c1.as_pointer(),) }));
+    assert!((({ Counter::Get(LvalueRef::bind(c1.as_pointer()),) }) == 3));
+    assert!((({ Counter::Get(LvalueRef::bind(c2.as_pointer()),) }) == 3));
+    assert!((({ Counter::Get(LvalueRef::bind((pc).clone()),) }) == 3));
+    assert!(({ Counter::operator_eq(LvalueRef::bind(c1.as_pointer()), c2.as_pointer(),) }));
+    assert!(({ Counter::operator_eq(LvalueRef::bind(c2.as_pointer()), c1.as_pointer(),) }));
     assert!(({ (*c1.borrow()).calls } == 3));
     assert!(({ (*c2.borrow()).calls } == 2));
     let t: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));
     let ct: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));
     let rt: Ptr<Tally> = t.as_pointer();
-    assert!((({ Tally::SameNameBetweenConstAndNonConst_1(t.as_pointer(),) }) == 1));
-    assert!((({ Tally::SameNameBetweenConstAndNonConst_2(ct.as_pointer(),) }) == 2));
-    assert!((({ Tally::SameNameBetweenConstAndNonConst_2((rt).clone(),) }) == 2));
+    assert!(
+        (({ Tally::SameNameBetweenConstAndNonConst_1(LvalueRef::bind(t.as_pointer()),) }) == 1)
+    );
+    assert!(
+        (({ Tally::SameNameBetweenConstAndNonConst_2(LvalueRef::bind(ct.as_pointer()),) }) == 2)
+    );
+    assert!((({ Tally::SameNameBetweenConstAndNonConst_2(LvalueRef::bind((rt).clone()),) }) == 2));
     assert!(({ (*t.borrow()).calls } == 11));
     assert!(({ (*ct.borrow()).calls } == 10));
     return 0;

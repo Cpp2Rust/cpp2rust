@@ -16,9 +16,10 @@ pub struct table28_equal_operator_Ticket {
 }
 impl table28_equal_operator_Ticket {
     pub unsafe fn operator_eq(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const table28_equal_operator_Ticket,
     ) -> bool {
+        let this = (this.as_ptr() as *const table28_equal_operator_Ticket);
         return (((*this).number) == ((*other).number));
     }
 }
@@ -233,7 +234,8 @@ pub struct table28_result_convertible_to_bool_Truth {
     pub value: bool,
 }
 impl table28_result_convertible_to_bool_Truth {
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Truth);
         return (*this).value;
     }
 }
@@ -246,9 +248,10 @@ pub struct table28_result_convertible_to_bool_Ticket {
 }
 impl table28_result_convertible_to_bool_Ticket {
     pub unsafe fn operator_eq(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const table28_result_convertible_to_bool_Ticket,
     ) -> table28_result_convertible_to_bool_Truth {
+        let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
         return table28_result_convertible_to_bool_Truth {
             value: (((*this).number) == ((*other).number)),
         };
@@ -263,9 +266,10 @@ pub struct table28_result_convertible_to_bool_Badge {
 }
 impl table28_result_convertible_to_bool_Badge {
     pub unsafe fn operator_eq(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const i32,
     ) -> table28_result_convertible_to_bool_Truth {
+        let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Badge);
         return table28_result_convertible_to_bool_Truth {
             value: (((*this).id) == (*other)),
         };
@@ -522,9 +526,10 @@ pub struct table29_member_operator_Version {
 }
 impl table29_member_operator_Version {
     pub unsafe fn operator_lt(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const table29_member_operator_Version,
     ) -> bool {
+        let this = (this.as_ptr() as *const table29_member_operator_Version);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)).prefix_inc();
         return (((*this).major) < ((*other).major))
             || ((((*this).major) == ((*other).major)) && (((*this).minor) < ((*other).minor)));
@@ -677,7 +682,7 @@ pub unsafe fn test_3() {
                                 Indirection::indirection(__it.bind_lvalue_const()),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_36),
+                                    (&raw mut __tmp_36).bind_lvalue(),
                                     __it.bind_lvalue_const(),
                                 );
                             }
@@ -697,7 +702,7 @@ pub unsafe fn test_3() {
         (table29_member_operator_Version, i32),
     > = Map::new();
     let _dtor_downloads = std::mem::DropGuard::new(&raw mut downloads, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     (*downloads.subscript(&new_version, || 0_i32)) = 7;
     (*downloads.subscript(&old_version, || 0_i32)) = 3;
@@ -725,9 +730,10 @@ pub struct table29_other_operator_shapes_Weight {
 }
 impl table29_other_operator_shapes_Weight {
     pub unsafe fn operator_lt(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         mut other: table29_other_operator_shapes_Weight,
     ) -> bool {
+        let this = (this.as_ptr() as *const table29_other_operator_shapes_Weight);
         return (((*this).grams) < (other.grams));
     }
 }
@@ -753,9 +759,10 @@ pub struct table29_other_operator_shapes_Depth {
 }
 impl table29_other_operator_shapes_Depth {
     pub unsafe fn operator_cmp(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const table29_other_operator_shapes_Depth,
     ) -> libcc2rs::StrongOrdering {
+        let this = (this.as_ptr() as *const table29_other_operator_shapes_Depth);
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &((*this).millimeters),
             &((*other).millimeters),
@@ -772,9 +779,10 @@ pub struct table29_other_operator_shapes_Length {
 }
 impl table29_other_operator_shapes_Length {
     pub unsafe fn operator_cmp(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         _a0: *const table29_other_operator_shapes_Length,
     ) -> libcc2rs::StrongOrdering {
+        let this = (this.as_ptr() as *const table29_other_operator_shapes_Length);
         {
             let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
                 std::cmp::Ord::cmp(&((*this).meters), &((*_a0).meters)),
@@ -786,9 +794,10 @@ impl table29_other_operator_shapes_Length {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         _a0: *const table29_other_operator_shapes_Length,
     ) -> bool {
+        let this = (this.as_ptr() as *const table29_other_operator_shapes_Length);
         return (((*this).meters) == ((*_a0).meters));
     }
 }
@@ -887,7 +896,8 @@ pub struct table29_result_convertible_to_bool_Truth {
     pub value: bool,
 }
 impl table29_result_convertible_to_bool_Truth {
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const table29_result_convertible_to_bool_Truth);
         return (*this).value;
     }
 }
@@ -900,9 +910,10 @@ pub struct table29_result_convertible_to_bool_Priority {
 }
 impl table29_result_convertible_to_bool_Priority {
     pub unsafe fn operator_lt(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const table29_result_convertible_to_bool_Priority,
     ) -> table29_result_convertible_to_bool_Truth {
+        let this = (this.as_ptr() as *const table29_result_convertible_to_bool_Priority);
         return table29_result_convertible_to_bool_Truth {
             value: (((*this).level) < ((*other).level)),
         };
@@ -1058,7 +1069,7 @@ pub unsafe fn test_6() {
                                 Indirection::indirection(__it.bind_lvalue_const()),
                             ) {
                                 CopyAssignable::copy_assign(
-                                    (&raw mut __tmp_54),
+                                    (&raw mut __tmp_54).bind_lvalue(),
                                     __it.bind_lvalue_const(),
                                 );
                             }
@@ -1083,9 +1094,10 @@ pub struct pairs_spec_p3_members_order_pairs_Rank {
 }
 impl pairs_spec_p3_members_order_pairs_Rank {
     pub unsafe fn operator_lt(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const pairs_spec_p3_members_order_pairs_Rank,
     ) -> bool {
+        let this = (this.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
         return (((*this).value) < ((*other).value));
     }
 }
@@ -1166,7 +1178,7 @@ impl
         let a = (a.as_ptr() as *mut table28_equal_operator_Ticket);
         let b = (b.as_ptr() as *const table28_equal_operator_Ticket);
         __return.write(table28_equal_operator_Ticket::operator_eq(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1187,7 +1199,7 @@ impl
         let a = (a.as_ptr() as *mut table28_equal_operator_Ticket);
         let b = (b.as_ptr() as *mut table28_equal_operator_Ticket);
         __return.write(table28_equal_operator_Ticket::operator_eq(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1221,7 +1233,7 @@ impl
         let a = (a.as_ptr() as *mut table28_result_convertible_to_bool_Ticket);
         let b = (b.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
         __return.write(table28_result_convertible_to_bool_Ticket::operator_eq(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1242,7 +1254,7 @@ impl
         let a = (a.as_ptr() as *mut table28_result_convertible_to_bool_Badge);
         let b = (b.as_ptr() as *const i32);
         __return.write(table28_result_convertible_to_bool_Badge::operator_eq(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1263,7 +1275,7 @@ impl
         let a = (a.as_ptr() as *const table29_member_operator_Version);
         let b = (b.as_ptr() as *const table29_member_operator_Version);
         __return.write(table29_member_operator_Version::operator_lt(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1284,7 +1296,7 @@ impl
         let a = (a.as_ptr() as *mut table29_member_operator_Version);
         let b = (b.as_ptr() as *mut table29_member_operator_Version);
         __return.write(table29_member_operator_Version::operator_lt(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1305,7 +1317,7 @@ impl
         let a = (a.as_ptr() as *const table29_other_operator_shapes_Weight);
         let b = (b.as_ptr() as *const table29_other_operator_shapes_Weight);
         __return.write(table29_other_operator_shapes_Weight::operator_lt(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             (*b),
         ));
     }
@@ -1349,7 +1361,7 @@ impl
         let a = (a.as_ptr() as *const table29_other_operator_shapes_Depth);
         let b = (b.as_ptr() as *const table29_other_operator_shapes_Depth);
         __return.write(libcc2rs::is_lt(
-            table29_other_operator_shapes_Depth::operator_cmp(&raw const (*a), b),
+            table29_other_operator_shapes_Depth::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
         ));
     }
 }
@@ -1369,7 +1381,7 @@ impl
         let a = (a.as_ptr() as *const table29_other_operator_shapes_Length);
         let b = (b.as_ptr() as *const table29_other_operator_shapes_Length);
         __return.write(libcc2rs::is_lt(
-            table29_other_operator_shapes_Length::operator_cmp(&raw const (*a), b),
+            table29_other_operator_shapes_Length::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
         ));
     }
 }
@@ -1389,7 +1401,7 @@ impl
         let a = (a.as_ptr() as *const table29_result_convertible_to_bool_Priority);
         let b = (b.as_ptr() as *const table29_result_convertible_to_bool_Priority);
         __return.write(table29_result_convertible_to_bool_Priority::operator_lt(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1410,7 +1422,7 @@ impl
         let a = (a.as_ptr() as *mut table29_result_convertible_to_bool_Priority);
         let b = (b.as_ptr() as *mut table29_result_convertible_to_bool_Priority);
         __return.write(table29_result_convertible_to_bool_Priority::operator_lt(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1431,7 +1443,7 @@ impl
         let a = (a.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
         let b = (b.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
         __return.write(pairs_spec_p3_members_order_pairs_Rank::operator_lt(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -1442,7 +1454,9 @@ impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
         from: RvalueRef<table28_result_convertible_to_bool_Truth>,
     ) {
         let from = (from.as_ptr() as *mut table28_result_convertible_to_bool_Truth);
-        __return.write(table28_result_convertible_to_bool_Truth::to_bool(&(*from)));
+        __return.write(table28_result_convertible_to_bool_Truth::to_bool(
+            LvalueRef::bind(&(*from)),
+        ));
     }
 }
 impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
@@ -1451,7 +1465,9 @@ impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
         from: RvalueRef<table29_result_convertible_to_bool_Truth>,
     ) {
         let from = (from.as_ptr() as *mut table29_result_convertible_to_bool_Truth);
-        __return.write(table29_result_convertible_to_bool_Truth::to_bool(&(*from)));
+        __return.write(table29_result_convertible_to_bool_Truth::to_bool(
+            LvalueRef::bind(&(*from)),
+        ));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

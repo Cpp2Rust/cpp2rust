@@ -28,7 +28,8 @@ pub struct Meters {
     pub value: i32,
 }
 impl Meters {
-    pub unsafe fn to_i32(this: *const Self) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const Meters);
         return (*this).value;
     }
 }
@@ -120,7 +121,8 @@ pub struct Gauge {
     pub value: i32,
 }
 impl Gauge {
-    pub unsafe fn operator_assign_1(this: *mut Self, mut v: i32) -> *mut Gauge {
+    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, mut v: i32) -> *mut Gauge {
+        let this = (this.as_ptr() as *mut Gauge);
         (*this).value = ((v) * (2));
         return &mut (*this);
     }
@@ -204,8 +206,8 @@ unsafe fn main_0() -> i32 {
     assert!(((from_ints.1.degrees) == (2)));
     let mut m: Meters = Meters { value: 7 };
     let mut from_operators: (i32, i64) = (
-        Meters::to_i32(&raw const m),
-        (Meters::to_i32(&raw const m) as i64),
+        Meters::to_i32(LvalueRef::bind(&raw const m)),
+        (Meters::to_i32(LvalueRef::bind(&raw const m)) as i64),
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
@@ -551,14 +553,14 @@ impl AssignableFrom<LvalueRef<Const<i32>>> for Gauge {
     unsafe fn assign_from(lhs: LvalueRef<Gauge>, rhs: LvalueRef<Const<i32>>) -> LvalueRef<Gauge> {
         let lhs = (lhs.as_ptr() as *mut Gauge);
         let rhs = (rhs.as_ptr() as *const i32);
-        LvalueRef::bind(&mut (*Gauge::operator_assign_1(&raw mut (*lhs), (*rhs))))
+        LvalueRef::bind(&mut (*Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), (*rhs))))
     }
 }
 impl AssignableFrom<RvalueRef<i32>> for Gauge {
     unsafe fn assign_from(lhs: LvalueRef<Gauge>, rhs: RvalueRef<i32>) -> LvalueRef<Gauge> {
         let lhs = (lhs.as_ptr() as *mut Gauge);
         let rhs = (rhs.as_ptr() as *mut i32);
-        LvalueRef::bind(&mut (*Gauge::operator_assign_1(&raw mut (*lhs), (*rhs))))
+        LvalueRef::bind(&mut (*Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), (*rhs))))
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
@@ -571,7 +573,7 @@ impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
 impl ConversionFunction<i32> for Meters {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Meters>) {
         let from = (from.as_ptr() as *mut Meters);
-        __return.write(Meters::to_i32(&(*from)));
+        __return.write(Meters::to_i32(LvalueRef::bind(&(*from))));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

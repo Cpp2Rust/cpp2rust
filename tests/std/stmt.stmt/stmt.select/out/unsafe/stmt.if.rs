@@ -42,13 +42,15 @@ impl LifetimeTracked {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
-    pub unsafe fn use_(this: *const Self) {
+    pub unsafe fn use_(this: LvalueRef<Const<Self>>) {
+        let this = (this.as_ptr() as *const LifetimeTracked);
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut LifetimeTracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -66,7 +68,7 @@ pub unsafe fn test_6() {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
-            LifetimeTracked::use_(&raw const guard);
+            LifetimeTracked::use_(LvalueRef::bind(&raw const guard));
             assert!(((guard.uses) == (1)));
             assert!(((choice) == (0)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (0)));
@@ -80,7 +82,7 @@ pub unsafe fn test_6() {
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
-            LifetimeTracked::use_(&raw const guard);
+            LifetimeTracked::use_(LvalueRef::bind(&raw const guard));
             assert!(((guard.uses) == (1)));
             assert!(((choice) == (4)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));

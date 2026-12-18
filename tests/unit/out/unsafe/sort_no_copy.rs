@@ -37,7 +37,8 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+        let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
@@ -45,7 +46,8 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Tracked>) -> *mut Tracked {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> *mut Tracked {
+        let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
         return &mut (*this);
@@ -183,7 +185,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -196,7 +198,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -209,7 +211,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -222,7 +224,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -472,8 +474,9 @@ unsafe fn main_0() -> i32 {
     for __tmp_11 in 0..3 {
         Bag::constructor_1(&raw mut (*&raw mut bags)[__tmp_11]);
     }
-    let _dtor_bags =
-        std::mem::DropGuard::new(&raw mut bags, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_bags = std::mem::DropGuard::new(&raw mut bags, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -484,7 +487,7 @@ unsafe fn main_0() -> i32 {
             (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -497,7 +500,7 @@ unsafe fn main_0() -> i32 {
             (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -510,7 +513,7 @@ unsafe fn main_0() -> i32 {
             (&mut bags[(2) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -578,7 +581,7 @@ unsafe fn main_0() -> i32 {
             (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -591,7 +594,7 @@ unsafe fn main_0() -> i32 {
             (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -604,7 +607,7 @@ unsafe fn main_0() -> i32 {
             (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -755,7 +758,7 @@ unsafe fn main_0() -> i32 {
                             Indirection::indirection(__it.bind_lvalue_const()),
                         ) {
                             CopyAssignable::copy_assign(
-                                (&raw mut __tmp_21),
+                                (&raw mut __tmp_21).bind_lvalue(),
                                 __it.bind_lvalue_const(),
                             );
                         }
@@ -804,7 +807,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bag_map: Map<Bag, (Bag, i32)> = Map::new();
     let _dtor_bag_map = std::mem::DropGuard::new(&raw mut bag_map, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     (*bag_map.subscript_move(
         &mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize),
@@ -854,7 +857,7 @@ unsafe fn main_0() -> i32 {
             (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -867,7 +870,7 @@ unsafe fn main_0() -> i32 {
             (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -880,7 +883,7 @@ unsafe fn main_0() -> i32 {
             (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {

@@ -15,16 +15,20 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub unsafe fn get(this: *const Self) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const Counter);
         return (*this).n;
     }
-    pub unsafe fn add(this: *mut Self, mut k: i32) {
+    pub unsafe fn add(this: LvalueRef<Self>, mut k: i32) {
+        let this = (this.as_ptr() as *mut Counter);
         (*this).n += k;
     }
-    pub unsafe fn self_(this: *mut Self) -> *mut Counter {
+    pub unsafe fn self_(this: LvalueRef<Self>) -> *mut Counter {
+        let this = (this.as_ptr() as *mut Counter);
         return this;
     }
-    pub unsafe fn take(this: *mut Self, mut other: *mut Counter) {
+    pub unsafe fn take(this: LvalueRef<Self>, mut other: *mut Counter) {
+        let this = (this.as_ptr() as *mut Counter);
         (*this).n += (*other).n;
         (*other).n = 0;
     }
@@ -43,10 +47,11 @@ pub struct S {
     pub v: CxxVector<i32>,
 }
 impl S {
-    pub unsafe fn bump(this: *mut Self) {
+    pub unsafe fn bump(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut S);
         ({
             let _k: i32 = (*this).tag;
-            Counter::add(&raw mut (*this).c, _k)
+            Counter::add(LvalueRef::bind(&raw mut (*this).c), _k)
         });
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -57,31 +62,34 @@ impl S {
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
-    Counter::add(&raw mut (*o).c, 2);
-    assert!(((Counter::get(&raw const (*o).c,)) == (2)));
-    Counter::add(&raw mut (*o).arr[(1) as usize], 5);
-    assert!(((Counter::get(&raw const (*o).arr[(1) as usize],)) == (5)));
-    Counter::add(&raw mut (*Counter::self_(&raw mut (*o).c)), 1);
-    assert!(((Counter::get(&raw const (*o).c,)) == (3)));
-    assert!(((Counter::self_(&raw mut (*o).c,)) == (&mut (*o).c as *mut Counter)));
+    Counter::add(LvalueRef::bind(&raw mut (*o).c), 2);
+    assert!(((Counter::get(LvalueRef::bind(&raw const (*o).c),)) == (2)));
+    Counter::add(LvalueRef::bind(&raw mut (*o).arr[(1) as usize]), 5);
+    assert!(((Counter::get(LvalueRef::bind(&raw const (*o).arr[(1) as usize]),)) == (5)));
+    Counter::add(
+        LvalueRef::bind(&raw mut (*Counter::self_(LvalueRef::bind(&raw mut (*o).c)))),
+        1,
+    );
+    assert!(((Counter::get(LvalueRef::bind(&raw const (*o).c),)) == (3)));
+    assert!(((Counter::self_(LvalueRef::bind(&raw mut (*o).c),)) == (&mut (*o).c as *mut Counter)));
     ({
         let _other: *mut Counter = (&mut (*o).arr[(1) as usize] as *mut Counter);
-        Counter::take(&raw mut (*o).arr[(0) as usize], _other)
+        Counter::take(LvalueRef::bind(&raw mut (*o).arr[(0) as usize]), _other)
     });
     assert!(
-        ((Counter::get(&raw const (*o).arr[(0) as usize],)) == (5))
-            && ((Counter::get(&raw const (*o).arr[(1) as usize],)) == (0))
+        ((Counter::get(LvalueRef::bind(&raw const (*o).arr[(0) as usize]),)) == (5))
+            && ((Counter::get(LvalueRef::bind(&raw const (*o).arr[(1) as usize]),)) == (0))
     );
     ({
         let _other: *mut Counter = (&mut (*o).c as *mut Counter);
-        Counter::take(&raw mut (*o).c, _other)
+        Counter::take(LvalueRef::bind(&raw mut (*o).c), _other)
     });
-    assert!(((Counter::get(&raw const (*o).c,)) == (0)));
-    S::bump(&raw mut (*o));
-    assert!(((Counter::get(&raw const (*o).c,)) == (1)));
+    assert!(((Counter::get(LvalueRef::bind(&raw const (*o).c),)) == (0)));
+    S::bump(LvalueRef::bind(&raw mut (*o)));
+    assert!(((Counter::get(LvalueRef::bind(&raw const (*o).c),)) == (1)));
     CxxVector::push_back_rvalue(
         (&mut (*o).v).bind_lvalue(),
-        (&mut (Counter::get(&raw const (*o).c))).bind_rvalue(),
+        (&mut (Counter::get(LvalueRef::bind(&raw const (*o).c)))).bind_rvalue(),
     );
     assert!(
         ((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
@@ -119,7 +127,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = heap;
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(BindTo::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };

@@ -16,7 +16,8 @@ pub struct S_2_ {
     pub w: i32,
 }
 impl S_2_ {
-    pub unsafe fn get(this: *const Self) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const S_2_);
         return (((*this).v) - ((*this).w));
     }
 }
@@ -28,7 +29,8 @@ pub struct S_1_ {
     pub v: i32,
 }
 impl S_1_ {
-    pub unsafe fn get(this: *const Self) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const S_1_);
         return (((*this).v) * (1));
     }
 }
@@ -40,7 +42,8 @@ pub struct S_3_ {
     pub v: i32,
 }
 impl S_3_ {
-    pub unsafe fn get(this: *const Self) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const S_3_);
         return (((*this).v) * (3));
     }
 }
@@ -81,9 +84,9 @@ unsafe fn main_0() -> i32 {
     let mut s1: S_1_ = S_1_ { v: 5 };
     let mut s2: S_2_ = S_2_ { v: 5, w: 1 };
     let mut s3: S_3_ = S_3_ { v: 5 };
-    assert!(((S_1_::get(&raw const s1,)) == (5)));
-    assert!(((S_2_::get(&raw const s2,)) == (4)));
-    assert!(((S_3_::get(&raw const s3,)) == (15)));
+    assert!(((S_1_::get(LvalueRef::bind(&raw const s1),)) == (5)));
+    assert!(((S_2_::get(LvalueRef::bind(&raw const s2),)) == (4)));
+    assert!(((S_3_::get(LvalueRef::bind(&raw const s3),)) == (15)));
     assert!(((scale_0(7,)) == (7)));
     assert!(((scale_2(7,)) == (5)));
     assert!(((scale_1(7,)) == (21)));

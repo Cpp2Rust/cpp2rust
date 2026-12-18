@@ -29,7 +29,8 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub fn to_i64(this: Ptr<Self>) -> i64 {
+    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = this.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
@@ -215,8 +216,9 @@ fn main_0() -> i32 {
                 == 50)
     );
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_11 = Rc::new(RefCell::new(1))),) {
@@ -625,7 +627,7 @@ impl ConstructibleFrom<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry 
 impl ConversionFunction<i64> for Reading {
     fn convert(__return: Ptr<i64>, from: RvalueRef<Reading>) {
         let from = from.as_pointer();
-        __return.write(({ Reading::to_i64((from).clone()) }));
+        __return.write(({ Reading::to_i64(LvalueRef::bind((from).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

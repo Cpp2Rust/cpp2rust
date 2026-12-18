@@ -37,12 +37,14 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub unsafe fn operator_assign_1(this: *mut Self, c: *mut Counter) -> *mut Tally {
+    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, c: *mut Counter) -> *mut Tally {
+        let this = (this.as_ptr() as *mut Tally);
         (*this).seen = (*c).hits.postfix_inc();
         (*this).mutated = true;
         return &mut (*this);
     }
-    pub unsafe fn operator_assign_2(this: *mut Self, c: *const Counter) -> *mut Tally {
+    pub unsafe fn operator_assign_2(this: LvalueRef<Self>, c: *const Counter) -> *mut Tally {
+        let this = (this.as_ptr() as *mut Tally);
         (*this).seen = (*c).hits;
         (*this).mutated = false;
         return &mut (*this);
@@ -333,7 +335,7 @@ impl AssignableFrom<LvalueRef<Counter>> for Tally {
     unsafe fn assign_from(lhs: LvalueRef<Tally>, rhs: LvalueRef<Counter>) -> LvalueRef<Tally> {
         let lhs = (lhs.as_ptr() as *mut Tally);
         let rhs = (rhs.as_ptr() as *mut Counter);
-        LvalueRef::bind(&mut (*Tally::operator_assign_1(&raw mut (*lhs), rhs)))
+        LvalueRef::bind(&mut (*Tally::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), rhs)))
     }
 }
 impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
@@ -343,7 +345,7 @@ impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
     ) -> LvalueRef<Tally> {
         let lhs = (lhs.as_ptr() as *mut Tally);
         let rhs = (rhs.as_ptr() as *const Counter);
-        LvalueRef::bind(&mut (*Tally::operator_assign_2(&raw mut (*lhs), rhs)))
+        LvalueRef::bind(&mut (*Tally::operator_assign_2(LvalueRef::bind(&raw mut (*lhs)), rhs)))
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

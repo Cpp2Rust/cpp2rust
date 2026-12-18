@@ -35,19 +35,24 @@ pub struct S {
     pub inner: Inner,
 }
 impl S {
-    pub unsafe fn operator_index_1(this: *mut Self, mut i: i32) -> *mut i32 {
+    pub unsafe fn operator_index_1(this: LvalueRef<Self>, mut i: i32) -> *mut i32 {
+        let this = (this.as_ptr() as *mut S);
         return &mut (*this).data[(i) as usize];
     }
-    pub unsafe fn operator_index_2(this: *const Self, mut i: i32) -> *const i32 {
+    pub unsafe fn operator_index_2(this: LvalueRef<Const<Self>>, mut i: i32) -> *const i32 {
+        let this = (this.as_ptr() as *const S);
         return &(*this).data[(i) as usize];
     }
-    pub unsafe fn operator_deref(this: *mut Self) -> *mut Inner {
+    pub unsafe fn operator_deref(this: LvalueRef<Self>) -> *mut Inner {
+        let this = (this.as_ptr() as *mut S);
         return &mut (*this).inner;
     }
-    pub unsafe fn operator_arrow(this: *mut Self) -> *mut Inner {
+    pub unsafe fn operator_arrow(this: LvalueRef<Self>) -> *mut Inner {
+        let this = (this.as_ptr() as *mut S);
         return (&mut (*this).inner as *mut Inner);
     }
-    pub unsafe fn operator_addr(this: *mut Self) -> *mut i32 {
+    pub unsafe fn operator_addr(this: LvalueRef<Self>) -> *mut i32 {
+        let this = (this.as_ptr() as *mut S);
         return (&mut (*this).data[(0) as usize] as *mut i32);
     }
 }
@@ -62,17 +67,17 @@ unsafe fn main_0() -> i32 {
         data: [1, 2, 3],
         inner: Inner { x: 9 },
     };
-    assert!(((*S::operator_index_1(&raw mut s, 1,)) == (2)));
-    (*S::operator_index_1(&raw mut s, 1)) = 20;
-    assert!(((*S::operator_index_1(&raw mut s, 1,)) == (20)));
+    assert!(((*S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)) == (2)));
+    (*S::operator_index_1(LvalueRef::bind(&raw mut s), 1)) = 20;
+    assert!(((*S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)) == (20)));
     let cs: *const S = &s;
-    assert!(((*S::operator_index_2(&raw const (*cs), 2,)) == (3)));
-    assert!((((*S::operator_deref(&raw mut s,)).x) == (9)));
-    (*S::operator_deref(&raw mut s)).x = 10;
-    assert!((((*S::operator_arrow(&raw mut s,)).x) == (10)));
-    (*S::operator_arrow(&raw mut s)).x = 11;
+    assert!(((*S::operator_index_2(LvalueRef::bind(&raw const (*cs)), 2,)) == (3)));
+    assert!((((*S::operator_deref(LvalueRef::bind(&raw mut s),)).x) == (9)));
+    (*S::operator_deref(LvalueRef::bind(&raw mut s))).x = 10;
+    assert!((((*S::operator_arrow(LvalueRef::bind(&raw mut s),)).x) == (10)));
+    (*S::operator_arrow(LvalueRef::bind(&raw mut s))).x = 11;
     assert!(((s.inner.x) == (11)));
-    let mut p: *mut i32 = S::operator_addr(&raw mut s);
+    let mut p: *mut i32 = S::operator_addr(LvalueRef::bind(&raw mut s));
     assert!(((*p) == (1)));
     (*p) = 5;
     assert!(((s.data[(0) as usize]) == (5)));

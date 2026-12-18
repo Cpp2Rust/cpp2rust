@@ -21,7 +21,8 @@ pub struct Counted {
     pub v: i32,
 }
 impl Destructible for Counted {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
@@ -70,7 +71,7 @@ pub fn test_3() {
         __p
     };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
-    Destructible::destroy(((p).clone()).bind_lvalue().as_pointer());
+    Destructible::destroy(((p).clone()).bind_lvalue());
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 4));
     libcc2rs::c_free((p).to_any());
 }

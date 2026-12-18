@@ -32,7 +32,8 @@ impl Key {
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
-    pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: *const Key) -> bool {
+        let this = (this.as_ptr() as *const Key);
         return (((*this).k) < ((*o).k));
     }
 }
@@ -50,7 +51,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
     let mut m: Map<Key, (Key, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     object!(a, Key::constructor_1(1));
     object!(b, Key::constructor_1(2));
     object!(c, Key::constructor_1(3));
@@ -231,7 +234,7 @@ impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for K
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) {
         let a = (a.as_ptr() as *const Key);
         let b = (b.as_ptr() as *const Key);
-        __return.write(Key::operator_lt(&raw const (*a), b));
+        __return.write(Key::operator_lt(LvalueRef::bind(&raw const (*a)), b));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

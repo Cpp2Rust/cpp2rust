@@ -179,7 +179,8 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub unsafe fn makeSet(this: *mut Self) {
+    pub unsafe fn makeSet(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut DisjointSet);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < ((*this).n)) {
@@ -199,7 +200,8 @@ impl DisjointSet {
             }
         }
     }
-    pub unsafe fn find(this: *mut Self, mut x: i32) -> i32 {
+    pub unsafe fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (this.as_ptr() as *mut DisjointSet);
         if ((*(*this)
             .parent
             .as_deref()
@@ -217,7 +219,7 @@ impl DisjointSet {
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                     .add((x as usize)));
-                DisjointSet::find(this, _x)
+                DisjointSet::find(LvalueRef::bind(this), _x)
             });
         }
         return (*(*this)
@@ -226,9 +228,10 @@ impl DisjointSet {
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((x as usize)));
     }
-    pub unsafe fn merge(this: *mut Self, mut x: i32, mut y: i32) {
-        let mut xset: i32 = DisjointSet::find(this, x);
-        let mut yset: i32 = DisjointSet::find(this, y);
+    pub unsafe fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
+        let this = (this.as_ptr() as *mut DisjointSet);
+        let mut xset: i32 = DisjointSet::find(LvalueRef::bind(this), x);
+        let mut yset: i32 = DisjointSet::find(LvalueRef::bind(this), y);
         if ((xset) == (yset)) {
             return;
         }
@@ -326,9 +329,10 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
         ),
         n: (*graph).V,
     };
-    let _dtor_set =
-        std::mem::DropGuard::new(&raw mut set, |__p| unsafe { Destructible::destroy(__p) });
-    DisjointSet::makeSet(&raw mut set);
+    let _dtor_set = std::mem::DropGuard::new(&raw mut set, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
+    DisjointSet::makeSet(LvalueRef::bind(&raw mut set));
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
@@ -352,8 +356,10 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)
                     .add((i as usize)))
                 .weight;
-                if ((DisjointSet::find(&raw mut set, x)) != (DisjointSet::find(&raw mut set, y))) {
-                    DisjointSet::merge(&raw mut set, x, y);
+                if ((DisjointSet::find(LvalueRef::bind(&raw mut set), x))
+                    != (DisjointSet::find(LvalueRef::bind(&raw mut set), y)))
+                {
+                    DisjointSet::merge(LvalueRef::bind(&raw mut set), x, y);
                     total_weight += w;
                 }
             }
@@ -380,8 +386,9 @@ unsafe fn main_0() -> i32 {
         V: V,
         E: E,
     };
-    let _dtor_graph =
-        std::mem::DropGuard::new(&raw mut graph, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_graph = std::mem::DropGuard::new(&raw mut graph, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     (*graph
         .edges
         .as_deref()

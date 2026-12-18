@@ -72,8 +72,9 @@ pub unsafe fn test_2() {
 }
 pub unsafe fn test_3() {
     let mut src: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_src =
-        std::mem::DropGuard::new(&raw mut src, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_src = std::mem::DropGuard::new(&raw mut src, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {
@@ -116,22 +117,36 @@ pub struct p10_input_iterators_Input {
     pub p: *mut i32,
 }
 impl p10_input_iterators_Input {
-    pub unsafe fn operator_deref(this: *const Self) -> *mut i32 {
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> *mut i32 {
+        let this = (this.as_ptr() as *const p10_input_iterators_Input);
         return &mut (*(*this).p);
     }
-    pub unsafe fn operator_inc_2(this: *mut Self) -> *mut p10_input_iterators_Input {
+    pub unsafe fn operator_inc_2(this: LvalueRef<Self>) -> *mut p10_input_iterators_Input {
+        let this = (this.as_ptr() as *mut p10_input_iterators_Input);
         (*this).p.prefix_inc();
         return &mut (*this);
     }
-    pub unsafe fn operator_post_inc_3(this: *mut Self, mut _a0: i32) -> p10_input_iterators_Input {
+    pub unsafe fn operator_post_inc_3(
+        this: LvalueRef<Self>,
+        mut _a0: i32,
+    ) -> p10_input_iterators_Input {
+        let this = (this.as_ptr() as *mut p10_input_iterators_Input);
         let mut old: p10_input_iterators_Input = (*this);
         (*this).p.prefix_inc();
         return old;
     }
-    pub unsafe fn operator_eq(this: *const Self, other: *const p10_input_iterators_Input) -> bool {
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: *const p10_input_iterators_Input,
+    ) -> bool {
+        let this = (this.as_ptr() as *const p10_input_iterators_Input);
         return (((*this).p) == ((*other).p));
     }
-    pub unsafe fn operator_ne(this: *const Self, other: *const p10_input_iterators_Input) -> bool {
+    pub unsafe fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: *const p10_input_iterators_Input,
+    ) -> bool {
+        let this = (this.as_ptr() as *const p10_input_iterators_Input);
         return (((*this).p) != ((*other).p));
     }
 }
@@ -208,18 +223,23 @@ impl p10_non_trivial_input_iterators_Input {
         (&raw mut (*this).p).write((*other).p);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut live_5)).prefix_inc();
     }
-    pub unsafe fn operator_deref(this: *const Self) -> *mut i32 {
+    pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> *mut i32 {
+        let this = (this.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         return &mut (*(*this).p);
     }
-    pub unsafe fn operator_inc_6(this: *mut Self) -> *mut p10_non_trivial_input_iterators_Input {
+    pub unsafe fn operator_inc_6(
+        this: LvalueRef<Self>,
+    ) -> *mut p10_non_trivial_input_iterators_Input {
+        let this = (this.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
         (*this).p.prefix_inc();
         return &mut (*this);
     }
     pub unsafe fn operator_post_inc_7(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         __return: *mut p10_non_trivial_input_iterators_Input,
         mut _a0: i32,
     ) {
+        let this = (this.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
         object!(
             old,
             p10_non_trivial_input_iterators_Input::constructor_2(LvalueRef::bind(&(*this)))
@@ -229,20 +249,23 @@ impl p10_non_trivial_input_iterators_Input {
         return;
     }
     pub unsafe fn operator_eq(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const p10_non_trivial_input_iterators_Input,
     ) -> bool {
+        let this = (this.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         return (((*this).p) == ((*other).p));
     }
     pub unsafe fn operator_ne(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: *const p10_non_trivial_input_iterators_Input,
     ) -> bool {
+        let this = (this.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         return (((*this).p) != ((*other).p));
     }
 }
 impl Destructible for p10_non_trivial_input_iterators_Input {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut live_5)).prefix_dec();
     }
 }
@@ -334,7 +357,9 @@ impl Indirection<LvalueRef<Const<p10_input_iterators_Input>>> for p10_input_iter
     type IndirectionResult = LvalueRef<i32>;
     unsafe fn indirection(a: LvalueRef<Const<p10_input_iterators_Input>>) -> LvalueRef<i32> {
         let a = (a.as_ptr() as *const p10_input_iterators_Input);
-        LvalueRef::bind(&mut (*p10_input_iterators_Input::operator_deref(&raw const (*a))))
+        LvalueRef::bind(
+            &mut (*p10_input_iterators_Input::operator_deref(LvalueRef::bind(&raw const (*a)))),
+        )
     }
 }
 impl PrefixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterators_Input {
@@ -343,7 +368,9 @@ impl PrefixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterato
         a: LvalueRef<p10_input_iterators_Input>,
     ) -> LvalueRef<p10_input_iterators_Input> {
         let a = (a.as_ptr() as *mut p10_input_iterators_Input);
-        LvalueRef::bind(&mut (*p10_input_iterators_Input::operator_inc_2(&raw mut (*a))))
+        LvalueRef::bind(
+            &mut (*p10_input_iterators_Input::operator_inc_2(LvalueRef::bind(&raw mut (*a)))),
+        )
     }
 }
 impl PostfixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterators_Input {
@@ -354,7 +381,7 @@ impl PostfixIncrement<LvalueRef<p10_input_iterators_Input>> for p10_input_iterat
     ) {
         let a = (a.as_ptr() as *mut p10_input_iterators_Input);
         __return.write(p10_input_iterators_Input::operator_post_inc_3(
-            &raw mut (*a),
+            LvalueRef::bind(&raw mut (*a)),
             0,
         ));
     }
@@ -368,7 +395,9 @@ impl Indirection<LvalueRef<Const<p10_non_trivial_input_iterators_Input>>>
     ) -> LvalueRef<i32> {
         let a = (a.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         LvalueRef::bind(
-            &mut (*p10_non_trivial_input_iterators_Input::operator_deref(&raw const (*a))),
+            &mut (*p10_non_trivial_input_iterators_Input::operator_deref(LvalueRef::bind(
+                &raw const (*a),
+            ))),
         )
     }
 }
@@ -381,7 +410,9 @@ impl PrefixIncrement<LvalueRef<p10_non_trivial_input_iterators_Input>>
     ) -> LvalueRef<p10_non_trivial_input_iterators_Input> {
         let a = (a.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
         LvalueRef::bind(
-            &mut (*p10_non_trivial_input_iterators_Input::operator_inc_6(&raw mut (*a))),
+            &mut (*p10_non_trivial_input_iterators_Input::operator_inc_6(LvalueRef::bind(
+                &raw mut (*a),
+            ))),
         )
     }
 }
@@ -394,7 +425,11 @@ impl PostfixIncrement<LvalueRef<p10_non_trivial_input_iterators_Input>>
         a: LvalueRef<p10_non_trivial_input_iterators_Input>,
     ) {
         let a = (a.as_ptr() as *mut p10_non_trivial_input_iterators_Input);
-        p10_non_trivial_input_iterators_Input::operator_post_inc_7(&raw mut (*a), __return, 0);
+        p10_non_trivial_input_iterators_Input::operator_post_inc_7(
+            LvalueRef::bind(&raw mut (*a)),
+            __return,
+            0,
+        );
     }
 }
 impl
@@ -412,7 +447,10 @@ impl
     ) {
         let a = (a.as_ptr() as *const p10_input_iterators_Input);
         let b = (b.as_ptr() as *const p10_input_iterators_Input);
-        __return.write(p10_input_iterators_Input::operator_eq(&raw const (*a), b));
+        __return.write(p10_input_iterators_Input::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        ));
     }
 }
 impl
@@ -430,7 +468,10 @@ impl
     ) {
         let a = (a.as_ptr() as *const p10_input_iterators_Input);
         let b = (b.as_ptr() as *const p10_input_iterators_Input);
-        __return.write(p10_input_iterators_Input::operator_ne(&raw const (*a), b));
+        __return.write(p10_input_iterators_Input::operator_ne(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        ));
     }
 }
 impl
@@ -449,7 +490,7 @@ impl
         let a = (a.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         let b = (b.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         __return.write(p10_non_trivial_input_iterators_Input::operator_eq(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }
@@ -470,7 +511,7 @@ impl
         let a = (a.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         let b = (b.as_ptr() as *const p10_non_trivial_input_iterators_Input);
         __return.write(p10_non_trivial_input_iterators_Input::operator_ne(
-            &raw const (*a),
+            LvalueRef::bind(&raw const (*a)),
             b,
         ));
     }

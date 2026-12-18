@@ -42,7 +42,8 @@ impl Guard_1 {
     }
 }
 impl Destructible for Guard_1 {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         if this.with(|__s| __s.active) {}
     }
 }

@@ -16,7 +16,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn sum(this: *const Self) -> i32 {
+    pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const Point);
         return (((*this).x) + ((*this).y));
     }
 }
@@ -112,8 +113,9 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).y = 5;
     assert!(((*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) == (6)));
     assert!(
-        ((Point::sum(&raw const (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)),))
-            == (6))
+        ((Point::sum(LvalueRef::bind(
+            &raw const (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize))
+        ),)) == (6))
     );
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     (*CxxVector::element((&mut (*hp).values).bind_lvalue(), 0_usize)) =

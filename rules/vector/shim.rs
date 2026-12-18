@@ -344,7 +344,10 @@ impl<
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in p + 1..len {
-            T::move_assign(start.offset(i - 1), RvalueRef::bind(start.offset(i)));
+            T::move_assign(
+                LvalueRef::bind(start.offset(i - 1)),
+                RvalueRef::bind(start.offset(i)),
+            );
         }
         destroy_at(alloc, start.offset(len - 1));
         Self::set_len(LvalueRef::bind(this.clone()), len - 1);
@@ -385,7 +388,10 @@ impl<
         let l = last.as_pointer().with(RandomAccessIterator::index);
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in l..len {
-            T::move_assign(start.offset(f + i - l), RvalueRef::bind(start.offset(i)));
+            T::move_assign(
+                LvalueRef::bind(start.offset(f + i - l)),
+                RvalueRef::bind(start.offset(i)),
+            );
         }
         Self::truncate(LvalueRef::bind(this), len - (l - f));
         RandomAccessIterator::Vec(start.offset(f))
@@ -408,7 +414,10 @@ impl<
                 continue;
             }
             if kept != i {
-                T::move_assign(start.offset(kept), RvalueRef::bind(start.offset(i)));
+                T::move_assign(
+                    LvalueRef::bind(start.offset(kept)),
+                    RvalueRef::bind(start.offset(i)),
+                );
             }
             kept += 1;
         }
@@ -462,7 +471,7 @@ impl<
             return;
         }
         for i in 0..n.min(len) {
-            T::copy_assign(start.offset(i), LvalueRef::bind(src(i)));
+            T::copy_assign(LvalueRef::bind(start.offset(i)), LvalueRef::bind(src(i)));
         }
         if n <= len {
             Self::truncate(LvalueRef::bind(this), n);
@@ -539,12 +548,13 @@ impl<
     A: AllocatorTraits<ValueType = T, SizeType = usize> + Destructible,
 > Destructible for CxxVector<T, A>
 {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (start, len, cap) = Self::take(LvalueRef::bind(this.clone()));
         destroy_range(alloc.clone(), start.clone(), len);
         deallocate_with(alloc.clone(), start, cap);
-        <A as Destructible>::destroy(alloc);
+        <A as Destructible>::destroy(LvalueRef::bind(alloc));
     }
 }
 
@@ -744,12 +754,12 @@ impl<T: Cpp17Erasable<A> + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType 
 where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
 {
-    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as MoveAssignStorage<
             T,
             A,
-        >>::move_assign(LvalueRef::bind(this.clone()), src);
-        this
+        >>::move_assign(LvalueRef::bind(this.as_pointer()), src);
+        this.as_pointer()
     }
 }
 
@@ -794,13 +804,13 @@ where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
     A::PropagateOnContainerCopyAssignment: PropagateCopyAssignment<A>,
 {
-    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         let src = src.as_pointer();
-        if this == src {
-            return this;
+        if this.as_pointer() == src {
+            return this.as_pointer();
         }
-        let alloc = Self::allocator(LvalueRef::bind(this.clone()));
-        let (old, old_len, old_cap) = Self::take(LvalueRef::bind(this.clone()));
+        let alloc = Self::allocator(LvalueRef::bind(this.as_pointer()));
+        let (old, old_len, old_cap) = Self::take(LvalueRef::bind(this.as_pointer()));
         destroy_range(alloc.clone(), old.clone(), old_len);
         deallocate_with(alloc.clone(), old, old_cap);
         <A::PropagateOnContainerCopyAssignment as PropagateCopyAssignment<A>>::propagate(
@@ -808,8 +818,8 @@ where
             LvalueRef::bind(Self::allocator(LvalueRef::bind(src.clone()))),
         );
         let (start, len) = Self::copied(alloc, LvalueRef::bind(src));
-        Self::set(LvalueRef::bind(this.clone()), start, len, len);
-        this
+        Self::set(LvalueRef::bind(this.as_pointer()), start, len, len);
+        this.as_pointer()
     }
 }
 
@@ -1025,7 +1035,10 @@ impl<
         let (from, n) = Self::live(LvalueRef::bind(src));
         let (start, len) = Self::live(LvalueRef::bind(this.clone()));
         for i in 0..len.min(n) {
-            T::move_assign(start.offset(i), RvalueRef::bind(from.offset(i)));
+            T::move_assign(
+                LvalueRef::bind(start.offset(i)),
+                RvalueRef::bind(from.offset(i)),
+            );
         }
         if n <= len {
             Self::truncate(LvalueRef::bind(this), n);
@@ -1132,13 +1145,13 @@ impl<
                 if i + n >= len {
                     construct_at(alloc.clone(), dst, (RvalueRef::<T>::bind(src),));
                 } else {
-                    T::move_assign(dst, RvalueRef::bind(src));
+                    T::move_assign(LvalueRef::bind(dst), RvalueRef::bind(src));
                 }
             }
             for k in 0..n {
                 let (src, dst) = (tmp.offset(k), start.offset(pos + k));
                 if pos + k < len {
-                    T::move_assign(dst, RvalueRef::bind(src));
+                    T::move_assign(LvalueRef::bind(dst), RvalueRef::bind(src));
                 } else {
                     construct_at(alloc.clone(), dst, (RvalueRef::<T>::bind(src),));
                 }
@@ -1571,7 +1584,10 @@ impl<
             let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
             let (start, len) = ((*this).start, (*this).len);
             for i in p + 1..len {
-                T::move_assign(start.add(i - 1), RvalueRefUnsafe::bind(start.add(i)));
+                T::move_assign(
+                    LvalueRefUnsafe::bind(start.add(i - 1)),
+                    RvalueRefUnsafe::bind(start.add(i)),
+                );
             }
             destroy_at_unsafe(&raw mut (*this).alloc, start.add(len - 1));
             (*this).len = len - 1;
@@ -1627,7 +1643,10 @@ impl<
             let l = Self::position(LvalueRefUnsafe::bind(this), &*last.as_ptr());
             let (start, len) = ((*this).start, (*this).len);
             for i in l..len {
-                T::move_assign(start.add(f + i - l), RvalueRefUnsafe::bind(start.add(i)));
+                T::move_assign(
+                    LvalueRefUnsafe::bind(start.add(f + i - l)),
+                    RvalueRefUnsafe::bind(start.add(i)),
+                );
             }
             Self::truncate(LvalueRefUnsafe::bind(this), len - (l - f));
             RandomAccessIteratorUnsafe::Vec(start.wrapping_add(f))
@@ -1657,7 +1676,10 @@ impl<
                     continue;
                 }
                 if kept != i {
-                    T::move_assign(start.add(kept), RvalueRefUnsafe::bind(start.add(i)));
+                    T::move_assign(
+                        LvalueRefUnsafe::bind(start.add(kept)),
+                        RvalueRefUnsafe::bind(start.add(i)),
+                    );
                 }
                 kept += 1;
             }
@@ -1726,7 +1748,10 @@ impl<
                 return;
             }
             for i in 0..n.min(len) {
-                T::copy_assign(start.add(i), LvalueRefUnsafe::bind(src(i)));
+                T::copy_assign(
+                    LvalueRefUnsafe::bind(start.add(i)),
+                    LvalueRefUnsafe::bind(src(i)),
+                );
             }
             if n <= len {
                 Self::truncate(LvalueRefUnsafe::bind(this), n);
@@ -1799,13 +1824,14 @@ impl<
     A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize> + DestructibleUnsafe,
 > DestructibleUnsafe for CxxVectorUnsafe<T, A>
 {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRefUnsafe<Self>) {
+        let this = this.as_ptr();
         unsafe {
             let alloc = &raw mut (*this).alloc;
             let (start, len, cap) = Self::take(LvalueRefUnsafe::bind(this));
             destroy_range_unsafe(alloc, start, len);
             deallocate_with_unsafe(alloc, start, cap);
-            <A as DestructibleUnsafe>::destroy(alloc);
+            <A as DestructibleUnsafe>::destroy(LvalueRefUnsafe::bind(alloc));
         }
     }
 }
@@ -2089,12 +2115,12 @@ where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>:
         MoveAssignStorageUnsafe<T, A>,
 {
-    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>) -> *mut Self {
         unsafe {
             <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as
-                MoveAssignStorageUnsafe<T, A>>::move_assign(LvalueRefUnsafe::bind(this), src);
+                MoveAssignStorageUnsafe<T, A>>::move_assign(LvalueRefUnsafe::bind(this.as_ptr()), src);
         }
-        this
+        this.as_ptr()
     }
 }
 
@@ -2166,14 +2192,17 @@ where
         MoveAssignStorageUnsafe<T, A>,
     A::PropagateOnContainerCopyAssignment: PropagateCopyAssignmentUnsafe<A>,
 {
-    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<Const<Self>>,
+    ) -> *mut Self {
         let src = src.as_const_ptr();
-        if std::ptr::eq(this, src) {
-            return this;
+        if std::ptr::eq(this.as_ptr(), src) {
+            return this.as_ptr();
         }
         unsafe {
-            let alloc = &raw mut (*this).alloc;
-            let (old, old_len, old_cap) = Self::take(LvalueRefUnsafe::bind(this));
+            let alloc = &raw mut (*this.as_ptr()).alloc;
+            let (old, old_len, old_cap) = Self::take(LvalueRefUnsafe::bind(this.as_ptr()));
             destroy_range_unsafe(alloc, old, old_len);
             deallocate_with_unsafe(alloc, old, old_cap);
             <A::PropagateOnContainerCopyAssignment as PropagateCopyAssignmentUnsafe<A>>::propagate(
@@ -2181,9 +2210,9 @@ where
                 LvalueRefUnsafe::bind(&raw const (*src).alloc),
             );
             let (start, len) = Self::copied(alloc, LvalueRefUnsafe::bind(src));
-            Self::set(LvalueRefUnsafe::bind(this), start, len, len);
-            this
+            Self::set(LvalueRefUnsafe::bind(this.as_ptr()), start, len, len);
         }
+        this.as_ptr()
     }
 }
 
@@ -2388,7 +2417,10 @@ impl<
             let (from, n) = ((*src).start, (*src).len);
             let (start, len) = ((*this).start, (*this).len);
             for i in 0..len.min(n) {
-                T::move_assign(start.add(i), RvalueRefUnsafe::bind(from.add(i)));
+                T::move_assign(
+                    LvalueRefUnsafe::bind(start.add(i)),
+                    RvalueRefUnsafe::bind(from.add(i)),
+                );
             }
             if n <= len {
                 Self::truncate(LvalueRefUnsafe::bind(this), n);
@@ -2575,13 +2607,13 @@ impl<
                         prepare_unsafe(dst);
                         construct_at_unsafe(alloc, dst, (RvalueRefUnsafe::<T>::bind(src),));
                     } else {
-                        T::move_assign(dst, RvalueRefUnsafe::bind(src));
+                        T::move_assign(LvalueRefUnsafe::bind(dst), RvalueRefUnsafe::bind(src));
                     }
                 }
                 for k in 0..n {
                     let (src, dst) = (tmp.add(k), start.add(pos + k));
                     if pos + k < len {
-                        T::move_assign(dst, RvalueRefUnsafe::bind(src));
+                        T::move_assign(LvalueRefUnsafe::bind(dst), RvalueRefUnsafe::bind(src));
                     } else {
                         prepare_unsafe(dst);
                         construct_at_unsafe(alloc, dst, (RvalueRefUnsafe::<T>::bind(src),));
@@ -3038,13 +3070,13 @@ impl<T: 'static> FnPtrArg for Vec<T> {
 crate::constructor::impl_move_by_take!(<T> Vec<T>);
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<T> crate::Destructible for Vec<T> {
-    fn destroy(_this: Ptr<Self>) {}
+impl<T: ByteRepr> crate::Destructible for Vec<T> {
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<T> crate::DestructibleUnsafe for Vec<T> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 // A vector is copied by copying its elements, each with its copy constructor.
@@ -3057,9 +3089,9 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRe
 }
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Vec<T> {
-    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
-        this.write(T::copied_elems(&src.as_pointer()));
-        this.clone()
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        this.as_pointer().write(T::copied_elems(&src.as_pointer()));
+        this.as_pointer()
     }
 }
 
@@ -3080,9 +3112,12 @@ impl<T: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>
 }
 
 impl<T: CopyConstructibleUnsafe> CopyAssignableUnsafe for Vec<T> {
-    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<Const<Self>>,
+    ) -> *mut Self {
         let src = src.as_const_ptr();
-        unsafe { *this = copied_elems_unsafe(src) };
-        this
+        unsafe { *this.as_ptr() = copied_elems_unsafe(src) };
+        this.as_ptr()
     }
 }

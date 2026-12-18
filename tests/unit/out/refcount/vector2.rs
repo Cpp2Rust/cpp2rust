@@ -37,7 +37,7 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
     )
     .write(7);
     CopyAssignable::copy_assign(
-        (v2.as_pointer()).bind_lvalue().as_pointer(),
+        (v2.as_pointer()).bind_lvalue(),
         ((v).clone()).bind_lvalue_const(),
     );
     CxxVector::element(((v4).clone()).bind_lvalue(), 1_usize).write(13);

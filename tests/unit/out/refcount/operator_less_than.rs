@@ -17,7 +17,8 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub fn operator_lt(this: Ptr<Self>, other: Ptr<Pair>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Self>, other: Ptr<Pair>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.x) } < { other.with(|__s| __s.x) })
             || (({ this.with(|__s| __s.x) } == { other.with(|__s| __s.x) })
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
@@ -30,7 +31,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let pair1: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 2 }));
     let pair2: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 3 }));
-    assert!(({ Pair::operator_lt(pair1.as_pointer(), pair2.as_pointer(),) }));
+    assert!(({ Pair::operator_lt(LvalueRef::bind(pair1.as_pointer()), pair2.as_pointer(),) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

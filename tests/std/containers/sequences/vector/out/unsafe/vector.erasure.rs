@@ -39,7 +39,11 @@ pub struct p1_erase_records_Item {
     pub payload: i32,
 }
 impl p1_erase_records_Item {
-    pub unsafe fn operator_eq(this: *const Self, other: *const p1_erase_records_Item) -> bool {
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: *const p1_erase_records_Item,
+    ) -> bool {
+        let this = (this.as_ptr() as *const p1_erase_records_Item);
         return (((*this).key) == ((*other).key));
     }
 }
@@ -113,7 +117,10 @@ impl
     ) {
         let a = (a.as_ptr() as *const p1_erase_records_Item);
         let b = (b.as_ptr() as *const p1_erase_records_Item);
-        __return.write(p1_erase_records_Item::operator_eq(&raw const (*a), b));
+        __return.write(p1_erase_records_Item::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        ));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

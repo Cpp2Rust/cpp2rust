@@ -15,7 +15,8 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<P>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<P>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
@@ -91,8 +92,9 @@ fn main_0() -> i32 {
         )
     };
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_6 = Rc::new(RefCell::new(1))),) {
@@ -484,7 +486,7 @@ impl Cpp17EqualityComparable<P, LvalueRef<P>, LvalueRef<Const<P>>> for P {
     fn equal(__return: Ptr<bool>, a: LvalueRef<P>, b: LvalueRef<Const<P>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ P::operator_eq((a).clone(), (b).clone()) }));
+        __return.write(({ P::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

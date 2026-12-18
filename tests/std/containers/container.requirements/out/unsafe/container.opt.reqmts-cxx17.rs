@@ -56,7 +56,8 @@ pub struct ordering_Key {
     pub v: i32,
 }
 impl ordering_Key {
-    pub unsafe fn operator_lt(this: *const Self, o: *const ordering_Key) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: *const ordering_Key) -> bool {
+        let this = (this.as_ptr() as *const ordering_Key);
         return (((*this).v) < ((*o).v));
     }
 }
@@ -195,7 +196,10 @@ impl
     ) {
         let a = (a.as_ptr() as *const ordering_Key);
         let b = (b.as_ptr() as *const ordering_Key);
-        __return.write(ordering_Key::operator_lt(&raw const (*a), b));
+        __return.write(ordering_Key::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        ));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

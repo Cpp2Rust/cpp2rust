@@ -15,7 +15,8 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub fn to_i32(this: Ptr<Self>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.num);
     }
 }
@@ -69,10 +70,12 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub fn to_i16(this: Ptr<Self>) -> i16 {
+    pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.raw_) as i16);
     }
-    pub fn to_i64(this: Ptr<Self>) -> i64 {
+    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = this.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
 }
@@ -457,9 +460,10 @@ impl p67_assign_fill_Element {
 }
 impl CopyAssignable for p67_assign_fill_Element {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> Ptr<p67_assign_fill_Element> {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
         return (this).clone();
@@ -583,7 +587,11 @@ impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     fn convert(__return: Ptr<i64>, from: RvalueRef<p38_insert_range_by_conversion_function_Ratio>) {
         let from = from.as_pointer();
         __return.write(
-            (({ p38_insert_range_by_conversion_function_Ratio::to_i32((from).clone()) }) as i64),
+            (({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (from).clone(),
+                ))
+            }) as i64),
         );
     }
 }
@@ -594,7 +602,11 @@ impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level
     ) {
         let from = from.as_pointer();
         __return.write(
-            (({ p38_insert_range_best_conversion_function_Level::to_i16((from).clone()) }) as i32),
+            (({
+                p38_insert_range_best_conversion_function_Level::to_i16(LvalueRef::bind(
+                    (from).clone(),
+                ))
+            }) as i32),
         );
     }
 }

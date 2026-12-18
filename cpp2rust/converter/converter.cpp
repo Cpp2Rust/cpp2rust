@@ -1087,8 +1087,8 @@ bool Converter::TemporaryNeedsDestructor(clang::QualType type) const {
 }
 
 std::string Converter::StaticDestructorCall(std::string_view name) {
-  return std::format("Destructible::destroy("
-                     "std::cell::LazyCell::force_mut(&mut *&raw mut {}))",
+  return std::format("Destructible::destroy(BindTo::bind_lvalue("
+                     "std::cell::LazyCell::force_mut(&mut *&raw mut {})))",
                      name);
 }
 
@@ -1103,7 +1103,8 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
 
 std::string Converter::DestructorGuard(std::string_view name) {
   return std::format("std::mem::DropGuard::new(&raw mut {}, "
-                     "|__p| unsafe {{ Destructible::destroy(__p) }})",
+                     "|__p| unsafe {{ "
+                     "Destructible::destroy(BindTo::bind_lvalue(__p)) }})",
                      name);
 }
 
@@ -1336,16 +1337,23 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
         arg = std::format("{}::bind({})", GetParameterObjectMarker(), arg);
       }
     }
+    auto self = GetReferredObjectPointer(
+        "this", ctx_.getLValueReferenceType(ctx_.getCanonicalTagType(decl)));
+    std::string receiver = spelling.receiver;
+    if (method->getRefQualifier() == clang::RQ_RValue) {
+      receiver = std::format("{}::bind({})", GetReferenceMarker(true), self);
+    }
     StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
-                       GetMethodName(method), spelling.receiver, arg),
-           GetReturnSlotArg(spelling.receiver));
+                       GetMethodName(method), receiver, arg),
+           self);
   }
 }
 
 std::string
 Converter::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("unsafe fn {}(this: *mut Self, src: {}) -> *mut Self",
-                     trait.method, GetCopyOrMoveSourceType(trait));
+  return std::format(
+      "unsafe fn {}(this: LvalueRef<Self>, src: {}) -> *mut Self", trait.method,
+      GetCopyOrMoveSourceType(trait));
 }
 
 std::string Converter::GetCopyOrMoveSourceType(const RecordTrait &trait,
@@ -1418,7 +1426,9 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
     auto name = GetNamedDeclAsString(field);
-    out += std::format("Destructible::destroy(&raw mut (*this).{});\n", name);
+    out += std::format(
+        "Destructible::destroy(BindTo::bind_lvalue(&raw mut (*this).{}));\n",
+        name);
   }
   return out;
 }
@@ -1630,6 +1640,12 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
+  if (TakesReferenceReceiver(decl)) {
+    auto type = decl->getFunctionObjectParameterReferenceType();
+    return std::format(
+        "this: {}<{}>", GetReferenceMarker(type->isRValueReferenceType()),
+        type.getNonReferenceType().isConstQualified() ? "Const<Self>" : "Self");
+  }
   bool is_mut = MethodNeedsMutableReceiver(decl);
   if (GetRecordTrait(decl) || IsMethodOnPtr(decl)) {
     return is_mut ? "this: *mut Self" : "this: *const Self";
@@ -2807,8 +2823,17 @@ void Converter::EmitArgList(const CallInfo &info) {
   using Kind = CallArg::Kind;
   PushParen call_args(*this);
 
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
+      info.expr->getDirectCallee());
   if (!ufcs_receiver_.empty()) {
-    StrCat(std::exchange(ufcs_receiver_, std::string()), token::kComma);
+    auto receiver = std::exchange(ufcs_receiver_, std::string());
+    if (method && TakesReferenceReceiver(method)) {
+      receiver = std::format(
+          "{}::bind({})",
+          GetReferenceMarker(method->getRefQualifier() == clang::RQ_RValue),
+          receiver);
+    }
+    StrCat(receiver, token::kComma);
   }
 
   if (IsReturnSlotCall(info.expr)) {
@@ -2817,8 +2842,6 @@ void Converter::EmitArgList(const CallInfo &info) {
   }
 
   // The move operator= is picked by an rvalue reference source.
-  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
-      info.expr->getDirectCallee());
   bool moved = method && GetRecordTrait(method) == &kMoveAssignable;
   for (unsigned i = 0; i < info.args.size(); i++) {
     const auto &ca = info.args[i];
@@ -4532,7 +4555,7 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
 void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                                 const clang::CXXMethodDecl *method) {
   bool is_mut = MethodNeedsMutableReceiver(method);
-  bool takes_pointer = GetRecordTrait(method) || IsMethodOnPtr(method);
+  bool takes_pointer = TakesReferenceReceiver(method);
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
     if (takes_pointer) {
@@ -5032,10 +5055,12 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     StrCat(
         std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
                     "::libc::c_void) / ::std::mem::size_of::<{0}>()).rev() {{ "
-                    "Destructible::destroy(__p.add(__i)); }}",
+                    "Destructible::destroy(BindTo::bind_lvalue(__p.add(__i))); "
+                    "}}",
                     record_name));
   } else {
-    StrCat("Destructible::destroy(__p)", token::kSemiColon);
+    StrCat("Destructible::destroy(BindTo::bind_lvalue(__p))",
+           token::kSemiColon);
   }
   EmitDeallocation(expr, "__p");
   return false;
@@ -6181,6 +6206,16 @@ void Converter::EmitFunctionPreamble(clang::FunctionDecl *decl) {
           "let {} = {};", name,
           GetReferredObjectPointer(name, GetConvertedVarType(param))));
     }
+  }
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(decl);
+      method && TakesReferenceReceiver(method)) {
+    clang::QualType object = ctx_.getCanonicalTagType(method->getParent());
+    if (!MethodNeedsMutableReceiver(method)) {
+      object.addConst();
+    }
+    StrCat(std::format(
+        "let this = {};",
+        GetReferredObjectPointer("this", ctx_.getLValueReferenceType(object))));
   }
   if (!GetMethodTrait(decl) && !GetInitMethod(decl)) {
     return;
