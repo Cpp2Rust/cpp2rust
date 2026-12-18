@@ -7514,9 +7514,9 @@ void Converter::EmitConstructorAttrs(const clang::CXXRecordDecl *decl) {
     for (auto *param : ctor->parameters()) {
       params.push_back(GetConstructorArgType(param));
     }
-    [[maybe_unused]] bool is_unique =
-        arg_types.insert(llvm::join(llvm::drop_begin(params), ",")).second;
-    assert(is_unique && "two constructors take the same Rust arguments");
+    if (!arg_types.insert(llvm::join(llvm::drop_begin(params), ",")).second) {
+      llvm::report_fatal_error("two constructors take the same Rust arguments");
+    }
     if (auto *trait = GetRecordTrait(ctor)) {
       converted_record_traits_.emplace(record, trait->name);
     }
