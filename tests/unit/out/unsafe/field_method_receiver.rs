@@ -77,8 +77,8 @@ pub unsafe fn run_0(mut o: *mut S) {
         Counter::take(LvalueRef::bind(&raw mut (*o).arr[(0) as usize]), _other)
     });
     assert!(
-        ((Counter::get(LvalueRef::bind(&raw const (*o).arr[(0) as usize]),)) == (5))
-            && ((Counter::get(LvalueRef::bind(&raw const (*o).arr[(1) as usize]),)) == (0))
+        (((Counter::get(LvalueRef::bind(&raw const (*o).arr[(0) as usize]),)) == (5))
+            && ((Counter::get(LvalueRef::bind(&raw const (*o).arr[(1) as usize]),)) == (0)))
     );
     ({
         let _other: *mut Counter = (&mut (*o).c as *mut Counter);
@@ -92,10 +92,10 @@ pub unsafe fn run_0(mut o: *mut S) {
         (&mut (Counter::get(LvalueRef::bind(&raw const (*o).c)))).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
-            && ((*((CxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
-                as *mut i32))
-                == (1))
+        (((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
+            && ((*((CxxVector::element((&mut (*o).v).bind_lvalue(), (0_usize)).bind_lvalue())
+                .as_ptr() as *mut i32))
+                == (1)))
     );
     assert!((((*o).tag) == (1)));
 }

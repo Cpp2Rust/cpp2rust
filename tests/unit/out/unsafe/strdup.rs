@@ -19,12 +19,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut d: *mut libc::c_char = c_strdup((c"hello".as_ptr().cast_mut()).cast_const());
+    let mut d: *mut libc::c_char = c_strdup(((c"hello".as_ptr().cast_mut()).cast_const()));
     assert!((!((d).is_null())));
     assert!(
         ((libc::strcmp(
-            (d).cast_const(),
-            (c"hello".as_ptr().cast_mut()).cast_const()
+            ((d).cast_const()),
+            ((c"hello".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     c_free((d as *mut ::libc::c_void));
@@ -35,26 +35,26 @@ unsafe fn main_0() -> i32 {
         (('c' as i32) as libc::c_char),
         (('\0' as i32) as libc::c_char),
     ];
-    let mut d2: *mut libc::c_char = c_strdup(p);
+    let mut d2: *mut libc::c_char = c_strdup((p));
     assert!((!((d2).is_null())));
-    assert!(((libc::strcmp((d2).cast_const(), p)) == (0)));
+    assert!(((libc::strcmp(((d2).cast_const()), (p))) == (0)));
     c_free((d2 as *mut ::libc::c_void));
-    let mut d3: *mut libc::c_char = c_strdup((buf.as_mut_ptr()).cast_const());
+    let mut d3: *mut libc::c_char = c_strdup(((buf.as_mut_ptr()).cast_const()));
     assert!((!((d3).is_null())));
-    assert!(((libc::strcmp((d3).cast_const(), (buf.as_mut_ptr()).cast_const())) == (0)));
+    assert!(((libc::strcmp(((d3).cast_const()), ((buf.as_mut_ptr()).cast_const()))) == (0)));
     c_free((d3 as *mut ::libc::c_void));
     let mut d4: *mut libc::c_char = std::ptr::null_mut();
-    d4 = c_strdup(p);
+    d4 = c_strdup((p));
     assert!((!((d4).is_null())));
-    assert!(((libc::strcmp((d4).cast_const(), p)) == (0)));
+    assert!(((libc::strcmp(((d4).cast_const()), (p))) == (0)));
     c_free((d4 as *mut ::libc::c_void));
     let mut rec: record = record {
         name: std::ptr::null_mut(),
     };
     let mut r: *mut record = (&mut rec as *mut record);
-    (*r).name = c_strdup(p);
+    (*r).name = c_strdup((p));
     assert!((!(((*r).name).is_null())));
-    assert!(((libc::strcmp(((*r).name).cast_const(), p)) == (0)));
+    assert!(((libc::strcmp((((*r).name).cast_const()), (p))) == (0)));
     c_free(((*r).name as *mut ::libc::c_void));
     return 0;
 }

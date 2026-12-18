@@ -270,7 +270,7 @@ unsafe fn main_0() -> i32 {
     object!(a, Tracked::constructor_2(1));
     object!(b, Tracked::constructor_2(2));
     Swappable::swap((&mut a).bind_lvalue(), (&mut b).bind_lvalue());
-    assert!(((a.v) == (2)) && ((b.v) == (1)));
+    assert!((((a.v) == (2)) && ((b.v) == (1))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: Map<i32, (i32, Tracked)> = Map::new();
     let _dtor_m1 = std::mem::DropGuard::new(&raw mut m1, |__p| unsafe {
@@ -281,8 +281,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_0, Tracked::constructor_2(&raw mut __tmp_0, 10));
             assign!(
-                (*((m1
-                    .subscript_move(&mut (1), || <Tracked>::default_constructed())
+                (*(((m1)
+                    .subscript_move((&mut (1)), || <Tracked>::default_constructed())
                     .bind_lvalue())
                 .as_ptr() as *mut Tracked)) = RvalueRef(__tmp_0)
             )
@@ -293,8 +293,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_1, Tracked::constructor_2(&raw mut __tmp_1, 20));
             assign!(
-                (*((m1
-                    .subscript_move(&mut (2), || <Tracked>::default_constructed())
+                (*(((m1)
+                    .subscript_move((&mut (2)), || <Tracked>::default_constructed())
                     .bind_lvalue())
                 .as_ptr() as *mut Tracked)) = RvalueRef(__tmp_1)
             )
@@ -309,8 +309,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_2, Tracked::constructor_2(&raw mut __tmp_2, 30));
             assign!(
-                (*((m2
-                    .subscript_move(&mut (3), || <Tracked>::default_constructed())
+                (*(((m2)
+                    .subscript_move((&mut (3)), || <Tracked>::default_constructed())
                     .bind_lvalue())
                 .as_ptr() as *mut Tracked)) = RvalueRef(__tmp_2)
             )
@@ -318,54 +318,56 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap(
-        ((m1.subscript_move(&mut (1), || <Tracked>::default_constructed())
+        (((m1)
+            .subscript_move((&mut (1)), || <Tracked>::default_constructed())
             .bind_lvalue())
         .as_ptr() as *mut Tracked)
             .bind_lvalue(),
-        ((m1.subscript_move(&mut (2), || <Tracked>::default_constructed())
+        (((m1)
+            .subscript_move((&mut (2)), || <Tracked>::default_constructed())
             .bind_lvalue())
         .as_ptr() as *mut Tracked)
             .bind_lvalue(),
     );
     assert!(
-        (((*((m1
-            .subscript_move(&mut (1), || <Tracked>::default_constructed())
+        ((((*(((m1)
+            .subscript_move((&mut (1)), || <Tracked>::default_constructed())
             .bind_lvalue())
         .as_ptr() as *mut Tracked))
             .v)
             == (20))
-            && (((*((m1
-                .subscript_move(&mut (2), || <Tracked>::default_constructed())
+            && (((*(((m1)
+                .subscript_move((&mut (2)), || <Tracked>::default_constructed())
                 .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
-                == (10))
+                == (10)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap((&mut m1).bind_lvalue(), (&mut m2).bind_lvalue());
     assert!(
-        ((m1.len()) == (1_usize))
-            && (((*((m1
-                .subscript_move(&mut (3), || <Tracked>::default_constructed())
+        ((((m1).len()) == (1_usize))
+            && (((*(((m1)
+                .subscript_move((&mut (3)), || <Tracked>::default_constructed())
                 .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
-                == (30))
+                == (30)))
     );
     assert!(
-        (((m2.len()) == (2_usize))
-            && (((*((m2
-                .subscript_move(&mut (1), || <Tracked>::default_constructed())
+        (((((m2).len()) == (2_usize))
+            && (((*(((m2)
+                .subscript_move((&mut (1)), || <Tracked>::default_constructed())
                 .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
                 == (20)))
-            && (((*((m2
-                .subscript_move(&mut (2), || <Tracked>::default_constructed())
+            && (((*(((m2)
+                .subscript_move((&mut (2)), || <Tracked>::default_constructed())
                 .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
-                == (10))
+                == (10)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut arr: [Tracked; 3] = ZeroInitialization::zero_init();
@@ -378,7 +380,7 @@ unsafe fn main_0() -> i32 {
         (&mut arr[(0) as usize]).bind_lvalue(),
         (&mut arr[(2) as usize]).bind_lvalue(),
     );
-    assert!(((arr[(0) as usize].v) == (3)) && ((arr[(2) as usize].v) == (1)));
+    assert!((((arr[(0) as usize].v) == (3)) && ((arr[(2) as usize].v) == (1))));
     Swappable::swap(
         (&mut arr[(1) as usize]).bind_lvalue(),
         (&mut arr[(1) as usize]).bind_lvalue(),
@@ -415,21 +417,22 @@ unsafe fn main_0() -> i32 {
         __elem.bind_lvalue()
     };
     Swappable::swap(
-        ((CxxVector::element((&mut vec_).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut Tracked)
             .bind_lvalue(),
-        ((CxxVector::element((&mut vec_).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+        ((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
             as *mut Tracked)
             .bind_lvalue(),
     );
     assert!(
-        (((*((CxxVector::element((&mut vec_).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut Tracked))
             .v)
             == (5))
-            && (((*((CxxVector::element((&mut vec_).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
-                as *mut Tracked))
-                .v) == (4))
+            && (((*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue())
+                .as_ptr() as *mut Tracked))
+                .v)
+                == (4)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut pairs: [Pair; 2] = ZeroInitialization::zero_init();
@@ -451,20 +454,20 @@ unsafe fn main_0() -> i32 {
         (&mut pairs[(0) as usize].x).bind_lvalue(),
         (&mut p.y).bind_lvalue(),
     );
-    assert!(((pairs[(0) as usize].x.v) == (11)) && ((p.y.v) == (6)));
+    assert!((((pairs[(0) as usize].x.v) == (11)) && ((p.y.v) == (6))));
     Swappable::swap(
         (&mut pairs[(0) as usize]).bind_lvalue(),
         (&mut pairs[(1) as usize]).bind_lvalue(),
     );
-    assert!(((pairs[(0) as usize].x.v) == (8)) && ((pairs[(1) as usize].x.v) == (11)));
+    assert!((((pairs[(0) as usize].x.v) == (8)) && ((pairs[(1) as usize].x.v) == (11))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap((&mut p.x).bind_lvalue(), (&mut p.y).bind_lvalue());
-    assert!(((p.x.v) == (6)) && ((p.y.v) == (10)));
+    assert!((((p.x.v) == (6)) && ((p.y.v) == (10))));
     Swappable::swap(
         (&mut pairs[(0) as usize].x).bind_lvalue(),
         (&mut pairs[(1) as usize].y).bind_lvalue(),
     );
-    assert!(((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8)));
+    assert!((((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut arrays: Arrays = <Arrays>::default();
     arrays.a[(0) as usize].v = 1;
@@ -473,15 +476,15 @@ unsafe fn main_0() -> i32 {
         (&mut arrays.a[(0) as usize]).bind_lvalue(),
         (&mut arrays.b[(1) as usize]).bind_lvalue(),
     );
-    assert!(((arrays.a[(0) as usize].v) == (2)) && ((arrays.b[(1) as usize].v) == (1)));
+    assert!((((arrays.a[(0) as usize].v) == (2)) && ((arrays.b[(1) as usize].v) == (1))));
     Swappable::swap(
         (&mut arrays.a[(0) as usize]).bind_lvalue(),
         (&mut arrays.a[(1) as usize]).bind_lvalue(),
     );
-    assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
+    assert!((((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(grid, (CxxVector<CxxVector<Tracked>>), |grid| {
-        Constructor::constructor((grid), (2_usize,))
+        Constructor::constructor((grid), ((2_usize),))
     });
     {
         let mut __init: Tracked = {
@@ -490,7 +493,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            ((CxxVector::element((&mut grid).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            ((CxxVector::element((&mut grid).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<Tracked>)
                 .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
@@ -505,7 +508,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            ((CxxVector::element((&mut grid).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            ((CxxVector::element((&mut grid).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<Tracked>)
                 .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
@@ -520,7 +523,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = CxxVector::emplace_back(
-            ((CxxVector::element((&mut grid).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+            ((CxxVector::element((&mut grid).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<Tracked>)
                 .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
@@ -530,70 +533,70 @@ unsafe fn main_0() -> i32 {
     };
     Swappable::swap(
         ((CxxVector::element(
-            ((CxxVector::element((&mut grid).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            ((CxxVector::element((&mut grid).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<Tracked>)
                 .bind_lvalue(),
-            1_usize,
+            (1_usize),
         )
         .bind_lvalue())
         .as_ptr() as *mut Tracked)
             .bind_lvalue(),
         ((CxxVector::element(
-            ((CxxVector::element((&mut grid).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+            ((CxxVector::element((&mut grid).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<Tracked>)
                 .bind_lvalue(),
-            0_usize,
+            (0_usize),
         )
         .bind_lvalue())
         .as_ptr() as *mut Tracked)
             .bind_lvalue(),
     );
     assert!(
-        (((*((CxxVector::element(
-            ((CxxVector::element((&mut grid).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element(
+            ((CxxVector::element((&mut grid).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<Tracked>)
                 .bind_lvalue(),
-            1_usize
+            (1_usize)
         )
         .bind_lvalue())
         .as_ptr() as *mut Tracked))
             .v)
             == (3))
             && (((*((CxxVector::element(
-                ((CxxVector::element((&mut grid).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+                ((CxxVector::element((&mut grid).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
                     as *mut CxxVector<Tracked>)
                     .bind_lvalue(),
-                0_usize
+                (0_usize)
             )
             .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
-                == (2))
+                == (2)))
     );
     Swappable::swap(
-        ((CxxVector::element((&mut grid).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((CxxVector::element((&mut grid).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut CxxVector<Tracked>)
             .bind_lvalue(),
-        ((CxxVector::element((&mut grid).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+        ((CxxVector::element((&mut grid).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
             as *mut CxxVector<Tracked>)
             .bind_lvalue(),
     );
     assert!(
-        ((CxxVector::size(
-            ((CxxVector::element((&mut grid).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        (((CxxVector::size(
+            ((CxxVector::element((&mut grid).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<Tracked>)
                 .bind_lvalue_const()
         )) == (1_usize))
             && (((*((CxxVector::element(
-                ((CxxVector::element((&mut grid).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+                ((CxxVector::element((&mut grid).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                     as *mut CxxVector<Tracked>)
                     .bind_lvalue(),
-                0_usize
+                (0_usize)
             )
             .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
-                == (2))
+                == (2)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [Map<i32, (i32, Tracked)>; 2] = std::array::from_fn::<_, 2, _>(|_| Map::new());
@@ -605,8 +608,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_3, Tracked::constructor_2(&raw mut __tmp_3, 1));
             assign!(
-                (*((maps[(0) as usize]
-                    .subscript_move(&mut (1), || <Tracked>::default_constructed())
+                (*(((maps[(0) as usize])
+                    .subscript_move((&mut (1)), || <Tracked>::default_constructed())
                     .bind_lvalue())
                 .as_ptr() as *mut Tracked)) = RvalueRef(__tmp_3)
             )
@@ -617,8 +620,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_4, Tracked::constructor_2(&raw mut __tmp_4, 2));
             assign!(
-                (*((maps[(1) as usize]
-                    .subscript_move(&mut (2), || <Tracked>::default_constructed())
+                (*(((maps[(1) as usize])
+                    .subscript_move((&mut (2)), || <Tracked>::default_constructed())
                     .bind_lvalue())
                 .as_ptr() as *mut Tracked)) = RvalueRef(__tmp_4)
             )
@@ -629,41 +632,41 @@ unsafe fn main_0() -> i32 {
         (&mut maps[(1) as usize]).bind_lvalue(),
     );
     assert!(
-        ((maps[(0) as usize].len()) == (1_usize))
-            && (((*((maps[(0) as usize]
-                .subscript_move(&mut (2), || <Tracked>::default_constructed())
+        ((((maps[(0) as usize]).len()) == (1_usize))
+            && (((*(((maps[(0) as usize])
+                .subscript_move((&mut (2)), || <Tracked>::default_constructed())
                 .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
-                == (2))
+                == (2)))
     );
     assert!(
-        ((maps[(1) as usize].len()) == (1_usize))
-            && (((*((maps[(1) as usize]
-                .subscript_move(&mut (1), || <Tracked>::default_constructed())
+        ((((maps[(1) as usize]).len()) == (1_usize))
+            && (((*(((maps[(1) as usize])
+                .subscript_move((&mut (1)), || <Tracked>::default_constructed())
                 .bind_lvalue())
             .as_ptr() as *mut Tracked))
                 .v)
-                == (1))
+                == (1)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(c1, CopyOnly::constructor_1(1));
     object!(c2, CopyOnly::constructor_1(2));
     Swappable::swap((&mut c1).bind_lvalue(), (&mut c2).bind_lvalue());
-    assert!(((c1.v) == (2)) && ((c2.v) == (1)));
+    assert!((((c1.v) == (2)) && ((c2.v) == (1))));
     assert!(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (3))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (1))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (1)))
     );
     object!(cp, (CopyOnlyPair), |cp| {
         CopyOnly::constructor_1(&raw mut (*cp).x, 3);
         CopyOnly::constructor_1(&raw mut (*cp).y, 4);
     });
     Swappable::swap((&mut cp.x).bind_lvalue(), (&mut cp.y).bind_lvalue());
-    assert!(((cp.x.v) == (4)) && ((cp.y.v) == (3)));
+    assert!((((cp.x.v) == (4)) && ((cp.y.v) == (3))));
     assert!(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (6))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (2))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (6))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (2)))
     );
     let mut carr: [CopyOnly; 2] = ZeroInitialization::zero_init();
     {
@@ -677,23 +680,23 @@ unsafe fn main_0() -> i32 {
         (&mut carr[(0) as usize]).bind_lvalue(),
         (&mut carr[(1) as usize]).bind_lvalue(),
     );
-    assert!(((carr[(0) as usize].v) == (6)) && ((carr[(1) as usize].v) == (5)));
+    assert!((((carr[(0) as usize].v) == (6)) && ((carr[(1) as usize].v) == (5))));
     assert!(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (9))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (3))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (9))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (3)))
     );
     object!(mv1, Moved::constructor_1(1));
     object!(mv2, Moved::constructor_1(2));
     Swappable::swap((&mut mv1).bind_lvalue(), (&mut mv2).bind_lvalue());
-    assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
-    assert!(swapped_once_6());
+    assert!((((mv1.v) == (2)) && ((mv2.v) == (1))));
+    assert!((swapped_once_6()));
     object!(mp, (MovedPair), |mp| {
         Moved::constructor_1(&raw mut (*mp).x, 3);
         Moved::constructor_1(&raw mut (*mp).y, 4);
     });
     Swappable::swap((&mut mp.x).bind_lvalue(), (&mut mp.y).bind_lvalue());
-    assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
-    assert!(swapped_once_6());
+    assert!((((mp.x.v) == (4)) && ((mp.y.v) == (3))));
+    assert!((swapped_once_6()));
     let mut marr: [Moved; 2] = ZeroInitialization::zero_init();
     {
         Moved::constructor_1(&raw mut (*&raw mut marr)[0], 5);
@@ -706,11 +709,11 @@ unsafe fn main_0() -> i32 {
         (&mut marr[(0) as usize]).bind_lvalue(),
         (&mut marr[(1) as usize]).bind_lvalue(),
     );
-    assert!(((marr[(0) as usize].v) == (6)) && ((marr[(1) as usize].v) == (5)));
-    assert!(swapped_once_6());
+    assert!((((marr[(0) as usize].v) == (6)) && ((marr[(1) as usize].v) == (5))));
+    assert!((swapped_once_6()));
     Swappable::swap((&mut mv1).bind_lvalue(), (&mut mv1).bind_lvalue());
     assert!(((mv1.v) == (2)));
-    assert!(swapped_once_6());
+    assert!((swapped_once_6()));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut o1: Owner = Owner {
         p: Some(Box::new(1)),
@@ -726,20 +729,18 @@ unsafe fn main_0() -> i32 {
     });
     Swappable::swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());
     assert!(
-        ((*((o1
-            .p
+        (((*(((o1.p)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
             .bind_lvalue())
         .as_ptr() as *mut i32))
             == (2))
-            && ((*((o2
-                .p
+            && ((*(((o2.p)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
                 .bind_lvalue())
             .as_ptr() as *mut i32))
-                == (1))
+                == (1)))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }

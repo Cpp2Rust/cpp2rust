@@ -81,7 +81,7 @@ pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     pub second: i32,
 }
 pub fn test_3() {
-    assert!((pm_2.with(|rc| *rc.borrow())).is_null());
+    assert!(((pm_2.with(|rc| *rc.borrow())).is_null()));
     pm_2.with(|rc| {
         *rc.borrow_mut() = DataMemberPointer::from_offset(offset_of_field!(
             p2_pointer_to_member_of_incomplete_class_CompletedLater,

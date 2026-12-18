@@ -34,7 +34,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*bytes.offset((7) as isize)) as i32) == (8)));
     (*bytes.offset((4) as isize)) = 255_u8;
     assert!(
-        ((*((CxxVector::element((&mut vec_).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+        ((*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
             as *mut u32))
             == (134678271_u32))
     );

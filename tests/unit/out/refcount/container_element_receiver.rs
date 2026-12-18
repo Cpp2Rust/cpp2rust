@@ -66,7 +66,7 @@ pub fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
         }
     }
     return ({ total } + {
-        ((CxxVector::at_const(((v).clone()).bind_lvalue_const(), 0_usize).bind_lvalue_const())
+        ((CxxVector::at_const(((v).clone()).bind_lvalue_const(), (0_usize)).bind_lvalue_const())
             .as_pointer()
             .read())
     });
@@ -79,7 +79,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3
         ))))
         .as_pointer())
@@ -90,7 +90,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(h.clone(), vec_)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay()),
                 2,
             ))))
             .as_pointer())
@@ -104,7 +104,7 @@ fn main_0() -> i32 {
         .as_pointer()
         .write(9);
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 9)
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
     .as_pointer()
     .write(7);
     assert!(
-        (((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), 0_usize)
+        (((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), (0_usize))
             .bind_lvalue())
         .as_pointer()
         .read())
@@ -150,7 +150,7 @@ fn main_0() -> i32 {
             (__tmp_1,) => {
                 ({
                     (*m.borrow_mut())
-                        .subscript_move(__tmp_1, || CxxVector::zero_init())
+                        .subscript_move((__tmp_1), || CxxVector::zero_init())
                         .bind_lvalue()
                 })
             }
@@ -170,7 +170,7 @@ fn main_0() -> i32 {
                             (__tmp_3,) => {
                                 ({
                                     (*m.borrow_mut())
-                                        .subscript_move(__tmp_3, || CxxVector::zero_init())
+                                        .subscript_move((__tmp_3), || CxxVector::zero_init())
                                         .bind_lvalue()
                                 })
                             }
@@ -188,7 +188,7 @@ fn main_0() -> i32 {
     };
     let c: Ptr<CxxVector<i32>> = v.as_pointer();
     assert!(
-        (((CxxVector::at_const(((c).clone()).bind_lvalue_const(), 2_usize).bind_lvalue_const())
+        (((CxxVector::at_const(((c).clone()).bind_lvalue_const(), (2_usize)).bind_lvalue_const())
             .as_pointer()
             .read())
             == 3)

@@ -9,14 +9,14 @@ use std::rc::{Rc, Weak};
 pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
     let s = s.as_pointer();
     {
-        let __count: usize = 1_usize;
+        let __count: usize = (1_usize);
         let __c: i8 = ('r' as i8);
-        s.with_mut(|__v| {
+        (s).with_mut(|__v| {
             __v.pop();
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        (s).clone().bind_lvalue()
+        ((s).clone()).bind_lvalue()
     };
 }
 pub fn main() {
@@ -122,14 +122,14 @@ fn main_0() -> i32 {
                                             (*s.borrow_mut()).shrink_to_fit();
                                         }
                                         {
-                                            let __count: usize = count;
-                                            let __c: i8 = character;
-                                            s.as_pointer().with_mut(|__v| {
+                                            let __count: usize = (count);
+                                            let __c: i8 = (character);
+                                            (s.as_pointer()).with_mut(|__v| {
                                                 __v.pop();
                                                 __v.resize(__v.len() + __count, __c);
                                                 __v.push(0);
                                             });
-                                            s.as_pointer().bind_lvalue()
+                                            (s.as_pointer()).bind_lvalue()
                                         };
                                         assert!(
                                             ({
@@ -137,7 +137,7 @@ fn main_0() -> i32 {
                                                     == (length).wrapping_add(count))
                                             })
                                         );
-                                        let mut data: Ptr<i8> = s.decay();
+                                        let mut data: Ptr<i8> = (s.decay());
                                         {
                                             let mut i: usize = 0_usize;
                                             'loop_: while (i < (length).wrapping_add(count)) {
@@ -180,7 +180,7 @@ fn main_0() -> i32 {
         }
     }
     let unboxed: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -188,24 +188,24 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
-        let __count: usize = 2_usize;
+        let __count: usize = (2_usize);
         let __c: i8 = ('b' as i8);
-        unboxed.as_pointer().with_mut(|__v| {
+        (unboxed.as_pointer()).with_mut(|__v| {
             __v.pop();
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        unboxed.as_pointer().bind_lvalue()
+        (unboxed.as_pointer()).bind_lvalue()
     };
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"abb").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"abb")).with_c_str(|__s| {
                 (*unboxed.borrow())[..(*unboxed.borrow()).len().saturating_sub(1)] == *__s
             })
         })
     );
     let indirect: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"c").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -215,31 +215,31 @@ fn main_0() -> i32 {
     ({ append_to_reference_0(LvalueRef::bind(indirect.as_pointer())) });
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"cr").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {
                 (*indirect.borrow())[..(*indirect.borrow()).len().saturating_sub(1)] == *__s
             })
         })
     );
     let mut pointer: Ptr<Vec<i8>> = (indirect.as_pointer());
     {
-        let __count: usize = 0_usize;
+        let __count: usize = (0_usize);
         let __c: i8 = ('\0' as i8);
-        pointer.with_mut(|__v| {
+        (pointer).with_mut(|__v| {
             __v.pop();
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        (pointer).clone().bind_lvalue()
+        ((pointer).clone()).bind_lvalue()
     };
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"cr").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {
                 (*indirect.borrow())[..(*indirect.borrow()).len().saturating_sub(1)] == *__s
             })
         })
     );
     let chained: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -247,31 +247,31 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     match (({
-        let __count: usize = 3_usize;
+        let __count: usize = (3_usize);
         let __c: i8 = ('x' as i8);
-        chained.as_pointer().with_mut(|__v| {
+        (chained.as_pointer()).with_mut(|__v| {
             __v.pop();
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        chained.as_pointer().bind_lvalue()
+        (chained.as_pointer()).bind_lvalue()
     })
     .as_pointer(),)
     {
         (__tmp_0,) => {
-            let __count: usize = 2_usize;
+            let __count: usize = (2_usize);
             let __c: i8 = ('y' as i8);
-            __tmp_0.with_mut(|__v| {
+            (__tmp_0).with_mut(|__v| {
                 __v.pop();
                 __v.resize(__v.len() + __count, __c);
                 __v.push(0);
             });
-            (__tmp_0).clone().bind_lvalue()
+            ((__tmp_0).clone()).bind_lvalue()
         }
     };
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"axxxyy").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"axxxyy")).with_c_str(|__s| {
                 (*chained.borrow())[..(*chained.borrow()).len().saturating_sub(1)] == *__s
             })
         })

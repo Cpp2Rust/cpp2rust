@@ -19,7 +19,7 @@ fn main_0() -> i32 {
         ('d' as i8),
         ('\0' as i8),
     ])));
-    match buf.decay().with_c_bytes(|__bytes| {
+    match (buf.decay()).with_c_bytes(|__bytes| {
         ((libcc2rs::C_STDOUT
             .with(|__f| __f.as_pointer())
             .bind_lvalue())
@@ -45,7 +45,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        let mut __bytes = buf.decay().to_c_u8_bytes();
+        let mut __bytes = (buf.decay()).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
             true => 0,
@@ -53,7 +53,7 @@ fn main_0() -> i32 {
         }
     };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = buf.decay().to_c_bytes();
+        let mut __bytes = (buf.decay()).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -63,8 +63,8 @@ fn main_0() -> i32 {
     printf!(b"%zu\n", ((*s.borrow()).len() - 1));
     printf!(
         b"%zu %zu\n",
-        buf.decay().to_c_string_iterator().count(),
-        buf.decay().with_c_str(|__lookup| {
+        (buf.decay()).to_c_string_iterator().count(),
+        (buf.decay()).with_c_str(|__lookup| {
             (*s.borrow())
                 .iter()
                 .take((*s.borrow()).len().saturating_sub(1))
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     );
     let mut lit: Ptr<i8> = Ptr::<i8>::from_string_literal(b"xy\0zw");
     let t: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = lit.to_c_bytes();
+        let mut __bytes = (lit).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));

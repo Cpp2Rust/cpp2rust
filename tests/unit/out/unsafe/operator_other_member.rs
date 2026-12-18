@@ -100,16 +100,16 @@ unsafe fn main_0() -> i32 {
     assert!(((i) == (3)));
     assert!((((S::to_i32(LvalueRef::bind(&raw const s),)) + (1)) == (4)));
     if S::to_bool(LvalueRef::bind(&raw const s)) {
-        assert!(S::to_bool(LvalueRef::bind(&raw const s),));
+        assert!((S::to_bool(LvalueRef::bind(&raw const s),)));
     } else {
-        assert!(false);
+        assert!((false));
     }
     let mut z: S = S { v: 0 };
-    assert!(S::to_bool(LvalueRef::bind(&raw const s),));
-    assert!(!(S::to_bool(LvalueRef::bind(&raw const z),)));
+    assert!((S::to_bool(LvalueRef::bind(&raw const s),)));
+    assert!((!(S::to_bool(LvalueRef::bind(&raw const z),))));
     assert!(
-        (S::to_bool(LvalueRef::bind(&raw const s),))
-            && (!(S::to_bool(LvalueRef::bind(&raw const z),)))
+        ((S::to_bool(LvalueRef::bind(&raw const s),))
+            && (!(S::to_bool(LvalueRef::bind(&raw const z),))))
     );
     let mut st: Static = <Static>::default();
     assert!(((Static::operator_call(6, 7,)) == (42)));

@@ -175,13 +175,14 @@ unsafe fn main_0() -> i32 {
     object!(f, MoveOnly::constructor_1(8));
     CxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut f).bind_rvalue());
     assert!(
-        (((*((CxxVector::element((&mut vec_).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut MoveOnly))
             .v)
             == (7))
-            && (((*((CxxVector::element((&mut vec_).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
-                as *mut MoveOnly))
-                .v) == (8))
+            && (((*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue())
+                .as_ptr() as *mut MoveOnly))
+                .v)
+                == (8)))
     );
     assert!(((f.v) == (0)));
     let mut m: ConstMove = <ConstMove>::default();
@@ -217,17 +218,16 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        ((((*((CxxVector::element((&mut nv).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        (((((*((CxxVector::element((&mut nv).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut NoexceptMove))
             .v)
             == (4))
-            && (((*((CxxVector::element((&mut nv).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut nv).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut NoexceptMove))
                 .moves) == (1)))
-            && (((*((CxxVector::element((&mut nv).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut nv).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut NoexceptMove))
-                .copies)
-                == (0))
+                .copies) == (0)))
     );
     return 0;
 }

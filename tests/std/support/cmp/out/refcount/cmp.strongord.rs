@@ -28,9 +28,9 @@ pub fn test_0() {
             ((libcc2rs::strong_ordering_greater().bind_lvalue_const()).as_pointer())
         })
     );
-    assert!(libcc2rs::is_lt(({ (*l.upgrade().deref()) })));
-    assert!(libcc2rs::is_eq(({ (*e.upgrade().deref()) })));
-    assert!(libcc2rs::is_gt(({ (*g.upgrade().deref()) })));
+    assert!((libcc2rs::is_lt(({ (*l.upgrade().deref()) }))));
+    assert!((libcc2rs::is_eq(({ (*e.upgrade().deref()) }))));
+    assert!((libcc2rs::is_gt(({ (*g.upgrade().deref()) }))));
 }
 pub fn main() {
     __cpp2rust_init_globals();

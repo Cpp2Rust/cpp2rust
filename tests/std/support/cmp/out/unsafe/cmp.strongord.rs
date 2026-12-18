@@ -32,9 +32,9 @@ pub unsafe fn test_0() {
             .as_ptr() as *const libcc2rs::StrongOrdering))
             as *const libcc2rs::StrongOrdering))
     );
-    assert!(libcc2rs::is_lt((*l)));
-    assert!(libcc2rs::is_eq((*e)));
-    assert!(libcc2rs::is_gt((*g)));
+    assert!((libcc2rs::is_lt((*l))));
+    assert!((libcc2rs::is_eq((*e))));
+    assert!((libcc2rs::is_gt((*g))));
 }
 pub fn main() {
     unsafe {

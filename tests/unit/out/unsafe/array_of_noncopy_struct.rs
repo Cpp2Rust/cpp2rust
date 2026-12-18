@@ -46,8 +46,9 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(0) as usize].tag) == (7)));
     assert!(((CxxVector::size((&mut arr[(1) as usize].data).bind_lvalue_const())) == (1_usize)));
     assert!(
-        ((*((CxxVector::element((&mut arr[(1) as usize].data).bind_lvalue(), 0_usize).bind_lvalue())
-            .as_ptr() as *mut i32))
+        ((*((CxxVector::element((&mut arr[(1) as usize].data).bind_lvalue(), (0_usize))
+            .bind_lvalue())
+        .as_ptr() as *mut i32))
             == (42))
     );
     assert!(((arr[(2) as usize].tag) == (0)));

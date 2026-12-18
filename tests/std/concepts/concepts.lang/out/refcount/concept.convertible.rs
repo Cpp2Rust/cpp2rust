@@ -119,7 +119,7 @@ pub fn test_1() {
             temporary!(__tmp_1: Value<(Value<i32>, Value<p1_convertible_to_Ratio>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_1 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(3)),
+                    Rc::new(RefCell::new((3))),
                     Rc::new(RefCell::new(
                         (p1_convertible_to_Ratio {
                             numerator: 10,
@@ -155,19 +155,19 @@ pub fn test_1() {
         }
     );
     assert!(
-        (({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
+        ((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .with(|__s| __s.value)
             == 3)
             && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 2)
+                == 2))
     );
 }
 pub fn test_2() {
     let source: Value<(Value<i32>, Value<i16>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(1)),
+        Rc::new(RefCell::new((1))),
         Rc::new(RefCell::new((2 as i16))),
     )));
     object!(converted, ((Value<i64>, Value<i32>)), |converted| {
@@ -189,21 +189,21 @@ pub fn test_2() {
         };
     });
     assert!(
-        ((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
+        (((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .read())
             == 1_i64)
             && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 2)
+                == 2))
     );
     object!(flags, ((Value<bool>, Value<f64>)), |flags| {
         temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_3 = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(3)),
-                Rc::new(RefCell::new(4))
+                Rc::new(RefCell::new((3))),
+                Rc::new(RefCell::new((4)))
             )))
         ),)
         {
@@ -228,13 +228,13 @@ pub fn test_2() {
         }
     });
     assert!(
-        (({ (*flags.borrow()).0.as_pointer().bind_lvalue_const() })
+        ((({ (*flags.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .read())
             && ((({ (*flags.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 4_f64)
+                == 4_f64))
     );
 }
 pub fn main() {

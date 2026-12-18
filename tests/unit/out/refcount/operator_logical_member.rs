@@ -58,7 +58,7 @@ fn main_0() -> i32 {
     let t: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let f: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
     assert!(({ S::operator_not(LvalueRef::bind(f.as_pointer()),) }));
-    assert!(!({ S::operator_not(LvalueRef::bind(t.as_pointer()),) }));
+    assert!((!({ S::operator_not(LvalueRef::bind(t.as_pointer()),) })));
     assert!(
         ({
             S::operator_and(
@@ -68,12 +68,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             S::operator_and(
                 LvalueRef::bind(t.as_pointer()),
                 LvalueRef::bind(f.as_pointer()),
             )
-        })
+        }))
     );
     assert!(
         ({
@@ -84,12 +84,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             S::operator_or(
                 LvalueRef::bind(f.as_pointer()),
                 LvalueRef::bind(f.as_pointer()),
             )
-        })
+        }))
     );
     return 0;
 }

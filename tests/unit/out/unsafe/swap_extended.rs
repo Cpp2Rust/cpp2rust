@@ -104,7 +104,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_j = std::mem::DropGuard::new(&raw mut j, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut k: *mut i32 = j
+    let mut k: *mut i32 = (j)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!(
@@ -116,7 +116,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_l = std::mem::DropGuard::new(&raw mut l, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut m: *mut i32 = l
+    let mut m: *mut i32 = (l)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!(

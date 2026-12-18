@@ -65,10 +65,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const S = &t;
             operator_not_0(LvalueRef::bind(_a))
-        })
+        }))
     );
     assert!(
         ({
@@ -78,10 +78,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const S = &t;
             operator_and_1(LvalueRef::bind(_a), LvalueRef::bind(&f))
-        })
+        }))
     );
     assert!(
         ({
@@ -90,11 +90,11 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const S = &f;
             let _b: *const S = &f;
             operator_or_2(LvalueRef::bind(_a), LvalueRef::bind(_b))
-        })
+        }))
     );
     return 0;
 }

@@ -10,7 +10,7 @@ pub fn test_0() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3
         ))))
         .as_pointer())
@@ -23,7 +23,7 @@ pub fn test_0() {
     });
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()))
     );
     assert!(
@@ -37,7 +37,7 @@ pub fn test_1() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
         (src.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3
         ))))
         .as_pointer())
@@ -54,7 +54,7 @@ pub fn test_1() {
     );
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()))
     );
     PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue());
@@ -69,7 +69,7 @@ pub fn test_2() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
             2
         ))))
         .as_pointer())
@@ -78,7 +78,7 @@ pub fn test_2() {
     object!(b, (CxxVector<i32>), |b| Constructor::constructor(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([3,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([3,])))).decay()),
             1
         ))))
         .as_pointer())
@@ -94,19 +94,19 @@ pub fn test_2() {
     );
     assert!(
         (((Indirection::indirection((it_a.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            == ((CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()))
     );
     assert!(
         (((Indirection::indirection((it_b.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            == ((CxxVector::element((a.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()))
     );
     (Indirection::indirection((it_a.as_pointer()).bind_lvalue_const()))
         .as_pointer()
         .write(10);
     assert!(
-        (((CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 10)

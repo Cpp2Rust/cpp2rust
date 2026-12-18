@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
             .as_ptr() as *mut Chain)
         ))
     );
-    assert!(((b.v) == (8)) && ((b0.v) == (0)));
+    assert!((((b.v) == (8)) && ((b0.v) == (0))));
     object!(c, (Chain), |c| {
         temporary!(__tmp_0: Chain = ZeroInitialization::zero_init());
         Chain::take(
@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&raw const c),
         d,
     ));
-    assert!(((d.v) == (111)) && ((c.v) == (11)));
+    assert!((((d.v) == (111)) && ((c.v) == (11))));
     object!(g, Chain::constructor_1(20));
     {
         temporary!(__tmp_1: Chain = ZeroInitialization::zero_init());
@@ -122,7 +122,7 @@ unsafe fn main_0() -> i32 {
     };
     object!(e, Chain::constructor_1(30));
     object!(f, (Chain), |f| Chain::take(RvalueRef::bind(&raw mut e), f,));
-    assert!(((f.v) == (31)) && ((e.v) == (0)));
+    assert!((((f.v) == (31)) && ((e.v) == (0))));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

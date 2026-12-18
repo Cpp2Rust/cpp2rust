@@ -36,8 +36,8 @@ pub fn matalloc_0(
                         (__tmp_0, __tmp_1) => {
                             let __value =
                                 __tmp_1.with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-                            __tmp_0.write(__value);
-                            (__tmp_0).clone().bind_lvalue()
+                            (__tmp_0).write(__value);
+                            ((__tmp_0).clone()).bind_lvalue()
                         }
                     }
                 };
@@ -194,12 +194,12 @@ fn main_0() -> i32 {
     );
     assert!(
         ((({
-            (*({ (*m3.borrow()).decay().offset(0_usize).bind_lvalue() })
+            (*({ (*m3.borrow()).decay().offset((0_usize)).bind_lvalue() })
                 .as_pointer()
                 .upgrade()
                 .deref())
             .decay()
-            .offset(0_usize)
+            .offset((0_usize))
             .bind_lvalue()
         })
         .as_pointer()

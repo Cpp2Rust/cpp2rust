@@ -104,28 +104,32 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
-            Rc::new(RefCell::new({
-                let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Elem::constructor_3(
-                    __v.as_pointer(),
-                    RvalueRef::bind(temporary!(
-                        __tmp_0,
-                        Elem::constructor_1(__tmp_0.as_pointer(), 7)
-                    )),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })),
-            Rc::new(RefCell::new({
-                let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Elem::constructor_3(
-                    __v.as_pointer(),
-                    RvalueRef::bind(temporary!(
-                        __tmp_1,
-                        Elem::constructor_1(__tmp_1.as_pointer(), 8)
-                    )),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })),
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Elem::constructor_3(
+                        __v.as_pointer(),
+                        RvalueRef::bind(temporary!(
+                            __tmp_0,
+                            Elem::constructor_1(__tmp_0.as_pointer(), 7)
+                        )),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }),
+            )),
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Elem::constructor_3(
+                        __v.as_pointer(),
+                        RvalueRef::bind(temporary!(
+                            __tmp_1,
+                            Elem::constructor_1(__tmp_1.as_pointer(), 8)
+                        )),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }),
+            )),
         )
     }));
     before_copies = copies_0.with(|rc| *rc.borrow());

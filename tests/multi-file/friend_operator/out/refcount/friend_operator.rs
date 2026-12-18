@@ -41,12 +41,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_0(
                 LvalueRef::bind(s1.as_pointer()),
                 LvalueRef::bind(s3.as_pointer()),
             )
-        })
+        }))
     );
     assert!(
         ({
@@ -57,12 +57,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_lt_2(
                 LvalueRef::bind(s3.as_pointer()),
                 LvalueRef::bind(s1.as_pointer()),
             )
-        })
+        }))
     );
     assert!(
         (({

@@ -172,7 +172,7 @@ unsafe fn main_0() -> i32 {
                         (&mut m1).bind_lvalue(),
                         (temporary!(
                             __tmp_0,
-                            Constructor::constructor((&raw mut __tmp_0), (10_usize,))
+                            Constructor::constructor((&raw mut __tmp_0), ((10_usize),))
                         ))
                         .bind_rvalue(),
                     )
@@ -330,22 +330,24 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                (*((map1.subscript(&i, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = i;
+                (*(((map1).subscript(&(i), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = i;
             }
             i.prefix_inc();
         }
     }
     object!(map2, (Map<i32, (i32, i32)>), |map2| {
-        CopyConstructible::copy_constructor((map2), (&raw const *&mut map1).bind_lvalue_const())
+        CopyConstructible::copy_constructor((map2), (&raw const *(&mut map1)).bind_lvalue_const())
     });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
                 assert!(
-                    ((*((map2.subscript(&i, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) == (i))
+                    ((*(((map2).subscript(&(i), || 0_i32).bind_lvalue()).as_ptr() as *mut i32))
+                        == (i))
                 );
-                (*((map2.subscript(&i, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)).prefix_inc();
+                (*(((map2).subscript(&(i), || 0_i32).bind_lvalue()).as_ptr() as *mut i32))
+                    .prefix_inc();
             }
             i.prefix_inc();
         }
@@ -355,17 +357,18 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 assert!(
-                    ((*((map1.subscript(&i, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) == (i))
+                    ((*(((map1).subscript(&(i), || 0_i32).bind_lvalue()).as_ptr() as *mut i32))
+                        == (i))
                 );
                 assert!(
-                    ((*((map2.subscript(&i, || 0_i32).bind_lvalue()).as_ptr() as *mut i32))
+                    ((*(((map2).subscript(&(i), || 0_i32).bind_lvalue()).as_ptr() as *mut i32))
                         == ((i) + (1)))
                 );
             }
             i.prefix_inc();
         }
     }
-    let mut pair1: (i32, i32) = (1, 2);
+    let mut pair1: (i32, i32) = ((1), (2));
     object!(pair2, ((i32, i32)), |pair2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair2)).0,
@@ -407,12 +410,12 @@ unsafe fn main_0() -> i32 {
             == (2))
     );
     let mut pair3: (CxxVector<i32>, i32) = (
-        {
+        ({
             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
-            Constructor::constructor((&raw mut __v), (0_usize,));
+            Constructor::constructor((&raw mut __v), ((0_usize),));
             __v
-        },
-        0,
+        }),
+        (0),
     );
     let _dtor_pair3 = std::mem::DropGuard::new(&raw mut pair3, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
@@ -470,7 +473,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_s1 = std::mem::DropGuard::new(&raw mut s1, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut s2: Vec<libc::c_char> = s1.clone();
+    let mut s2: Vec<libc::c_char> = (s1).clone();
     let _dtor_s2 = std::mem::DropGuard::new(&raw mut s2, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });

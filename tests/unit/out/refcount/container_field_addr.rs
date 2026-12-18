@@ -45,15 +45,16 @@ pub fn run_1(mut h: Ptr<S>) {
         .bind_rvalue(),
     );
     assert!(
-        ((CxxVector::size((field_ptr!(h, v)).bind_lvalue_const()) == 2_usize)
-            && (((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), 0_usize).bind_lvalue())
-                .as_pointer()
-                .read())
+        (((CxxVector::size((field_ptr!(h, v)).bind_lvalue_const()) == 2_usize)
+            && (((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), (0_usize))
+                .bind_lvalue())
+            .as_pointer()
+            .read())
                 == 7))
-            && (((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), 1_usize).bind_lvalue())
+            && (((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .read())
-                == 1)
+                == 1))
     );
     assert!((h.with(|__s| __s.tag) == 7));
 }

@@ -40,10 +40,10 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
         let mut __tmp_0 = { (a.as_pointer()) };
-        if __tmp_0.is_null() {
+        if (__tmp_0).is_null() {
             Ptr::null()
         } else {
-            __tmp_0.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+            (__tmp_0).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                 match __a.clone().map(|__r| __r.downcast::<RefCell<Point>>()) {
                     Some(Ok(__v)) => __v.as_pointer(),
                     _ => Ptr::null(),
@@ -51,16 +51,16 @@ fn main_0() -> i32 {
             })
         }
     };
-    assert!(!((p).is_null()));
+    assert!((!((p).is_null())));
     assert!((p.with(|__s| __s.x) == 3));
     assert!((p.with(|__s| __s.y) == 4));
     assert!(
-        ({
+        (({
             let mut __tmp_1 = { (a.as_pointer()) };
-            if __tmp_1.is_null() {
+            if (__tmp_1).is_null() {
                 Ptr::null()
             } else {
-                __tmp_1.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_1).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -68,7 +68,7 @@ fn main_0() -> i32 {
                 })
             }
         })
-        .is_null()
+        .is_null())
     );
     let q: Ptr<Point> = ({
         let mut __tmp_2 = {
@@ -88,10 +88,10 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_3 = { (a.as_pointer()) };
-            if __tmp_3.is_null() {
+            if (__tmp_3).is_null() {
                 Ptr::null()
             } else {
-                __tmp_3.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_3).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<Point>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -110,10 +110,10 @@ fn main_0() -> i32 {
     assert!(
         (({
             let mut __tmp_4 = { (b.as_pointer()) };
-            if __tmp_4.is_null() {
+            if (__tmp_4).is_null() {
                 Ptr::null()
             } else {
-                __tmp_4.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_4).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -127,12 +127,12 @@ fn main_0() -> i32 {
     (*b.borrow_mut()) = None;
     assert!(({ !((*b.borrow()).is_some()) }));
     assert!(
-        ({
+        (({
             let mut __tmp_5 = { (b.as_pointer()) };
-            if __tmp_5.is_null() {
+            if (__tmp_5).is_null() {
                 Ptr::null()
             } else {
-                __tmp_5.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_5).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -140,21 +140,21 @@ fn main_0() -> i32 {
                 })
             }
         })
-        .is_null()
+        .is_null())
     );
     let mut n: Ptr<Option<Rc<dyn std::any::Any>>> = Ptr::<Option<Rc<dyn std::any::Any>>>::null();
     assert!(
-        (if n.is_null() {
+        ((if (n).is_null() {
             Ptr::null()
         } else {
-            n.with(|__a: &Option<Rc<dyn std::any::Any>>| {
+            (n).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                 match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                     Some(Ok(__v)) => __v.as_pointer(),
                     _ => Ptr::null(),
                 }
             })
         })
-        .is_null()
+        .is_null())
     );
     return 0;
 }

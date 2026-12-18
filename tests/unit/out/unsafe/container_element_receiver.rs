@@ -60,7 +60,7 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
         }
     }
     return ((total)
-        + (*((CxxVector::at_const((v).bind_lvalue_const(), 0_usize).bind_lvalue_const()).as_ptr()
+        + (*((CxxVector::at_const((v).bind_lvalue_const(), (0_usize)).bind_lvalue_const()).as_ptr()
             as *const i32)));
 }
 pub fn main() {
@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::data((h.ref_).bind_lvalue())) == (1)));
     (*((CxxVector::front((h.ref_).bind_lvalue()).bind_lvalue()).as_ptr() as *mut i32)) = 9;
     assert!(
-        ((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut i32))
             == (9))
     );
@@ -109,7 +109,7 @@ unsafe fn main_0() -> i32 {
     .bind_lvalue())
     .as_ptr() as *mut i32)) = 7;
     assert!(
-        ((*((CxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((*((CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut i32))
             == (7))
     );
@@ -118,7 +118,8 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     CxxVector::push_back_rvalue(
-        ((m.subscript_move(&mut (1), || ZeroInitialization::zero_init())
+        (((m)
+            .subscript_move((&mut (1)), || ZeroInitialization::zero_init())
             .bind_lvalue())
         .as_ptr() as *mut CxxVector<i32>)
             .bind_lvalue(),
@@ -131,7 +132,8 @@ unsafe fn main_0() -> i32 {
                 (temporary!(
                     __tmp_1,
                     (&raw mut __tmp_1).write(CxxVector::begin(
-                        ((m.subscript_move(&mut (1), || ZeroInitialization::zero_init())
+                        (((m)
+                            .subscript_move((&mut (1)), || ZeroInitialization::zero_init())
                             .bind_lvalue())
                         .as_ptr() as *mut CxxVector<i32>)
                             .bind_lvalue()
@@ -145,7 +147,7 @@ unsafe fn main_0() -> i32 {
     };
     let c: *const CxxVector<i32> = &v;
     assert!(
-        ((*((CxxVector::at_const((c).bind_lvalue_const(), 2_usize).bind_lvalue_const()).as_ptr()
+        ((*((CxxVector::at_const((c).bind_lvalue_const(), (2_usize)).bind_lvalue_const()).as_ptr()
             as *const i32))
             == (3))
     );

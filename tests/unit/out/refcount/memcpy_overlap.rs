@@ -16,8 +16,8 @@ fn main_0() -> i32 {
     ])));
     {
         let mut __tmp_0 = { (buf.decay().offset((2) as isize)).to_any() };
-        __tmp_0.memcpy(&(buf.decay()).to_any(), 4_usize);
-        (__tmp_0).clone()
+        (__tmp_0).memcpy(&((buf.decay()).to_any()), (4_usize));
+        ((__tmp_0).clone())
     };
     assert!(({ (((*buf.borrow())[(0) as usize] as i32) == 1) }));
     assert!(({ (((*buf.borrow())[(1) as usize] as i32) == 2) }));

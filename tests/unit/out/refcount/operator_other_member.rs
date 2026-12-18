@@ -121,14 +121,14 @@ fn main_0() -> i32 {
     if ({ S::to_bool(LvalueRef::bind(s.as_pointer())) }) {
         assert!(({ S::to_bool(LvalueRef::bind(s.as_pointer()),) }));
     } else {
-        assert!(false);
+        assert!((false));
     }
     let z: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
     assert!(({ S::to_bool(LvalueRef::bind(s.as_pointer()),) }));
-    assert!(!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) }));
+    assert!((!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) })));
     assert!(
-        ({ S::to_bool(LvalueRef::bind(s.as_pointer()),) })
-            && (!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) }))
+        (({ S::to_bool(LvalueRef::bind(s.as_pointer()),) })
+            && (!({ S::to_bool(LvalueRef::bind(z.as_pointer()),) })))
     );
     let st: Value<Static> = Rc::new(RefCell::new(<Static>::default()));
     assert!((({ Static::operator_call(6, 7,) }) == 42));

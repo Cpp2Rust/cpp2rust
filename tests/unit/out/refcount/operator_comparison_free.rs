@@ -178,7 +178,7 @@ fn main_0() -> i32 {
     assert!(({ operator_ne_9(x, y,) }));
     assert!(({ operator_lt_10(x, y,) }));
     assert!(({ operator_gt_11(y, x,) }));
-    assert!(!({ operator_lt_10(y, x,) }));
+    assert!((!({ operator_lt_10(y, x,) })));
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
@@ -231,12 +231,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_lt_2(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
-        })
+        }))
     );
     assert!(({ operator_lt_6(LvalueRef::bind(a.as_pointer()), 5,) }));
     assert!(({ operator_lt_7(0, LvalueRef::bind(a.as_pointer()),) }));

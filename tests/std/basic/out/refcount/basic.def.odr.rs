@@ -558,8 +558,8 @@ pub fn test_26() {
     ({ LifetimeTracked::reset() });
     assert!((4usize == 4usize));
     assert!((::std::mem::size_of::<i32>() == ::std::mem::size_of::<i32>()));
-    assert!(!(false));
-    assert!(!(false));
+    assert!((!(false)));
+    assert!((!(false)));
     let mut n: i32 = 3;
     assert!((n == 3));
     assert!((noisy_calls_24.with(|rc| *rc.borrow()) == 0));
@@ -590,7 +590,7 @@ pub fn test_28() {
         p9_destructor_not_potentially_invoked_HasUndefinedDestructor::constructor_1(__p.clone());
         __p
     };
-    assert!(!((p).is_null()));
+    assert!((!((p).is_null())));
     assert!((t_ctors_27.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
@@ -775,7 +775,7 @@ pub fn test_51() {
         })
     );
     let mut pp: Ptr<Ptr<p13_pointer_to_incomplete_class_X>> = (x1_48.with(|v| v.as_pointer()));
-    assert!((pp.read()).is_null());
+    assert!(((pp.read()).is_null()));
 }
 pub fn main() {
     __cpp2rust_init_globals();

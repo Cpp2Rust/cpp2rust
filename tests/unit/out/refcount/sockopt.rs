@@ -12,19 +12,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut s: i32 = {
-        let __family = match libc::AF_INET {
+        let __family = match (libc::AF_INET) {
             ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
             ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
             ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
             __d => panic!("socket: unsupported domain {__d}"),
         };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate(libc::SOCK_STREAM);
-        let __ty = match libc::SOCK_STREAM & !nix::sys::socket::SockFlag::all().bits() {
+        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_STREAM));
+        let __ty = match (libc::SOCK_STREAM) & !nix::sys::socket::SockFlag::all().bits() {
             ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
             ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
             __t => panic!("socket: unsupported type {__t}"),
         };
-        let __proto = match 0 {
+        let __proto = match (0) {
             0 => None,
             ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
             ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
@@ -42,18 +42,18 @@ fn main_0() -> i32 {
     let on: Value<i32> = Rc::new(RefCell::new(1));
     assert!(
         (libcc2rs::c_setsockopt(
-            s,
-            libc::SOL_SOCKET,
-            libc::SO_KEEPALIVE,
-            (on.as_pointer()).to_any()
+            (s),
+            (libc::SOL_SOCKET),
+            (libc::SO_KEEPALIVE),
+            ((on.as_pointer()).to_any())
         ) == 0)
     );
     assert!(
         (libcc2rs::c_setsockopt(
-            s,
-            libc::IPPROTO_TCP,
-            libc::TCP_NODELAY,
-            (on.as_pointer()).to_any()
+            (s),
+            (libc::IPPROTO_TCP),
+            (libc::TCP_NODELAY),
+            ((on.as_pointer()).to_any())
         ) == 0)
     );
     let err: Value<i32> = Rc::new(RefCell::new(-1_i32));
@@ -64,14 +64,14 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_0 = { (err.as_pointer()).to_any() };
             let mut __tmp_1 = { (len.as_pointer()) };
-            match (libc::SOL_SOCKET, libc::SO_ERROR) {
+            match ((libc::SOL_SOCKET), (libc::SO_ERROR)) {
                 (::libc::SOL_SOCKET, ::libc::SO_ERROR) => {
-                    match FdRegistry::with_fd(s, |__fd| {
+                    match FdRegistry::with_fd((s), |__fd| {
                         nix::sys::socket::getsockopt(&__fd, nix::sys::socket::sockopt::SocketError)
                     }) {
                         Ok(__err) => {
-                            __tmp_0.reinterpret_cast::<i32>().write(__err);
-                            __tmp_1.write(::std::mem::size_of::<i32>() as u32);
+                            (__tmp_0).reinterpret_cast::<i32>().write(__err);
+                            (__tmp_1).write(::std::mem::size_of::<i32>() as u32);
                             0
                         }
                         Err(__e) => {
@@ -88,7 +88,7 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(({ ((*err.borrow()) == 0) }));
-    assert!((FdRegistry::close(s) == 0));
+    assert!((FdRegistry::close((s)) == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

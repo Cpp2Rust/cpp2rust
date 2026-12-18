@@ -11,7 +11,7 @@ pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
     __return.write({
         let mut r = ({ (*v.upgrade().deref()).clone() });
         r.pop();
-        Ptr::<i8>::from_string_literal(b" str").with_c_str(|__s| r.extend_from_slice(__s));
+        (Ptr::<i8>::from_string_literal(b" str")).with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
         r
     });
@@ -23,22 +23,22 @@ pub fn fn2_1(v: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Const<Vec<i8>>> {
 }
 pub fn log_to_2(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args_2: Ptr<i8>, mut args_3: i32) {
     libcc2rs::fprintf(
-        (out).clone(),
-        (fmt).clone(),
+        ((out).clone()),
+        ((fmt).clone()),
         &Box::<[VaArg]>::from([((args_2).clone()).into(), (args_3).into()]),
     );
 }
 pub fn log_to_3(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args: i32) {
     libcc2rs::fprintf(
-        (out).clone(),
-        (fmt).clone(),
+        ((out).clone()),
+        ((fmt).clone()),
         &Box::<[VaArg]>::from([(args).into()]),
     );
 }
 pub fn log_fmt_4(mut fmt: Ptr<i8>, mut v: i32) {
     libcc2rs::fprintf(
         libcc2rs::c_stdout(),
-        (fmt).clone(),
+        ((fmt).clone()),
         &Box::<[VaArg]>::from([(v).into()]),
     );
 }
@@ -46,7 +46,8 @@ pub fn put_5(out: LvalueRef<CFile>, mut s: Ptr<i8>) {
     let out = out.as_pointer();
     {
         let mut __tmp_0 = { (out).clone() };
-        match s.with_c_bytes(|__bytes| __tmp_0.with_mut(|__f| __f.write(__bytes)) == __bytes.len())
+        match (s)
+            .with_c_bytes(|__bytes| (__tmp_0).with_mut(|__f| __f.write(__bytes)) == __bytes.len())
         {
             true => 0,
             false => -1,
@@ -89,29 +90,29 @@ fn main_0() -> i32 {
     let mut in_: Ptr<CFile> = ((libcc2rs::C_STDIN.with(|__f| __f.as_pointer()).bind_lvalue())
         .as_pointer()
         .read());
-    assert!(!((in_).is_null()));
+    assert!((!((in_).is_null())));
     printf!(b"%s\n", Ptr::<i8>::from_string_literal(b"printf"));
     printf!(b"hello world");
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"a string").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"a string")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
     let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    printf!(b"%s\n", s.decay());
+    printf!(b"%s\n", (s.decay()));
     {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%s\n",
-            temporary!(
+            (temporary!(
                 __tmp_1,
                 ({
                     temporary!(
                         __tmp_2 = Rc::new(RefCell::new({
-                            let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
+                            let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
                         }))
@@ -122,14 +123,14 @@ fn main_0() -> i32 {
                     )
                 })
             )
-            .decay()
+            .decay())
         )
     };
     printf!(
         b"%s\n",
-        ({ fn2_1(LvalueRef::bind(s.as_pointer()),) })
+        (({ fn2_1(LvalueRef::bind(s.as_pointer()),) })
             .as_pointer()
-            .decay()
+            .decay())
     );
     ({
         log_to_2(

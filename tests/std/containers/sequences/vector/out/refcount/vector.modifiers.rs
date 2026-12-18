@@ -70,32 +70,32 @@ pub fn test_0() {
         )
     };
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.value)
             == 1)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
                 == 2))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.copies)
-                == 0)
+                == 0))
     );
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.value)
             == 2)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
                 == 1))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.copies)
-                == 0)
+                == 0))
     );
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
@@ -165,32 +165,32 @@ pub fn test_1() {
         )
     };
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.value)
             == 1)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
                 == 1))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.copies)
-                == 1)
+                == 1))
     );
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.value)
             == 2)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
                 == 1))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.copies)
-                == 0)
+                == 0))
     );
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
@@ -252,24 +252,24 @@ pub fn test_2() {
         )
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.value)
             == 1)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
-                == 2)
+                == 2))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.value)
             == 2)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
-                == 1)
+                == 1))
     );
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
@@ -309,7 +309,7 @@ pub fn test_3() {
     object!(
         inner,
         (CxxVector<p2_push_back_vector_of_vectors_Element>),
-        |inner| Constructor::constructor((inner.clone()), (1_usize,))
+        |inner| Constructor::constructor((inner.clone()), ((1_usize),))
     );
     object!(
         v,
@@ -326,10 +326,10 @@ pub fn test_3() {
     );
     assert!(
         ((CxxVector::element(
-            ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer())
             .bind_lvalue(),
-            0_usize
+            (0_usize)
         )
         .bind_lvalue())
         .as_pointer()
@@ -338,10 +338,10 @@ pub fn test_3() {
     );
     assert!(
         ((CxxVector::element(
-            ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer())
             .bind_lvalue(),
-            0_usize
+            (0_usize)
         )
         .bind_lvalue())
         .as_pointer()
@@ -402,7 +402,7 @@ pub fn test_6() {
     object!(v, (CxxVector<p5_erase_range_counts_Element>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 5_usize);
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), (5_usize));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 5) {
@@ -441,7 +441,7 @@ pub fn test_6() {
                     Constructor::constructor(
                         (__tmp_7.as_pointer()),
                         ((temporary!(__tmp_8, {
-                            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+                            let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                             Addition::addition(
                                 (__tmp_8.as_pointer()),
                                 (temporary!(
@@ -462,7 +462,7 @@ pub fn test_6() {
                     Constructor::constructor(
                         (__tmp_10.as_pointer()),
                         ((temporary!(__tmp_11, {
-                            let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
+                            let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
                             Addition::addition(
                                 (__tmp_11.as_pointer()),
                                 (temporary!(
@@ -484,19 +484,19 @@ pub fn test_6() {
     assert!((destructions_4.with(|rc| *rc.borrow()) == 2));
     assert!((assignments_5.with(|rc| *rc.borrow()) == 2));
     assert!(
-        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        ((((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.value)
                 == 0))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.value)
                 == 3))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.value)
-                == 4)
+                == 4))
     );
 }
 pub fn main() {

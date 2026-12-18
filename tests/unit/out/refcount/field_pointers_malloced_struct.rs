@@ -29,8 +29,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: Ptr<S> = libcc2rs::c_calloc(1_usize, 12usize).reinterpret_cast::<S>();
-    assert!(!((s).is_null()));
+    let mut s: Ptr<S> = libcc2rs::c_calloc((1_usize), (12usize)).reinterpret_cast::<S>();
+    assert!((!((s).is_null())));
     field!(s, b).write(1);
     let __rhs = ({ bump_0((s).clone()) });
     field!(s, a).write(__rhs);
@@ -44,20 +44,20 @@ fn main_0() -> i32 {
     {
         field!(s, a).write(5);
     }
-    assert!((s.with(|__s| __s.a) == 5) && (s.with(|__s| __s.c) == 1));
+    assert!(((s.with(|__s| __s.a) == 5) && (s.with(|__s| __s.c) == 1)));
     if ({ s.with(|__s| __s.a) } < { s.with(|__s| __s.b) })
         && (field!(s, c).with_mut(|__v| __v.postfix_inc()) == 0)
     {
         field!(s, a).write(6);
     }
-    assert!((s.with(|__s| __s.a) == 5) && (s.with(|__s| __s.c) == 1));
+    assert!(((s.with(|__s| __s.a) == 5) && (s.with(|__s| __s.c) == 1)));
     let mut x: i32 = ({ s.with(|__s| __s.a) } + {
         ({
             field!(s, b).write(3);
             s.with(|__s| __s.b)
         })
     });
-    assert!((x == 8) && (s.with(|__s| __s.b) == 3));
+    assert!(((x == 8) && (s.with(|__s| __s.b) == 3)));
     let mut y: i32 = 0;
     field!(s, c).write(
         ({
@@ -65,15 +65,16 @@ fn main_0() -> i32 {
             y
         }),
     );
-    assert!((s.with(|__s| __s.c) == 99) && (y == 99));
+    assert!(((s.with(|__s| __s.c) == 99) && (y == 99)));
     let __rhs = ({ bump_0((s).clone()) });
     {
         field!(s, a).with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        ((s.with(|__s| __s.a) == 18) && (s.with(|__s| __s.b) == 13)) && (s.with(|__s| __s.c) == 99)
+        (((s.with(|__s| __s.a) == 18) && (s.with(|__s| __s.b) == 13))
+            && (s.with(|__s| __s.c) == 99))
     );
-    libcc2rs::c_free((s).to_any());
+    libcc2rs::c_free(((s).to_any()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

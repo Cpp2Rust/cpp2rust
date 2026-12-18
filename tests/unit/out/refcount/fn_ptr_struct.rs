@@ -96,7 +96,7 @@ fn main_0() -> i32 {
         tag: 2,
         cb: FnPtr::<fn(i32) -> i32>::new(negate_1),
     };
-    assert!(!((h1.cb).is_null()));
+    assert!((!((h1.cb).is_null())));
     assert!((({ h1.cb.call(5,) }) == 10));
     assert!((({ h2.cb.call(7,) }) == -7_i32));
     h1.cb = FnPtr::<fn(i32) -> i32>::new(negate_1);

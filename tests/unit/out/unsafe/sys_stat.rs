@@ -10,38 +10,38 @@ use std::rc::Rc;
 pub unsafe fn test_stat_0() {
     let mut path: *const libc::c_char =
         (c"cpp2rust_stat_test.tmp".as_ptr().cast_mut()).cast_const();
-    let mut fp: *mut ::libc::FILE = libc::fopen(path, (c"wb".as_ptr().cast_mut()).cast_const());
+    let mut fp: *mut ::libc::FILE = libc::fopen((path), ((c"wb".as_ptr().cast_mut()).cast_const()));
     assert!((!((fp).is_null())));
-    libc::fputs((c"hello".as_ptr().cast_mut()).cast_const(), fp);
-    assert!(((libc::fclose(fp)) == (0)));
+    libc::fputs(((c"hello".as_ptr().cast_mut()).cast_const()), (fp));
+    assert!(((libc::fclose((fp))) == (0)));
     let mut st: ::libc::stat = std::mem::zeroed();
-    assert!(((libc::stat(path, (&mut st as *mut ::libc::stat))) == (0)));
+    assert!(((libc::stat((path), (&mut st as *mut ::libc::stat))) == (0)));
     assert!(((st.st_size) == (5 as ::libc::off_t)));
     assert!(
         ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             > (0 as ::libc::time_t))
     );
-    libc::unlink(path);
+    libc::unlink((path));
 }
 pub unsafe fn test_fstat_1() {
     let mut path: *const libc::c_char =
         (c"cpp2rust_fstat_test.tmp".as_ptr().cast_mut()).cast_const();
-    let mut fp: *mut ::libc::FILE = libc::fopen(path, (c"wb".as_ptr().cast_mut()).cast_const());
+    let mut fp: *mut ::libc::FILE = libc::fopen((path), ((c"wb".as_ptr().cast_mut()).cast_const()));
     assert!((!((fp).is_null())));
-    libc::fputs((c"hello world".as_ptr().cast_mut()).cast_const(), fp);
-    libc::fflush(fp);
-    let mut fd: i32 = libc::fileno(fp);
+    libc::fputs(((c"hello world".as_ptr().cast_mut()).cast_const()), (fp));
+    libc::fflush((fp));
+    let mut fd: i32 = libc::fileno((fp));
     let mut st: ::libc::stat = std::mem::zeroed();
-    assert!(((libc::fstat(fd, (&mut st as *mut ::libc::stat))) == (0)));
+    assert!(((libc::fstat((fd), (&mut st as *mut ::libc::stat))) == (0)));
     assert!(((st.st_size) == (11 as ::libc::off_t)));
     assert!(
         ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             > (0 as ::libc::time_t))
     );
-    assert!(((libc::fclose(fp)) == (0)));
-    libc::unlink(path);
+    assert!(((libc::fclose((fp))) == (0)));
+    libc::unlink((path));
 }
 pub unsafe fn test_st_mtime_access_2() {
     let mut st: ::libc::stat = std::mem::zeroed();

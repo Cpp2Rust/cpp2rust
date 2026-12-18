@@ -82,7 +82,7 @@ fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
-        (((({ foo_0(LvalueRef::bind(x.as_pointer()),) })
+        ((((({ foo_0(LvalueRef::bind(x.as_pointer()),) })
             .as_pointer()
             .read())
             == 3)
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
             && ((({ StructWithCtor::x2(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
                 .as_pointer()
                 .read())
-                == 1)
+                == 1))
     );
     object!(p, Ptr_::constructor_1());
     assert!(({ (*p.borrow()).v1.v } == 11));

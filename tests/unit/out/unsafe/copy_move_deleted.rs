@@ -126,17 +126,17 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
     object!(b, NoCopy::constructor_3(RvalueRef::bind(&mut a)));
-    assert!(((b.v) == (1)) && ((a.v) == (0)));
+    assert!((((b.v) == (1)) && ((a.v) == (0))));
     assign!(a = RvalueRef(b));
-    assert!(((a.v) == (1)) && ((b.v) == (0)));
+    assert!((((a.v) == (1)) && ((b.v) == (0))));
     bump_0((&mut a as *mut NoCopy));
     assert!(((a.v) == (2)));
     let mut p: PrivateCopy = <PrivateCopy>::default();
     p.v = 3;
     object!(q, PrivateCopy::constructor_3(RvalueRef::bind(&mut p)));
-    assert!(((q.v) == (3)) && ((p.v) == (0)));
+    assert!((((q.v) == (3)) && ((p.v) == (0))));
     assign!(p = RvalueRef(q));
-    assert!(((p.v) == (3)) && ((q.v) == (0)));
+    assert!((((p.v) == (3)) && ((q.v) == (0))));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;
     bump_ref_1(LvalueRef::bind(&mut im));
@@ -149,7 +149,7 @@ unsafe fn main_0() -> i32 {
     object!(d, (Container), |d| {
         <Container as MoveConstructible>::move_constructor(d, RvalueRef::bind(&mut c))
     });
-    assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
+    assert!(((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0))));
     object!(h, VecHolder::constructor_1());
     object!(h2, (VecHolder), |h2| {
         <VecHolder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&mut h))

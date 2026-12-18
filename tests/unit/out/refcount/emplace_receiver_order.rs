@@ -14,9 +14,10 @@ pub fn select_rows_0(
         __v.prefix_inc();
     });
     (CxxVector::element(
-        ((CxxVector::element(((rows).clone()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer())
-            .bind_lvalue(),
-        2_usize,
+        ((CxxVector::element(((rows).clone()).bind_lvalue(), (0_usize)).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        (2_usize),
     )
     .bind_lvalue())
     .as_pointer()
@@ -37,26 +38,26 @@ fn main_0() -> i32 {
                     Constructor::constructor(
                         (rows.clone()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            temporary!(__tmp_0, {
+                            (temporary!(__tmp_0, {
                                 Constructor::constructor(
                                     (__tmp_0.as_pointer().decay().offset(0)),
                                     (((Rc::new(RefCell::new(CxxInitializerList::new(
-                                        (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3]))))
-                                            .decay(),
+                                        ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3]))))
+                                            .decay()),
                                         3,
                                     ))))
                                     .as_pointer())
                                     .bind_parameter_object(),),
                                 );
                             })
-                            .decay(),
+                            .decay()),
                             1,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     )
                 });
-                CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
+                CxxVector::reserve((rows.as_pointer()).bind_lvalue(), (2_usize));
                 let calls: Value<i32> = Rc::new(RefCell::new(0));
                 if (bound != 0) {
                     let mut receiver: Ptr<CxxVector<CxxVector<i32>>> =
@@ -81,7 +82,7 @@ fn main_0() -> i32 {
                                             __tmp_1 = Rc::new(RefCell::new(CxxVector::data(
                                                 ((CxxVector::element(
                                                     (rows.as_pointer()).bind_lvalue(),
-                                                    0_usize
+                                                    (0_usize)
                                                 )
                                                 .bind_lvalue())
                                                 .as_pointer())
@@ -94,7 +95,7 @@ fn main_0() -> i32 {
                                                 CxxVector::data(
                                                     ((CxxVector::element(
                                                         (rows.as_pointer()).bind_lvalue(),
-                                                        0_usize
+                                                        (0_usize)
                                                     )
                                                     .bind_lvalue())
                                                     .as_pointer())
@@ -143,7 +144,7 @@ fn main_0() -> i32 {
                                             __tmp_4 = Rc::new(RefCell::new(CxxVector::data(
                                                 ((CxxVector::element(
                                                     (rows.as_pointer()).bind_lvalue(),
-                                                    0_usize
+                                                    (0_usize)
                                                 )
                                                 .bind_lvalue())
                                                 .as_pointer())
@@ -156,7 +157,7 @@ fn main_0() -> i32 {
                                                 CxxVector::data(
                                                     ((CxxVector::element(
                                                         (rows.as_pointer()).bind_lvalue(),
-                                                        0_usize
+                                                        (0_usize)
                                                     )
                                                     .bind_lvalue())
                                                     .as_pointer())
@@ -186,21 +187,21 @@ fn main_0() -> i32 {
                 printf!(
                     b"source=%d inserted=%d calls=%d\n",
                     ((CxxVector::element(
-                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), 0_usize)
+                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), (0_usize))
                             .bind_lvalue())
                         .as_pointer())
                         .bind_lvalue(),
-                        2_usize
+                        (2_usize)
                     )
                     .bind_lvalue())
                     .as_pointer()
                     .read()),
                     ((CxxVector::element(
-                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)
+                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize))
                             .bind_lvalue())
                         .as_pointer())
                         .bind_lvalue(),
-                        2_usize
+                        (2_usize)
                     )
                     .bind_lvalue())
                     .as_pointer()

@@ -26,9 +26,9 @@ unsafe fn main_0() -> i32 {
     (*__decomp_1)[(2) as usize] += (*__decomp_1)[(1) as usize];
     assert!(((arr[(0) as usize]) == (7)));
     assert!(((arr[(2) as usize]) == (5)));
-    let mut std_arr: [i32; 3] = [4, 5, 6];
-    let mut last: i32 = (*(((&mut std_arr[2]).bind_lvalue()).as_ptr() as *mut i32));
-    (*(((&mut std_arr[0]).bind_lvalue()).as_ptr() as *mut i32)) = 8;
+    let mut std_arr: [i32; 3] = ([4, 5, 6]);
+    let mut last: i32 = (*(((&mut (std_arr)[2]).bind_lvalue()).as_ptr() as *mut i32));
+    (*(((&mut (std_arr)[0]).bind_lvalue()).as_ptr() as *mut i32)) = 8;
     let __decomp_2: *mut [i32; 3] = &mut std_arr;
     let p: *mut i32 = (((&mut (&mut (*__decomp_2))[0]).bind_lvalue()).as_ptr() as *mut i32);
     let q: *mut i32 = (((&mut (&mut (*__decomp_2))[1]).bind_lvalue()).as_ptr() as *mut i32);

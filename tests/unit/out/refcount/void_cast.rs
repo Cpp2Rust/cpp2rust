@@ -122,7 +122,7 @@ fn main_0() -> i32 {
     ();
     ({ unused_noncopyable_param_5(LvalueRef::bind(g.as_pointer())) });
     assert!(
-        ((({ (*g.borrow()).value.clone() }.as_pointer().bind_lvalue())
+        (((({ (*g.borrow()).value.clone() }).as_pointer().bind_lvalue())
             .as_pointer()
             .read())
             == 9)

@@ -74,13 +74,13 @@ unsafe fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let mut x: i32 = 3;
     assert!(
-        (((*((foo_0(LvalueRef::bind(&mut x),)).as_ptr() as *mut i32)) == (3))
+        ((((*((foo_0(LvalueRef::bind(&mut x),)).as_ptr() as *mut i32)) == (3))
             && ((*((StructWithCtor::x1(LvalueRef::bind(&raw const struct_with_ctor),)).as_ptr()
                 as *const i32))
                 == (2)))
             && ((*((StructWithCtor::x2(LvalueRef::bind(&raw const struct_with_ctor),)).as_ptr()
                 as *const i32))
-                == (1))
+                == (1)))
     );
     object!(p, Ptr_::constructor_1());
     assert!(((p.v1.v) == (11)));

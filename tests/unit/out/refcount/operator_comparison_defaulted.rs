@@ -817,33 +817,37 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             Eq::operator_eq(
                 LvalueRef::bind(e1.as_pointer()),
                 LvalueRef::bind(e3.as_pointer()),
             )
-        })
+        }))
     );
     let c1: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 1, b: 2 }));
     let c2: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 1, b: 3 }));
     let c3: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 2, b: 0 }));
     let c4: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 1, b: 9 }));
-    assert!(libcc2rs::is_lt(
-        ({
-            Cmp::operator_cmp(
-                LvalueRef::bind(c1.as_pointer()),
-                LvalueRef::bind(c2.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gt(
-        ({
-            Cmp::operator_cmp(
-                LvalueRef::bind(c3.as_pointer()),
-                LvalueRef::bind(c4.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                Cmp::operator_cmp(
+                    LvalueRef::bind(c1.as_pointer()),
+                    LvalueRef::bind(c2.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gt(
+            ({
+                Cmp::operator_cmp(
+                    LvalueRef::bind(c3.as_pointer()),
+                    LvalueRef::bind(c4.as_pointer()),
+                )
+            })
+        ))
+    );
     assert!(
         ({
             Cmp::operator_eq(
@@ -852,37 +856,41 @@ fn main_0() -> i32 {
             )
         })
     );
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            ({
-                Cmp::operator_cmp(
-                    LvalueRef::bind(c1.as_pointer()),
-                    LvalueRef::bind(c2.as_pointer()),
-                )
-            }),
-        );
-        let __b = libcc2rs::PartialOrdering::from(
-            ({
-                (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-            }),
-        );
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                ({
+                    Cmp::operator_cmp(
+                        LvalueRef::bind(c1.as_pointer()),
+                        LvalueRef::bind(c2.as_pointer()),
+                    )
+                }),
+            );
+            let __b = libcc2rs::PartialOrdering::from(
+                ({
+                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
+            );
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     let b1: Value<Both> = Rc::new(RefCell::new(Both { a: 1 }));
     let b2: Value<Both> = Rc::new(RefCell::new(Both { a: 2 }));
-    assert!(libcc2rs::is_lt(
-        ({
-            Both::operator_cmp(
-                LvalueRef::bind(b1.as_pointer()),
-                LvalueRef::bind(b2.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                Both::operator_cmp(
+                    LvalueRef::bind(b1.as_pointer()),
+                    LvalueRef::bind(b2.as_pointer()),
+                )
+            })
+        ))
+    );
     assert!(
         ({
             Both::operator_eq(
@@ -893,35 +901,39 @@ fn main_0() -> i32 {
     );
     let o1: Value<OrdOnly> = Rc::new(RefCell::new(OrdOnly { a: 1 }));
     let o2: Value<OrdOnly> = Rc::new(RefCell::new(OrdOnly { a: 2 }));
-    assert!(libcc2rs::is_lt(
-        ({
-            OrdOnly::operator_cmp(
-                LvalueRef::bind(o1.as_pointer()),
-                LvalueRef::bind(o2.as_pointer()),
-            )
-        })
-    ));
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
+    assert!(
+        (libcc2rs::is_lt(
             ({
                 OrdOnly::operator_cmp(
-                    LvalueRef::bind(o2.as_pointer()),
                     LvalueRef::bind(o1.as_pointer()),
+                    LvalueRef::bind(o2.as_pointer()),
                 )
-            }),
-        );
-        let __b = libcc2rs::PartialOrdering::from(
-            ({
-                (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-            }),
-        );
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+            })
+        ))
+    );
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                ({
+                    OrdOnly::operator_cmp(
+                        LvalueRef::bind(o2.as_pointer()),
+                        LvalueRef::bind(o1.as_pointer()),
+                    )
+                }),
+            );
+            let __b = libcc2rs::PartialOrdering::from(
+                ({
+                    (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
+            );
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     let x1: Value<Outer> = Rc::new(RefCell::new(Outer {
         i: Inner { x: 1 },
         y: 9,
@@ -934,14 +946,16 @@ fn main_0() -> i32 {
         i: Inner { x: 1 },
         y: 9,
     }));
-    assert!(libcc2rs::is_lt(
-        ({
-            Outer::operator_cmp(
-                LvalueRef::bind(x1.as_pointer()),
-                LvalueRef::bind(x2.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                Outer::operator_cmp(
+                    LvalueRef::bind(x1.as_pointer()),
+                    LvalueRef::bind(x2.as_pointer()),
+                )
+            })
+        ))
+    );
     assert!(
         ({
             Outer::operator_eq(
@@ -950,27 +964,29 @@ fn main_0() -> i32 {
             )
         })
     );
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            ({
-                Outer::operator_cmp(
-                    LvalueRef::bind(x2.as_pointer()),
-                    LvalueRef::bind(x1.as_pointer()),
-                )
-            }),
-        );
-        let __b = libcc2rs::PartialOrdering::from(
-            ({
-                (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-            }),
-        );
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                ({
+                    Outer::operator_cmp(
+                        LvalueRef::bind(x2.as_pointer()),
+                        LvalueRef::bind(x1.as_pointer()),
+                    )
+                }),
+            );
+            let __b = libcc2rs::PartialOrdering::from(
+                ({
+                    (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
+            );
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     let s1: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 1 }));
     let s2: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 2 }));
     assert!(
@@ -998,12 +1014,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             Secondary::operator_lt(
                 LvalueRef::bind(s2.as_pointer()),
                 LvalueRef::bind(s1.as_pointer()),
             )
-        })
+        }))
     );
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 0])));
     let p1: Value<PtrMember> = Rc::new(RefCell::new(PtrMember { p: arr.decay() }));
@@ -1011,14 +1027,16 @@ fn main_0() -> i32 {
         p: arr.decay().offset((1) as isize),
     }));
     let p3: Value<PtrMember> = Rc::new(RefCell::new(PtrMember { p: arr.decay() }));
-    assert!(libcc2rs::is_lt(
-        ({
-            PtrMember::operator_cmp(
-                LvalueRef::bind(p1.as_pointer()),
-                LvalueRef::bind(p2.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                PtrMember::operator_cmp(
+                    LvalueRef::bind(p1.as_pointer()),
+                    LvalueRef::bind(p2.as_pointer()),
+                )
+            })
+        ))
+    );
     assert!(
         ({
             PtrMember::operator_eq(
@@ -1027,27 +1045,29 @@ fn main_0() -> i32 {
             )
         })
     );
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            ({
-                PtrMember::operator_cmp(
-                    LvalueRef::bind(p2.as_pointer()),
-                    LvalueRef::bind(p1.as_pointer()),
-                )
-            }),
-        );
-        let __b = libcc2rs::PartialOrdering::from(
-            ({
-                (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-            }),
-        );
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                ({
+                    PtrMember::operator_cmp(
+                        LvalueRef::bind(p2.as_pointer()),
+                        LvalueRef::bind(p1.as_pointer()),
+                    )
+                }),
+            );
+            let __b = libcc2rs::PartialOrdering::from(
+                ({
+                    (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
+            );
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

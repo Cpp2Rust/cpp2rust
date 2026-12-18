@@ -17,16 +17,16 @@ pub unsafe fn check_buf_0(
 ) {
     {
         let mut __tmp_0 = { (buf as *mut ::libc::c_void) };
-        let byte_0 = __tmp_0 as *mut u8;
+        let byte_0 = (__tmp_0) as *mut u8;
         for offset in 0..(size as usize) {
-            *byte_0.offset(offset as isize) = 165 as u8;
+            *byte_0.offset(offset as isize) = (165) as u8;
         }
-        __tmp_0
+        (__tmp_0)
     };
     let mut len: libc::socklen_t = cap;
     assert!(
         ((libc::getsockname(
-            fd,
+            (fd),
             (buf as *mut libc::sockaddr),
             (&mut len as *mut libc::socklen_t)
         )) == (0))
@@ -36,8 +36,8 @@ pub unsafe fn check_buf_0(
         (({
             let mut __tmp_1 = { (copied as usize) };
             let sa =
-                core::slice::from_raw_parts((buf as *const ::libc::c_void) as *const u8, __tmp_1);
-            let sb = core::slice::from_raw_parts(full as *const u8, __tmp_1);
+                core::slice::from_raw_parts((buf as *const ::libc::c_void) as *const u8, (__tmp_1));
+            let sb = core::slice::from_raw_parts((full) as *const u8, (__tmp_1));
             let mut diff = 0_i32;
             for (x, y) in sa.iter().zip(sb.iter()) {
                 if x != y {
@@ -59,22 +59,22 @@ pub unsafe fn check_buf_0(
     }
 }
 pub unsafe fn check_name_1(mut family: i32) {
-    let mut fd: i32 = libc::socket(family, libc::SOCK_DGRAM, 0);
+    let mut fd: i32 = libc::socket((family), (libc::SOCK_DGRAM), (0));
     assert!(((fd) >= (0)));
     let mut full: libc::sockaddr_storage = std::mem::zeroed();
     {
         let mut __tmp_2 = { ((&mut full as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
-        let byte_0 = __tmp_2 as *mut u8;
-        for offset in 0..::std::mem::size_of::<libc::sockaddr_storage>() {
-            *byte_0.offset(offset as isize) = 165 as u8;
+        let byte_0 = (__tmp_2) as *mut u8;
+        for offset in 0..(::std::mem::size_of::<libc::sockaddr_storage>()) {
+            *byte_0.offset(offset as isize) = (165) as u8;
         }
-        __tmp_2
+        (__tmp_2)
     };
     let mut len: libc::socklen_t =
         (::std::mem::size_of::<libc::sockaddr_storage>() as libc::socklen_t);
     assert!(
         ((libc::getsockname(
-            fd,
+            (fd),
             ((&mut full as *mut libc::sockaddr_storage) as *mut libc::sockaddr),
             (&mut len as *mut libc::socklen_t)
         )) == (0))
@@ -119,7 +119,7 @@ pub unsafe fn check_name_1(mut family: i32) {
                     (1 as libc::socklen_t)
                 } as u32);
                 let mut small: *mut u8 = (c_malloc((size as usize)) as *mut u8);
-                assert!(!(small).is_null());
+                assert!((!(small).is_null()));
                 check_buf_0(
                     fd,
                     small,
@@ -133,7 +133,7 @@ pub unsafe fn check_name_1(mut family: i32) {
             i.prefix_inc();
         }
     }
-    assert!(((libc::close(fd)) == (0)));
+    assert!(((libc::close((fd))) == (0)));
 }
 pub fn main() {
     unsafe {

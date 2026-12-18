@@ -79,12 +79,12 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if Compare_0.call(
+                if (Compare_0).call(
                     __a.clone().bind_lvalue_const(),
                     __b.clone().bind_lvalue_const(),
                 ) {
                     std::cmp::Ordering::Less
-                } else if Compare_0.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
+                } else if (Compare_0).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -94,19 +94,19 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 1)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 2)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 3)
@@ -144,12 +144,12 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if CompareDesc_1.call(
+                if (CompareDesc_1).call(
                     __a.clone().bind_lvalue_const(),
                     __b.clone().bind_lvalue_const(),
                 ) {
                     std::cmp::Ordering::Less
-                } else if CompareDesc_1.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
+                } else if (CompareDesc_1).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -159,19 +159,19 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 3)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 2)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 1)
@@ -180,11 +180,11 @@ fn main_0() -> i32 {
         ({
             (Compare_0)(
                 LvalueRef::bind(
-                    (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
+                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
                         .as_pointer(),
                 ),
                 LvalueRef::bind(
-                    (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                         .as_pointer(),
                 ),
             )

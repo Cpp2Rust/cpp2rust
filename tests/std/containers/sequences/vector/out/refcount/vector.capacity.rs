@@ -30,39 +30,39 @@ impl Default for Foo {
 pub fn test_0() {
     object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
         (v.clone()),
-        (1_usize,)
+        ((1_usize),)
     ));
     field!(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer(),
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue()).as_pointer(),
         v
     )
     .write(5);
     field!(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer(),
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue()).as_pointer(),
         w
     )
     .write(9);
-    CxxVector::resize((v.as_pointer()).bind_lvalue(), 0_usize);
-    CxxVector::resize((v.as_pointer()).bind_lvalue(), 2_usize);
+    CxxVector::resize((v.as_pointer()).bind_lvalue(), (0_usize));
+    CxxVector::resize((v.as_pointer()).bind_lvalue(), (2_usize));
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 0)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.w)
-                == 7)
+                == 7))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 0)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.w)
-                == 7)
+                == 7))
     );
 }
 #[derive(TypeTraits)]
@@ -78,10 +78,10 @@ pub fn test_1() {
         Constructor::constructor(
             (v.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([
+                ((Rc::new(RefCell::new(Box::<[_]>::from([
                     p18_copy_insertable_only_Fixed { v: 1 },
                 ]))))
-                .decay(),
+                .decay()),
                 1,
             ))))
             .as_pointer())
@@ -90,9 +90,10 @@ pub fn test_1() {
     });
     CxxVector::resize_value(
         (v.as_pointer()).bind_lvalue(),
-        4_usize,
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer())
-            .bind_lvalue_const(),
+        (4_usize),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue_const(),
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize));
     {
@@ -118,16 +119,16 @@ pub fn test_1() {
     }
     CxxVector::resize_value(
         (v.as_pointer()).bind_lvalue(),
-        2_usize,
+        (2_usize),
         ((Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }))).as_pointer())
             .bind_lvalue_const(),
     );
     assert!(
-        (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.v)
-                == 1)
+                == 1))
     );
 }
 pub fn main() {

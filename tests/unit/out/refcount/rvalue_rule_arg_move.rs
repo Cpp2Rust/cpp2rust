@@ -48,7 +48,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<Elem>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), (4_usize));
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
@@ -103,11 +103,11 @@ fn main_0() -> i32 {
     };
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1))
-        && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 1))
-        && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 2);

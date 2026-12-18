@@ -70,7 +70,7 @@ pub fn test_2() {
     }
     assert!((next_1.with(|rc| *rc.borrow()) == 4));
     assert!(
-        (((({
+        ((((({
             let __idx0 = (0) as usize;
             log_0.with(|rc| rc.borrow()[__idx0])
         }) == 14)
@@ -85,7 +85,7 @@ pub fn test_2() {
             && (({
                 let __idx0 = (3) as usize;
                 log_0.with(|rc| rc.borrow()[__idx0])
-            }) == 11)
+            }) == 11))
     );
 }
 thread_local!(
@@ -188,7 +188,7 @@ pub fn local_array_7() {
     }
     assert!((next_4.with(|rc| *rc.borrow()) == 3));
     assert!(
-        ((({
+        (((({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 3)
@@ -199,7 +199,7 @@ pub fn local_array_7() {
             && (({
                 let __idx0 = (2) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1)
+            }) == 1))
     );
 }
 pub fn nested_local_array_8() {
@@ -240,7 +240,7 @@ pub fn nested_local_array_8() {
     }
     assert!((next_4.with(|rc| *rc.borrow()) == 4));
     assert!(
-        (((({
+        ((((({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 4)
@@ -255,7 +255,7 @@ pub fn nested_local_array_8() {
             && (({
                 let __idx0 = (3) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1)
+            }) == 1))
     );
 }
 pub fn member_array_9() {
@@ -269,14 +269,14 @@ pub fn member_array_9() {
     }
     assert!((next_4.with(|rc| *rc.borrow()) == 2));
     assert!(
-        (({
+        ((({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1)
+            }) == 1))
     );
 }
 pub fn array_temporary_10() {
@@ -284,7 +284,7 @@ pub fn array_temporary_10() {
     {
         temporary!(__tmp_0: Value<Box<[ p13_array_elements_in_reverse_order_Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
-            (({
+            ((({
                 temporary!(__tmp_0, {
                     p13_array_elements_in_reverse_order_Tracked::constructor_1(
                         __tmp_0.as_pointer().decay().offset(0),
@@ -297,19 +297,19 @@ pub fn array_temporary_10() {
                 });
                 id_of_5(__tmp_0.decay(), 1)
             }) == 2)
-                && (next_4.with(|rc| *rc.borrow()) == 0)
+                && (next_4.with(|rc| *rc.borrow()) == 0))
         )
     };
     assert!((next_4.with(|rc| *rc.borrow()) == 2));
     assert!(
-        (({
+        ((({
             let __idx0 = (0) as usize;
             order_3.with(|rc| rc.borrow()[__idx0])
         }) == 2)
             && (({
                 let __idx0 = (1) as usize;
                 order_3.with(|rc| rc.borrow()[__idx0])
-            }) == 1)
+            }) == 1))
     );
 }
 pub fn test_11() {
@@ -338,7 +338,7 @@ impl Destructible for p14_1_static_array_Checker {
         let this = this.as_pointer();
         assert!((next_13.with(|rc| *rc.borrow()) == 3));
         assert!(
-            ((({
+            (((({
                 let __idx0 = (0) as usize;
                 order_12.with(|rc| rc.borrow()[__idx0])
             }) == 3)
@@ -349,7 +349,7 @@ impl Destructible for p14_1_static_array_Checker {
                 && (({
                     let __idx0 = (2) as usize;
                     order_12.with(|rc| rc.borrow()[__idx0])
-                }) == 1)
+                }) == 1))
         );
     }
 }
@@ -412,8 +412,8 @@ thread_local!(
 );
 pub fn test_16() {
     assert!(
-        ({ (*elems_15.with(Value::clone).borrow())[(2) as usize].id } == 3)
-            && (next_13.with(|rc| *rc.borrow()) == 0)
+        (({ (*elems_15.with(Value::clone).borrow())[(2) as usize].id } == 3)
+            && (next_13.with(|rc| *rc.borrow()) == 0))
     );
 }
 pub fn main() {

@@ -213,7 +213,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut widened: (i64, u32) = ((-1_i32 as i64), 2_u32);
+    let mut widened: (i64, u32) = ((-1_i32 as i64), (2_u32));
     assert!(
         ((*(((&raw const (*(&mut widened as *const (i64, u32))).0).bind_lvalue_const()).as_ptr()
             as *mut i64))
@@ -225,16 +225,16 @@ unsafe fn main_0() -> i32 {
             == (2_u32))
     );
     let mut from_ints: (Celsius, Celsius) = (
-        {
+        ({
             let mut __v: Celsius = ZeroInitialization::zero_init();
             Celsius::constructor_1(&raw mut __v, 1);
             __v
-        },
-        {
+        }),
+        ({
             let mut __v: Celsius = ZeroInitialization::zero_init();
             Celsius::constructor_1(&raw mut __v, 2);
             __v
-        },
+        }),
     );
     assert!(
         (((*(((&raw const (*(&mut from_ints as *const (Celsius, Celsius))).0).bind_lvalue_const())
@@ -248,7 +248,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut m: Meters = Meters { value: 7 };
     let mut from_operators: (i32, i64) = (
-        Meters::to_i32(LvalueRef::bind(&raw const m)),
+        (Meters::to_i32(LvalueRef::bind(&raw const m))),
         (Meters::to_i32(LvalueRef::bind(&raw const m)) as i64),
     );
     assert!(
@@ -263,7 +263,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(from_moved_pair, ((i64, f64)), |from_moved_pair| {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_1 = (3, 4)) as *mut (i32, i32)),) {
+        match ((temporary!(__tmp_1 = ((3), (4))) as *mut (i32, i32)),) {
             (__tmp_0,) => {
                 {
                     let (__return, (__arg0,)) = (
@@ -294,12 +294,12 @@ unsafe fn main_0() -> i32 {
             .as_ptr() as *mut f64))
             == (4_f64))
     );
-    let mut ints: (i32, i32) = (5, 6);
+    let mut ints: (i32, i32) = ((5), (6));
     object!(from_copied_pair, ((Celsius, i64)), |from_copied_pair| {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_copied_pair)).0,
-                ((&ints.0).bind_lvalue_const(),),
+                ((&(ints).0).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const i32);
             Celsius::constructor_1(__return, (*__arg0));
@@ -307,7 +307,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_copied_pair)).1,
-                ((&ints.1).bind_lvalue_const(),),
+                ((&(ints).1).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const i32);
             __return.write(((*__arg0) as i64));
@@ -330,7 +330,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_operator_pair)).0,
-                ((&meters.0).bind_lvalue_const(),),
+                ((&(meters).0).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Meters);
             __return.write(Meters::to_i32(LvalueRef::bind(&raw const (*__arg0))));
@@ -338,7 +338,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_operator_pair)).1,
-                ((&meters.1).bind_lvalue_const(),),
+                ((&(meters).1).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Meters);
             __return.write(Meters::to_i32(LvalueRef::bind(&raw const (*__arg0))));
@@ -355,22 +355,22 @@ unsafe fn main_0() -> i32 {
             == (9))
     );
     let mut celsius: (Celsius, Celsius) = (
-        {
+        ({
             let mut __v: Celsius = ZeroInitialization::zero_init();
             Celsius::constructor_1(&raw mut __v, 10);
             __v
-        },
-        {
+        }),
+        ({
             let mut __v: Celsius = ZeroInitialization::zero_init();
             Celsius::constructor_1(&raw mut __v, 11);
             __v
-        },
+        }),
     );
     object!(from_record_pair, ((Label, Owner)), |from_record_pair| {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_record_pair)).0,
-                ((&celsius.0).bind_lvalue_const(),),
+                ((&(celsius).0).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Label::constructor_1(__return, LvalueRef::bind(__arg0));
@@ -378,7 +378,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_record_pair)).1,
-                ((&celsius.1).bind_lvalue_const(),),
+                ((&(celsius).1).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Owner::constructor_1(__return, LvalueRef::bind(__arg0));
@@ -412,16 +412,16 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_3: (Celsius, Celsius) = ZeroInitialization::zero_init());
             match ((temporary!(
                 __tmp_3 = (
-                    {
+                    ({
                         let mut __v: Celsius = ZeroInitialization::zero_init();
                         Celsius::constructor_1(&raw mut __v, 12);
                         __v
-                    },
-                    {
+                    }),
+                    ({
                         let mut __v: Celsius = ZeroInitialization::zero_init();
                         Celsius::constructor_1(&raw mut __v, 13);
                         __v
-                    }
+                    })
                 )
             ) as *mut (Celsius, Celsius)),)
             {
@@ -474,7 +474,7 @@ unsafe fn main_0() -> i32 {
             {
                 let (__return, (__arg0,)) = (
                     &raw mut (*(from_by_value_pair)).0,
-                    ((&celsius.0).bind_lvalue_const(),),
+                    ((&(celsius).0).bind_lvalue_const(),),
                 );
                 let __arg0 = (__arg0.as_ptr() as *const Celsius);
                 Holder::constructor_1(__return, (*__arg0));
@@ -482,7 +482,7 @@ unsafe fn main_0() -> i32 {
             {
                 let (__return, (__arg0,)) = (
                     &raw mut (*(from_by_value_pair)).1,
-                    ((&celsius.1).bind_lvalue_const(),),
+                    ((&(celsius).1).bind_lvalue_const(),),
                 );
                 let __arg0 = (__arg0.as_ptr() as *const Celsius);
                 Holder::constructor_1(__return, (*__arg0));
@@ -510,16 +510,16 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_5: (Celsius, Celsius) = ZeroInitialization::zero_init());
             match ((temporary!(
                 __tmp_5 = (
-                    {
+                    ({
                         let mut __v: Celsius = ZeroInitialization::zero_init();
                         Celsius::constructor_1(&raw mut __v, 14);
                         __v
-                    },
-                    {
+                    }),
+                    ({
                         let mut __v: Celsius = ZeroInitialization::zero_init();
                         Celsius::constructor_1(&raw mut __v, 15);
                         __v
-                    }
+                    })
                 )
             ) as *mut (Celsius, Celsius)),)
             {
@@ -567,7 +567,7 @@ unsafe fn main_0() -> i32 {
             {
                 let (__return, (__arg0,)) = (
                     &raw mut (*(from_defaulted_ctor)).0,
-                    ((&ints.0).bind_lvalue_const(),),
+                    ((&(ints).0).bind_lvalue_const(),),
                 );
                 let __arg0 = (__arg0.as_ptr() as *const i32);
                 Fallback::constructor_1(__return, (*__arg0));
@@ -575,7 +575,7 @@ unsafe fn main_0() -> i32 {
             {
                 let (__return, (__arg0,)) = (
                     &raw mut (*(from_defaulted_ctor)).1,
-                    ((&ints.1).bind_lvalue_const(),),
+                    ((&(ints).1).bind_lvalue_const(),),
                 );
                 let __arg0 = (__arg0.as_ptr() as *const i32);
                 __return.write(((*__arg0) as i64));
@@ -602,7 +602,7 @@ unsafe fn main_0() -> i32 {
             {
                 let (__return, (__arg0,)) = (
                     &raw mut (*(from_default_argument)).0,
-                    ((&ints.0).bind_lvalue_const(),),
+                    ((&(ints).0).bind_lvalue_const(),),
                 );
                 let __arg0 = (__arg0.as_ptr() as *const i32);
                 Span::constructor_1(__return, (*__arg0), 10);
@@ -610,7 +610,7 @@ unsafe fn main_0() -> i32 {
             {
                 let (__return, (__arg0,)) = (
                     &raw mut (*(from_default_argument)).1,
-                    ((&ints.1).bind_lvalue_const(),),
+                    ((&(ints).1).bind_lvalue_const(),),
                 );
                 let __arg0 = (__arg0.as_ptr() as *const i32);
                 __return.write(((*__arg0) as i64));
@@ -633,18 +633,18 @@ unsafe fn main_0() -> i32 {
     let mut assigned: (Gauge, i64) = (<Gauge>::default(), 0_i64);
     {
         {
-            let (__lhs, __arg0) = (&raw mut assigned.0, (&ints.0).bind_lvalue_const());
+            let (__lhs, __arg0) = (&raw mut (assigned).0, (&(ints).0).bind_lvalue_const());
             let __arg0 = (__arg0.as_ptr() as *const i32);
             Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0));
         };
         {
-            let (__lhs, __arg0) = (&raw mut assigned.1, (&ints.1).bind_lvalue_const());
+            let (__lhs, __arg0) = (&raw mut (assigned).1, (&(ints).1).bind_lvalue_const());
             let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as i64);
         };
-        (&raw mut assigned).bind_lvalue()
+        (&raw mut (assigned)).bind_lvalue()
     };
-    assert!(( ( ( * (((&raw const (*(& mut assigned  as *const (Gauge, i64))).0).bind_lvalue_const()).as_ptr() as *mut Gauge ) ) . value ) == ( 10 ) ) );
+    assert!((( ( ( * (((&raw const (*((& mut assigned  as *const (Gauge, i64)))).0).bind_lvalue_const()).as_ptr() as *mut Gauge ) ) . value ) == ( 10 ) ) ));
     assert!(
         ((*(((&raw const (*(&mut assigned as *const (Gauge, i64))).1).bind_lvalue_const()).as_ptr()
             as *mut i64))
@@ -652,23 +652,25 @@ unsafe fn main_0() -> i32 {
     );
     {
         temporary!(__tmp_7: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_7 = (7, 8)) as *mut (i32, i32)),) {
+        match ((temporary!(__tmp_7 = ((7), (8))) as *mut (i32, i32)),) {
             (__tmp_6,) => {
                 {
-                    let (__lhs, __arg0) = (&raw mut assigned.0, (&mut (*__tmp_6).0).bind_rvalue());
+                    let (__lhs, __arg0) =
+                        (&raw mut (assigned).0, (&mut (*__tmp_6).0).bind_rvalue());
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
                     Gauge::operator_assign_1(LvalueRef::bind(&raw mut (*__lhs)), (*__arg0));
                 };
                 {
-                    let (__lhs, __arg0) = (&raw mut assigned.1, (&mut (*__tmp_6).1).bind_rvalue());
+                    let (__lhs, __arg0) =
+                        (&raw mut (assigned).1, (&mut (*__tmp_6).1).bind_rvalue());
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as i64);
                 };
-                (&raw mut assigned).bind_lvalue()
+                (&raw mut (assigned)).bind_lvalue()
             }
         }
     };
-    assert!(( ( ( * (((&raw const (*(& mut assigned  as *const (Gauge, i64))).0).bind_lvalue_const()).as_ptr() as *mut Gauge ) ) . value ) == ( 14 ) ) );
+    assert!((( ( ( * (((&raw const (*((& mut assigned  as *const (Gauge, i64)))).0).bind_lvalue_const()).as_ptr() as *mut Gauge ) ) . value ) == ( 14 ) ) ));
     assert!(
         ((*(((&raw const (*(&mut assigned as *const (Gauge, i64))).1).bind_lvalue_const()).as_ptr()
             as *mut i64))
@@ -676,12 +678,12 @@ unsafe fn main_0() -> i32 {
     );
     let mut counter: Counter = Counter { hits: 3 };
     let mut forwarded_mutable_ref: (Observer, i32) = (
-        {
+        ({
             let mut __v: Observer = ZeroInitialization::zero_init();
             Observer::constructor_1(&raw mut __v, LvalueRef::bind(&mut counter));
             __v
-        },
-        0,
+        }),
+        (0),
     );
     assert!(
         (((*(((&raw const (*(&mut forwarded_mutable_ref as *const (Observer, i32))).0)
@@ -695,7 +697,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_template_ctor)).0,
-                ((&celsius.0).bind_lvalue_const(),),
+                ((&(celsius).0).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Tag::constructor_1_1(__return, LvalueRef::bind(__arg0));
@@ -703,7 +705,7 @@ unsafe fn main_0() -> i32 {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(from_template_ctor)).1,
-                ((&celsius.1).bind_lvalue_const(),),
+                ((&(celsius).1).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const Celsius);
             Tag::constructor_1_1(__return, LvalueRef::bind(__arg0));
@@ -722,16 +724,16 @@ unsafe fn main_0() -> i32 {
     object!(lvalue_source, Celsius::constructor_1(16));
     object!(moved_source, Celsius::constructor_1(17));
     let mut forwarded_records: (Label, Owner) = (
-        {
+        ({
             let mut __v: Label = ZeroInitialization::zero_init();
             Label::constructor_1(&raw mut __v, LvalueRef::bind(&lvalue_source));
             __v
-        },
-        {
+        }),
+        ({
             let mut __v: Owner = ZeroInitialization::zero_init();
             Owner::constructor_2(&raw mut __v, RvalueRef::bind(&mut moved_source));
             __v
-        },
+        }),
     );
     assert!(
         (((*(((&raw const (*(&mut forwarded_records as *const (Label, Owner))).0)
@@ -755,16 +757,16 @@ unsafe fn main_0() -> i32 {
             == (0))
     );
     let mut from_string_literals: (Name, Name) = (
-        {
+        ({
             let mut __v: Name = ZeroInitialization::zero_init();
             Name::constructor_1(&raw mut __v, c"ab".as_ptr());
             __v
-        },
-        {
+        }),
+        ({
             let mut __v: Name = ZeroInitialization::zero_init();
             Name::constructor_1(&raw mut __v, c"cde".as_ptr());
             __v
-        },
+        }),
     );
     assert!(
         (((*(((&raw const (*(&mut from_string_literals as *const (Name, Name))).0)

@@ -28,16 +28,16 @@ unsafe fn main_0() -> i32 {
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*((f
+    (*(((f)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
     .as_ptr() as *mut i32)) = 9;
-    let mut f_ptr1: *mut i32 = f
+    let mut f_ptr1: *mut i32 = (f)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     (*f_ptr1) = 10;
-    let mut f_ptr2: *mut i32 = (&mut (*((f
+    let mut f_ptr2: *mut i32 = (&mut (*(((f)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
@@ -46,27 +46,27 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            f = (*(temporary!(__tmp_0 = Some(Box::new(9))))).take();
-            (&raw mut f).bind_lvalue()
+            (f) = (*(temporary!(__tmp_0 = Some(Box::new(9))))).take();
+            (&raw mut (f)).bind_lvalue()
         }
     };
     {
         temporary!(__tmp_2: Option<Box<i32>> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            f = (*(temporary!(
+            (f) = (*(temporary!(
                 __tmp_1,
                 ({
-                    temporary!(__tmp_2 = f.take());
+                    temporary!(__tmp_2 = (f).take());
                     fn_0(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
                 })
             )))
             .take();
-            (&raw mut f).bind_lvalue()
+            (&raw mut (f)).bind_lvalue()
         }
     };
     assert!(
-        ((*((f
+        ((*(((f)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
             .bind_lvalue())

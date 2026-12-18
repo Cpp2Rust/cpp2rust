@@ -29,27 +29,25 @@ impl Default for Foo {
 pub unsafe fn test_0() {
     object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
         (v),
-        (2_usize,)
+        ((2_usize),)
     ));
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut Foo))
             .v)
             == (0))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
                 as *mut Foo))
-                .w)
-                == (7))
+                .w) == (7)))
     );
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
             as *mut Foo))
             .v)
             == (0))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
                 as *mut Foo))
-                .w)
-                == (7))
+                .w) == (7)))
     );
 }
 pub fn main() {

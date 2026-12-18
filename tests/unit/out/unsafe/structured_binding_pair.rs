@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn make_std_pair_0(__return: *mut (i32, bool), mut x: i32) {
-    __return.write((x, ((x) > (0))));
+    __return.write(((x), ((x) > (0))));
     return;
 }
 pub fn main() {
@@ -21,11 +21,11 @@ unsafe fn main_0() -> i32 {
     object!(__decomp_1, ((i32, bool)), |__decomp_1| make_std_pair_0(
         __decomp_1, 5,
     ));
-    let value: *mut i32 = ((__decomp_1.get_mut::<0>().bind_rvalue()).as_ptr() as *mut i32);
-    let positive: *mut bool = ((__decomp_1.get_mut::<1>().bind_rvalue()).as_ptr() as *mut bool);
+    let value: *mut i32 = (((__decomp_1).get_mut::<0>().bind_rvalue()).as_ptr() as *mut i32);
+    let positive: *mut bool = (((__decomp_1).get_mut::<1>().bind_rvalue()).as_ptr() as *mut bool);
     assert!(((*value) == (5)));
     assert!(((*positive) as bool));
-    let mut p: (i32, i32) = (1, 2);
+    let mut p: (i32, i32) = ((1), (2));
     object!(__decomp_2, ((i32, i32)), |__decomp_2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_2)).0,
@@ -36,8 +36,8 @@ unsafe fn main_0() -> i32 {
             (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
         );
     });
-    let a: *mut i32 = ((__decomp_2.get_mut::<0>().bind_rvalue()).as_ptr() as *mut i32);
-    let b: *mut i32 = ((__decomp_2.get_mut::<1>().bind_rvalue()).as_ptr() as *mut i32);
+    let a: *mut i32 = (((__decomp_2).get_mut::<0>().bind_rvalue()).as_ptr() as *mut i32);
+    let b: *mut i32 = (((__decomp_2).get_mut::<1>().bind_rvalue()).as_ptr() as *mut i32);
     (*a) = 10;
     assert!(((*a) == (10)));
     assert!(((*b) == (2)));

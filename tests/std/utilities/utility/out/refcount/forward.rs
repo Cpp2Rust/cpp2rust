@@ -26,15 +26,15 @@ pub fn test_1() {
     let mut source: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 1, y: 2 };
     let mut target: p9_move_trivially_copyable_Point = source;
-    assert!((target.x == 1) && (target.y == 2));
-    assert!((source.x == 1) && (source.y == 2));
+    assert!(((target.x == 1) && (target.y == 2)));
+    assert!(((source.x == 1) && (source.y == 2)));
     let mut assigned: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 0, y: 0 };
     let mut other: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 3, y: 4 };
     assigned = other;
-    assert!((assigned.x == 3) && (assigned.y == 4));
-    assert!((other.x == 3) && (other.y == 4));
+    assert!(((assigned.x == 3) && (assigned.y == 4)));
+    assert!(((other.x == 3) && (other.y == 4)));
     object!(
         points,
         (CxxVector<p9_move_trivially_copyable_Point>),
@@ -50,16 +50,17 @@ pub fn test_1() {
         (element.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::element((points.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.x)
             == 5)
-            && ((CxxVector::element((points.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
-                .as_pointer()
-                .with(|__s| __s.y)
-                == 6)
+            && ((CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize))
+                .bind_lvalue())
+            .as_pointer()
+            .with(|__s| __s.y)
+                == 6))
     );
-    assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
+    assert!((({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6)));
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -96,7 +97,7 @@ pub fn test_2() {
         (element.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.value)
             == 2)

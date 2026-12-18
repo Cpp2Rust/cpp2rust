@@ -23,7 +23,7 @@ pub unsafe fn test_0() {
     assert!(
         ((&mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*((CxxVector::element((&mut dst).bind_lvalue(), 0_usize).bind_lvalue())
+            == (&mut (*((CxxVector::element((&mut dst).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_ptr() as *mut i32)) as *mut i32))
     );
     assert!(
@@ -48,7 +48,7 @@ pub unsafe fn test_1() {
     assert!(
         ((&mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*((CxxVector::element((&mut dst).bind_lvalue(), 0_usize).bind_lvalue())
+            == (&mut (*((CxxVector::element((&mut dst).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_ptr() as *mut i32)) as *mut i32))
     );
     PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
@@ -80,18 +80,18 @@ pub unsafe fn test_2() {
     assert!(
         ((&mut (*((Indirection::indirection((&mut it_a).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*((CxxVector::element((&mut b).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
-                as *mut i32)) as *mut i32))
+            == (&mut (*((CxxVector::element((&mut b).bind_lvalue(), (0_usize)).bind_lvalue())
+                .as_ptr() as *mut i32)) as *mut i32))
     );
     assert!(
         ((&mut (*((Indirection::indirection((&mut it_b).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*((CxxVector::element((&mut a).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
-                as *mut i32)) as *mut i32))
+            == (&mut (*((CxxVector::element((&mut a).bind_lvalue(), (0_usize)).bind_lvalue())
+                .as_ptr() as *mut i32)) as *mut i32))
     );
     (*((Indirection::indirection((&mut it_a).bind_lvalue_const())).as_ptr() as *mut i32)) = 10;
     assert!(
-        ((*((CxxVector::element((&mut b).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((*((CxxVector::element((&mut b).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut i32))
             == (10))
     );

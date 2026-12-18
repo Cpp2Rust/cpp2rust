@@ -30,15 +30,15 @@ pub fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
     );
-    x = ((CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).bind_lvalue())
+    x = ((CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).bind_lvalue())
         .as_pointer()
         .read());
-    (CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+    (CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
         .as_pointer()
         .write(1);
     (CxxVector::element(
         (if true { (v3).clone() } else { (v).clone() }).bind_lvalue(),
-        0_usize,
+        (0_usize),
     )
     .bind_lvalue())
     .as_pointer()
@@ -47,7 +47,7 @@ pub fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
         (v2.as_pointer()).bind_lvalue(),
         ((v).clone()).bind_lvalue_const(),
     );
-    (CxxVector::element(((v4).clone()).bind_lvalue(), 1_usize).bind_lvalue())
+    (CxxVector::element(((v4).clone()).bind_lvalue(), (1_usize)).bind_lvalue())
         .as_pointer()
         .write(13);
     assert!((x == 6));
@@ -58,13 +58,13 @@ pub fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
             == 4)
     );
     assert!(
-        (((CxxVector::element(((v).clone()).bind_lvalue(), 1_usize).bind_lvalue())
+        (((CxxVector::element(((v).clone()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 5)
     );
     assert!(
-        (((CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).bind_lvalue())
+        (((CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 6)
@@ -76,31 +76,31 @@ pub fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
             == 20)
     );
     assert!(
-        (((CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 4)
     );
     assert!(
-        (((CxxVector::element((v2.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 5)
     );
     assert!(
-        (((CxxVector::element((v2.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
+        (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 6)
     );
     assert!(
-        (((CxxVector::element(((v3).clone()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element(((v3).clone()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 7)
     );
     assert!(
-        (((CxxVector::element(((v3).clone()).bind_lvalue(), 1_usize).bind_lvalue())
+        (((CxxVector::element(((v3).clone()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 13)

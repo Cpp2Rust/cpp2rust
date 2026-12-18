@@ -116,7 +116,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     object!(widened, (CxxVector<i64>), |widened| {
-        Constructor::constructor((widened), (3_usize, (&mut (0_i64)).bind_lvalue_const()))
+        Constructor::constructor((widened), ((3_usize), (&mut (0_i64)).bind_lvalue_const()))
     });
     {
         temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
@@ -157,19 +157,19 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*((CxxVector::element((&mut widened).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        (((*((CxxVector::element((&mut widened).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut i64))
             == (1_i64))
-            && ((*((CxxVector::element((&mut widened).bind_lvalue(), 2_usize).bind_lvalue())
+            && ((*((CxxVector::element((&mut widened).bind_lvalue(), (2_usize)).bind_lvalue())
                 .as_ptr() as *mut i64))
-                == (3_i64))
+                == (3_i64)))
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_6: Degrees = ZeroInitialization::zero_init());
         Constructor::constructor(
             (constructed),
             (
-                3_usize,
+                (3_usize),
                 (temporary!(__tmp_6, Degrees::constructor_1(&raw mut __tmp_6, 0)))
                     .bind_lvalue_const(),
             ),
@@ -218,17 +218,17 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut constructed).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
-            as *mut Degrees))
-            .value) == (1))
-            && (((*((CxxVector::element((&mut constructed).bind_lvalue(), 2_usize).bind_lvalue())
+        ((((*((CxxVector::element((&mut constructed).bind_lvalue(), (0_usize)).bind_lvalue())
+            .as_ptr() as *mut Degrees))
+            .value)
+            == (1))
+            && (((*((CxxVector::element((&mut constructed).bind_lvalue(), (2_usize)).bind_lvalue())
                 .as_ptr() as *mut Degrees))
-                .value)
-                == (3))
+                .value) == (3)))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, (CxxVector<f64>), |floating| {
-        Constructor::constructor((floating), (2_usize, (&mut (0_f64)).bind_lvalue_const()))
+        Constructor::constructor((floating), ((2_usize), (&mut (0_f64)).bind_lvalue_const()))
     });
     {
         temporary!(__tmp_10: *mut i64 = ZeroInitialization::zero_init());
@@ -269,13 +269,13 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*((CxxVector::element((&mut floating).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+        ((*((CxxVector::element((&mut floating).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
             as *mut f64))
             == (8_f64))
     );
     let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
     object!(tallies, (CxxVector<Tally>), |tallies| {
-        Constructor::constructor((tallies), (2_usize,))
+        Constructor::constructor((tallies), ((2_usize),))
     });
     {
         temporary!(__tmp_13: *mut Counter = ZeroInitialization::zero_init());
@@ -319,14 +319,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut tallies).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut tallies).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut Tally))
             .mutated)
-            && (((*((CxxVector::element((&mut tallies).bind_lvalue(), 1_usize).bind_lvalue())
+            && (((*((CxxVector::element((&mut tallies).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_ptr() as *mut Tally))
                 .seen)
                 == (2)))
-            && ((counters[(1) as usize].hits) == (3))
+            && ((counters[(1) as usize].hits) == (3)))
     );
     let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
     {
@@ -370,16 +370,7 @@ unsafe fn main_0() -> i32 {
             };
         }
     };
-    assert!(
-        ((!((*((CxxVector::element((&mut tallies).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
-            as *mut Tally))
-            .mutated))
-            && (((*((CxxVector::element((&mut tallies).bind_lvalue(), 1_usize).bind_lvalue())
-                .as_ptr() as *mut Tally))
-                .seen)
-                == (3)))
-            && ((counters[(1) as usize].hits) == (3))
-    );
+    assert!((( ( ! ( ( * ((CxxVector::element((& mut tallies ).bind_lvalue(), (0_usize )).bind_lvalue() ).as_ptr() as *mut Tally ) ) . mutated ) ) && ( ( ( ( * ((CxxVector::element((& mut tallies ).bind_lvalue(), (1_usize )).bind_lvalue() ).as_ptr() as *mut Tally ) ) . seen ) == ( 3 ) ) ) ) && ( ( ( counters [ ( 1 ) as usize ] . hits ) == ( 3 ) ) ) ));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

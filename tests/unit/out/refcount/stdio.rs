@@ -48,7 +48,7 @@ pub fn test_fputc_0() {
     };
 }
 pub fn test_fputs_1() {
-    match Ptr::<i8>::from_string_literal(b"hello").with_c_bytes(|__bytes| {
+    match (Ptr::<i8>::from_string_literal(b"hello")).with_c_bytes(|__bytes| {
         ((libcc2rs::C_STDOUT
             .with(|__f| __f.as_pointer())
             .bind_lvalue())
@@ -74,7 +74,7 @@ pub fn test_fputs_1() {
         }
     };
     let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"from variable");
-    match s.with_c_bytes(|__bytes| {
+    match (s).with_c_bytes(|__bytes| {
         ((libcc2rs::C_STDOUT
             .with(|__f| __f.as_pointer())
             .bind_lvalue())
@@ -105,7 +105,7 @@ pub fn test_fputs_1() {
         (('f' as i32) as i8),
         (('\0' as i32) as i8),
     ])));
-    match buf.decay().with_c_bytes(|__bytes| {
+    match (buf.decay()).with_c_bytes(|__bytes| {
         ((libcc2rs::C_STDOUT
             .with(|__f| __f.as_pointer())
             .bind_lvalue())
@@ -133,7 +133,7 @@ pub fn test_fputs_1() {
 }
 pub fn test_puts_2() {
     {
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"puts hello").to_c_u8_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"puts hello")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
             true => 0,
@@ -142,7 +142,7 @@ pub fn test_puts_2() {
     };
     let mut s: Ptr<i8> = Ptr::<i8>::from_string_literal(b"puts variable");
     {
-        let mut __bytes = s.to_c_u8_bytes();
+        let mut __bytes = (s).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
             true => 0,
@@ -178,21 +178,21 @@ pub fn test_fileno_3() {
     );
     let mut file: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fileno_test.tmp");
     let mut fp: Ptr<CFile> = match CFile::open(
-        &file.to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
+        &(file).to_c_u8_bytes(),
+        &(Ptr::<i8>::from_string_literal(b"wb")).to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
     };
     assert!((!((fp).is_null())));
-    assert!((fp.with(|__f| __f.fd) > 2));
+    assert!(((fp).with(|__f| __f.fd) > 2));
     {
-        let __r = fp.with(|__f| __f.close());
-        fp.delete();
+        let __r = (fp).with(|__f| __f.close());
+        (fp).delete();
         __r
     };
     assert!(
-        (match file.with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        (match (file).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);

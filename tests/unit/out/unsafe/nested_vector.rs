@@ -30,7 +30,7 @@ unsafe fn main_0() -> i32 {
             ((CxxVector::back((&mut v1).bind_lvalue()).bind_lvalue()).as_ptr()
                 as *mut CxxVector<i32>)
                 .bind_lvalue(),
-            0_usize
+            (0_usize)
         )
         .bind_lvalue())
         .as_ptr() as *mut i32))

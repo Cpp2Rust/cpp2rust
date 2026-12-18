@@ -119,7 +119,7 @@ fn main_0() -> i32 {
         }),
     ));
     assert!(({ none_match_7({ (*is_even.borrow()).copy_from() }, 1, 3,) }));
-    assert!(!({ none_match_7({ (*is_even.borrow()).copy_from() }, 1, 4,) }));
+    assert!((!({ none_match_7({ (*is_even.borrow()).copy_from() }, 1, 4,) })));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

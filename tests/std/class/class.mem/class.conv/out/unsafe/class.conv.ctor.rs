@@ -60,27 +60,27 @@ pub unsafe fn test_1() {
         p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
     );
     assert!(((m.value) == (5)));
-    let mut source: (i32, i32) = (3, 4);
+    let mut source: (i32, i32) = ((3), (4));
     object!(
         copied,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |copied| {
             {
                 let (__return, (__arg0,)) =
-                    (&raw mut (*(copied)).0, ((&source.0).bind_lvalue_const(),));
+                    (&raw mut (*(copied)).0, ((&(source).0).bind_lvalue_const(),));
                 let __arg0 = (__arg0.as_ptr() as *const i32);
                 p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*__arg0));
             };
             {
                 let (__return, (__arg0,)) =
-                    (&raw mut (*(copied)).1, ((&source.1).bind_lvalue_const(),));
+                    (&raw mut (*(copied)).1, ((&(source).1).bind_lvalue_const(),));
                 let __arg0 = (__arg0.as_ptr() as *const i32);
                 __return.write(((*__arg0) as i64));
             };
         }
     );
     assert!(
-        (((*(((&raw const (*(&mut copied
+        ((((*(((&raw const (*(&mut copied
             as *const (p1_implicit_conversion_by_constructor_Meters, i64)))
             .0)
             .bind_lvalue_const())
@@ -92,14 +92,14 @@ pub unsafe fn test_1() {
                 .1)
                 .bind_lvalue_const())
             .as_ptr() as *mut i64))
-                == (4_i64))
+                == (4_i64)))
     );
     object!(
         moved,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |moved| {
             temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_1 = (6, 7)) as *mut (i32, i32)),) {
+            match ((temporary!(__tmp_1 = ((6), (7))) as *mut (i32, i32)),) {
                 (__tmp_0,) => {
                     {
                         let (__return, (__arg0,)) =
@@ -121,7 +121,7 @@ pub unsafe fn test_1() {
         }
     );
     assert!(
-        (((*(((&raw const (*(&mut moved
+        ((((*(((&raw const (*(&mut moved
             as *const (p1_implicit_conversion_by_constructor_Meters, i64)))
             .0)
             .bind_lvalue_const())
@@ -133,7 +133,7 @@ pub unsafe fn test_1() {
                 .1)
                 .bind_lvalue_const())
             .as_ptr() as *mut i64))
-                == (7_i64))
+                == (7_i64)))
     );
 }
 #[repr(C)]
@@ -159,7 +159,7 @@ pub unsafe fn test_2() {
         ((p2_explicit_constructor_Celsius, i32)),
         |converted| {
             temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_3 = (5, 6)) as *mut (i32, i32)),) {
+            match ((temporary!(__tmp_3 = ((5), (6))) as *mut (i32, i32)),) {
                 (__tmp_2,) => {
                     {
                         let (__return, (__arg0,)) = (
@@ -182,17 +182,16 @@ pub unsafe fn test_2() {
         }
     );
     assert!(
-        (((*(((&raw const (*(&mut converted as *const (p2_explicit_constructor_Celsius, i32))).0)
+        ((((*(((&raw const (*(&mut converted as *const (p2_explicit_constructor_Celsius, i32))).0)
             .bind_lvalue_const())
         .as_ptr() as *mut p2_explicit_constructor_Celsius))
-            .degrees)
-            == (5))
+            .degrees) == (5))
             && ((*(((&raw const (*(&mut converted
                 as *const (p2_explicit_constructor_Celsius, i32)))
                 .1)
                 .bind_lvalue_const())
             .as_ptr() as *mut i32))
-                == (6))
+                == (6)))
     );
 }
 #[repr(C)]

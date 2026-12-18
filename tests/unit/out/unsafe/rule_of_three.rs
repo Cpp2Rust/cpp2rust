@@ -109,17 +109,17 @@ unsafe fn main_0() -> i32 {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
         );
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
         object!(c, Buffer::constructor_1(2));
         assign!(c = a);
-        assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
+        assert!((((c.size) == (4)) && ((c.data[(3) as usize]) == (3))));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)))
         );
         ({
             let _o: *const Buffer = &c;
@@ -130,13 +130,13 @@ unsafe fn main_0() -> i32 {
         assert!(((sum_2(LvalueRef::bind(&b),)) == (106)));
         object!(d, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (3))
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (3)))
         );
-        assert!(((a.size) == (4)) && ((a.data[(3) as usize]) == (3)));
+        assert!((((a.size) == (4)) && ((a.data[(3) as usize]) == (3))));
         assign!(d = b);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (4)));
-        assert!(((b.data[(0) as usize]) == (100)) && ((d.data[(0) as usize]) == (100)));
+        assert!((((b.data[(0) as usize]) == (100)) && ((d.data[(0) as usize]) == (100))));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (0)));
     return 0;

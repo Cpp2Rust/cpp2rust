@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
             2
         ))))
         .as_pointer())
@@ -23,12 +23,12 @@ fn main_0() -> i32 {
     object!(p, (RandomAccessIterator<i32>), |p| (p.clone())
         .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
     let r: Ptr<i32> =
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue()).as_pointer();
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue()).as_pointer();
     (Indirection::indirection((p.as_pointer()).bind_lvalue_const()))
         .as_pointer()
         .write((r.read()));
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .read())
             == 2)

@@ -21,48 +21,64 @@ pub unsafe fn test_0() {
         (*(((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).bind_lvalue_const()).as_ptr()
             as *const libcc2rs::PartialOrdering));
     assert!(
-        ((libcc2rs::is_eq(equivalent)) && (!(libcc2rs::is_eq(less))))
-            && (!(libcc2rs::is_eq(unordered)))
+        (((libcc2rs::is_eq((equivalent))) && (!(libcc2rs::is_eq((less)))))
+            && (!(libcc2rs::is_eq((unordered)))))
     );
     assert!(
-        ((libcc2rs::is_neq(less)) && (libcc2rs::is_neq(unordered)))
-            && (!(libcc2rs::is_neq(equivalent)))
+        (((libcc2rs::is_neq((less))) && (libcc2rs::is_neq((unordered))))
+            && (!(libcc2rs::is_neq((equivalent)))))
     );
     assert!(
-        ((libcc2rs::is_lt(less)) && (!(libcc2rs::is_lt(equivalent))))
-            && (!(libcc2rs::is_lt(unordered)))
+        (((libcc2rs::is_lt((less))) && (!(libcc2rs::is_lt((equivalent)))))
+            && (!(libcc2rs::is_lt((unordered)))))
     );
     assert!(
-        ((libcc2rs::is_lteq(less)) && (libcc2rs::is_lteq(equivalent)))
-            && (!(libcc2rs::is_lteq(greater)))
+        (((libcc2rs::is_lteq((less))) && (libcc2rs::is_lteq((equivalent))))
+            && (!(libcc2rs::is_lteq((greater)))))
     );
-    assert!(!(libcc2rs::is_lteq(unordered)));
+    assert!((!(libcc2rs::is_lteq((unordered)))));
     assert!(
-        ((libcc2rs::is_gt(greater)) && (!(libcc2rs::is_gt(equivalent))))
-            && (!(libcc2rs::is_gt(unordered)))
+        (((libcc2rs::is_gt((greater))) && (!(libcc2rs::is_gt((equivalent)))))
+            && (!(libcc2rs::is_gt((unordered)))))
     );
     assert!(
-        ((libcc2rs::is_gteq(greater)) && (libcc2rs::is_gteq(equivalent)))
-            && (!(libcc2rs::is_gteq(less)))
+        (((libcc2rs::is_gteq((greater))) && (libcc2rs::is_gteq((equivalent))))
+            && (!(libcc2rs::is_gteq((less)))))
     );
-    assert!(!(libcc2rs::is_gteq(unordered)));
+    assert!((!(libcc2rs::is_gteq((unordered)))));
 }
 pub unsafe fn test_1() {
-    assert!(libcc2rs::is_lt(libcc2rs::PartialOrdering::from(
-        (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
-            as *const libcc2rs::StrongOrdering))
-    )));
-    assert!(libcc2rs::is_eq(libcc2rs::PartialOrdering::from(
-        (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
-            as *const libcc2rs::StrongOrdering))
-    )));
-    assert!(libcc2rs::is_gt(libcc2rs::PartialOrdering::from(
-        (*(((&raw const libcc2rs::WEAK_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
-            as *const libcc2rs::WeakOrdering))
-    )));
-    assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))
-    )));
+    assert!(
+        (libcc2rs::is_lt(
+            (libcc2rs::PartialOrdering::from(
+                (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
+                    as *const libcc2rs::StrongOrdering))
+            ))
+        ))
+    );
+    assert!(
+        (libcc2rs::is_eq(
+            (libcc2rs::PartialOrdering::from(
+                (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
+                    as *const libcc2rs::StrongOrdering))
+            ))
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gt(
+            (libcc2rs::PartialOrdering::from(
+                (*(((&raw const libcc2rs::WEAK_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
+                    as *const libcc2rs::WeakOrdering))
+            ))
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lteq(
+            (libcc2rs::PartialOrdering::from(
+                (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2))))
+            ))
+        ))
+    );
 }
 pub fn main() {
     unsafe {

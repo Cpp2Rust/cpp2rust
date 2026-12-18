@@ -1317,7 +1317,7 @@ pub fn test_borrows_29() {
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
         (
-            1_usize,
+            (1_usize),
             ((Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const()
         )
     ));
@@ -1327,7 +1327,7 @@ pub fn test_borrows_29() {
             observe_24(
                 {
                     match ({ 99 }, {
-                        (CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)
+                        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
                             .bind_lvalue())
                         .as_pointer()
                     }) {
@@ -1337,8 +1337,9 @@ pub fn test_borrows_29() {
                         }),
                     }
                 },
-                ((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
-                    .as_pointer()),
+                ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
+                    .bind_lvalue())
+                .as_pointer()),
             )
         })
     );
@@ -1348,7 +1349,7 @@ pub fn test_borrows_29() {
             observe_24(
                 {
                     match ({ 5 }, {
-                        (CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)
+                        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
                             .bind_lvalue())
                         .as_pointer()
                     }) {
@@ -1358,8 +1359,9 @@ pub fn test_borrows_29() {
                         }),
                     }
                 },
-                ((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
-                    .as_pointer()),
+                ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
+                    .bind_lvalue())
+                .as_pointer()),
             )
         })
     );
@@ -2113,7 +2115,7 @@ pub fn test_stable_containers_58() {
     object!(buf, (CxxVector<u8>), |buf| Constructor::constructor(
         (buf.clone()),
         (
-            2_usize,
+            (2_usize),
             ((Rc::new(RefCell::new(10_u8))).as_pointer()).bind_lvalue_const()
         )
     ));
@@ -2131,7 +2133,7 @@ pub fn test_stable_containers_58() {
             }),
         }
     };
-    let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[u32]>::from([10_u32, 20_u32])));
+    let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[u32]>::from(([10_u32, 20_u32]))));
     {
         match ({ 1_u32 }, { a.decay().offset(((*k.borrow()) as usize)) }) {
             (__tmp_138, __tmp_139) => __tmp_139.with_mut(|__tmp_139| {
@@ -2140,7 +2142,7 @@ pub fn test_stable_containers_58() {
         }
     };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"ab")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -2153,7 +2155,7 @@ pub fn test_stable_containers_58() {
         Constructor::constructor(
             (field_ptr!(owner.clone(), counts)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])))).decay()),
                 2,
             ))))
             .as_pointer())
@@ -2177,7 +2179,7 @@ pub fn test_stable_containers_58() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (
-            2_usize,
+            (2_usize),
             ((Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const()
         )
     ));
@@ -2185,7 +2187,7 @@ pub fn test_stable_containers_58() {
         Constructor::constructor(
             (vector_values.clone()),
             (
-                2_usize,
+                (2_usize),
                 ((Rc::new(RefCell::new(10_u32))).as_pointer()).bind_lvalue_const(),
             ),
         )
@@ -2205,7 +2207,7 @@ pub fn test_stable_containers_58() {
     object!(ps, (CxxVector<Pair_60>), |ps| Constructor::constructor(
         (ps.clone()),
         (
-            2_usize,
+            (2_usize),
             ((Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 }))).as_pointer())
                 .bind_lvalue_const()
         )
@@ -2280,13 +2282,13 @@ pub fn test_stable_containers_58() {
         Constructor::constructor(
             (g.clone()),
             (
-                2_usize,
+                (2_usize),
                 (temporary!(
                     __tmp_152,
                     Constructor::constructor(
                         (__tmp_152.as_pointer()),
                         (
-                            2_usize,
+                            (2_usize),
                             ((Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const()
                         )
                     )
@@ -2379,7 +2381,7 @@ pub fn test_stable_containers_58() {
     });
     ({
         (*m.borrow_mut())
-            .subscript(k.as_pointer(), || 0_u32)
+            .subscript((k.as_pointer()), || 0_u32)
             .bind_lvalue()
     })
     .as_pointer()
@@ -2388,7 +2390,7 @@ pub fn test_stable_containers_58() {
         match ({ 1_u32 }, {
             ({
                 (*m.borrow_mut())
-                    .subscript(k.as_pointer(), || 0_u32)
+                    .subscript((k.as_pointer()), || 0_u32)
                     .bind_lvalue()
             })
             .as_pointer()
@@ -2432,7 +2434,7 @@ pub fn test_library_call_61() {
     let n: Value<i32> = Rc::new(RefCell::new(0));
     let mut p: Ptr<i32> = (n.as_pointer());
     (*n.borrow_mut()) = ((({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"library call").to_c_u8_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"library call")).to_c_u8_bytes();
         __bytes.push(b'\n');
         match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
             true => 0,

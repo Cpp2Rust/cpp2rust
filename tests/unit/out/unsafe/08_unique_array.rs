@@ -14,38 +14,38 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut g: Option<Box<[i32]>> = Some((0..2_usize).map(|_| 0_i32).collect::<Box<[_]>>());
+    let mut g: Option<Box<[i32]>> = Some((0..(2_usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*((g
+    (*(((g)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add(0_usize)
+        .add((0_usize))
         .bind_lvalue())
     .as_ptr() as *mut i32)) = 11;
-    (*((g
+    (*(((g)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add(1_usize)
+        .add((1_usize))
         .bind_lvalue())
     .as_ptr() as *mut i32)) = 12;
-    let mut g_ptr: *mut i32 = g
+    let mut g_ptr: *mut i32 = (g)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |s| s.as_mut_ptr());
     (*g_ptr.offset((0) as isize)) = 13;
     (*g_ptr.offset((1) as isize)) = 14;
     assert!(
-        (((*((g
+        (((*(((g)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add(0_usize)
+            .add((0_usize))
             .bind_lvalue())
         .as_ptr() as *mut i32))
-            + (*((g
+            + (*(((g)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(1_usize)
+                .add((1_usize))
                 .bind_lvalue())
             .as_ptr() as *mut i32)))
             == (27))

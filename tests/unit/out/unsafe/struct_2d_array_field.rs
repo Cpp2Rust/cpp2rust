@@ -39,8 +39,8 @@ unsafe fn main_0() -> i32 {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut T1_0)).count) == (1_usize)));
     assert!(
         ((libc::strcmp(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut T1_0)).rows[(0) as usize].as_ptr(),
-            (c"alpha".as_ptr().cast_mut()).cast_const()
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut T1_0)).rows[(0) as usize].as_ptr()),
+            ((c"alpha".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     assert!(
@@ -51,14 +51,14 @@ unsafe fn main_0() -> i32 {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut T2_1)).count) == (2_usize)));
     assert!(
         ((libc::strcmp(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut T2_1)).rows[(0) as usize].as_ptr(),
-            (c"alpha".as_ptr().cast_mut()).cast_const()
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut T2_1)).rows[(0) as usize].as_ptr()),
+            ((c"alpha".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     assert!(
         ((libc::strcmp(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut T2_1)).rows[(1) as usize].as_ptr(),
-            (c"beta".as_ptr().cast_mut()).cast_const()
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut T2_1)).rows[(1) as usize].as_ptr()),
+            ((c"beta".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     assert!(
@@ -76,21 +76,21 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((libc::strcmp(
-            (local.rows[(2) as usize].as_mut_ptr()).cast_const(),
-            (c"three".as_ptr().cast_mut()).cast_const()
+            ((local.rows[(2) as usize].as_mut_ptr()).cast_const()),
+            ((c"three".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     local.rows[(1) as usize][(0) as usize] = (('T' as i32) as libc::c_char);
     assert!(
         ((libc::strcmp(
-            (local.rows[(1) as usize].as_mut_ptr()).cast_const(),
-            (c"Two".as_ptr().cast_mut()).cast_const()
+            ((local.rows[(1) as usize].as_mut_ptr()).cast_const()),
+            ((c"Two".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     assert!(
         ((libc::strcmp(
-            (local.rows[(0) as usize].as_mut_ptr()).cast_const(),
-            (c"one".as_ptr().cast_mut()).cast_const()
+            ((local.rows[(0) as usize].as_mut_ptr()).cast_const()),
+            ((c"one".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     let mut p: *const libc::c_char = (local.rows[(2) as usize].as_mut_ptr()).cast_const();
@@ -102,23 +102,23 @@ unsafe fn main_0() -> i32 {
             { ((&mut copy.rows as *mut [[libc::c_char; 10]; 3]) as *mut ::libc::c_void) };
         let mut __tmp_1 =
             { ((&mut local.rows as *mut [[libc::c_char; 10]; 3]) as *const ::libc::c_void) };
-        if ::std::mem::size_of::<[[libc::c_char; 10]; 3]>() != 0 {
+        if (::std::mem::size_of::<[[libc::c_char; 10]; 3]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                __tmp_1,
-                __tmp_0,
-                ::std::mem::size_of::<[[libc::c_char; 10]; 3]>(),
+                (__tmp_1),
+                (__tmp_0),
+                (::std::mem::size_of::<[[libc::c_char; 10]; 3]>()),
             )
         }
-        __tmp_0
+        (__tmp_0)
     };
     assert!(
         (((libc::strcmp(
-            (copy.rows[(1) as usize].as_mut_ptr()).cast_const(),
-            (c"Two".as_ptr().cast_mut()).cast_const()
+            ((copy.rows[(1) as usize].as_mut_ptr()).cast_const()),
+            ((c"Two".as_ptr().cast_mut()).cast_const())
         )) == (0))
             && ((libc::strcmp(
-                (copy.rows[(2) as usize].as_mut_ptr()).cast_const(),
-                (c"three".as_ptr().cast_mut()).cast_const()
+                ((copy.rows[(2) as usize].as_mut_ptr()).cast_const()),
+                ((c"three".as_ptr().cast_mut()).cast_const())
             )) == (0)))
     );
     let mut grid: [[libc::c_char; 3]; 2] = [
@@ -137,14 +137,14 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_2 = { ((&mut other as *mut [[libc::c_char; 3]; 2]) as *mut ::libc::c_void) };
         let mut __tmp_3 = { ((&mut grid as *mut [[libc::c_char; 3]; 2]) as *const ::libc::c_void) };
-        if ::std::mem::size_of::<[[libc::c_char; 3]; 2]>() != 0 {
+        if (::std::mem::size_of::<[[libc::c_char; 3]; 2]>()) != 0 {
             ::std::ptr::copy_nonoverlapping(
-                __tmp_3,
-                __tmp_2,
-                ::std::mem::size_of::<[[libc::c_char; 3]; 2]>(),
+                (__tmp_3),
+                (__tmp_2),
+                (::std::mem::size_of::<[[libc::c_char; 3]; 2]>()),
             )
         }
-        __tmp_2
+        (__tmp_2)
     };
     assert!(
         (((other[(1) as usize][(2) as usize] as i32) == ('f' as i32))

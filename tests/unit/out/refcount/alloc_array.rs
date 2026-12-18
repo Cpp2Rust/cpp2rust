@@ -30,8 +30,8 @@ pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element:
             ({
                 {
                     let __value = (*all.borrow_mut()).take();
-                    __tmp_0.write(__value);
-                    (__tmp_0).clone().bind_lvalue()
+                    (__tmp_0).write(__value);
+                    ((__tmp_0).clone()).bind_lvalue()
                 }
             })
         }

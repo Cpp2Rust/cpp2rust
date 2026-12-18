@@ -43,11 +43,11 @@ unsafe fn main_0() -> i32 {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*((m.subscript_move(&mut (0), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = 1;
+    (*(((m).subscript_move((&mut (0)), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = 1;
     object!(end, (BidirectionalIterator<(i32, i32)>), |end| (end)
-        .write(m.end()));
+        .write((m).end()));
     object!(it0, (BidirectionalIterator<(i32, i32)>), |it0| (it0)
-        .write(m.find(&0)));
+        .write((m).find(&(0))));
     object!(const_it, (BidirectionalIterator<(i32, i32)>), |const_it| {
         Constructor::constructor((const_it), ((&mut it0).bind_lvalue_const(),))
     });
@@ -104,7 +104,7 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __tmp_3).write(CxxVector::begin((&mut values).bind_lvalue()))
             ))
             .bind_lvalue_const(),
-            (&1_isize).bind_lvalue_const(),
+            (&(1_isize)).bind_lvalue_const(),
         )
     });
     object!(const_middle, (RandomAccessIterator<u32>), |const_middle| {
@@ -115,10 +115,12 @@ unsafe fn main_0() -> i32 {
             as *const u32))
             == (8_u32))
     );
-    assert!(Cpp17EqualityComparable::is_equal(
-        (&mut const_middle).bind_lvalue_const(),
-        (&mut middle).bind_lvalue_const()
-    ));
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (&mut const_middle).bind_lvalue_const(),
+            (&mut middle).bind_lvalue_const()
+        ))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

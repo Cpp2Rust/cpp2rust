@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
+        Rc::new(RefCell::new((2))),
     )));
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
@@ -47,7 +47,7 @@ pub fn test_0() {
     assert!(
         ((({
             (*({
-                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                     .as_pointer()
                     .upgrade()
                     .deref())
@@ -83,8 +83,8 @@ pub fn test_0() {
 }
 pub fn test_1() {
     let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
+        Rc::new(RefCell::new((2))),
     )));
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
@@ -101,7 +101,7 @@ pub fn test_1() {
     assert!(
         ((({
             (*({
-                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                     .as_pointer()
                     .upgrade()
                     .deref())

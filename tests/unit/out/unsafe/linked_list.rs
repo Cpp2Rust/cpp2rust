@@ -111,11 +111,11 @@ unsafe fn main_0() -> i32 {
     head = Delete_2(head, 0);
     head = Delete_2(head, -2_i32);
     assert!(
-        (((((((*Find_0(head, 0,)).val) == (4)) && (((*Find_0(head, 1,)).val) == (3)))
+        ((((((((*Find_0(head, 0,)).val) == (4)) && (((*Find_0(head, 1,)).val) == (3)))
             && (((*Find_0(head, 2,)).val) == (2)))
             && (((*Find_0(head, 3,)).val) == (1)))
             && (((*Find_0(head, 4,)).val) == (-1_i32)))
-            && ((Find_0(head, 5,)).is_null())
+            && ((Find_0(head, 5,)).is_null()))
     );
     return 0;
 }

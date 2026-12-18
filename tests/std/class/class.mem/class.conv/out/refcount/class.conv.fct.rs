@@ -150,14 +150,14 @@ pub fn test_1() {
         };
     });
     assert!(
-        ((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
+        (((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .read())
             == 4)
             && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 2_i64)
+                == 2_i64))
     );
 }
 #[derive(TypeTraits)]
@@ -185,11 +185,11 @@ pub fn test_2() {
         }));
     assert!(({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(on.as_pointer()),) }));
     assert!(
-        !({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(off.as_pointer()),) })
+        (!({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(off.as_pointer()),) }))
     );
     let mut cast: bool =
         ({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(on.as_pointer())) });
-    assert!(cast);
+    assert!((cast));
 }
 #[derive(
     TypeTraits,

@@ -51,11 +51,11 @@ unsafe fn main_0() -> i32 {
             }) as i32)
         } {
             __v if __v == ('x' as i32) => {
-                assert!(true);
+                assert!((true));
                 break 'switch;
             }
             _ => {
-                assert!(false);
+                assert!((false));
                 break 'switch;
             }
         }

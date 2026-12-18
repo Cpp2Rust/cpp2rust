@@ -192,10 +192,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: V = y;
             operator_lt_10(_a, x)
-        })
+        }))
     );
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
@@ -237,10 +237,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const S = &b;
             operator_lt_2(LvalueRef::bind(_a), LvalueRef::bind(&a))
-        })
+        }))
     );
     assert!(
         ({
@@ -248,7 +248,7 @@ unsafe fn main_0() -> i32 {
             operator_lt_6(LvalueRef::bind(_a), 5)
         })
     );
-    assert!(operator_lt_7(0, LvalueRef::bind(&a),));
+    assert!((operator_lt_7(0, LvalueRef::bind(&a),)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

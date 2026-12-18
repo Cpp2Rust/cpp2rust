@@ -21,7 +21,7 @@ fn main_0() -> i32 {
             (__tmp_0,) => {
                 ({
                     (*a.borrow_mut())
-                        .subscript_move(__tmp_0, || 0_i32)
+                        .subscript_move((__tmp_0), || 0_i32)
                         .bind_lvalue()
                 })
             }
@@ -30,7 +30,7 @@ fn main_0() -> i32 {
         .write(10)
     };
     object!(b, (Map<i32, (Value<i32>, Value<i32>)>), |b| {
-        CopyConstructible::copy_constructor((b.clone()), a.as_pointer().bind_lvalue_const())
+        CopyConstructible::copy_constructor((b.clone()), (a.as_pointer()).bind_lvalue_const())
     });
     {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -38,7 +38,7 @@ fn main_0() -> i32 {
             (__tmp_2,) => {
                 ({
                     (*b.borrow_mut())
-                        .subscript_move(__tmp_2, || 0_i32)
+                        .subscript_move((__tmp_2), || 0_i32)
                         .bind_lvalue()
                 })
             }
@@ -51,7 +51,7 @@ fn main_0() -> i32 {
             (__tmp_4,) => {
                 ({
                     (*a.borrow_mut())
-                        .subscript_move(__tmp_4, || 0_i32)
+                        .subscript_move((__tmp_4), || 0_i32)
                         .bind_lvalue()
                 })
             }
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
             (__tmp_5,) => {
                 ({
                     (*x.borrow_mut())
-                        .subscript_move(__tmp_5, || 0_i32)
+                        .subscript_move((__tmp_5), || 0_i32)
                         .bind_lvalue()
                 })
             }
@@ -79,7 +79,7 @@ fn main_0() -> i32 {
         .write(3)
     };
     object!(y, (Map<i32, (Value<i32>, Value<i32>)>), |y| {
-        CopyConstructible::copy_constructor((y.clone()), x.as_pointer().bind_lvalue_const())
+        CopyConstructible::copy_constructor((y.clone()), (x.as_pointer()).bind_lvalue_const())
     });
     {
         temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
             (__tmp_7,) => {
                 ({
                     (*y.borrow_mut())
-                        .subscript_move(__tmp_7, || 0_i32)
+                        .subscript_move((__tmp_7), || 0_i32)
                         .bind_lvalue()
                 })
             }
@@ -100,7 +100,7 @@ fn main_0() -> i32 {
             (__tmp_9,) => {
                 ({
                     (*x.borrow_mut())
-                        .subscript_move(__tmp_9, || 0_i32)
+                        .subscript_move((__tmp_9), || 0_i32)
                         .bind_lvalue()
                 })
             }

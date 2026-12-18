@@ -183,14 +183,14 @@ fn main_0() -> i32 {
         (f.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 7)
-            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.v)
-                == 8)
+                == 8))
     );
     assert!(({ (*f.borrow()).v } == 0));
     let m: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
@@ -242,18 +242,18 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        ((((CxxVector::element((nv.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 4)
-            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
                 == 1))
-            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.copies)
-                == 0)
+                == 0))
     );
     return 0;
 }

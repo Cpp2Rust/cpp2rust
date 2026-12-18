@@ -56,12 +56,12 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (((libc::strcmp(c"\x80".as_ptr(), c"a".as_ptr())) > (0)) as i32),
+        (((libc::strcmp((c"\x80".as_ptr()), (c"a".as_ptr()))) > (0)) as i32),
     );
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"\xfe!".as_ptr(),
+        (c"\xfe!".as_ptr()),
         (0..)
-            .take_while(|&i| *c"\xfe!".as_ptr().add(i) != 0)
+            .take_while(|&i| *(c"\xfe!".as_ptr()).add(i) != 0)
             .count()
             + 1,
     )

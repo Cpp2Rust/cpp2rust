@@ -18,17 +18,17 @@ unsafe fn main_0() -> i32 {
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*((p
+    (*(((p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
     .as_ptr() as *mut i32)) += 5;
-    (*((p
+    (*(((p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
     .as_ptr() as *mut i32)) -= 3;
-    (*((p
+    (*(((p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
@@ -37,12 +37,12 @@ unsafe fn main_0() -> i32 {
     let _dtor_q = std::mem::DropGuard::new(&raw mut q, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut sum: i32 = ((*((p
+    let mut sum: i32 = ((*(((p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
     .as_ptr() as *mut i32))
-        + (*((q
+        + (*(((q)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
             .bind_lvalue())

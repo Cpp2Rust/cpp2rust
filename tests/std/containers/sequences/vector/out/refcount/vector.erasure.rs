@@ -10,7 +10,7 @@ pub fn test_0() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 1, 3, 1,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 1, 3, 1,])))).decay()),
             5
         ))))
         .as_pointer())
@@ -23,15 +23,15 @@ pub fn test_0() {
         ) == 3_usize)
     );
     assert!(
-        ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
+            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 2))
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .read())
-                == 3)
+                == 3))
     );
     assert!(
         (CxxVector::erase_value(
@@ -85,7 +85,7 @@ pub fn test_1() {
         Constructor::constructor(
             (v.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([
+                ((Rc::new(RefCell::new(Box::<[_]>::from([
                     p1_erase_records_Item {
                         key: 1,
                         payload: 10,
@@ -103,7 +103,7 @@ pub fn test_1() {
                         payload: 40,
                     },
                 ]))))
-                .decay(),
+                .decay()),
                 4,
             ))))
             .as_pointer())
@@ -119,24 +119,24 @@ pub fn test_1() {
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 2)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.payload)
-                == 20)
+                == 20))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.key)
             == 3)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.payload)
-                == 40)
+                == 40))
     );
 }
 pub fn main() {

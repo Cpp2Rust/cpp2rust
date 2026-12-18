@@ -17,8 +17,8 @@ pub fn change_0(p: LvalueRef<Option<Value<i32>>>) {
             ({
                 {
                     let __value = (*q.borrow_mut()).take();
-                    __tmp_0.write(__value);
-                    (__tmp_0).clone().bind_lvalue()
+                    (__tmp_0).write(__value);
+                    ((__tmp_0).clone()).bind_lvalue()
                 }
             })
         }

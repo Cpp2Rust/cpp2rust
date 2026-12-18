@@ -64,8 +64,8 @@ pub fn test_1() {
     );
     assert!(({ (*m.borrow()).value } == 5));
     let source: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(3)),
-        Rc::new(RefCell::new(4)),
+        Rc::new(RefCell::new((3))),
+        Rc::new(RefCell::new((4))),
     )));
     object!(
         copied,
@@ -98,14 +98,14 @@ pub fn test_1() {
         }
     );
     assert!(
-        (({ (*copied.borrow()).0.as_pointer().bind_lvalue_const() })
+        ((({ (*copied.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .with(|__s| __s.value)
             == 3)
             && ((({ (*copied.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 4_i64)
+                == 4_i64))
     );
     object!(
         moved,
@@ -119,8 +119,8 @@ pub fn test_1() {
             temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_1 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(6)),
-                    Rc::new(RefCell::new(7))
+                    Rc::new(RefCell::new((6))),
+                    Rc::new(RefCell::new((7)))
                 )))
             ),)
             {
@@ -149,14 +149,14 @@ pub fn test_1() {
         }
     );
     assert!(
-        (({ (*moved.borrow()).0.as_pointer().bind_lvalue_const() })
+        ((({ (*moved.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .with(|__s| __s.value)
             == 6)
             && ((({ (*moved.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 7_i64)
+                == 7_i64))
     );
 }
 #[derive(TypeTraits)]
@@ -185,8 +185,8 @@ pub fn test_2() {
             temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_3 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(5)),
-                    Rc::new(RefCell::new(6))
+                    Rc::new(RefCell::new((5))),
+                    Rc::new(RefCell::new((6)))
                 )))
             ),)
             {
@@ -215,14 +215,14 @@ pub fn test_2() {
         }
     );
     assert!(
-        (({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
+        ((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .with(|__s| __s.degrees)
             == 5)
             && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 6)
+                == 6))
     );
 }
 #[derive(TypeTraits)]

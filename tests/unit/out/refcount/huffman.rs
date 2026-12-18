@@ -75,8 +75,7 @@ pub struct MinHeap {
 impl MinHeap {
     pub fn Alloc(this: LvalueRef<Self>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
-        (this
-            .with(|__s| __s.alloc.clone())
+        ((this.with(|__s| __s.alloc.clone()))
             .decay()
             .offset((this.with(|__s| __s.next) as usize))
             .bind_lvalue())
@@ -87,8 +86,7 @@ impl MinHeap {
             left: Ptr::<MinHeapNode>::null(),
             right: Ptr::<MinHeapNode>::null(),
         });
-        return ((this
-            .with(|__s| __s.alloc.clone())
+        return (((this.with(|__s| __s.alloc.clone()))
             .decay()
             .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize))
             .bind_lvalue())
@@ -100,16 +98,14 @@ impl MinHeap {
         let mut left: i32 = ((2 * idx) + 1);
         let mut right: i32 = ((2 * idx) + 2);
         if (left < this.with(|__s| __s.size))
-            && (((this
-                .with(|__s| __s.arr.clone())
+            && ((((this.with(|__s| __s.arr.clone()))
                 .decay()
                 .offset((left as usize))
                 .bind_lvalue())
             .as_pointer()
             .read())
             .with(|__s| __s.freq)
-                < ((this
-                    .with(|__s| __s.arr.clone())
+                < (((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((smallest as usize))
                     .bind_lvalue())
@@ -120,16 +116,14 @@ impl MinHeap {
             smallest = left;
         }
         if (right < this.with(|__s| __s.size))
-            && (((this
-                .with(|__s| __s.arr.clone())
+            && ((((this.with(|__s| __s.arr.clone()))
                 .decay()
                 .offset((right as usize))
                 .bind_lvalue())
             .as_pointer()
             .read())
             .with(|__s| __s.freq)
-                < ((this
-                    .with(|__s| __s.arr.clone())
+                < (((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((smallest as usize))
                     .bind_lvalue())
@@ -143,8 +137,7 @@ impl MinHeap {
             ({
                 Swap_0(
                     LvalueRef::bind(
-                        ((this
-                            .with(|__s| __s.arr.clone())
+                        (((this.with(|__s| __s.arr.clone()))
                             .decay()
                             .offset((smallest as usize))
                             .bind_lvalue())
@@ -152,8 +145,7 @@ impl MinHeap {
                         .read()),
                     ),
                     LvalueRef::bind(
-                        ((this
-                            .with(|__s| __s.arr.clone())
+                        (((this.with(|__s| __s.arr.clone()))
                             .decay()
                             .offset((idx as usize))
                             .bind_lvalue())
@@ -167,25 +159,22 @@ impl MinHeap {
     }
     pub fn ExtractMin(this: LvalueRef<Self>) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
-        let mut out: Ptr<MinHeapNode> = ((this
-            .with(|__s| __s.arr.clone())
+        let mut out: Ptr<MinHeapNode> = (((this.with(|__s| __s.arr.clone()))
             .decay()
-            .offset(0_usize)
+            .offset((0_usize))
             .bind_lvalue())
         .as_pointer()
         .read());
         field!(this, size).with_mut(|__v| {
             __v.prefix_dec();
         });
-        (this
-            .with(|__s| __s.arr.clone())
+        ((this.with(|__s| __s.arr.clone()))
             .decay()
-            .offset(0_usize)
+            .offset((0_usize))
             .bind_lvalue())
         .as_pointer()
         .write(
-            ((this
-                .with(|__s| __s.arr.clone())
+            (((this.with(|__s| __s.arr.clone()))
                 .decay()
                 .offset((this.with(|__s| __s.size) as usize))
                 .bind_lvalue())
@@ -203,8 +192,7 @@ impl MinHeap {
         let mut i: i32 = (this.with(|__s| __s.size) - 1);
         'loop_: while (i != 0)
             && ({ node.with(|__s| __s.freq) } < {
-                ((this
-                    .with(|__s| __s.arr.clone())
+                (((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((((i - 1) / 2) as usize))
                     .bind_lvalue())
@@ -213,15 +201,13 @@ impl MinHeap {
                 .with(|__s| __s.freq)
             })
         {
-            (this
-                .with(|__s| __s.arr.clone())
+            ((this.with(|__s| __s.arr.clone()))
                 .decay()
                 .offset((i as usize))
                 .bind_lvalue())
             .as_pointer()
             .write(
-                ((this
-                    .with(|__s| __s.arr.clone())
+                (((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((((i - 1) / 2) as usize))
                     .bind_lvalue())
@@ -230,8 +216,7 @@ impl MinHeap {
             );
             i = ((i - 1) / 2);
         }
-        (this
-            .with(|__s| __s.arr.clone())
+        ((this.with(|__s| __s.arr.clone()))
             .decay()
             .offset((i as usize))
             .bind_lvalue())
@@ -272,8 +257,7 @@ impl MinHeap {
                             .read()),
                         )
                     });
-                    (this
-                        .with(|__s| __s.arr.clone())
+                    ((this.with(|__s| __s.arr.clone()))
                         .decay()
                         .offset((field!(this, size).with_mut(|__v| __v.postfix_inc()) as usize))
                         .bind_lvalue())
@@ -313,7 +297,7 @@ pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) 
             ))),
             next: 0,
             alloc: Some(Rc::new(RefCell::new(
-                (0..10000_usize)
+                (0..(10000_usize))
                     .map(|_| <MinHeapNode>::default())
                     .collect::<Box<[_]>>(),
             ))),
@@ -537,13 +521,13 @@ pub fn HuffmanCodes_5(
         ))
     });
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-        (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
+        (0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
     let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let out: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-        (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
+        (0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
     let _dtor_out = std::mem::DropGuard::new(out.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
@@ -612,30 +596,30 @@ fn main_0() -> i32 {
         )
     }));
     assert!(
-        ((((((({ (*out.borrow()).decay().offset(0_usize).bind_lvalue() })
+        (((((((({ (*out.borrow()).decay().offset((0_usize)).bind_lvalue() })
             .as_pointer()
             .read())
             == 0)
-            && ((({ (*out.borrow()).decay().offset(1_usize).bind_lvalue() })
+            && ((({ (*out.borrow()).decay().offset((1_usize)).bind_lvalue() })
                 .as_pointer()
                 .read())
                 == 100))
-            && ((({ (*out.borrow()).decay().offset(2_usize).bind_lvalue() })
+            && ((({ (*out.borrow()).decay().offset((2_usize)).bind_lvalue() })
                 .as_pointer()
                 .read())
                 == 101))
-            && ((({ (*out.borrow()).decay().offset(3_usize).bind_lvalue() })
+            && ((({ (*out.borrow()).decay().offset((3_usize)).bind_lvalue() })
                 .as_pointer()
                 .read())
                 == 1100))
-            && ((({ (*out.borrow()).decay().offset(4_usize).bind_lvalue() })
+            && ((({ (*out.borrow()).decay().offset((4_usize)).bind_lvalue() })
                 .as_pointer()
                 .read())
                 == 1101))
-            && ((({ (*out.borrow()).decay().offset(5_usize).bind_lvalue() })
+            && ((({ (*out.borrow()).decay().offset((5_usize)).bind_lvalue() })
                 .as_pointer()
                 .read())
-                == 111)
+                == 111))
     );
     return 0;
 }

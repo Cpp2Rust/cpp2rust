@@ -24,12 +24,12 @@ impl Holder {
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
-    return ((h.with(|__s| __s.val.clone()).as_pointer().bind_lvalue())
+    return (((h.with(|__s| __s.val.clone())).as_pointer().bind_lvalue())
         .as_pointer()
         .read());
 }
 pub fn write_val_1(mut h: Ptr<Holder>, mut v: i32) {
-    (h.with(|__s| __s.val.clone()).as_pointer().bind_lvalue())
+    ((h.with(|__s| __s.val.clone())).as_pointer().bind_lvalue())
         .as_pointer()
         .write(v);
 }
@@ -46,8 +46,8 @@ fn main_0() -> i32 {
                 let __value =
                     (temporary!(__tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))))))
                         .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-                __tmp_0.write(__value);
-                (__tmp_0).clone().bind_lvalue()
+                (__tmp_0).write(__value);
+                ((__tmp_0).clone()).bind_lvalue()
             }
         }
     };

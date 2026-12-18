@@ -38,14 +38,14 @@ unsafe fn main_0() -> i32 {
     (*__decomp_2).b = true;
     (*__decomp_2).c += 1;
     assert!(((t.a) == (11)));
-    assert!(t.b);
+    assert!((t.b));
     assert!(((t.c) == (21)));
     t.a = 12;
     assert!((((*__decomp_2).a) == (12)));
     let __decomp_3: *const Triple = &t;
     t.c = 30;
     assert!((((*__decomp_3).a) == (12)));
-    assert!((*__decomp_3).b);
+    assert!(((*__decomp_3).b));
     assert!((((*__decomp_3).c) == (30)));
     assert!(((sum_0(LvalueRef::bind(&t),)) == (43)));
     return 0;

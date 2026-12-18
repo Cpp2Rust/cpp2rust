@@ -65,10 +65,10 @@ pub fn string_size_10(s: ParameterObject<Vec<i8>>) -> usize {
 }
 pub fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = v.as_pointer();
-    return (((CxxVector::element(((v).clone()).bind_lvalue(), 0_usize).bind_lvalue())
+    return (((CxxVector::element(((v).clone()).bind_lvalue(), (0_usize)).bind_lvalue())
         .as_pointer()
         .read())
-        + ((CxxVector::element(((v).clone()).bind_lvalue(), 1_usize).bind_lvalue())
+        + ((CxxVector::element(((v).clone()).bind_lvalue(), (1_usize)).bind_lvalue())
             .as_pointer()
             .read()));
 }
@@ -82,10 +82,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut fn_: FnPtr<fn(AnyPtr) -> i32> = FnPtr::<fn(AnyPtr) -> i32>::null();
-    assert!((fn_).is_null());
+    assert!(((fn_).is_null()));
     assert!(({ (fn_).clone() } != { FnPtr::<fn(AnyPtr) -> i32>::new(my_foo_0) }));
     fn_ = FnPtr::<fn(AnyPtr) -> i32>::new(my_foo_0);
-    assert!(!((fn_).is_null()));
+    assert!((!((fn_).is_null())));
     assert!(({ (fn_).clone() } == { FnPtr::<fn(AnyPtr) -> i32>::new(my_foo_0) }));
     let a: Value<i32> = Rc::new(RefCell::new(10));
     assert!(({ ({ ({ foo_1((fn_).clone(), (a.as_pointer()),) }) } == { (*a.borrow()) }) }));
@@ -126,8 +126,8 @@ fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_1 = Rc::new(RefCell::new((
-                        Rc::new(RefCell::new(1)),
-                        Rc::new(RefCell::new(2))
+                        Rc::new(RefCell::new((1))),
+                        Rc::new(RefCell::new((2)))
                     )))
                 );
                 pf.call(ParameterObject::bind(__tmp_1.as_pointer()))
@@ -142,7 +142,7 @@ fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_2 = Rc::new(RefCell::new({
-                        let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
+                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
@@ -162,7 +162,7 @@ fn main_0() -> i32 {
                     Constructor::constructor(
                         (__tmp_3.as_pointer()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay(),
+                            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
                             2
                         ))))
                         .as_pointer())
@@ -184,31 +184,33 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             of.call(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
                 &(2),
                 &(1),
             )))
-        })
+        }))
     );
     let o: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
         std::cmp::Ord::cmp(&(1), &(2)),
     )));
     let mut op: Ptr<libcc2rs::StrongOrdering> = (o.as_pointer());
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(({ (*op.upgrade().deref()) }));
-        let __b = libcc2rs::PartialOrdering::from(
-            ({
-                (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
-                    .as_pointer()
-                    .upgrade()
-                    .deref())
-            }),
-        );
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(({ (*op.upgrade().deref()) }));
+            let __b = libcc2rs::PartialOrdering::from(
+                ({
+                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
+            );
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

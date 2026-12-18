@@ -96,12 +96,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_1(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(c.as_pointer()),
             )
-        })
+        }))
     );
     assert!((({ scaled_2(LvalueRef::bind(c.as_pointer()), 2,) }) == 8));
     assert!((({ scaled_3(LvalueRef::bind(c.as_pointer()), 1.5_f64,) }) == 6_f64));

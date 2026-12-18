@@ -28,7 +28,7 @@ pub fn make_0(__return: Ptr<Outer>) {
         Constructor::constructor(
             (field_ptr!(__return.clone(), values)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])))).decay()),
                 4,
             ))))
             .as_pointer())
@@ -49,7 +49,7 @@ impl H {
     pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = values.as_pointer();
         field!(this, last).write(
-            ((CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize)
+            ((CxxVector::element_const(((values).clone()).bind_lvalue_const(), (3_usize))
                 .bind_lvalue_const())
             .as_pointer()
             .read()),

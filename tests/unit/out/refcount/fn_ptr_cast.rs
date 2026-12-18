@@ -13,7 +13,7 @@ pub fn test_roundtrip_1() {
     let mut fn_: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(double_it_0);
     assert!((({ fn_.call(5,) }) == 10));
     let mut gfn: FnPtr<fn()> = fn_.cast::<fn()>();
-    assert!(!((gfn).is_null()));
+    assert!((!((gfn).is_null())));
     let mut fn2: FnPtr<fn(i32) -> i32> = gfn.cast::<fn(i32) -> i32>();
     assert!((({ fn2.call(5,) }) == 10));
     assert!(({ (fn2).clone() } == { (fn_).clone() }));
@@ -55,8 +55,8 @@ pub fn test_call_through_cast_5() {
 pub fn test_null_cast_6() {
     let mut fn_: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::null();
     let mut gfn: FnPtr<fn()> = fn_.cast::<fn()>();
-    assert!((gfn).is_null());
-    assert!((gfn.cast::<fn(i32) -> i32>()).is_null());
+    assert!(((gfn).is_null()));
+    assert!(((gfn.cast::<fn(i32) -> i32>()).is_null()));
 }
 pub fn main() {
     __cpp2rust_init_globals();

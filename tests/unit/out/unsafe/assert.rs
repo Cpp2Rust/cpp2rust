@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(!(false));
+    assert!((!(false)));
     assert!(((1) == (1)));
     return 0;
 }

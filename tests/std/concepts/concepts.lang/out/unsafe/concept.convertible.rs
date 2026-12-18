@@ -104,7 +104,7 @@ pub unsafe fn test_1() {
         temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) = ZeroInitialization::zero_init());
         match ((temporary!(
             __tmp_1 = (
-                3,
+                (3),
                 (p1_convertible_to_Ratio {
                     numerator: 10,
                     denominator: 5,
@@ -133,7 +133,7 @@ pub unsafe fn test_1() {
         }
     });
     assert!(
-        (((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).0)
+        ((((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).0)
             .bind_lvalue_const())
         .as_ptr() as *mut p1_convertible_to_Meters))
             .value)
@@ -141,36 +141,40 @@ pub unsafe fn test_1() {
             && ((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).1)
                 .bind_lvalue_const())
             .as_ptr() as *mut i32))
-                == (2))
+                == (2)))
     );
 }
 pub unsafe fn test_2() {
-    let mut source: (i32, i16) = (1, (2 as i16));
+    let mut source: (i32, i16) = ((1), (2 as i16));
     object!(converted, ((i64, i32)), |converted| {
         {
-            let (__return, (__arg0,)) =
-                (&raw mut (*(converted)).0, ((&mut source.0).bind_lvalue(),));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).0,
+                ((&mut (source).0).bind_lvalue(),),
+            );
             let __arg0 = (__arg0.as_ptr() as *mut i32);
             __return.write(((*__arg0) as i64));
         };
         {
-            let (__return, (__arg0,)) =
-                (&raw mut (*(converted)).1, ((&mut source.1).bind_lvalue(),));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).1,
+                ((&mut (source).1).bind_lvalue(),),
+            );
             let __arg0 = (__arg0.as_ptr() as *mut i16);
             __return.write(((*__arg0) as i32));
         };
     });
     assert!(
-        ((*(((&raw const (*(&mut converted as *const (i64, i32))).0).bind_lvalue_const()).as_ptr()
+        (((*(((&raw const (*(&mut converted as *const (i64, i32))).0).bind_lvalue_const()).as_ptr()
             as *mut i64))
             == (1_i64))
             && ((*(((&raw const (*(&mut converted as *const (i64, i32))).1).bind_lvalue_const())
                 .as_ptr() as *mut i32))
-                == (2))
+                == (2)))
     );
     object!(flags, ((bool, f64)), |flags| {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
+        match ((temporary!(__tmp_3 = ((3), (4))) as *mut (i32, i32)),) {
             (__tmp_2,) => {
                 {
                     let (__return, (__arg0,)) =
@@ -188,11 +192,11 @@ pub unsafe fn test_2() {
         }
     });
     assert!(
-        (*(((&raw const (*(&mut flags as *const (bool, f64))).0).bind_lvalue_const()).as_ptr()
+        ((*(((&raw const (*(&mut flags as *const (bool, f64))).0).bind_lvalue_const()).as_ptr()
             as *mut bool))
             && ((*(((&raw const (*(&mut flags as *const (bool, f64))).1).bind_lvalue_const())
                 .as_ptr() as *mut f64))
-                == (4_f64))
+                == (4_f64)))
     );
 }
 pub fn main() {

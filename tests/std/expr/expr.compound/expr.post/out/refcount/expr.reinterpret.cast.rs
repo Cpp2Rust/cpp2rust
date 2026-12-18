@@ -37,7 +37,7 @@ pub struct p10_null_converts_to_null_HasChar {
 pub fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::null();
     let mut converted: DataMemberPointer = pm;
-    assert!((converted).is_null());
+    assert!(((converted).is_null()));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

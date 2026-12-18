@@ -14,13 +14,14 @@ pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
-        (*n) = m.take();
+        (*n) = (m).take();
         (&raw mut (*n)).bind_lvalue()
     };
     assert!(
-        (m.as_deref_mut()
+        (((m)
+            .as_deref_mut()
             .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
-        .is_null()
+        .is_null())
     );
 }
 pub fn main() {
@@ -36,7 +37,7 @@ unsafe fn main_0() -> i32 {
     });
     change_0(LvalueRef::bind(&mut n));
     assert!(
-        ((*((n
+        ((*(((n)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
             .bind_lvalue())

@@ -49,7 +49,7 @@ pub fn make_0(__return: Ptr<Outer>) {
         Constructor::constructor(
             (field_ptr!(__return.clone(), values)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
                 3,
             ))))
             .as_pointer())
@@ -59,7 +59,7 @@ pub fn make_0(__return: Ptr<Outer>) {
             Constructor::constructor(
                 (field_ptr!(field_ptr!(__return.clone(), inner), values)),
                 (((Rc::new(RefCell::new(CxxInitializerList::new(
-                    (Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay(),
+                    ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay()),
                     3,
                 ))))
                 .as_pointer())
@@ -73,13 +73,15 @@ pub fn two_1(a: LvalueRef<Const<CxxVector<i32>>>, b: LvalueRef<Const<CxxVector<i
     let a = a.as_pointer();
     let b = b.as_pointer();
     return ({
-        ((CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize).bind_lvalue_const())
-            .as_pointer()
-            .read())
+        ((CxxVector::element_const(((a).clone()).bind_lvalue_const(), (0_usize))
+            .bind_lvalue_const())
+        .as_pointer()
+        .read())
     } + {
-        ((CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize).bind_lvalue_const())
-            .as_pointer()
-            .read())
+        ((CxxVector::element_const(((b).clone()).bind_lvalue_const(), (2_usize))
+            .bind_lvalue_const())
+        .as_pointer()
+        .read())
     });
 }
 pub fn main() {

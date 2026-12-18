@@ -137,7 +137,7 @@ fn main_0() -> i32 {
         }
     }
     assert!(
-        (array_field_ptr!(field_ptr!(o.as_pointer(), inner), name)
+        ((array_field_ptr!(field_ptr!(o.as_pointer(), inner), name))
             .to_c_string_iterator()
             .count()
             == 3_usize)
@@ -153,25 +153,25 @@ fn main_0() -> i32 {
         { (*o.borrow_mut()).cursor.postfix_inc() }.with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
-        ((array_elem!(o.as_pointer(), buf, 1).read()) == 6)
+        (((array_elem!(o.as_pointer(), buf, 1).read()) == 6)
             && ({ { (*o.borrow()).cursor.clone() } } == {
                 (array_field_ptr!(o.as_pointer(), buf).offset((2) as isize))
-            })
+            }))
     );
     (*o.borrow_mut()).x = 0;
     let mut first: i32 = ({ Outer::next(LvalueRef::bind(o.as_pointer())) });
-    assert!((first == 0) && ({ (*o.borrow()).x } == 1));
+    assert!(((first == 0) && ({ (*o.borrow()).x } == 1)));
     let __rhs = ({ (*o.borrow()).inner.a } + ({ bump_1((o.as_pointer())) }));
     (*o.borrow_mut()).x = __rhs;
     assert!(({ (*o.borrow()).x } == 4));
     ({ Outer::push(LvalueRef::bind(o.as_pointer()), { (*o.borrow()).inner.a }) });
     assert!(
-        (CxxVector::size((field_ptr!(o.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
-            && (((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), 0_usize)
+        ((CxxVector::size((field_ptr!(o.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
+            && (((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), (0_usize))
                 .bind_lvalue())
             .as_pointer()
             .read())
-                == 7)
+                == 7))
     );
     assert!((({ Outer::sum(LvalueRef::bind(o.as_pointer()),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));
@@ -183,27 +183,27 @@ fn main_0() -> i32 {
             ))
             .to_any()
         };
-        __tmp_0.memcpy(
-            &(field_ptr!(
+        (__tmp_0).memcpy(
+            &((field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((1) as isize),
                 a
             ))
-            .to_any(),
-            ::std::mem::size_of::<i32>(),
+            .to_any()),
+            (::std::mem::size_of::<i32>()),
         );
-        (__tmp_0).clone()
+        ((__tmp_0).clone())
     };
     {
         let mut __tmp_1 = { (y.as_pointer()).to_any() };
-        __tmp_1.memcpy(
-            &(field_ptr!(
+        (__tmp_1).memcpy(
+            &((field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((2) as isize),
                 a
             ))
-            .to_any(),
-            ::std::mem::size_of::<i32>(),
+            .to_any()),
+            (::std::mem::size_of::<i32>()),
         );
-        (__tmp_1).clone()
+        ((__tmp_1).clone())
     };
     assert!(({ ((*y.borrow()) == 4) }));
     let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 8])));

@@ -14,37 +14,42 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<CxxVector<i32>>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
-    CxxVector::resize((v.as_pointer()).bind_lvalue(), 2_usize);
+    CxxVector::resize((v.as_pointer()).bind_lvalue(), (2_usize));
     CxxVector::resize(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer())
-            .bind_lvalue(),
-        2_usize,
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        (2_usize),
     );
     CxxVector::resize(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue()).as_pointer())
-            .bind_lvalue(),
-        1_usize,
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        (1_usize),
     );
     (CxxVector::element(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer())
-            .bind_lvalue(),
-        0_usize,
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        (0_usize),
     )
     .bind_lvalue())
     .as_pointer()
     .write(1);
     (CxxVector::element(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer())
-            .bind_lvalue(),
-        1_usize,
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        (1_usize),
     )
     .bind_lvalue())
     .as_pointer()
     .write(5);
     (CxxVector::element(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue()).as_pointer())
-            .bind_lvalue(),
-        0_usize,
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        (0_usize),
     )
     .bind_lvalue())
     .as_pointer()

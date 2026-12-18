@@ -41,7 +41,7 @@ pub fn fill_1(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>
     ({
         (*arr.upgrade().deref())
             .decay()
-            .offset(0_usize)
+            .offset((0_usize))
             .bind_lvalue()
     })
     .as_pointer()
@@ -49,7 +49,7 @@ pub fn fill_1(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>
     ({
         (*arr.upgrade().deref())
             .decay()
-            .offset(1_usize)
+            .offset((1_usize))
             .bind_lvalue()
     })
     .as_pointer()

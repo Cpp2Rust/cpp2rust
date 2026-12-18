@@ -44,7 +44,7 @@ pub fn make_array_6(__return: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) {
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    __return.write(Box::<[i32]>::from([1, 2, 3]));
+    __return.write(Box::<[i32]>::from(([1, 2, 3])));
     return;
 }
 pub fn tag_7(mut calls: Ptr<i32>) -> Ptr<i8> {
@@ -82,7 +82,7 @@ fn main_0() -> i32 {
     let mut result: i64 = {
         let mut __tmp_2 = { (({ bump_0((calls.as_pointer()), 1) }) as i64) };
         let mut __tmp_3 = { (({ bump_0((calls.as_pointer()), 2) }) as i64) };
-        __tmp_2
+        (__tmp_2)
     };
     printf!(b"order value=%ld calls=%d\n", result, (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
@@ -111,15 +111,15 @@ fn main_0() -> i32 {
     result = {
         let mut __tmp_7 = { (({ read_calls_8((calls.as_pointer())) }) as i64) };
         let mut __tmp_8 = { (({ bump_0((calls.as_pointer()), 2) }) as i64) };
-        __tmp_7
+        (__tmp_7)
     };
     printf!(b"snapshot value=%ld state=%d\n", result, (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
-    result = 1_i64;
+    result = (1_i64);
     printf!(
         b"pure n=%zu value=%ld folded=%ld calls=%d\n",
         1,
-        10_i64,
+        (10_i64),
         result,
         (*calls.borrow())
     );

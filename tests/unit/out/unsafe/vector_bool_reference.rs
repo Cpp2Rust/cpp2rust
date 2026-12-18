@@ -22,37 +22,37 @@ unsafe fn main_0() -> i32 {
         )
     ));
     object!(r1, (VectorBoolReference), |r1| (r1).write(
-        VectorBoolReference::new(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
+        VectorBoolReference::new(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)))
     ));
     {
         temporary!(__tmp_0: VectorBoolReference = ZeroInitialization::zero_init());
         assert!(
-            (VectorBoolReference::operator_bool(
+            ((VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_0,
                     (&raw mut __tmp_0).write(VectorBoolReference::new(CxxVector::element(
                         (&mut v1).bind_lvalue(),
-                        0_usize
+                        (0_usize)
                     )))
                 ))
                 .bind_lvalue_const()
-            )) && (VectorBoolReference::operator_bool((&mut r1).bind_lvalue_const()))
+            )) && (VectorBoolReference::operator_bool((&mut r1).bind_lvalue_const())))
         )
     };
-    VectorBoolReference::assign((&mut r1).bind_lvalue(), false);
+    VectorBoolReference::assign((&mut r1).bind_lvalue(), (false));
     {
         temporary!(__tmp_1: VectorBoolReference = ZeroInitialization::zero_init());
         assert!(
-            !(VectorBoolReference::operator_bool(
+            (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_1,
                     (&raw mut __tmp_1).write(VectorBoolReference::new(CxxVector::element(
                         (&mut v1).bind_lvalue(),
-                        0_usize
+                        (0_usize)
                     )))
                 ))
                 .bind_lvalue_const()
-            ))
+            )))
         )
     };
     object!(it, (VectorBoolIterator<VectorBoolReference>), |it| (it)
@@ -61,19 +61,21 @@ unsafe fn main_0() -> i32 {
         )));
     object!(r2, (VectorBoolReference), |r2| (r2)
         .write(Indirection::indirection((&mut it).bind_lvalue_const())));
-    VectorBoolReference::assign((&mut r2).bind_lvalue(), true);
+    VectorBoolReference::assign((&mut r2).bind_lvalue(), (true));
     {
         temporary!(__tmp_2: VectorBoolReference = ZeroInitialization::zero_init());
-        assert!(VectorBoolReference::operator_bool(
-            (temporary!(
-                __tmp_2,
-                (&raw mut __tmp_2).write(VectorBoolReference::new(CxxVector::element(
-                    (&mut v1).bind_lvalue(),
-                    0_usize
-                )))
+        assert!(
+            (VectorBoolReference::operator_bool(
+                (temporary!(
+                    __tmp_2,
+                    (&raw mut __tmp_2).write(VectorBoolReference::new(CxxVector::element(
+                        (&mut v1).bind_lvalue(),
+                        (0_usize)
+                    )))
+                ))
+                .bind_lvalue_const()
             ))
-            .bind_lvalue_const()
-        ))
+        )
     };
     {
         temporary!(__tmp_3: VectorBoolReference = ZeroInitialization::zero_init());
@@ -82,26 +84,26 @@ unsafe fn main_0() -> i32 {
                 __tmp_3,
                 (&raw mut __tmp_3).write(VectorBoolReference::new(CxxVector::element(
                     (&mut v1).bind_lvalue(),
-                    0_usize
+                    (0_usize)
                 )))
             ))
             .bind_lvalue(),
-            false,
+            (false),
         )
     };
     {
         temporary!(__tmp_4: VectorBoolReference = ZeroInitialization::zero_init());
         assert!(
-            !(VectorBoolReference::operator_bool(
+            (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_4,
                     (&raw mut __tmp_4).write(VectorBoolReference::new(CxxVector::element(
                         (&mut v1).bind_lvalue(),
-                        0_usize
+                        (0_usize)
                     )))
                 ))
                 .bind_lvalue_const()
-            ))
+            )))
         )
     };
     {
@@ -125,13 +127,13 @@ unsafe fn main_0() -> i32 {
                         )))
                     ))
                     .bind_lvalue(),
-                    true,
+                    (true),
                 ))
                 .as_ptr() as *mut VectorBoolReference)
                     .bind_lvalue_const(),
             )
         };
-        assert!((b) && ((i) == (1)));
+        assert!(((b) && ((i) == (1))));
     }
     return 0;
 }

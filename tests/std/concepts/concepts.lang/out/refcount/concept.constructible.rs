@@ -41,7 +41,7 @@ const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
 const _: () = assert!(!(false), "!std::constructible_from<Meters, const Ratio &>");
 pub fn test_0() {
     let source: Value<(Value<i32>, Value<p1_constructible_from_Ratio>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((2))),
         Rc::new(RefCell::new(
             (p1_constructible_from_Ratio {
                 numerator: 9,
@@ -74,14 +74,14 @@ pub fn test_0() {
         }
     );
     assert!(
-        (({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
+        ((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .with(|__s| __s.value)
             == 2)
             && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
                 .as_pointer()
                 .read())
-                == 3)
+                == 3))
     );
 }
 #[derive(

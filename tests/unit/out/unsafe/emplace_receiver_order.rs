@@ -13,10 +13,10 @@ pub unsafe fn select_rows_0(
 ) -> *mut CxxVector<CxxVector<i32>> {
     (*calls).prefix_inc();
     (*((CxxVector::element(
-        ((CxxVector::element((rows).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+        ((CxxVector::element((rows).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
             as *mut CxxVector<i32>)
             .bind_lvalue(),
-        2_usize,
+        (2_usize),
     )
     .bind_lvalue())
     .as_ptr() as *mut i32)) = 9;
@@ -53,7 +53,7 @@ unsafe fn main_0() -> i32 {
                             .bind_parameter_object(),),
                     )
                 });
-                CxxVector::reserve((&mut rows).bind_lvalue(), 2_usize);
+                CxxVector::reserve((&mut rows).bind_lvalue(), (2_usize));
                 let mut calls: i32 = 0;
                 if (bound != 0) {
                     let mut receiver: *mut CxxVector<CxxVector<i32>> = select_rows_0(
@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
                                             __tmp_1 = CxxVector::data(
                                                 ((CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
-                                                    0_usize
+                                                    (0_usize)
                                                 )
                                                 .bind_lvalue())
                                                 .as_ptr()
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
                                             __tmp_2 = CxxVector::data(
                                                 ((CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
-                                                    0_usize
+                                                    (0_usize)
                                                 )
                                                 .bind_lvalue())
                                                 .as_ptr()
@@ -142,7 +142,7 @@ unsafe fn main_0() -> i32 {
                                             __tmp_4 = CxxVector::data(
                                                 ((CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
-                                                    0_usize
+                                                    (0_usize)
                                                 )
                                                 .bind_lvalue())
                                                 .as_ptr()
@@ -155,7 +155,7 @@ unsafe fn main_0() -> i32 {
                                             __tmp_5 = CxxVector::data(
                                                 ((CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
-                                                    0_usize
+                                                    (0_usize)
                                                 )
                                                 .bind_lvalue())
                                                 .as_ptr()
@@ -185,18 +185,18 @@ unsafe fn main_0() -> i32 {
                 libc::printf(
                     c"source=%d inserted=%d calls=%d\n".as_ptr() as *const libc::c_char,
                     (*((CxxVector::element(
-                        ((CxxVector::element((&mut rows).bind_lvalue(), 0_usize).bind_lvalue())
+                        ((CxxVector::element((&mut rows).bind_lvalue(), (0_usize)).bind_lvalue())
                             .as_ptr() as *mut CxxVector<i32>)
                             .bind_lvalue(),
-                        2_usize,
+                        (2_usize),
                     )
                     .bind_lvalue())
                     .as_ptr() as *mut i32)),
                     (*((CxxVector::element(
-                        ((CxxVector::element((&mut rows).bind_lvalue(), 1_usize).bind_lvalue())
+                        ((CxxVector::element((&mut rows).bind_lvalue(), (1_usize)).bind_lvalue())
                             .as_ptr() as *mut CxxVector<i32>)
                             .bind_lvalue(),
-                        2_usize,
+                        (2_usize),
                     )
                     .bind_lvalue())
                     .as_ptr() as *mut i32)),

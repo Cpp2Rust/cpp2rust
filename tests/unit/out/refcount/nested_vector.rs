@@ -17,7 +17,7 @@ fn main_0() -> i32 {
     object!(v2, (CxxVector<i32>), |v2| Constructor::constructor(
         (v2.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay()),
             1
         ))))
         .as_pointer())
@@ -31,7 +31,7 @@ fn main_0() -> i32 {
         (((CxxVector::at(
             ((CxxVector::back((v1.as_pointer()).bind_lvalue()).bind_lvalue()).as_pointer())
                 .bind_lvalue(),
-            0_usize
+            (0_usize)
         )
         .bind_lvalue())
         .as_pointer()

@@ -53,6 +53,8 @@ std::unique_ptr<Complex[]> fft(std::unique_ptr<Complex[]> &a, int N) {
   return y;
 }
 
+template <long N> long magnitude() { return std::abs(N); }
+
 int main() {
   int N = 4;
   std::unique_ptr<Complex[]> a = std::make_unique<Complex[]>(N);
@@ -77,5 +79,6 @@ int main() {
   int narrowed_ll = std::abs(small_ll);
   assert(narrowed == 7);
   assert(narrowed_ll == 8);
+  assert(magnitude<-9>() == 9);
   return 0;
 }

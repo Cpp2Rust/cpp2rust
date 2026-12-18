@@ -39,7 +39,7 @@ const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
 const _: () = assert!(!(false), "!std::constructible_from<Meters, const Ratio &>");
 pub unsafe fn test_0() {
     let mut source: (i32, p1_constructible_from_Ratio) = (
-        2,
+        (2),
         (p1_constructible_from_Ratio {
             numerator: 9,
             denominator: 3,
@@ -50,14 +50,18 @@ pub unsafe fn test_0() {
         ((p1_constructible_from_Meters, i32)),
         |converted| {
             {
-                let (__return, (__arg0,)) =
-                    (&raw mut (*(converted)).0, ((&mut source.0).bind_lvalue(),));
+                let (__return, (__arg0,)) = (
+                    &raw mut (*(converted)).0,
+                    ((&mut (source).0).bind_lvalue(),),
+                );
                 let __arg0 = (__arg0.as_ptr() as *mut i32);
                 p1_constructible_from_Meters::constructor_1(__return, (*__arg0));
             };
             {
-                let (__return, (__arg0,)) =
-                    (&raw mut (*(converted)).1, ((&mut source.1).bind_lvalue(),));
+                let (__return, (__arg0,)) = (
+                    &raw mut (*(converted)).1,
+                    ((&mut (source).1).bind_lvalue(),),
+                );
                 let __arg0 = (__arg0.as_ptr() as *mut p1_constructible_from_Ratio);
                 __return.write(p1_constructible_from_Ratio::to_i32(LvalueRef::bind(
                     &raw const (*__arg0),
@@ -66,7 +70,7 @@ pub unsafe fn test_0() {
         }
     );
     assert!(
-        (((*(((&raw const (*(&mut converted as *const (p1_constructible_from_Meters, i32))).0)
+        ((((*(((&raw const (*(&mut converted as *const (p1_constructible_from_Meters, i32))).0)
             .bind_lvalue_const())
         .as_ptr() as *mut p1_constructible_from_Meters))
             .value)
@@ -75,7 +79,7 @@ pub unsafe fn test_0() {
                 .1)
                 .bind_lvalue_const())
             .as_ptr() as *mut i32))
-                == (3))
+                == (3)))
     );
 }
 #[repr(C)]

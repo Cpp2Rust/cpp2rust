@@ -148,23 +148,27 @@ pub fn test_0() {
             )
         }),
     ));
-    assert!(libcc2rs::is_lt(({ (*order.borrow()) })));
-    assert!(libcc2rs::is_gt(
-        ({
-            p1_defaulted_three_way_Version::operator_cmp(
-                LvalueRef::bind(new_version.as_pointer()),
-                LvalueRef::bind(old_version.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_eq(
-        ({
-            p1_defaulted_three_way_Version::operator_cmp(
-                LvalueRef::bind(old_version.as_pointer()),
-                LvalueRef::bind(old_version.as_pointer()),
-            )
-        })
-    ));
+    assert!((libcc2rs::is_lt(({ (*order.borrow()) }))));
+    assert!(
+        (libcc2rs::is_gt(
+            ({
+                p1_defaulted_three_way_Version::operator_cmp(
+                    LvalueRef::bind(new_version.as_pointer()),
+                    LvalueRef::bind(old_version.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_eq(
+            ({
+                p1_defaulted_three_way_Version::operator_cmp(
+                    LvalueRef::bind(old_version.as_pointer()),
+                    LvalueRef::bind(old_version.as_pointer()),
+                )
+            })
+        ))
+    );
     assert!(
         ({
             p1_defaulted_three_way_Version::operator_eq(
@@ -173,22 +177,26 @@ pub fn test_0() {
             )
         })
     );
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_defaulted_three_way_Version::operator_cmp(
-                LvalueRef::bind(old_version.as_pointer()),
-                LvalueRef::bind(new_version.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gteq(
-        ({
-            p1_defaulted_three_way_Version::operator_cmp(
-                LvalueRef::bind(new_version.as_pointer()),
-                LvalueRef::bind(old_version.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                p1_defaulted_three_way_Version::operator_cmp(
+                    LvalueRef::bind(old_version.as_pointer()),
+                    LvalueRef::bind(new_version.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            ({
+                p1_defaulted_three_way_Version::operator_cmp(
+                    LvalueRef::bind(new_version.as_pointer()),
+                    LvalueRef::bind(old_version.as_pointer()),
+                )
+            })
+        ))
+    );
 }
 thread_local!(
     pub static three_way_calls_1: Value<i32> = Rc::new(RefCell::new(0));
@@ -297,46 +305,56 @@ pub fn test_2() {
         Rc::new(RefCell::new(p1_user_written_three_way_Money { cents: 150 }));
     let large: Value<p1_user_written_three_way_Money> =
         Rc::new(RefCell::new(p1_user_written_three_way_Money { cents: 900 }));
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_user_written_three_way_Money::operator_cmp(
-                LvalueRef::bind(small.as_pointer()),
-                LvalueRef::bind(large.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_user_written_three_way_Money::operator_cmp(
-                LvalueRef::bind(small.as_pointer()),
-                LvalueRef::bind(large.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gt(
-        ({
-            p1_user_written_three_way_Money::operator_cmp(
-                LvalueRef::bind(large.as_pointer()),
-                LvalueRef::bind(small.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_lteq(
-        ({
-            p1_user_written_three_way_Money::operator_cmp(
-                LvalueRef::bind(small.as_pointer()),
-                LvalueRef::bind(small.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gteq(
-        ({
-            p1_user_written_three_way_Money::operator_cmp(
-                LvalueRef::bind(large.as_pointer()),
-                LvalueRef::bind(small.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                p1_user_written_three_way_Money::operator_cmp(
+                    LvalueRef::bind(small.as_pointer()),
+                    LvalueRef::bind(large.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                p1_user_written_three_way_Money::operator_cmp(
+                    LvalueRef::bind(small.as_pointer()),
+                    LvalueRef::bind(large.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gt(
+            ({
+                p1_user_written_three_way_Money::operator_cmp(
+                    LvalueRef::bind(large.as_pointer()),
+                    LvalueRef::bind(small.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lteq(
+            ({
+                p1_user_written_three_way_Money::operator_cmp(
+                    LvalueRef::bind(small.as_pointer()),
+                    LvalueRef::bind(small.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            ({
+                p1_user_written_three_way_Money::operator_cmp(
+                    LvalueRef::bind(large.as_pointer()),
+                    LvalueRef::bind(small.as_pointer()),
+                )
+            })
+        ))
+    );
     assert!((three_way_calls_1.with(|rc| *rc.borrow()) == 5));
     assert!(
         ({
@@ -467,23 +485,27 @@ pub fn test_3() {
             )
         }),
     ));
-    assert!(libcc2rs::is_lt(({ (*order.borrow()) })));
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_weaker_category_Temperature::operator_cmp(
-                LvalueRef::bind(cold.as_pointer()),
-                LvalueRef::bind(warm.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gteq(
-        ({
-            p1_weaker_category_Temperature::operator_cmp(
-                LvalueRef::bind(warm.as_pointer()),
-                LvalueRef::bind(cold.as_pointer()),
-            )
-        })
-    ));
+    assert!((libcc2rs::is_lt(({ (*order.borrow()) }))));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                p1_weaker_category_Temperature::operator_cmp(
+                    LvalueRef::bind(cold.as_pointer()),
+                    LvalueRef::bind(warm.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            ({
+                p1_weaker_category_Temperature::operator_cmp(
+                    LvalueRef::bind(warm.as_pointer()),
+                    LvalueRef::bind(cold.as_pointer()),
+                )
+            })
+        ))
+    );
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -559,30 +581,36 @@ pub fn test_4() {
         Rc::new(RefCell::new(p1_three_way_without_equality_Rank {
             value: 2,
         }));
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_three_way_without_equality_Rank::operator_cmp(
-                LvalueRef::bind(low.as_pointer()),
-                LvalueRef::bind(high.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_three_way_without_equality_Rank::operator_cmp(
-                LvalueRef::bind(low.as_pointer()),
-                LvalueRef::bind(high.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gteq(
-        ({
-            p1_three_way_without_equality_Rank::operator_cmp(
-                LvalueRef::bind(high.as_pointer()),
-                LvalueRef::bind(low.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                p1_three_way_without_equality_Rank::operator_cmp(
+                    LvalueRef::bind(low.as_pointer()),
+                    LvalueRef::bind(high.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                p1_three_way_without_equality_Rank::operator_cmp(
+                    LvalueRef::bind(low.as_pointer()),
+                    LvalueRef::bind(high.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            ({
+                p1_three_way_without_equality_Rank::operator_cmp(
+                    LvalueRef::bind(high.as_pointer()),
+                    LvalueRef::bind(low.as_pointer()),
+                )
+            })
+        ))
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

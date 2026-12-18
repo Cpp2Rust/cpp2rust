@@ -12,8 +12,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let p: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(1.5_f64)),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((1.5_f64))),
+        Rc::new(RefCell::new((2))),
     )));
     let mut first: f64 = (({ (*p.borrow()).get_value::<0>().as_pointer().bind_lvalue() })
         .as_pointer()

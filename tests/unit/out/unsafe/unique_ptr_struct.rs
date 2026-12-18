@@ -29,20 +29,22 @@ unsafe fn main_0() -> i32 {
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*p.as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .x += 10;
-    (*p.as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .y = (((*p
+    (*(p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
-    .x) + ((*p
+    .x += 10;
+    (*(p)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+    .y = (((*(p)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+    .x) + ((*(p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
     .y));
     let mut s: i32 = sum_0(
-        (*((p
+        (*(((p)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)
             .bind_lvalue())

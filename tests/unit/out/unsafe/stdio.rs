@@ -23,7 +23,7 @@ pub unsafe fn test_fputc_0() {
 }
 pub unsafe fn test_fputs_1() {
     libc::fputs(
-        (c"hello".as_ptr().cast_mut()).cast_const(),
+        ((c"hello".as_ptr().cast_mut()).cast_const()),
         (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
     );
     libc::fputc(
@@ -32,7 +32,7 @@ pub unsafe fn test_fputs_1() {
     );
     let mut s: *const libc::c_char = (c"from variable".as_ptr().cast_mut()).cast_const();
     libc::fputs(
-        s,
+        (s),
         (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
     );
     libc::fputc(
@@ -46,7 +46,7 @@ pub unsafe fn test_fputs_1() {
         (('\0' as i32) as libc::c_char),
     ];
     libc::fputs(
-        (buf.as_mut_ptr()).cast_const(),
+        ((buf.as_mut_ptr()).cast_const()),
         (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
     );
     libc::fputc(
@@ -55,9 +55,9 @@ pub unsafe fn test_fputs_1() {
     );
 }
 pub unsafe fn test_puts_2() {
-    libc::puts((c"puts hello".as_ptr().cast_mut()).cast_const());
+    libc::puts(((c"puts hello".as_ptr().cast_mut()).cast_const()));
     let mut s: *const libc::c_char = (c"puts variable".as_ptr().cast_mut()).cast_const();
-    libc::puts(s);
+    libc::puts((s));
 }
 pub unsafe fn test_fileno_3() {
     assert!(
@@ -74,11 +74,11 @@ pub unsafe fn test_fileno_3() {
     );
     let mut file: *const libc::c_char =
         (c"cpp2rust_fileno_test.tmp".as_ptr().cast_mut()).cast_const();
-    let mut fp: *mut ::libc::FILE = libc::fopen(file, (c"wb".as_ptr().cast_mut()).cast_const());
+    let mut fp: *mut ::libc::FILE = libc::fopen((file), ((c"wb".as_ptr().cast_mut()).cast_const()));
     assert!((!((fp).is_null())));
-    assert!(((libc::fileno(fp)) > (2)));
-    libc::fclose(fp);
-    assert!(((libc::unlink(file)) == (0)));
+    assert!(((libc::fileno((fp))) > (2)));
+    libc::fclose((fp));
+    assert!(((libc::unlink((file))) == (0)));
 }
 pub fn main() {
     unsafe {

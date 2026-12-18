@@ -46,8 +46,8 @@ unsafe fn main_0() -> i32 {
     let mut high: *mut i32 = (&mut values[(1) as usize] as *mut i32);
     assert!(
         ((*(({
-            let __a: *const _ = &mut low;
-            let __b: *const _ = &mut high;
+            let __a: *const _ = (&mut low);
+            let __b: *const _ = (&mut high);
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b.bind_lvalue_const()
             } else {
@@ -59,8 +59,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((*(({
-            let __a: *const _ = &mut high;
-            let __b: *const _ = &mut low;
+            let __a: *const _ = (&mut high);
+            let __b: *const _ = (&mut low);
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b.bind_lvalue_const()
             } else {
@@ -72,8 +72,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((*(({
-            let __a: *const _ = &mut low;
-            let __b: *const _ = &mut high;
+            let __a: *const _ = (&mut low);
+            let __b: *const _ = (&mut high);
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b.bind_lvalue_const()
             } else {
@@ -85,8 +85,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((*(({
-            let __a: *const _ = &mut high;
-            let __b: *const _ = &mut low;
+            let __a: *const _ = (&mut high);
+            let __b: *const _ = (&mut low);
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b.bind_lvalue_const()
             } else {

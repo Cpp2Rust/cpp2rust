@@ -14,44 +14,47 @@ fn main_0() -> i32 {
     object!(v1, (CxxVector<bool>), |v1| Constructor::constructor(
         (v1.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay()),
             1
         ))))
         .as_pointer())
         .bind_parameter_object(),)
     ));
     object!(r1, (VectorBoolReference), |r1| (r1.clone()).write(
-        VectorBoolReference::new(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize))
+        VectorBoolReference::new(CxxVector::element(
+            (v1.as_pointer()).bind_lvalue(),
+            (0_usize)
+        ))
     ));
     {
         temporary!(__tmp_0: Value<VectorBoolReference > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (VectorBoolReference::operator_bool(
+            ((VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_0,
                     (__tmp_0.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
                         (v1.as_pointer()).bind_lvalue(),
-                        0_usize
+                        (0_usize)
                     )))
                 ))
                 .bind_lvalue_const()
-            )) && (VectorBoolReference::operator_bool((r1.as_pointer()).bind_lvalue_const()))
+            )) && (VectorBoolReference::operator_bool((r1.as_pointer()).bind_lvalue_const())))
         )
     };
-    VectorBoolReference::assign((r1.as_pointer()).bind_lvalue(), false);
+    VectorBoolReference::assign((r1.as_pointer()).bind_lvalue(), (false));
     {
         temporary!(__tmp_1: Value<VectorBoolReference > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            !(VectorBoolReference::operator_bool(
+            (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_1,
                     (__tmp_1.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
                         (v1.as_pointer()).bind_lvalue(),
-                        0_usize
+                        (0_usize)
                     )))
                 ))
                 .bind_lvalue_const()
-            ))
+            )))
         )
     };
     object!(it, (VectorBoolIterator<VectorBoolReference>), |it| (it
@@ -62,19 +65,21 @@ fn main_0() -> i32 {
     object!(r2, (VectorBoolReference), |r2| (r2.clone()).write(
         Indirection::indirection((it.as_pointer()).bind_lvalue_const())
     ));
-    VectorBoolReference::assign((r2.as_pointer()).bind_lvalue(), true);
+    VectorBoolReference::assign((r2.as_pointer()).bind_lvalue(), (true));
     {
         temporary!(__tmp_2: Value<VectorBoolReference > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(VectorBoolReference::operator_bool(
-            (temporary!(
-                __tmp_2,
-                (__tmp_2.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                    (v1.as_pointer()).bind_lvalue(),
-                    0_usize
-                )))
+        assert!(
+            (VectorBoolReference::operator_bool(
+                (temporary!(
+                    __tmp_2,
+                    (__tmp_2.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
+                        (v1.as_pointer()).bind_lvalue(),
+                        (0_usize)
+                    )))
+                ))
+                .bind_lvalue_const()
             ))
-            .bind_lvalue_const()
-        ))
+        )
     };
     {
         temporary!(__tmp_3: Value<VectorBoolReference > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -83,33 +88,33 @@ fn main_0() -> i32 {
                 __tmp_3,
                 (__tmp_3.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
                     (v1.as_pointer()).bind_lvalue(),
-                    0_usize
+                    (0_usize)
                 )))
             ))
             .bind_lvalue(),
-            false,
+            (false),
         )
     };
     {
         temporary!(__tmp_4: Value<VectorBoolReference > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            !(VectorBoolReference::operator_bool(
+            (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_4,
                     (__tmp_4.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
                         (v1.as_pointer()).bind_lvalue(),
-                        0_usize
+                        (0_usize)
                     )))
                 ))
                 .bind_lvalue_const()
-            ))
+            )))
         )
     };
     {
         object!(v, (CxxVector<bool>), |v| Constructor::constructor(
             (v.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([false, false, false,])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([false, false, false,])))).decay()),
                 3
             ))))
             .as_pointer())
@@ -128,13 +133,13 @@ fn main_0() -> i32 {
                         )))
                     ))
                     .bind_lvalue(),
-                    true,
+                    (true),
                 ))
                 .as_pointer())
                 .bind_lvalue_const(),
             )
         };
-        assert!((b) && (i == 1));
+        assert!(((b) && (i == 1)));
     }
     return 0;
 }
