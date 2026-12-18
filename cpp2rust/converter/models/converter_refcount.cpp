@@ -2083,7 +2083,9 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
-  if (RuleRegistry::ReturnsInSlot(ctx_, expr) && ConvertInBlockStorage(expr)) {
+  bool return_slot = !IsUserDefinedDecl(expr->getConstructor()->getParent()) &&
+                     UsesReturnSlot(expr->getType());
+  if (return_slot && ConvertInBlockStorage(expr)) {
     return false;
   }
 
@@ -2092,6 +2094,12 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
                      getConversionKind() != ConversionKind::Unboxed;
   PushConversionKind push(*this, boxed_array ? ConversionKind::Pointee
                                              : ConversionKind::Unboxed);
+
+  if (expr->getType()->isArrayType() && BuildsInStorage(expr)) {
+    ConvertArrayConstruct(expr);
+    MarkFresh();
+    return false;
+  }
 
   if (auto str = GetMappedAsString(expr, expr->getArgs(), expr->getNumArgs());
       !str.empty()) {
@@ -2106,6 +2114,10 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
       StrCat(str);
     }
     return false;
+  }
+  if (return_slot) {
+    expr->dump();
+    llvm::report_fatal_error("no rule for the constructor of a library class");
   }
 
   auto *ctor = expr->getConstructor();
@@ -2180,6 +2192,7 @@ void ConverterRefCount::ConvertVariadicArg(clang::Expr *arg) {
     StrCat(ConvertFreshPointer(arg));
     return;
   }
+  PushExprKind push(*this, ExprKind::RValue);
   Convert(arg);
 }
 

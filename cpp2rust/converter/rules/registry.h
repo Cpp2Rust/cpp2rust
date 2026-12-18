@@ -55,11 +55,7 @@ bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsReference(const clang::Expr *expr);
 
-// Whether the rule of expr constructs its result in storage, through ret.
-bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr);
-
-const std::vector<std::string> *
-GetMappedTypeTraits(const clang::CXXRecordDecl *record);
+const clang::FunctionDecl *GetRuleFunction(const clang::Expr *expr);
 
 std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
                                        clang::Expr *expr, clang::Expr **args,
