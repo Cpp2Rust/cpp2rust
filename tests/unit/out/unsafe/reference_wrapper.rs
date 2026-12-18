@@ -46,13 +46,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
         ({
-            temporary!(
-                __tmp_0,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_0),
-                    (ref_1).bind_lvalue_const()
-                )
-            );
+            temporary!(__tmp_0, (&raw mut __tmp_0).write(ref_1));
             set_0(ParameterObject::bind(&mut __tmp_0), 99)
         })
     };
@@ -63,13 +57,7 @@ unsafe fn main_0() -> i32 {
             "{:} {:}\n",
             i1,
             ({
-                temporary!(
-                    __tmp_1,
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_1),
-                        (ref_1).bind_lvalue_const()
-                    )
-                );
+                temporary!(__tmp_1, (&raw mut __tmp_1).write(ref_1));
                 read_1(ParameterObject::bind(&mut __tmp_1))
             }),
         );

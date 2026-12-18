@@ -223,50 +223,46 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<RandomAccessIterator<Eq> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                {
-                    let __v: Value<Ptr<Eq>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(
-                        Indirection::indirection(
-                            (temporary!(__tmp_2, {
-                                let __it = (temporary!(
-                                    __tmp_3,
-                                    (__tmp_3.as_pointer())
-                                        .write(CxxVector::begin((eqs.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_parameter_object();
-                                let __last = (temporary!(
-                                    __tmp_4,
-                                    (__tmp_4.as_pointer())
-                                        .write(CxxVector::end((eqs.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_parameter_object();
-                                while NotEqualComparable::is_not_equal(
-                                    __it.as_pointer().bind_lvalue_const(),
-                                    __last.as_pointer().bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
-                                    two.as_pointer().clone().bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        __it.as_pointer().bind_lvalue(),
-                                    );
-                                }
-                                MoveConstructible::move_constructor(
-                                    (__tmp_2.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
-                                );
-                            }))
-                            .bind_lvalue_const(),
-                        )
-                        .as_pointer(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }
-                .v
-            } == 2)
+                let __v: Value<Ptr<Eq>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_2, {
+                            let __it = (temporary!(
+                                __tmp_3,
+                                (__tmp_3.as_pointer())
+                                    .write(CxxVector::begin((eqs.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_parameter_object();
+                            let __last = (temporary!(
+                                __tmp_4,
+                                (__tmp_4.as_pointer())
+                                    .write(CxxVector::end((eqs.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_parameter_object();
+                            while NotEqualComparable::is_not_equal(
+                                __it.as_pointer().bind_lvalue_const(),
+                                __last.as_pointer().bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                    .as_pointer()
+                                    .bind_lvalue_const(),
+                                two.as_pointer().clone().bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (__tmp_2.as_pointer()),
+                                __it.as_pointer().bind_rvalue(),
+                            );
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+            .with(|__s| __s.v)
+                == 2)
         )
     };
     {
@@ -371,50 +367,46 @@ fn main_0() -> i32 {
         temporary!(__tmp_11: Value<RandomAccessIterator<Cmp> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                {
-                    let __v: Value<Ptr<Cmp>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(
-                        Indirection::indirection(
-                            (temporary!(__tmp_11, {
-                                let __it = (temporary!(
-                                    __tmp_12,
-                                    (__tmp_12.as_pointer())
-                                        .write(CxxVector::begin((cmps.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_parameter_object();
-                                let __last = (temporary!(
-                                    __tmp_13,
-                                    (__tmp_13.as_pointer())
-                                        .write(CxxVector::end((cmps.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_parameter_object();
-                                while NotEqualComparable::is_not_equal(
-                                    __it.as_pointer().bind_lvalue_const(),
-                                    __last.as_pointer().bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
-                                    three.as_pointer().clone().bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        __it.as_pointer().bind_lvalue(),
-                                    );
-                                }
-                                MoveConstructible::move_constructor(
-                                    (__tmp_11.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
-                                );
-                            }))
-                            .bind_lvalue_const(),
-                        )
-                        .as_pointer(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }
-                .v
-            } == 3)
+                let __v: Value<Ptr<Cmp>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_11, {
+                            let __it = (temporary!(
+                                __tmp_12,
+                                (__tmp_12.as_pointer())
+                                    .write(CxxVector::begin((cmps.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_parameter_object();
+                            let __last = (temporary!(
+                                __tmp_13,
+                                (__tmp_13.as_pointer())
+                                    .write(CxxVector::end((cmps.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_parameter_object();
+                            while NotEqualComparable::is_not_equal(
+                                __it.as_pointer().bind_lvalue_const(),
+                                __last.as_pointer().bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                    .as_pointer()
+                                    .bind_lvalue_const(),
+                                three.as_pointer().clone().bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (__tmp_11.as_pointer()),
+                                __it.as_pointer().bind_rvalue(),
+                            );
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+            .with(|__s| __s.v)
+                == 3)
         )
     };
     object!(frees, (CxxVector<Free>), |frees| Constructor::constructor(
@@ -474,51 +466,46 @@ fn main_0() -> i32 {
         temporary!(__tmp_16: Value<RandomAccessIterator<Free> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                {
-                    let __v: Value<Ptr<Free>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(
-                        Indirection::indirection(
-                            (temporary!(__tmp_16, {
-                                let __it = (temporary!(
-                                    __tmp_17,
-                                    (__tmp_17.as_pointer()).write(CxxVector::begin(
-                                        (frees.as_pointer()).bind_lvalue()
-                                    ))
-                                ))
-                                .bind_parameter_object();
-                                let __last = (temporary!(
-                                    __tmp_18,
-                                    (__tmp_18.as_pointer())
-                                        .write(CxxVector::end((frees.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_parameter_object();
-                                while NotEqualComparable::is_not_equal(
-                                    __it.as_pointer().bind_lvalue_const(),
-                                    __last.as_pointer().bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
-                                    ftwo.as_pointer().clone().bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        __it.as_pointer().bind_lvalue(),
-                                    );
-                                }
-                                MoveConstructible::move_constructor(
-                                    (__tmp_16.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
-                                );
-                            }))
-                            .bind_lvalue_const(),
-                        )
-                        .as_pointer(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }
-                .v
-            } == 2)
+                let __v: Value<Ptr<Free>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_16, {
+                            let __it = (temporary!(
+                                __tmp_17,
+                                (__tmp_17.as_pointer())
+                                    .write(CxxVector::begin((frees.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_parameter_object();
+                            let __last = (temporary!(
+                                __tmp_18,
+                                (__tmp_18.as_pointer())
+                                    .write(CxxVector::end((frees.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_parameter_object();
+                            while NotEqualComparable::is_not_equal(
+                                __it.as_pointer().bind_lvalue_const(),
+                                __last.as_pointer().bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                    .as_pointer()
+                                    .bind_lvalue_const(),
+                                ftwo.as_pointer().clone().bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (__tmp_16.as_pointer()),
+                                __it.as_pointer().bind_rvalue(),
+                            );
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+            .with(|__s| __s.v)
+                == 2)
         )
     };
     object!(m, (Map<Lt, (Value<Lt>, Value<i32>)>), |m| (m.clone())

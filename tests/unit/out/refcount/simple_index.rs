@@ -37,7 +37,7 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
         0_usize
     )));
-    let mut copy: Ptr<bool> = ({ (*r.borrow()).bind_lvalue_const().as_pointer().read() });
+    let mut copy: Ptr<bool> = ({ (*r.borrow()).clone() });
     assert!(copy.read());
     return 0;
 }
