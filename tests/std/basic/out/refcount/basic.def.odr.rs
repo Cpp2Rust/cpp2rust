@@ -257,7 +257,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
                 global_12.with(Value::clone).as_pointer(),
             ))
         });
@@ -294,7 +294,7 @@ pub fn test_14() {
         }
     )));
     let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
     ({ (*f.borrow()).call() });
@@ -620,7 +620,8 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn read_30(object: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) -> i32 {
+pub fn read_30(object: LvalueRef<Const<p9_unused_copy_constructor_HasUndefinedCopyCtor>>) -> i32 {
+    let object = object.as_pointer();
     return object.with(|__s| __s.value);
 }
 pub fn test_31() {
@@ -628,7 +629,7 @@ pub fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!((({ read_30(a.as_pointer(),) }) == 3));
+    assert!((({ read_30(LvalueRef::bind(a.as_pointer()),) }) == 3));
     assert!((ctor_calls_29.with(|rc| *rc.borrow()) == 1));
 }
 thread_local!(
@@ -834,7 +835,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p9_unused_copy_constructor_HasUn
     }
 }
 impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )

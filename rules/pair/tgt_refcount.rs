@@ -81,29 +81,32 @@ fn f16<T1, T2>(a0: (Value<T1>, Value<T2>)) -> Value<T1> {
     a0.0
 }
 
-fn f17<const T1: usize, T2, T3>(
+fn f17<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }
 
-fn f19<const T1: usize, T2, T3>(
+fn f19<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }
 
-fn f21<const T1: usize, T2, T3>(
+fn f21<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }
@@ -187,11 +190,12 @@ fn f26<
     a0
 }
 
-fn f27<const T1: usize, T2, T3>(
+fn f27<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }

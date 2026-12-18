@@ -16,7 +16,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, f64)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
         let mut i: i32 = 0;
@@ -70,11 +70,13 @@ unsafe fn main_0() -> i32 {
                     {
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).0,
-                            (&raw const (*(__tmp_0)).0).bind_lvalue_const(),
+                            (&raw const (*(__tmp_0).bind_lvalue_const().as_const_ptr()).0)
+                                .bind_lvalue_const(),
                         );
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).1,
-                            (&raw const (*(__tmp_0)).1).bind_lvalue_const(),
+                            (&raw const (*(__tmp_0).bind_lvalue_const().as_const_ptr()).1)
+                                .bind_lvalue_const(),
                         );
                     }
                 }
@@ -104,11 +106,13 @@ unsafe fn main_0() -> i32 {
                     {
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).0,
-                            (&raw const (*(__tmp_1)).0).bind_lvalue_const(),
+                            (&raw const (*(__tmp_1).bind_lvalue_const().as_const_ptr()).0)
+                                .bind_lvalue_const(),
                         );
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).1,
-                            (&raw const (*(__tmp_1)).1).bind_lvalue_const(),
+                            (&raw const (*(__tmp_1).bind_lvalue_const().as_const_ptr()).1)
+                                .bind_lvalue_const(),
                         );
                     }
                 }

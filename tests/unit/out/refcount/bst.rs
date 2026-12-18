@@ -59,7 +59,7 @@ fn main_0() -> i32 {
             value: 0,
         })))));
     let _dtor_tree = std::mem::DropGuard::new(tree.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let n1: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
@@ -68,7 +68,7 @@ fn main_0() -> i32 {
             value: 1,
         })))));
     let _dtor_n1 = std::mem::DropGuard::new(n1.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let n2: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
@@ -77,7 +77,7 @@ fn main_0() -> i32 {
             value: 2,
         })))));
     let _dtor_n2 = std::mem::DropGuard::new(n2.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let n3: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
@@ -86,7 +86,7 @@ fn main_0() -> i32 {
             value: 3,
         })))));
     let _dtor_n3 = std::mem::DropGuard::new(n3.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let n4: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
@@ -95,7 +95,7 @@ fn main_0() -> i32 {
             value: 4,
         })))));
     let _dtor_n4 = std::mem::DropGuard::new(n4.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let mut ptr1: Ptr<node_t> = ({ (*tree.borrow()).as_pointer() });
     ptr1 = ({ insert_1((ptr1).clone(), ({ (*n1.borrow()).as_pointer() })) });

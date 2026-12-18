@@ -17,8 +17,8 @@ fn f2(a0: Ptr<::std::fs::File>) -> Ptr<::std::fs::File> {
     a0
 }
 
-fn f3(a0: Ptr<::std::fs::File>) -> Ptr<::std::fs::File> {
-    a0
+fn f3(a0: LvalueRef<::std::fs::File>) -> Ptr<::std::fs::File> {
+    a0.as_pointer()
 }
 
 fn f4(a0: Ptr<::std::fs::File>) -> Ptr<::std::fs::File> {

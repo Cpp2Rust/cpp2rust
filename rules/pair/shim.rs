@@ -2,9 +2,9 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ArgRepr, AsPointer, AssignableFrom, AssignableFromUnsafe, BindTo, BindToUnsafe, ByteRepr,
-    Const, ConstructibleFrom, ConstructibleFromUnsafe, FnPtrArg, LvalueRef, LvalueRefUnsafe, Ptr,
-    RvalueRef, RvalueRefUnsafe, Value, record_from_repr,
+    ArgRepr, AsPointer, AssignableFrom, AssignableFromUnsafe, ByteRepr, Const,
+    ConstReferenceBinding, ConstructibleFrom, ConstructibleFromUnsafe, FnPtrArg, LvalueRef,
+    LvalueRefUnsafe, Ptr, ReferenceBinding, RvalueRef, RvalueRefUnsafe, Value, record_from_repr,
 };
 
 pub trait TupleElement<const N: usize> {

@@ -27,12 +27,12 @@ impl NoCopy {
     }
 }
 impl MoveAssignable for NoCopy {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> *mut NoCopy {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
         let this = (this.as_ptr() as *mut NoCopy);
         let o = (o.as_ptr() as *mut NoCopy);
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -53,12 +53,15 @@ impl PrivateCopy {
     }
 }
 impl MoveAssignable for PrivateCopy {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<PrivateCopy>) -> *mut PrivateCopy {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        o: RvalueRef<PrivateCopy>,
+    ) -> LvalueRef<PrivateCopy> {
         let this = (this.as_ptr() as *mut PrivateCopy);
         let o = (o.as_ptr() as *mut PrivateCopy);
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for PrivateCopy {
@@ -110,7 +113,8 @@ impl VecHolder {
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
     (*p).v.postfix_inc();
 }
-pub unsafe fn bump_ref_1(r: *mut Immovable) {
+pub unsafe fn bump_ref_1(r: LvalueRef<Immovable>) {
+    let r = (r.as_ptr() as *mut Immovable);
     (*r).v.postfix_inc();
 }
 pub fn main() {
@@ -135,7 +139,7 @@ unsafe fn main_0() -> i32 {
     assert!((((p.v) == (3)) && ((q.v) == (0))));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;
-    bump_ref_1(&mut im);
+    bump_ref_1(LvalueRef::bind(&mut im));
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
     assert!((((*pim).v) == (5)));
     object!(c, (Container), |c| {
@@ -154,7 +158,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }

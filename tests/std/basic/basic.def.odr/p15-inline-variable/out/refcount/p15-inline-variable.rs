@@ -92,7 +92,9 @@ thread_local!(
         let __static: Value<AssertsDtorCountAtExit> =
             Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 1 }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(check_4.with(Value::clone).as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                check_4.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -106,7 +108,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
                 shared_5.with(Value::clone).as_pointer(),
             ))
         });

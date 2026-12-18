@@ -80,6 +80,8 @@ pub struct TypeInfo {
     pub generic: Option<i32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference_marker: Option<ReferenceMarker>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub is_parameter_object: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -96,7 +98,6 @@ pub enum ReferenceMarker {
     LvalueConst,
     Rvalue,
     RvalueConst,
-    ParameterObject,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]

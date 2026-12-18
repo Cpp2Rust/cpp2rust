@@ -24,7 +24,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut f: Option<Box<i32>> = Some(Box::new(8));
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(f)
         .as_deref()

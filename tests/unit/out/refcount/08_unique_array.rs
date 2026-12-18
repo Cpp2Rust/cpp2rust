@@ -15,7 +15,7 @@ fn main_0() -> i32 {
         (0..(2_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
     let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*g.borrow()).decay().offset((0_usize)) }).write(11);
     ({ (*g.borrow()).decay().offset((1_usize)) }).write(12);

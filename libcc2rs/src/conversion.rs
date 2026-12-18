@@ -6,7 +6,7 @@ use crate::rc::Ptr;
 use crate::reference::{Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
-pub trait Constructor<Args>: Sized {
+pub trait Constructor<Args>: ByteRepr + Sized {
     fn constructor(this: Ptr<Self>, args: Args);
 }
 
@@ -263,7 +263,7 @@ macro_rules! scalar_requirements {
     (@refcount <$($param:ident),*> $ty:ty, $reference:ident) => {
         impl<$($param,)* M: Cv> ConstructibleFrom<($reference<M>,)> for $ty
         where
-            $ty: ByteRepr,
+            $ty: Destructible,
             M::Object: ConversionFunction<$ty>,
         {
             #[inline]

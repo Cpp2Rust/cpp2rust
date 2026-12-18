@@ -18,21 +18,34 @@ pub struct Pair {
     #[byte_size(8)]
     pub x2: Ptr<i32>,
 }
-pub fn mkPair_0(x1: Ptr<i32>, x2: Ptr<i32>) -> Pair {
+pub fn mkPair_0(x1: LvalueRef<i32>, x2: LvalueRef<i32>) -> Pair {
+    let x1 = x1.as_pointer();
+    let x2 = x2.as_pointer();
     return Pair {
         x1: (x1).clone(),
         x2: (x2).clone(),
     };
 }
-pub fn fill_1(arr: Ptr<Option<Value<Box<[Ptr<i32>]>>>>, n1: Ptr<i32>) {
+pub fn fill_1(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>) {
+    let arr = arr.as_pointer();
+    let n1 = n1.as_pointer();
     let n2: Value<i32> = Rc::new(RefCell::new((n1.read())));
-    let pair: Value<Pair> = Rc::new(RefCell::new(({ mkPair_0((n1).clone(), n2.as_pointer()) })));
+    let pair: Value<Pair> = Rc::new(RefCell::new(
+        ({
+            mkPair_0(
+                LvalueRef::bind((n1).clone()),
+                LvalueRef::bind(n2.as_pointer()),
+            )
+        }),
+    ));
     ({ (*arr.upgrade().deref()).decay().offset((0_usize)) })
         .write(({ (*pair.borrow()).x1.clone() }).clone());
     ({ (*arr.upgrade().deref()).decay().offset((1_usize)) })
         .write(({ (*pair.borrow()).x2.clone() }).clone());
 }
-pub fn any_2(arr: Ptr<Option<Value<Box<[Ptr<i32>]>>>>, n1: Ptr<i32>) -> bool {
+pub fn any_2(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>) -> bool {
+    let arr = arr.as_pointer();
+    let n1 = n1.as_pointer();
     let mut out: bool = false;
     {
         let mut i: i32 = 0;
@@ -61,9 +74,19 @@ fn main_0() -> i32 {
                 .collect::<Box<[_]>>(),
         )))));
     let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ fill_1(arr.as_pointer(), n.as_pointer()) });
-    return (({ any_2(arr.as_pointer(), n.as_pointer()) }) as i32);
+    ({
+        fill_1(
+            LvalueRef::bind(arr.as_pointer()),
+            LvalueRef::bind(n.as_pointer()),
+        )
+    });
+    return (({
+        any_2(
+            LvalueRef::bind(arr.as_pointer()),
+            LvalueRef::bind(n.as_pointer()),
+        )
+    }) as i32);
 }
 pub fn __cpp2rust_init_globals() {}

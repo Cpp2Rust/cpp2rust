@@ -58,7 +58,9 @@ impl Default for Alloc_int_ {
         }
     }
 }
-pub fn operator_eq_3(a: Ptr<Alloc_int_>, b: Ptr<Alloc_int_>) -> bool {
+pub fn operator_eq_3(a: LvalueRef<Const<Alloc_int_>>, b: LvalueRef<Const<Alloc_int_>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
 }
 pub fn test_4() {
@@ -197,7 +199,8 @@ pub fn test_7() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    );
+    )
+    .as_pointer();
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } != { (p).clone() }));
     assert!((CxxVector::size((a.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
@@ -249,7 +252,8 @@ pub fn test_8() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    );
+    )
+    .as_pointer();
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2));
     assert!(
@@ -300,9 +304,11 @@ impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     }
 }
 pub fn operator_eq_10(
-    _a0: Ptr<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
-    _a1: Ptr<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>,
+    _a0: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+    _a1: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
 ) -> bool {
+    let _a0 = _a0.as_pointer();
+    let _a1 = _a1.as_pointer();
     return true;
 }
 pub fn test_11() {
@@ -328,7 +334,8 @@ pub fn test_11() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    );
+    )
+    .as_pointer();
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2));
     assert!((always_equal_allocations_9.with(|rc| *rc.borrow()) == 2));
@@ -355,9 +362,11 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     }
 }
 pub fn operator_eq_13(
-    _a0: Ptr<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
-    _a1: Ptr<p91_move_assignment_empty_allocator_EmptyAlloc_int_>,
+    _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+    _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
 ) -> bool {
+    let _a0 = _a0.as_pointer();
+    let _a1 = _a1.as_pointer();
     return true;
 }
 pub fn test_14() {
@@ -383,7 +392,8 @@ pub fn test_14() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    );
+    )
+    .as_pointer();
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(((CxxVector::element((a.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2));
     assert!((empty_allocations_12.with(|rc| *rc.borrow()) == 2));
@@ -426,7 +436,10 @@ pub fn test_15() {
                     )
                 );
                 temporary!(__tmp_6, Alloc_int_::constructor_2(__tmp_6.as_pointer(), 7));
-                operator_eq_3(__tmp_5.as_pointer(), __tmp_6.as_pointer())
+                operator_eq_3(
+                    LvalueRef::bind(__tmp_5.as_pointer()),
+                    LvalueRef::bind(__tmp_6.as_pointer()),
+                )
             })
         )
     };
@@ -451,7 +464,8 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_eq_3((a).clone(), (b).clone()) }));
+        __return
+            .write(({ operator_eq_3(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -461,7 +475,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_eq_10((a).clone(), (b).clone()) }));
+        __return.write(
+            ({ operator_eq_10(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -471,7 +487,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_eq_13((a).clone(), (b).clone()) }));
+        __return.write(
+            ({ operator_eq_13(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
     }
 }
 pub fn __cpp2rust_init_globals() {

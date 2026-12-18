@@ -190,22 +190,22 @@ impl Counted {
     }
 }
 impl CopyAssignable for Counted {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Counted>>) -> LvalueRef<Counted> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for Counted {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted>) -> Ptr<Counted> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl Default for Counted {
@@ -320,7 +320,7 @@ fn main_0() -> i32 {
     );
     let t: Value<State> = Rc::new(RefCell::new((*s.borrow()).clone()));
     let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     array_elem!(
         CxxVector::element((field_ptr!(t.as_pointer(), elems)).bind_lvalue(), (2_usize)),
@@ -578,7 +578,7 @@ fn main_0() -> i32 {
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
     let _dtor_va = std::mem::DropGuard::new(va.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     CxxVector::push_back_rvalue(
         (va.decay().offset(0_usize)).bind_lvalue(),
@@ -599,7 +599,7 @@ fn main_0() -> i32 {
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
     let _dtor_vc = std::mem::DropGuard::new(vc.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         for __i in 0..2 {

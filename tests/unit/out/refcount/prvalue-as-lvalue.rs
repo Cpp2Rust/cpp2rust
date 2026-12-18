@@ -6,8 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn foo_0(a: Ptr<i32>) -> Ptr<i32> {
-    return (a).clone();
+pub fn foo_0(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
+    let a = a.as_pointer();
+    return LvalueRef::bind((a).clone());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -16,7 +17,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let mut pa: Ptr<i32> = (a.as_pointer());
-    let b: Ptr<i32> = ({ foo_0((pa).clone()) });
+    let b: Ptr<i32> = ({ foo_0(LvalueRef::bind((pa).clone())) }).as_pointer();
     assert!(((b.read()) == 1));
     return 0;
 }

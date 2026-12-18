@@ -49,7 +49,8 @@ impl Outer {
         field!(this, name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
     }
 }
-pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
+pub fn make_0(__return: Ptr<Outer>, calls: LvalueRef<i32>) {
+    let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -78,7 +79,8 @@ pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
     };
     return;
 }
-pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
+pub fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let values = values.as_pointer();
     let mut total: i32 = 0;
     {
         object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1
@@ -111,27 +113,27 @@ fn main_0() -> i32 {
     let mut member: i32 = {
         temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            sum_1(
+            sum_1(LvalueRef::bind(
                 (match temporary!(
                     __tmp_1,
-                    ({ make_0(__tmp_1.as_pointer(), calls.as_pointer(),) })
+                    ({ make_0(__tmp_1.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
                 ) {
                     __tmp_0 => field_ptr!(__tmp_0, values),
                 }),
-            )
+            ))
         })
     };
     let mut nested: i32 = {
         temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            sum_1(
+            sum_1(LvalueRef::bind(
                 (match temporary!(
                     __tmp_3,
-                    ({ make_0(__tmp_3.as_pointer(), calls.as_pointer(),) })
+                    ({ make_0(__tmp_3.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
                 ) {
                     __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
                 }),
-            )
+            ))
         })
     };
     let mut element: i32 = {
@@ -139,7 +141,7 @@ fn main_0() -> i32 {
         (CxxVector::at(
             (match temporary!(
                 __tmp_5,
-                ({ make_0(__tmp_5.as_pointer(), calls.as_pointer(),) })
+                ({ make_0(__tmp_5.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
             ) {
                 __tmp_4 => field_ptr!(__tmp_4, values),
             })
@@ -152,7 +154,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_7: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match temporary!(
             __tmp_7,
-            ({ make_0(__tmp_7.as_pointer(), calls.as_pointer(),) })
+            ({ make_0(__tmp_7.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
         ) {
             __tmp_6 => array_field_ptr!(__tmp_6, name),
         })
@@ -162,7 +164,7 @@ fn main_0() -> i32 {
     let mut aggregate: i32 = {
         temporary!(__tmp_9: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            sum_1(
+            sum_1(LvalueRef::bind(
                 (match temporary!(__tmp_9, {
                     Constructor::constructor(
                         (field_ptr!(__tmp_9.as_pointer(), values)),
@@ -189,7 +191,7 @@ fn main_0() -> i32 {
                 }) {
                     __tmp_8 => field_ptr!(field_ptr!(__tmp_8, inner), values),
                 }),
-            )
+            ))
         })
     };
     printf!(

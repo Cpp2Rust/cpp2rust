@@ -50,7 +50,8 @@ pub fn test_1() {
     MoveAssignable::move_assign(
         (dst.as_pointer()).bind_lvalue(),
         (src.as_pointer()).bind_rvalue(),
-    );
+    )
+    .as_pointer();
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
             == (CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize))))

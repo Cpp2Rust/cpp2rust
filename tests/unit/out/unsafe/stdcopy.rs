@@ -37,17 +37,25 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, c: *mut Counter) -> *mut Tally {
+    pub unsafe fn operator_assign_1(
+        this: LvalueRef<Self>,
+        c: LvalueRef<Counter>,
+    ) -> LvalueRef<Tally> {
         let this = (this.as_ptr() as *mut Tally);
+        let c = (c.as_ptr() as *mut Counter);
         (*this).seen = (*c).hits.postfix_inc();
         (*this).mutated = true;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn operator_assign_2(this: LvalueRef<Self>, c: *const Counter) -> *mut Tally {
+    pub unsafe fn operator_assign_2(
+        this: LvalueRef<Self>,
+        c: LvalueRef<Const<Counter>>,
+    ) -> LvalueRef<Tally> {
         let this = (this.as_ptr() as *mut Tally);
+        let c = (c.as_ptr() as *const Counter);
         (*this).seen = (*c).hits;
         (*this).mutated = false;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -335,14 +343,26 @@ impl AssignableFrom<LvalueRef<Counter>> for Tally {
     unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Counter>) -> LvalueRef<Self> {
         let lhs = (lhs.as_ptr() as *mut Self);
         let rhs = (rhs.as_ptr() as *mut Counter);
-        LvalueRef::bind(&mut (*Self::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), rhs)))
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_1(
+                LvalueRef::bind(&raw mut (*lhs)),
+                LvalueRef::bind(rhs),
+            ))
+            .as_ptr() as *mut Self)),
+        )
     }
 }
 impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
     unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<Counter>>) -> LvalueRef<Self> {
         let lhs = (lhs.as_ptr() as *mut Self);
         let rhs = (rhs.as_ptr() as *const Counter);
-        LvalueRef::bind(&mut (*Self::operator_assign_2(LvalueRef::bind(&raw mut (*lhs)), rhs)))
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_2(
+                LvalueRef::bind(&raw mut (*lhs)),
+                LvalueRef::bind(rhs),
+            ))
+            .as_ptr() as *mut Self)),
+        )
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -23,7 +23,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     {
         let __p = buf;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };

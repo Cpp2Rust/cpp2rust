@@ -17,15 +17,15 @@ fn t3<T1, T2>() -> T2 {
 
 unsafe fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     ret: *mut (T1, T2),
-    a0: *const (T1, T2),
+    a0: LvalueRef<Const<(T1, T2)>>,
 ) {
     CopyConstructible::copy_constructor(
         &raw mut (*ret).0,
-        (&raw const (*a0).0).bind_lvalue_const(),
+        (&raw const (*a0.as_const_ptr()).0).bind_lvalue_const(),
     );
     CopyConstructible::copy_constructor(
         &raw mut (*ret).1,
-        (&raw const (*a0).1).bind_lvalue_const(),
+        (&raw const (*a0.as_const_ptr()).1).bind_lvalue_const(),
     );
 }
 fn f7<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {

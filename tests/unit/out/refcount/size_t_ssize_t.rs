@@ -103,7 +103,7 @@ pub fn size_t_in_rules_3() {
     assert!((mx > mn));
     let m: Value<Map<u64, (Value<u64>, Value<u64>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         temporary!(__tmp_4: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -171,7 +171,7 @@ pub fn size_t_in_rules_3() {
             .with_mut(|__m: &mut Map<u64, (Value<u64>, Value<u64>)>| std::mem::take(__m)),
     ));
     let _dtor_m2 = std::mem::DropGuard::new(m2.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ ((*m2.borrow()).len() == 2_usize) }));
     let p: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new((
@@ -255,13 +255,13 @@ pub fn size_t_in_rules_3() {
         (0..(3_usize)).map(|_| 0_u64).collect::<Box<[_]>>(),
     )))));
     let _dtor_ua = std::mem::DropGuard::new(ua.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*ua.borrow()).decay().offset((1_usize)) }).write(4_u64);
     assert!(((({ (*ua.borrow()).decay().offset((1_usize)) }).read()) == 4_u64));
     let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
     let _dtor_u = std::mem::DropGuard::new(u.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (u.as_pointer()).write((Ptr::alloc((3_usize as u64))).to_owned_opt());
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
@@ -399,8 +399,11 @@ pub fn size_t_in_rules_3() {
                 Rc::new(RefCell::new(({ ((*k.borrow()) as u64) }))),
             )
         };
-        let (__it, __inserted) =
-            Map::emplace((m2.as_pointer()), &__tmp_23.0.as_pointer(), || __tmp_23);
+        let (__it, __inserted) = Map::emplace(
+            (m2.as_pointer()).bind_lvalue().as_pointer(),
+            &__tmp_23.0.as_pointer(),
+            || __tmp_23,
+        );
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),

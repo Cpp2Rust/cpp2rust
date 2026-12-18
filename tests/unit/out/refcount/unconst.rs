@@ -6,11 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn set_0(r: Ptr<i32>) {
+pub fn set_0(r: LvalueRef<i32>) {
+    let r = r.as_pointer();
     r.write(7);
 }
-pub fn set_through_1(v: Ptr<i32>) {
-    ({ set_0((v).clone()) });
+pub fn set_through_1(v: LvalueRef<Const<i32>>) {
+    let v = v.as_pointer();
+    ({ set_0(LvalueRef::bind((v).clone())) });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -23,10 +25,10 @@ fn main_0() -> i32 {
     assert!(({ (p).clone() } == { (q).clone() }));
     let v: Value<i32> = Rc::new(RefCell::new(1));
     let cr: Ptr<i32> = v.as_pointer();
-    ({ set_0((cr).clone()) });
+    ({ set_0(LvalueRef::bind((cr).clone())) });
     assert!(({ ((*v.borrow()) == 7) }));
     (*v.borrow_mut()) = 0;
-    ({ set_through_1(v.as_pointer()) });
+    ({ set_through_1(LvalueRef::bind(v.as_pointer())) });
     assert!(({ ((*v.borrow()) == 7) }));
     return 0;
 }

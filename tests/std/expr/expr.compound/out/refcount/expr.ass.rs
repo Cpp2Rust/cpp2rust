@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn next_0(mut pp: Ptr<Ptr<i32>>, calls: Ptr<i32>) -> Ptr<Ptr<i32>> {
+pub fn next_0(mut pp: Ptr<Ptr<i32>>, calls: LvalueRef<i32>) -> Ptr<Ptr<i32>> {
+    let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -92,7 +93,7 @@ pub fn test_1() {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     {
         match ({ 1 }, {
-            ({ next_0((q.as_pointer()), calls.as_pointer()) })
+            ({ next_0((q.as_pointer()), LvalueRef::bind(calls.as_pointer())) })
         }) {
             (__tmp_16, __tmp_17) => __tmp_17.with_mut(|__tmp_17| {
                 (*__tmp_17) = (*__tmp_17).offset((__tmp_16 as isize));

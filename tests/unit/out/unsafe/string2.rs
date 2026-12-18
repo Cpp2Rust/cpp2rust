@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     arr[(1_usize)] = ('b' as libc::c_char);
     let mut p: *const libc::c_char = (arr).as_ptr().offset((1) as isize);
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
         .to_vec()
     };
     let _dtor_copy = std::mem::DropGuard::new(&raw mut copy, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(
         ((copy) == {

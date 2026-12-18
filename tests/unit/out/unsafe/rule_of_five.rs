@@ -76,11 +76,11 @@ impl Destructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> *mut Buffer {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
         let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *const Buffer);
         if (((this).cast_const()) == (o)) {
-            return &mut (*this);
+            return LvalueRef::bind(&mut (*this));
         }
         (*this).size = (*o).size;
         {
@@ -93,15 +93,15 @@ impl CopyAssignable for Buffer {
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for Buffer {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Buffer>) -> *mut Buffer {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
         let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *mut Buffer);
         if ((this) == (o)) {
-            return &mut (*this);
+            return LvalueRef::bind(&mut (*this));
         }
         (*this).size = (*o).size;
         {
@@ -116,7 +116,7 @@ impl MoveAssignable for Buffer {
         }
         (*o).size = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {

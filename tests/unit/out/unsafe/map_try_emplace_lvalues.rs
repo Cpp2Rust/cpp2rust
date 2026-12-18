@@ -36,13 +36,15 @@ impl Default for Item {
         unsafe { Item { value: 0 } }
     }
 }
-pub unsafe fn receiver_2(m: *mut Map<i32, (i32, Item)>) -> *mut Map<i32, (i32, Item)> {
+pub unsafe fn receiver_2(m: LvalueRef<Map<i32, (i32, Item)>>) -> LvalueRef<Map<i32, (i32, Item)>> {
+    let m = (m.as_ptr() as *mut Map<i32, (i32, Item)>);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
-    return m;
+    return LvalueRef::bind(m);
 }
-pub unsafe fn place_3(n: *mut i32) -> *mut i32 {
+pub unsafe fn place_3(n: LvalueRef<i32>) -> LvalueRef<i32> {
+    let n = (n.as_ptr() as *mut i32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
-    return n;
+    return LvalueRef::bind(n);
 }
 pub static mut temporary_calls_4: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
@@ -107,14 +109,16 @@ impl Owner {
             __v
         })));
     }
-    pub unsafe fn value(this: LvalueRef<Self>) -> *const i32 {
+    pub unsafe fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *mut Owner);
-        return &(*((*this).ptr)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| {
-                v as *const Temporary as *mut Temporary
-            }))
-        .n;
+        return LvalueRef::bind(
+            &(*((*this).ptr)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| {
+                    v as *const Temporary as *mut Temporary
+                }))
+            .n,
+        );
     }
 }
 #[repr(C)]
@@ -168,9 +172,9 @@ pub static mut global_values_7: std::cell::LazyCell<Map<i32, (i32, i32)>> =
         {
             let __static: Map<i32, (i32, i32)> = Map::new();
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut global_values_7,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7),
+                ))
             });
             __static
         }
@@ -279,7 +283,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut m: Map<i32, (i32, Item)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut key: i32 = 0;
     let mut counter: i32 = 0;
@@ -297,9 +301,10 @@ unsafe fn main_0() -> i32 {
     let mut hit: (BidirectionalIterator<(i32, Item)>, bool) = {
         temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
         match (
-            (receiver_2(&mut m) as *mut Map<i32, (i32, Item)>),
+            (((receiver_2(LvalueRef::bind(&mut m))).as_ptr() as *mut Map<i32, (i32, Item)>)
+                as *mut Map<i32, (i32, Item)>),
             ({
-                let __tmp_9 = place_3(&mut counter);
+                let __tmp_9 = ((place_3(LvalueRef::bind(&mut counter))).as_ptr() as *mut i32);
                 (*__tmp_9).prefix_inc();
                 __tmp_9
             } as *mut i32),
@@ -534,7 +539,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut unsigned_map: Map<i32, (i32, u32)> = Map::new();
     let _dtor_unsigned_map = std::mem::DropGuard::new(&raw mut unsigned_map, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut n: u32 = !0_u32;
     let mut wrapped: (BidirectionalIterator<(i32, u32)>, bool) =
@@ -574,7 +579,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut changed: Map<i32, (i32, i32)> = Map::new();
     let _dtor_changed = std::mem::DropGuard::new(&raw mut changed, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(changed).subscript(&(key), || 0_i32)) = 10;
     let mut effects: i32 = 0;
@@ -612,7 +617,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut pointers: Map<i32, (i32, *mut i32)> = Map::new();
     let _dtor_pointers = std::mem::DropGuard::new(&raw mut pointers, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut p: *mut i32 = array.as_mut_ptr();
     let mut pointer: (BidirectionalIterator<(i32, *mut i32)>, bool) =
@@ -636,7 +641,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
                 let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
-                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                 });
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
@@ -761,7 +766,7 @@ unsafe fn main_0() -> i32 {
                             let mut selected: Map<i32, (i32, Item)> = Map::new();
                             let _dtor_selected =
                                 std::mem::DropGuard::new(&raw mut selected, |__p| unsafe {
-                                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                                 });
                             let keys: [i32; 3] = [0, 1, 2];
                             if (hit != 0) {
@@ -963,7 +968,7 @@ unsafe fn main_0() -> i32 {
                 }
                 let mut values: Map<i32, (i32, i32)> = Map::new();
                 let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
-                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                 });
                 let keys: [i32; 3] = [0, 1, 2];
                 if (hit != 0) {
@@ -1028,7 +1033,7 @@ unsafe fn main_0() -> i32 {
                             let mut references: Map<i32, (i32, Held)> = Map::new();
                             let _dtor_references =
                                 std::mem::DropGuard::new(&raw mut references, |__p| unsafe {
-                                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                                 });
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
@@ -1084,7 +1089,7 @@ unsafe fn main_0() -> i32 {
                             let mut arrays: Map<i32, (i32, Held)> = Map::new();
                             let _dtor_arrays =
                                 std::mem::DropGuard::new(&raw mut arrays, |__p| unsafe {
-                                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                                 });
                             let ordinary_array: [i32; 2] = [9, 10];
                             if (hit != 0) {
@@ -1157,7 +1162,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
                 let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
-                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                 });
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
@@ -1325,7 +1330,7 @@ unsafe fn main_0() -> i32 {
                             let mut references: Map<i32, (i32, Held)> = Map::new();
                             let _dtor_references =
                                 std::mem::DropGuard::new(&raw mut references, |__p| unsafe {
-                                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                                 });
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
@@ -1406,17 +1411,20 @@ unsafe fn main_0() -> i32 {
                             let mut owners: Map<i32, (i32, Held)> = Map::new();
                             let _dtor_owners =
                                 std::mem::DropGuard::new(&raw mut owners, |__p| unsafe {
-                                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                                 });
                             {
                                 temporary!(__tmp_122: Owner = ZeroInitialization::zero_init());
                                 {
-                                    match ((Owner::value(LvalueRef::bind(
+                                    match ((((Owner::value(LvalueRef::bind(
                                         &mut (*(temporary!(
                                             __tmp_122,
                                             Owner::constructor_1(&raw mut __tmp_122)
                                         ))),
-                                    )) as *const i32),)
+                                    )))
+                                    .as_ptr()
+                                        as *const i32)
+                                        as *const i32),)
                                     {
                                         (__tmp_121,) => (owners).try_emplace((key), || {
                                             let mut __v: Held = ZeroInitialization::zero_init();
@@ -1443,7 +1451,7 @@ unsafe fn main_0() -> i32 {
     }
     let mut move_only: Map<i32, (i32, (Option<Box<Noncopy>>, i32))> = Map::new();
     let _dtor_move_only = std::mem::DropGuard::new(&raw mut move_only, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut move_new: (
         BidirectionalIterator<(i32, (Option<Box<Noncopy>>, i32))>,
@@ -1493,7 +1501,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut strings: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
     let _dtor_strings = std::mem::DropGuard::new(&raw mut strings, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
         (c"value".as_ptr()),
@@ -1504,7 +1512,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_text = std::mem::DropGuard::new(&raw mut text, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (strings).try_emplace((key), || {
         std::slice::from_raw_parts(

@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn more_refs_0(x1: i32, x2: i32, r1: Ptr<i32>, r2: Ptr<i32>) {
+pub fn more_refs_0(x1: i32, x2: i32, r1: LvalueRef<i32>, r2: LvalueRef<Const<i32>>) {
+    let r1 = r1.as_pointer();
+    let r2 = r2.as_pointer();
     let x1: Value<i32> = Rc::new(RefCell::new(x1));
     let x2: Value<i32> = Rc::new(RefCell::new(x2));
     let rx1: Ptr<i32> = x1.as_pointer();
@@ -47,7 +49,8 @@ thread_local!(
 pub fn store_3(mut v: i32) {
     (*stored_2.with(Value::clone).borrow()).write((v + 1));
 }
-pub fn twice_4(a: Ptr<i32>, mut b: i32) -> i32 {
+pub fn twice_4(a: LvalueRef<i32>, mut b: i32) -> i32 {
+    let a = a.as_pointer();
     a.write((b * 2));
     return (a.read());
 }
@@ -58,7 +61,14 @@ pub fn main() {
 fn main_0() -> i32 {
     let x1: Value<i32> = Rc::new(RefCell::new(1));
     let x2: Value<i32> = Rc::new(RefCell::new(2));
-    ({ more_refs_0(3, 4, x1.as_pointer(), x2.as_pointer()) });
+    ({
+        more_refs_0(
+            3,
+            4,
+            LvalueRef::bind(x1.as_pointer()),
+            LvalueRef::bind(x2.as_pointer()),
+        )
+    });
     assert!(({ (((*x1.borrow()) + (*x2.borrow())) == 21) }));
     let v: Value<Val> = Rc::new(RefCell::new(Val { x: 5 }));
     let mut acc: i32 = ({ sum_1({ (*v.borrow()) }, { (*v.borrow()) }) });
@@ -70,7 +80,12 @@ fn main_0() -> i32 {
     stored_2.with(|rc| *rc.borrow_mut() = (y.as_pointer()));
     ({ store_3({ (*y.borrow()) }) });
     assert!(({ ((*y.borrow()) == 2) }));
-    assert!(({ (({ twice_4(y.as_pointer(), { (*y.borrow()) },) }) == 4) && ((*y.borrow()) == 4) }));
+    assert!(
+        ({
+            (({ twice_4(LvalueRef::bind(y.as_pointer()), { (*y.borrow()) }) }) == 4)
+                && ((*y.borrow()) == 4)
+        })
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -9,7 +9,8 @@ use std::rc::{Rc, Weak};
 pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
     p.write(v);
 }
-pub fn inc_1(r: Ptr<i32>) {
+pub fn inc_1(r: LvalueRef<i32>) {
+    let r = r.as_pointer();
     r.with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -24,7 +25,8 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
-pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
+pub fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let v = v.as_pointer();
     let mut s: i32 = 0;
     {
         object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1
@@ -99,7 +101,7 @@ fn main_0() -> i32 {
     ({ set_0((addr.as_pointer()), 5) });
     assert!(({ ((*addr.borrow()) == 5) }));
     let ref_: Value<i32> = Rc::new(RefCell::new(1));
-    ({ inc_1(ref_.as_pointer()) });
+    ({ inc_1(LvalueRef::bind(ref_.as_pointer())) });
     let alias: Ptr<i32> = ref_.as_pointer();
     alias.with_mut(|__v| __v.postfix_inc());
     assert!(({ ((*ref_.borrow()) == 3) }));
@@ -124,7 +126,7 @@ fn main_0() -> i32 {
     let decayed: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     assert!((({ sum_3(decayed.decay(), 3,) }) == 6));
     let elem_ref: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 1])));
-    ({ inc_1(elem_ref.decay().offset(0)) });
+    ({ inc_1(LvalueRef::bind(elem_ref.decay().offset(0))) });
     assert!(({ ((*elem_ref.borrow())[(0) as usize] == 2) }));
     let mut p: Ptr<i32> = (addr.as_pointer());
     p = (elem.decay().offset(0));
@@ -198,7 +200,7 @@ fn main_0() -> i32 {
             ((Rc::new(RefCell::new(3))).as_pointer()).bind_lvalue_const()
         )
     ));
-    assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
+    assert!((({ total_2(LvalueRef::bind(by_ref.as_pointer()),) }) == 6));
     object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
         Constructor::constructor(
             (elem_ptr.clone()),

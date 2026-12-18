@@ -61,7 +61,12 @@ impl Default for Alloc_int_ {
         }
     }
 }
-pub unsafe fn operator_eq_3(a: *const Alloc_int_, b: *const Alloc_int_) -> bool {
+pub unsafe fn operator_eq_3(
+    a: LvalueRef<Const<Alloc_int_>>,
+    b: LvalueRef<Const<Alloc_int_>>,
+) -> bool {
+    let a = (a.as_ptr() as *const Alloc_int_);
+    let b = (b.as_ptr() as *const Alloc_int_);
     return (((*a).id) == ((*b).id));
 }
 pub unsafe fn test_4() {
@@ -161,7 +166,7 @@ pub unsafe fn test_7() {
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
     let mut p: *mut i32 = CxxVector::data((&mut b).bind_lvalue());
-    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue());
+    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
     assert!(((CxxVector::data((&mut a).bind_lvalue())) != (p)));
     assert!(((CxxVector::size((&mut a).bind_lvalue_const())) == (2_usize)));
     assert!(
@@ -192,7 +197,7 @@ pub unsafe fn test_8() {
     });
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = CxxVector::data((&mut b).bind_lvalue());
-    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue());
+    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
     assert!(((CxxVector::data((&mut a).bind_lvalue())) == (p)));
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), (0_usize))) == (2)));
     assert!(
@@ -244,9 +249,11 @@ impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     }
 }
 pub unsafe fn operator_eq_10(
-    _a0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    _a1: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
+    _a0: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
+    _a1: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
 ) -> bool {
+    let _a0 = (_a0.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+    let _a1 = (_a1.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
     return true;
 }
 pub unsafe fn test_11() {
@@ -263,7 +270,7 @@ pub unsafe fn test_11() {
     );
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = CxxVector::data((&mut b).bind_lvalue());
-    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue());
+    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
     assert!(((CxxVector::data((&mut a).bind_lvalue())) == (p)));
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), (0_usize))) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut always_equal_allocations_9)) == (2)));
@@ -298,9 +305,11 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     }
 }
 pub unsafe fn operator_eq_13(
-    _a0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    _a1: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_,
+    _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
+    _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
 ) -> bool {
+    let _a0 = (_a0.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+    let _a1 = (_a1.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
     return true;
 }
 pub unsafe fn test_14() {
@@ -317,7 +326,7 @@ pub unsafe fn test_14() {
     );
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = CxxVector::data((&mut b).bind_lvalue());
-    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue());
+    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue()).as_ptr();
     assert!(((CxxVector::data((&mut a).bind_lvalue())) == (p)));
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), (0_usize))) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut empty_allocations_12)) == (2)));
@@ -359,7 +368,7 @@ pub unsafe fn test_15() {
                     )
                 );
                 temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
-                operator_eq_3(&mut __tmp_5, &mut __tmp_6)
+                operator_eq_3(LvalueRef::bind(&mut __tmp_5), LvalueRef::bind(&mut __tmp_6))
             })
         )
     };
@@ -389,7 +398,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_eq_3(_a, b)
+                operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }
@@ -404,7 +413,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         __return.write(
             ({
                 let _arg0: *const Self = a;
-                operator_eq_10(_arg0, b)
+                operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(b))
             }),
         );
     }
@@ -419,7 +428,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         __return.write(
             ({
                 let _arg0: *const Self = a;
-                operator_eq_13(_arg0, b)
+                operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(b))
             }),
         );
     }

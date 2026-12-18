@@ -77,9 +77,9 @@ pub static mut check_4: std::cell::LazyCell<AssertsDtorCountAtExit> =
         {
             let __static: AssertsDtorCountAtExit = AssertsDtorCountAtExit { expected: 1 };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut check_4,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut check_4),
+                ))
             });
             __static
         }
@@ -93,9 +93,9 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut shared_5,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut shared_5),
+                ))
             });
             __static
         }

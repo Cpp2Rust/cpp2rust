@@ -17,9 +17,10 @@ pub struct table28_equal_operator_Ticket {
 impl table28_equal_operator_Ticket {
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: *const table28_equal_operator_Ticket,
+        other: LvalueRef<Const<table28_equal_operator_Ticket>>,
     ) -> bool {
         let this = (this.as_ptr() as *const table28_equal_operator_Ticket);
+        let other = (other.as_ptr() as *const table28_equal_operator_Ticket);
         return (((*this).number) == ((*other).number));
     }
 }
@@ -255,9 +256,10 @@ pub struct table28_result_convertible_to_bool_Ticket {
 impl table28_result_convertible_to_bool_Ticket {
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: *const table28_result_convertible_to_bool_Ticket,
+        other: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
     ) -> table28_result_convertible_to_bool_Truth {
         let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
+        let other = (other.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
         return table28_result_convertible_to_bool_Truth {
             value: (((*this).number) == ((*other).number)),
         };
@@ -273,9 +275,10 @@ pub struct table28_result_convertible_to_bool_Badge {
 impl table28_result_convertible_to_bool_Badge {
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: *const i32,
+        other: LvalueRef<Const<i32>>,
     ) -> table28_result_convertible_to_bool_Truth {
         let this = (this.as_ptr() as *const table28_result_convertible_to_bool_Badge);
+        let other = (other.as_ptr() as *const i32);
         return table28_result_convertible_to_bool_Truth {
             value: (((*this).id) == (*other)),
         };
@@ -537,9 +540,10 @@ pub struct table29_member_operator_Version {
 impl table29_member_operator_Version {
     pub unsafe fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        other: *const table29_member_operator_Version,
+        other: LvalueRef<Const<table29_member_operator_Version>>,
     ) -> bool {
         let this = (this.as_ptr() as *const table29_member_operator_Version);
+        let other = (other.as_ptr() as *const table29_member_operator_Version);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)).prefix_inc();
         return (((*this).major) < ((*other).major))
             || ((((*this).major) == ((*other).major)) && (((*this).minor) < ((*other).minor)));
@@ -712,7 +716,7 @@ pub unsafe fn test_3() {
         (table29_member_operator_Version, i32),
     > = Map::new();
     let _dtor_downloads = std::mem::DropGuard::new(&raw mut downloads, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(downloads).subscript(&(new_version), || 0_i32)) = 7;
     (*(downloads).subscript(&(old_version), || 0_i32)) = 3;
@@ -755,9 +759,11 @@ pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
 pub unsafe fn operator_lt_4(
-    lhs: *const table29_other_operator_shapes_Height,
-    rhs: *const table29_other_operator_shapes_Height,
+    lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
+    rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
 ) -> bool {
+    let lhs = (lhs.as_ptr() as *const table29_other_operator_shapes_Height);
+    let rhs = (rhs.as_ptr() as *const table29_other_operator_shapes_Height);
     return (((*lhs).millimeters) < ((*rhs).millimeters));
 }
 #[repr(C)]
@@ -770,9 +776,10 @@ pub struct table29_other_operator_shapes_Depth {
 impl table29_other_operator_shapes_Depth {
     pub unsafe fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        other: *const table29_other_operator_shapes_Depth,
+        other: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const table29_other_operator_shapes_Depth);
+        let other = (other.as_ptr() as *const table29_other_operator_shapes_Depth);
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &((*this).millimeters),
             &((*other).millimeters),
@@ -790,9 +797,10 @@ pub struct table29_other_operator_shapes_Length {
 impl table29_other_operator_shapes_Length {
     pub unsafe fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        _a0: *const table29_other_operator_shapes_Length,
+        _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const table29_other_operator_shapes_Length);
+        let _a0 = (_a0.as_ptr() as *const table29_other_operator_shapes_Length);
         {
             let mut cmp: libcc2rs::StrongOrdering = libcc2rs::StrongOrdering::from(
                 std::cmp::Ord::cmp(&((*this).meters), &((*_a0).meters)),
@@ -805,9 +813,10 @@ impl table29_other_operator_shapes_Length {
     }
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        _a0: *const table29_other_operator_shapes_Length,
+        _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> bool {
         let this = (this.as_ptr() as *const table29_other_operator_shapes_Length);
+        let _a0 = (_a0.as_ptr() as *const table29_other_operator_shapes_Length);
         return (((*this).meters) == ((*_a0).meters));
     }
 }
@@ -921,9 +930,10 @@ pub struct table29_result_convertible_to_bool_Priority {
 impl table29_result_convertible_to_bool_Priority {
     pub unsafe fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        other: *const table29_result_convertible_to_bool_Priority,
+        other: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
     ) -> table29_result_convertible_to_bool_Truth {
         let this = (this.as_ptr() as *const table29_result_convertible_to_bool_Priority);
+        let other = (other.as_ptr() as *const table29_result_convertible_to_bool_Priority);
         return table29_result_convertible_to_bool_Truth {
             value: (((*this).level) < ((*other).level)),
         };
@@ -1105,9 +1115,10 @@ pub struct pairs_spec_p3_members_order_pairs_Rank {
 impl pairs_spec_p3_members_order_pairs_Rank {
     pub unsafe fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        other: *const pairs_spec_p3_members_order_pairs_Rank,
+        other: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
     ) -> bool {
         let this = (this.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
+        let other = (other.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
         return (((*this).value) < ((*other).value));
     }
 }
@@ -1189,7 +1200,10 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
@@ -1199,7 +1213,10 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Self>) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *mut Self);
-        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl AssignableFrom<LvalueRef<Self>> for table28_equal_operator_Ticket {
@@ -1223,7 +1240,10 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
     ) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
@@ -1237,7 +1257,10 @@ impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
     ) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *const i32);
-        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -1247,7 +1270,10 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
@@ -1257,7 +1283,10 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
     unsafe fn less(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Self>) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *mut Self);
-        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -1280,7 +1309,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         __return.write(
             ({
                 let _lhs: *const Self = a;
-                operator_lt_4(_lhs, b)
+                operator_lt_4(LvalueRef::bind(_lhs), LvalueRef::bind(b))
             }),
         );
     }
@@ -1293,7 +1322,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
         __return.write(libcc2rs::is_lt(
-            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), b)),
+            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))),
         ));
     }
 }
@@ -1305,7 +1334,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
         __return.write(libcc2rs::is_lt(
-            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), b)),
+            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))),
         ));
     }
 }
@@ -1320,7 +1349,10 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     ) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
@@ -1334,7 +1366,10 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
     ) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *mut Self);
-        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -1344,7 +1379,10 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {

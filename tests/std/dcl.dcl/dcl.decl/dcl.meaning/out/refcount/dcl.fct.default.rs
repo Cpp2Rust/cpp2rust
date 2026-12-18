@@ -242,7 +242,9 @@ impl p9_not_part_of_the_type_Scale {
         return (a * b);
     }
 }
-pub fn descending_19(a: Ptr<i32>, b: Ptr<i32>) -> bool {
+pub fn descending_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ (a.read()) } > { (b.read()) });
 }
 pub fn test_20() {
@@ -298,9 +300,12 @@ pub fn test_20() {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if (descending_19).call(__a.clone(), __b.clone()) {
+                if (descending_19).call(
+                    __a.clone().bind_lvalue_const(),
+                    __b.clone().bind_lvalue_const(),
+                ) {
                     std::cmp::Ordering::Less
-                } else if (descending_19).call(__b, __a) {
+                } else if (descending_19).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -323,7 +328,10 @@ pub fn test_20() {
             ({
                 temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
                 temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
-                descending_19(__tmp_2.as_pointer(), __tmp_3.as_pointer())
+                descending_19(
+                    LvalueRef::bind(__tmp_2.as_pointer()),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
+                )
             })
         )
     };
@@ -334,7 +342,10 @@ pub fn test_20() {
             (!({
                 temporary!(__tmp_4 = Rc::new(RefCell::new(-1_i32)));
                 temporary!(__tmp_5 = Rc::new(RefCell::new(0)));
-                descending_19(__tmp_4.as_pointer(), __tmp_5.as_pointer())
+                descending_19(
+                    LvalueRef::bind(__tmp_4.as_pointer()),
+                    LvalueRef::bind(__tmp_5.as_pointer()),
+                )
             }))
         )
     };

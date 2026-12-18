@@ -16,7 +16,8 @@ pub struct Triple {
     pub b: bool,
     pub c: i32,
 }
-pub unsafe fn sum_0(t: *const Triple) -> i32 {
+pub unsafe fn sum_0(t: LvalueRef<Const<Triple>>) -> i32 {
+    let t = (t.as_ptr() as *const Triple);
     let __decomp_1: *const Triple = t;
     return ((((*__decomp_1).a) + (if (*__decomp_1).b { 1 } else { 0 })) + ((*__decomp_1).c));
 }
@@ -46,7 +47,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*__decomp_3).a) == (12)));
     assert!(((*__decomp_3).b));
     assert!((((*__decomp_3).c) == (30)));
-    assert!(((sum_0(&t,)) == (43)));
+    assert!(((sum_0(LvalueRef::bind(&t),)) == (43)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

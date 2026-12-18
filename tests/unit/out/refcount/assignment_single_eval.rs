@@ -1391,23 +1391,24 @@ thread_local!(
 #[byte_size(1)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub fn get_1_0(this: LvalueRef<Self>) -> Ptr<u32> {
+    pub fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
         let this = this.as_pointer();
-        return selected_values_34.with(|v| v.decay()).offset(
+        return LvalueRef::bind(selected_values_34.with(|v| v.decay()).offset(
             ({
                 let __idx0 = (0) as usize;
                 selected_values_34.with(|rc| rc.borrow()[__idx0])
             }),
-        );
+        ));
     }
 }
 pub fn test_binding_35() {
     let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
     let __decomp_36: Ptr<IndexedBinding> = owner.as_pointer();
-    let value: Ptr<u32> = ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) });
+    let value: Ptr<u32> =
+        ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer();
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) })
+            ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer()
         }) {
             (__tmp_101, __tmp_102) => __tmp_102.with_mut(|__tmp_102| {
                 (*__tmp_102) = (*__tmp_102).wrapping_add(__tmp_101);
@@ -2131,7 +2132,7 @@ pub fn test_stable_containers_58() {
         __bytes
     }));
     let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (*s.borrow_mut())[((*k.borrow()) as usize)] =
         { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
@@ -2336,7 +2337,7 @@ pub fn test_stable_containers_58() {
     }) as u32);
     let m: Value<Map<i32, (Value<i32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*m.borrow_mut()).subscript((k.as_pointer()), || 0_u32) }).write(10_u32);
     let mut mapped_value: u32 = ({

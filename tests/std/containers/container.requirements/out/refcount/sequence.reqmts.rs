@@ -463,11 +463,11 @@ impl CopyAssignable for p67_assign_fill_Element {
     fn copy_assign(
         this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
-    ) -> Ptr<p67_assign_fill_Element> {
+    ) -> LvalueRef<p67_assign_fill_Element> {
         let this = this.as_pointer();
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 pub fn test_5() {

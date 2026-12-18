@@ -28,8 +28,9 @@ impl Pair {
         let this = this.as_pointer();
         return this.with(|__s| __s.second);
     }
-    pub fn Set(this: LvalueRef<Self>, field: Ptr<i32>, mut new_val: i32) -> i32 {
+    pub fn Set(this: LvalueRef<Self>, field: LvalueRef<i32>, mut new_val: i32) -> i32 {
         let this = this.as_pointer();
+        let field = field.as_pointer();
         ({ Pair::NOP(LvalueRef::bind(this.clone())) });
         let mut old_val: i32 = (field.read());
         field.write(new_val);
@@ -41,7 +42,7 @@ impl Pair {
             + ({
                 Pair::Set(
                     LvalueRef::bind(this.clone()),
-                    field_ptr!(this, first),
+                    LvalueRef::bind(field_ptr!(this, first)),
                     new_first,
                 )
             }));
@@ -52,7 +53,7 @@ impl Pair {
             + ({
                 Pair::Set(
                     LvalueRef::bind(this.clone()),
-                    field_ptr!(this, second),
+                    LvalueRef::bind(field_ptr!(this, second)),
                     new_second,
                 )
             }));
@@ -95,8 +96,9 @@ impl Counter {
         });
         return this.with(|__s| __s.v);
     }
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Counter>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Counter>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -127,7 +129,8 @@ impl Tally {
         return 2;
     }
 }
-pub fn RandomRoute_0(route: Ptr<Route>) -> i32 {
+pub fn RandomRoute_0(route: LvalueRef<Route>) -> i32 {
+    let route = route.as_pointer();
     if ((route.with(|__s| __s.path.first) % 2) != 0) {
         return ({
             Pair::SetFirst(
@@ -171,8 +174,8 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ((((({ RandomRoute_0(route1.as_pointer(),) }) + ({ RandomRoute_0(route2.as_pointer(),) }))
-            as f64)
+        ((((({ RandomRoute_0(LvalueRef::bind(route1.as_pointer()),) })
+            + ({ RandomRoute_0(LvalueRef::bind(route2.as_pointer()),) })) as f64)
             + old_cost)
             == 9_f64)
     );
@@ -182,8 +185,22 @@ fn main_0() -> i32 {
     assert!((({ Counter::Get(LvalueRef::bind(c1.as_pointer()),) }) == 3));
     assert!((({ Counter::Get(LvalueRef::bind(c2.as_pointer()),) }) == 3));
     assert!((({ Counter::Get(LvalueRef::bind((pc).clone()),) }) == 3));
-    assert!(({ Counter::operator_eq(LvalueRef::bind(c1.as_pointer()), c2.as_pointer(),) }));
-    assert!(({ Counter::operator_eq(LvalueRef::bind(c2.as_pointer()), c1.as_pointer(),) }));
+    assert!(
+        ({
+            Counter::operator_eq(
+                LvalueRef::bind(c1.as_pointer()),
+                LvalueRef::bind(c2.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            Counter::operator_eq(
+                LvalueRef::bind(c2.as_pointer()),
+                LvalueRef::bind(c1.as_pointer()),
+            )
+        })
+    );
     assert!(({ (*c1.borrow()).calls } == 3));
     assert!(({ (*c2.borrow()).calls } == 2));
     let t: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));

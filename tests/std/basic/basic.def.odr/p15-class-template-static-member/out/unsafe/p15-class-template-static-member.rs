@@ -63,9 +63,9 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut member_4,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut member_4),
+                ))
             });
             __static
         }
@@ -84,9 +84,9 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut member_5,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut member_5),
+                ))
             });
             __static
         }

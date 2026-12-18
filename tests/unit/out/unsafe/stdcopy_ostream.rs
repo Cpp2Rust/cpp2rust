@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_str = std::mem::DropGuard::new(&raw mut str, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let file: [libc::c_char; 27] = std::mem::transmute(*b"test_stdcopy_ostream\xc3\xa9.txt\0");
     {
@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
             .unwrap()
         };
         let _dtor_ofs = std::mem::DropGuard::new(&raw mut ofs, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         {
             temporary!(__tmp_1: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
                         (str).as_mut_ptr().add((str).len() - 1)
                     ))
                 ) as *mut RandomAccessIterator<libc::c_char>),
-                { (&mut ofs) },
+                { (&mut ofs).bind_lvalue().as_ptr() },
             ) {
                 (__tmp_0, __tmp_2, mut __tmp_4) => {
                     let __it = (__tmp_0).bind_parameter_object().as_ptr();

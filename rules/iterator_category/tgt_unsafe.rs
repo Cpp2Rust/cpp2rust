@@ -43,11 +43,11 @@ unsafe fn f3<'a, T1: CppIterator<T2>, T2>(
     a0: LvalueRef<T1>,
     a1: LvalueRef<Const<T1>>,
 ) -> &'a mut T1 {
-    &mut *CopyAssignable::copy_assign(a0, a1)
+    &mut *CopyAssignable::copy_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f4<'a, T1: CppIterator<T2>, T2>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -> &'a mut T1 {
-    &mut *MoveAssignable::move_assign(a0, a1)
+    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f5<T1: CppIterator<T2>, T2>(

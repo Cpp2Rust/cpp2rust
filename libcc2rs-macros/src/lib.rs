@@ -241,11 +241,12 @@ pub fn derive_cpp_record(input: TokenStream) -> TokenStream {
 }
 
 // The derives of every translated C++ class or union in the unsafe model:
-// ZeroInitializationUnsafe and FnPtrArg.
+// ByteRepr, ZeroInitializationUnsafe and FnPtrArg.
 
 #[proc_macro_derive(CppRecordUnsafe)]
 pub fn derive_cpp_record_unsafe(input: TokenStream) -> TokenStream {
-    let mut impls = initialization::expand_unsafe(input.clone());
+    let mut impls = byte_repr::expand_unsafe(input.clone());
+    impls.extend(initialization::expand_unsafe(input.clone()));
     impls.extend(fn_ptr_arg::expand(input));
     impls
 }

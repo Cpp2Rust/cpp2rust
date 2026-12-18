@@ -11,19 +11,20 @@ pub unsafe fn bump_0(mut calls: *mut i32, mut delta: i32) -> i32 {
     (*calls) += delta;
     return (*calls);
 }
-pub unsafe fn pick_1(a: *mut [i32; 1], mut calls: *mut i32) -> *mut [i32; 1] {
+pub unsafe fn pick_1(a: LvalueRef<[i32; 1]>, mut calls: *mut i32) -> LvalueRef<[i32; 1]> {
+    let a = (a.as_ptr() as *mut [i32; 1]);
     (*calls).prefix_inc();
-    return a;
+    return LvalueRef::bind(a);
 }
 pub static mut global_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut global_array_3: std::cell::LazyCell<[i32; 1]> =
     std::cell::LazyCell::new(|| unsafe { std::array::from_fn::<_, 1, _>(|_| 0_i32) });
-pub unsafe fn global_pick_4() -> *mut [i32; 1] {
+pub unsafe fn global_pick_4() -> LvalueRef<[i32; 1]> {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_2)).prefix_inc();
-    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_3));
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_3)));
 }
 pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
-    match ((global_pick_4() as *const [i32; 1]),) {
+    match ((((global_pick_4()).as_ptr() as *mut [i32; 1]) as *const [i32; 1]),) {
         (__tmp_0,) => 1,
     }
 });
@@ -54,7 +55,10 @@ unsafe fn main_0() -> i32 {
     );
     let mut a: [i32; 1] = std::array::from_fn::<_, 1, _>(|_| 0_i32);
     let mut calls: i32 = 0;
-    let mut n: usize = match ((pick_1(&mut a, (&mut calls as *mut i32)) as *const [i32; 1]),) {
+    let mut n: usize = match (
+        (((pick_1(LvalueRef::bind(&mut a), (&mut calls as *mut i32))).as_ptr() as *mut [i32; 1])
+            as *const [i32; 1]),
+    ) {
         (__tmp_1,) => 1,
     };
     libc::printf(

@@ -62,8 +62,9 @@ pub struct ordering_Key {
     pub v: i32,
 }
 impl ordering_Key {
-    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<ordering_Key>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<ordering_Key>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
@@ -210,7 +211,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Self::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
+        __return.write(
+            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
     }
 }
 pub fn __cpp2rust_init_globals() {}

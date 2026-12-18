@@ -123,7 +123,7 @@ unsafe fn main_0() -> i32 {
                 }),
             };
         let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (0)));
     }
@@ -156,7 +156,7 @@ unsafe fn main_0() -> i32 {
                 ),
             };
         let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         assert!(((cleaned) == (0)));
     }

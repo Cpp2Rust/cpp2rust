@@ -5,23 +5,22 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::{
-    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, BindTo, BindToUnsafe, ByteRepr,
-    Const, ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe,
-    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17EqualityComparable,
-    Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable,
-    Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe, CppRange, CxxAllocator,
-    CxxAllocatorUnsafe, CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible,
-    DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, Disjunction, FalseType, FnPtrArg,
-    ForwardIteratorCategory, Indirection, IndirectionUnsafe, InputIteratorTag,
-    IsThreeWayComparable, IteratorTraits, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
-    ParameterObjectUnsafe, Pointer, PointerUnsafe, PrefixIncrement, PrefixIncrementUnsafe,
+    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, ConstructibleFrom,
+    ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
+    Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
+    Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe,
+    CppRange, CxxAllocator, CxxAllocatorUnsafe, CxxInitializerList, CxxInitializerListUnsafe,
+    DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
+    Disjunction, FalseType, FnPtrArg, ForwardIteratorCategory, Indirection, IndirectionUnsafe,
+    InputIteratorTag, IsThreeWayComparable, IteratorTraits, LessThanComparable,
+    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
+    ParameterObject, ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe,
     PropagateCopyAssignment, PropagateCopyAssignmentUnsafe, PropagateMoveAssignment,
     PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe, Ptr, RandomAccessIterator,
-    RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe, StrongOrdering, Swappable,
-    SwappableUnsafe, SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe,
+    RandomAccessIteratorUnsafe, ReferenceBinding, RvalueRef, RvalueRefUnsafe, StrongOrdering,
+    Swappable, SwappableUnsafe, SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe,
     SynthThreeWayUnsafe, ThreeWayComparable, ThreeWayComparableUnsafe, TrueType, Value,
     ValueInitialization, ValueInitializationUnsafe, ZeroInitialization, ZeroInitializationUnsafe,
     copy_constructed_unsafe, is_neq, move_if_noexcept, move_if_noexcept_unsafe, record_from_repr,
@@ -31,14 +30,14 @@ use crate::{
 // std::vector<T, A> in the refcount model. The elements are in an array of
 // `cap` objects from alloc, of which the first `len` are alive and the others
 // are zero initialized.
-pub struct CxxVector<T, A = CxxAllocator<T>> {
+pub struct CxxVector<T: ByteRepr, A = CxxAllocator<T>> {
     start: Ptr<T>,
     len: usize,
     cap: usize,
     alloc: Value<A>,
 }
 
-impl<T: 'static, A: 'static> CxxVector<T, A> {
+impl<T: ByteRepr, A: ByteRepr> CxxVector<T, A> {
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         this.as_pointer().with(|v| v.len)
     }
@@ -355,13 +354,13 @@ impl<
     }
 }
 
-impl<T: 'static, A: ByteRepr> CxxVector<T, A> {
+impl<T: ByteRepr, A: ByteRepr> CxxVector<T, A> {
     pub fn get_allocator(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<A>> {
         LvalueRef::bind(this.as_pointer().with(|v| v.alloc.as_pointer()))
     }
 }
 
-impl<T: 'static, A: AllocatorTraits<SizeType = usize>> CxxVector<T, A> {
+impl<T: ByteRepr, A: AllocatorTraits<SizeType = usize>> CxxVector<T, A> {
     // [container.reqmts]/57
     pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
         let alloc = this.as_pointer().with(|v| v.alloc.as_pointer());
@@ -488,17 +487,17 @@ impl<
     }
 }
 
-impl<T: 'static, A: 'static> ByteRepr for CxxVector<T, A> {}
+impl<T: ByteRepr, A: ByteRepr> ByteRepr for CxxVector<T, A> {}
 
-impl<T, A> crate::IsNothrowMoveConstructible for CxxVector<T, A> {
+impl<T: ByteRepr, A> crate::IsNothrowMoveConstructible for CxxVector<T, A> {
     type Type = crate::TrueType;
 }
 
-impl<T, A> crate::IsCopyConstructible for CxxVector<T, A> {
+impl<T: ByteRepr, A> crate::IsCopyConstructible for CxxVector<T, A> {
     type Type = crate::TrueType;
 }
 
-impl<T, A> crate::IsThreeWayComparable for CxxVector<T, A> {
+impl<T: ByteRepr, A> crate::IsThreeWayComparable for CxxVector<T, A> {
     type Type = crate::TrueType;
 }
 
@@ -532,7 +531,7 @@ impl<
     }
 }
 
-impl<T, A: ZeroInitialization> ZeroInitialization for CxxVector<T, A> {
+impl<T: ByteRepr, A: ZeroInitialization> ZeroInitialization for CxxVector<T, A> {
     fn zero_init() -> Self {
         Self {
             start: Ptr::null(),
@@ -558,7 +557,7 @@ impl<
     }
 }
 
-impl<T: 'static, A: DefaultConstructible + 'static> Constructor<()> for CxxVector<T, A> {
+impl<T: ByteRepr, A: DefaultConstructible + ByteRepr> Constructor<()> for CxxVector<T, A> {
     fn constructor(this: Ptr<Self>, _: ()) {
         A::default_constructor(Self::allocator(LvalueRef::bind(this.clone())));
         Self::set(LvalueRef::bind(this.clone()), Ptr::null(), 0, 0);
@@ -619,7 +618,7 @@ impl<T: CopyConstructible, A: AllocatorTraits<ValueType = T, SizeType = usize> +
     }
 }
 
-impl<T: 'static, A: MoveConstructible> Constructor<(RvalueRef<Self>,)> for CxxVector<T, A> {
+impl<T: ByteRepr, A: MoveConstructible> Constructor<(RvalueRef<Self>,)> for CxxVector<T, A> {
     fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
         A::move_constructor(
             Self::allocator(LvalueRef::bind(this.clone())),
@@ -631,7 +630,7 @@ impl<T: 'static, A: MoveConstructible> Constructor<(RvalueRef<Self>,)> for CxxVe
 }
 
 // [vector.cons]/1
-impl<T: 'static, A: CopyConstructible> Constructor<(LvalueRef<Const<A>>,)> for CxxVector<T, A> {
+impl<T: ByteRepr, A: CopyConstructible> Constructor<(LvalueRef<Const<A>>,)> for CxxVector<T, A> {
     fn constructor(this: Ptr<Self>, (alloc,): (LvalueRef<Const<A>>,)) {
         A::copy_constructor(Self::allocator(LvalueRef::bind(this.clone())), alloc);
         Self::set(LvalueRef::bind(this.clone()), Ptr::null(), 0, 0);
@@ -712,7 +711,7 @@ where
     }
 }
 
-pub trait MoveConstructStorage<T: 'static, A: 'static> {
+pub trait MoveConstructStorage<T: ByteRepr, A: ByteRepr> {
     fn move_construct(this: Ptr<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>);
 }
 
@@ -754,16 +753,16 @@ impl<T: Cpp17Erasable<A> + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType 
 where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
 {
-    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
         <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as MoveAssignStorage<
             T,
             A,
         >>::move_assign(LvalueRef::bind(this.as_pointer()), src);
-        this.as_pointer()
+        this
     }
 }
 
-pub trait MoveAssignStorage<T: 'static, A: 'static> {
+pub trait MoveAssignStorage<T: ByteRepr, A: ByteRepr> {
     fn move_assign(this: LvalueRef<CxxVector<T, A>>, src: RvalueRef<CxxVector<T, A>>);
 }
 
@@ -804,10 +803,10 @@ where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>: MoveAssignStorage<T, A>,
     A::PropagateOnContainerCopyAssignment: PropagateCopyAssignment<A>,
 {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         let src = src.as_pointer();
         if this.as_pointer() == src {
-            return this.as_pointer();
+            return this;
         }
         let alloc = Self::allocator(LvalueRef::bind(this.as_pointer()));
         let (old, old_len, old_cap) = Self::take(LvalueRef::bind(this.as_pointer()));
@@ -819,13 +818,13 @@ where
         );
         let (start, len) = Self::copied(alloc, LvalueRef::bind(src));
         Self::set(LvalueRef::bind(this.as_pointer()), start, len, len);
-        this.as_pointer()
+        this
     }
 }
 
 // [container.reqmts]/64.3, /65: swap exchanges the allocators too if
 // propagate_on_container_swap is true.
-impl<T: 'static, A: AllocatorTraits> Swappable for CxxVector<T, A>
+impl<T: ByteRepr, A: AllocatorTraits> Swappable for CxxVector<T, A>
 where
     A::PropagateOnContainerSwap: PropagateSwap<A>,
 {
@@ -844,7 +843,7 @@ where
 }
 
 crate::operators!(
-    <T: Cpp17EqualityComparable + 'static, A: 'static> CxxVector<T, A>,
+    <T: Cpp17EqualityComparable + ByteRepr, A: ByteRepr> CxxVector<T, A>,
     is_equal = |a, b| {
         let (x, m) = Self::live(LvalueRef::bind(a));
         let (y, n) = Self::live(LvalueRef::bind(b));
@@ -856,7 +855,7 @@ crate::operators!(
 );
 
 crate::operators!(
-    <T: LessThanComparable + 'static, A: 'static> CxxVector<T, A>,
+    <T: LessThanComparable + ByteRepr, A: ByteRepr> CxxVector<T, A>,
     is_less = |a, b| {
         let (x, m) = Self::live(LvalueRef::bind(a));
         let (y, n) = Self::live(LvalueRef::bind(b));
@@ -875,7 +874,7 @@ crate::operators!(
     is_greater_equal = |a, b| !Self::is_less(LvalueRef::bind(a), LvalueRef::bind(b)),
 );
 
-impl<T: IsThreeWayComparable + ByteRepr + 'static, A: 'static> CxxVector<T, A>
+impl<T: IsThreeWayComparable + ByteRepr, A: ByteRepr> CxxVector<T, A>
 where
     T::Type: SynthThreeWay<T>,
 {
@@ -898,9 +897,9 @@ where
     }
 }
 
-impl<T, A: 'static> ThreeWayComparable for CxxVector<T, A>
+impl<T, A: ByteRepr> ThreeWayComparable for CxxVector<T, A>
 where
-    T: Cpp17EqualityComparable + LessThanComparable + IsThreeWayComparable + 'static,
+    T: Cpp17EqualityComparable + LessThanComparable + IsThreeWayComparable + ByteRepr,
     T::Type: SynthThreeWay<T>,
 {
     type Category = SynthThreeWayResult<T>;
@@ -910,7 +909,7 @@ where
     }
 }
 
-impl<T: 'static, A: 'static> FnPtrArg for CxxVector<T, A> {
+impl<T: ByteRepr, A: ByteRepr> FnPtrArg for CxxVector<T, A> {
     #[inline]
     fn to_repr(self) -> ArgRepr {
         ArgRepr::Record(Box::new(self))
@@ -920,7 +919,7 @@ impl<T: 'static, A: 'static> FnPtrArg for CxxVector<T, A> {
     }
 }
 
-impl<T: 'static, A: 'static> CxxVector<T, A> {
+impl<T: ByteRepr, A: ByteRepr> CxxVector<T, A> {
     fn allocator(this: LvalueRef<Self>) -> Ptr<A> {
         let this = this.as_pointer();
         this.with(|v| v.alloc.as_pointer())
@@ -1656,7 +1655,7 @@ impl<
     // [vector.erasure]/1
     /// # Safety
     /// `this` points to a live vector, and `value` to a live object.
-    pub unsafe fn erase_value<U: ZeroInitializationUnsafe>(
+    pub unsafe fn erase_value<U: ByteRepr>(
         this: LvalueRefUnsafe<Self>,
         value: LvalueRefUnsafe<Const<U>>,
     ) -> usize
@@ -2115,12 +2114,15 @@ where
     Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual>:
         MoveAssignStorageUnsafe<T, A>,
 {
-    unsafe fn move_assign(this: LvalueRefUnsafe<Self>, src: RvalueRefUnsafe<Self>) -> *mut Self {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
         unsafe {
             <Disjunction<A::PropagateOnContainerMoveAssignment, A::IsAlwaysEqual> as
                 MoveAssignStorageUnsafe<T, A>>::move_assign(LvalueRefUnsafe::bind(this.as_ptr()), src);
         }
-        this.as_ptr()
+        this
     }
 }
 
@@ -2195,10 +2197,10 @@ where
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
-    ) -> *mut Self {
+    ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         if std::ptr::eq(this.as_ptr(), src) {
-            return this.as_ptr();
+            return this;
         }
         unsafe {
             let alloc = &raw mut (*this.as_ptr()).alloc;
@@ -2212,7 +2214,7 @@ where
             let (start, len) = Self::copied(alloc, LvalueRefUnsafe::bind(src));
             Self::set(LvalueRefUnsafe::bind(this.as_ptr()), start, len, len);
         }
-        this.as_ptr()
+        this
     }
 }
 
@@ -2239,7 +2241,7 @@ where
 }
 
 crate::operators_unsafe!(
-    <T: Cpp17EqualityComparableUnsafe, A: ZeroInitializationUnsafe> CxxVectorUnsafe<T, A>,
+    <T: Cpp17EqualityComparableUnsafe, A: ZeroInitializationUnsafe + 'static> CxxVectorUnsafe<T, A>,
     is_equal = |a, b| unsafe {
         let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
         m == n
@@ -2256,7 +2258,7 @@ crate::operators_unsafe!(
 );
 
 crate::operators_unsafe!(
-    <T: LessThanComparableUnsafe, A: ZeroInitializationUnsafe> CxxVectorUnsafe<T, A>,
+    <T: LessThanComparableUnsafe, A: ZeroInitializationUnsafe + 'static> CxxVectorUnsafe<T, A>,
     is_less = |a, b| unsafe {
         let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
         for i in 0..m.min(n) {
@@ -2313,7 +2315,7 @@ where
     }
 }
 
-impl<T, A: ZeroInitializationUnsafe> ThreeWayComparableUnsafe for CxxVectorUnsafe<T, A>
+impl<T, A: ZeroInitializationUnsafe + 'static> ThreeWayComparableUnsafe for CxxVectorUnsafe<T, A>
 where
     T: Cpp17EqualityComparableUnsafe + LessThanComparableUnsafe + IsThreeWayComparable,
     T::Type: SynthThreeWayUnsafe<T>,
@@ -2628,7 +2630,7 @@ impl<
 }
 
 // The capacity after inserting n elements into a vector of len elements.
-fn checked_element<T>(start: &Ptr<T>, len: usize, n: usize) -> Ptr<T> {
+fn checked_element<T: ByteRepr>(start: &Ptr<T>, len: usize, n: usize) -> Ptr<T> {
     if n >= len {
         panic!("out of bounds access")
     }
@@ -2638,7 +2640,7 @@ fn checked_element<T>(start: &Ptr<T>, len: usize, n: usize) -> Ptr<T> {
 // [vector.cons]/10: a vector is constructed from a range of forward iterators
 // with no reallocations, and from a range of input iterators one element at a
 // time.
-pub trait RangeInsertion<T: 'static, A: 'static, I, U> {
+pub trait RangeInsertion<T: ByteRepr, A: ByteRepr, I: Indirection + ByteRepr, U: ByteRepr> {
     fn insert(
         this: LvalueRef<CxxVector<T, A>>,
         pos: usize,
@@ -2738,7 +2740,7 @@ impl<
     }
 }
 
-pub trait RangeInsertionUnsafe<T, A, I, U> {
+pub trait RangeInsertionUnsafe<T, A, I: IndirectionUnsafe, U> {
     /// # Safety
     /// `this` points to a live vector, `pos` is at most its length, and
     /// `[first, last)` is a range of live objects outside of it.
@@ -2855,7 +2857,7 @@ fn allocate_with<A: AllocatorTraits<SizeType = usize>>(
     if n == 0 {
         return Ptr::null();
     }
-    A::allocate(LvalueRef::bind(alloc), n).as_pointer()
+    A::allocate(LvalueRef::bind(alloc), n)
 }
 
 // Frees the storage for n objects at start, which allocate_with(alloc, n)
@@ -2866,7 +2868,7 @@ fn deallocate_with<A: AllocatorTraits<SizeType = usize>>(
     n: usize,
 ) {
     if !start.is_null() {
-        A::deallocate(LvalueRef::bind(alloc), Pointer::bind(start), n);
+        A::deallocate(LvalueRef::bind(alloc), start, n);
     }
 }
 
@@ -2875,11 +2877,11 @@ fn construct_at<T: Constructor<Args> + ByteRepr, A: AllocatorTraits, Args>(
     p: Ptr<T>,
     args: Args,
 ) {
-    A::construct::<T, Args>(LvalueRef::bind(alloc), Pointer::<T>::bind(p), args)
+    A::construct::<T, Args>(LvalueRef::bind(alloc), p, args)
 }
 
 fn destroy_with<T: Destructible + ByteRepr, A: AllocatorTraits>(alloc: Ptr<A>, p: Ptr<T>) {
-    <A as AllocatorTraits>::destroy::<T>(LvalueRef::bind(alloc), Pointer::<T>::bind(p))
+    <A as AllocatorTraits>::destroy::<T>(LvalueRef::bind(alloc), p)
 }
 
 // Destroys the object that p points to, which leaves its storage zero
@@ -2941,7 +2943,7 @@ unsafe fn allocate_with_unsafe<A: AllocatorTraitsUnsafe<SizeType = usize>>(
     if n == 0 {
         return std::ptr::null_mut();
     }
-    unsafe { A::allocate(LvalueRefUnsafe::bind(alloc), n).as_ptr() }
+    unsafe { A::allocate(LvalueRefUnsafe::bind(alloc), n) }
 }
 
 // Frees the storage for n objects at start, which allocate_with_unsafe(alloc,
@@ -2954,7 +2956,7 @@ unsafe fn deallocate_with_unsafe<A: AllocatorTraitsUnsafe<SizeType = usize>>(
     n: usize,
 ) {
     if !start.is_null() {
-        unsafe { A::deallocate(LvalueRefUnsafe::bind(alloc), PointerUnsafe::bind(start), n) }
+        unsafe { A::deallocate(LvalueRefUnsafe::bind(alloc), start, n) }
     }
 }
 
@@ -2978,13 +2980,7 @@ unsafe fn construct_at_unsafe<
     p: *mut T,
     args: Args,
 ) {
-    unsafe {
-        A::construct::<T, Args>(
-            LvalueRefUnsafe::bind(alloc),
-            PointerUnsafe::<T>::bind(p),
-            args,
-        )
-    }
+    unsafe { A::construct::<T, Args>(LvalueRefUnsafe::bind(alloc), p, args) }
 }
 
 /// # Safety
@@ -2998,10 +2994,7 @@ unsafe fn destroy_at_unsafe<
     p: *mut T,
 ) {
     unsafe {
-        <A as AllocatorTraitsUnsafe>::destroy::<T>(
-            LvalueRefUnsafe::bind(alloc),
-            PointerUnsafe::<T>::bind(p),
-        );
+        <A as AllocatorTraitsUnsafe>::destroy::<T>(LvalueRefUnsafe::bind(alloc), p);
         std::ptr::drop_in_place(p);
     }
 }
@@ -3089,9 +3082,9 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRe
 }
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Vec<T> {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         this.as_pointer().write(T::copied_elems(&src.as_pointer()));
-        this.as_pointer()
+        this
     }
 }
 
@@ -3115,9 +3108,9 @@ impl<T: CopyConstructibleUnsafe> CopyAssignableUnsafe for Vec<T> {
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
-    ) -> *mut Self {
+    ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         unsafe { *this.as_ptr() = copied_elems_unsafe(src) };
-        this.as_ptr()
+        this
     }
 }

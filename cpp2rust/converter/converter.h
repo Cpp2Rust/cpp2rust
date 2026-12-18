@@ -113,10 +113,6 @@ public:
 
   const char *GetParameterObjectMarker() const;
 
-  const char *GetPointerMarker() const;
-
-  std::string GetPointerMarkerAsString(clang::QualType type);
-
   std::string GetCvObjectAsString(clang::QualType object);
 
   std::string GetParameterObjectType(clang::QualType type);
@@ -508,6 +504,8 @@ public:
   // and returns whether expr is one.
   bool ConvertSpecialCall(clang::CallExpr *expr);
 
+  bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;
+
   // Converts the call expr, and returns the temporaries of the arguments of a
   // call translated by a rule.
   virtual std::optional<TempMaterializationCtx>
@@ -538,7 +536,6 @@ public:
     bool is_variadic;
     bool is_fn_ptr_call;
     bool is_libc_passthrough;
-    std::vector<const char *> markers;
   };
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);

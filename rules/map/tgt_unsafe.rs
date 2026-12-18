@@ -103,7 +103,7 @@ unsafe fn f25<'a, T1, T2>(
 where
     Map<T1, (T1, T2)>: MoveAssignable,
 {
-    &mut *MoveAssignable::move_assign(a0, a1)
+    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f26<'a, T1: LessThanComparable + CopyConstructible, T2: CopyConstructible>(

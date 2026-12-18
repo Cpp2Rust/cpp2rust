@@ -15,15 +15,15 @@ pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::ne
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                &mut *&raw mut g_0,
-            )))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut g_0),
+            ))
         });
         __static
     }
 });
-pub unsafe fn get_1() -> *mut CxxVector<u8> {
-    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_0));
+pub unsafe fn get_1() -> LvalueRef<CxxVector<u8>> {
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_0)));
 }
 pub fn main() {
     unsafe {
@@ -32,7 +32,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (*CxxVector::element((get_1()).bind_lvalue(), (1_usize))) = 4_u8;
+    (*CxxVector::element(
+        ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
+        (1_usize),
+    )) = 4_u8;
     let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw(
         ({
             let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
@@ -41,7 +44,7 @@ unsafe fn main_0() -> i32 {
         }),
     ));
     let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*CxxVector::element(
         ((v).as_deref().map_or(::std::ptr::null_mut(), |v| {
@@ -50,7 +53,13 @@ unsafe fn main_0() -> i32 {
         .bind_lvalue(),
         (2_usize),
     )) = 5_u8;
-    assert!((((*CxxVector::element((get_1()).bind_lvalue(), (1_usize))) as i32) == (4)));
+    assert!(
+        (((*CxxVector::element(
+            ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
+            (1_usize)
+        )) as i32)
+            == (4))
+    );
     assert!(
         (((*CxxVector::element(
             ((v).as_deref()

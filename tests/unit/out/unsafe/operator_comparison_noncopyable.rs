@@ -7,10 +7,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn operator_eq_0(x: *const S, y: *const S) -> bool {
+pub unsafe fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
+    let x = (x.as_ptr() as *const S);
+    let y = (y.as_ptr() as *const S);
     return (((*x).data_) == ((*y).data_));
 }
-pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
+pub unsafe fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
+    let x = (x.as_ptr() as *const S);
+    let y = (y.as_ptr() as *const S);
     return (((*x).data_) < ((*y).data_));
 }
 #[repr(C)]
@@ -41,19 +45,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _x: *const S = &a;
-            operator_eq_0(_x, &c)
+            operator_eq_0(LvalueRef::bind(_x), LvalueRef::bind(&c))
         })
     );
     assert!(
         ({
             let _x: *const S = &a;
-            operator_lt_1(_x, &b)
+            operator_lt_1(LvalueRef::bind(_x), LvalueRef::bind(&b))
         })
     );
     assert!(
         (!({
             let _x: *const S = &b;
-            operator_lt_1(_x, &a)
+            operator_lt_1(LvalueRef::bind(_x), LvalueRef::bind(&a))
         }))
     );
     return 0;

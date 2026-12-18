@@ -7,10 +7,11 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn All_0(arr: *mut Option<Box<[i32]>>, mut N: i32, mut element: i32) {
+pub unsafe fn All_0(arr: LvalueRef<Option<Box<[i32]>>>, mut N: i32, mut element: i32) {
+    let arr = (arr.as_ptr() as *mut Option<Box<[i32]>>);
     let mut all: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     let _dtor_all = std::mem::DropGuard::new(&raw mut all, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
         let mut i: i32 = 0;
@@ -50,9 +51,9 @@ unsafe fn main_0() -> i32 {
     let N: i32 = 10;
     let mut arr: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    All_0(&mut arr, N, 1);
+    All_0(LvalueRef::bind(&mut arr), N, 1);
     {
         temporary!(__tmp_0: Option<Box<[i32]>> = ZeroInitialization::zero_init());
         assert!(

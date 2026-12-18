@@ -18,7 +18,7 @@ pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     {
         let __p = buf;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };

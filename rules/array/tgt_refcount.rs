@@ -9,23 +9,23 @@ fn t1<T1: DefaultConstructible + ZeroInitialization, const T2: usize>() -> Box<[
     }))
 }
 
-fn t4<T1>() -> Ptr<T1> {
+fn t4<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn t5<T1>() -> Ptr<T1> {
+fn t5<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn f1<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+fn f1<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }
 
-fn f2<T1, const T2: usize>(a0: Ptr<T1>) -> usize {
+fn f2<T1: ByteRepr, const T2: usize>(a0: Ptr<T1>) -> usize {
     T2
 }
 
-fn f3<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+fn f3<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }
 

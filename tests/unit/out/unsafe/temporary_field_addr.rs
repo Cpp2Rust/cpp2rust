@@ -41,7 +41,8 @@ impl Outer {
         (&raw mut (*this).name).write([(0 as libc::c_char); 8]);
     }
 }
-pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
+pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {
+    let calls = (calls.as_ptr() as *mut i32);
     (*calls).prefix_inc();
     {
         Constructor::constructor(
@@ -64,7 +65,8 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     };
     return;
 }
-pub unsafe fn sum_1(values: *const CxxVector<i32>) -> i32 {
+pub unsafe fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let values = (values.as_ptr() as *const CxxVector<i32>);
     let mut total: i32 = 0;
     {
         object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
@@ -92,20 +94,33 @@ unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
     let mut member: i32 = {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
-        sum_1(&(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0, &mut calls,)))).values)
+        sum_1(LvalueRef::bind(
+            &(*(temporary!(
+                __tmp_0,
+                make_0(&raw mut __tmp_0, LvalueRef::bind(&mut calls),)
+            )))
+            .values,
+        ))
     };
     let mut nested: i32 = {
         temporary!(__tmp_1: Outer = ZeroInitialization::zero_init());
-        sum_1(
-            &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1, &mut calls,))))
-                .inner
-                .values,
-        )
+        sum_1(LvalueRef::bind(
+            &(*(temporary!(
+                __tmp_1,
+                make_0(&raw mut __tmp_1, LvalueRef::bind(&mut calls),)
+            )))
+            .inner
+            .values,
+        ))
     };
     let mut element: i32 = {
         temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
         (*CxxVector::at(
-            (&mut (*temporary!(__tmp_2, make_0(&raw mut __tmp_2, &mut calls,))).values)
+            (&mut (*temporary!(
+                __tmp_2,
+                make_0(&raw mut __tmp_2, LvalueRef::bind(&mut calls),)
+            ))
+            .values)
                 .bind_lvalue(),
             (((calls) - (2)) as usize),
         ))
@@ -113,15 +128,18 @@ unsafe fn main_0() -> i32 {
     let mut length: usize = {
         temporary!(__tmp_3: Outer = ZeroInitialization::zero_init());
         libc::strlen(
-            (((*(temporary!(__tmp_3, make_0(&raw mut __tmp_3, &mut calls,))))
-                .name
-                .as_mut_ptr())
+            (((*(temporary!(
+                __tmp_3,
+                make_0(&raw mut __tmp_3, LvalueRef::bind(&mut calls),)
+            )))
+            .name
+            .as_mut_ptr())
             .cast_const()),
         )
     };
     let mut aggregate: i32 = {
         temporary!(__tmp_4: Outer = ZeroInitialization::zero_init());
-        sum_1(
+        sum_1(LvalueRef::bind(
             &(*(temporary!(__tmp_4, {
                 Constructor::constructor(
                     (&raw mut (*&raw mut __tmp_4).values),
@@ -143,7 +161,7 @@ unsafe fn main_0() -> i32 {
             })))
             .inner
             .values,
-        )
+        ))
     };
     libc::printf(
         c"%d %d %d %zu %d %d\n".as_ptr() as *const libc::c_char,

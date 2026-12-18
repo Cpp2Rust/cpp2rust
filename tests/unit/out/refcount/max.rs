@@ -16,9 +16,9 @@ pub fn size_of_2(mut i: i32) -> usize {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return ((i * 3) as usize);
 }
-pub fn pick_3(mut i: i32) -> Ptr<i32> {
+pub fn pick_3(mut i: i32) -> LvalueRef<i32> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-    return xs_1.with(|v| v.decay()).offset(i);
+    return LvalueRef::bind(xs_1.with(|v| v.decay()).offset(i));
 }
 #[derive(
     TypeTraits,
@@ -49,7 +49,9 @@ impl Bag {
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+pub fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
 pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
@@ -163,7 +165,7 @@ fn main_0() -> i32 {
     });
     assert!(({ ({ (*max.borrow()).clone() } == { values.decay().offset((1) as isize) }) }));
     assert!(
-        (((match (({ pick_3(0,) }), ({ pick_3(1,) }),) {
+        (((match (({ pick_3(0,) }).as_pointer(), ({ pick_3(1,) }).as_pointer(),) {
             (__tmp_6, __tmp_7) => {
                 if LessThanComparable::is_less(
                     ((__tmp_6).clone()).clone().bind_lvalue_const(),
@@ -180,7 +182,7 @@ fn main_0() -> i32 {
             && (calls_0.with(|rc| *rc.borrow()) == 2))
     );
     assert!(
-        (((match (({ pick_3(1,) }), ({ pick_3(0,) }),) {
+        (((match (({ pick_3(1,) }).as_pointer(), ({ pick_3(0,) }).as_pointer(),) {
             (__tmp_8, __tmp_9) => {
                 if LessThanComparable::is_less(
                     ((__tmp_9).clone()).clone().bind_lvalue_const(),
@@ -280,7 +282,8 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_lt_4((a).clone(), (b).clone()) }));
+        __return
+            .write(({ operator_lt_4(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {

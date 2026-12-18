@@ -292,7 +292,7 @@ unsafe fn main_0() -> i32 {
     }
     let mut map1: Map<i32, (i32, i32)> = Map::new();
     let _dtor_map1 = std::mem::DropGuard::new(&raw mut map1, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
         let mut i: i32 = 0;
@@ -330,11 +330,11 @@ unsafe fn main_0() -> i32 {
     object!(pair2, ((i32, i32)), |pair2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair2)).0,
-            (&raw const (*(&mut pair1)).0).bind_lvalue_const(),
+            (&raw const (*(&mut pair1).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(pair2)).1,
-            (&raw const (*(&mut pair1)).1).bind_lvalue_const(),
+            (&raw const (*(&mut pair1).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
         );
     });
     (pair2).0 = (((pair2).0) * (10));
@@ -352,16 +352,16 @@ unsafe fn main_0() -> i32 {
         (0),
     );
     let _dtor_pair3 = std::mem::DropGuard::new(&raw mut pair3, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     object!(pair4, ((CxxVector<i32>, i32)), |pair4| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).0,
-            (&raw const (*(&mut pair3)).0).bind_lvalue_const(),
+            (&raw const (*(&mut pair3).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).1,
-            (&raw const (*(&mut pair3)).1).bind_lvalue_const(),
+            (&raw const (*(&mut pair3).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
         );
     });
     CxxVector::push_back_rvalue((&mut (pair4).0).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -376,11 +376,11 @@ unsafe fn main_0() -> i32 {
         .chain(std::iter::once(0))
         .collect();
     let _dtor_s1 = std::mem::DropGuard::new(&raw mut s1, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut s2: Vec<libc::c_char> = (s1).clone();
     let _dtor_s2 = std::mem::DropGuard::new(&raw mut s2, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     s2[(0_usize)] = ('b' as libc::c_char);
     s2[(1_usize)] = ('b' as libc::c_char);
@@ -400,7 +400,8 @@ unsafe fn main_0() -> i32 {
     object!(v4, (CxxVector<i32>), |v4| {
         DefaultConstructible::default_constructor((v4))
     });
-    &mut *CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const());
+    &mut *CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const())
+        .as_ptr();
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {

@@ -44,10 +44,11 @@ pub fn copy_0(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) 
     let copy_vector = copy_vector.as_pointer();
 }
 pub fn fn_1(
-    v: Ptr<CxxVector<i32, TestAllocator_int_>>,
+    v: LvalueRef<CxxVector<i32, TestAllocator_int_>>,
     v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
 ) {
     let v3 = v3.as_pointer();
+    let v = v.as_pointer();
     CxxVector::push_back_rvalue(
         ((v).clone()).bind_lvalue(),
         ((Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
@@ -359,7 +360,10 @@ fn main_0() -> i32 {
                     (v8.as_pointer()).bind_lvalue_const()
                 )
             );
-            fn_1(v7.as_pointer(), ParameterObject::bind(__tmp_5.as_pointer()))
+            fn_1(
+                LvalueRef::bind(v7.as_pointer()),
+                ParameterObject::bind(__tmp_5.as_pointer()),
+            )
         })
     };
     let src: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u32, 2_u32, 3_u32])));

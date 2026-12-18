@@ -44,16 +44,20 @@ impl Tracked {
         field!(o, v).write(0);
     }
 }
-pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
+pub fn chosen_overload_0(_a0: LvalueRef<Const<Tracked>>) -> Overload {
+    let _a0 = _a0.as_pointer();
     return Overload_kLvalueOverload;
 }
-pub fn chosen_overload_1(_a0: Ptr<Tracked>) -> Overload {
+pub fn chosen_overload_1(_a0: RvalueRef<Tracked>) -> Overload {
+    let _a0 = _a0.as_pointer();
     return Overload_kRvalueOverload;
 }
-pub fn chosen_overload_2(_a0: Ptr<i32>) -> Overload {
+pub fn chosen_overload_2(_a0: LvalueRef<Const<i32>>) -> Overload {
+    let _a0 = _a0.as_pointer();
     return Overload_kIntLvalueOverload;
 }
-pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
+pub fn chosen_overload_3(_a0: RvalueRef<i32>) -> Overload {
+    let _a0 = _a0.as_pointer();
     return Overload_kIntRvalueOverload;
 }
 pub fn copy_or_move_into_param_4(__return: Ptr<Tracked>, t: ParameterObject<Tracked>) {
@@ -68,11 +72,13 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(5));
     assert!(
-        ((({ chosen_overload_0(a.as_pointer(),) }) as i32) == (Overload_kLvalueOverload as i32))
+        ((({ chosen_overload_0(LvalueRef::bind(a.as_pointer()),) }) as i32)
+            == (Overload_kLvalueOverload as i32))
     );
     assert!(({ (*a.borrow()).v } == 5));
     assert!(
-        ((({ chosen_overload_1(a.as_pointer(),) }) as i32) == (Overload_kRvalueOverload as i32))
+        ((({ chosen_overload_1(RvalueRef::bind(a.as_pointer()),) }) as i32)
+            == (Overload_kRvalueOverload as i32))
     );
     assert!(({ (*a.borrow()).v } == 5));
     object!(b, Tracked::constructor_1(6));
@@ -107,13 +113,16 @@ fn main_0() -> i32 {
     assert!(({ (*c.borrow()).v } == 7));
     let i: Value<i32> = Rc::new(RefCell::new(8));
     assert!(
-        ((({ chosen_overload_2(i.as_pointer(),) }) as i32) == (Overload_kIntLvalueOverload as i32))
+        ((({ chosen_overload_2(LvalueRef::bind(i.as_pointer()),) }) as i32)
+            == (Overload_kIntLvalueOverload as i32))
     );
     assert!(
-        ((({ chosen_overload_3(i.as_pointer(),) }) as i32) == (Overload_kIntRvalueOverload as i32))
+        ((({ chosen_overload_3(RvalueRef::bind(i.as_pointer()),) }) as i32)
+            == (Overload_kIntRvalueOverload as i32))
     );
     assert!(
-        ((({ chosen_overload_3(i.as_pointer(),) }) as i32) == (Overload_kIntRvalueOverload as i32))
+        ((({ chosen_overload_3(RvalueRef::bind(i.as_pointer()),) }) as i32)
+            == (Overload_kIntRvalueOverload as i32))
     );
     assert!(({ ((*i.borrow()) == 8) }));
     return 0;

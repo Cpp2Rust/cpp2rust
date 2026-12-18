@@ -27,15 +27,15 @@ impl MoveOnly {
     }
 }
 impl MoveAssignable for MoveOnly {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<MoveOnly>) -> *mut MoveOnly {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<MoveOnly>) -> LvalueRef<MoveOnly> {
         let this = (this.as_ptr() as *mut MoveOnly);
         let o = (o.as_ptr() as *mut MoveOnly);
         if ((this) == (o)) {
-            return &mut (*this);
+            return LvalueRef::bind(&mut (*this));
         }
         (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -50,19 +50,21 @@ impl ConstMoveAssign {
     }
     pub unsafe fn operator_assign_2(
         this: LvalueRef<Self>,
-        o: *mut ConstMoveAssign,
-    ) -> *mut ConstMoveAssign {
+        o: RvalueRef<ConstMoveAssign>,
+    ) -> LvalueRef<ConstMoveAssign> {
         let this = (this.as_ptr() as *mut ConstMoveAssign);
+        let o = (o.as_ptr() as *mut ConstMoveAssign);
         (*this).mark = (((*o).mark) + (1));
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_assign_3(
         this: LvalueRef<Self>,
-        o: *const ConstMoveAssign,
-    ) -> *mut ConstMoveAssign {
+        o: RvalueRef<Const<ConstMoveAssign>>,
+    ) -> LvalueRef<ConstMoveAssign> {
         let this = (this.as_ptr() as *mut ConstMoveAssign);
+        let o = (o.as_ptr() as *const ConstMoveAssign);
         (*this).mark = (((*o).mark) + (10));
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for ConstMoveAssign {
@@ -95,7 +97,7 @@ unsafe fn main_0() -> i32 {
             assign!(b = RvalueRef(__tmp_0))
         })
     };
-    assign!(c = RvalueRef((*assign!(a = RvalueRef(b)))));
+    assign!(c = RvalueRef((*((assign!(a = RvalueRef(b))).as_ptr() as *mut MoveOnly))));
     assert!(((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3))));
     {
         temporary!(__tmp_1: MoveOnly = ZeroInitialization::zero_init());
@@ -136,8 +138,8 @@ unsafe fn main_0() -> i32 {
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m2: ConstMoveAssign = <ConstMoveAssign>::default();
     let cm: ConstMoveAssign = <ConstMoveAssign>::default();
-    ConstMoveAssign::operator_assign_2(LvalueRef::bind(&raw mut m1), &mut m);
-    ConstMoveAssign::operator_assign_3(LvalueRef::bind(&raw mut m2), &cm);
+    ConstMoveAssign::operator_assign_2(LvalueRef::bind(&raw mut m1), RvalueRef::bind(&mut m));
+    ConstMoveAssign::operator_assign_3(LvalueRef::bind(&raw mut m2), RvalueRef::bind(&cm));
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     return 0;

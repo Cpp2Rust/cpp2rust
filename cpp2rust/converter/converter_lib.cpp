@@ -720,16 +720,6 @@ bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl) {
          !record->isUnion();
 }
 
-const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl) {
-  auto *method = clang::dyn_cast<clang::CXXMethodDecl>(decl);
-  auto *trait = method ? GetRecordTrait(method) : nullptr;
-  if (trait != &kCopyConstructible && trait != &kMoveConstructible &&
-      trait != &kCopyAssignable && trait != &kMoveAssignable) {
-    return nullptr;
-  }
-  return DefinitionParameters(decl)[0];
-}
-
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
       ctor && ctor->isDefaultConstructor()) {
@@ -1434,11 +1424,6 @@ bool ImplementsConstructor(clang::QualType type) {
          IsUserDefinedDecl(record) && !record->isLambda() &&
          !record->isAbstract() && !record->isUnion() &&
          !record->isDependentContext();
-}
-
-bool UsesPointerMarker(clang::QualType type) {
-  return type->isPointerType() && ImplementsConstructor(type) &&
-         !type->getPointeeType().isVolatileQualified();
 }
 
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {

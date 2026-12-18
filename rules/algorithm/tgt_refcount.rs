@@ -90,7 +90,7 @@ fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(
     a1: ParameterObject<T1>,
     a2: T2,
 ) where
-    T2: Callable2<Ptr<T3>, Ptr<T3>, bool>,
+    T2: Callable2<LvalueRef<Const<T3>>, LvalueRef<Const<T3>>, bool>,
 {
     let __first = a0;
     let __last = a1;
@@ -113,9 +113,12 @@ fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(
     __order.sort_by(|&__x, &__y| {
         let __a = __at(__x);
         let __b = __at(__y);
-        if a2.call(__a.clone(), __b.clone()) {
+        if a2.call(
+            __a.clone().bind_lvalue_const(),
+            __b.clone().bind_lvalue_const(),
+        ) {
             std::cmp::Ordering::Less
-        } else if a2.call(__b, __a) {
+        } else if a2.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
             std::cmp::Ordering::Greater
         } else {
             std::cmp::Ordering::Equal

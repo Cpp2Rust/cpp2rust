@@ -172,16 +172,17 @@ pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
 impl p1_conversion_function_to_reference_Holder {
-    pub unsafe fn to_pmuti32(this: LvalueRef<Self>) -> *mut i32 {
+    pub unsafe fn to_pmuti32(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut p1_conversion_function_to_reference_Holder);
-        return &mut (*this).value;
+        return LvalueRef::bind(&mut (*this).value);
     }
 }
 pub unsafe fn test_4() {
     let mut holder: p1_conversion_function_to_reference_Holder =
         p1_conversion_function_to_reference_Holder { value: 1 };
     let ref_: *mut i32 =
-        p1_conversion_function_to_reference_Holder::to_pmuti32(LvalueRef::bind(&raw mut holder));
+        ((p1_conversion_function_to_reference_Holder::to_pmuti32(LvalueRef::bind(&raw mut holder)))
+            .as_ptr() as *mut i32);
     (*ref_) = 5;
     assert!(((holder.value) == (5)));
 }

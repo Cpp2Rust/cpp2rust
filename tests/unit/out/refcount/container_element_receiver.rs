@@ -30,13 +30,16 @@ pub struct Holder {
     pub vec_: CxxVector<i32>,
 }
 pub fn pick_0(
-    a: Ptr<CxxVector<i32>>,
-    b: Ptr<CxxVector<i32>>,
+    a: LvalueRef<CxxVector<i32>>,
+    b: LvalueRef<CxxVector<i32>>,
     mut first: bool,
-) -> Ptr<CxxVector<i32>> {
-    return if first { (a).clone() } else { (b).clone() };
+) -> LvalueRef<CxxVector<i32>> {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
+    return LvalueRef::bind(if first { (a).clone() } else { (b).clone() });
 }
-pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
+pub fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let v = v.as_pointer();
     let mut total: i32 = 0;
     {
         object!(it, (RandomAccessIterator<i32>), |it| (it.clone()).write(
@@ -102,7 +105,15 @@ fn main_0() -> i32 {
     let mut p: Ptr<CxxVector<i32>> = (field_ptr!(h.as_pointer(), vec_));
     assert!(((CxxVector::data(((p).clone()).bind_lvalue()).read()) == 4));
     CxxVector::front(
-        ({ pick_0(v.as_pointer(), field_ptr!(h.as_pointer(), vec_), false) }).bind_lvalue(),
+        (({
+            pick_0(
+                LvalueRef::bind(v.as_pointer()),
+                LvalueRef::bind(field_ptr!(h.as_pointer(), vec_)),
+                false,
+            )
+        })
+        .as_pointer())
+        .bind_lvalue(),
     )
     .write(7);
     assert!(
@@ -111,7 +122,7 @@ fn main_0() -> i32 {
     );
     let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     CxxVector::push_back_rvalue(
         (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
@@ -149,7 +160,7 @@ fn main_0() -> i32 {
     };
     let c: Ptr<CxxVector<i32>> = v.as_pointer();
     assert!(((CxxVector::at_const(((c).clone()).bind_lvalue_const(), (2_usize)).read()) == 3));
-    assert!((({ sum_1(v.as_pointer(),) }) == 7));
+    assert!((({ sum_1(LvalueRef::bind(v.as_pointer()),) }) == 7));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

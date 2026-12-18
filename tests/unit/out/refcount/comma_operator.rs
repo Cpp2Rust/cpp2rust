@@ -44,10 +44,12 @@ impl Counted {
         field!(this, value).write((other.with(|__s| __s.value) + 100));
     }
 }
-pub fn twice_0(v: Ptr<i64>) -> i64 {
+pub fn twice_0(v: LvalueRef<Const<i64>>) -> i64 {
+    let v = v.as_pointer();
     return ((v.read()) * 2_i64);
 }
-pub fn sum_1(p: Ptr<Pair>) -> i32 {
+pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
+    let p = p.as_pointer();
     return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
 }
 pub fn main() {
@@ -134,16 +136,16 @@ fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_0 = Rc::new(RefCell::new((a as i64))));
-                twice_0(__tmp_0.as_pointer())
+                twice_0(LvalueRef::bind(__tmp_0.as_pointer()))
             }) == 10_i64)
         )
     };
     assert!(
         (({
-            sum_1({
+            sum_1(LvalueRef::bind({
                 a = 7;
                 p1.as_pointer()
-            })
+            }))
         }) == 3)
     );
     assert!((a == 7));

@@ -7,7 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn next_0(mut pp: *mut *mut i32, calls: *mut i32) -> *mut *mut i32 {
+pub unsafe fn next_0(mut pp: *mut *mut i32, calls: LvalueRef<i32>) -> *mut *mut i32 {
+    let calls = (calls.as_ptr() as *mut i32);
     (*calls).prefix_inc();
     return pp;
 }
@@ -79,7 +80,10 @@ pub unsafe fn test_1() {
     assert!(((p) == (arr.as_mut_ptr().offset((2) as isize))));
     let mut q: *mut i32 = arr.as_mut_ptr();
     let mut calls: i32 = 0;
-    match ({ 1 }, &mut (*next_0((&mut q as *mut *mut i32), &mut calls))) {
+    match (
+        { 1 },
+        &mut (*next_0((&mut q as *mut *mut i32), LvalueRef::bind(&mut calls))),
+    ) {
         (__tmp_16, __tmp_17) => {
             (*__tmp_17) = (*__tmp_17).offset((__tmp_16 as isize));
         }

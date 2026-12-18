@@ -60,7 +60,12 @@ pub unsafe fn make_0(__return: *mut Outer) {
     };
     return;
 }
-pub unsafe fn two_1(a: *const CxxVector<i32>, b: *const CxxVector<i32>) -> i32 {
+pub unsafe fn two_1(
+    a: LvalueRef<Const<CxxVector<i32>>>,
+    b: LvalueRef<Const<CxxVector<i32>>>,
+) -> i32 {
+    let a = (a.as_ptr() as *const CxxVector<i32>);
+    let b = (b.as_ptr() as *const CxxVector<i32>);
     return ((*CxxVector::element_const((a).bind_lvalue_const(), (0_usize)))
         + (*CxxVector::element_const((b).bind_lvalue_const(), (2_usize))));
 }
@@ -83,7 +88,7 @@ unsafe fn main_0() -> i32 {
                     &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1,))))
                         .inner
                         .values;
-                two_1(_a, _b)
+                two_1(LvalueRef::bind(_a), LvalueRef::bind(_b))
             }),
         )
     };

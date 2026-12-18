@@ -46,8 +46,12 @@ pub struct p1_erase_records_Item {
     pub payload: i32,
 }
 impl p1_erase_records_Item {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: Ptr<p1_erase_records_Item>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<p1_erase_records_Item>>,
+    ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.key) } == { other.with(|__s| __s.key) });
     }
 }
@@ -118,7 +122,9 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Self::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
     }
 }
 pub fn __cpp2rust_init_globals() {}

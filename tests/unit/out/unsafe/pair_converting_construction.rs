@@ -121,10 +121,10 @@ pub struct Gauge {
     pub value: i32,
 }
 impl Gauge {
-    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, mut v: i32) -> *mut Gauge {
+    pub unsafe fn operator_assign_1(this: LvalueRef<Self>, mut v: i32) -> LvalueRef<Gauge> {
         let this = (this.as_ptr() as *mut Gauge);
         (*this).value = ((v) * (2));
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 #[repr(C)]
@@ -167,13 +167,12 @@ pub struct Tag {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, Pointer<Const<libc::c_char >>)]
+#[constructor(constructor_1, *const libc::c_char )]
 pub struct Name {
     pub len: i32,
 }
 impl Name {
-    pub unsafe fn constructor_1(this: *mut Self, s: Pointer<Const<libc::c_char>>) {
-        let mut s = (s.as_ptr() as *const libc::c_char);
+    pub unsafe fn constructor_1(this: *mut Self, mut s: *const libc::c_char) {
         (&raw mut (*this).len).write(0);
         'loop_: while ((*s.offset(((*this).len) as isize)) != 0) {
             (*this).len.prefix_inc();
@@ -473,12 +472,12 @@ unsafe fn main_0() -> i32 {
     let mut from_string_literals: (Name, Name) = (
         ({
             let mut __v: Name = ZeroInitialization::zero_init();
-            Name::constructor_1(&raw mut __v, Pointer::bind(c"ab".as_ptr()));
+            Name::constructor_1(&raw mut __v, c"ab".as_ptr());
             __v
         }),
         ({
             let mut __v: Name = ZeroInitialization::zero_init();
-            Name::constructor_1(&raw mut __v, Pointer::bind(c"cde".as_ptr()));
+            Name::constructor_1(&raw mut __v, c"cde".as_ptr());
             __v
         }),
     );
@@ -553,14 +552,20 @@ impl AssignableFrom<LvalueRef<Const<i32>>> for Gauge {
     unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<i32>>) -> LvalueRef<Self> {
         let lhs = (lhs.as_ptr() as *mut Self);
         let rhs = (rhs.as_ptr() as *const i32);
-        LvalueRef::bind(&mut (*Self::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), (*rhs))))
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), (*rhs))).as_ptr()
+                as *mut Self)),
+        )
     }
 }
 impl AssignableFrom<RvalueRef<i32>> for Gauge {
     unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: RvalueRef<i32>) -> LvalueRef<Self> {
         let lhs = (lhs.as_ptr() as *mut Self);
         let rhs = (rhs.as_ptr() as *mut i32);
-        LvalueRef::bind(&mut (*Self::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), (*rhs))))
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), (*rhs))).as_ptr()
+                as *mut Self)),
+        )
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {

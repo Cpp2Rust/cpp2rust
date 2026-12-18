@@ -47,7 +47,9 @@ impl Wrapped {
         (&raw mut (*this).v).write(v);
     }
 }
-pub unsafe fn exchange_1(x: *mut CxxVector<i32>, y: *mut CxxVector<i32>) {
+pub unsafe fn exchange_1(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
+    let x = (x.as_ptr() as *mut CxxVector<i32>);
+    let y = (y.as_ptr() as *mut CxxVector<i32>);
     Swappable::swap((x).bind_lvalue(), (y).bind_lvalue());
 }
 pub fn main() {
@@ -569,7 +571,7 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut foo.a).bind_lvalue(), (1_usize))) == (7)))
             && ((*CxxVector::element((&mut foo.b).bind_lvalue(), (0_usize))) == (5)))
     );
-    exchange_1(&mut foo.a, &mut v10);
+    exchange_1(LvalueRef::bind(&mut foo.a), LvalueRef::bind(&mut v10));
     assert!(
         ((((CxxVector::size((&mut foo.a).bind_lvalue_const())) == (1_usize))
             && ((*CxxVector::element((&mut foo.a).bind_lvalue(), (0_usize))) == (4)))

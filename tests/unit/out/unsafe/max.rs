@@ -13,9 +13,11 @@ pub unsafe fn size_of_2(mut i: i32) -> usize {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return (((i) * (3)) as usize);
 }
-pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
+pub unsafe fn pick_3(mut i: i32) -> LvalueRef<i32> {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
-    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize];
+    return LvalueRef::bind(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize],
+    );
 }
 #[repr(C)]
 #[derive(
@@ -45,7 +47,9 @@ impl Bag {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = (a.as_ptr() as *const Bag);
+    let b = (b.as_ptr() as *const Bag);
     return (((*a).n) < ((*b).n));
 }
 pub unsafe fn make_5(__return: *mut Bag, mut n: i32) {
@@ -154,8 +158,8 @@ unsafe fn main_0() -> i32 {
     assert!(((max) == (values.as_mut_ptr().offset((1) as isize))));
     assert!(
         (((*{
-            let __a: *const _ = (pick_3(0));
-            let __b: *const _ = (pick_3(1));
+            let __a: *const _ = ((pick_3(0)).as_ptr() as *mut i32);
+            let __b: *const _ = ((pick_3(1)).as_ptr() as *mut i32);
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
@@ -166,8 +170,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (((*{
-            let __a: *const _ = (pick_3(1));
-            let __b: *const _ = (pick_3(0));
+            let __a: *const _ = ((pick_3(1)).as_ptr() as *mut i32);
+            let __b: *const _ = ((pick_3(0)).as_ptr() as *mut i32);
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
@@ -270,7 +274,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_lt_4(_a, b)
+                operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }

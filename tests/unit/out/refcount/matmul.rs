@@ -17,7 +17,7 @@ pub fn matalloc_0(
             (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
         )))));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         let mut i: i32 = 0;

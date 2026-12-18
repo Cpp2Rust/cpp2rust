@@ -13,7 +13,7 @@ pub unsafe fn test_0() {
         (2),
     );
     let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
@@ -57,7 +57,7 @@ pub unsafe fn test_1() {
         (2),
     );
     let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))

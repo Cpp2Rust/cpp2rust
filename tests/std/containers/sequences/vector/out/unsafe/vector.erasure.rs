@@ -41,9 +41,10 @@ pub struct p1_erase_records_Item {
 impl p1_erase_records_Item {
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: *const p1_erase_records_Item,
+        other: LvalueRef<Const<p1_erase_records_Item>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p1_erase_records_Item);
+        let other = (other.as_ptr() as *const p1_erase_records_Item);
         return (((*this).key) == ((*other).key));
     }
 }
@@ -109,7 +110,10 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

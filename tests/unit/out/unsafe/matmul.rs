@@ -16,7 +16,7 @@ pub unsafe fn matalloc_0(
     let mut m: Option<Box<[Option<Box<[i32]>>]>> =
         Some((0..(n as usize)).map(|_| None).collect::<Box<[_]>>());
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
         let mut i: i32 = 0;

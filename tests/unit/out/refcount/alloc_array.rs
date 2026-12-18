@@ -6,12 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) {
+pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) {
+    let arr = arr.as_pointer();
     let all: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
     let _dtor_all = std::mem::DropGuard::new(all.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         let mut i: i32 = 0;
@@ -45,9 +46,9 @@ fn main_0() -> i32 {
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
     let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ All_0(arr.as_pointer(), N, 1) });
+    ({ All_0(LvalueRef::bind(arr.as_pointer()), N, 1) });
     {
         temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(

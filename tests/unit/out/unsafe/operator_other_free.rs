@@ -14,7 +14,9 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-pub unsafe fn operator_comma_0(a: *const S, b: *const S) -> S {
+pub unsafe fn operator_comma_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return S {
         v: ((((*a).v) * (10)) + ((*b).v)),
     };
@@ -37,7 +39,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((({
             let _a: *const S = &s;
-            operator_comma_0(_a, &t)
+            operator_comma_0(LvalueRef::bind(_a), LvalueRef::bind(&t))
         })
         .v) == (34))
     );
@@ -48,11 +50,11 @@ unsafe fn main_0() -> i32 {
                 temporary!(
                     __tmp_0 = ({
                         let _a: *const S = &s;
-                        operator_comma_0(_a, &t)
+                        operator_comma_0(LvalueRef::bind(_a), LvalueRef::bind(&t))
                     })
                 );
                 let _b: *const S = &s;
-                operator_comma_0(&mut __tmp_0, _b)
+                operator_comma_0(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(_b))
             })
             .v) == (343))
         )

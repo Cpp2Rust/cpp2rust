@@ -70,9 +70,13 @@ fn reference_marker(ty: &ast::Type) -> Option<ReferenceMarker> {
         "LvalueRef" | "LvalueRefUnsafe" => Some(ReferenceMarker::Lvalue),
         "RvalueRef" | "RvalueRefUnsafe" if of_const() => Some(ReferenceMarker::RvalueConst),
         "RvalueRef" | "RvalueRefUnsafe" => Some(ReferenceMarker::Rvalue),
-        "ParameterObject" | "ParameterObjectUnsafe" => Some(ReferenceMarker::ParameterObject),
         _ => None,
     }
+}
+
+fn is_parameter_object(ty: &ast::Type) -> bool {
+    path_segment(ty)
+        .is_some_and(|(name, _)| name == "ParameterObject" || name == "ParameterObjectUnsafe")
 }
 
 fn defaulted_types(ty: &ast::Type, generic_names: &[String]) -> Vec<DefaultedType> {
@@ -646,6 +650,7 @@ struct ParamInfo {
     is_unsafe_pointer: bool,
     is_mut_ref: bool,
     reference_marker: Option<ReferenceMarker>,
+    is_parameter_object: bool,
     is_va_args: bool,
     is_init: bool,
     is_ret: bool,
@@ -702,6 +707,7 @@ impl<'a> FnIrBuilder<'a> {
                 is_unsafe_pointer,
                 is_mut_ref: matches!(&ty, ast::Type::RefType(r) if r.mut_token().is_some()),
                 reference_marker: reference_marker(&ty),
+                is_parameter_object: is_parameter_object(&ty),
                 is_va_args,
                 is_init,
                 is_ret,
@@ -740,6 +746,7 @@ impl<'a> FnIrBuilder<'a> {
                 elems: None,
                 generic: None,
                 reference_marker: None,
+                is_parameter_object: false,
             })
         }
     }
@@ -1084,6 +1091,7 @@ impl<'a> FnIrBuilder<'a> {
                             .contains(&p.ty)
                             .then(|| p.ty[1..].parse().unwrap_or(0)),
                         reference_marker: p.reference_marker,
+                        is_parameter_object: p.is_parameter_object,
                     },
                 )
             })
@@ -1198,6 +1206,7 @@ impl<'a> TypeIrBuilder<'a> {
                 elems: elems(&ty),
                 generic: None,
                 reference_marker: None,
+                is_parameter_object: false,
             },
         }
     }

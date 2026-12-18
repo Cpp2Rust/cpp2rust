@@ -15,28 +15,34 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
-    pub fn operator_ne(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+    pub fn operator_ne(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
     }
-    pub fn operator_lt_3(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+    pub fn operator_lt_3(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
-    pub fn operator_gt(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+    pub fn operator_gt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) });
     }
-    pub fn operator_le(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+    pub fn operator_le(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } <= { o.with(|__s| __s.v) });
     }
-    pub fn operator_ge(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+    pub fn operator_ge(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } >= { o.with(|__s| __s.v) });
     }
     pub fn operator_lt_7(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
@@ -52,13 +58,62 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
-    assert!(({ S::operator_eq(LvalueRef::bind(a.as_pointer()), c.as_pointer(),) }));
-    assert!(({ S::operator_ne(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) }));
-    assert!(({ S::operator_lt_3(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) }));
-    assert!(({ S::operator_gt(LvalueRef::bind(b.as_pointer()), a.as_pointer(),) }));
-    assert!(({ S::operator_le(LvalueRef::bind(a.as_pointer()), c.as_pointer(),) }));
-    assert!(({ S::operator_ge(LvalueRef::bind(a.as_pointer()), c.as_pointer(),) }));
-    assert!((!({ S::operator_lt_3(LvalueRef::bind(b.as_pointer()), a.as_pointer(),) })));
+    assert!(
+        ({
+            S::operator_eq(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            S::operator_ne(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            S::operator_lt_3(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            S::operator_gt(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            S::operator_le(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            S::operator_ge(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        (!({
+            S::operator_lt_3(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        }))
+    );
     assert!(({ S::operator_lt_7(LvalueRef::bind(a.as_pointer()), 5,) }));
     return 0;
 }

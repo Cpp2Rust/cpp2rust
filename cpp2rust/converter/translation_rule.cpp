@@ -43,6 +43,8 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
     info.is_reference = *v;
   if (auto v = obj.getInteger("generic"))
     info.generic = *v;
+  if (auto v = obj.getBoolean("is_parameter_object"))
+    info.is_parameter_object = *v;
   if (auto marker = obj.getString("reference_marker")) {
     info.reference_marker =
         llvm::StringSwitch<std::optional<ReferenceMarker>>(*marker)
@@ -50,7 +52,6 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
             .Case("lvalue_const", ReferenceMarker::kLvalueConst)
             .Case("rvalue", ReferenceMarker::kRvalue)
             .Case("rvalue_const", ReferenceMarker::kRvalueConst)
-            .Case("parameter_object", ReferenceMarker::kParameterObject)
             .Default(std::nullopt);
     assert(info.reference_marker);
   }
@@ -235,8 +236,6 @@ std::string_view GetBindMethod(ReferenceMarker marker) {
     return "bind_rvalue";
   case ReferenceMarker::kRvalueConst:
     return "bind_rvalue_const";
-  case ReferenceMarker::kParameterObject:
-    return "bind_parameter_object";
   }
   llvm_unreachable("unknown reference marker");
 }
@@ -581,6 +580,8 @@ void TypeInfo::dump() const {
     log() << " [elems " << elems->type << ']';
   if (reference_marker)
     log() << " [" << GetBindMethod(*reference_marker) << ']';
+  if (is_parameter_object)
+    log() << " [parameter_object]";
   for (const auto &d : derives)
     log() << " +" << d;
 }

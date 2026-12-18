@@ -7,7 +7,12 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn operator_eq_0(_a0: *const Defaulted, _a1: *const Defaulted) -> bool {
+pub unsafe fn operator_eq_0(
+    _a0: LvalueRef<Const<Defaulted>>,
+    _a1: LvalueRef<Const<Defaulted>>,
+) -> bool {
+    let _a0 = (_a0.as_ptr() as *const Defaulted);
+    let _a1 = (_a1.as_ptr() as *const Defaulted);
     return (((*_a0).a) == ((*_a1).a)) && (((*_a0).b) == ((*_a1).b));
 }
 #[repr(C)]
@@ -19,9 +24,11 @@ pub struct Defaulted {
     pub b: i32,
 }
 pub unsafe fn operator_cmp_1(
-    _a0: *const DefaultedOrd,
-    _a1: *const DefaultedOrd,
+    _a0: LvalueRef<Const<DefaultedOrd>>,
+    _a1: LvalueRef<Const<DefaultedOrd>>,
 ) -> libcc2rs::StrongOrdering {
+    let _a0 = (_a0.as_ptr() as *const DefaultedOrd);
+    let _a1 = (_a1.as_ptr() as *const DefaultedOrd);
     {
         let mut cmp: libcc2rs::StrongOrdering =
             libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*_a0).a), &((*_a1).a)));
@@ -31,7 +38,12 @@ pub unsafe fn operator_cmp_1(
     }
     return (libcc2rs::STRONG_ORDERING_EQUAL);
 }
-pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) -> bool {
+pub unsafe fn operator_eq_2(
+    _a0: LvalueRef<Const<DefaultedOrd>>,
+    _a1: LvalueRef<Const<DefaultedOrd>>,
+) -> bool {
+    let _a0 = (_a0.as_ptr() as *const DefaultedOrd);
+    let _a1 = (_a1.as_ptr() as *const DefaultedOrd);
     return (((*_a0).a) == ((*_a1).a));
 }
 #[repr(C)]
@@ -42,13 +54,19 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
 pub struct DefaultedOrd {
     pub a: i32,
 }
-pub unsafe fn operator_eq_3(x: *const Inline, y: *const Inline) -> bool {
+pub unsafe fn operator_eq_3(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> bool {
+    let x = (x.as_ptr() as *const Inline);
+    let y = (y.as_ptr() as *const Inline);
     return (((*x).a) == ((*y).a));
 }
-pub unsafe fn operator_lt_4(x: *const Inline, y: *const Inline) -> bool {
+pub unsafe fn operator_lt_4(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> bool {
+    let x = (x.as_ptr() as *const Inline);
+    let y = (y.as_ptr() as *const Inline);
     return (((*x).a) < ((*y).a));
 }
-pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
+pub unsafe fn operator_add_5(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> Inline {
+    let x = (x.as_ptr() as *const Inline);
+    let y = (y.as_ptr() as *const Inline);
     return Inline {
         a: (((*x).a) + ((*y).a)),
     };
@@ -67,22 +85,47 @@ pub struct Inline {
 pub struct OutOfLine {
     pub a: i32,
 }
-pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
+pub unsafe fn operator_eq_6(
+    x: LvalueRef<Const<OutOfLine>>,
+    y: LvalueRef<Const<OutOfLine>>,
+) -> bool {
+    let x = (x.as_ptr() as *const OutOfLine);
+    let y = (y.as_ptr() as *const OutOfLine);
     return (((*x).a) == ((*y).a));
 }
-pub unsafe fn operator_ne_7(x: *const OutOfLine, y: *const OutOfLine) -> bool {
+pub unsafe fn operator_ne_7(
+    x: LvalueRef<Const<OutOfLine>>,
+    y: LvalueRef<Const<OutOfLine>>,
+) -> bool {
+    let x = (x.as_ptr() as *const OutOfLine);
+    let y = (y.as_ptr() as *const OutOfLine);
     return !({
         let _x: *const OutOfLine = x;
-        operator_eq_6(_x, y)
+        operator_eq_6(LvalueRef::bind(_x), LvalueRef::bind(y))
     });
 }
-pub unsafe fn operator_eq_8(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
+pub unsafe fn operator_eq_8(
+    x: LvalueRef<Const<Tmpl_int_>>,
+    y: LvalueRef<Const<Tmpl_int_>>,
+) -> bool {
+    let x = (x.as_ptr() as *const Tmpl_int_);
+    let y = (y.as_ptr() as *const Tmpl_int_);
     return (((*x).v) == ((*y).v));
 }
-pub unsafe fn operator_lt_9(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
+pub unsafe fn operator_lt_9(
+    x: LvalueRef<Const<Tmpl_int_>>,
+    y: LvalueRef<Const<Tmpl_int_>>,
+) -> bool {
+    let x = (x.as_ptr() as *const Tmpl_int_);
+    let y = (y.as_ptr() as *const Tmpl_int_);
     return (((*x).v) < ((*y).v));
 }
-pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool {
+pub unsafe fn operator_eq_10(
+    x: LvalueRef<Const<Tmpl_int_>>,
+    y: LvalueRef<Const<Tmpl_long_>>,
+) -> bool {
+    let x = (x.as_ptr() as *const Tmpl_int_);
+    let y = (y.as_ptr() as *const Tmpl_long_);
     return (((*x).v as i64) == ((*y).v));
 }
 #[repr(C)]
@@ -100,9 +143,11 @@ pub struct Tmpl_long_ {
     pub v: i64,
 }
 pub unsafe fn operator_eq_11(
-    _a0: *const TmplDefaulted_int_,
-    _a1: *const TmplDefaulted_int_,
+    _a0: LvalueRef<Const<TmplDefaulted_int_>>,
+    _a1: LvalueRef<Const<TmplDefaulted_int_>>,
 ) -> bool {
+    let _a0 = (_a0.as_ptr() as *const TmplDefaulted_int_);
+    let _a1 = (_a1.as_ptr() as *const TmplDefaulted_int_);
     return (((*_a0).v) == ((*_a1).v));
 }
 #[repr(C)]
@@ -125,19 +170,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _arg0: *const Defaulted = &d1;
-            operator_eq_0(_arg0, &d2)
+            operator_eq_0(LvalueRef::bind(_arg0), LvalueRef::bind(&d2))
         })
     );
     assert!(
         (!({
             let _arg0: *const Defaulted = &d1;
-            operator_eq_0(_arg0, &d3)
+            operator_eq_0(LvalueRef::bind(_arg0), LvalueRef::bind(&d3))
         }))
     );
     assert!(
         (!({
             let _arg0: *const Defaulted = &d1;
-            operator_eq_0(_arg0, &d3)
+            operator_eq_0(LvalueRef::bind(_arg0), LvalueRef::bind(&d3))
         }))
     );
     let mut o1: DefaultedOrd = DefaultedOrd { a: 1 };
@@ -146,7 +191,7 @@ unsafe fn main_0() -> i32 {
         (libcc2rs::is_lt(
             ({
                 let _arg0: *const DefaultedOrd = &o1;
-                operator_cmp_1(_arg0, &o2)
+                operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(&o2))
             })
         ))
     );
@@ -154,7 +199,7 @@ unsafe fn main_0() -> i32 {
         (libcc2rs::is_gt(
             ({
                 let _arg0: *const DefaultedOrd = &o2;
-                operator_cmp_1(_arg0, &o1)
+                operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(&o1))
             })
         ))
     );
@@ -162,7 +207,7 @@ unsafe fn main_0() -> i32 {
         ({
             let _arg0: *const DefaultedOrd = &o1;
             let _arg1: *const DefaultedOrd = &o1;
-            operator_eq_2(_arg0, _arg1)
+            operator_eq_2(LvalueRef::bind(_arg0), LvalueRef::bind(_arg1))
         })
     );
     assert!(
@@ -170,7 +215,7 @@ unsafe fn main_0() -> i32 {
             let __a = libcc2rs::PartialOrdering::from(
                 ({
                     let _arg0: *const DefaultedOrd = &o1;
-                    operator_cmp_1(_arg0, &o2)
+                    operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(&o2))
                 }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
@@ -185,25 +230,25 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _x: *const Inline = &i1;
-            operator_eq_3(_x, &i3)
+            operator_eq_3(LvalueRef::bind(_x), LvalueRef::bind(&i3))
         })
     );
     assert!(
         (!({
             let _x: *const Inline = &i1;
-            operator_eq_3(_x, &i2)
+            operator_eq_3(LvalueRef::bind(_x), LvalueRef::bind(&i2))
         }))
     );
     assert!(
         ({
             let _x: *const Inline = &i1;
-            operator_lt_4(_x, &i2)
+            operator_lt_4(LvalueRef::bind(_x), LvalueRef::bind(&i2))
         })
     );
     assert!(
         (!({
             let _x: *const Inline = &i2;
-            operator_lt_4(_x, &i1)
+            operator_lt_4(LvalueRef::bind(_x), LvalueRef::bind(&i1))
         }))
     );
     {
@@ -214,11 +259,11 @@ unsafe fn main_0() -> i32 {
                 temporary!(
                     __tmp_0 = ({
                         let _x: *const Inline = &i1;
-                        operator_add_5(_x, &i2)
+                        operator_add_5(LvalueRef::bind(_x), LvalueRef::bind(&i2))
                     })
                 );
                 temporary!(__tmp_1 = Inline { a: 3 });
-                operator_eq_3(&mut __tmp_0, &mut __tmp_1)
+                operator_eq_3(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
             })
         )
     };
@@ -228,19 +273,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _x: *const OutOfLine = &f1;
-            operator_eq_6(_x, &f2)
+            operator_eq_6(LvalueRef::bind(_x), LvalueRef::bind(&f2))
         })
     );
     assert!(
         ({
             let _x: *const OutOfLine = &f1;
-            operator_ne_7(_x, &f3)
+            operator_ne_7(LvalueRef::bind(_x), LvalueRef::bind(&f3))
         })
     );
     assert!(
         (!({
             let _x: *const OutOfLine = &f1;
-            operator_eq_6(_x, &f3)
+            operator_eq_6(LvalueRef::bind(_x), LvalueRef::bind(&f3))
         }))
     );
     let mut t1: Tmpl_int_ = Tmpl_int_ { v: 1 };
@@ -249,19 +294,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _x: *const Tmpl_int_ = &t1;
-            operator_eq_8(_x, &t3)
+            operator_eq_8(LvalueRef::bind(_x), LvalueRef::bind(&t3))
         })
     );
     assert!(
         (!({
             let _x: *const Tmpl_int_ = &t1;
-            operator_eq_8(_x, &t2)
+            operator_eq_8(LvalueRef::bind(_x), LvalueRef::bind(&t2))
         }))
     );
     assert!(
         ({
             let _x: *const Tmpl_int_ = &t1;
-            operator_lt_9(_x, &t2)
+            operator_lt_9(LvalueRef::bind(_x), LvalueRef::bind(&t2))
         })
     );
     let mut u1: Tmpl_long_ = Tmpl_long_ { v: 1_i64 };
@@ -269,13 +314,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _x: *const Tmpl_int_ = &t1;
-            operator_eq_10(_x, &u1)
+            operator_eq_10(LvalueRef::bind(_x), LvalueRef::bind(&u1))
         })
     );
     assert!(
         (!({
             let _x: *const Tmpl_int_ = &t1;
-            operator_eq_10(_x, &u2)
+            operator_eq_10(LvalueRef::bind(_x), LvalueRef::bind(&u2))
         }))
     );
     let mut v1: TmplDefaulted_int_ = TmplDefaulted_int_ { v: 7 };
@@ -284,19 +329,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_11(_arg0, &v2)
+            operator_eq_11(LvalueRef::bind(_arg0), LvalueRef::bind(&v2))
         })
     );
     assert!(
         (!({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_11(_arg0, &v3)
+            operator_eq_11(LvalueRef::bind(_arg0), LvalueRef::bind(&v3))
         }))
     );
     assert!(
         (!({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_11(_arg0, &v3)
+            operator_eq_11(LvalueRef::bind(_arg0), LvalueRef::bind(&v3))
         }))
     );
     return 0;

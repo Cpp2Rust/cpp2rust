@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
                 let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-                    Destructible::destroy(BindTo::bind_lvalue(__p))
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                 });
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v),

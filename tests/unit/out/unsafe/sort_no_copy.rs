@@ -37,20 +37,23 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+    unsafe fn copy_assign(
+        this: LvalueRef<Self>,
+        o: LvalueRef<Const<Tracked>>,
+    ) -> LvalueRef<Tracked> {
         let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for Tracked {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> *mut Tracked {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
         let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for Tracked {
@@ -58,10 +61,14 @@ impl Default for Tracked {
         unsafe { Tracked { v: 0 } }
     }
 }
-pub unsafe fn operator_lt_1(a: *const Tracked, b: *const Tracked) -> bool {
+pub unsafe fn operator_lt_1(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+    let a = (a.as_ptr() as *const Tracked);
+    let b = (b.as_ptr() as *const Tracked);
     return (((*a).v) < ((*b).v));
 }
-pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
+pub unsafe fn greater_2(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> bool {
+    let a = (a.as_ptr() as *const Tracked);
+    let b = (b.as_ptr() as *const Tracked);
     return (((*a).v) > ((*b).v));
 }
 #[repr(C)]
@@ -79,7 +86,9 @@ impl MoveOnly {
         (&raw mut (*this).v).write(v);
     }
 }
-pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
+pub unsafe fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
+    let a = (a.as_ptr() as *const MoveOnly);
+    let b = (b.as_ptr() as *const MoveOnly);
     return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
@@ -97,11 +106,15 @@ impl Bag {
         DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
-pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = (a.as_ptr() as *const Bag);
+    let b = (b.as_ptr() as *const Bag);
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         < (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
-pub unsafe fn operator_eq_5(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_eq_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+    let a = (a.as_ptr() as *const Bag);
+    let b = (b.as_ptr() as *const Bag);
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         == (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
@@ -185,7 +198,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -198,7 +211,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -211,7 +224,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -224,7 +237,7 @@ unsafe fn main_0() -> i32 {
             (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -312,12 +325,16 @@ unsafe fn main_0() -> i32 {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const Tracked;
+                let __b = __at(__y) as *const Tracked;
+                if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool)
-                    .call(__b, __a)
+                } else if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -365,33 +382,9 @@ unsafe fn main_0() -> i32 {
                     .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (FnPtr::<fn(*const Tracked, *const Tracked) -> bool>::new(
-                    |a: *const Tracked, b: *const Tracked| -> bool {
-                        unsafe {
-                            return (((*a).v) < ((*b).v));
-                        }
-                    },
-                ))
-                .call(__a, __b)
-                {
-                    std::cmp::Ordering::Less
-                } else if (FnPtr::<fn(*const Tracked, *const Tracked) -> bool>::new(
-                    |a: *const Tracked, b: *const Tracked| -> bool {
-                        unsafe {
-                            return (((*a).v) < ((*b).v));
-                        }
-                    },
-                ))
-                .call(__b, __a)
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
+            __order.sort_by(|&__x, &__y| { let __a = __at(__x) as *const Tracked ; let __b = __at(__y) as *const Tracked ; if (FnPtr::<fn(LvalueRef<Const<Tracked >>,LvalueRef<Const<Tracked >>,) -> bool >::new ( | a: LvalueRef<Const<Tracked >>, b: LvalueRef<Const<Tracked >>, | -> bool { unsafe { let a = (a.as_ptr() as *const Tracked ); let b = (b.as_ptr() as *const Tracked ); return ( ( ( * a ) . v ) < ( ( * b ) . v ) ) ;
+} } ) ).call(__a.bind_lvalue_const(), __b.bind_lvalue_const()) { std::cmp::Ordering::Less } else if (FnPtr::<fn(LvalueRef<Const<Tracked >>,LvalueRef<Const<Tracked >>,) -> bool >::new ( | a: LvalueRef<Const<Tracked >>, b: LvalueRef<Const<Tracked >>, | -> bool { unsafe { let a = (a.as_ptr() as *const Tracked ); let b = (b.as_ptr() as *const Tracked ); return ( ( ( * a ) . v ) < ( ( * b ) . v ) ) ;
+} } ) ).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
             let __values: Vec<_> = __order
                 .iter()
                 .map(|&__i| std::ptr::read(__at(__i)))
@@ -443,12 +436,16 @@ unsafe fn main_0() -> i32 {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const Tracked;
+                let __b = __at(__y) as *const Tracked;
+                if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool)
-                    .call(__b, __a)
+                } else if (greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -475,7 +472,7 @@ unsafe fn main_0() -> i32 {
         Bag::constructor_1(&raw mut (*&raw mut bags)[__tmp_11]);
     }
     let _dtor_bags = std::mem::DropGuard::new(&raw mut bags, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
         let mut __init: Tracked = {
@@ -487,7 +484,7 @@ unsafe fn main_0() -> i32 {
             (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -500,7 +497,7 @@ unsafe fn main_0() -> i32 {
             (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -513,7 +510,7 @@ unsafe fn main_0() -> i32 {
             (&mut bags[(2) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -582,7 +579,7 @@ unsafe fn main_0() -> i32 {
                 .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -596,7 +593,7 @@ unsafe fn main_0() -> i32 {
                 .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -610,7 +607,7 @@ unsafe fn main_0() -> i32 {
                 .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -819,7 +816,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bag_map: Map<Bag, (Bag, i32)> = Map::new();
     let _dtor_bag_map = std::mem::DropGuard::new(&raw mut bag_map, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(bag_map).subscript_move(
         (&mut *CxxVector::element((&mut bag_vec).bind_lvalue(), (2_usize))),
@@ -872,7 +869,7 @@ unsafe fn main_0() -> i32 {
             (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -885,7 +882,7 @@ unsafe fn main_0() -> i32 {
             (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -898,7 +895,7 @@ unsafe fn main_0() -> i32 {
             (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -983,33 +980,9 @@ unsafe fn main_0() -> i32 {
                     .as_ptr()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
-                    |a: *const MoveOnly, b: *const MoveOnly| -> bool {
-                        unsafe {
-                            return (((*a).v) > ((*b).v));
-                        }
-                    },
-                ))
-                .call(__a, __b)
-                {
-                    std::cmp::Ordering::Less
-                } else if (FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
-                    |a: *const MoveOnly, b: *const MoveOnly| -> bool {
-                        unsafe {
-                            return (((*a).v) > ((*b).v));
-                        }
-                    },
-                ))
-                .call(__b, __a)
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
+            __order.sort_by(|&__x, &__y| { let __a = __at(__x) as *const MoveOnly ; let __b = __at(__y) as *const MoveOnly ; if (FnPtr::<fn(LvalueRef<Const<MoveOnly >>,LvalueRef<Const<MoveOnly >>,) -> bool >::new ( | a: LvalueRef<Const<MoveOnly >>, b: LvalueRef<Const<MoveOnly >>, | -> bool { unsafe { let a = (a.as_ptr() as *const MoveOnly ); let b = (b.as_ptr() as *const MoveOnly ); return ( ( ( * a ) . v ) > ( ( * b ) . v ) ) ;
+} } ) ).call(__a.bind_lvalue_const(), __b.bind_lvalue_const()) { std::cmp::Ordering::Less } else if (FnPtr::<fn(LvalueRef<Const<MoveOnly >>,LvalueRef<Const<MoveOnly >>,) -> bool >::new ( | a: LvalueRef<Const<MoveOnly >>, b: LvalueRef<Const<MoveOnly >>, | -> bool { unsafe { let a = (a.as_ptr() as *const MoveOnly ); let b = (b.as_ptr() as *const MoveOnly ); return ( ( ( * a ) . v ) > ( ( * b ) . v ) ) ;
+} } ) ).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
             let __values: Vec<_> = __order
                 .iter()
                 .map(|&__i| std::ptr::read(__at(__i)))
@@ -1034,7 +1007,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_lt_1(_a, b)
+                operator_lt_1(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }
@@ -1047,7 +1020,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_lt_4(_a, b)
+                operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }
@@ -1060,7 +1033,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_eq_5(_a, b)
+                operator_eq_5(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }
@@ -1073,7 +1046,7 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_lt_4(_a, b)
+                operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }
@@ -1086,7 +1059,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_lt_3(_a, b)
+                operator_lt_3(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }

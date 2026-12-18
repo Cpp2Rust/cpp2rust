@@ -52,10 +52,10 @@ pub static mut object_4: std::cell::LazyCell<p4_object_expression_sequenced_firs
     std::cell::LazyCell::new(|| unsafe {
         p4_object_expression_sequenced_first_HasValue { value: 7 }
     });
-pub unsafe fn select_object_5() -> *mut p4_object_expression_sequenced_first_HasValue {
+pub unsafe fn select_object_5() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) =
         (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
-    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_4));
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_4)));
 }
 pub unsafe fn select_member_6() -> DataMemberPointer {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) =
@@ -67,7 +67,7 @@ pub unsafe fn select_member_6() -> DataMemberPointer {
 }
 pub unsafe fn test_7() {
     assert!(
-        ((*(select_object_5())
+        ((*((select_object_5()).as_ptr() as *mut p4_object_expression_sequenced_first_HasValue)
             .wrapping_byte_offset((select_member_6()).offset())
             .cast::<i32>())
             == (7))

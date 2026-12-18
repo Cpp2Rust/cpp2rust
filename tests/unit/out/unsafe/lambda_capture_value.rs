@@ -15,7 +15,8 @@ pub struct S {
     pub x: i32,
     pub y: i32,
 }
-pub unsafe fn read_0(v: *const i32) -> i32 {
+pub unsafe fn read_0(v: LvalueRef<Const<i32>>) -> i32 {
+    let v = (v.as_ptr() as *const i32);
     return (*v);
 }
 pub fn main() {
@@ -85,7 +86,7 @@ unsafe fn main_0() -> i32 {
             let k: i32 = k;
         },
         |mut x: i32| -> i32 {
-            return ((x) + (read_0(&k)));
+            return ((x) + (read_0(LvalueRef::bind(&k))));
         }
     );
     assert!(((by_copy_used.call(1,)) == (4)));
@@ -94,7 +95,7 @@ unsafe fn main_0() -> i32 {
             let k: i32 = k;
         },
         |mut x: i32| -> i32 {
-            return ((x) + (read_0(&k)));
+            return ((x) + (read_0(LvalueRef::bind(&k))));
         }
     );
     assert!(((implicit_used.call(1,)) == (4)));

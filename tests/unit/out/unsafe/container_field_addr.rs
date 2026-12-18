@@ -65,7 +65,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = heap;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };

@@ -6,8 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn foo_0(a: Ptr<i32>) -> Ptr<i32> {
-    return (a).clone();
+pub fn foo_0(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
+    let a = a.as_pointer();
+    return LvalueRef::bind((a).clone());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -26,7 +27,7 @@ fn main_0() -> i32 {
     let b: Ptr<i32> = {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            foo_0(
+            foo_0(LvalueRef::bind(
                 (Indirection::indirection(
                     (temporary!(
                         __tmp_0,
@@ -36,8 +37,9 @@ fn main_0() -> i32 {
                     .bind_lvalue_const(),
                 ))
                 .as_pointer(),
-            )
+            ))
         })
+        .as_pointer()
     };
     CxxVector::clear((v.as_pointer()).bind_lvalue());
     return (b.read());

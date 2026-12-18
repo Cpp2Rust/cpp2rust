@@ -154,7 +154,7 @@ pub unsafe fn local_array_7() {
             );
         };
         let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0)));
     }
@@ -193,7 +193,7 @@ pub unsafe fn nested_local_array_8() {
             };
         };
         let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0)));
     }
@@ -306,9 +306,9 @@ pub static mut checker_14: std::cell::LazyCell<p14_1_static_array_Checker> =
         {
             let __static: p14_1_static_array_Checker = <p14_1_static_array_Checker>::default();
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut checker_14,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut checker_14),
+                ))
             });
             __static
         }
@@ -326,9 +326,9 @@ pub static mut elems_15: std::cell::LazyCell<[p14_1_static_array_Tracked; 3]> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut elems_15,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut elems_15),
+                ))
             });
             __static
         }

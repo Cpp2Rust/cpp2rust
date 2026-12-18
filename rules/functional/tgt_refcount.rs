@@ -7,14 +7,14 @@ fn t1<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn f1<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+fn f1<T1: ByteRepr>(a0: LvalueRef<T1>) -> Ptr<T1> {
+    a0.as_pointer()
+}
+
+fn f2<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }
 
-fn f2<T1>(a0: Ptr<T1>) -> Ptr<T1> {
-    a0
-}
-
-fn f3<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+fn f3<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }

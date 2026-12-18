@@ -217,7 +217,9 @@ impl p9_not_part_of_the_type_Scale {
         return ((a) * (b));
     }
 }
-pub unsafe fn descending_19(a: *const i32, b: *const i32) -> bool {
+pub unsafe fn descending_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+    let a = (a.as_ptr() as *const i32);
+    let b = (b.as_ptr() as *const i32);
     return ((*a) > (*b));
 }
 pub unsafe fn test_20() {
@@ -265,12 +267,16 @@ pub unsafe fn test_20() {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const i32;
+                let __b = __at(__y) as *const i32;
+                if (descending_19
+                    as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (descending_19 as unsafe fn(*const i32, *const i32) -> bool)
-                    .call(__b, __a)
+                } else if (descending_19
+                    as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -298,7 +304,7 @@ pub unsafe fn test_20() {
             ({
                 temporary!(__tmp_2 = 1);
                 temporary!(__tmp_3 = 0);
-                descending_19(&mut __tmp_2, &mut __tmp_3)
+                descending_19(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
             })
         )
     };
@@ -309,7 +315,7 @@ pub unsafe fn test_20() {
             (!({
                 temporary!(__tmp_4 = -1_i32);
                 temporary!(__tmp_5 = 0);
-                descending_19(&mut __tmp_4, &mut __tmp_5)
+                descending_19(LvalueRef::bind(&mut __tmp_4), LvalueRef::bind(&mut __tmp_5))
             }))
         )
     };

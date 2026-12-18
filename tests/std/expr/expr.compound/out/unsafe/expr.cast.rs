@@ -7,18 +7,20 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn set_0(r: *mut i32) {
+pub unsafe fn set_0(r: LvalueRef<i32>) {
+    let r = (r.as_ptr() as *mut i32);
     (*r) = 7;
 }
-pub unsafe fn take_1(r: *mut i32) {
+pub unsafe fn take_1(r: RvalueRef<i32>) {
+    let r = (r.as_ptr() as *mut i32);
     (*r) = 8;
 }
 pub unsafe fn test_2() {
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
-    set_0((cr).cast_mut());
+    set_0(LvalueRef::bind((cr).cast_mut()));
     assert!(((v) == (7)));
-    take_1((cr).cast_mut());
+    take_1(RvalueRef::bind((cr).cast_mut()));
     assert!(((v) == (8)));
     object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_),

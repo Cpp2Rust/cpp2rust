@@ -743,9 +743,8 @@ std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
   for (unsigned i = 0; i < all_args.size(); ++i) {
     auto *copy =
         clang::dyn_cast<clang::CXXConstructExpr>(all_args[i]->IgnoreImplicit());
-    auto marker = GetParamReferenceMarker(ctx, expr, i);
-    if (copy && copy->getConstructor()->isCopyOrMoveConstructor() && marker &&
-        *marker != TranslationRule::ReferenceMarker::kParameterObject) {
+    if (copy && copy->getConstructor()->isCopyOrMoveConstructor() &&
+        GetParamReferenceMarker(ctx, expr, i)) {
       all_args[i] = copy->getArg(0);
     }
   }
@@ -839,7 +838,15 @@ static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,
 
 bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
                          unsigned index) {
-  return GetParamReferenceMarker(ctx, expr, index).has_value();
+  return GetParamReferenceMarker(ctx, expr, index).has_value() ||
+         ParamIsParameterObject(ctx, expr, index);
+}
+
+bool ParamIsParameterObject(clang::ASTContext &ctx, const clang::Expr *expr,
+                            unsigned index) {
+  auto rule = Search(ctx, expr).first;
+  assert(rule && "expression must have a translation rule");
+  return index < rule->params.size() && rule->params[index].is_parameter_object;
 }
 
 std::optional<TranslationRule::ReferenceMarker>
@@ -875,7 +882,7 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
   assert(rule && "expression must have a translation rule");
   auto &param = rule->params.at(index);
   return param.is_pointer() || param.reference_marker.has_value() ||
-         BindsGenericToReference(param, bindings);
+         param.is_parameter_object || BindsGenericToReference(param, bindings);
 }
 
 bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {
@@ -885,9 +892,7 @@ bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {
   auto match = findExpr(expr);
   assert(match.rule_decl && "expression must have a translation rule");
   if (auto &params = match.rule_decl->rule.params;
-      index < params.size() &&
-      params[index].reference_marker ==
-          TranslationRule::ReferenceMarker::kParameterObject) {
+      index < params.size() && params[index].is_parameter_object) {
     return false;
   }
   auto decl = match.rule_decl->decl;

@@ -18,7 +18,12 @@ pub struct Edge {
     #[offset(8)]
     pub weight: f64,
 }
-pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end: i32) -> i32 {
+pub fn partition_0(
+    arr: LvalueRef<Option<Value<Box<[Edge]>>>>,
+    mut start: i32,
+    mut end: i32,
+) -> i32 {
+    let arr = arr.as_pointer();
     let pivot: Ptr<Edge> = ({ (*arr.upgrade().deref()).decay().offset((start as usize)) });
     let mut count: i32 = 0;
     {
@@ -93,13 +98,14 @@ pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     }
     return pidx;
 }
-pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end: i32) {
+pub fn quicksort_1(arr: LvalueRef<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end: i32) {
+    let arr = arr.as_pointer();
     if (start >= end) {
         return;
     }
-    let mut p: i32 = ({ partition_0((arr).clone(), start, end) });
-    ({ quicksort_1((arr).clone(), start, (p - 1)) });
-    ({ quicksort_1((arr).clone(), (p + 1), end) });
+    let mut p: i32 = ({ partition_0(LvalueRef::bind((arr).clone()), start, end) });
+    ({ quicksort_1(LvalueRef::bind((arr).clone()), start, (p - 1)) });
+    ({ quicksort_1(LvalueRef::bind((arr).clone()), (p + 1), end) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -244,8 +250,15 @@ impl Graph {
         field!(this, E).write(0_i32);
     }
 }
-pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
-    ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });
+pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
+    let graph = graph.as_pointer();
+    ({
+        quicksort_1(
+            LvalueRef::bind(field_ptr!(graph, edges)),
+            0,
+            (graph.with(|__s| __s.E) - 1),
+        )
+    });
     let set: Value<DisjointSet> = Rc::new(RefCell::new(DisjointSet {
         rank: Some(Rc::new(RefCell::new(
             (0..(graph.with(|__s| __s.V) as usize))
@@ -260,7 +273,7 @@ pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
         n: graph.with(|__s| __s.V),
     }));
     let _dtor_set = std::mem::DropGuard::new(set.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ DisjointSet::makeSet(LvalueRef::bind(set.as_pointer())) });
     let mut total_weight: f64 = 0_f64;
@@ -309,7 +322,7 @@ fn main_0() -> i32 {
         E: E,
     }));
     let _dtor_graph = std::mem::DropGuard::new(graph.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*graph.borrow()).edges.clone() })
         .decay()
@@ -351,7 +364,7 @@ fn main_0() -> i32 {
             v: 3,
             weight: 5_f64,
         });
-    let mut total_weight: f64 = ({ MSTKruskal_2(graph.as_pointer()) });
+    let mut total_weight: f64 = ({ MSTKruskal_2(LvalueRef::bind(graph.as_pointer())) });
     assert!((total_weight == 19_f64));
     return 0;
 }

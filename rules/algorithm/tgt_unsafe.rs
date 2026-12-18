@@ -69,7 +69,7 @@ unsafe fn f2<
 
 unsafe fn f3<
     T1: CppInputIterator<T3>,
-    T2: ZeroInitialization,
+    T2: ByteRepr,
     T3: Cpp17EqualityComparable<T2, <T1 as Indirection>::IndirectionResult>,
 >(
     ret: *mut T1,
@@ -95,7 +95,7 @@ unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
     a1: ParameterObject<T1>,
     a2: T2,
 ) where
-    T2: Callable2<*const T3, *const T3, bool>,
+    T2: Callable2<LvalueRef<Const<T3>>, LvalueRef<Const<T3>>, bool>,
 {
     let __first = a0.as_ptr();
     let __last = a1.as_ptr();
@@ -110,11 +110,11 @@ unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
     };
     let mut __order: Vec<isize> = (0..__n).collect();
     __order.sort_by(|&__x, &__y| {
-        let __a = __at(__x) as *const _;
-        let __b = __at(__y) as *const _;
-        if a2.call(__a, __b) {
+        let __a = __at(__x) as *const T3;
+        let __b = __at(__y) as *const T3;
+        if a2.call(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
             std::cmp::Ordering::Less
-        } else if a2.call(__b, __a) {
+        } else if a2.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
             std::cmp::Ordering::Greater
         } else {
             std::cmp::Ordering::Equal

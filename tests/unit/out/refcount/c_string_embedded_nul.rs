@@ -46,7 +46,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     printf!(b"%zu\n", ((*s.borrow()).len() - 1));
     printf!(
@@ -67,7 +67,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     printf!(b"%zu\n", ((*t.borrow()).len() - 1));
     return 0;
